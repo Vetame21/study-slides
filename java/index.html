@@ -101,7 +101,8 @@ a { color: var(--accent); }
 @media (min-width: 961px) {
   .hamb { display: inline-grid; place-items: center; }
   .rail-grip { display: block; position: fixed; z-index: 45; top: var(--bar-h); bottom: 0; left: calc(var(--rail-w, 290px) - 3px); width: 7px; cursor: col-resize; touch-action: none; }
-  .rail-grip:hover, body.rail-drag .rail-grip { background: var(--accent); opacity: .5; }
+  .rail-grip::after { content: ""; position: absolute; top: 0; bottom: 0; left: 2px; width: 3px; background: var(--accent); opacity: 0; transition: opacity .15s; }
+  .rail-grip:hover::after, body.rail-drag .rail-grip::after { opacity: 1; }
   body.rail-drag { cursor: col-resize; user-select: none; }
   body.rail-hidden .shell { grid-template-columns: minmax(0, 1fr); }
   body.rail-hidden .rail, body.rail-hidden .rail-grip { display: none; }
@@ -3977,6 +3978,7 @@ class JIGuard {
     grip.onlostpointercapture = () => { grip.onpointermove = grip.onlostpointercapture = null; document.body.classList.remove("rail-drag"); if (w) railSave("java:railW", w); };
   };
   grip.ondblclick = () => { document.documentElement.style.removeProperty("--rail-w"); railSave("java:railW", null); };
+  grip.onpointerenter = () => { grip.title = document.documentElement.lang === "en" ? "Drag to resize · double-click to reset" : "Geser buat ubah lebar · klik 2x buat reset"; };
   $("#hamb").onclick = () => {
     if (wide.matches) return railHide(!document.body.classList.contains("rail-hidden"));
     const o = document.body.classList.toggle("menu-open"); $("#hamb").setAttribute("aria-expanded", String(o));
