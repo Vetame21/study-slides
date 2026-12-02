@@ -1,0 +1,433 @@
+[
+  {
+    "ref": "I-3",
+    "kind": "run",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    System.out.println(\"--- A ---\");\n    for (int count = 1; count <= 5; count++) {\n      System.out.println(\"Welcome to Scut\");\n    }\n    System.out.println(\"--- B ---\");\n    for (int count = 1; count < 5; count++) {\n      System.out.println(\"Welcome to Scut\");\n    }\n    System.out.println(\"--- C ---\");\n    for (int count = 0; count < 5; count++) {\n      System.out.println(\"Welcome to Scut\");\n    }\n    System.out.println(\"--- D ---\");\n    for (int count = 0; count <= 5; count++) {\n      System.out.println(\"Welcome to Scut\");\n    }\n  }\n}\n",
+    "expect": "--- A ---\nWelcome to Scut\nWelcome to Scut\nWelcome to Scut\nWelcome to Scut\nWelcome to Scut\n--- B ---\nWelcome to Scut\nWelcome to Scut\nWelcome to Scut\nWelcome to Scut\n--- C ---\nWelcome to Scut\nWelcome to Scut\nWelcome to Scut\nWelcome to Scut\nWelcome to Scut\n--- D ---\nWelcome to Scut\nWelcome to Scut\nWelcome to Scut\nWelcome to Scut\nWelcome to Scut\nWelcome to Scut\n"
+  },
+  {
+    "ref": "I-7",
+    "kind": "run",
+    "code": "class A {\n  public A() {\n    System.out.println(\n      \"The default constructor of A is invoked\");\n  }\n}\n\nclass B extends A {\n  public B() {\n    System.out.println(\n      \"The default constructor of B is invoked\");\n  }\n}\n\npublic class C  {\n  public static void main(String[] args) {\n    B b = new B();\n  }\n}\n",
+    "expect": "The default constructor of A is invoked\nThe default constructor of B is invoked\n"
+  },
+  {
+    "ref": "I-8",
+    "kind": "run",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int h1 = 3; int h3 = 4;\n    switch (h1 + 3) {\n      case 6:  h3 = 0;\n      case 7:  h3 = 1;\n      default: h3 += 1;\n    }\n    System.out.println(\"h3 = \" + h3);\n  }\n}\n",
+    "expect": "h3 = 2\n"
+  },
+  {
+    "ref": "I-9",
+    "kind": "fill",
+    "blank": "_____",
+    "answer": "this",
+    "code": "public class Hello {\n  private int id;\n\n  public void m1() {\n    _____.id = 45;\n  }\n\n  public static void main(String[] args) {\n    Hello h = new Hello();\n    h.m1();\n    System.out.println(\"id = \" + h.id);\n  }\n}\n",
+    "solution": "public class Hello {\n  private int id;\n\n  public void m1() {\n    this.id = 45;\n  }\n\n  public static void main(String[] args) {\n    Hello h = new Hello();\n    h.m1();\n    System.out.println(\"id = \" + h.id);\n  }\n}\n",
+    "expect": "id = 45\n"
+  },
+  {
+    "ref": "I-10",
+    "kind": "run",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    H1 h1 = new H1();\n    H2 h2 = new H2();\n    H3 h3 = new H3();\n    H4 h4 = new H4();\n\n    // h4 instanceof H2 does not even compile (H4 and H2 are siblings), so h4 is stored as an H1 first\n    H1 x = h4;\n    System.out.println(\"a) h4 instanceof H2: \" + (x instanceof H2));\n    System.out.println(\"b) h1 instanceof H1: \" + (h1 instanceof H1));\n    System.out.println(\"c) h2 instanceof H1: \" + (h2 instanceof H1));\n    System.out.println(\"d) h3 instanceof H1: \" + (h3 instanceof H1));\n  }\n}\n\nclass H1 {}\nclass H2 extends H1 { }\nclass H3 extends H2 { }\nclass H4 extends H1 {\n}\n",
+    "expect": "a) h4 instanceof H2: false\nb) h1 instanceof H1: true\nc) h2 instanceof H1: true\nd) h3 instanceof H1: true\n"
+  },
+  {
+    "ref": "I-11",
+    "kind": "run",
+    "code": "public class Scut {\n  public static void main(String[] args) {\n    new Person().printPerson();\n    new Student().printPerson();\n  }\n}\n\nclass Student extends Person {\n  @Override\n  public String getInfo() {\n    return \"Student\";\n  }\n}\n\nclass Person {\n  public String getInfo() {\n    return \"Person\";\n  }\n\n  public void printPerson() {\n    System.out.println(getInfo());\n  }\n}\n",
+    "expect": "Person\nStudent\n"
+  },
+  {
+    "ref": "I-12",
+    "kind": "run",
+    "code": "interface A {\n}\n\nclass C {\n}\n\nclass B extends D implements A {\n}\n\npublic class Test {\n  public static void main(String[] args) {\n    B b = new B();\n    if (b instanceof A)\n      System.out.println(\"b is an instance of A\");\n    if (b instanceof C)\n      System.out.println(\"b is an instance of C\");\n  }\n}\n\nclass D extends C {\n}\n",
+    "expect": "b is an instance of A\nb is an instance of C\n"
+  },
+  {
+    "ref": "I-14",
+    "kind": "run",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int income = 301;\n    if (income > 100) {\n      System.out.println(\"Income is greater than 100\");\n    }\n    else if (income > 200) {\n      System.out.println(\"Income is greater than 200\");\n    }\n  }\n}\n",
+    "expect": "Income is greater than 100\n"
+  },
+  {
+    "ref": "I-19",
+    "kind": "run",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int x = 0;\n    if (x < 5) {\n      x = x + 1;\n    }\n    System.out.println(\"x is \" + x);\n  }\n}\n",
+    "expect": "x is 1\n"
+  },
+  {
+    "ref": "I-24",
+    "kind": "run",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int h1, h2;\n    h1 = 0;\n    h2 = (h1 > 0) ? 20 : -20;\n    System.out.println(\"h2 = \" + h2);\n  }\n}\n",
+    "expect": "h2 = -20\n"
+  },
+  {
+    "ref": "I-28",
+    "kind": "run",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int count = 0;\n    do {\n      System.out.println(\"Welcome to Java\");\n      count++;\n    } while (count < 4);\n  }\n}\n",
+    "expect": "Welcome to Java\nWelcome to Java\nWelcome to Java\nWelcome to Java\n"
+  },
+  {
+    "ref": "I-29",
+    "kind": "run",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int k = 2;\n    nPrint(\"A message\", k);\n    System.out.println();\n    System.out.println(\"k = \" + k);\n  }\n\n  static void nPrint(String message, int n) {\n    while (n > 0) {\n      System.out.print(message);\n      n--;\n    }\n  }\n}\n",
+    "expect": "A messageA message\nk = 2\n"
+  },
+  {
+    "ref": "I-31",
+    "kind": "fill",
+    "blank": "______",
+    "answer": "static",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    xMethod();\n  }\n\n  public ______ void xMethod() {\n    System.out.println(\"xMethod() was called\");\n  }\n}\n",
+    "solution": "public class Main {\n  public static void main(String[] args) {\n    xMethod();\n  }\n\n  public static void xMethod() {\n    System.out.println(\"xMethod() was called\");\n  }\n}\n",
+    "expect": "xMethod() was called\n"
+  },
+  {
+    "ref": "I-35",
+    "kind": "run",
+    "code": "public class HelloScut{\n  public static void main(String[] args) {\n    new B();\n  }\n}\n\nclass A {\n  int i = 7;\n\n  public A() {\n    System.out.println(\"i from A is \" + i);\n  }\n\n  public void setI(int i) {\n    this.i = 2 * i;\n  }\n}\n\nclass B extends A {\n  public B() {\n    setI(20);\n    // System.out.println(\"i from B is \" + i);\n  }\n\n  @Override\n  public void setI(int i) {\n    this.i = 3 * i;\n  }\n}\n",
+    "expect": "i from A is 7\n"
+  },
+  {
+    "ref": "I-36",
+    "kind": "run",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int x = 3; int y=0;\n    switch (x + 1) {\n      case 3:  y = 1;\n      case 4:  y = 2;\n      default: y += 1;\n    }\n    System.out.println(\"y = \" + y);\n  }\n}\n",
+    "expect": "y = 3\n"
+  },
+  {
+    "ref": "I-38",
+    "kind": "run",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    new B().show();\n  }\n}\n\nclass A {\n  private int i = 1;\n  protected int j = 2;\n}\n\nclass B extends A {\n  private int k = 3;\n  protected int m = 4;\n\n  void show() {\n    // System.out.println(\"i = \" + i);   // remove the // : compile error, i has private access in A\n    System.out.println(\"j = \" + j + \", k = \" + k + \", m = \" + m);\n  }\n}\n",
+    "expect": "j = 2, k = 3, m = 4\n"
+  },
+  {
+    "ref": "I-40",
+    "kind": "fill",
+    "blank": "__________",
+    "answer": "void",
+    "code": "public class SHello{\n  public static void main(String[] args) {\n    System.out.print(\"The grade is \");\n    printGrade(76.4);\n\n    System.out.print(\"The grade is \");\n    printGrade(89.9);\n  }\n\n  public static __________ printGrade(double score) {\n    if (score >= 90.0) {\n      System.out.println('A');\n    }\n    else if (score >= 80.0) {\n      System.out.println('B');\n    }\n    else if (score >= 70.0) {\n      System.out.println('C');\n    }\n    else if (score >= 60.0) {\n      System.out.println('D');\n    }\n    else {\n      System.out.println('F');\n    }\n  }\n}\n",
+    "solution": "public class SHello{\n  public static void main(String[] args) {\n    System.out.print(\"The grade is \");\n    printGrade(76.4);\n\n    System.out.print(\"The grade is \");\n    printGrade(89.9);\n  }\n\n  public static void printGrade(double score) {\n    if (score >= 90.0) {\n      System.out.println('A');\n    }\n    else if (score >= 80.0) {\n      System.out.println('B');\n    }\n    else if (score >= 70.0) {\n      System.out.println('C');\n    }\n    else if (score >= 60.0) {\n      System.out.println('D');\n    }\n    else {\n      System.out.println('F');\n    }\n  }\n}\n",
+    "expect": "The grade is C\nThe grade is B\n"
+  },
+  {
+    "ref": "III-1",
+    "kind": "output",
+    "code": "public class Test {\n  public static void main(String[] args) {\n    int[][] matrix =\n      {{1, 2, 3, 4},\n       {4, 5, 6, 7},\n       {8, 9, 10, 11},\n       {12, 13, 14, 15}};\n\n    for (int i = 0; i < 4; i++)\n      System.out.print(matrix[i][1] + \" \");\n  }\n}",
+    "expect": "2 5 9 13 "
+  },
+  {
+    "ref": "III-2",
+    "kind": "output",
+    "code": "public class Test {\n  public static void main(String[] args) {\n    int j = 0;\n    int i = ++j + j * 5;\n\nSystem.out.println(\"What is i? \" + i);\nSystem.out.println(\"What is j? \" + j);\n\ni = j++ + j * 5;\nSystem.out.println(\"What is i? \" + i);\nSystem.out.println(\"What is j? \" + j);\n  }\n}",
+    "expect": "What is i? 6\nWhat is j? 1\nWhat is i? 11\nWhat is j? 2\n"
+  },
+  {
+    "ref": "III-3",
+    "kind": "output",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    String[] tokens = \"A,B;C;D\".split(\"[,;]\");\n    for (int i = 0; i < tokens.length; i++)\n      System.out.print(tokens[i] +  \" \");\n  }\n}",
+    "expect": "A B C D "
+  },
+  {
+    "ref": "III-4",
+    "kind": "output",
+    "code": "public class Test {\n  public static void main(String[] args) {\n    int[][] values = {{3, 4, 5, 1}, {33, 6, 1, 2}};\n\n    for (int row = 0; row < values.length; row++) {\n      System.out.print(m(values[row]) + \" \");\n    }\n  }\n\n  public static int m(int[] list) {\n    int v = list[0];\n    for (int i = 1; i < list.length; i++)\n      if (v < list[i])\n        v = list[i];\n    return v;\n  }\n}",
+    "expect": "5 33 "
+  },
+  {
+    "ref": "III-5",
+    "kind": "output",
+    "code": "public class Test {\n  public static void main(String[] args) {\n    int x = 1;\n    int y = x++ + x;\nSystem.out.println(\"y is \" + y);\nSystem.out.println(\"x is \" + x);\n\n\ny = x++ + x;\nSystem.out.println(\"y is \" + y);\nSystem.out.println(\"x is \" + x);\n  }  \n}",
+    "expect": "y is 3\nx is 2\ny is 5\nx is 3\n"
+  },
+  {
+    "ref": "III-6",
+    "kind": "output",
+    "code": "public class Test {\n  public static void main(String[] args) {\n    Count myCount = new Count();\n    int times = 0;\n\n    for (int i=0; i<100; i++)\n      increment(myCount, times);\n\n    System.out.println(\n      \"myCount.count =   \" + myCount.count);\n    System.out.println(\"times = \"+ times);\n  }\n\n  public static void increment(Count c, int times) {\n    c.count++;\n    times++;\n  }\n}\n\nclass Count {\n  int count;\n\n  Count(int c) {\n    count = c;\n  }\n\n  Count() {\n    count = 1;\n  }\n}",
+    "expect": "myCount.count =   101\ntimes = 0\n"
+  },
+  {
+    "ref": "III-7",
+    "kind": "output",
+    "code": "public class NestedWhilePattern {\n    public static void main(String[] args) {\n        int i = 1;\n        while (i <= 5) {\n            int j = 1;\n            while (j <= i) {\n                System.out.print(j);\n                if (j < i) {\n                    System.out.print(\" \");\n                }\n                j++;\n            }\n            System.out.println();\n            i++;\n        }\n    }\n}",
+    "expect": "1\n1 2\n1 2 3\n1 2 3 4\n1 2 3 4 5\n"
+  },
+  {
+    "ref": "III-8",
+    "kind": "output",
+    "code": "public class Foo {\n  int i;\n  static int s;\n\n  public static void main(String[] args) {\n    Foo f1 = new Foo();\n    System.out.println(\"f1.i is \" + f1.i + \" f1.s is \" + f1.s);\n    Foo f2 = new Foo();\n    System.out.println(\"f2.i is \" + f2.i + \" f2.s is \" + f2.s);\n    Foo f3 = new Foo();\n    System.out.println(\"f3.i is \" + f3.i + \" f3.s is \" + f3.s);\n  }\n\n  public Foo() {\n    i++;\n    s++;\n  }\n}",
+    "expect": "f1.i is 1 f1.s is 1\nf2.i is 1 f2.s is 2\nf3.i is 1 f3.s is 3\n"
+  },
+  {
+    "ref": "IV-1",
+    "kind": "task",
+    "code": "import java.util.Scanner;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner input = new Scanner(System.in);\n\n    // your code here\n\n  }\n}\n",
+    "solution": "import java.util.Scanner;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner input = new Scanner(System.in);\n\n    System.out.print(\"Enter investment amount: \");\n    double investmentAmount = input.nextDouble();\n\n    System.out.print(\"Enter annual interest rate: \");\n    double annualInterestRate = input.nextDouble();\n\n    System.out.print(\"Enter number of years: \");\n    int numberOfYears = input.nextInt();\n\n    // 4.25 (%) -> 0.0425 per year -> divide by 12 for one month\n    double monthlyInterestRate = annualInterestRate / 1200;\n\n    double futureInvestmentValue =\n      investmentAmount * Math.pow(1 + monthlyInterestRate, numberOfYears * 12);\n\n    System.out.printf(\"Accumulated value is %.2f%n\", futureInvestmentValue);\n  }\n}\n",
+    "desc": {
+      "en": "<p>Write a program that reads in investment amount, annual interest rate, and number of years, and displays the future investment value using the following formula:</p><p><u>futureInvestmentValue =</u><br><u>&nbsp;&nbsp;investmentAmount * (1 + monthlyInterestRate)<sup>numberOfYears*12</sup></u></p><p>For example, if you enter amount 1000, annual interest rate 3.25%, and number of years 1, the future investment value is 1032.98.</p><p>Hint: Use the Math.pow(a, b) method to compute a raised to the power of b.</p>",
+      "id": "<p>Bikin program yang baca jumlah investasi, bunga per tahun (dalam persen), sama jumlah tahun, terus tampilin nilai investasinya nanti pakai rumus ini:</p><p><u>futureInvestmentValue =</u><br><u>&nbsp;&nbsp;investmentAmount * (1 + monthlyInterestRate)<sup>numberOfYears*12</sup></u></p><p>Contoh: kalau lu masukin 1000, bunga 3.25%, 1 tahun, hasilnya 1032.98.</p><p>Hint: pakai <code>Math.pow(a, b)</code> buat a pangkat b.</p>"
+    },
+    "samples": [
+      [
+        "1000\n4.25\n1",
+        "Enter investment amount: 1000\nEnter annual interest rate: 4.25\nEnter number of years: 1\nAccumulated value is 1043.34"
+      ]
+    ],
+    "note": {
+      "en": "[NOTE] The tests read the LAST number you print (±0.01). With 3.25% Java prints 1032.99; the book's 1032.98 cuts the decimals off. Both pass.",
+      "id": "[NOTE] Tesnya ngecek angka TERAKHIR yang lu print (boleh beda ±0.01). Dengan 3.25%, Java nge-print 1032.99; 1032.98 di buku itu karena desimalnya dipotong. Dua-duanya lolos."
+    },
+    "tests": [
+      {
+        "in": "1000\n4.25\n1\n",
+        "show": "1000 / 4.25 / 1",
+        "check": "near",
+        "val": 1043.34
+      },
+      {
+        "in": "1000\n3.25\n1\n",
+        "show": "1000 / 3.25 / 1",
+        "check": "near",
+        "val": 1032.99
+      },
+      {
+        "in": "10000\n3.5\n5\n",
+        "show": "10000 / 3.5 / 5",
+        "check": "near",
+        "val": 11909.43
+      },
+      {
+        "in": "500\n6\n10\n",
+        "show": "500 / 6 / 10",
+        "check": "near",
+        "val": 909.7
+      },
+      {
+        "in": "2500\n0\n3\n",
+        "show": "2500 / 0 / 3",
+        "check": "near",
+        "val": 2500
+      }
+    ]
+  },
+  {
+    "ref": "IV-2",
+    "kind": "task",
+    "code": "import java.util.Scanner;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner input = new Scanner(System.in);\n\n    // your code here\n\n  }\n}\n",
+    "solution": "import java.util.Scanner;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner input = new Scanner(System.in);\n\n    System.out.print(\"Enter a letter: \");\n    char ch = Character.toUpperCase(input.next().charAt(0));\n\n    int number;\n    if (ch >= 'A' && ch <= 'C') number = 2;\n    else if (ch >= 'D' && ch <= 'F') number = 3;\n    else if (ch >= 'G' && ch <= 'I') number = 4;\n    else if (ch >= 'J' && ch <= 'L') number = 5;\n    else if (ch >= 'M' && ch <= 'O') number = 6;\n    else if (ch >= 'P' && ch <= 'S') number = 7;\n    else if (ch >= 'T' && ch <= 'V') number = 8;\n    else if (ch >= 'W' && ch <= 'Z') number = 9;\n    else number = -1;\n\n    if (number == -1)\n      System.out.println(ch + \" is an invalid input\");\n    else\n      System.out.println(\"The corresponding number is \" + number);\n  }\n}\n",
+    "desc": {
+      "en": "<p>The international standard letter/number mapping found on the telephone is shown below:</p><div class=\"keys\"><span><b>1</b></span><span><b>2</b> ABC</span><span><b>3</b> DEF</span><span><b>4</b> GHI</span><span><b>5</b> JKL</span><span><b>6</b> MNO</span><span><b>7</b> PQRS</span><span><b>8</b> TUV</span><span><b>9</b> WXYZ</span><span></span><span><b>0</b></span><span></span></div><p>Write a program that reads a letter and displays its corresponding digit.</p>",
+      "id": "<p>Ini mapping huruf ke angka di keypad telepon:</p><div class=\"keys\"><span><b>1</b></span><span><b>2</b> ABC</span><span><b>3</b> DEF</span><span><b>4</b> GHI</span><span><b>5</b> JKL</span><span><b>6</b> MNO</span><span><b>7</b> PQRS</span><span><b>8</b> TUV</span><span><b>9</b> WXYZ</span><span></span><span><b>0</b></span><span></span></div><p>Bikin program yang baca satu huruf, terus print angkanya.</p>"
+    },
+    "samples": [
+      [
+        "A",
+        "Enter a letter: A\nThe corresponding number is 2"
+      ]
+    ],
+    "note": {
+      "en": "[NOTE] The task has no sample run. The tests check the LAST number you print, so any wording works. Lowercase letters are bonus tests.",
+      "id": "[NOTE] Soalnya gak ada contoh run. Tesnya cuma ngecek angka TERAKHIR yang lu print, jadi kalimatnya bebas. Huruf kecil itu tes bonus."
+    },
+    "tests": [
+      {
+        "in": "A\n",
+        "show": "A",
+        "check": "lastNum",
+        "val": 2
+      },
+      {
+        "in": "D\n",
+        "show": "D",
+        "check": "lastNum",
+        "val": 3
+      },
+      {
+        "in": "O\n",
+        "show": "O",
+        "check": "lastNum",
+        "val": 6
+      },
+      {
+        "in": "S\n",
+        "show": "S",
+        "check": "lastNum",
+        "val": 7
+      },
+      {
+        "in": "V\n",
+        "show": "V",
+        "check": "lastNum",
+        "val": 8
+      },
+      {
+        "in": "Z\n",
+        "show": "Z",
+        "check": "lastNum",
+        "val": 9
+      },
+      {
+        "in": "s\n",
+        "show": "s",
+        "check": "lastNum",
+        "val": 7,
+        "bonus": true
+      },
+      {
+        "in": "b\n",
+        "show": "b",
+        "check": "lastNum",
+        "val": 2,
+        "bonus": true
+      }
+    ]
+  },
+  {
+    "ref": "IV-3",
+    "kind": "task",
+    "code": "import java.util.Scanner;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner input = new Scanner(System.in);\n\n    // your code here\n\n  }\n}\n",
+    "solution": "import java.util.Scanner;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner input = new Scanner(System.in);\n\n    System.out.print(\"Enter a point with two coordinates: \");\n    double x = input.nextDouble();\n    double y = input.nextDouble();\n\n    // inside if the horizontal distance <= 10 / 2 and the vertical distance <= 5 / 2\n    boolean inside = Math.abs(x) <= 10.0 / 2 && Math.abs(y) <= 5.0 / 2;\n\n    System.out.println(\"Point (\" + x + \", \" + y + \") is \"\n      + (inside ? \"in\" : \"not in\") + \" the rectangle\");\n  }\n}\n",
+    "desc": {
+      "en": "<p>Write a program that prompts the user to enter a point (x, y) and checks whether the point is within the rectangle centered at (0, 0) with width 10 and height 5. For example, (2, 2) is inside the rectangle and (6, 4) is outside the rectangle.</p><p>(Hint: A point is in the rectangle if its horizontal distance to (0, 0) is less than or equal to 10 / 2 and its vertical distance to (0, 0) is less than or equal to 5 / 2.)</p>",
+      "id": "<p>Bikin program yang minta user masukin titik (x, y), terus cek titiknya ada di dalam persegi panjang yang pusatnya di (0, 0), lebar 10, tinggi 5. Contoh: (2, 2) di dalam, (6, 4) di luar.</p><p>(Hint: titiknya di dalam kalau jarak horizontalnya ke (0, 0) &lt;= 10 / 2 DAN jarak vertikalnya &lt;= 5 / 2.)</p>"
+    },
+    "samples": [
+      [
+        "2 2",
+        "Enter a point with two coordinates: 2 2\nPoint (2.0, 2.0) is in the rectangle"
+      ],
+      [
+        "6 4",
+        "Enter a point with two coordinates: 6 4\nPoint (6.0, 4.0) is not in the rectangle"
+      ]
+    ],
+    "note": {
+      "en": "[NOTE] The tests look at your last line: it must contain \"not\" (or \"outside\") for points outside, and must NOT for points inside.",
+      "id": "[NOTE] Tesnya liat baris terakhir lu: harus ada kata \"not\" (atau \"outside\") buat titik di luar, dan GAK BOLEH ada buat titik di dalam."
+    },
+    "tests": [
+      {
+        "in": "2 2\n",
+        "show": "2 2",
+        "check": "inOut",
+        "inside": true
+      },
+      {
+        "in": "6 4\n",
+        "show": "6 4",
+        "check": "inOut",
+        "inside": false
+      },
+      {
+        "in": "5 2.5\n",
+        "show": "5 2.5",
+        "check": "inOut",
+        "inside": true
+      },
+      {
+        "in": "-5 -2.5\n",
+        "show": "-5 -2.5",
+        "check": "inOut",
+        "inside": true
+      },
+      {
+        "in": "5.1 0\n",
+        "show": "5.1 0",
+        "check": "inOut",
+        "inside": false
+      },
+      {
+        "in": "0 -3\n",
+        "show": "0 -3",
+        "check": "inOut",
+        "inside": false
+      },
+      {
+        "in": "-6 1\n",
+        "show": "-6 1",
+        "check": "inOut",
+        "inside": false
+      }
+    ]
+  },
+  {
+    "ref": "IV-4",
+    "kind": "task",
+    "code": "import java.util.Scanner;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner input = new Scanner(System.in);\n\n    // your code here\n\n  }\n}\n",
+    "solution": "import java.util.Scanner;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner input = new Scanner(System.in);\n\n    System.out.print(\"Enter numbers: \");\n    int number = input.nextInt();\n    int max = number; // the first number is the largest so far\n    int count = 1;\n\n    while (number != 0) {\n      number = input.nextInt();\n      if (number == 0) break;      // 0 ends the input, it is not a value\n      if (number > max) {\n        max = number;              // new largest: start counting again\n        count = 1;\n      } else if (number == max) {\n        count++;                   // the largest appears once more\n      }\n    }\n\n    System.out.println(\"The largest number is \" + max);\n    System.out.println(\"The occurrence count of the largest number is \" + count);\n  }\n}\n",
+    "desc": {
+      "en": "<p>Write a program that reads integers, finds the largest of them, and counts its occurrences. Assume that the input ends with number 0. Suppose that you entered 3 5 2 5 5 5 0; the program finds that the largest is 5 and the occurrence count for 5 is 4.</p><p>(Hint: Maintain two variables, max and count. max stores the current max number, and count stores its occurrences. Initially, assign the first number to max and 1 to count. Compare each subsequent number with max. If the number is greater than max, assign it to max and reset count to 1. If the number is equal to max, increment count by 1.)</p>",
+      "id": "<p>Bikin program yang baca angka-angka integer, cari yang paling gede, terus hitung muncul berapa kali. Input-nya selesai pas ketemu angka 0. Misal lu masukin 3 5 2 5 5 5 0: yang paling gede 5, dan 5 muncul 4 kali.</p><p>(Hint: pegang dua variabel, max sama count. Awalnya max = angka pertama, count = 1. Tiap angka berikutnya bandingin sama max: lebih gede → jadi max baru, count balik ke 1; sama → count++.)</p>"
+    },
+    "samples": [
+      [
+        "3 5 2 5 5 5 0",
+        "Enter numbers: 3 5 2 5 5 5 0\nThe largest number is 5\nThe occurrence count of the largest number is 4"
+      ],
+      [
+        "3 6 5 4 2 4 5 4 5 5 0",
+        "Enter numbers: 3 6 5 4 2 4 5 4 5 5 0\nThe largest number is 6\nThe occurrence count of the largest number is 1"
+      ]
+    ],
+    "note": {
+      "en": "[NOTE] The tests check the last two numbers you print: first the largest, then the count.",
+      "id": "[NOTE] Tesnya ngecek dua angka terakhir yang lu print: pertama yang paling gede, terus count-nya."
+    },
+    "tests": [
+      {
+        "in": "3 5 2 5 5 5 0\n",
+        "show": "3 5 2 5 5 5 0",
+        "check": "lastTwo",
+        "val": [
+          5,
+          4
+        ]
+      },
+      {
+        "in": "3 6 5 4 2 4 5 4 5 5 0\n",
+        "show": "3 6 5 4 2 4 5 4 5 5 0",
+        "check": "lastTwo",
+        "val": [
+          6,
+          1
+        ]
+      },
+      {
+        "in": "9 9 9 9 0\n",
+        "show": "9 9 9 9 0",
+        "check": "lastTwo",
+        "val": [
+          9,
+          4
+        ]
+      },
+      {
+        "in": "7 0\n",
+        "show": "7 0",
+        "check": "lastTwo",
+        "val": [
+          7,
+          1
+        ]
+      },
+      {
+        "in": "5 5 7 0\n",
+        "show": "5 5 7 0",
+        "check": "lastTwo",
+        "val": [
+          7,
+          1
+        ]
+      },
+      {
+        "in": "-1 -5 -1 -3 0\n",
+        "show": "-1 -5 -1 -3 0",
+        "check": "lastTwo",
+        "val": [
+          -1,
+          2
+        ]
+      }
+    ]
+  }
+]

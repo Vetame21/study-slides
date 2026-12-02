@@ -1,0 +1,1516 @@
+[
+  {
+    "chapter": "⚡ Quick summary (Mock Guru)",
+    "title": "Compile, run, file name",
+    "tag": "REMEMBER",
+    "practice": "I-2, I-15, I-22, I-23, II-1, II-5",
+    "body": "[ADDED] javac compiles and needs .java: javac Test.java → Test.class. java runs the class, no extension: java Test. A public class lives in a file with the SAME name. Entry point: public static void main(String[] args).",
+    "quick_check": {
+      "q": "public class HelloScut must be saved as…?",
+      "a": "HelloScut.java (exact name + .java). Compile: javac HelloScut.java, run: java HelloScut."
+    },
+    "id": {
+      "chapter": "⚡ Rangkuman kilat (Mock Guru)",
+      "title": "Compile, run, nama file",
+      "body": "[ADDED] javac buat compile, wajib pakai .java: javac Test.java → jadi Test.class. java buat run, tanpa ekstensi: java Test. public class harus disimpan di file yang namanya SAMA. Pintu masuknya: public static void main(String[] args).",
+      "quick_check": {
+        "q": "public class HelloScut harus disimpan sebagai…?",
+        "a": "HelloScut.java (nama persis + .java). Compile: javac HelloScut.java, run: java HelloScut."
+      }
+    }
+  },
+  {
+    "chapter": "⚡ Quick summary (Mock Guru)",
+    "title": "Operators: %, comparisons, ^, +=",
+    "tag": "REMEMBER",
+    "practice": "I-1, I-16, I-17, I-18, I-20, I-21, II-10",
+    "body": "[ADDED] % is the remainder: 37 % 6 = 1, anything % 1 = 0. == compares, = assigns. ^ (XOR) is true only when the two sides DIFFER. n += 1 means n = n + 1.",
+    "code": "int x = 4, y = 5;\nSystem.out.println(37 % 6);           // 1\nSystem.out.println(25 % 1);           // 0\nSystem.out.println(x != 4 ^ y == 5);  // false ^ true -> true\nSystem.out.println(true ^ true);      // same sides -> false\nint n = 3;\nn += 1;\nSystem.out.println(n);                // 4",
+    "quick_check": {
+      "q": "What is 15 % 4?",
+      "a": "3 (15 = 4 × 3 + 3)."
+    },
+    "id": {
+      "chapter": "⚡ Rangkuman kilat (Mock Guru)",
+      "title": "Operator: %, perbandingan, ^, +=",
+      "body": "[ADDED] % itu sisa bagi: 37 % 6 = 1, apa pun % 1 = 0. == buat bandingin, = buat ngisi. ^ (XOR) true cuma kalau dua sisinya BEDA. n += 1 sama aja n = n + 1.",
+      "quick_check": {
+        "q": "15 % 4 berapa?",
+        "a": "3 (15 = 4 × 3 + 3)."
+      }
+    }
+  },
+  {
+    "chapter": "⚡ Quick summary (Mock Guru)",
+    "title": "char is a number",
+    "tag": "REMEMBER",
+    "practice": "I-4, I-25",
+    "body": "[ADDED] Every char has a Unicode number, and letters are consecutive: 'a' = 97, 'b' = 98 … 'd' = 100. char − char gives an int.",
+    "code": "System.out.println('z' - 'a');  // 25\nSystem.out.println((int) 'd');  // 100\nchar c = 'a';\nc++;\nSystem.out.println(c);          // b",
+    "quick_check": {
+      "q": "What is 'c' - 'a'?",
+      "a": "2 (99 − 97)."
+    },
+    "id": {
+      "chapter": "⚡ Rangkuman kilat (Mock Guru)",
+      "title": "char itu angka",
+      "body": "[ADDED] Tiap char punya nomor Unicode, dan hurufnya urut: 'a' = 97, 'b' = 98 … 'd' = 100. char − char hasilnya int.",
+      "quick_check": {
+        "q": "'c' - 'a' berapa?",
+        "a": "2 (99 − 97)."
+      }
+    }
+  },
+  {
+    "chapter": "⚡ Quick summary (Mock Guru)",
+    "title": "Strings: + from the left, substring, == vs equals",
+    "tag": "REMEMBER",
+    "practice": "I-5, I-26, I-27, I-33, II-3, II-4",
+    "body": "[ADDED] + works left to right: once a String is on the left, numbers are glued as text. substring(b, e) takes b up to e − 1. Same literals share one object (==), new String(...) is always a new object: compare text with equals.",
+    "code": "System.out.println(\"Java\" + 1 + 2 + 3);              // Java123\nSystem.out.println(\"Come\" + 7 + (5 + 6));            // Come711\nSystem.out.println(\"Study in SCUT\".substring(1, 3));  // tu\nString a = \"Hi\", b = \"Hi\";\nString c = new String(\"Hi\");\nSystem.out.println(a == b);       // true: the same literal object\nSystem.out.println(a == c);       // false: new makes another object\nSystem.out.println(a.equals(c));  // true: same text",
+    "quick_check": {
+      "q": "What is 1 + 2 + \"Java\"?",
+      "a": "\"3Java\" – left to right, 1 + 2 = 3 is done while both are still numbers."
+    },
+    "id": {
+      "chapter": "⚡ Rangkuman kilat (Mock Guru)",
+      "title": "String: + dari kiri, substring, == vs equals",
+      "body": "[ADDED] + jalan dari kiri ke kanan: begitu kiri udah String, angka cuma ditempel jadi teks. substring(b, e) ambil b sampai e − 1. Literal yang sama nunjuk ke satu objek (==), new String(...) selalu objek baru: bandingin teks pakai equals.",
+      "quick_check": {
+        "q": "1 + 2 + \"Java\" hasilnya?",
+        "a": "\"3Java\" – dari kiri, 1 + 2 = 3 dihitung duluan pas dua-duanya masih angka."
+      }
+    }
+  },
+  {
+    "chapter": "⚡ Quick summary (Mock Guru)",
+    "title": "x++ and ++x",
+    "tag": "REMEMBER",
+    "practice": "III-2, III-5",
+    "body": "[ADDED] ++x adds 1 first, then gives the NEW value. x++ gives the OLD value, then adds 1 right away, so an x later in the same line is already bigger.",
+    "code": "int x = 1;\nint y = x++ + x;   // 1 + 2\nSystem.out.println(\"y = \" + y + \", x = \" + x);\nint j = 0;\nint i = ++j + j * 5;   // 1 + 1 * 5\nSystem.out.println(\"i = \" + i + \", j = \" + j);",
+    "quick_check": {
+      "q": "int a = 5; int b = a++ * 2; what are a and b?",
+      "a": "b = 10 (old value 5 × 2), a = 6."
+    },
+    "id": {
+      "chapter": "⚡ Rangkuman kilat (Mock Guru)",
+      "title": "x++ dan ++x",
+      "body": "[ADDED] ++x nambah 1 dulu, baru ngasih nilai BARU. x++ ngasih nilai LAMA, terus langsung nambah 1, jadi x berikutnya di baris yang sama udah lebih gede.",
+      "quick_check": {
+        "q": "int a = 5; int b = a++ * 2; a sama b berapa?",
+        "a": "b = 10 (nilai lama 5 × 2), a = 6."
+      }
+    }
+  },
+  {
+    "chapter": "⚡ Quick summary (Mock Guru)",
+    "title": "if, else if, ? :",
+    "tag": "REMEMBER",
+    "practice": "I-14, I-19, I-24, II-2",
+    "body": "[ADDED] In an if – else if chain only the FIRST true branch runs; the rest is skipped. An if runs at most once (it is not a loop). cond ? a : b gives a when cond is true, else b.",
+    "code": "int income = 301;\nif (income > 100) {\n  System.out.println(\">100\");\n} else if (income > 200) {   // never reached\n  System.out.println(\">200\");\n}\nint h = (0 > 0) ? 20 : -20;\nSystem.out.println(h);   // -20",
+    "quick_check": {
+      "q": "With income = 150, what does the code print?",
+      "a": ">100"
+    },
+    "id": {
+      "chapter": "⚡ Rangkuman kilat (Mock Guru)",
+      "title": "if, else if, ? :",
+      "body": "[ADDED] Di rantai if – else if, cuma cabang PERTAMA yang true yang jalan; sisanya di-skip. if jalan maksimal sekali (bukan loop). cond ? a : b ngasih a kalau cond true, kalau gak b.",
+      "quick_check": {
+        "q": "Kalau income = 150, yang ke-print apa?",
+        "a": ">100"
+      }
+    }
+  },
+  {
+    "chapter": "⚡ Quick summary (Mock Guru)",
+    "title": "switch without break falls through",
+    "tag": "REMEMBER",
+    "practice": "I-8, I-36",
+    "body": "[ADDED] switch jumps to the matching case and then runs EVERY case below it until a break (or the end). Forget the break and the later cases run too.",
+    "code": "int y = 0;\nswitch (4) {\n  case 3:  y = 1;\n  case 4:  y = 2;    // starts here...\n  default: y += 1;   // ...and falls into default\n}\nSystem.out.println(y);   // 3\nint z = 0;\nswitch (4) {\n  case 3:  z = 1; break;\n  case 4:  z = 2; break;   // stops here\n  default: z += 1;\n}\nSystem.out.println(z);   // 2",
+    "quick_check": {
+      "q": "Same first switch, but switch (3): what is y?",
+      "a": "3 – y = 1, falls to y = 2, falls to y += 1."
+    },
+    "id": {
+      "chapter": "⚡ Rangkuman kilat (Mock Guru)",
+      "title": "switch tanpa break jatuh terus",
+      "body": "[ADDED] switch lompat ke case yang cocok, terus jalanin SEMUA case di bawahnya sampai ketemu break (atau habis). Lupa break, case di bawahnya ikut jalan.",
+      "quick_check": {
+        "q": "switch pertama yang sama, tapi switch (3): y berapa?",
+        "a": "3 – y = 1, jatuh ke y = 2, jatuh ke y += 1."
+      }
+    }
+  },
+  {
+    "chapter": "⚡ Quick summary (Mock Guru)",
+    "title": "Loops: how many times?",
+    "tag": "REMEMBER",
+    "practice": "I-3, I-28, III-7",
+    "body": "[ADDED] for (c = start; c < end; c++) runs end − start times; <= runs one more. do-while runs the body FIRST, so at least once.",
+    "code": "int n = 0;\nfor (int c = 0; c < 5; c++) n++;\nSystem.out.println(n);   // 5\nn = 0;\nfor (int c = 1; c <= 5; c++) n++;\nSystem.out.println(n);   // 5\nint k = 10;\ndo {\n  k++;                   // runs once even though 10 < 5 is false\n} while (k < 5);\nSystem.out.println(k);   // 11",
+    "quick_check": {
+      "q": "for (int c = 0; c <= 5; c++) runs how many times?",
+      "a": "6 (c = 0 … 5)."
+    },
+    "id": {
+      "chapter": "⚡ Rangkuman kilat (Mock Guru)",
+      "title": "Loop: jalan berapa kali?",
+      "body": "[ADDED] for (c = start; c < end; c++) jalan end − start kali; pakai <= jadi lebih satu. do-while jalanin badannya DULU, jadi minimal sekali.",
+      "quick_check": {
+        "q": "for (int c = 0; c <= 5; c++) jalan berapa kali?",
+        "a": "6 (c = 0 … 5)."
+      }
+    }
+  },
+  {
+    "chapter": "⚡ Quick summary (Mock Guru)",
+    "title": "Arrays: length, last index, 2D",
+    "tag": "REMEMBER",
+    "practice": "I-6, I-30, III-1, III-4",
+    "body": "[ADDED] length counts the elements; indexes go 0 … length − 1. In a 2D array m[row][col]: m.length is the number of rows, m[0].length the columns.",
+    "code": "double[] list = {2, 3, 4, 5, 6};\nSystem.out.println(list.length);       // 5\nSystem.out.println(list.length - 1);   // 4 = last index\nint[][] m = {{1, 2, 3}, {4, 5, 6}};\nSystem.out.println(m[1][0]);           // 4\nSystem.out.println(m.length + \" rows, \" + m[0].length + \" cols\");",
+    "quick_check": {
+      "q": "In matrix[i][1], which column is that?",
+      "a": "The SECOND column (index 1)."
+    },
+    "id": {
+      "chapter": "⚡ Rangkuman kilat (Mock Guru)",
+      "title": "Array: length, index terakhir, 2D",
+      "body": "[ADDED] length ngitung jumlah elemen; index-nya 0 … length − 1. Di array 2D m[baris][kolom]: m.length itu jumlah baris, m[0].length jumlah kolom.",
+      "quick_check": {
+        "q": "matrix[i][1] itu kolom yang mana?",
+        "a": "Kolom KEDUA (index 1)."
+      }
+    }
+  },
+  {
+    "chapter": "⚡ Quick summary (Mock Guru)",
+    "title": "Pass by value",
+    "tag": "REMEMBER",
+    "practice": "I-29, III-6",
+    "body": "[ADDED] Java always passes a COPY. For a primitive (int) the method changes only its copy. For an object or array the copy is a reference to the SAME object, so changes inside it stay.",
+    "code": "int k = 2;\nint[] arr = {2};\nchange(k, arr);\nSystem.out.println(k + \" \" + arr[0]);   // 2 99",
+    "quick_check": {
+      "q": "After nPrint(\"A\", k) with k = 2, what is k?",
+      "a": "Still 2 – the method only counted down its own copy."
+    },
+    "id": {
+      "chapter": "⚡ Rangkuman kilat (Mock Guru)",
+      "title": "Pass by value",
+      "body": "[ADDED] Java selalu ngirim SALINAN. Buat primitive (int), method cuma ngubah salinannya. Buat objek atau array, salinannya nunjuk ke objek yang SAMA, jadi perubahan isinya kebawa.",
+      "quick_check": {
+        "q": "Abis nPrint(\"A\", k) dengan k = 2, k jadi berapa?",
+        "a": "Tetap 2 – method-nya cuma ngurangin salinannya sendiri."
+      }
+    }
+  },
+  {
+    "chapter": "⚡ Quick summary (Mock Guru)",
+    "title": "static vs instance",
+    "tag": "REMEMBER",
+    "practice": "I-31, I-32, III-8",
+    "body": "[ADDED] An instance field belongs to each object (every new one starts fresh). A static field is ONE variable shared by all objects. main is static, so it can call other methods directly only if they are static too.",
+    "code": "Foo f1 = new Foo(), f2 = new Foo(), f3 = new Foo();\nSystem.out.println(\"f3.i = \" + f3.i + \", s = \" + Foo.s);",
+    "quick_check": {
+      "q": "After a 4th new Foo(), what are its i and s?",
+      "a": "i = 1, s = 4."
+    },
+    "id": {
+      "chapter": "⚡ Rangkuman kilat (Mock Guru)",
+      "title": "static vs instance",
+      "body": "[ADDED] Field instance punya masing-masing objek (tiap new mulai dari awal). Field static itu SATU variabel yang dipakai bareng semua objek. main itu static, jadi cuma bisa langsung manggil method yang static juga.",
+      "quick_check": {
+        "q": "Abis new Foo() yang ke-4, i sama s-nya berapa?",
+        "a": "i = 1, s = 4."
+      }
+    }
+  },
+  {
+    "chapter": "⚡ Quick summary (Mock Guru)",
+    "title": "Constructors: super() runs first",
+    "tag": "REMEMBER",
+    "practice": "I-7, I-9, I-13, I-34, I-35",
+    "body": "[ADDED] Every constructor first calls super() (Java adds it if you don't), so the parent's constructor runs BEFORE the child's body. this(...) calls another constructor of the same class.",
+    "code": "new B();",
+    "quick_check": {
+      "q": "What does Java put as the first line of a constructor that calls neither this(...) nor super(...)?",
+      "a": "super(); – that is why A's constructor runs first."
+    },
+    "id": {
+      "chapter": "⚡ Rangkuman kilat (Mock Guru)",
+      "title": "Constructor: super() jalan duluan",
+      "body": "[ADDED] Tiap constructor manggil super() dulu (Java nambahin sendiri kalau lu gak nulis), jadi constructor parent jalan SEBELUM badan constructor anaknya. this(...) manggil constructor lain di class yang sama.",
+      "quick_check": {
+        "q": "Java nambahin apa di baris pertama constructor yang gak manggil this(...) atau super(...)?",
+        "a": "super(); – makanya constructor A jalan duluan."
+      }
+    }
+  },
+  {
+    "chapter": "⚡ Quick summary (Mock Guru)",
+    "title": "Overriding and instanceof",
+    "tag": "REMEMBER",
+    "practice": "I-10, I-11, I-12, I-35",
+    "body": "[ADDED] A call runs the version of the ACTUAL object (dynamic binding), even from a method written in the parent. x instanceof T is true if the object is a T or a subclass (or implements T).",
+    "code": "Person p = new Student();\np.show();                                         // Student\nSystem.out.println(p instanceof Person);          // true\nSystem.out.println(new Person() instanceof Student);   // false",
+    "quick_check": {
+      "q": "Person p = new Student(); p.show() prints?",
+      "a": "Student – the object is a Student."
+    },
+    "id": {
+      "chapter": "⚡ Rangkuman kilat (Mock Guru)",
+      "title": "Overriding dan instanceof",
+      "body": "[ADDED] Pemanggilan method jalanin versi dari objek ASLINYA (dynamic binding), walaupun dipanggil dari method punya parent. x instanceof T true kalau objeknya T atau turunannya (atau implement T).",
+      "quick_check": {
+        "q": "Person p = new Student(); p.show() nge-print apa?",
+        "a": "Student – objeknya Student."
+      }
+    }
+  },
+  {
+    "chapter": "⚡ Quick summary (Mock Guru)",
+    "title": "Modifiers, abstract, interface",
+    "tag": "REMEMBER",
+    "practice": "I-37, I-38, I-39, II-6, II-7, II-8, II-9",
+    "body": "[ADDED] private: only the class itself. No modifier (default): same package. protected: same package + subclasses anywhere. public: everyone. An abstract class can't be created with new, but can be extended. An interface method has no body: void print();",
+    "quick_check": {
+      "q": "class B extends A: can B use A's private field i?",
+      "a": "No – private is only for A itself (\"i has private access in A\")."
+    },
+    "id": {
+      "chapter": "⚡ Rangkuman kilat (Mock Guru)",
+      "title": "Modifier, abstract, interface",
+      "body": "[ADDED] private: cuma class itu sendiri. Tanpa modifier (default): satu package. protected: satu package + subclass di mana aja. public: semua. Class abstract gak bisa di-new, tapi bisa di-extend. Method di interface gak punya badan: void print();",
+      "quick_check": {
+        "q": "class B extends A: B bisa pakai field private i punya A?",
+        "a": "Gak bisa – private cuma buat A sendiri (\"i has private access in A\")."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-1 · Logical operators: ^ (XOR)",
+    "tag": "REMEMBER",
+    "body": "Assume x = 4 and y = 5, which of the following is true?\na) x != 5 ^ y != 4\nb) !(x == 4) ^ y != 5\nc) x != 4 ^ y == 5\nd) x == 5 ^ y == 4",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "c) x != 4 ^ y == 5\n\n^ is exclusive OR: the result is true only when the two sides are DIFFERENT (one true, one false). With x = 4, y = 5: c) x != 4 is false, y == 5 is true → false ^ true = true."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-1 · Logical operators: ^ (XOR)",
+      "body": "Assume x = 4 and y = 5, which of the following is true?\na) x != 5 ^ y != 4\nb) !(x == 4) ^ y != 5\nc) x != 4 ^ y == 5\nd) x == 5 ^ y == 4",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "c) x != 4 ^ y == 5\n\n^ itu exclusive OR (XOR): true cuma kalau dua sisinya BEDA (satu true, satu false). x = 4, y = 5: di c) x != 4 itu false, y == 5 itu true → false ^ true = true."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-2 · javac and java commands",
+    "tag": "REMEMBER",
+    "body": "The JDK command to compile a class in the file Test.java is\na) JAVAC Test.java\nb) javac Test.java\nc) java Test\nd) javac Test\ne) Test.java",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "b) javac Test.java\n\njavac (lowercase) is the compiler and it needs the full file name WITH .java: javac Test.java. It produces Test.class."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-2 · javac and java commands",
+      "body": "The JDK command to compile a class in the file Test.java is\na) JAVAC Test.java\nb) javac Test.java\nc) java Test\nd) javac Test\ne) Test.java",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "b) javac Test.java\n\njavac (huruf kecil) itu kompilernya, dan dia butuh nama file lengkap PAKE .java: javac Test.java. Keluarnya Test.class."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-3 · for loop: how many times",
+    "tag": "REMEMBER",
+    "body": "Which of the following loops prints \"Welcome to Scut\" 5 times?\na) A\nb) B\nc) C\nd) D",
+    "code": "A:\nfor (int count = 1; count <= 5; count++) {\n  System.out.println(\"Welcome to Scut\");\n}\n\nB:\nfor (int count = 1; count < 5; count++) {\n  System.out.println(\"Welcome to Scut\");\n}\n\nC:\nfor (int count = 0; count < 5; count++) {\n  System.out.println(\"Welcome to Scut\");\n}\n\nD:\nfor (int count = 0; count <= 5; count++) {\n  System.out.println(\"Welcome to Scut\");\n}",
+    "explain": "[NOTE] The question says \"single answer\", but A AND C both print 5 times (checked in Java: A = 5, B = 4, C = 5, D = 6). Here both A and C count as correct. On the real exam, the teacher most likely expects C (or the option list there is different).",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "a) A  or  c) C  (both count)\n\nCount the values of count: A goes 1,2,3,4,5 (5 times) and C goes 0,1,2,3,4 (5 times). Quick rule: start; count < end runs end − start times, and <= adds one more."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-3 · for loop: how many times",
+      "body": "Which of the following loops prints \"Welcome to Scut\" 5 times?\na) A\nb) B\nc) C\nd) D",
+      "explain": "[NOTE] Soalnya bilang \"single answer\", padahal A SAMA C dua-duanya nyetak 5 kali (udah dicek di Java: A = 5, B = 4, C = 5, D = 6). Di sini A atau C sama-sama diitung bener. Di ujian asli kemungkinan guru maunya C (atau pilihannya di sana beda).",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "a) A  or  c) C  (dua-duanya bener)\n\nItung aja nilai count-nya: A jalan 1,2,3,4,5 (5 kali), C jalan 0,1,2,3,4 (5 kali). Rumus cepet: mulai; count < akhir → jalan akhir − mulai kali, kalau pake <= tambah sekali lagi."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-4 · char and Unicode",
+    "tag": "REMEMBER",
+    "body": "The Unicode of 'a' is 97. What is the Unicode for 'd'?\na) 98\nb) 97\nc) 100\nd) 99",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "c) 100\n\nLetters are consecutive: 'a' = 97, 'b' = 98, 'c' = 99, 'd' = 100."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-4 · char and Unicode",
+      "body": "The Unicode of 'a' is 97. What is the Unicode for 'd'?\na) 98\nb) 97\nc) 100\nd) 99",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "c) 100\n\nHurufnya urut: 'a' = 97, 'b' = 98, 'c' = 99, 'd' = 100. Tinggal lanjutin aja."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-5 · substring(begin, end)",
+    "tag": "REMEMBER",
+    "body": "What is the return value of \"Study in SCUT\".substring(1, 3)?\na) \"tud\"\nb) \"St\"\nc) \"Stu\"\nd) \"tu\"",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "d) \"tu\"\n\nIndexes start at 0: S=0, t=1, u=2, d=3. substring(1, 3) takes index 1 up to but NOT including 3 → \"tu\" (length 3 − 1 = 2)."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-5 · substring(begin, end)",
+      "body": "What is the return value of \"Study in SCUT\".substring(1, 3)?\na) \"tud\"\nb) \"St\"\nc) \"Stu\"\nd) \"tu\"",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "d) \"tu\"\n\nIndeks mulai dari 0: S=0, t=1, u=2, d=3. substring(1, 3) ambil indeks 1 sampe SEBELUM 3 → \"tu\" (panjangnya 3 − 1 = 2)."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-6 · array length",
+    "tag": "REMEMBER",
+    "body": "If you declare an array double[] list = {3.4, 2.0, 3.5, 5.5}, the length of list is ________.\na) 5\nb) 1\nc) 3\nd) 4\ne) undefined",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "d) 4\n\nCount the values in the braces: 4 values → list.length is 4 (indexes 0 … 3)."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-6 · array length",
+      "body": "If you declare an array double[] list = {3.4, 2.0, 3.5, 5.5}, the length of list is ________.\na) 5\nb) 1\nc) 3\nd) 4\ne) undefined",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "d) 4\n\nItung isi kurung kurawalnya: ada 4 nilai → list.length = 4 (indeksnya 0 … 3)."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-7 · constructor chaining",
+    "tag": "REMEMBER",
+    "body": "What is the output of running class C?\na) \"The default constructor of A is invoked\"\nb) \"The default constructor of A is invoked\" followded by \"The default constructor of B is invoked\"\nc) \"The default constructor of B is invoked\"\nd) \"The default constructor of B is invoked\" followed by \"The default constructor of A is invoked\"",
+    "code": "class A {\n  public A() {\n    System.out.println(\n      \"The default constructor of A is invoked\");\n  }\n}\n\nclass B extends A {\n  public B() {\n    System.out.println(\n      \"The default constructor of B is invoked\");\n  }\n}\n\npublic class C  {\n  public static void main(String[] args) {\n    B b = new B();\n  }\n}",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "b) \"The default constructor of A is invoked\" followded by \"The default constructor of B is invoked\"\n\nEvery constructor first calls super() (Java adds it automatically). So new B() runs A's constructor FIRST, then the body of B's constructor: A, then B."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-7 · constructor chaining",
+      "body": "What is the output of running class C?\na) \"The default constructor of A is invoked\"\nb) \"The default constructor of A is invoked\" followded by \"The default constructor of B is invoked\"\nc) \"The default constructor of B is invoked\"\nd) \"The default constructor of B is invoked\" followed by \"The default constructor of A is invoked\"",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "b) \"The default constructor of A is invoked\" followded by \"The default constructor of B is invoked\"\n\nTiap constructor pasti manggil super() duluan (Java nambahin sendiri, otomatis). Jadi new B() jalanin constructor A DULU, baru isi constructor B: A, terus B."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-8 · switch without break (fall-through)",
+    "tag": "REMEMBER",
+    "body": "What is h3 after the following switch statement is executed?\na) 4\nb) 3\nc) 2\nd) 1\ne) 0",
+    "code": "int h1 = 3; int h3 = 4;\nswitch (h1 + 3) {\n  case 6:  h3 = 0;\n  case 7:  h3 = 1;\n  default: h3 += 1;\n}",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "c) 2\n\nh1 + 3 = 6 → jump to case 6. There is NO break, so execution falls through ALL the following cases: h3 = 0 → h3 = 1 → h3 += 1 → h3 = 2."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-8 · switch without break (fall-through)",
+      "body": "What is h3 after the following switch statement is executed?\na) 4\nb) 3\nc) 2\nd) 1\ne) 0",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "c) 2\n\nh1 + 3 = 6 → loncat ke case 6. NGGAK ada break, jadi dia terus jatuh ke SEMUA case di bawahnya: h3 = 0 → h3 = 1 → h3 += 1 → h3 = 2."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-9 · this keyword",
+    "tag": "REMEMBER",
+    "body": "Which of the following can be placed in the blank line in the following code?\na) super\nb) This\nc) new \nd) Hello",
+    "code": "public class Hello {\n  private int id;\n  \n  public void m1() {\n    _____.id = 45;\n  }\n}",
+    "explain": "[NOTE] Option b is written \"This\" with a capital T. Java is case-sensitive, so This.id does NOT compile (checked in Java: \"cannot find symbol\"). The intended answer is clearly this (lowercase). Strictly, none of the four compiles.",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "b) This\n\nthis is a reference to the current object. Inside an instance method, this.id means \"the id field of THIS object\"."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-9 · this keyword",
+      "body": "Which of the following can be placed in the blank line in the following code?\na) super\nb) This\nc) new \nd) Hello",
+      "explain": "[NOTE] Pilihan b ditulis \"This\" pake T gede. Java itu case-sensitive, jadi This.id NGGAK bisa dikompilasi (udah dicek di Java: \"cannot find symbol\"). Maksudnya jelas this (huruf kecil). Kalau mau saklek, empat-empatnya nggak ada yang bisa dikompilasi.",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "b) This\n\nthis itu nunjuk ke objek yang lagi dipake sekarang. Di dalam method instance, this.id artinya \"field id punya objek INI\"."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-10 · instanceof and the class hierarchy",
+    "tag": "REMEMBER",
+    "body": "Given the following code:\na) h4 instanceof H2\nb) h1 instanceof H1\nc) h2 instanceof H1\nd) h3 instanceof H1",
+    "code": "class H1 {}\nclass H2 extends H1 { }\nclass H3 extends H2 { }\nclass H4 extends H1 {}\n\nH1 h1 = new H1();\nH2 h2 = new H2();\nH3 h3 = new H3();\nH4 h4 = new H4();\n\nWhich of the following expressions evaluates to false?",
+    "explain": "[NOTE] Strictly, h4 instanceof H2 does not even compile (Java: \"incompatible types: H4 cannot be converted to H2\"), because H4 and H2 are sibling classes. The intended answer is still a: H4 is not an H2.",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "a) h4 instanceof H2\n\nx instanceof T asks: \"is the object a T or a subclass of T?\" H4 extends H1, not H2 – they are siblings, so a) is false. All the others are true, because everything is an H1."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-10 · instanceof and the class hierarchy",
+      "body": "Given the following code:\na) h4 instanceof H2\nb) h1 instanceof H1\nc) h2 instanceof H1\nd) h3 instanceof H1",
+      "explain": "[NOTE] Kalau mau saklek, h4 instanceof H2 malah nggak bisa dikompilasi (Java: \"incompatible types: H4 cannot be converted to H2\"), soalnya H4 sama H2 itu class sodaraan. Jawaban yang dimaksud tetep a: H4 bukan H2.",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "a) h4 instanceof H2\n\nx instanceof T itu nanya: \"objeknya T atau subclass dari T bukan?\" H4 turunan H1, bukan H2 – mereka sodaraan, jadi a) false. Pilihan lain true semua, soalnya semuanya H1."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-11 · dynamic binding (overriding)",
+    "tag": "REMEMBER",
+    "body": "What is the output of the following code?\na) Student Student\nb) Person Student\nc) Person Person\nd) Student Person",
+    "code": "public class Scut {\n  public static void main(String[] args) {\n    new Person().printPerson();\n    new Student().printPerson();\n  }\n}\n\nclass Student extends Person {\n  @Override\n  public String getInfo() {\n    return \"Student\";\n  }\n}\n\nclass Person {\n  public String getInfo() {\n    return \"Person\";\n  }\n  \n  public void printPerson() {\n    System.out.println(getInfo());\n  }\n}",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "b) Person Student\n\nprintPerson() calls getInfo() on the CURRENT object. For a Person object that is Person.getInfo() → \"Person\". For a Student object, the JVM uses Student's overriding version → \"Student\". (Each is printed on its own line.)"
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-11 · dynamic binding (overriding)",
+      "body": "What is the output of the following code?\na) Student Student\nb) Person Student\nc) Person Person\nd) Student Person",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "b) Person Student\n\nprintPerson() manggil getInfo() punya objek yang LAGI DIPAKE. Buat objek Person ya Person.getInfo() → \"Person\". Buat objek Student, JVM pake versi override punya Student → \"Student\". (Masing-masing dicetak di barisnya sendiri.)"
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-12 · instanceof with interfaces",
+    "tag": "REMEMBER",
+    "body": "Show the output of running the class Test in the following code lines:\na) b is an instance of A followed by b is an instance of C.\nb) b is an instance of A.\nc) b is an instance of C.\nd) Nothing.",
+    "code": "interface A {\n}\n\nclass C {  \n}\n\nclass B extends D implements A {\n}\n\npublic class Test {\n  public static void main(String[] args) {\n    B b = new B();\n    if (b instanceof A)\n      System.out.println(\"b is an instance of A\");\n    if (b instanceof C)\n      System.out.println(\"b is an instance of C\");\n  }\n}\n\nclass D extends C {  \n}",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "a) b is an instance of A followed by b is an instance of C.\n\nB implements A → b is an A. B extends D and D extends C → b is also a C. Both ifs are true, so both lines are printed. (The order of the class declarations in the file does not matter.)"
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-12 · instanceof with interfaces",
+      "body": "Show the output of running the class Test in the following code lines:\na) b is an instance of A followed by b is an instance of C.\nb) b is an instance of A.\nc) b is an instance of C.\nd) Nothing.",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "a) b is an instance of A followed by b is an instance of C.\n\nB implements A → b itu A. B turunan D, D turunan C → b juga C. Dua-duanya if true, jadi keluar dua baris. (Urutan class di file nggak ngaruh.)"
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-13 · what a subclass inherits",
+    "tag": "REMEMBER",
+    "body": "Given the code class Dog extends Animal {}, which of the following descriptions is true?\na) Dog class does not need to define its own constructor at all\nb) Dog can only access all private members of Animal directly\nc) Dog automatically inherits all non-private members of Animal\nd) Dog objects cannot be assigned to a variable of type Animal",
+    "explain": "[NOTE] Option a is also partly true: class Dog extends Animal {} compiles without a constructor IF Animal has a no-arg constructor (Java adds a default one). It fails if Animal only has e.g. Animal(int). Because it is not always true, the intended answer is c.",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "c) Dog automatically inherits all non-private members of Animal\n\nA subclass inherits all public, protected (and same-package default) members. private members exist inside the object but cannot be accessed directly by Dog."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-13 · what a subclass inherits",
+      "body": "Given the code class Dog extends Animal {}, which of the following descriptions is true?\na) Dog class does not need to define its own constructor at all\nb) Dog can only access all private members of Animal directly\nc) Dog automatically inherits all non-private members of Animal\nd) Dog objects cannot be assigned to a variable of type Animal",
+      "explain": "[NOTE] Pilihan a sebenernya setengah bener: class Dog extends Animal {} bisa dikompilasi tanpa constructor ASAL Animal punya constructor tanpa argumen (Java nambahin constructor default). Gagal kalau Animal cuma punya, misalnya, Animal(int). Karena nggak selalu bener, jawaban yang dimaksud c.",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "c) Dog automatically inherits all non-private members of Animal\n\nSubclass dapet warisan semua member public, protected (plus default kalau satu package). Member private tetep ada di objeknya, tapi Dog nggak bisa akses langsung."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-14 · if – else if order",
+    "tag": "REMEMBER",
+    "body": "Suppose income is 301, what is the output of the following code?\na) Income is greater than 100 followed by Income is greater than 200\nb) Income is greater than 200\nc) Income is greater than 200 followed by Income is greater than 100\nd) Income is greater than 100 ",
+    "code": "if (income > 100) {\n  System.out.println(\"Income is greater than 100\");\n}\nelse if (income > 200) {\n  System.out.println(\"Income is greater than 200\");\n}",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "d) Income is greater than 100\n\n301 > 100 is true → the first block runs, and the whole else-if chain is SKIPPED. Only one branch of an if – else if chain can ever run."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-14 · if – else if order",
+      "body": "Suppose income is 301, what is the output of the following code?\na) Income is greater than 100 followed by Income is greater than 200\nb) Income is greater than 200\nc) Income is greater than 200 followed by Income is greater than 100\nd) Income is greater than 100 ",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "d) Income is greater than 100\n\n301 > 100 true → blok pertama jalan, sisa rantai else-if DILEWATIN semua. Di rantai if – else if, cuma satu cabang yang bisa jalan."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-15 · javac and java commands",
+    "tag": "REMEMBER",
+    "body": "Which JDK command is correct to run a Java application in HelloScut.class?\na) javac HelloScut\nb) JAVAC HelloScut\nc) java HelloScut\nd) java HelloScut.class\ne) javac HelloScut.java",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "c) java HelloScut\n\nTo RUN you use java + the class name WITHOUT the .class extension: java HelloScut."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-15 · javac and java commands",
+      "body": "Which JDK command is correct to run a Java application in HelloScut.class?\na) javac HelloScut\nb) JAVAC HelloScut\nc) java HelloScut\nd) java HelloScut.class\ne) javac HelloScut.java",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "c) java HelloScut\n\nBuat NGE-RUN pake java + nama class TANPA .class: java HelloScut."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-16 · remainder operator %",
+    "tag": "REMEMBER",
+    "body": "Which of the following expression results in a value 1?\na) 15 % 4\nb) 37 % 6\nc) 25 % 5\nd) 2 % 1",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "b) 37 % 6\n\n% gives the remainder of a division. 37 = 6 × 6 + 1 → 37 % 6 = 1."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-16 · remainder operator %",
+      "body": "Which of the following expression results in a value 1?\na) 15 % 4\nb) 37 % 6\nc) 25 % 5\nd) 2 % 1",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "b) 37 % 6\n\n% itu ngasih sisa bagi. 37 = 6 × 6 + 1 → 37 % 6 = 1."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-17 · comparison operators",
+    "tag": "REMEMBER",
+    "body": "The equal comparison operator in Java is __________.\na) ^=\nb) !=\nc) <>\nd) == ",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "d) ==\n\n== compares (equal to). A single = assigns a value."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-17 · comparison operators",
+      "body": "The equal comparison operator in Java is __________.\na) ^=\nb) !=\nc) <>\nd) == ",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "d) ==\n\n== buat ngebandingin (sama dengan). = satu doang buat ngisi nilai."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-18 · comparison operators",
+    "tag": "REMEMBER",
+    "body": "The \"less than or equal to\" comparison operator in Java is __________.\na) <=\nb) =<\nc) <<\nd) !=\ne) <",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "a) <=\n\n<= – the < sign comes first, then =."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-18 · comparison operators",
+      "body": "The \"less than or equal to\" comparison operator in Java is __________.\na) <=\nb) =<\nc) <<\nd) !=\ne) <",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "a) <=\n\n<= – tanda < duluan, baru =. Jangan kebalik ya."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-19 · if statement",
+    "tag": "REMEMBER",
+    "body": "What is the output of the following code?\na) x is 1\nb) x is 2\nc) x is 0\nd) x is 3",
+    "code": "int x = 0;\nif (x < 5) {\n  x = x + 1;\n}\nSystem.out.println(\"x is \" + x);",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "a) x is 1\n\n0 < 5 is true, so x = 0 + 1 = 1. An if runs at most ONCE – it is not a loop."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-19 · if statement",
+      "body": "What is the output of the following code?\na) x is 1\nb) x is 2\nc) x is 0\nd) x is 3",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "a) x is 1\n\n0 < 5 true, jadi x = 0 + 1 = 1. if itu maksimal jalan SEKALI – if bukan loop."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-20 · remainder operator %",
+    "tag": "REMEMBER",
+    "body": "25 % 1 is _____\na) 2\nb) 3\nc) 4\nd) 1\ne) 0",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "e) 0\n\nEvery integer divided by 1 leaves no remainder: 25 % 1 = 0."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-20 · remainder operator %",
+      "body": "25 % 1 is _____\na) 2\nb) 3\nc) 4\nd) 1\ne) 0",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "e) 0\n\nAngka bulat apa pun dibagi 1 nggak ada sisanya: 25 % 1 = 0."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-21 · comparison operators",
+    "tag": "REMEMBER",
+    "body": "Assume x = 6, which of the following is true?\na) x != 6\nb) x == 4\nc) x != 4\nd) !(x == 6)",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "c) x != 4\n\n6 is not 4, so x != 4 is true."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-21 · comparison operators",
+      "body": "Assume x = 6, which of the following is true?\na) x != 6\nb) x == 4\nc) x != 4\nd) !(x == 6)",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "c) x != 4\n\n6 bukan 4, jadi x != 4 true. Udah, gitu doang."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-22 · file name = public class name",
+    "tag": "REMEMBER",
+    "body": "Suppose you define a Java class as follows:\na) HelloScut .doc\nb) HelloScut .txt\nc) HelloScut .java\nd) HelloScut .class\ne) Any name with extension .java",
+    "code": "public class HelloScut {\n\n}\n\nIn order to compile this program, the source code should be stored in a file named",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "c) HelloScut .java\n\nA public class must be saved in a file with EXACTLY the same name + .java: HelloScut.java. (The spaces before the dot in the options are just how the document is typed.)"
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-22 · file name = public class name",
+      "body": "Suppose you define a Java class as follows:\na) HelloScut .doc\nb) HelloScut .txt\nc) HelloScut .java\nd) HelloScut .class\ne) Any name with extension .java",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "c) HelloScut .java\n\nClass public wajib disimpen di file yang namanya PERSIS sama + .java: HelloScut.java. (Spasi sebelum titik di pilihan cuma typo dari dokumennya.)"
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-23 · main method header",
+    "tag": "REMEMBER",
+    "body": "Which of the following is a valid main method header:\na) public static void main(String[] args)\nb) public static main(String[] args)\nc) public void main(String[] args)\nd) public static void main(string[] args)\ne) public static void Main(String[] args)",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "a) public static void main(String[] args)\n\nThe entry point must be exactly public static void main(String[] args)."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-23 · main method header",
+      "body": "Which of the following is a valid main method header:\na) public static void main(String[] args)\nb) public static main(String[] args)\nc) public void main(String[] args)\nd) public static void main(string[] args)\ne) public static void Main(String[] args)",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "a) public static void main(String[] args)\n\nPintu masuk program wajib persis public static void main(String[] args). Hafalin."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-24 · conditional operator ? :",
+    "tag": "REMEMBER",
+    "body": "What is h2 after the following statement is executed?\na) 20\nb) 0\nc) -20\nd) 30\ne) Illegal expression",
+    "code": "h1 = 0;\nh2 = (h1 > 0) ? 20 : -20;",
+    "explain": "[NOTE] h1 and h2 are never declared in the snippet. Assume int h1, h2; before it (checked in Java: then h2 = -20).",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "c) -20\n\ncondition ? a : b gives a if the condition is true, otherwise b. 0 > 0 is false → h2 = -20."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-24 · conditional operator ? :",
+      "body": "What is h2 after the following statement is executed?\na) 20\nb) 0\nc) -20\nd) 30\ne) Illegal expression",
+      "explain": "[NOTE] h1 sama h2 nggak pernah dideklarasiin di potongan kodenya. Anggep aja ada int h1, h2; di atasnya (udah dicek di Java: hasilnya h2 = -20).",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "c) -20\n\nkondisi ? a : b ngasih a kalau kondisinya true, kalau nggak ya b. 0 > 0 false → h2 = -20."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-25 · char arithmetic",
+    "tag": "REMEMBER",
+    "body": "What is the output of System.out.println('z' - 'a')?\na) 25\nb) 26\nc) a\nd) Z",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "a) 25\n\nchar minus char gives an int: 'z' (122) − 'a' (97) = 25."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-25 · char arithmetic",
+      "body": "What is the output of System.out.println('z' - 'a')?\na) 25\nb) 26\nc) a\nd) Z",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "a) 25\n\nchar dikurang char hasilnya int: 'z' (122) − 'a' (97) = 25."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-26 · substring(begin, end)",
+    "tag": "REMEMBER",
+    "body": "What is the return value of \"HelloScut\".substring(0, 5)?\na) \"Hello\"\nb) \"HelloSc\"\nc) \"elloS\"\nd) \"HelloS\"",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "a) \"Hello\"\n\nIndexes 0 to 4 (5 is excluded): H e l l o → \"Hello\"."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-26 · substring(begin, end)",
+      "body": "What is the return value of \"HelloScut\".substring(0, 5)?\na) \"Hello\"\nb) \"HelloSc\"\nc) \"elloS\"\nd) \"HelloS\"",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "a) \"Hello\"\n\nIndeks 0 sampe 4 (5 nggak ikut): H e l l o → \"Hello\"."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-27 · string concatenation",
+    "tag": "REMEMBER",
+    "body": "The expression \"Java\" + 1 + 2 + 3 evaluates to ________.\na) Java123\nb) Java6\nc) Java15\nd) Java33\ne) Illegal expression",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "a) Java123\n\n+ is evaluated LEFT to RIGHT. \"Java\" + 1 is already a String (\"Java1\"), and String + number glues the text: \"Java12\" → \"Java123\"."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-27 · string concatenation",
+      "body": "The expression \"Java\" + 1 + 2 + 3 evaluates to ________.\na) Java123\nb) Java6\nc) Java15\nd) Java33\ne) Illegal expression",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "a) Java123\n\n+ diitung dari KIRI ke KANAN. \"Java\" + 1 udah jadi String (\"Java1\"), dan String + angka ya cuma nempel teks: \"Java12\" → \"Java123\"."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-28 · do-while loop",
+    "tag": "REMEMBER",
+    "body": "How many times will the following code print \"Welcome to Java\"?\na) 4\nb) 3\nc) 2\nd) 1\ne) 0",
+    "code": "int count = 0;\ndo {\n  System.out.println(\"Welcome to Java\");\n  count++;\n} while (count < 4);",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "a) 4\n\nThe body runs for count = 0, 1, 2, 3. After the 4th print, count = 4 and 4 < 4 is false → stop. 4 times."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-28 · do-while loop",
+      "body": "How many times will the following code print \"Welcome to Java\"?\na) 4\nb) 3\nc) 2\nd) 1\ne) 0",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "a) 4\n\nIsi loop jalan buat count = 0, 1, 2, 3. Abis nyetak yang ke-4, count = 4 dan 4 < 4 false → stop. Total 4 kali."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-29 · pass by value",
+    "tag": "REMEMBER",
+    "body": "Given the following method\na) 0\nb) 1\nc) 2\nd) 3",
+    "code": "static void nPrint(String message, int n) {\n  while (n > 0) {\n    System.out.print(message);\n    n--;\n  }\n}\n\nWhat is k after invoking nPrint(\"A message\", k)?\n\nint k = 2;\nnPrint(\"A message\", k);",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "c) 2\n\nJava passes primitives BY VALUE: n is a COPY of k. n goes 2 → 1 → 0 inside the method, but k in the caller stays 2."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-29 · pass by value",
+      "body": "Given the following method\na) 0\nb) 1\nc) 2\nd) 3",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "c) 2\n\nJava ngirim tipe primitif BY VALUE: n itu cuma FOTOKOPI k. n berubah 2 → 1 → 0 di dalam method, tapi k di pemanggil tetep 2."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-30 · array indexes",
+    "tag": "REMEMBER",
+    "body": "If you declare an array double[] list = {2, 3, 4, 5, 6}, the highest index in array list is __________.\na) 6\nb) 5\nc) 4\nd) 3\ne) 2",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "c) 4\n\n5 elements → indexes 0, 1, 2, 3, 4. The highest index is length − 1 = 4."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-30 · array indexes",
+      "body": "If you declare an array double[] list = {2, 3, 4, 5, 6}, the highest index in array list is __________.\na) 6\nb) 5\nc) 4\nd) 3\ne) 2",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "c) 4\n\n5 elemen → indeks 0, 1, 2, 3, 4. Indeks paling gede = length − 1 = 4."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-31 · static vs instance methods",
+    "tag": "REMEMBER",
+    "body": "Suppose the xMethod() is invoked from a main method in a class as follows, xMethod() is _________ in the class.\na) an instance method\nb) a static method\nc) a static method or an instance method",
+    "code": "public static void main(String[] args) {\n  xMethod();\n}",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "b) a static method\n\nmain is static, so it has no object (no this). It can call another method directly only if that method is static too."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-31 · static vs instance methods",
+      "body": "Suppose the xMethod() is invoked from a main method in a class as follows, xMethod() is _________ in the class.\na) an instance method\nb) a static method\nc) a static method or an instance method",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "b) a static method\n\nmain itu static, jadi dia nggak punya objek (nggak ada this). main cuma bisa manggil method lain langsung kalau method itu juga static."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-32 · local variables",
+    "tag": "REMEMBER",
+    "body": "A variable defined inside a method is referred to as __________.\na) a local variable\nb) a global variable\nc) a method variable\nd) a block variable",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "a) a local variable\n\nA variable declared inside a method is a LOCAL variable: it exists only while the method runs."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-32 · local variables",
+      "body": "A variable defined inside a method is referred to as __________.\na) a local variable\nb) a global variable\nc) a method variable\nd) a block variable",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "a) a local variable\n\nVariabel yang dibikin di dalam method itu variabel LOKAL: cuma hidup selama method-nya jalan."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-33 · string concatenation",
+    "tag": "REMEMBER",
+    "body": "The expression \"Come\" + 7 + (5 + 6) evaluates to ________.\na) Come711\nb) Come718\nc) Come756\nd) Come18",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "a) Come711\n\nParentheses first: (5 + 6) = 11 (a number). Then left to right: \"Come\" + 7 = \"Come7\", and \"Come7\" + 11 = \"Come711\"."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-33 · string concatenation",
+      "body": "The expression \"Come\" + 7 + (5 + 6) evaluates to ________.\na) Come711\nb) Come718\nc) Come756\nd) Come18",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "a) Come711\n\nKurung duluan: (5 + 6) = 11 (angka). Terus kiri ke kanan: \"Come\" + 7 = \"Come7\", lalu \"Come7\" + 11 = \"Come711\"."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-34 · constructors",
+    "tag": "REMEMBER",
+    "body": "Which of the following is correct?\na) A constructor can not invoke another constructor.\nb) A constructor must return something.\nc) A class must have more than one constructor .\nd) A constructor can invoke another constructor.",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "d) A constructor can invoke another constructor.\n\nA constructor can call another constructor of the same class with this(...) or of the superclass with super(...) (as the first statement)."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-34 · constructors",
+      "body": "Which of the following is correct?\na) A constructor can not invoke another constructor.\nb) A constructor must return something.\nc) A class must have more than one constructor .\nd) A constructor can invoke another constructor.",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "d) A constructor can invoke another constructor.\n\nConstructor bisa manggil constructor lain di class yang sama pake this(...), atau constructor superclass pake super(...) (harus jadi baris pertama)."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-35 · constructor order and overriding",
+    "tag": "REMEMBER",
+    "body": "Analyze the following code:\na) The constructor of class A is called and it displays \"i from A is 7\".\nb) The constructor of class A is called and it displays \"i from A is 40\".\nc) The constructor of class A is called and it displays \"i from A is 60\".\nd) The constructor of class A is not called.",
+    "code": "public class HelloScut{\n  public static void main(String[] args) {\n    new B();\n  }\n}\n\nclass A {\n  int i = 7;\n  \n  public A() {\n    System.out.println(\"i from A is \" + i);\n  }\n  \n  public void setI(int i) {\n    this.i = 2 * i;\n  }\n}\n\nclass B extends A {\n  public B() {\n    setI(20);\n    // System.out.println(\"i from B is \" + i);    \n  }\n  \n  @Override\n  public void setI(int i) {\n    this.i = 3 * i;\n  }\n}",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "a) The constructor of class A is called and it displays \"i from A is 7\".\n\nnew B() first runs A() (implicit super()). At that moment i = 7, so A prints \"i from A is 7\". Only AFTER that does B's body call setI(20) – B's override sets i = 60, but nothing prints it (the line is a comment)."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-35 · constructor order and overriding",
+      "body": "Analyze the following code:\na) The constructor of class A is called and it displays \"i from A is 7\".\nb) The constructor of class A is called and it displays \"i from A is 40\".\nc) The constructor of class A is called and it displays \"i from A is 60\".\nd) The constructor of class A is not called.",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "a) The constructor of class A is called and it displays \"i from A is 7\".\n\nnew B() jalanin A() duluan (super() implisit). Pas itu i = 7, jadi A nyetak \"i from A is 7\". Baru ABIS itu isi B manggil setI(20) – versi override punya B bikin i = 60, tapi nggak ada yang nyetak (barisnya dikomen)."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-36 · switch without break (fall-through)",
+    "tag": "REMEMBER",
+    "body": "What is y after the following switch statement is executed?\na) 5\nb) 6\nc) 3\nd) 2\ne) 1",
+    "code": "int x = 3; int y=0;\nswitch (x + 1) {\n  case 3:  y = 1;\n  case 4:  y = 2;\n  default: y += 1;\n}",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "c) 3\n\nx + 1 = 4 → jump to case 4: y = 2. No break → fall into default: y += 1 → y = 3. case 3 is never run."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-36 · switch without break (fall-through)",
+      "body": "What is y after the following switch statement is executed?\na) 5\nb) 6\nc) 3\nd) 2\ne) 1",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "c) 3\n\nx + 1 = 4 → loncat ke case 4: y = 2. Nggak ada break → jatuh ke default: y += 1 → y = 3. case 3 nggak pernah kesentuh."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-37 · visibility modifiers",
+    "tag": "REMEMBER",
+    "body": "What modifier should you use on a class so that a class in the same package can access it but a class (including a subclass) in a different package cannot access it?\na) private\nb) protected\nc) public\nd) Use the default modifier.",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "d) Use the default modifier.\n\nNo modifier (default / package-private) = visible only inside the same package."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-37 · visibility modifiers",
+      "body": "What modifier should you use on a class so that a class in the same package can access it but a class (including a subclass) in a different package cannot access it?\na) private\nb) protected\nc) public\nd) Use the default modifier.",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "d) Use the default modifier.\n\nTanpa modifier (default / package-private) = cuma keliatan di package yang sama."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-38 · private vs protected in subclasses",
+    "tag": "REMEMBER",
+    "body": "a) data fields i, k, m.\nb) data fields k, m.\nc) data fields i, j, k, m.\nd) data fields j, k, m.",
+    "code": "class A {\n  private int i;\n  protected int j;\n}\n\nclass B extends A {\n  private int k;\n  protected int m;\n}\nWhich data fields can be directly accessed by the methods of B?",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "d) data fields j, k, m.\n\nB can use its own fields k and m, and the protected field j inherited from A. A's private i is hidden from B (checked in Java: \"i has private access in A\")."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-38 · private vs protected in subclasses",
+      "body": "a) data fields i, k, m.\nb) data fields k, m.\nc) data fields i, j, k, m.\nd) data fields j, k, m.",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "d) data fields j, k, m.\n\nB bisa pake field punya dia sendiri, k sama m, plus field protected j warisan dari A. Field private i punya A ketutup buat B (udah dicek di Java: \"i has private access in A\")."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-39 · interface syntax",
+    "tag": "REMEMBER",
+    "body": "Which of the following is a correct interface?\na) abstract interface A { abstract void print() { };}\nb) interface A { void print();}\nc) interface A { void print() { }; }\nd) abstract interface A { print(); }",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "b) interface A { void print();}\n\nAn interface method (without default/static) is abstract: it ends with ; and has NO body { }."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-39 · interface syntax",
+      "body": "Which of the following is a correct interface?\na) abstract interface A { abstract void print() { };}\nb) interface A { void print();}\nc) interface A { void print() { }; }\nd) abstract interface A { print(); }",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "b) interface A { void print();}\n\nMethod interface (yang bukan default/static) itu abstract: ditutup pake ; dan NGGAK punya isi { }."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · I. Multiple choice",
+    "title": "I-40 · void methods",
+    "tag": "REMEMBER",
+    "body": "You should fill in the blank in the following code with ______________.\na) char\nb) void\nc) int \nd) double\ne) boolean",
+    "code": "public class SHello{\n  public static void main(String[] args) {\n    System.out.print(\"The grade is \");\n    printGrade(76.4);\n\n    System.out.print(\"The grade is \");\n    printGrade(89.9);\n  }\n\n  public static __________ printGrade(double score) {\n    if (score >= 90.0) {\n      System.out.println('A');\n    } \n    else if (score >= 80.0) {\n      System.out.println('B');\n    } \n    else if (score >= 70.0) {\n      System.out.println('C');\n    } \n    else if (score >= 60.0) {\n      System.out.println('D');\n    } \n    else {\n      System.out.println('F');\n    }\n  }\n}",
+    "quick_check": {
+      "q": "Your answer?",
+      "a": "b) void\n\nprintGrade only PRINTS and never returns a value (there is no return), so its return type is void. The program prints \"The grade is C\" and \"The grade is B\"."
+    },
+    "id": {
+      "chapter": "Mock Guru · I. Pilihan ganda",
+      "title": "I-40 · void methods",
+      "body": "You should fill in the blank in the following code with ______________.\na) char\nb) void\nc) int \nd) double\ne) boolean",
+      "quick_check": {
+        "q": "Jawaban lu?",
+        "a": "b) void\n\nprintGrade cuma NYETAK, nggak pernah ngembaliin nilai (nggak ada return), jadi return type-nya void. Programnya nyetak \"The grade is C\" sama \"The grade is B\"."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · II. True / False",
+    "title": "II-1 · main method header",
+    "tag": "REMEMBER",
+    "body": "The main method header is written as \"public static main(String[] args)\"",
+    "quick_check": {
+      "q": "True or false?",
+      "a": "False\n\nFalse – void is missing. The correct header is public static void main(String[] args) (without void it does not even compile)."
+    },
+    "id": {
+      "chapter": "Mock Guru · II. Benar / Salah",
+      "title": "II-1 · main method header",
+      "body": "The main method header is written as \"public static main(String[] args)\"",
+      "quick_check": {
+        "q": "Bener atau salah nih?",
+        "a": "Salah (False)\n\nSalah – void-nya ilang. Header yang bener public static void main(String[] args) (tanpa void malah nggak bisa dikompilasi)."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · II. True / False",
+    "title": "II-2 · conditional operator ? :",
+    "tag": "REMEMBER",
+    "body": "“boolean even = false; System.out.println((even ? \"true\" : \"false\"));” the output of the codes is “true”",
+    "quick_check": {
+      "q": "True or false?",
+      "a": "False\n\nFalse – even is false, so ?: picks the second value: it prints \"false\"."
+    },
+    "id": {
+      "chapter": "Mock Guru · II. Benar / Salah",
+      "title": "II-2 · conditional operator ? :",
+      "body": "“boolean even = false; System.out.println((even ? \"true\" : \"false\"));” the output of the codes is “true”",
+      "quick_check": {
+        "q": "Bener atau salah nih?",
+        "a": "Salah (False)\n\nSalah – even nilainya false, jadi ?: milih nilai kedua: yang dicetak \"false\"."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · II. True / False",
+    "title": "II-3 · String objects and ==",
+    "tag": "REMEMBER",
+    "body": "String s1 = new String(\"Welcome to Java!\");    String s2 = new String(\"Welcome to Java!\"); s1 and s2 reference to the same String object",
+    "quick_check": {
+      "q": "True or false?",
+      "a": "False\n\nFalse – every new creates a NEW object, so s1 and s2 are two different objects with the same text (s1 == s2 is false, s1.equals(s2) is true)."
+    },
+    "id": {
+      "chapter": "Mock Guru · II. Benar / Salah",
+      "title": "II-3 · String objects and ==",
+      "body": "String s1 = new String(\"Welcome to Java!\");    String s2 = new String(\"Welcome to Java!\"); s1 and s2 reference to the same String object",
+      "quick_check": {
+        "q": "Bener atau salah nih?",
+        "a": "Salah (False)\n\nSalah – tiap new bikin objek BARU, jadi s1 sama s2 dua objek beda yang teksnya sama (s1 == s2 false, s1.equals(s2) true)."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · II. True / False",
+    "title": "II-4 · String objects and ==",
+    "tag": "REMEMBER",
+    "body": "String s1 = \"Welcome to Java!\";  String s2 = \"Welcome to Java!\";s1 and s2 refer to the same String object",
+    "quick_check": {
+      "q": "True or false?",
+      "a": "True\n\nTrue – identical string LITERALS are shared (the string pool / interning), so both variables point to one object (checked in Java: s1 == s2 is true)."
+    },
+    "id": {
+      "chapter": "Mock Guru · II. Benar / Salah",
+      "title": "II-4 · String objects and ==",
+      "body": "String s1 = \"Welcome to Java!\";  String s2 = \"Welcome to Java!\";s1 and s2 refer to the same String object",
+      "quick_check": {
+        "q": "Bener atau salah nih?",
+        "a": "Benar (True)\n\nBenar – LITERAL string yang sama persis dipake bareng (string pool / interning), jadi dua variabel itu nunjuk ke satu objek yang sama (udah dicek di Java: s1 == s2 true)."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · II. True / False",
+    "title": "II-5 · javac and java commands",
+    "tag": "REMEMBER",
+    "body": "“java ByteCode.class” is correct to run a Java application",
+    "quick_check": {
+      "q": "True or false?",
+      "a": "False\n\nFalse – run it with the class name only: java ByteCode (no .class)."
+    },
+    "id": {
+      "chapter": "Mock Guru · II. Benar / Salah",
+      "title": "II-5 · javac and java commands",
+      "body": "“java ByteCode.class” is correct to run a Java application",
+      "quick_check": {
+        "q": "Bener atau salah nih?",
+        "a": "Salah (False)\n\nSalah – run pake nama class doang: java ByteCode (tanpa .class)."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · II. True / False",
+    "title": "II-6 · abstract classes",
+    "tag": "REMEMBER",
+    "body": "An abstract class can have instances created using the constructor of the abstract class",
+    "quick_check": {
+      "q": "True or false?",
+      "a": "False\n\nFalse – new on an abstract class is a compile error (\"is abstract; cannot be instantiated\"). Its constructor is only used through subclasses (super())."
+    },
+    "id": {
+      "chapter": "Mock Guru · II. Benar / Salah",
+      "title": "II-6 · abstract classes",
+      "body": "An abstract class can have instances created using the constructor of the abstract class",
+      "quick_check": {
+        "q": "Bener atau salah nih?",
+        "a": "Salah (False)\n\nSalah – new ke abstract class itu compile error (\"is abstract; cannot be instantiated\"). Constructornya cuma kepake lewat subclass (super())."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · II. True / False",
+    "title": "II-7 · abstract classes",
+    "tag": "REMEMBER",
+    "body": "An abstract class can be extended",
+    "quick_check": {
+      "q": "True or false?",
+      "a": "True\n\nTrue – that is the whole point: subclasses extend it and implement its abstract methods."
+    },
+    "id": {
+      "chapter": "Mock Guru · II. Benar / Salah",
+      "title": "II-7 · abstract classes",
+      "body": "An abstract class can be extended",
+      "quick_check": {
+        "q": "Bener atau salah nih?",
+        "a": "Benar (True)\n\nBenar – emang itu gunanya: subclass nge-extend dia terus ngimplementasiin method abstract-nya."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · II. True / False",
+    "title": "II-8 · visibility modifiers",
+    "tag": "REMEMBER",
+    "body": "A public class can be accessed by a class from a different package",
+    "quick_check": {
+      "q": "True or false?",
+      "a": "True\n\nTrue – public means visible from every package (after importing it)."
+    },
+    "id": {
+      "chapter": "Mock Guru · II. Benar / Salah",
+      "title": "II-8 · visibility modifiers",
+      "body": "A public class can be accessed by a class from a different package",
+      "quick_check": {
+        "q": "Bener atau salah nih?",
+        "a": "Benar (True)\n\nBenar – public artinya keliatan dari package mana aja (asal di-import)."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · II. True / False",
+    "title": "II-9 · visibility modifiers",
+    "tag": "REMEMBER",
+    "body": "A protected method can be accessed by a subclass in a different package",
+    "quick_check": {
+      "q": "True or false?",
+      "a": "True\n\nTrue – protected = same package + subclasses in ANY package."
+    },
+    "id": {
+      "chapter": "Mock Guru · II. Benar / Salah",
+      "title": "II-9 · visibility modifiers",
+      "body": "A protected method can be accessed by a subclass in a different package",
+      "quick_check": {
+        "q": "Bener atau salah nih?",
+        "a": "Benar (True)\n\nBenar – protected = package yang sama + subclass di package MANA AJA."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · II. True / False",
+    "title": "II-10 · augmented assignment",
+    "tag": "REMEMBER",
+    "body": "The two statements are equivalent for an int variable:1)number += 1;2) number = number + 1;",
+    "quick_check": {
+      "q": "True or false?",
+      "a": "True\n\nTrue – for an int, number += 1 means number = number + 1."
+    },
+    "id": {
+      "chapter": "Mock Guru · II. Benar / Salah",
+      "title": "II-10 · augmented assignment",
+      "body": "The two statements are equivalent for an int variable:1)number += 1;2) number = number + 1;",
+      "quick_check": {
+        "q": "Bener atau salah nih?",
+        "a": "Benar (True)\n\nBenar – buat int, number += 1 ya sama aja kayak number = number + 1."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · III. Predict the output",
+    "title": "III-1 · 2D arrays",
+    "tag": "HOW",
+    "body": "Show the output of the following code.",
+    "code": "public class Test {\n  public static void main(String[] args) {\n    int[][] matrix =\n      {{1, 2, 3, 4},\n       {4, 5, 6, 7},\n       {8, 9, 10, 11},\n       {12, 13, 14, 15}};\n\n    for (int i = 0; i < 4; i++)\n      System.out.print(matrix[i][1] + \" \");\n  }\n}",
+    "quick_check": {
+      "q": "What does it print? (spaces count)",
+      "a": "2·5·9·13·\n(· = a space)\n\nmatrix[i][1] is column 1 (the SECOND column) of each row i: 2, 5, 9, 13. print (not println) keeps everything on one line, separated by spaces."
+    },
+    "id": {
+      "chapter": "Mock Guru · III. Tebak output",
+      "title": "III-1 · 2D arrays",
+      "body": "Tebak output kode di bawah ini.",
+      "quick_check": {
+        "q": "Outputnya apa? (spasi diitung)",
+        "a": "2·5·9·13·\n(· = spasi)\n\nmatrix[i][1] itu kolom 1 (kolom KEDUA) dari tiap baris i: 2, 5, 9, 13. print (bukan println) bikin semuanya nyambung di satu baris, dipisah spasi."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · III. Predict the output",
+    "title": "III-2 · ++j and j++",
+    "tag": "HOW",
+    "body": "Show the output of the following code.",
+    "code": "public class Test {\n  public static void main(String[] args) {\n    int j = 0;\n    int i = ++j + j * 5;\n\nSystem.out.println(\"What is i? \" + i);\nSystem.out.println(\"What is j? \" + j);\n\ni = j++ + j * 5;\nSystem.out.println(\"What is i? \" + i);\nSystem.out.println(\"What is j? \" + j);\n  }\n}",
+    "quick_check": {
+      "q": "What does it print? (spaces count)",
+      "a": "What·is·i?·6\nWhat·is·j?·1\nWhat·is·i?·11\nWhat·is·j?·2\n(· = a space)\n\nEvaluated left to right. ++j makes j = 1 FIRST and gives 1; then j * 5 = 5 → i = 6. Next, j++ gives the OLD value 1 and THEN j = 2, so j * 5 = 10 → i = 11, j = 2."
+    },
+    "id": {
+      "chapter": "Mock Guru · III. Tebak output",
+      "title": "III-2 · ++j and j++",
+      "body": "Tebak output kode di bawah ini.",
+      "quick_check": {
+        "q": "Outputnya apa? (spasi diitung)",
+        "a": "What·is·i?·6\nWhat·is·j?·1\nWhat·is·i?·11\nWhat·is·j?·2\n(· = spasi)\n\nItung dari kiri ke kanan. ++j bikin j = 1 DULUAN terus ngasih 1; jadi j * 5 = 5 → i = 6. Abis itu j++ ngasih nilai LAMA 1, BARU j jadi 2, jadi j * 5 = 10 → i = 11, j = 2."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · III. Predict the output",
+    "title": "III-3 · String.split with a regex",
+    "tag": "HOW",
+    "body": "Show the output of the following code.",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    String[] tokens = \"A,B;C;D\".split(\"[,;]\");\n    for (int i = 0; i < tokens.length; i++)\n      System.out.print(tokens[i] +  \" \");\n  }\n}",
+    "quick_check": {
+      "q": "What does it print? (spaces count)",
+      "a": "A·B·C·D·\n(· = a space)\n\n[,;] is a regular expression meaning \"a comma OR a semicolon\". Every , and ; is a separator, so tokens = {\"A\", \"B\", \"C\", \"D\"}, printed with a space after each."
+    },
+    "id": {
+      "chapter": "Mock Guru · III. Tebak output",
+      "title": "III-3 · String.split with a regex",
+      "body": "Tebak output kode di bawah ini.",
+      "quick_check": {
+        "q": "Outputnya apa? (spasi diitung)",
+        "a": "A·B·C·D·\n(· = spasi)\n\n[,;] itu regular expression artinya \"koma ATAU titik koma\". Tiap , dan ; jadi pemisah, jadi tokens = {\"A\", \"B\", \"C\", \"D\"}, dicetak pake spasi di belakang masing-masing."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · III. Predict the output",
+    "title": "III-4 · passing array rows to a method",
+    "tag": "HOW",
+    "body": "Show the output of the following code.",
+    "code": "public class Test {\n  public static void main(String[] args) {\n    int[][] values = {{3, 4, 5, 1}, {33, 6, 1, 2}};\n\n    for (int row = 0; row < values.length; row++) {\n      System.out.print(m(values[row]) + \" \");\n    }\n  }\n\n  public static int m(int[] list) {\n    int v = list[0];\n    for (int i = 1; i < list.length; i++)\n      if (v < list[i])\n        v = list[i];\n    return v;\n  }\n}",
+    "quick_check": {
+      "q": "What does it print? (spaces count)",
+      "a": "5·33·\n(· = a space)\n\nvalues has 2 rows. m() returns the LARGEST element of the row it gets: max of {3, 4, 5, 1} is 5, max of {33, 6, 1, 2} is 33."
+    },
+    "id": {
+      "chapter": "Mock Guru · III. Tebak output",
+      "title": "III-4 · passing array rows to a method",
+      "body": "Tebak output kode di bawah ini.",
+      "quick_check": {
+        "q": "Outputnya apa? (spasi diitung)",
+        "a": "5·33·\n(· = spasi)\n\nvalues punya 2 baris. m() ngembaliin elemen PALING GEDE dari baris yang dia terima: max {3, 4, 5, 1} = 5, max {33, 6, 1, 2} = 33."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · III. Predict the output",
+    "title": "III-5 · x++ + x",
+    "tag": "HOW",
+    "body": "Show the output of the following code.",
+    "code": "public class Test {\n  public static void main(String[] args) {\n    int x = 1;\n    int y = x++ + x;\nSystem.out.println(\"y is \" + y);\nSystem.out.println(\"x is \" + x);\n\n\ny = x++ + x;\nSystem.out.println(\"y is \" + y);\nSystem.out.println(\"x is \" + x);\n  }  \n}",
+    "quick_check": {
+      "q": "What does it print? (spaces count)",
+      "a": "y·is·3\nx·is·2\ny·is·5\nx·is·3\n(· = a space)\n\nLeft to right: x++ gives 1 and x becomes 2 IMMEDIATELY, so the right x is already 2 → y = 1 + 2 = 3. Second time: x++ gives 2 (x → 3), + 3 → y = 5, x = 3."
+    },
+    "id": {
+      "chapter": "Mock Guru · III. Tebak output",
+      "title": "III-5 · x++ + x",
+      "body": "Tebak output kode di bawah ini.",
+      "quick_check": {
+        "q": "Outputnya apa? (spasi diitung)",
+        "a": "y·is·3\nx·is·2\ny·is·5\nx·is·3\n(· = spasi)\n\nKiri ke kanan: x++ ngasih 1 dan x LANGSUNG jadi 2, jadi x di kanan udah 2 → y = 1 + 2 = 3. Yang kedua: x++ ngasih 2 (x → 3), + 3 → y = 5, x = 3."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · III. Predict the output",
+    "title": "III-6 · passing objects vs primitives",
+    "tag": "HOW",
+    "body": "Show the output of the following code.",
+    "code": "public class Test {\n  public static void main(String[] args) {\n    Count myCount = new Count();\n    int times = 0;\n\n    for (int i=0; i<100; i++)\n      increment(myCount, times);\n\n    System.out.println(\n      \"myCount.count =   \" + myCount.count);\n    System.out.println(\"times = \"+ times);\n  }\n\n  public static void increment(Count c, int times) {\n    c.count++;\n    times++;\n  }\n}\n\nclass Count {\n  int count;\n\n  Count(int c) {\n    count = c;\n  }\n\n  Count() {\n    count = 1;\n  }\n}",
+    "explain": "[NOTE] The document shows i&lt;100 – that is i<100 broken by a copy from a web page (&lt; is the HTML code for <). The ▶ Run button uses <.",
+    "quick_check": {
+      "q": "What does it print? (spaces count)",
+      "a": "myCount.count·=···101\ntimes·=·0\n(· = a space)\n\nnew Count() uses the no-arg constructor → count starts at 1. c is a copy of the REFERENCE, so c.count++ changes the one shared object 100 times → 101. times is an int: the method gets a copy, so main's times stays 0. (Note the 3 spaces after = in the output.)"
+    },
+    "id": {
+      "chapter": "Mock Guru · III. Tebak output",
+      "title": "III-6 · passing objects vs primitives",
+      "body": "Tebak output kode di bawah ini.",
+      "explain": "[NOTE] Di dokumennya ketulis i&lt;100 – itu sebenernya i<100 yang rusak gara-gara dicopas dari web (&lt; itu kode HTML buat <). Tombol ▶ Run pake <.",
+      "quick_check": {
+        "q": "Outputnya apa? (spasi diitung)",
+        "a": "myCount.count·=···101\ntimes·=·0\n(· = spasi)\n\nnew Count() pake constructor tanpa argumen → count mulai dari 1. c itu fotokopi REFERENSI, jadi c.count++ ngubah objek yang sama 100 kali → 101. times itu int: method cuma dapet fotokopinya, jadi times di main tetep 0. (Awas: ada 3 spasi setelah = di output.)"
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · III. Predict the output",
+    "title": "III-7 · nested while loops",
+    "tag": "HOW",
+    "body": "Show the output of the following code.",
+    "code": "public class NestedWhilePattern {\n    public static void main(String[] args) {\n        int i = 1;\n        while (i <= 5) {\n            int j = 1;\n            while (j <= i) {\n                System.out.print(j);\n                if (j < i) {\n                    System.out.print(\" \");\n                }\n                j++;\n            }\n            System.out.println();\n            i++;\n        }\n    }\n}",
+    "quick_check": {
+      "q": "What does it print? (spaces count)",
+      "a": "1\n1·2\n1·2·3\n1·2·3·4\n1·2·3·4·5\n(· = a space)\n\nThe outer loop makes rows i = 1 … 5; the inner loop prints 1 … i. The space is printed only BETWEEN numbers (j < i), so no row ends with a space. println() ends each row."
+    },
+    "id": {
+      "chapter": "Mock Guru · III. Tebak output",
+      "title": "III-7 · nested while loops",
+      "body": "Tebak output kode di bawah ini.",
+      "quick_check": {
+        "q": "Outputnya apa? (spasi diitung)",
+        "a": "1\n1·2\n1·2·3\n1·2·3·4\n1·2·3·4·5\n(· = spasi)\n\nLoop luar bikin baris i = 1 … 5; loop dalem nyetak 1 … i. Spasi cuma dicetak DI ANTARA angka (j < i), jadi nggak ada baris yang ujungnya spasi. println() nutup tiap baris."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · III. Predict the output",
+    "title": "III-8 · static vs instance variables",
+    "tag": "HOW",
+    "body": "Show the output of the following code.",
+    "code": "public class Foo {\n  int i;\n  static int s;\n\n  public static void main(String[] args) {\n    Foo f1 = new Foo();\n    System.out.println(\"f1.i is \" + f1.i + \" f1.s is \" + f1.s);\n    Foo f2 = new Foo();\n    System.out.println(\"f2.i is \" + f2.i + \" f2.s is \" + f2.s);\n    Foo f3 = new Foo();\n    System.out.println(\"f3.i is \" + f3.i + \" f3.s is \" + f3.s);\n  }\n\n  public Foo() {\n    i++;\n    s++;\n  }\n}",
+    "quick_check": {
+      "q": "What does it print? (spaces count)",
+      "a": "f1.i·is·1·f1.s·is·1\nf2.i·is·1·f2.s·is·2\nf3.i·is·1·f3.s·is·3\n(· = a space)\n\ni is an instance variable: every new Foo gets its own i, starting at 0 → always 1 after i++. s is static: ONE variable shared by all objects, so it keeps counting 1, 2, 3."
+    },
+    "id": {
+      "chapter": "Mock Guru · III. Tebak output",
+      "title": "III-8 · static vs instance variables",
+      "body": "Tebak output kode di bawah ini.",
+      "quick_check": {
+        "q": "Outputnya apa? (spasi diitung)",
+        "a": "f1.i·is·1·f1.s·is·1\nf2.i·is·1·f2.s·is·2\nf3.i·is·1·f3.s·is·3\n(· = spasi)\n\ni itu variabel instance: tiap Foo baru punya i sendiri, mulai dari 0 → abis i++ selalu 1. s itu static: SATU variabel dipake bareng semua objek, jadi naik terus 1, 2, 3."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · IV. Programming tasks",
+    "title": "IV-1 · Future investment value",
+    "tag": "HOW",
+    "body": "Task: Future investment value. Model answer below.\nTeacher's sample: 1000 / 4.25 / 1 → Accumulated value is 1043.34",
+    "code": "import java.util.Scanner;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner input = new Scanner(System.in);\n\n    System.out.print(\"Enter investment amount: \");\n    double investmentAmount = input.nextDouble();\n\n    System.out.print(\"Enter annual interest rate: \");\n    double annualInterestRate = input.nextDouble();\n\n    System.out.print(\"Enter number of years: \");\n    int numberOfYears = input.nextInt();\n\n    // 4.25 (%) -> 0.0425 per year -> divide by 12 for one month\n    double monthlyInterestRate = annualInterestRate / 1200;\n\n    double futureInvestmentValue =\n      investmentAmount * Math.pow(1 + monthlyInterestRate, numberOfYears * 12);\n\n    System.out.printf(\"Accumulated value is %.2f%n\", futureInvestmentValue);\n  }\n}\n",
+    "explain": "[NOTE] Two small things in the document: (1) Sample 2 is an exact copy of Sample 1. (2) With 3.25% Java's printf(\"%.2f\") prints 1032.99, not 1032.98 – the textbook CUTS the decimals off instead of rounding. Both are accepted here.",
+    "quick_check": {
+      "q": "For the input 1000 / 3.25 / 1, what must it print?",
+      "a": "Accumulated value is 1032.99  (1032.98 also accepted)\n\nThe annual rate is typed as a PERCENT (4.25), so the monthly rate is 4.25 / 100 / 12 = annualRate / 1200. Interest is added every month for years × 12 months, which is why the power is numberOfYears * 12. printf(\"%.2f\") prints 2 decimals. Classic mistakes: forgetting / 100, or using years instead of months as the power."
+    },
+    "id": {
+      "chapter": "Mock Guru · IV. Bikin program",
+      "title": "IV-1 · Nilai investasi masa depan",
+      "body": "Soal: Nilai investasi masa depan. Contoh jawabannya ada di bawah.\nContoh dari guru: 1000 / 4.25 / 1 → Accumulated value is 1043.34",
+      "explain": "[NOTE] Ada dua hal kecil di dokumennya: (1) Sample 2 sama persis kayak Sample 1. (2) Pake 3.25%, printf(\"%.2f\") di Java nyetak 1032.99, bukan 1032.98 – buku teksnya MOTONG desimal, bukan ngebulatin. Di sini dua-duanya diterima.",
+      "quick_check": {
+        "q": "Kalau inputnya 1000 / 3.25 / 1, outputnya apa?",
+        "a": "Accumulated value is 1032.99  (1032.98 also accepted)\n\nBunga tahunan diketik dalam PERSEN (4.25), jadi bunga per bulan = 4.25 / 100 / 12 = annualRate / 1200. Bunganya nambah tiap bulan selama tahun × 12 bulan, makanya pangkatnya numberOfYears * 12. printf(\"%.2f\") nyetak 2 desimal. Salah klasik: lupa / 100, atau pangkatnya pake tahun, bukan bulan."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · IV. Programming tasks",
+    "title": "IV-2 · Phone keypad: letter → digit",
+    "tag": "HOW",
+    "body": "Task: Phone keypad: letter → digit. Model answer below.\nTeacher's sample: A → 2",
+    "code": "import java.util.Scanner;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner input = new Scanner(System.in);\n\n    System.out.print(\"Enter a letter: \");\n    char ch = Character.toUpperCase(input.next().charAt(0));\n\n    int number;\n    if (ch >= 'A' && ch <= 'C') number = 2;\n    else if (ch >= 'D' && ch <= 'F') number = 3;\n    else if (ch >= 'G' && ch <= 'I') number = 4;\n    else if (ch >= 'J' && ch <= 'L') number = 5;\n    else if (ch >= 'M' && ch <= 'O') number = 6;\n    else if (ch >= 'P' && ch <= 'S') number = 7;\n    else if (ch >= 'T' && ch <= 'V') number = 8;\n    else if (ch >= 'W' && ch <= 'Z') number = 9;\n    else number = -1;\n\n    if (number == -1)\n      System.out.println(ch + \" is an invalid input\");\n    else\n      System.out.println(\"The corresponding number is \" + number);\n  }\n}\n",
+    "quick_check": {
+      "q": "For the input D, what must it print?",
+      "a": "3\n\nRead a String with input.next() and take its first char with charAt(0). Character.toUpperCase makes lowercase work too. Because letters are consecutive Unicode values, a range like ch >= 'P' && ch <= 'S' covers P, Q, R, S. Watch out: 7 (PQRS) and 9 (WXYZ) have FOUR letters."
+    },
+    "id": {
+      "chapter": "Mock Guru · IV. Bikin program",
+      "title": "IV-2 · Keypad telepon: huruf → angka",
+      "body": "Soal: Keypad telepon: huruf → angka. Contoh jawabannya ada di bawah.\nContoh dari guru: A → 2",
+      "quick_check": {
+        "q": "Kalau inputnya D, outputnya apa?",
+        "a": "3\n\nBaca String pake input.next() terus ambil char pertamanya pake charAt(0). Character.toUpperCase bikin huruf kecil juga jalan. Karena nilai Unicode huruf itu urut, range kayak ch >= 'P' && ch <= 'S' udah nyakup P, Q, R, S. Awas: 7 (PQRS) sama 9 (WXYZ) punya EMPAT huruf."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · IV. Programming tasks",
+    "title": "IV-3 · Point inside a rectangle?",
+    "tag": "HOW",
+    "body": "Task: Point inside a rectangle?. Model answer below.\nTeacher's sample: 2 2 → Point (2.0, 2.0) is in the rectangle",
+    "code": "import java.util.Scanner;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner input = new Scanner(System.in);\n\n    System.out.print(\"Enter a point with two coordinates: \");\n    double x = input.nextDouble();\n    double y = input.nextDouble();\n\n    // inside if the horizontal distance <= 10 / 2 and the vertical distance <= 5 / 2\n    boolean inside = Math.abs(x) <= 10.0 / 2 && Math.abs(y) <= 5.0 / 2;\n\n    System.out.println(\"Point (\" + x + \", \" + y + \") is \"\n      + (inside ? \"in\" : \"not in\") + \" the rectangle\");\n  }\n}\n",
+    "quick_check": {
+      "q": "For the input 6 4, what must it print?",
+      "a": "Point (6.0, 4.0) is not in the rectangle\n\nThe distance to (0, 0) along one axis is the absolute value: Math.abs(x). Inside means BOTH |x| <= 5 AND |y| <= 2.5 (use &&). Two traps: write 5.0 / 2 (2.5) – 5 / 2 in int arithmetic is 2! And read x and y as double, then printing them gives 2.0 like the sample."
+    },
+    "id": {
+      "chapter": "Mock Guru · IV. Bikin program",
+      "title": "IV-3 · Titik di dalam persegi panjang?",
+      "body": "Soal: Titik di dalam persegi panjang?. Contoh jawabannya ada di bawah.\nContoh dari guru: 2 2 → Point (2.0, 2.0) is in the rectangle",
+      "quick_check": {
+        "q": "Kalau inputnya 6 4, outputnya apa?",
+        "a": "Point (6.0, 4.0) is not in the rectangle\n\nJarak ke (0, 0) di satu sumbu itu nilai mutlak: Math.abs(x). \"Di dalam\" artinya DUA-DUANYA |x| <= 5 DAN |y| <= 2.5 (pake &&). Dua jebakan: tulis 5.0 / 2 (2.5) – 5 / 2 pake int hasilnya 2! Terus baca x, y sebagai double, biar pas dicetak jadi 2.0 kayak contohnya."
+      }
+    }
+  },
+  {
+    "chapter": "Mock Guru · IV. Programming tasks",
+    "title": "IV-4 · Largest number and how often it appears",
+    "tag": "HOW",
+    "body": "Task: Largest number and how often it appears. Model answer below.\nTeacher's sample: 3 5 2 5 5 5 0 → largest 5, count 4",
+    "code": "import java.util.Scanner;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner input = new Scanner(System.in);\n\n    System.out.print(\"Enter numbers: \");\n    int number = input.nextInt();\n    int max = number; // the first number is the largest so far\n    int count = 1;\n\n    while (number != 0) {\n      number = input.nextInt();\n      if (number == 0) break;      // 0 ends the input, it is not a value\n      if (number > max) {\n        max = number;              // new largest: start counting again\n        count = 1;\n      } else if (number == max) {\n        count++;                   // the largest appears once more\n      }\n    }\n\n    System.out.println(\"The largest number is \" + max);\n    System.out.println(\"The occurrence count of the largest number is \" + count);\n  }\n}\n",
+    "quick_check": {
+      "q": "For the input 3 6 5 4 2 4 5 4 5 5 0, what must it print?",
+      "a": "largest 6, count 1\n\nThis is a sentinel loop: keep reading until 0. Start with max = the first number and count = 1 (NOT max = 0 – that breaks for all-negative input). For each next number: bigger → new max, count = 1; equal → count++. Do not count the 0 itself."
+    },
+    "id": {
+      "chapter": "Mock Guru · IV. Bikin program",
+      "title": "IV-4 · Angka terbesar dan berapa kali muncul",
+      "body": "Soal: Angka terbesar dan berapa kali muncul. Contoh jawabannya ada di bawah.\nContoh dari guru: 3 5 2 5 5 5 0 → largest 5, count 4",
+      "quick_check": {
+        "q": "Kalau inputnya 3 6 5 4 2 4 5 4 5 5 0, outputnya apa?",
+        "a": "largest 6, count 1\n\nIni loop sentinel: baca terus sampe ketemu 0. Mulai dari max = angka pertama dan count = 1 (BUKAN max = 0 – itu salah kalau inputnya negatif semua). Tiap angka berikutnya: lebih gede → max baru, count = 1; sama → count++. Angka 0-nya jangan ikut diitung."
+      }
+    }
+  }
+]

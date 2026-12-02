@@ -7,61 +7,161 @@
 <!-- KaTeX typesets the slides' "formula" lines; without it they fall back to raw LaTeX text. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
 <style>
+  /* Night Focus theme. Dark is the default; [data-theme="light"] is the daylight version.
+     The variable names are the old ones, so figures, demos.js and the Chinese slides keep working. */
   :root {
-    --bg: #fefae0; --card: #fffbf0; --text: #4a3b2a; --muted: #7d6b5a; --line: #e8dcc5;
-    --accent: #c06c36; --tile: #f0e6e3; --code-bg: #f9f4e8;
+    --bg: #0f141a; --card: #161e27; --surface-2: #1c2631; --text: #e6edf3; --muted: #93a4b6; --line: #243140;
+    --accent: #34d399; --accent-2: #38bdf8; --accent-soft: #17322a; --on-accent: #0b1016;
+    --tile: #1f2c38; --code-bg: #0b1016; --bar-bg: rgba(15, 20, 26, .86);
+    --what: #93c5fd; --how: #6ee7b7; --why: #fbbf24; --remember: #c4b5fd;
+    --wrong: #f87171; --right: #34d399; --wrong-bg: #3a1a1d; --right-bg: #123326; --note-bg: #1a2531;
+    --warn: #fbbf24; --warn-bg: #3a2f12;
+    --c1: #8fa8ff; --c2: #4fd1c5; --c3: #b9a3ff; --c4: #f0a35e; --c5: #f07fb0; --c6: #ef7a6d;
+    --sp0-bg: #085041; --sp0: #9fe1cb; --sp1-bg: #712b13; --sp1: #f5c4b3; --sp2-bg: #3c3489; --sp2: #cecbf6;
+    --hero-1: #1e3a5f; --hero-2: #134e3a; --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .18);
+    --subj: var(--accent); --rail-w: 264px; --bar-h: 58px;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --bg: #f4f7fa; --card: #ffffff; --surface-2: #eef2f6; --text: #0f1720; --muted: #566676; --line: #dbe3ea;
+    --accent: #059669; --accent-2: #0284c7; --accent-soft: #d6f5e8; --on-accent: #ffffff;
+    --tile: #e3f1ea; --code-bg: #f1f5f9; --bar-bg: rgba(244, 247, 250, .88);
     --what: #2f5bd3; --how: #1f8a5b; --why: #b5651d; --remember: #8a3fb5;
-    --wrong: #c0392b; --right: #1f8a5b; --wrong-bg: #fbe9e7; --right-bg: #e5f5ec; --note-bg: #fff8e6;
+    --wrong: #c0392b; --right: #1f8a5b; --wrong-bg: #fbe9e7; --right-bg: #e5f5ec; --note-bg: #f1f6f4;
+    --warn: #a16207; --warn-bg: #fbf0d4;
     --c1: #2f5bd3; --c2: #0f8b8d; --c3: #7a5af5; --c4: #d0661c; --c5: #b8336a; --c6: #c0392b;
     --sp0-bg: #e1f5ee; --sp0: #085041; --sp1-bg: #faece7; --sp1: #712b13; --sp2-bg: #eeedfe; --sp2: #3c3489;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-       --bg: #1a120b; --card: #231610; --text: #f5e6d3; --muted: #b8a89e; --line: #2d1f15;
-       --accent: #e8a87c; --tile: #3d2618; --code-bg: #261812;
-      --what: #8fa8ff; --how: #5cc493; --why: #e3a15c; --remember: #c48ae6;
-      --wrong: #ef7a6d; --right: #5cc493; --wrong-bg: #3a2220; --right-bg: #1c3328; --note-bg: #2a2618;
-      --c1: #8fa8ff; --c2: #4fd1c5; --c3: #b9a3ff; --c4: #f0a35e; --c5: #f07fb0; --c6: #ef7a6d;
-      --sp0-bg: #085041; --sp0: #9fe1cb; --sp1-bg: #712b13; --sp1: #f5c4b3; --sp2-bg: #3c3489; --sp2: #cecbf6;
-    }
+    --hero-1: #dbeafe; --hero-2: #d1fae5; --shadow: 0 1px 2px rgba(15, 23, 32, .05), 0 6px 18px rgba(15, 23, 32, .06);
+    color-scheme: light;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text);
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); -webkit-tap-highlight-color: transparent;
          font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 820px; margin: 0 auto; padding: 24px 16px 64px; }
   a { color: var(--accent); }
-  h1 { font-size: 1.6rem; margin: 8px 0 4px; font-family: Georgia, 'Times New Roman', serif; font-weight: 600; letter-spacing: -0.01em; }
+  h1 { font-size: 1.75rem; line-height: 1.2; margin: 8px 0 6px; font-weight: 800; letter-spacing: -0.02em; }
   .muted { color: var(--muted); }
   button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--card);
-           color: var(--text); border-radius: 8px; padding: 8px 14px; }
+           color: var(--text); border-radius: 10px; padding: 9px 16px; min-height: 44px; touch-action: manipulation;
+           transition: border-color .15s, background .15s, transform .1s; }
   button:hover:not(:disabled) { border-color: var(--accent); }
+  button:active:not(:disabled) { transform: scale(.98); }
   button:disabled { opacity: .4; cursor: default; }
-  .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
 
-  /* Menu rows: icon tile, title + subtitle, chevron */
-  .rows { margin-top: 16px; border-top: 1px solid var(--line); }
-  .row { display: flex; align-items: center; gap: 20px; padding: 16px 8px; text-decoration: none;
-         color: var(--text); border-bottom: 1px solid var(--line); }
-  .row:hover { background: color-mix(in srgb, var(--card) 60%, transparent); }
-  .row .tile { flex: none; width: 88px; height: 56px; border-radius: 10px; background: var(--tile);
-               display: grid; place-items: center; color: var(--accent); font-size: 1.5rem; }
-  .row .tile svg { width: 26px; height: 26px; }
+  /* Top bar (brand · theme · EN/ID · menu), left rail with the subjects, reading column */
+  .bar { position: sticky; top: 0; z-index: 50; height: var(--bar-h); display: flex; align-items: center; gap: 10px;
+         padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+         background: var(--bar-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; color: var(--text); text-decoration: none; white-space: nowrap; }
+  .brand i { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-style: normal; font-size: .95rem;
+             color: var(--on-accent); background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+  .spacer { flex: 1; }
+  .icon-btn { width: 44px; padding: 0; display: grid; place-items: center; background: transparent; border-color: transparent; }
+  .icon-btn svg { width: 22px; height: 22px; }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .seg button { border: 0; border-radius: 0; background: transparent; padding: 0 14px; min-height: 38px; font-size: .85rem; font-weight: 700; color: var(--muted); }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  .menu-btn { display: none; }
+  .shell { display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); min-height: calc(100vh - var(--bar-h)); }
+  .rail { position: sticky; top: var(--bar-h); align-self: start; height: calc(100vh - var(--bar-h)); overflow-y: auto;
+          padding: 16px 12px 32px; border-right: 1px solid var(--line); background: var(--card); }
+  .rail h4 { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 14px 10px 8px; }
+  .rail a { display: flex; align-items: center; gap: 10px; padding: 10px; min-height: 44px; border-radius: 10px;
+            color: var(--text); text-decoration: none; font-size: .95rem; line-height: 1.3; }
+  .rail a:hover { background: var(--surface-2); }
+  .rail a .dot { flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--sc, var(--accent)); }
+  .rail a.on { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+  .rail .sub { margin: 2px 0 6px 20px; border-left: 1px solid var(--line); padding-left: 6px; }
+  .rail .sub a { font-size: .88rem; min-height: 40px; padding: 8px 10px; color: var(--muted); }
+  .rail .sub a.on { color: var(--accent); background: transparent; }
+  .scrim { display: none; }
+  main { width: 100%; max-width: 900px; margin: 0 auto; padding: 22px 24px 72px; min-width: 0; }
+  /* Narrower than a landscape iPad: the rail becomes a drawer behind the ☰ button */
+  @media (max-width: 1023px) {
+    .shell { grid-template-columns: minmax(0, 1fr); }
+    .menu-btn { display: grid; }
+    .rail { position: fixed; z-index: 60; left: 0; top: var(--bar-h); width: min(300px, 86vw); border-right: 1px solid var(--line);
+            transform: translateX(-100%); transition: transform .22s ease; box-shadow: var(--shadow); }
+    body.menu-open .rail { transform: none; }
+    body.menu-open .scrim { display: block; position: fixed; inset: var(--bar-h) 0 0 0; z-index: 55; background: rgba(0, 0, 0, .4); }
+  }
+  @media (max-width: 600px) { main { padding: 16px 16px 72px; } .brand span { display: none; } h1 { font-size: 1.5rem; } }
+
+  .crumb { display: inline-flex; align-items: center; min-height: 40px; font-size: .92rem; text-decoration: none; color: var(--muted); }
+  .crumb:hover { color: var(--accent); }
+
+  /* Home hero with stat counters */
+  .hero { position: relative; overflow: hidden; border-radius: 20px; padding: 28px; margin-top: 4px; border: 1px solid var(--line);
+          background: radial-gradient(circle at 88% 12%, var(--hero-1) 0%, transparent 55%),
+                      radial-gradient(circle at 6% 100%, var(--hero-2) 0%, transparent 55%), var(--card); }
+  .hero h1 { margin: 0 0 6px; font-size: 2rem; }
+  .hero p { margin: 0; color: var(--muted); max-width: 56ch; }
+  .stats { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-top: 20px; }
+  .stats div { display: flex; flex-direction: column; }
+  .stats b { font-size: 1.9rem; font-weight: 800; line-height: 1.1; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .stats span { font-size: .82rem; color: var(--muted); }
+  @media (max-width: 600px) { .hero { padding: 22px 18px; } .hero h1 { font-size: 1.6rem; } .stats b { font-size: 1.55rem; } }
+
+  /* Subject cards (home) */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 18px; }
+  .scard { display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 16px; min-height: 190px; text-decoration: none;
+           color: var(--text); background: var(--card); border: 1px solid var(--line); transition: transform .15s, border-color .15s, box-shadow .15s;
+           animation: rise .4s ease-out both; animation-delay: calc(var(--i, 0) * 50ms); }
+  .scard:hover { transform: translateY(-3px); border-color: var(--sc); box-shadow: var(--shadow); }
+  .scard .ic { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; color: var(--sc);
+               background: color-mix(in srgb, var(--sc) 18%, var(--card)); }
+  .scard .ic svg { width: 24px; height: 24px; }
+  .scard h3 { margin: 4px 0 0; font-size: 1.1rem; line-height: 1.25; }
+  .scard .sub { font-size: .85rem; color: var(--muted); }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+  .pill { font: 700 .72rem/1 ui-monospace, Menlo, Consolas, monospace; padding: 5px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+  .pill.on { background: var(--accent-soft); color: var(--accent); }
+  .best { font: 700 .78rem ui-monospace, Menlo, Consolas, monospace; color: var(--right); }
+  .best.muted { color: var(--muted); }
+  .prog { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .prog i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .6s ease; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+  /* Subject header and menu rows: icon tile, title + subtitle, chevron */
+  .shead { display: flex; gap: 16px; align-items: center; margin: 4px 0 6px; }
+  .shead .ic { flex: none; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; color: var(--subj);
+               background: color-mix(in srgb, var(--subj) 18%, var(--card)); }
+  .shead .ic svg { width: 28px; height: 28px; }
+  .shead h1 { margin: 0; }
+  .rows { margin-top: 16px; display: grid; gap: 10px; }
+  .row { display: flex; align-items: center; gap: 16px; padding: 14px 16px; min-height: 64px; text-decoration: none; color: var(--text);
+         background: var(--card); border: 1px solid var(--line); border-radius: 14px; transition: border-color .15s, transform .15s; }
+  .row:hover { border-color: var(--subj); transform: translateX(3px); }
+  .row .tile { flex: none; width: 46px; height: 46px; border-radius: 12px; background: color-mix(in srgb, var(--subj) 16%, var(--card));
+               display: grid; place-items: center; color: var(--subj); font-size: 1.2rem; }
+  .row .tile svg { width: 22px; height: 22px; }
   .row .text { flex: 1; min-width: 0; }
-  .row b { display: block; font-size: 1.15rem; }
+  .row b { display: block; font-size: 1.05rem; line-height: 1.3; }
+  .row .muted { font-size: .9rem; }
+  .row .pill { flex: none; }
   .row .chev { color: var(--muted); font-size: 1.6rem; line-height: 1; }
 
   /* Slide card */
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 24px; margin-top: 16px;
-            box-shadow: 0 1px 2px rgba(74, 59, 42, 0.06), 0 4px 14px rgba(74, 59, 42, 0.05); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px; margin-top: 14px;
+          box-shadow: var(--shadow); animation: rise .3s ease-out both; }
+  .slide-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+  .slide-top .count { margin-left: auto; font: 700 .8rem ui-monospace, Menlo, Consolas, monospace; color: var(--muted); }
+  .slide-prog { margin-top: 10px; }
+  .slide-prog i { background: var(--subj); }
   .chapter { font-size: .85rem; color: var(--muted); }
-  .tag { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .06em;
-         padding: 2px 8px; border-radius: 6px; border: 1px solid currentColor; margin-top: 8px; }
-  .tag.WHAT { color: var(--what); } .tag.HOW { color: var(--how); }
-  .tag.WHY { color: var(--why); } .tag.REMEMBER { color: var(--remember); }
-  h2 { margin: 8px 0 12px; font-size: 1.4rem; font-family: Georgia, 'Times New Roman', serif; font-weight: 600; letter-spacing: -0.01em; }
+  .tag { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .06em; padding: 4px 10px; border-radius: 999px;
+         color: var(--tc); background: color-mix(in srgb, var(--tc) 15%, transparent); }
+  .tag.WHAT { --tc: var(--what); } .tag.HOW { --tc: var(--how); }
+  .tag.WHY { --tc: var(--why); } .tag.REMEMBER { --tc: var(--remember); }
+  .card > .tag { margin-top: 8px; }
+  h2 { margin: 10px 0 12px; font-size: 1.5rem; line-height: 1.25; font-weight: 800; letter-spacing: -0.015em; }
   .body { white-space: pre-line; }
-  pre { background: var(--code-bg); padding: 14px; border-radius: 8px; overflow-x: auto;
+  .qc .answer { white-space: pre-line; }  /* keep line breaks in answers (e.g. multi-line program output) */
+  pre { background: var(--code-bg); padding: 14px; border-radius: 10px; border: 1px solid var(--line); overflow-x: auto;
         font: 14px/1.45 ui-monospace, Menlo, Consolas, monospace; margin: 14px 0 0; }
   .hwfig { display: block; max-width: min(100%, 360px); margin: 10px 0; padding: 6px; background: #fff; border-radius: 8px; }
   .warn-box { margin-top: 10px; padding: 8px 12px; border-radius: 8px; background: var(--note-bg); font-size: .9rem; }
@@ -74,7 +174,8 @@
   .formula .katex-display { margin: 10px 0; }
   .formula .katex { font-size: 1.15em; }
   .formula-line.raw { font: 14px/1.6 ui-monospace, Menlo, Consolas, monospace; padding: 8px 0; }
-  .box { margin-top: 16px; padding: 12px 14px; border-radius: 8px; background: var(--note-bg); white-space: pre-line; }
+  .box { margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: var(--note-bg); border: 1px solid var(--line);
+         border-left: 3px solid var(--accent-2); white-space: pre-line; }
   .label { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
   .wr { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
   .wr > div { min-width: 0; }
@@ -114,7 +215,6 @@
   .reason { margin-top: 6px; font-size: .95rem; }
   .qc { margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 14px; }
   .qc .answer { margin-top: 8px; }
-  .nav { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
 
   /* Figures: inline SVGs from tools/figures.py, coloured by these classes */
   .figs { display: flex; flex-wrap: wrap; gap: 16px 24px; margin-top: 16px; }
@@ -147,13 +247,14 @@
   /* Interactive demos (demos.js) */
   .practice { display: inline-block; margin-left: 8px; font-size: .75rem; color: var(--muted);
               border: 1px dashed var(--line); border-radius: 6px; padding: 1px 7px; vertical-align: 1px; }
-  .demo { margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: var(--bg); }
-  .demo-head { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }
+  .demo { margin-top: 18px; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); border-radius: 14px; padding: 16px; background: var(--bg); }
+  .demo-head { display: inline-block; font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--accent);
+               background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
   .demo-controls { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 10px 0; }
-  .demo-controls button { padding: 6px 10px; font-size: .9rem; }
+  .demo-controls button { padding: 6px 12px; font-size: .9rem; min-height: 40px; }
   .demo-controls button.active { border-color: var(--accent); background: var(--tile); }
   .demo-slider { display: flex; align-items: center; gap: 8px; font-size: .9rem; }
-  .demo-slider input { accent-color: var(--accent); width: 130px; }
+  .demo-slider input { accent-color: var(--accent); width: 150px; min-height: 32px; }
   .demo-slider output { font-variant-numeric: tabular-nums; min-width: 2.6em; }
   .demo input.num { width: 4.2em; font: inherit; padding: 4px 6px; border: 1px solid var(--line);
                     border-radius: 6px; background: var(--card); color: var(--text); }
@@ -212,49 +313,108 @@
   .fig .charge.waiting { opacity: .45; }
 
   /* Quiz */
-  .q { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin-top: 16px;
-        box-shadow: 0 1px 2px rgba(74, 59, 42, 0.06), 0 4px 14px rgba(74, 59, 42, 0.05); }
-  .q .src { font-size: .8rem; color: var(--muted); }
-  .q .stem { font-weight: 600; margin: 4px 0 0; white-space: pre-line; }
-  .opts { display: grid; gap: 8px; margin-top: 12px; }
-  .opts button { text-align: left; padding: 10px 14px; }
+  .q { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; margin-top: 14px;
+       box-shadow: var(--shadow); scroll-margin-top: calc(var(--bar-h) + 70px); transition: border-color .2s; }
+  .q.is-ok { border-color: color-mix(in srgb, var(--right) 55%, var(--line)); }
+  .q.is-bad { border-color: color-mix(in srgb, var(--wrong) 55%, var(--line)); }
+  .q .src { font: 700 .78rem ui-monospace, Menlo, Consolas, monospace; color: var(--muted); }
+  .q .stem { font-weight: 650; margin: 6px 0 0; white-space: pre-line; }
+  .opts { display: grid; gap: 8px; margin-top: 14px; }
+  .opts button { text-align: left; padding: 12px 16px; min-height: 48px; border-radius: 12px; background: var(--bg); }
   .opts button.correct { border-color: var(--right); background: var(--right-bg); }
   .opts button.chosen-wrong { border-color: var(--wrong); background: var(--wrong-bg); }
   .opts button:disabled { opacity: 1; cursor: default; }
   .fill-row { display: flex; gap: 8px; }
   .fill-row.open { flex-wrap: wrap; }
   .fill-row.open .fill { flex-basis: 100%; }
-  .fill { flex: 1; min-width: 0; font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px;
-          background: var(--card); color: var(--text); }
+  .fill { flex: 1; min-width: 0; min-height: 48px; font: inherit; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px;
+          background: var(--bg); color: var(--text); }
+  .fill:focus { outline: none; border-color: var(--accent); }
   .fill.correct { border-color: var(--right); background: var(--right-bg); }
   .fill.chosen-wrong { border-color: var(--wrong); background: var(--wrong-bg); }
   .fill-err { font-size: .85rem; color: var(--wrong); }
+  .own-right { margin-top: 10px; font-size: .9rem; border-style: dashed; color: var(--right); }
   .why { margin-top: 12px; font-size: .95rem; }
   .why b.ok { color: var(--right); } .why b.no { color: var(--wrong); }
-  .score { position: sticky; bottom: 0; margin-top: 20px; padding: 12px 16px; border-radius: 12px;
-           background: var(--card); border: 1px solid var(--line);
-           display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  /* Home hero: CSS-only math/CS doodles (no JS, cheap on low-RAM laptops) */
-  .hero { color: var(--accent); margin: 12px 0 4px; }
-  .hero svg { display: block; width: 100%; height: auto; fill: none; stroke: currentColor; stroke-linecap: round; }
-  .hero .wave { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: hero-draw 2.4s ease-out forwards; }
-  .hero .tree line { stroke-width: 2; opacity: .6; }
-  .hero .node { fill: var(--card); stroke-width: 2; opacity: 0; animation: hero-pop .4s ease-out forwards; animation-delay: calc(1.2s + var(--i) * .25s); }
-  .hero .sym { fill: var(--muted); stroke: none; font-family: Georgia, serif; animation: hero-float 6s ease-in-out infinite; animation-delay: calc(var(--i) * -1.2s); }
-  @keyframes hero-draw { to { stroke-dashoffset: 0; } }
-  @keyframes hero-pop { to { opacity: 1; } }
-  @keyframes hero-float { 50% { transform: translateY(-6px); } }
-  /* Menu rows: gentle staggered entrance */
-  .row { animation: row-in .4s ease-out both; }
-  .row:nth-child(2) { animation-delay: 60ms; } .row:nth-child(3) { animation-delay: 120ms; }
-  .row:nth-child(4) { animation-delay: 180ms; } .row:nth-child(n+5) { animation-delay: 240ms; }
-  @keyframes row-in { from { opacity: 0; transform: translateY(6px); } }
+  .score { position: sticky; bottom: max(10px, env(safe-area-inset-bottom)); margin-top: 20px; padding: 10px 12px 10px 18px; border-radius: 14px;
+           background: var(--bar-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--line); box-shadow: var(--shadow);
+           display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 600; }
+
+  /* Quiz number navigator: green right, red wrong, yellow shown-but-not-scored; tap to jump */
+  .qnav-wrap { position: sticky; top: var(--bar-h); z-index: 20; margin: 10px -4px 0; padding: 8px 4px;
+               background: var(--bar-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .qnav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 2px; }
+  .qn { flex: none; min-width: 42px; min-height: 38px; padding: 0 8px; border-radius: 10px; border: 1px dashed var(--muted);
+        background: var(--card); color: var(--muted); font: 700 .85rem ui-monospace, Menlo, Consolas, monospace; }
+  .qn.ok { background: var(--right-bg); color: var(--right); border: 1px solid var(--right); }
+  .qn.bad { background: var(--wrong-bg); color: var(--wrong); border: 1px solid var(--wrong); }
+  .qn.shown { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn); }
+  .qn-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .78rem; color: var(--muted); margin-top: 6px; }
+  .qn-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  .qn-legend .ok-sw { background: var(--right); } .qn-legend .bad-sw { background: var(--wrong); }
+  .qn-legend .shown-sw { background: var(--warn); } .qn-legend .todo-sw { border: 1px dashed var(--muted); }
+  /* Subject colours are bright for the dark theme; on white they are darkened so icons stay readable */
+  :root[data-theme="light"] .scard .ic, :root[data-theme="light"] .shead .ic, :root[data-theme="light"] .row .tile { color: color-mix(in srgb, var(--sc, var(--subj)) 70%, #000); }
+  :root[data-theme="light"] .slide-prog i { background: color-mix(in srgb, var(--subj) 80%, #000); }
+
+  /* Coding practice: problem left, editor right (stacked below a landscape iPad) */
+  .lc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 14px; margin-top: 10px; align-items: start; }
+  .lc-prob, .lc-work { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; min-width: 0; box-shadow: var(--shadow); }
+  .lc-work { position: sticky; top: calc(var(--bar-h) + 10px); display: grid; gap: 10px; }
+  @media (max-width: 1023px) { .lc { grid-template-columns: minmax(0, 1fr); } .lc-work { position: static; } }
+  main:has(.lc) { max-width: 1280px; }
+  .lc-prob h2 { margin-top: 12px; }
+  .lc-desc p { margin: 0 0 10px; } .lc-desc code { font: .9em ui-monospace, Menlo, Consolas, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 5px; }
+  .lc-sample { margin-top: 12px; } .lc-sample pre { margin-top: 6px; }
+  .lc-how { border-left-color: var(--accent); }
+  .lc-prob > button { margin-top: 14px; }
+  .qc-a { white-space: pre-line; margin-top: 8px; }
+  .keys { display: grid; grid-template-columns: repeat(3, minmax(0, 90px)); gap: 6px; margin: 8px 0 12px; }
+  .keys span { border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; text-align: center; font: .85rem ui-monospace, Menlo, Consolas, monospace; color: var(--muted); }
+  .keys span:empty { border: 0; } .keys b { display: block; font-size: 1.1rem; color: var(--text); }
+  .ed-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .ed-head .mono { font: 700 .85rem ui-monospace, Menlo, Consolas, monospace; color: var(--muted); }
+  button.small { min-height: 36px; padding: 4px 12px; font-size: .85rem; }
+  .ed { display: flex; border: 1px solid var(--line); border-radius: 12px; background: var(--code-bg); overflow: hidden; }
+  .ed:focus-within { border-color: var(--accent); }
+  .ed-gut, .ed-ta { font: 14px/1.55 ui-monospace, Menlo, Consolas, monospace; padding: 12px 0; margin: 0; }
+  .ed-gut { flex: none; width: 3em; text-align: right; padding-right: 10px; color: var(--muted); opacity: .6; white-space: pre; overflow: hidden; user-select: none; }
+  .ed-ta { flex: 1; min-width: 0; min-height: 340px; height: 46vh; resize: vertical; border: 0; outline: none; background: transparent; color: var(--text);
+           padding-right: 12px; tab-size: 2; white-space: pre; overflow: auto; }
+  @media (pointer: coarse) { .ed-gut, .ed-ta, .ed-in { font-size: 16px; } }  /* iOS zooms into inputs below 16px */
+  .lc-lbl { display: grid; gap: 4px; font-size: .85rem; color: var(--muted); font-weight: 600; }
+  .ed-in { font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px;
+           background: var(--bg); color: var(--text); resize: vertical; }
+  .ed-in:focus { outline: none; border-color: var(--accent); }
+  .lc-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button.primary { background: var(--surface-2); font-weight: 700; }
+  button.accent { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+  .lc-status { font-size: .85rem; }
+  .lc-result { display: grid; gap: 8px; }
+  .lc-out { margin: 0; max-height: 260px; overflow: auto; white-space: pre; }
+  .lc-out.err { color: var(--wrong); white-space: pre-wrap; }
+  .verdict { font-weight: 800; padding: 10px 14px; border-radius: 12px; }
+  .verdict.ok { background: var(--right-bg); color: var(--right); } .verdict.bad { background: var(--wrong-bg); color: var(--wrong); }
+  .lc-test { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+  .lc-test summary { cursor: pointer; font: 600 .9rem ui-monospace, Menlo, Consolas, monospace; min-height: 28px; }
+  .lc-test pre { margin-top: 6px; }
+  .lc-total { margin-top: 6px; }
+  .btn-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; padding: 8px 16px; border-radius: 10px; text-decoration: none;
+              font-weight: 700; color: var(--on-accent); background: var(--accent); }
+
+  /* Slide prev/next: a sticky bar at the bottom, big enough for thumbs */
+  .nav { position: sticky; bottom: max(10px, env(safe-area-inset-bottom)); z-index: 10; display: flex; justify-content: space-between; align-items: center;
+         gap: 8px; margin-top: 16px; padding: 8px; border-radius: 16px; border: 1px solid var(--line);
+         background: var(--bar-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: var(--shadow); }
+  .nav button { min-width: 112px; min-height: 48px; font-weight: 700; }
+  .nav button.primary:not(:disabled) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
   @media (prefers-reduced-motion: reduce) {
-    .hero * { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; }
+    .scard, .card, .row, .prog i, .rail { animation: none !important; transition: none !important; }
   }
   @media (max-width: 600px) {
-    .wr { grid-template-columns: 1fr; } .card { padding: 18px; }
-    .row { gap: 14px; } .row .tile { width: 64px; height: 48px; }
+    .wr { grid-template-columns: 1fr; } .card { padding: 18px; } .q { padding: 18px; }
+    .row { gap: 12px; padding: 12px; } .nav button { min-width: 0; flex: 1; }
   }
 
   /* Mobile Development demos (phone mock-ups, layers, lifecycle) */
@@ -318,36 +478,55 @@
 </style>
 </head>
 <body>
-<main id="app"></main>
+<header class="bar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="#/"><i>S</i><span>Study Slides</span></a>
+  <div class="spacer"></div>
+  <button class="icon-btn" id="theme-btn"></button>
+  <div class="seg" id="lang-seg"><button data-l="en">EN</button><button data-l="id">ID</button></div>
+</header>
+<div class="shell">
+  <nav class="rail" id="rail"></nav>
+  <div class="scrim" id="scrim"></div>
+  <main id="app"></main>
+</div>
 <script src="demos.js"></script>
 <script>
 // Each subject is a folder holding slides.json (lectures) and quiz.json (class quizzes).
 // Add a subject by adding a line here. `book` is the textbook named in the course slides.
+// `color` is the subject's own colour (icon, progress, highlights); leave it out to get one from PALETTE.
 const SVG_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
 const ICON_TREE = SVG_OPEN + '<circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M10.8 7.2 7 15.7M13.2 7.2l3.8 8.5"/></svg>';
 const ICON_BELL = SVG_OPEN + '<path d="M2 20h20"/><path d="M3 19c4 0 5-14 9-14s5 14 9 14"/></svg>';
 const ICON_GATE = SVG_OPEN + '<path d="M7 5h5a7 7 0 0 1 0 14H7z"/><path d="M2 9h5M2 15h5M19 12h3"/></svg>';
 const ICON_ATOM = SVG_OPEN + '<circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>';
 const ICON_ZI = SVG_OPEN + '<text x="12" y="18" text-anchor="middle" font-size="17" fill="currentColor" stroke="none">字</text></svg>';
+const ICON_CUP = SVG_OPEN + '<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg>';
+const ICON_CODE = SVG_OPEN + '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>';
 const ICON_PHONE = SVG_OPEN + '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>';
 const SUBJECTS = [
-  { id: "data-structure",        name: "Data Structure",            icon: ICON_TREE,
+  { id: "data-structure",        name: "Data Structure",            icon: ICON_TREE, color: "#60a5fa",
     book: "Data Structures and Algorithm Analysis in C++, Third Edition, Clifford A. Shaffer" },
-  { id: "statistics-probability", name: "Statistics and Probability", icon: ICON_BELL,
+  { id: "statistics-probability", name: "Statistics and Probability", icon: ICON_BELL, color: "#2dd4bf",
     book: "Probability and Statistics for Engineering and the Sciences, International 9th ed. (2017), Jay L. Devore" },
-  { id: "digital-logic",          name: "Digital Logic",             icon: ICON_GATE,
+  { id: "digital-logic",          name: "Digital Logic",             icon: ICON_GATE, color: "#a78bfa",
     book: "Digital Design: Principles and Practices, 4th ed., John F. Wakerly · lecture slides © Dr. HeWei Yu (hwyu@scut.edu.cn)" },
-  { id: "college-physics-2",      name: "College Physics 2",         icon: ICON_ATOM,
+  { id: "college-physics-2",      name: "College Physics 2",         icon: ICON_ATOM, color: "#fb923c",
     book: "Fundamentals of Physics (Halliday, Resnick & Walker) · lecture slides © mxhuang@scut.edu.cn" },
-  { id: "comprehensive-chinese-a", name: "Comprehensive Chinese A",  icon: ICON_ZI, defaultLang: "id" },
-  { id: "mobile-development",     name: "Mobile Application Development", icon: ICON_PHONE },
+  { id: "comprehensive-chinese-a", name: "Comprehensive Chinese A",  icon: ICON_ZI, color: "#f472b6", defaultLang: "id" },
+  { id: "mobile-development",     name: "Mobile Application Development", icon: ICON_PHONE, color: "#4ade80" },
+  // `app` is a standalone page in this repo that the subject page links to first;
+  // `code: true` means the folder has code.json (problems for the "Latihan coding" editor)
+  { id: "java-programming",       name: "Java Programming",          icon: ICON_CUP, color: "#fbbf24", defaultLang: "id", app: "java/", code: true,
+    book: "Introduction to Java Programming, Y. Daniel Liang" },
 ];
+const PALETTE = ["#60a5fa", "#2dd4bf", "#a78bfa", "#fb923c", "#f472b6", "#4ade80", "#facc15", "#f87171"];
+const colorOf = s => s.color || PALETTE[SUBJECTS.indexOf(s) % PALETTE.length];
 
 const ICON_QUIZ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>';
 const ICON_LECTURE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';
 const ICON_HW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
 const ICON_PDF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>';
-const HERO = `<svg viewBox="0 0 600 120" role="img" aria-label="Math and computer science doodles"><path class="wave" d="M10 70 C 60 20, 110 20, 160 70 S 260 120, 310 70 S 410 20, 460 70 S 560 120, 590 70" stroke-width="2.5"/><g class="tree"><line x1="520" y1="20" x2="495" y2="50"/><line x1="520" y1="20" x2="545" y2="50"/><circle class="node" cx="520" cy="20" r="7" style="--i:0" fill="var(--card)"/><circle class="node" cx="495" cy="50" r="7" style="--i:1" fill="var(--card)"/><circle class="node" cx="545" cy="50" r="7" style="--i:2" fill="var(--card)"/></g><text class="sym" x="40" y="30" fill="currentColor" font-size="20" stroke="none" style="--i:0">∑</text><text class="sym" x="150" y="105" fill="currentColor" font-size="20" stroke="none" style="--i:1">π</text><text class="sym" x="260" y="28" fill="currentColor" font-size="20" stroke="none" style="--i:2">λ</text><text class="sym" x="370" y="108" fill="currentColor" font-size="20" stroke="none" style="--i:3">∫</text><text class="sym" x="440" y="30" fill="currentColor" font-size="20" stroke="none" style="--i:4">01</text></svg>`;
 
 // UI strings that are not part of the slide/quiz data.
 const UI = {
@@ -359,13 +538,35 @@ const UI = {
         show: "Show answer", correct: "Correct.", wrong: "Not quite.", score: (c, a, t) => `Score: ${c} / ${t}  (${a} answered)`,
         retry: "Retry", empty: "Coming soon: nothing in this folder yet.", explain: "Explain",
         hwPractice: "Homework practice", hwSets: n => n + " homework sets", hwSolutions: "Homework solutions",
-        hwSolutionsSub: "Worked solutions (PDF)", openPdf: "📄 Full worked solutions (PDF)", officialAnswer: "Show the official answer",
+        hwSolutionsSub: "Worked solutions (PDF)", app: "Interactive lessons app", appSub: "13 chapters, animations, quizzes, teacher’s mock, run Java, draw with Pencil", openPdf: "📄 Full worked solutions (PDF)", officialAnswer: "Show the official answer",
         answerIs: "Answer: ", missingFig: "Figure not available: the original homework file was missing when this was made.",
         problem: "Problem", method: "Why this method: ", gradeable: (c, a, t) => `Score: ${c} / ${t}  (${a} answered; problems aren't scored)`,
-        wrongLbl: "✗ Wrong", rightLbl: "✓ Right", quickCheck: "Quick check", toggle: "🇮🇩 Bahasa Indonesia",
+        wrongLbl: "✗ Wrong", rightLbl: "✓ Right", quickCheck: "Quick check",
         check: "Check", typeHere: "Type your answer", typeFirst: "Type an answer first.",
+        alsoRight: "✓ My answer is also right", countedRight: "Counted as right (your call).",
+        coding: "Coding practice", codingSub: n => n + " problems · write and run real Java here", openEditor: "💻 Open in the editor",
+        codingIntro: "Every Mock Guru question with code, LeetCode style: the problem on one side, an editor that runs real Java on the other.",
+        codeDone: (d, t) => `${d} / ${t} solved`, toSlide: "View slide →", showSolution: "Show the answer",
+        kind: { run: "Run & check", fill: "Fill the blank", output: "Predict the output", task: "Write the program" },
+        how: { run: "▶ Run the code to check your answer, then change it and see what happens.",
+               fill: "Replace the ____ so the program compiles, then ✓ Submit.",
+               output: "Type what you think it prints, ✓ Check, then ▶ Run to see for real. Spaces count.",
+               task: "Write the program, ▶ Run it with your own input, then ✓ Submit to run every test." },
+        example: n => "Example " + n, inputLbl: "Input: ", outputLbl: "Output", wantLbl: "Should print: ", wantTwo: (a, b) => `largest ${a}, count ${b}`,
+        reset: "Reset", stdinLbl: "Input (stdin)", stdinPh: "what you would type, e.g. 1000 4.25 1",
+        guessLbl: "Your prediction", guessPh: "type the exact output…", checkGuess: "✓ Check", guessFirst: "Type your prediction first.",
+        guessRight: "✅ Right, that's exactly what it prints.", guessWrong: "❌ Not the same as the real output.", guessHint: "Press ▶ Run to see the real output and compare.",
+        run: "▶ Run", submit: "✓ Submit", accepted: (p, t) => `✅ Accepted · ${p}/${t} tests`, wrongAns: (p, t) => `❌ Wrong answer · ${p}/${t} tests`,
+        compileErr: "❌ Compile error", fillFirst: "Fill the blank first.", timeout: "⏱ Stopped after 3 s (endless loop?)",
+        netErr: "Java could not start. It needs internet the first time (about 30 MB).",
+        jstatus: { load: "Starting Java (first time ≈ 10 s)…", compile: "Compiling…", run: "Running…" },
         hideHelp: "🙈 Hide pinyin and meaning", showHelp: "👀 Show pinyin and meaning",
-        tapToPeek: "Tap a line to peek.", showSample: "Show a sample answer", sampleAnswer: "Sample answer (not scored):", readStory: "Read the story: " },
+        tapToPeek: "Tap a line to peek.", showSample: "Show a sample answer", sampleAnswer: "Sample answer (not scored):", readStory: "Read the story: ",
+        heroTitle: "Pick a subject, keep going.", heroSub: "Lectures, class quizzes and homework for every course, in English and Bahasa Indonesia.",
+        stSubjects: "subjects", stSlides: "slides", stQuestions: "quiz questions", stDemos: "interactive demos",
+        subjects: "Subjects", home: "Home", pSlides: "Slides", pQuiz: "Quizzes", pHw: "Homework",
+        quizDone: (d, t) => `${d} / ${t} quizzes done`, bestAvg: p => `best average ${p}%`, best: p => `Best ${p}%`,
+        lgOk: "right", lgBad: "wrong", lgShown: "answer shown", lgTodo: "not yet", toLight: "Light theme", toDark: "Dark theme", menu: "Menu" },
   id: { pick: "Pilih mata kuliah.", all: "← Semua mata kuliah", soon: "Segera hadir", quizzes: "Kuis kelas",
         toPractice: n => n + " untuk latihan", lectures: "Materi kuliah", chaptersOf: n => n + " bab slide",
         slides: n => n + " slide", questions: n => n + " soal", back: "← Kembali", next: "Lanjut →",
@@ -374,13 +575,35 @@ const UI = {
         show: "Tampilkan jawaban", correct: "Benar.", wrong: "Belum tepat.", score: (c, a, t) => `Skor: ${c} / ${t}  (${a} dijawab)`,
         retry: "Ulangi", empty: "Segera hadir: folder ini belum berisi apa pun.", explain: "Penjelasan",
         hwPractice: "Latihan PR", hwSets: n => n + " set PR", hwSolutions: "Pembahasan PR",
-        hwSolutionsSub: "Pembahasan lengkap (PDF)", openPdf: "📄 Pembahasan lengkap (PDF)", officialAnswer: "Tampilkan jawaban resmi",
+        hwSolutionsSub: "Pembahasan lengkap (PDF)", app: "Aplikasi pelajaran interaktif", appSub: "13 bab, animasi, quiz, mock guru, run Java, coret pakai Pencil", openPdf: "📄 Pembahasan lengkap (PDF)", officialAnswer: "Tampilkan jawaban resmi",
         answerIs: "Jawaban: ", missingFig: "Gambar tidak tersedia: file PR asli hilang saat ini dibuat.",
         problem: "Soal", method: "Mengapa metode ini: ", gradeable: (c, a, t) => `Skor: ${c} / ${t}  (${a} dijawab; soal uraian tidak dinilai)`,
-        wrongLbl: "✗ Salah", rightLbl: "✓ Benar", quickCheck: "Cek cepat", toggle: "🇬🇧 English",
+        wrongLbl: "✗ Salah", rightLbl: "✓ Benar", quickCheck: "Cek cepat",
         check: "Periksa", typeHere: "Ketik jawabanmu", typeFirst: "Ketik jawaban dulu.",
+        alsoRight: "✓ Jawabanku juga benar", countedRight: "Dihitung benar (menurut penilaianmu).",
+        coding: "Latihan coding", codingSub: n => n + " soal · nulis dan run Java beneran di sini", openEditor: "💻 Buka di editor",
+        codingIntro: "Semua soal Mock Guru yang ada kodenya, gaya LeetCode: soal di satu sisi, editor yang nge-run Java beneran di sisi lain.",
+        codeDone: (d, t) => `${d} / ${t} beres`, toSlide: "Liat slide →", showSolution: "Liat jawabannya",
+        kind: { run: "Run & cek", fill: "Isi yang kosong", output: "Tebak output", task: "Bikin program" },
+        how: { run: "▶ Run kodenya buat ngecek jawaban lu, terus coba ubah-ubah dan liat apa yang kejadian.",
+               fill: "Ganti ____ biar programnya bisa di-compile, terus ✓ Submit.",
+               output: "Ketik dulu tebakan output lu, ✓ Cek, baru ▶ Run buat liat aslinya. Spasi juga diitung.",
+               task: "Tulis programnya, ▶ Run pakai input lu sendiri, terus ✓ Submit buat ngejalanin semua tes." },
+        example: n => "Contoh " + n, inputLbl: "Input: ", outputLbl: "Output", wantLbl: "Harusnya: ", wantTwo: (a, b) => `terbesar ${a}, count ${b}`,
+        reset: "Reset", stdinLbl: "Input (stdin)", stdinPh: "yang bakal lu ketik, misal 1000 4.25 1",
+        guessLbl: "Tebakan lu", guessPh: "ketik output persisnya…", checkGuess: "✓ Cek", guessFirst: "Tebak dulu bro.",
+        guessRight: "✅ Bener, persis itu yang ke-print.", guessWrong: "❌ Belum sama kayak output aslinya.", guessHint: "Pencet ▶ Run buat liat output aslinya, terus bandingin.",
+        run: "▶ Run", submit: "✓ Submit", accepted: (p, t) => `✅ Accepted · ${p}/${t} tes`, wrongAns: (p, t) => `❌ Wrong answer · ${p}/${t} tes`,
+        compileErr: "❌ Compile error", fillFirst: "Isi dulu yang kosong.", timeout: "⏱ Distop setelah 3 detik (loop gak berhenti?)",
+        netErr: "Java gagal nyala. Pertama kali butuh internet (sekitar 30 MB).",
+        jstatus: { load: "Nyalain Java (pertama kali ± 10 detik)…", compile: "Compiling…", run: "Running…" },
         hideHelp: "🙈 Sembunyikan pinyin dan arti", showHelp: "👀 Tampilkan pinyin dan arti",
-        tapToPeek: "Ketuk baris untuk mengintip.", showSample: "Tampilkan contoh jawaban", sampleAnswer: "Contoh jawaban (tidak dinilai):", readStory: "Baca ceritanya: " },
+        tapToPeek: "Ketuk baris untuk mengintip.", showSample: "Tampilkan contoh jawaban", sampleAnswer: "Contoh jawaban (tidak dinilai):", readStory: "Baca ceritanya: ",
+        heroTitle: "Pilih mata kuliah, lanjut belajar.", heroSub: "Materi kuliah, kuis kelas, dan PR untuk setiap mata kuliah, dalam bahasa Inggris dan Indonesia.",
+        stSubjects: "mata kuliah", stSlides: "slide", stQuestions: "soal kuis", stDemos: "demo interaktif",
+        subjects: "Mata kuliah", home: "Beranda", pSlides: "Slide", pQuiz: "Kuis", pHw: "PR",
+        quizDone: (d, t) => `${d} / ${t} kuis selesai`, bestAvg: p => `rata-rata terbaik ${p}%`, best: p => `Terbaik ${p}%`,
+        lgOk: "benar", lgBad: "salah", lgShown: "jawaban dilihat", lgTodo: "belum", toLight: "Tema terang", toDark: "Tema gelap", menu: "Menu" },
 };
 
 const app = document.getElementById("app");
@@ -388,6 +611,10 @@ const cache = {};
 let lang = "en", langPicked = false;  // until the visitor picks, a subject can set its own defaultLang
 try { const saved = localStorage.getItem("lang"); if (saved) { lang = saved; langPicked = true; } } catch (e) {}
 const ui = () => UI[lang];
+// Best quiz score per chapter, kept in this browser only (localStorage), so it is not shared between devices.
+const bestKey = (id, n) => "best:" + id + "/" + n;
+function getBest(id, n) { try { const v = localStorage.getItem(bestKey(id, n)); return v === null ? null : +v; } catch (e) { return null; } }
+function setBest(id, n, pct) { const b = getBest(id, n); if (b === null || pct > b) try { localStorage.setItem(bestKey(id, n), pct); } catch (e) {} }
 const tr = o => (o && typeof o === "object" ? o[lang] || o.en : o);  // pick {en, id} text
 
 function el(tag, attrs = {}, ...kids) {
@@ -422,48 +649,134 @@ function chaptersOf(slides) {
   return out;
 }
 
-function row(href, tileHtml, title, sub) {
+function row(href, tileHtml, title, sub, pill) {
   return el("a", { class: "row", href },
     el("span", { class: "tile", html: tileHtml }),
     el("span", { class: "text" }, el("b", {}, title), el("span", { class: "muted" }, sub)),
+    pill ? el("span", { class: "pill on" }, pill) : null,
     el("span", { class: "chev" }, "›"));
 }
 
+// The way back up (the language switch now lives in the top bar).
 function topbar(backHref, backText) {
-  return el("div", { class: "topbar" },
-    el("a", { href: backHref }, backText),
-    el("button", { onclick: () => {
-      lang = lang === "en" ? "id" : "en";
-      langPicked = true;
-      try { localStorage.setItem("lang", lang); } catch (e) {}
-      route();
-    } }, ui().toggle));
+  return el("a", { class: "crumb", href: backHref }, backText);
 }
 
+// Top bar: EN/ID, light/dark, and the menu button that opens the rail on narrow screens.
+function setLang(l) {
+  lang = l; langPicked = true;
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+  route();
+}
+document.querySelectorAll("#lang-seg button").forEach(b => b.onclick = () => b.dataset.l !== lang && setLang(b.dataset.l));
+const themeBtn = document.getElementById("theme-btn");
+const SUN = SVG_OPEN + '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON = SVG_OPEN + '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function paintBar() {
+  const light = document.documentElement.dataset.theme === "light";
+  themeBtn.innerHTML = light ? MOON : SUN;
+  themeBtn.setAttribute("aria-label", light ? ui().toDark : ui().toLight);
+  themeBtn.title = themeBtn.getAttribute("aria-label");
+  document.getElementById("menu-btn").setAttribute("aria-label", ui().menu);
+  document.querySelectorAll("#lang-seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
+  document.documentElement.lang = lang;
+}
+themeBtn.onclick = () => {
+  const light = document.documentElement.dataset.theme !== "light";
+  if (light) document.documentElement.dataset.theme = "light"; else delete document.documentElement.dataset.theme;
+  try { localStorage.setItem("theme", light ? "light" : "dark"); } catch (e) {}
+  paintBar();
+};
+const menuOpen = open => {
+  document.body.classList.toggle("menu-open", open);
+  document.getElementById("menu-btn").setAttribute("aria-expanded", open);
+};
+document.getElementById("menu-btn").onclick = () => menuOpen(!document.body.classList.contains("menu-open"));
+document.getElementById("scrim").onclick = () => menuOpen(false);
+
+// Left rail: every subject; the open one also lists its sections.
+async function renderRail(subject, view) {
+  const link = (href, on, ...kids) => el("a", { href, class: on ? "on" : "" }, ...kids);
+  const items = [el("h4", {}, ui().subjects), link("#/", !subject, el("span", { class: "dot", style: "--sc: var(--muted)" }), ui().home)];
+  for (const s of SUBJECTS) {
+    items.push(link("#/" + s.id, subject === s && !view, el("span", { class: "dot", style: "--sc:" + colorOf(s) }), s.name));
+    if (s !== subject) continue;
+    const [slides, quiz, hw] = await Promise.all([load(s.id, "slides"), load(s.id, "quiz"), load(s.id, "homework")]);
+    const sub = el("div", { class: "sub" });
+    if (s.app) sub.append(link(s.app, false, ui().app));
+    if (s.code) sub.append(link("#/" + s.id + "/code", view === "code", ui().coding));
+    if (quiz) sub.append(link("#/" + s.id + "/quiz", view === "quiz", ui().quizzes));
+    if (slides) sub.append(link("#/" + s.id + "/lectures", view === "lectures" || view === "slides", ui().lectures));
+    if (hw) sub.append(link("#/" + s.id + "/homework", view === "homework", ui().hwPractice),
+                       link("#/" + s.id + "/solutions", view === "solutions", ui().hwSolutions));
+    if (sub.children.length) items.push(sub);
+  }
+  document.getElementById("rail").replaceChildren(...items);
+}
+
+// Count a number up from 0 (skipped when the visitor prefers less motion).
+function countUp(node, to) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { node.textContent = to; return; }
+  const t0 = performance.now();
+  const step = t => {
+    const k = Math.min(1, (t - t0) / 700);
+    node.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// Home: a hero with stat counters, then one card per subject (what it has, quizzes done, best average).
 function renderHome() {
-  const rows = SUBJECTS.map(s => row("#/" + s.id, s.icon, s.name, "…"));
+  const stat = label => { const b = el("b", {}, "…"); return [b, el("div", {}, b, el("span", {}, label))]; };
+  const [nSubj, stSubj] = stat(ui().stSubjects), [nSlides, stSlides] = stat(ui().stSlides),
+        [nQs, stQs] = stat(ui().stQuestions), [nDemos, stDemos] = stat(ui().stDemos);
+  const cards = SUBJECTS.map((s, i) => {
+    const sub = el("div", { class: "sub" }, "…"), pills = el("div", { class: "pills" }),
+          best = el("div", { class: "best" }), bar = el("i", {});
+    const card = el("a", { class: "scard", href: "#/" + s.id, style: `--sc:${colorOf(s)};--i:${i}` },
+      el("span", { class: "ic", html: s.icon }), el("h3", {}, s.name), sub, pills, best, el("div", { class: "prog" }, bar));
+    return { s, card, sub, pills, best, bar };
+  });
   app.replaceChildren(
-    el("div", { class: "topbar" }, el("h1", {}, "Study Slides"),
-      el("button", { onclick: () => { lang = lang === "en" ? "id" : "en"; langPicked = true;
-        try { localStorage.setItem("lang", lang); } catch (e) {} route(); } }, ui().toggle)),
-    el("div", { class: "hero", html: HERO }),
-    el("p", { class: "muted" }, ui().pick),
-    el("div", { class: "rows" }, ...rows));
-  SUBJECTS.forEach((s, i) => load(s.id, "slides").then(d => {
-    rows[i].querySelector(".muted").textContent = d ? ui().homeSub(chaptersOf(d).length, d.length) : ui().soon;
-  }));
+    el("section", { class: "hero" }, el("h1", {}, ui().heroTitle), el("p", {}, ui().heroSub),
+      el("div", { class: "stats" }, stSubj, stSlides, stQs, stDemos)),
+    el("div", { class: "grid" }, ...cards.map(c => c.card)));
+  countUp(nSubj, SUBJECTS.length);
+  Promise.all(cards.map(async c => {
+    const [slides, quiz, hw] = await Promise.all([load(c.s.id, "slides"), load(c.s.id, "quiz"), load(c.s.id, "homework")]);
+    c.sub.textContent = slides ? ui().homeSub(chaptersOf(slides).length, slides.length) : ui().soon;
+    c.pills.replaceChildren(...[[c.s.app, "App"], [slides, ui().pSlides], [quiz, ui().pQuiz], [hw, ui().pHw]]
+      .filter(([d]) => d).map(([, t], k) => el("span", { class: "pill" + (k ? "" : " on") }, t)));
+    if (quiz) {
+      const bests = quiz.map((_, n) => getBest(c.s.id, n + 1)).filter(v => v !== null);
+      c.best.classList.toggle("muted", !bests.length);
+      c.best.textContent = ui().quizDone(bests.length, quiz.length) +
+        (bests.length ? " · " + ui().bestAvg(Math.round(bests.reduce((x, y) => x + y, 0) / bests.length)) : "");
+      requestAnimationFrame(() => { c.bar.style.width = (100 * bests.length / quiz.length) + "%"; });
+    } else c.bar.parentNode.hidden = true;
+    return { slides, quiz };
+  })).then(all => {
+    countUp(nSlides, all.reduce((n, d) => n + (d.slides ? d.slides.length : 0), 0));
+    countUp(nQs, all.reduce((n, d) => n + (d.quiz ? d.quiz.reduce((m, c) => m + c.questions.length, 0) : 0), 0));
+    countUp(nDemos, all.reduce((n, d) => n + (d.slides ? d.slides.filter(x => x.demo && window.DEMOS && DEMOS[x.demo]).length : 0), 0));
+  });
 }
 
 async function renderSubject(subject) {
   const [slides, quiz, hw] = await Promise.all([load(subject.id, "slides"), load(subject.id, "quiz"), load(subject.id, "homework")]);
   const rows = [];
+  if (subject.app) rows.push(row(subject.app, ICON_LECTURE, ui().app, ui().appSub));
+  const code = subject.code && await load(subject.id, "code");
+  if (code) rows.push(row("#/" + subject.id + "/code", ICON_CODE, ui().coding, ui().codingSub(code.length)));
   if (quiz) rows.push(row("#/" + subject.id + "/quiz", ICON_QUIZ, ui().quizzes, ui().toPractice(quiz.length)));
   if (slides) rows.push(row("#/" + subject.id + "/lectures", ICON_LECTURE, ui().lectures, ui().chaptersOf(chaptersOf(slides).length)));
   if (hw) {
     rows.push(row("#/" + subject.id + "/homework", ICON_HW, ui().hwPractice, ui().hwSets(hw.length)));
     rows.push(row("#/" + subject.id + "/solutions", ICON_PDF, ui().hwSolutions, ui().hwSolutionsSub));
   }
-  app.replaceChildren(topbar("#/", ui().all), el("h1", {}, subject.name),
+  app.replaceChildren(topbar("#/", ui().all),
+    el("div", { class: "shead" }, el("span", { class: "ic", html: subject.icon }), el("h1", {}, subject.name)),
     ...(subject.book ? [el("p", { class: "muted" }, ui().textbook + subject.book)] : []),
     rows.length ? el("div", { class: "rows" }, ...rows) : el("p", { class: "muted" }, ui().empty));
 }
@@ -473,7 +786,8 @@ async function renderQuizList(subject) {
   if (!quiz) return renderSubject(subject);
   app.replaceChildren(topbar("#/" + subject.id, "← " + subject.name), el("h1", {}, ui().quizzes),
     el("div", { class: "rows" }, ...quiz.map((c, i) =>
-      row("#/" + subject.id + "/quiz/" + (i + 1), ICON_QUIZ, tr(c.chapter), ui().questions(c.questions.length)))));
+      row("#/" + subject.id + "/quiz/" + (i + 1), ICON_QUIZ, tr(c.chapter), ui().questions(c.questions.length),
+        getBest(subject.id, i + 1) !== null ? ui().best(getBest(subject.id, i + 1)) : null))));
 }
 
 async function renderLectureList(subject) {
@@ -492,6 +806,7 @@ async function renderQuiz(subject, n) {
   const total = chap.questions.filter(q => !q.model).length;  // open questions aren't scored
   let answered = 0, correct = 0;
   const scoreText = el("span", {}, ui().score(0, 0, total));
+  const navBtns = [];
 
   let lastStory = null;
   const cards = chap.questions.flatMap((q, qi) => {
@@ -499,17 +814,32 @@ async function renderQuiz(subject, n) {
     const story = q.story && q.story !== lastStory ? storyBox(chap.stories[q.story]) : null;
     lastStory = q.story || null;
     const why = el("div", { class: "why" }); why.hidden = true;
+    const nb = el("button", { class: "qn", onclick: () => card.scrollIntoView({ behavior: "smooth", block: "start" }) }, String(qi + 1));
+    navBtns.push(nb);
     const mark = ok => {
       answered++; if (ok) correct++;
       why.replaceChildren(el("b", { class: ok ? "ok" : "no" }, ok ? ui().correct : ui().wrong), " ", tr(q.why));
       why.hidden = false;
       scoreText.textContent = ui().score(correct, answered, total);
+      nb.classList.add(ok ? "ok" : "bad");
+      card.classList.add(ok ? "is-ok" : "is-bad");
+      if (answered === total) setBest(subject.id, n, Math.round(100 * correct / total));
+    };
+    // The student's own call that a "wrong" typed answer is just another right way to say it.
+    const markRight = () => {
+      correct++;
+      why.firstChild.replaceWith(el("b", { class: "ok" }, ui().countedRight));
+      scoreText.textContent = ui().score(correct, answered, total);
+      nb.classList.replace("bad", "ok");
+      card.classList.replace("is-bad", "is-ok");
+      if (answered === total) setBest(subject.id, n, Math.round(100 * correct / total));
     };
     let answerBox;
     if (q.model) {  // open question: many answers are right, so show a sample answer to compare with
       const input = el("input", { type: "text", class: "fill", placeholder: ui().typeHere, lang: "zh-CN" });
       const btn = el("button", { onclick: () => {
         btn.disabled = true;
+        nb.classList.add("shown");
         why.replaceChildren(el("b", {}, ui().sampleAnswer), " ", tr(q.model));
         why.hidden = false;
       } }, ui().showSample);
@@ -524,7 +854,14 @@ async function renderQuiz(subject, n) {
         const ok = q.accept.some(a => norm(a) === norm(input.value));
         input.classList.add(ok ? "correct" : "chosen-wrong");
         mark(ok);
-        if (!ok) why.append(el("div", {}, ui().answerIs + q.accept[0]));
+        if (!ok) {
+          const own = el("button", { class: "own-right", onclick: () => {
+            own.remove();
+            input.classList.replace("chosen-wrong", "correct");
+            markRight();
+          } }, ui().alsoRight);
+          why.append(el("div", {}, ui().answerIs + q.accept[0]), own);
+        }
       } }, ui().check);
       input.oninput = () => { err.hidden = true; };
       input.onkeydown = e => { if (e.key === "Enter") btn.click(); };
@@ -548,10 +885,14 @@ async function renderQuiz(subject, n) {
     return story ? [story, card] : [card];
   });
 
+  const legend = (cls, t) => el("span", {}, el("i", { class: cls }), t);
   app.replaceChildren(
     topbar("#/" + subject.id + "/quiz", "← " + ui().quizzes),
     el("h1", {}, tr(chap.chapter)),
     ...(chap.note ? [el("div", { class: "box" }, tr(chap.note))] : []),
+    el("div", { class: "qnav-wrap" }, el("div", { class: "qnav" }, ...navBtns),
+      el("div", { class: "qn-legend" }, legend("ok-sw", ui().lgOk), legend("bad-sw", ui().lgBad),
+        ...(chap.questions.some(q => q.model) ? [legend("shown-sw", ui().lgShown)] : []), legend("todo-sw", ui().lgTodo))),
     ...cards,
     el("div", { class: "score" }, scoreText, el("button", { onclick: () => { renderQuiz(subject, n); window.scrollTo(0, 0); } }, ui().retry)));
 }
@@ -562,8 +903,10 @@ function renderSlide(subject, slides, i) {
   const go = k => { location.hash = "#/" + subject.id + "/slides/" + (k + 1); };
   const card = el("div", { class: "card" },
     el("div", { class: "chapter" }, t.chapter),
-    el("span", { class: "tag " + s.tag }, s.tag),
-    s.practice ? el("span", { class: "practice" }, ui().practised + s.practice) : null,
+    el("div", { class: "slide-top" }, el("span", { class: "tag " + s.tag }, s.tag),
+      s.practice ? el("span", { class: "practice" }, ui().practised + s.practice) : null,
+      el("span", { class: "count" }, (i + 1) + " / " + slides.length)),
+    el("div", { class: "prog slide-prog" }, el("i", { style: `width:${100 * (i + 1) / slides.length}%` })),
     el("h2", {}, t.title),
     s.word || s.zh ? zhTools() : null,
     s.word ? wordBoxes(s.word) : null,
@@ -573,6 +916,8 @@ function renderSlide(subject, slides, i) {
     s.code ? el("pre", {}, s.code) : null,
     s.images ? el("div", { class: "figs" }, ...s.images.map(im => figure(subject.id + "/" + im.src, tr(im.caption)))) : null,
     s.demo && window.DEMOS && DEMOS[s.demo] ? demoBox(s.demo) : null,
+    (cache[subject.id + "/code"] || []).some(p => p.ref === refOf(s))
+      ? el("a", { class: "btn-link", href: "#/" + subject.id + "/code/" + refOf(s) }, ui().openEditor) : null,
     t.explain ? el("div", { class: "box" }, el("div", { class: "label" }, ui().explain), t.explain) : null,
     s.wrong_right ? el("div", {},
       el("div", { class: "wr" },
@@ -581,14 +926,15 @@ function renderSlide(subject, slides, i) {
       el("div", { class: "reason" }, t.wrong_right_reason || s.wrong_right.reason)) : null,
     t.quick_check ? quickCheck(t.quick_check) : null
   );
+  const next = prevNext(ui().next, i < slides.length - 1, () => go(i + 1));
+  next.classList.add("primary");
   app.replaceChildren(
-    topbar("#/" + subject.id + "/lectures", "← " + ui().lectures),
-    el("h1", {}, subject.name),
+    topbar("#/" + subject.id + "/lectures", "← " + subject.name + " · " + ui().lectures),
     card,
     el("div", { class: "nav" },
       prevNext(ui().back, i > 0, () => go(i - 1)),
       el("span", { class: "muted" }, (i + 1) + " / " + slides.length),
-      prevNext(ui().next, i < slides.length - 1, () => go(i + 1))));
+      next));
   document.onkeydown = e => {
     if (e.key === "ArrowLeft" && i > 0) go(i - 1);
     if (e.key === "ArrowRight" && i < slides.length - 1) go(i + 1);
@@ -771,6 +1117,194 @@ function formulaBox(lines) {
   }));
 }
 
+// ---------- "Latihan coding": LeetCode-style editor for the problems in <subject>/code.json ----------
+// The statement comes from the slide with the same ref ("I-8", "IV-2"…); code.json adds the code and tests.
+// Java runs in the browser with java-run.js (CheerpJ), loaded only when an editor opens.
+const refOf = s => s.title.split(" ")[0];
+const codeKey = (id, ref) => "code:" + id + "/" + ref, doneKey = (id, ref) => "codeok:" + id + "/" + ref;
+const store = {
+  get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set: (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} },
+};
+
+let jrunLoading = null;
+function loadJrun() {
+  if (window.JRUN) return Promise.resolve();
+  return jrunLoading = jrunLoading || new Promise((res, rej) => {
+    const s = document.createElement("script"); s.src = "java-run.js"; s.onload = res; s.onerror = rej; document.head.append(s);
+  });
+}
+
+// Task checks: the same rules as the Java app (and tools/java-programming/make_code.py).
+const nums = s => (String(s).match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+const lastLines = s => String(s).trim().split("\n").slice(-2).join("\n");
+const CHECKS = {
+  near: (o, t) => { const v = nums(lastLines(o)).pop(); return v != null && Math.abs(v - t.val) <= 0.0101; },
+  lastNum: (o, t) => nums(lastLines(o)).pop() === t.val,
+  lastTwo: (o, t) => { const v = nums(lastLines(o)).slice(-2); return v.length === 2 && v[0] === t.val[0] && v[1] === t.val[1]; },
+  inOut: (o, t) => { const l = String(o).trim().split("\n").pop() || ""; const no = /\bnot\b|outside/i.test(l), yes = /\bin\b|inside|within/i.test(l); return t.inside ? yes && !no : no; },
+};
+const wantText = t => t.check === "near" ? "… " + t.val.toFixed(2) : t.check === "lastNum" ? "… " + t.val
+  : t.check === "lastTwo" ? ui().wantTwo(t.val[0], t.val[1]) : (t.inside ? "… is in the rectangle" : "… is not in the rectangle");
+const sameOut = (a, b) => a.replace(/\r\n/g, "\n").replace(/\s+$/, "") === b.replace(/\r\n/g, "\n").replace(/\s+$/, "");
+
+async function renderCodeList(subject) {
+  const [code, slides] = await Promise.all([load(subject.id, "code"), load(subject.id, "slides")]);
+  if (!code) return renderSubject(subject);
+  const byRef = Object.fromEntries(slides.map(s => [refOf(s), s]));
+  const done = code.filter(p => store.get(doneKey(subject.id, p.ref))).length;
+  app.replaceChildren(topbar("#/" + subject.id, "← " + subject.name), el("h1", {}, ui().coding),
+    el("p", { class: "muted" }, ui().codingIntro),
+    el("div", { class: "prog lc-total" }, el("i", { style: `width:${100 * done / code.length}%` })),
+    el("p", { class: "best" + (done ? "" : " muted") }, ui().codeDone(done, code.length)),
+    el("div", { class: "rows" }, ...code.map(p => {
+      const s = byRef[p.ref], t = lang === "id" && s.id ? s.id : s;
+      return row("#/" + subject.id + "/code/" + p.ref, ICON_CODE, t.title, ui().kind[p.kind],
+        store.get(doneKey(subject.id, p.ref)) ? "✓" : null);
+    })));
+}
+
+async function renderCode(subject, ref) {
+  const [code, slides] = await Promise.all([load(subject.id, "code"), load(subject.id, "slides")]);
+  const p = code && code.find(x => x.ref === ref);
+  if (!p) return renderCodeList(subject);
+  const si = slides.findIndex(s => refOf(s) === ref), s = slides[si], t = lang === "id" && s.id ? s.id : s;
+  const idx = code.indexOf(p), prev = code[idx - 1], next = code[idx + 1];
+
+  // ---- left: the problem ----
+  const statement = p.desc ? el("div", { class: "lc-desc", html: tr(p.desc) }) : el("div", { class: "body" }, t.body);
+  const samples = (p.samples || []).map((sm, k) => el("div", { class: "lc-sample" },
+    el("b", {}, ui().example(k + 1)), el("pre", {}, ui().inputLbl + sm[0].replace(/\n/g, " / ") + "\n" + ui().outputLbl + "\n" + sm[1])));
+  const answer = el("div", { class: "why" }); answer.hidden = true;
+  const showAns = el("button", { onclick: () => {
+    answer.replaceChildren(...(p.kind === "task" || p.kind === "fill" ? [el("pre", {}, p.solution)] : []),
+      t.quick_check ? el("div", { class: "qc-a" }, t.quick_check.a) : null);
+    answer.hidden = false; showAns.remove();
+  } }, ui().showSolution);
+  const left = el("section", { class: "lc-prob" },
+    el("div", { class: "slide-top" }, el("span", { class: "tag HOW" }, p.ref), el("span", { class: "pill" }, ui().kind[p.kind]),
+      el("a", { class: "count", href: "#/" + subject.id + "/slides/" + (si + 1) }, ui().toSlide)),
+    el("h2", {}, t.title), statement, ...samples,
+    p.note ? el("div", { class: "box" }, tr(p.note)) : null,
+    el("div", { class: "box lc-how" }, ui().how[p.kind]),
+    showAns, answer);
+
+  // ---- right: editor, input, run / submit, results ----
+  const saved = store.get(codeKey(subject.id, p.ref));
+  const ta = el("textarea", { class: "ed-ta", spellcheck: "false", autocapitalize: "off", autocomplete: "off", autocorrect: "off", wrap: "off", "aria-label": "Java code" });
+  ta.value = saved != null ? saved : p.code;
+  const gutter = el("div", { class: "ed-gut", "aria-hidden": "true" });
+  const paintGutter = () => { gutter.textContent = Array.from({ length: ta.value.split("\n").length }, (_, k) => k + 1).join("\n"); gutter.scrollTop = ta.scrollTop; };
+  ta.addEventListener("input", () => { paintGutter(); store.set(codeKey(subject.id, p.ref), ta.value); });
+  ta.addEventListener("scroll", () => { gutter.scrollTop = ta.scrollTop; });
+  ta.addEventListener("keydown", e => edKey(e, ta));
+  const reset = el("button", { class: "small", onclick: () => { ta.value = p.code; store.set(codeKey(subject.id, p.ref), null); paintGutter(); } }, ui().reset);
+  const stdin = el("textarea", { class: "ed-in", rows: "2", spellcheck: "false", autocapitalize: "off", placeholder: ui().stdinPh });
+  if (p.samples) stdin.value = p.samples[0][0];
+  const guess = el("textarea", { class: "ed-in", rows: "4", spellcheck: "false", autocapitalize: "off", placeholder: ui().guessPh });
+  const status = el("span", { class: "lc-status muted" });
+  const result = el("div", { class: "lc-result" });
+  const setBusy = b => [runBtn, submitBtn].forEach(x => x && (x.disabled = b));
+  const markDone = () => { store.set(doneKey(subject.id, p.ref), "1"); };
+  const verdict = (ok, text) => el("div", { class: "verdict " + (ok ? "ok" : "bad") }, text);
+  const show = (...xs) => result.replaceChildren(...xs.filter(Boolean)); // replaceChildren(null) would print "null"
+  const exec = async inputs => {
+    setBusy(true); result.replaceChildren();
+    try {
+      await loadJrun();
+      return await JRUN.run(ta.value, inputs, st => { status.textContent = ui().jstatus[st] || ""; });
+    } catch (e) {
+      result.replaceChildren(verdict(false, ui().netErr)); return null;
+    } finally { status.textContent = ""; setBusy(false); }
+  };
+  const errText = r => r.err === "TIMEOUT" ? ui().timeout : r.err && r.err !== "SKIPPED" ? r.err : "";
+
+  const runBtn = el("button", { class: "primary", onclick: async () => {
+    const r = await exec([p.kind === "task" ? stdin.value + "\n" : ""]);
+    if (!r) return;
+    if (!r.compiled) return result.replaceChildren(verdict(false, ui().compileErr), el("pre", { class: "lc-out err" }, r.log));
+    const o = r.results[0];
+    show(el("div", { class: "label" }, ui().outputLbl), el("pre", { class: "lc-out" }, o.out || " "),
+      errText(o) ? el("pre", { class: "lc-out err" }, errText(o)) : null);
+    if (p.kind === "run") markDone();
+    if (p.kind === "output" && guess.value.trim())
+      result.prepend(sameOut(guess.value, o.out) ? verdict(true, ui().guessRight) : verdict(false, ui().guessWrong));
+  } }, ui().run);
+
+  let submitBtn = null;
+  if (p.kind === "task") submitBtn = el("button", { class: "accent", onclick: async () => {
+    const r = await exec(p.tests.map(x => x.in));
+    if (!r) return;
+    if (!r.compiled) return result.replaceChildren(verdict(false, ui().compileErr), el("pre", { class: "lc-out err" }, r.log));
+    const rows = p.tests.map((x, k) => ({ x, o: r.results[k], ok: !errText(r.results[k]) && CHECKS[x.check](r.results[k].out, x) }));
+    const must = rows.filter(z => !z.x.bonus), passed = must.filter(z => z.ok).length, ok = passed === must.length;
+    if (ok) markDone();
+    result.replaceChildren(verdict(ok, ok ? ui().accepted(passed, must.length) : ui().wrongAns(passed, must.length)),
+      ...rows.map(({ x, o, ok }) => el("details", { class: "lc-test " + (ok ? "ok" : "bad"), ...(ok ? {} : { open: "" }) },
+        el("summary", {}, (ok ? "✅ " : "❌ ") + ui().inputLbl + x.show + (x.bonus ? " · bonus" : "")),
+        el("div", { class: "muted" }, ui().wantLbl + wantText(x)),
+        el("pre", { class: "lc-out" }, (o.out || " ") + (errText(o) ? "\n" + errText(o) : "")))));
+  } }, ui().submit);
+  if (p.kind === "fill") submitBtn = el("button", { class: "accent", onclick: async () => {
+    if (ta.value.includes(p.blank)) return result.replaceChildren(verdict(false, ui().fillFirst));
+    const r = await exec([""]);
+    if (!r) return;
+    if (!r.compiled) return result.replaceChildren(verdict(false, ui().compileErr), el("pre", { class: "lc-out err" }, r.log));
+    const ok = sameOut(r.results[0].out, p.expect);
+    if (ok) markDone();
+    show(verdict(ok, ok ? ui().accepted(1, 1) : ui().wrongAns(0, 1)),
+      el("div", { class: "label" }, ui().outputLbl), el("pre", { class: "lc-out" }, r.results[0].out || " "),
+      ok ? null : el("div", { class: "muted" }, ui().wantLbl), ok ? null : el("pre", { class: "lc-out" }, p.expect));
+  } }, ui().submit);
+  if (p.kind === "output") submitBtn = el("button", { class: "accent", onclick: () => {
+    if (!guess.value.trim()) return result.replaceChildren(verdict(false, ui().guessFirst));
+    const ok = sameOut(guess.value, p.expect);
+    if (ok) markDone();
+    show(verdict(ok, ok ? ui().guessRight : ui().guessWrong), ok ? null : el("div", { class: "muted" }, ui().guessHint));
+  } }, ui().checkGuess);
+
+  const right = el("section", { class: "lc-work" },
+    el("div", { class: "ed-head" }, el("span", { class: "mono" }, (JRUN_mainClass(ta.value) || "Main") + ".java"), reset),
+    el("div", { class: "ed" }, gutter, ta),
+    p.kind === "output" ? el("label", { class: "lc-lbl" }, ui().guessLbl, guess) : null,
+    p.kind === "task" ? el("label", { class: "lc-lbl" }, ui().stdinLbl, stdin) : null,
+    el("div", { class: "lc-actions" }, runBtn, submitBtn, status),
+    result);
+  app.replaceChildren(topbar("#/" + subject.id + "/code", "← " + ui().coding),
+    el("div", { class: "lc" }, left, right),
+    el("div", { class: "nav" },
+      prevNext(ui().back, !!prev, () => { location.hash = "#/" + subject.id + "/code/" + prev.ref; }),
+      el("span", { class: "muted" }, (idx + 1) + " / " + code.length),
+      Object.assign(prevNext(ui().next, !!next, () => { location.hash = "#/" + subject.id + "/code/" + next.ref; }), { className: "primary" })));
+  paintGutter();
+}
+
+// The class name for the file tab, without loading java-run.js yet.
+function JRUN_mainClass(src) {
+  const pub = /public\s+(?:final\s+)?class\s+(\w+)/.exec(src); if (pub) return pub[1];
+  const m = src.search(/static\s+void\s+main\s*\(/); if (m < 0) return null;
+  const before = src.slice(0, m).match(/class\s+(\w+)/g); return before ? before.pop().split(/\s+/)[1] : null;
+}
+
+// Small code-editor keys: Tab indents 2 spaces, Enter keeps the indent (one more after "{"), "}" dedents.
+function edKey(e, ta) {
+  const { selectionStart: a, selectionEnd: b, value: v } = ta;
+  const put = (text, from = a, to = b, caret = from + text.length) => {
+    ta.setRangeText(text, from, to, "end"); ta.selectionStart = ta.selectionEnd = caret;
+    ta.dispatchEvent(new Event("input"));
+  };
+  const lineStart = v.lastIndexOf("\n", a - 1) + 1, indent = /^[ \t]*/.exec(v.slice(lineStart))[0];
+  if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); put("  "); }
+  else if (e.key === "Tab" && e.shiftKey) { e.preventDefault(); if (v.startsWith("  ", lineStart)) put("", lineStart, lineStart + 2, Math.max(lineStart, a - 2)); }
+  else if (e.key === "Enter" && !e.isComposing) {
+    e.preventDefault();
+    const open = /\{\s*$/.test(v.slice(lineStart, a));
+    put("\n" + indent + (open ? "  " : ""));
+  } else if (e.key === "}" && /^\s*$/.test(v.slice(lineStart, a)) && indent.length >= 2) {
+    e.preventDefault(); put("}", a - 2, b);
+  }
+}
+
 // Interactive demo from demos.js; it draws itself into the box in the current language.
 function demoBox(name) {
   const box = el("div", { class: "demo" }, el("div", { class: "demo-head" }, ui().tryIt));
@@ -802,12 +1336,18 @@ async function route() {
   const [, id, view, num] = location.hash.split("/");
   const subject = SUBJECTS.find(s => s.id === id);
   if (!langPicked) lang = (subject && subject.defaultLang) || "en";
+  paintBar();
+  menuOpen(false);
+  if (subject) app.style.setProperty("--subj", colorOf(subject)); else app.style.removeProperty("--subj");
+  renderRail(subject, view);
   if (!subject) return renderHome();
   if (view === "quiz") return num ? renderQuiz(subject, parseInt(num) || 1) : renderQuizList(subject);
   if (view === "lectures") return renderLectureList(subject);
   if (view === "homework") return num ? renderHomework(subject, parseInt(num) || 1) : renderHomeworkList(subject, false);
   if (view === "solutions") return renderHomeworkList(subject, true);
+  if (view === "code") return num ? renderCode(subject, decodeURIComponent(num)) : renderCodeList(subject);
   if (view === "slides") {
+    if (subject.code) await load(id, "code");
     const slides = await load(id, "slides");
     if (!slides) return renderSubject(subject);
     const i = Math.min(Math.max((parseInt(num) || 1) - 1, 0), slides.length - 1);
