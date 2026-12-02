@@ -65,7 +65,6 @@
   .seg { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
   .seg button { border: 0; border-radius: 0; background: transparent; padding: 0 14px; min-height: 38px; font-size: .85rem; font-weight: 700; color: var(--muted); }
   .seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
-  .menu-btn { display: none; }
   .shell { display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); min-height: calc(100vh - var(--bar-h)); }
   .rail { position: sticky; top: var(--bar-h); align-self: start; height: calc(100vh - var(--bar-h)); overflow-y: auto;
           padding: 16px 12px 32px; border-right: 1px solid var(--line); background: var(--card); }
@@ -80,6 +79,16 @@
   .rail .sub a.on { color: var(--accent); background: transparent; }
   .scrim { display: none; }
   main { width: 100%; max-width: 900px; margin: 0 auto; padding: 22px 24px 72px; min-width: 0; }
+  /* Laptop: drag the rail edge to resize it (double-click resets), ☰ hides it */
+  .rail-grip { display: none; }
+  @media (min-width: 1024px) {
+    .rail-grip { display: block; position: fixed; z-index: 45; top: var(--bar-h); bottom: 0; left: calc(var(--rail-w) - 3px);
+                 width: 7px; cursor: col-resize; touch-action: none; }
+    .rail-grip:hover, body.rail-drag .rail-grip { background: var(--accent); opacity: .5; }
+    body.rail-drag { cursor: col-resize; user-select: none; }
+    body.rail-hidden .shell { grid-template-columns: minmax(0, 1fr); }
+    body.rail-hidden .rail, body.rail-hidden .rail-grip { display: none; }
+  }
   /* Narrower than a landscape iPad: the rail becomes a drawer behind the ☰ button */
   @media (max-width: 1023px) {
     .shell { grid-template-columns: minmax(0, 1fr); }
@@ -487,6 +496,7 @@
 </header>
 <div class="shell">
   <nav class="rail" id="rail"></nav>
+  <div class="rail-grip" id="rail-grip"></div>
   <div class="scrim" id="scrim"></div>
   <main id="app"></main>
 </div>
@@ -687,11 +697,34 @@ themeBtn.onclick = () => {
   try { localStorage.setItem("theme", light ? "light" : "dark"); } catch (e) {}
   paintBar();
 };
+const wide = matchMedia("(min-width: 1024px)"); // same breakpoint as the CSS drawer
 const menuOpen = open => {
   document.body.classList.toggle("menu-open", open);
-  document.getElementById("menu-btn").setAttribute("aria-expanded", open);
+  if (!wide.matches) document.getElementById("menu-btn").setAttribute("aria-expanded", open);
 };
-document.getElementById("menu-btn").onclick = () => menuOpen(!document.body.classList.contains("menu-open"));
+// Laptop rail: ☰ hides it, dragging its edge resizes it (200–480px), double-click resets. Both are remembered.
+const railSave = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+const railWidth = w => { w = Math.round(Math.min(480, Math.max(200, w))); document.documentElement.style.setProperty("--rail-w", w + "px"); return w; };
+const railHide = hide => {
+  document.body.classList.toggle("rail-hidden", hide);
+  document.getElementById("menu-btn").setAttribute("aria-expanded", !hide);
+  railSave("railHidden", hide ? "1" : null);
+};
+try { const w = +localStorage.getItem("railW"); if (w) railWidth(w); if (localStorage.getItem("railHidden")) railHide(true); } catch (e) {}
+const grip = document.getElementById("rail-grip");
+grip.onpointerdown = e => {
+  let w = null;
+  grip.setPointerCapture(e.pointerId); document.body.classList.add("rail-drag");
+  grip.onpointermove = ev => { w = railWidth(ev.clientX); };
+  grip.onlostpointercapture = () => { // fires on release and on cancel
+    grip.onpointermove = grip.onlostpointercapture = null; document.body.classList.remove("rail-drag");
+    if (w) railSave("railW", w);
+  };
+};
+grip.ondblclick = () => { document.documentElement.style.removeProperty("--rail-w"); railSave("railW", null); };
+document.getElementById("menu-btn").onclick = () => wide.matches
+  ? railHide(!document.body.classList.contains("rail-hidden"))
+  : menuOpen(!document.body.classList.contains("menu-open"));
 document.getElementById("scrim").onclick = () => menuOpen(false);
 
 // Left rail: every subject; the open one also lists its sections.

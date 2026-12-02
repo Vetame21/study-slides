@@ -86,7 +86,7 @@ a { color: var(--accent); }
 .theme-btn { background: none; border: 0; color: var(--ink-fg); width: 36px; height: 36px; border-radius: 8px; cursor: pointer; font-size: 17px; }
 
 /* shell */
-.shell { display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: calc(100vh - var(--bar-h)); }
+.shell { display: grid; grid-template-columns: var(--rail-w, 290px) minmax(0, 1fr); min-height: calc(100vh - var(--bar-h)); }
 .rail { position: sticky; top: var(--bar-h); align-self: start; height: calc(100vh - var(--bar-h)); overflow-y: auto; border-right: 1px solid var(--line); background: var(--surface); padding: 16px 12px 32px; }
 .rail h3 { font: 600 11px/1 var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 18px 10px 8px; }
 .rail a { display: flex; gap: 10px; align-items: baseline; padding: 8px 10px; border-radius: 8px; color: var(--fg); text-decoration: none; font-size: 14.5px; line-height: 1.35; }
@@ -96,6 +96,16 @@ a { color: var(--accent); }
 .rail a.active .num { color: var(--accent); }
 .rail .score { margin-left: auto; font: 600 11px var(--font-mono); color: var(--good); }
 .scrim { display: none; }
+/* laptop: drag the rail edge to resize it (double-click resets), the menu button hides it */
+.rail-grip { display: none; }
+@media (min-width: 961px) {
+  .hamb { display: inline-grid; place-items: center; }
+  .rail-grip { display: block; position: fixed; z-index: 45; top: var(--bar-h); bottom: 0; left: calc(var(--rail-w, 290px) - 3px); width: 7px; cursor: col-resize; touch-action: none; }
+  .rail-grip:hover, body.rail-drag .rail-grip { background: var(--accent); opacity: .5; }
+  body.rail-drag { cursor: col-resize; user-select: none; }
+  body.rail-hidden .shell { grid-template-columns: minmax(0, 1fr); }
+  body.rail-hidden .rail, body.rail-hidden .rail-grip { display: none; }
+}
 
 main { min-width: 0; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .page { max-width: 860px; width: 100%; min-width: 0; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
@@ -487,6 +497,7 @@ html[lang="id"] { --tip-label: "Tips ujian: "; --warn-label: "Kesalahan umum: ";
 </header>
 <div class="shell">
   <nav class="rail" id="rail" aria-label="Lessons"></nav>
+  <div class="rail-grip" id="rail-grip"></div>
   <div class="scrim" id="scrim"></div>
   <main id="main"><div class="page" id="view"></div></main>
 </div>
@@ -3952,7 +3963,24 @@ class JIGuard {
     renderRail(current);
   }
   document.querySelectorAll(".lang button").forEach((b) => (b.onclick = () => setLang(b.dataset.lang)));
-  $("#hamb").onclick = () => { const o = document.body.classList.toggle("menu-open"); $("#hamb").setAttribute("aria-expanded", String(o)); };
+  // laptop: the menu button hides the rail and its edge can be dragged (200–480px, double-click resets); both are remembered
+  const wide = matchMedia("(min-width: 961px)");
+  const railSave = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+  const railWidth = (w) => { w = Math.round(Math.min(480, Math.max(200, w))); document.documentElement.style.setProperty("--rail-w", w + "px"); return w; };
+  const railHide = (hide) => { document.body.classList.toggle("rail-hidden", hide); railSave("java:railHidden", hide ? "1" : null); };
+  try { const w = +localStorage.getItem("java:railW"); if (w) railWidth(w); if (localStorage.getItem("java:railHidden")) railHide(true); } catch (e) {}
+  const grip = $("#rail-grip");
+  grip.onpointerdown = (e) => {
+    let w = null;
+    grip.setPointerCapture(e.pointerId); document.body.classList.add("rail-drag");
+    grip.onpointermove = (ev) => { w = railWidth(ev.clientX); };
+    grip.onlostpointercapture = () => { grip.onpointermove = grip.onlostpointercapture = null; document.body.classList.remove("rail-drag"); if (w) railSave("java:railW", w); };
+  };
+  grip.ondblclick = () => { document.documentElement.style.removeProperty("--rail-w"); railSave("java:railW", null); };
+  $("#hamb").onclick = () => {
+    if (wide.matches) return railHide(!document.body.classList.contains("rail-hidden"));
+    const o = document.body.classList.toggle("menu-open"); $("#hamb").setAttribute("aria-expanded", String(o));
+  };
   $("#scrim").onclick = () => { document.body.classList.remove("menu-open"); $("#hamb").setAttribute("aria-expanded", "false"); };
   const theme = store.get("theme", null); if (theme) document.documentElement.dataset.theme = theme;
   $("#theme-btn").onclick = () => {
