@@ -1,0 +1,1512 @@
+[
+  {
+    "chapter": {
+      "en": "Mock Guru · I. Multiple choice (40)",
+      "id": "Mock Guru · I. Pilihan ganda (40)"
+    },
+    "note": {
+      "en": "[NOTE] Copied from the teacher's mock (Java2026-review-1). Key checked by running the code in JDK 21. In I-3 both A and C print 5 times; C is marked here.",
+      "id": "[NOTE] Dicopas dari mock guru (Java2026-review-1). Kuncinya udah dicek dengan nge-run kodenya di JDK 21. Di I-3, A sama C dua-duanya nyetak 5 kali; di sini yang ditandain C."
+    },
+    "questions": [
+      {
+        "source": "Mock I-1",
+        "q": {
+          "en": "Assume x = 4 and y = 5, which of the following is true?",
+          "id": "Assume x = 4 and y = 5, which of the following is true?"
+        },
+        "options": [
+          {
+            "en": "x != 5 ^ y != 4",
+            "id": "x != 5 ^ y != 4"
+          },
+          {
+            "en": "!(x == 4) ^ y != 5",
+            "id": "!(x == 4) ^ y != 5"
+          },
+          {
+            "en": "x != 4 ^ y == 5",
+            "id": "x != 4 ^ y == 5"
+          },
+          {
+            "en": "x == 5 ^ y == 4",
+            "id": "x == 5 ^ y == 4"
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "^ is exclusive OR: the result is true only when the two sides are DIFFERENT (one true, one false). With x = 4, y = 5: c) x != 4 is false, y == 5 is true → false ^ true = true.",
+          "id": "^ itu exclusive OR (XOR): true cuma kalau dua sisinya BEDA (satu true, satu false). x = 4, y = 5: di c) x != 4 itu false, y == 5 itu true → false ^ true = true."
+        }
+      },
+      {
+        "source": "Mock I-2",
+        "q": {
+          "en": "The JDK command to compile a class in the file Test.java is",
+          "id": "The JDK command to compile a class in the file Test.java is"
+        },
+        "options": [
+          {
+            "en": "JAVAC Test.java",
+            "id": "JAVAC Test.java"
+          },
+          {
+            "en": "javac Test.java",
+            "id": "javac Test.java"
+          },
+          {
+            "en": "java Test",
+            "id": "java Test"
+          },
+          {
+            "en": "javac Test",
+            "id": "javac Test"
+          },
+          {
+            "en": "Test.java",
+            "id": "Test.java"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "javac (lowercase) is the compiler and it needs the full file name WITH .java: javac Test.java. It produces Test.class.",
+          "id": "javac (huruf kecil) itu kompilernya, dan dia butuh nama file lengkap PAKE .java: javac Test.java. Keluarnya Test.class."
+        }
+      },
+      {
+        "source": "Mock I-3",
+        "q": {
+          "en": "Which of the following loops prints \"Welcome to Scut\" 5 times?",
+          "id": "Which of the following loops prints \"Welcome to Scut\" 5 times?"
+        },
+        "code": "A:\nfor (int count = 1; count <= 5; count++) {\n  System.out.println(\"Welcome to Scut\");\n}\n\nB:\nfor (int count = 1; count < 5; count++) {\n  System.out.println(\"Welcome to Scut\");\n}\n\nC:\nfor (int count = 0; count < 5; count++) {\n  System.out.println(\"Welcome to Scut\");\n}\n\nD:\nfor (int count = 0; count <= 5; count++) {\n  System.out.println(\"Welcome to Scut\");\n}",
+        "options": [
+          {
+            "en": "A",
+            "id": "A"
+          },
+          {
+            "en": "B",
+            "id": "B"
+          },
+          {
+            "en": "C",
+            "id": "C"
+          },
+          {
+            "en": "D",
+            "id": "D"
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "[NOTE] The question says \"single answer\", but A AND C both print 5 times (checked in Java: A = 5, B = 4, C = 5, D = 6). Here both A and C count as correct. On the real exam, the teacher most likely expects C (or the option list there is different).\n\nCount the values of count: A goes 1,2,3,4,5 (5 times) and C goes 0,1,2,3,4 (5 times). Quick rule: start; count < end runs end − start times, and <= adds one more.",
+          "id": "[NOTE] Soalnya bilang \"single answer\", padahal A SAMA C dua-duanya nyetak 5 kali (udah dicek di Java: A = 5, B = 4, C = 5, D = 6). Di sini A atau C sama-sama diitung bener. Di ujian asli kemungkinan guru maunya C (atau pilihannya di sana beda).\n\nItung aja nilai count-nya: A jalan 1,2,3,4,5 (5 kali), C jalan 0,1,2,3,4 (5 kali). Rumus cepet: mulai; count < akhir → jalan akhir − mulai kali, kalau pake <= tambah sekali lagi."
+        }
+      },
+      {
+        "source": "Mock I-4",
+        "q": {
+          "en": "The Unicode of 'a' is 97. What is the Unicode for 'd'?",
+          "id": "The Unicode of 'a' is 97. What is the Unicode for 'd'?"
+        },
+        "options": [
+          {
+            "en": "98",
+            "id": "98"
+          },
+          {
+            "en": "97",
+            "id": "97"
+          },
+          {
+            "en": "100",
+            "id": "100"
+          },
+          {
+            "en": "99",
+            "id": "99"
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "Letters are consecutive: 'a' = 97, 'b' = 98, 'c' = 99, 'd' = 100.",
+          "id": "Hurufnya urut: 'a' = 97, 'b' = 98, 'c' = 99, 'd' = 100. Tinggal lanjutin aja."
+        }
+      },
+      {
+        "source": "Mock I-5",
+        "q": {
+          "en": "What is the return value of \"Study in SCUT\".substring(1, 3)?",
+          "id": "What is the return value of \"Study in SCUT\".substring(1, 3)?"
+        },
+        "options": [
+          {
+            "en": "\"tud\"",
+            "id": "\"tud\""
+          },
+          {
+            "en": "\"St\"",
+            "id": "\"St\""
+          },
+          {
+            "en": "\"Stu\"",
+            "id": "\"Stu\""
+          },
+          {
+            "en": "\"tu\"",
+            "id": "\"tu\""
+          }
+        ],
+        "answer": 3,
+        "why": {
+          "en": "Indexes start at 0: S=0, t=1, u=2, d=3. substring(1, 3) takes index 1 up to but NOT including 3 → \"tu\" (length 3 − 1 = 2).",
+          "id": "Indeks mulai dari 0: S=0, t=1, u=2, d=3. substring(1, 3) ambil indeks 1 sampe SEBELUM 3 → \"tu\" (panjangnya 3 − 1 = 2)."
+        }
+      },
+      {
+        "source": "Mock I-6",
+        "q": {
+          "en": "If you declare an array double[] list = {3.4, 2.0, 3.5, 5.5}, the length of list is ________.",
+          "id": "If you declare an array double[] list = {3.4, 2.0, 3.5, 5.5}, the length of list is ________."
+        },
+        "options": [
+          {
+            "en": "5",
+            "id": "5"
+          },
+          {
+            "en": "1",
+            "id": "1"
+          },
+          {
+            "en": "3",
+            "id": "3"
+          },
+          {
+            "en": "4",
+            "id": "4"
+          },
+          {
+            "en": "undefined",
+            "id": "undefined"
+          }
+        ],
+        "answer": 3,
+        "why": {
+          "en": "Count the values in the braces: 4 values → list.length is 4 (indexes 0 … 3).",
+          "id": "Itung isi kurung kurawalnya: ada 4 nilai → list.length = 4 (indeksnya 0 … 3)."
+        }
+      },
+      {
+        "source": "Mock I-7",
+        "q": {
+          "en": "What is the output of running class C?",
+          "id": "What is the output of running class C?"
+        },
+        "code": "class A {\n  public A() {\n    System.out.println(\n      \"The default constructor of A is invoked\");\n  }\n}\n\nclass B extends A {\n  public B() {\n    System.out.println(\n      \"The default constructor of B is invoked\");\n  }\n}\n\npublic class C  {\n  public static void main(String[] args) {\n    B b = new B();\n  }\n}",
+        "options": [
+          {
+            "en": "\"The default constructor of A is invoked\"",
+            "id": "\"The default constructor of A is invoked\""
+          },
+          {
+            "en": "\"The default constructor of A is invoked\" followded by \"The default constructor of B is invoked\"",
+            "id": "\"The default constructor of A is invoked\" followded by \"The default constructor of B is invoked\""
+          },
+          {
+            "en": "\"The default constructor of B is invoked\"",
+            "id": "\"The default constructor of B is invoked\""
+          },
+          {
+            "en": "\"The default constructor of B is invoked\" followed by \"The default constructor of A is invoked\"",
+            "id": "\"The default constructor of B is invoked\" followed by \"The default constructor of A is invoked\""
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "Every constructor first calls super() (Java adds it automatically). So new B() runs A's constructor FIRST, then the body of B's constructor: A, then B.",
+          "id": "Tiap constructor pasti manggil super() duluan (Java nambahin sendiri, otomatis). Jadi new B() jalanin constructor A DULU, baru isi constructor B: A, terus B."
+        }
+      },
+      {
+        "source": "Mock I-8",
+        "q": {
+          "en": "What is h3 after the following switch statement is executed?",
+          "id": "What is h3 after the following switch statement is executed?"
+        },
+        "code": "int h1 = 3; int h3 = 4;\nswitch (h1 + 3) {\n  case 6:  h3 = 0;\n  case 7:  h3 = 1;\n  default: h3 += 1;\n}",
+        "options": [
+          {
+            "en": "4",
+            "id": "4"
+          },
+          {
+            "en": "3",
+            "id": "3"
+          },
+          {
+            "en": "2",
+            "id": "2"
+          },
+          {
+            "en": "1",
+            "id": "1"
+          },
+          {
+            "en": "0",
+            "id": "0"
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "h1 + 3 = 6 → jump to case 6. There is NO break, so execution falls through ALL the following cases: h3 = 0 → h3 = 1 → h3 += 1 → h3 = 2.",
+          "id": "h1 + 3 = 6 → loncat ke case 6. NGGAK ada break, jadi dia terus jatuh ke SEMUA case di bawahnya: h3 = 0 → h3 = 1 → h3 += 1 → h3 = 2."
+        }
+      },
+      {
+        "source": "Mock I-9",
+        "q": {
+          "en": "Which of the following can be placed in the blank line in the following code?",
+          "id": "Which of the following can be placed in the blank line in the following code?"
+        },
+        "code": "public class Hello {\n  private int id;\n  \n  public void m1() {\n    _____.id = 45;\n  }\n}",
+        "options": [
+          {
+            "en": "super",
+            "id": "super"
+          },
+          {
+            "en": "This",
+            "id": "This"
+          },
+          {
+            "en": "new ",
+            "id": "new "
+          },
+          {
+            "en": "Hello",
+            "id": "Hello"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "[NOTE] Option b is written \"This\" with a capital T. Java is case-sensitive, so This.id does NOT compile (checked in Java: \"cannot find symbol\"). The intended answer is clearly this (lowercase). Strictly, none of the four compiles.\n\nthis is a reference to the current object. Inside an instance method, this.id means \"the id field of THIS object\".",
+          "id": "[NOTE] Pilihan b ditulis \"This\" pake T gede. Java itu case-sensitive, jadi This.id NGGAK bisa dikompilasi (udah dicek di Java: \"cannot find symbol\"). Maksudnya jelas this (huruf kecil). Kalau mau saklek, empat-empatnya nggak ada yang bisa dikompilasi.\n\nthis itu nunjuk ke objek yang lagi dipake sekarang. Di dalam method instance, this.id artinya \"field id punya objek INI\"."
+        }
+      },
+      {
+        "source": "Mock I-10",
+        "q": {
+          "en": "Given the following code:",
+          "id": "Given the following code:"
+        },
+        "code": "class H1 {}\nclass H2 extends H1 { }\nclass H3 extends H2 { }\nclass H4 extends H1 {}\n\nH1 h1 = new H1();\nH2 h2 = new H2();\nH3 h3 = new H3();\nH4 h4 = new H4();\n\nWhich of the following expressions evaluates to false?",
+        "options": [
+          {
+            "en": "h4 instanceof H2",
+            "id": "h4 instanceof H2"
+          },
+          {
+            "en": "h1 instanceof H1",
+            "id": "h1 instanceof H1"
+          },
+          {
+            "en": "h2 instanceof H1",
+            "id": "h2 instanceof H1"
+          },
+          {
+            "en": "h3 instanceof H1",
+            "id": "h3 instanceof H1"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "[NOTE] Strictly, h4 instanceof H2 does not even compile (Java: \"incompatible types: H4 cannot be converted to H2\"), because H4 and H2 are sibling classes. The intended answer is still a: H4 is not an H2.\n\nx instanceof T asks: \"is the object a T or a subclass of T?\" H4 extends H1, not H2 – they are siblings, so a) is false. All the others are true, because everything is an H1.",
+          "id": "[NOTE] Kalau mau saklek, h4 instanceof H2 malah nggak bisa dikompilasi (Java: \"incompatible types: H4 cannot be converted to H2\"), soalnya H4 sama H2 itu class sodaraan. Jawaban yang dimaksud tetep a: H4 bukan H2.\n\nx instanceof T itu nanya: \"objeknya T atau subclass dari T bukan?\" H4 turunan H1, bukan H2 – mereka sodaraan, jadi a) false. Pilihan lain true semua, soalnya semuanya H1."
+        }
+      },
+      {
+        "source": "Mock I-11",
+        "q": {
+          "en": "What is the output of the following code?",
+          "id": "What is the output of the following code?"
+        },
+        "code": "public class Scut {\n  public static void main(String[] args) {\n    new Person().printPerson();\n    new Student().printPerson();\n  }\n}\n\nclass Student extends Person {\n  @Override\n  public String getInfo() {\n    return \"Student\";\n  }\n}\n\nclass Person {\n  public String getInfo() {\n    return \"Person\";\n  }\n  \n  public void printPerson() {\n    System.out.println(getInfo());\n  }\n}",
+        "options": [
+          {
+            "en": "Student Student",
+            "id": "Student Student"
+          },
+          {
+            "en": "Person Student",
+            "id": "Person Student"
+          },
+          {
+            "en": "Person Person",
+            "id": "Person Person"
+          },
+          {
+            "en": "Student Person",
+            "id": "Student Person"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "printPerson() calls getInfo() on the CURRENT object. For a Person object that is Person.getInfo() → \"Person\". For a Student object, the JVM uses Student's overriding version → \"Student\". (Each is printed on its own line.)",
+          "id": "printPerson() manggil getInfo() punya objek yang LAGI DIPAKE. Buat objek Person ya Person.getInfo() → \"Person\". Buat objek Student, JVM pake versi override punya Student → \"Student\". (Masing-masing dicetak di barisnya sendiri.)"
+        }
+      },
+      {
+        "source": "Mock I-12",
+        "q": {
+          "en": "Show the output of running the class Test in the following code lines:",
+          "id": "Show the output of running the class Test in the following code lines:"
+        },
+        "code": "interface A {\n}\n\nclass C {  \n}\n\nclass B extends D implements A {\n}\n\npublic class Test {\n  public static void main(String[] args) {\n    B b = new B();\n    if (b instanceof A)\n      System.out.println(\"b is an instance of A\");\n    if (b instanceof C)\n      System.out.println(\"b is an instance of C\");\n  }\n}\n\nclass D extends C {  \n}",
+        "options": [
+          {
+            "en": "b is an instance of A followed by b is an instance of C.",
+            "id": "b is an instance of A followed by b is an instance of C."
+          },
+          {
+            "en": "b is an instance of A.",
+            "id": "b is an instance of A."
+          },
+          {
+            "en": "b is an instance of C.",
+            "id": "b is an instance of C."
+          },
+          {
+            "en": "Nothing.",
+            "id": "Nothing."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "B implements A → b is an A. B extends D and D extends C → b is also a C. Both ifs are true, so both lines are printed. (The order of the class declarations in the file does not matter.)",
+          "id": "B implements A → b itu A. B turunan D, D turunan C → b juga C. Dua-duanya if true, jadi keluar dua baris. (Urutan class di file nggak ngaruh.)"
+        }
+      },
+      {
+        "source": "Mock I-13",
+        "q": {
+          "en": "Given the code class Dog extends Animal {}, which of the following descriptions is true?",
+          "id": "Given the code class Dog extends Animal {}, which of the following descriptions is true?"
+        },
+        "options": [
+          {
+            "en": "Dog class does not need to define its own constructor at all",
+            "id": "Dog class does not need to define its own constructor at all"
+          },
+          {
+            "en": "Dog can only access all private members of Animal directly",
+            "id": "Dog can only access all private members of Animal directly"
+          },
+          {
+            "en": "Dog automatically inherits all non-private members of Animal",
+            "id": "Dog automatically inherits all non-private members of Animal"
+          },
+          {
+            "en": "Dog objects cannot be assigned to a variable of type Animal",
+            "id": "Dog objects cannot be assigned to a variable of type Animal"
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "[NOTE] Option a is also partly true: class Dog extends Animal {} compiles without a constructor IF Animal has a no-arg constructor (Java adds a default one). It fails if Animal only has e.g. Animal(int). Because it is not always true, the intended answer is c.\n\nA subclass inherits all public, protected (and same-package default) members. private members exist inside the object but cannot be accessed directly by Dog.",
+          "id": "[NOTE] Pilihan a sebenernya setengah bener: class Dog extends Animal {} bisa dikompilasi tanpa constructor ASAL Animal punya constructor tanpa argumen (Java nambahin constructor default). Gagal kalau Animal cuma punya, misalnya, Animal(int). Karena nggak selalu bener, jawaban yang dimaksud c.\n\nSubclass dapet warisan semua member public, protected (plus default kalau satu package). Member private tetep ada di objeknya, tapi Dog nggak bisa akses langsung."
+        }
+      },
+      {
+        "source": "Mock I-14",
+        "q": {
+          "en": "Suppose income is 301, what is the output of the following code?",
+          "id": "Suppose income is 301, what is the output of the following code?"
+        },
+        "code": "if (income > 100) {\n  System.out.println(\"Income is greater than 100\");\n}\nelse if (income > 200) {\n  System.out.println(\"Income is greater than 200\");\n}",
+        "options": [
+          {
+            "en": "Income is greater than 100 followed by Income is greater than 200",
+            "id": "Income is greater than 100 followed by Income is greater than 200"
+          },
+          {
+            "en": "Income is greater than 200",
+            "id": "Income is greater than 200"
+          },
+          {
+            "en": "Income is greater than 200 followed by Income is greater than 100",
+            "id": "Income is greater than 200 followed by Income is greater than 100"
+          },
+          {
+            "en": "Income is greater than 100 ",
+            "id": "Income is greater than 100 "
+          }
+        ],
+        "answer": 3,
+        "why": {
+          "en": "301 > 100 is true → the first block runs, and the whole else-if chain is SKIPPED. Only one branch of an if – else if chain can ever run.",
+          "id": "301 > 100 true → blok pertama jalan, sisa rantai else-if DILEWATIN semua. Di rantai if – else if, cuma satu cabang yang bisa jalan."
+        }
+      },
+      {
+        "source": "Mock I-15",
+        "q": {
+          "en": "Which JDK command is correct to run a Java application in HelloScut.class?",
+          "id": "Which JDK command is correct to run a Java application in HelloScut.class?"
+        },
+        "options": [
+          {
+            "en": "javac HelloScut",
+            "id": "javac HelloScut"
+          },
+          {
+            "en": "JAVAC HelloScut",
+            "id": "JAVAC HelloScut"
+          },
+          {
+            "en": "java HelloScut",
+            "id": "java HelloScut"
+          },
+          {
+            "en": "java HelloScut.class",
+            "id": "java HelloScut.class"
+          },
+          {
+            "en": "javac HelloScut.java",
+            "id": "javac HelloScut.java"
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "To RUN you use java + the class name WITHOUT the .class extension: java HelloScut.",
+          "id": "Buat NGE-RUN pake java + nama class TANPA .class: java HelloScut."
+        }
+      },
+      {
+        "source": "Mock I-16",
+        "q": {
+          "en": "Which of the following expression results in a value 1?",
+          "id": "Which of the following expression results in a value 1?"
+        },
+        "options": [
+          {
+            "en": "15 % 4",
+            "id": "15 % 4"
+          },
+          {
+            "en": "37 % 6",
+            "id": "37 % 6"
+          },
+          {
+            "en": "25 % 5",
+            "id": "25 % 5"
+          },
+          {
+            "en": "2 % 1",
+            "id": "2 % 1"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "% gives the remainder of a division. 37 = 6 × 6 + 1 → 37 % 6 = 1.",
+          "id": "% itu ngasih sisa bagi. 37 = 6 × 6 + 1 → 37 % 6 = 1."
+        }
+      },
+      {
+        "source": "Mock I-17",
+        "q": {
+          "en": "The equal comparison operator in Java is __________.",
+          "id": "The equal comparison operator in Java is __________."
+        },
+        "options": [
+          {
+            "en": "^=",
+            "id": "^="
+          },
+          {
+            "en": "!=",
+            "id": "!="
+          },
+          {
+            "en": "<>",
+            "id": "<>"
+          },
+          {
+            "en": "== ",
+            "id": "== "
+          }
+        ],
+        "answer": 3,
+        "why": {
+          "en": "== compares (equal to). A single = assigns a value.",
+          "id": "== buat ngebandingin (sama dengan). = satu doang buat ngisi nilai."
+        }
+      },
+      {
+        "source": "Mock I-18",
+        "q": {
+          "en": "The \"less than or equal to\" comparison operator in Java is __________.",
+          "id": "The \"less than or equal to\" comparison operator in Java is __________."
+        },
+        "options": [
+          {
+            "en": "<=",
+            "id": "<="
+          },
+          {
+            "en": "=<",
+            "id": "=<"
+          },
+          {
+            "en": "<<",
+            "id": "<<"
+          },
+          {
+            "en": "!=",
+            "id": "!="
+          },
+          {
+            "en": "<",
+            "id": "<"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "<= – the < sign comes first, then =.",
+          "id": "<= – tanda < duluan, baru =. Jangan kebalik ya."
+        }
+      },
+      {
+        "source": "Mock I-19",
+        "q": {
+          "en": "What is the output of the following code?",
+          "id": "What is the output of the following code?"
+        },
+        "code": "int x = 0;\nif (x < 5) {\n  x = x + 1;\n}\nSystem.out.println(\"x is \" + x);",
+        "options": [
+          {
+            "en": "x is 1",
+            "id": "x is 1"
+          },
+          {
+            "en": "x is 2",
+            "id": "x is 2"
+          },
+          {
+            "en": "x is 0",
+            "id": "x is 0"
+          },
+          {
+            "en": "x is 3",
+            "id": "x is 3"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "0 < 5 is true, so x = 0 + 1 = 1. An if runs at most ONCE – it is not a loop.",
+          "id": "0 < 5 true, jadi x = 0 + 1 = 1. if itu maksimal jalan SEKALI – if bukan loop."
+        }
+      },
+      {
+        "source": "Mock I-20",
+        "q": {
+          "en": "25 % 1 is _____",
+          "id": "25 % 1 is _____"
+        },
+        "options": [
+          {
+            "en": "2",
+            "id": "2"
+          },
+          {
+            "en": "3",
+            "id": "3"
+          },
+          {
+            "en": "4",
+            "id": "4"
+          },
+          {
+            "en": "1",
+            "id": "1"
+          },
+          {
+            "en": "0",
+            "id": "0"
+          }
+        ],
+        "answer": 4,
+        "why": {
+          "en": "Every integer divided by 1 leaves no remainder: 25 % 1 = 0.",
+          "id": "Angka bulat apa pun dibagi 1 nggak ada sisanya: 25 % 1 = 0."
+        }
+      },
+      {
+        "source": "Mock I-21",
+        "q": {
+          "en": "Assume x = 6, which of the following is true?",
+          "id": "Assume x = 6, which of the following is true?"
+        },
+        "options": [
+          {
+            "en": "x != 6",
+            "id": "x != 6"
+          },
+          {
+            "en": "x == 4",
+            "id": "x == 4"
+          },
+          {
+            "en": "x != 4",
+            "id": "x != 4"
+          },
+          {
+            "en": "!(x == 6)",
+            "id": "!(x == 6)"
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "6 is not 4, so x != 4 is true.",
+          "id": "6 bukan 4, jadi x != 4 true. Udah, gitu doang."
+        }
+      },
+      {
+        "source": "Mock I-22",
+        "q": {
+          "en": "Suppose you define a Java class as follows:",
+          "id": "Suppose you define a Java class as follows:"
+        },
+        "code": "public class HelloScut {\n\n}\n\nIn order to compile this program, the source code should be stored in a file named",
+        "options": [
+          {
+            "en": "HelloScut .doc",
+            "id": "HelloScut .doc"
+          },
+          {
+            "en": "HelloScut .txt",
+            "id": "HelloScut .txt"
+          },
+          {
+            "en": "HelloScut .java",
+            "id": "HelloScut .java"
+          },
+          {
+            "en": "HelloScut .class",
+            "id": "HelloScut .class"
+          },
+          {
+            "en": "Any name with extension .java",
+            "id": "Any name with extension .java"
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "A public class must be saved in a file with EXACTLY the same name + .java: HelloScut.java. (The spaces before the dot in the options are just how the document is typed.)",
+          "id": "Class public wajib disimpen di file yang namanya PERSIS sama + .java: HelloScut.java. (Spasi sebelum titik di pilihan cuma typo dari dokumennya.)"
+        }
+      },
+      {
+        "source": "Mock I-23",
+        "q": {
+          "en": "Which of the following is a valid main method header:",
+          "id": "Which of the following is a valid main method header:"
+        },
+        "options": [
+          {
+            "en": "public static void main(String[] args)",
+            "id": "public static void main(String[] args)"
+          },
+          {
+            "en": "public static main(String[] args)",
+            "id": "public static main(String[] args)"
+          },
+          {
+            "en": "public void main(String[] args)",
+            "id": "public void main(String[] args)"
+          },
+          {
+            "en": "public static void main(string[] args)",
+            "id": "public static void main(string[] args)"
+          },
+          {
+            "en": "public static void Main(String[] args)",
+            "id": "public static void Main(String[] args)"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "The entry point must be exactly public static void main(String[] args).",
+          "id": "Pintu masuk program wajib persis public static void main(String[] args). Hafalin."
+        }
+      },
+      {
+        "source": "Mock I-24",
+        "q": {
+          "en": "What is h2 after the following statement is executed?",
+          "id": "What is h2 after the following statement is executed?"
+        },
+        "code": "h1 = 0;\nh2 = (h1 > 0) ? 20 : -20;",
+        "options": [
+          {
+            "en": "20",
+            "id": "20"
+          },
+          {
+            "en": "0",
+            "id": "0"
+          },
+          {
+            "en": "-20",
+            "id": "-20"
+          },
+          {
+            "en": "30",
+            "id": "30"
+          },
+          {
+            "en": "Illegal expression",
+            "id": "Illegal expression"
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "[NOTE] h1 and h2 are never declared in the snippet. Assume int h1, h2; before it (checked in Java: then h2 = -20).\n\ncondition ? a : b gives a if the condition is true, otherwise b. 0 > 0 is false → h2 = -20.",
+          "id": "[NOTE] h1 sama h2 nggak pernah dideklarasiin di potongan kodenya. Anggep aja ada int h1, h2; di atasnya (udah dicek di Java: hasilnya h2 = -20).\n\nkondisi ? a : b ngasih a kalau kondisinya true, kalau nggak ya b. 0 > 0 false → h2 = -20."
+        }
+      },
+      {
+        "source": "Mock I-25",
+        "q": {
+          "en": "What is the output of System.out.println('z' - 'a')?",
+          "id": "What is the output of System.out.println('z' - 'a')?"
+        },
+        "options": [
+          {
+            "en": "25",
+            "id": "25"
+          },
+          {
+            "en": "26",
+            "id": "26"
+          },
+          {
+            "en": "a",
+            "id": "a"
+          },
+          {
+            "en": "Z",
+            "id": "Z"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "char minus char gives an int: 'z' (122) − 'a' (97) = 25.",
+          "id": "char dikurang char hasilnya int: 'z' (122) − 'a' (97) = 25."
+        }
+      },
+      {
+        "source": "Mock I-26",
+        "q": {
+          "en": "What is the return value of \"HelloScut\".substring(0, 5)?",
+          "id": "What is the return value of \"HelloScut\".substring(0, 5)?"
+        },
+        "options": [
+          {
+            "en": "\"Hello\"",
+            "id": "\"Hello\""
+          },
+          {
+            "en": "\"HelloSc\"",
+            "id": "\"HelloSc\""
+          },
+          {
+            "en": "\"elloS\"",
+            "id": "\"elloS\""
+          },
+          {
+            "en": "\"HelloS\"",
+            "id": "\"HelloS\""
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "Indexes 0 to 4 (5 is excluded): H e l l o → \"Hello\".",
+          "id": "Indeks 0 sampe 4 (5 nggak ikut): H e l l o → \"Hello\"."
+        }
+      },
+      {
+        "source": "Mock I-27",
+        "q": {
+          "en": "The expression \"Java\" + 1 + 2 + 3 evaluates to ________.",
+          "id": "The expression \"Java\" + 1 + 2 + 3 evaluates to ________."
+        },
+        "options": [
+          {
+            "en": "Java123",
+            "id": "Java123"
+          },
+          {
+            "en": "Java6",
+            "id": "Java6"
+          },
+          {
+            "en": "Java15",
+            "id": "Java15"
+          },
+          {
+            "en": "Java33",
+            "id": "Java33"
+          },
+          {
+            "en": "Illegal expression",
+            "id": "Illegal expression"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "+ is evaluated LEFT to RIGHT. \"Java\" + 1 is already a String (\"Java1\"), and String + number glues the text: \"Java12\" → \"Java123\".",
+          "id": "+ diitung dari KIRI ke KANAN. \"Java\" + 1 udah jadi String (\"Java1\"), dan String + angka ya cuma nempel teks: \"Java12\" → \"Java123\"."
+        }
+      },
+      {
+        "source": "Mock I-28",
+        "q": {
+          "en": "How many times will the following code print \"Welcome to Java\"?",
+          "id": "How many times will the following code print \"Welcome to Java\"?"
+        },
+        "code": "int count = 0;\ndo {\n  System.out.println(\"Welcome to Java\");\n  count++;\n} while (count < 4);",
+        "options": [
+          {
+            "en": "4",
+            "id": "4"
+          },
+          {
+            "en": "3",
+            "id": "3"
+          },
+          {
+            "en": "2",
+            "id": "2"
+          },
+          {
+            "en": "1",
+            "id": "1"
+          },
+          {
+            "en": "0",
+            "id": "0"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "The body runs for count = 0, 1, 2, 3. After the 4th print, count = 4 and 4 < 4 is false → stop. 4 times.",
+          "id": "Isi loop jalan buat count = 0, 1, 2, 3. Abis nyetak yang ke-4, count = 4 dan 4 < 4 false → stop. Total 4 kali."
+        }
+      },
+      {
+        "source": "Mock I-29",
+        "q": {
+          "en": "Given the following method",
+          "id": "Given the following method"
+        },
+        "code": "static void nPrint(String message, int n) {\n  while (n > 0) {\n    System.out.print(message);\n    n--;\n  }\n}\n\nWhat is k after invoking nPrint(\"A message\", k)?\n\nint k = 2;\nnPrint(\"A message\", k);",
+        "options": [
+          {
+            "en": "0",
+            "id": "0"
+          },
+          {
+            "en": "1",
+            "id": "1"
+          },
+          {
+            "en": "2",
+            "id": "2"
+          },
+          {
+            "en": "3",
+            "id": "3"
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "Java passes primitives BY VALUE: n is a COPY of k. n goes 2 → 1 → 0 inside the method, but k in the caller stays 2.",
+          "id": "Java ngirim tipe primitif BY VALUE: n itu cuma FOTOKOPI k. n berubah 2 → 1 → 0 di dalam method, tapi k di pemanggil tetep 2."
+        }
+      },
+      {
+        "source": "Mock I-30",
+        "q": {
+          "en": "If you declare an array double[] list = {2, 3, 4, 5, 6}, the highest index in array list is __________.",
+          "id": "If you declare an array double[] list = {2, 3, 4, 5, 6}, the highest index in array list is __________."
+        },
+        "options": [
+          {
+            "en": "6",
+            "id": "6"
+          },
+          {
+            "en": "5",
+            "id": "5"
+          },
+          {
+            "en": "4",
+            "id": "4"
+          },
+          {
+            "en": "3",
+            "id": "3"
+          },
+          {
+            "en": "2",
+            "id": "2"
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "5 elements → indexes 0, 1, 2, 3, 4. The highest index is length − 1 = 4.",
+          "id": "5 elemen → indeks 0, 1, 2, 3, 4. Indeks paling gede = length − 1 = 4."
+        }
+      },
+      {
+        "source": "Mock I-31",
+        "q": {
+          "en": "Suppose the xMethod() is invoked from a main method in a class as follows, xMethod() is _________ in the class.",
+          "id": "Suppose the xMethod() is invoked from a main method in a class as follows, xMethod() is _________ in the class."
+        },
+        "code": "public static void main(String[] args) {\n  xMethod();\n}",
+        "options": [
+          {
+            "en": "an instance method",
+            "id": "an instance method"
+          },
+          {
+            "en": "a static method",
+            "id": "a static method"
+          },
+          {
+            "en": "a static method or an instance method",
+            "id": "a static method or an instance method"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "main is static, so it has no object (no this). It can call another method directly only if that method is static too.",
+          "id": "main itu static, jadi dia nggak punya objek (nggak ada this). main cuma bisa manggil method lain langsung kalau method itu juga static."
+        }
+      },
+      {
+        "source": "Mock I-32",
+        "q": {
+          "en": "A variable defined inside a method is referred to as __________.",
+          "id": "A variable defined inside a method is referred to as __________."
+        },
+        "options": [
+          {
+            "en": "a local variable",
+            "id": "a local variable"
+          },
+          {
+            "en": "a global variable",
+            "id": "a global variable"
+          },
+          {
+            "en": "a method variable",
+            "id": "a method variable"
+          },
+          {
+            "en": "a block variable",
+            "id": "a block variable"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "A variable declared inside a method is a LOCAL variable: it exists only while the method runs.",
+          "id": "Variabel yang dibikin di dalam method itu variabel LOKAL: cuma hidup selama method-nya jalan."
+        }
+      },
+      {
+        "source": "Mock I-33",
+        "q": {
+          "en": "The expression \"Come\" + 7 + (5 + 6) evaluates to ________.",
+          "id": "The expression \"Come\" + 7 + (5 + 6) evaluates to ________."
+        },
+        "options": [
+          {
+            "en": "Come711",
+            "id": "Come711"
+          },
+          {
+            "en": "Come718",
+            "id": "Come718"
+          },
+          {
+            "en": "Come756",
+            "id": "Come756"
+          },
+          {
+            "en": "Come18",
+            "id": "Come18"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "Parentheses first: (5 + 6) = 11 (a number). Then left to right: \"Come\" + 7 = \"Come7\", and \"Come7\" + 11 = \"Come711\".",
+          "id": "Kurung duluan: (5 + 6) = 11 (angka). Terus kiri ke kanan: \"Come\" + 7 = \"Come7\", lalu \"Come7\" + 11 = \"Come711\"."
+        }
+      },
+      {
+        "source": "Mock I-34",
+        "q": {
+          "en": "Which of the following is correct?",
+          "id": "Which of the following is correct?"
+        },
+        "options": [
+          {
+            "en": "A constructor can not invoke another constructor.",
+            "id": "A constructor can not invoke another constructor."
+          },
+          {
+            "en": "A constructor must return something.",
+            "id": "A constructor must return something."
+          },
+          {
+            "en": "A class must have more than one constructor .",
+            "id": "A class must have more than one constructor ."
+          },
+          {
+            "en": "A constructor can invoke another constructor.",
+            "id": "A constructor can invoke another constructor."
+          }
+        ],
+        "answer": 3,
+        "why": {
+          "en": "A constructor can call another constructor of the same class with this(...) or of the superclass with super(...) (as the first statement).",
+          "id": "Constructor bisa manggil constructor lain di class yang sama pake this(...), atau constructor superclass pake super(...) (harus jadi baris pertama)."
+        }
+      },
+      {
+        "source": "Mock I-35",
+        "q": {
+          "en": "Analyze the following code:",
+          "id": "Analyze the following code:"
+        },
+        "code": "public class HelloScut{\n  public static void main(String[] args) {\n    new B();\n  }\n}\n\nclass A {\n  int i = 7;\n  \n  public A() {\n    System.out.println(\"i from A is \" + i);\n  }\n  \n  public void setI(int i) {\n    this.i = 2 * i;\n  }\n}\n\nclass B extends A {\n  public B() {\n    setI(20);\n    // System.out.println(\"i from B is \" + i);    \n  }\n  \n  @Override\n  public void setI(int i) {\n    this.i = 3 * i;\n  }\n}",
+        "options": [
+          {
+            "en": "The constructor of class A is called and it displays \"i from A is 7\".",
+            "id": "The constructor of class A is called and it displays \"i from A is 7\"."
+          },
+          {
+            "en": "The constructor of class A is called and it displays \"i from A is 40\".",
+            "id": "The constructor of class A is called and it displays \"i from A is 40\"."
+          },
+          {
+            "en": "The constructor of class A is called and it displays \"i from A is 60\".",
+            "id": "The constructor of class A is called and it displays \"i from A is 60\"."
+          },
+          {
+            "en": "The constructor of class A is not called.",
+            "id": "The constructor of class A is not called."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "new B() first runs A() (implicit super()). At that moment i = 7, so A prints \"i from A is 7\". Only AFTER that does B's body call setI(20) – B's override sets i = 60, but nothing prints it (the line is a comment).",
+          "id": "new B() jalanin A() duluan (super() implisit). Pas itu i = 7, jadi A nyetak \"i from A is 7\". Baru ABIS itu isi B manggil setI(20) – versi override punya B bikin i = 60, tapi nggak ada yang nyetak (barisnya dikomen)."
+        }
+      },
+      {
+        "source": "Mock I-36",
+        "q": {
+          "en": "What is y after the following switch statement is executed?",
+          "id": "What is y after the following switch statement is executed?"
+        },
+        "code": "int x = 3; int y=0;\nswitch (x + 1) {\n  case 3:  y = 1;\n  case 4:  y = 2;\n  default: y += 1;\n}",
+        "options": [
+          {
+            "en": "5",
+            "id": "5"
+          },
+          {
+            "en": "6",
+            "id": "6"
+          },
+          {
+            "en": "3",
+            "id": "3"
+          },
+          {
+            "en": "2",
+            "id": "2"
+          },
+          {
+            "en": "1",
+            "id": "1"
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "x + 1 = 4 → jump to case 4: y = 2. No break → fall into default: y += 1 → y = 3. case 3 is never run.",
+          "id": "x + 1 = 4 → loncat ke case 4: y = 2. Nggak ada break → jatuh ke default: y += 1 → y = 3. case 3 nggak pernah kesentuh."
+        }
+      },
+      {
+        "source": "Mock I-37",
+        "q": {
+          "en": "What modifier should you use on a class so that a class in the same package can access it but a class (including a subclass) in a different package cannot access it?",
+          "id": "What modifier should you use on a class so that a class in the same package can access it but a class (including a subclass) in a different package cannot access it?"
+        },
+        "options": [
+          {
+            "en": "private",
+            "id": "private"
+          },
+          {
+            "en": "protected",
+            "id": "protected"
+          },
+          {
+            "en": "public",
+            "id": "public"
+          },
+          {
+            "en": "Use the default modifier.",
+            "id": "Use the default modifier."
+          }
+        ],
+        "answer": 3,
+        "why": {
+          "en": "No modifier (default / package-private) = visible only inside the same package.",
+          "id": "Tanpa modifier (default / package-private) = cuma keliatan di package yang sama."
+        }
+      },
+      {
+        "source": "Mock I-38",
+        "q": {
+          "en": "Which data fields can be directly accessed by the methods of B?",
+          "id": "Field mana aja yang bisa langsung diakses method di B?"
+        },
+        "code": "class A {\n  private int i;\n  protected int j;\n}\n\nclass B extends A {\n  private int k;\n  protected int m;\n}\nWhich data fields can be directly accessed by the methods of B?",
+        "options": [
+          {
+            "en": "data fields i, k, m.",
+            "id": "data fields i, k, m."
+          },
+          {
+            "en": "data fields k, m.",
+            "id": "data fields k, m."
+          },
+          {
+            "en": "data fields i, j, k, m.",
+            "id": "data fields i, j, k, m."
+          },
+          {
+            "en": "data fields j, k, m.",
+            "id": "data fields j, k, m."
+          }
+        ],
+        "answer": 3,
+        "why": {
+          "en": "B can use its own fields k and m, and the protected field j inherited from A. A's private i is hidden from B (checked in Java: \"i has private access in A\").",
+          "id": "B bisa pake field punya dia sendiri, k sama m, plus field protected j warisan dari A. Field private i punya A ketutup buat B (udah dicek di Java: \"i has private access in A\")."
+        }
+      },
+      {
+        "source": "Mock I-39",
+        "q": {
+          "en": "Which of the following is a correct interface?",
+          "id": "Which of the following is a correct interface?"
+        },
+        "options": [
+          {
+            "en": "abstract interface A { abstract void print() { };}",
+            "id": "abstract interface A { abstract void print() { };}"
+          },
+          {
+            "en": "interface A { void print();}",
+            "id": "interface A { void print();}"
+          },
+          {
+            "en": "interface A { void print() { }; }",
+            "id": "interface A { void print() { }; }"
+          },
+          {
+            "en": "abstract interface A { print(); }",
+            "id": "abstract interface A { print(); }"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "An interface method (without default/static) is abstract: it ends with ; and has NO body { }.",
+          "id": "Method interface (yang bukan default/static) itu abstract: ditutup pake ; dan NGGAK punya isi { }."
+        }
+      },
+      {
+        "source": "Mock I-40",
+        "q": {
+          "en": "You should fill in the blank in the following code with ______________.",
+          "id": "You should fill in the blank in the following code with ______________."
+        },
+        "code": "public class SHello{\n  public static void main(String[] args) {\n    System.out.print(\"The grade is \");\n    printGrade(76.4);\n\n    System.out.print(\"The grade is \");\n    printGrade(89.9);\n  }\n\n  public static __________ printGrade(double score) {\n    if (score >= 90.0) {\n      System.out.println('A');\n    } \n    else if (score >= 80.0) {\n      System.out.println('B');\n    } \n    else if (score >= 70.0) {\n      System.out.println('C');\n    } \n    else if (score >= 60.0) {\n      System.out.println('D');\n    } \n    else {\n      System.out.println('F');\n    }\n  }\n}",
+        "options": [
+          {
+            "en": "char",
+            "id": "char"
+          },
+          {
+            "en": "void",
+            "id": "void"
+          },
+          {
+            "en": "int ",
+            "id": "int "
+          },
+          {
+            "en": "double",
+            "id": "double"
+          },
+          {
+            "en": "boolean",
+            "id": "boolean"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "printGrade only PRINTS and never returns a value (there is no return), so its return type is void. The program prints \"The grade is C\" and \"The grade is B\".",
+          "id": "printGrade cuma NYETAK, nggak pernah ngembaliin nilai (nggak ada return), jadi return type-nya void. Programnya nyetak \"The grade is C\" sama \"The grade is B\"."
+        }
+      }
+    ]
+  },
+  {
+    "chapter": {
+      "en": "Mock Guru · II. True / False (10)",
+      "id": "Mock Guru · II. Benar / Salah (10)"
+    },
+    "questions": [
+      {
+        "source": "Mock II-1",
+        "q": {
+          "en": "The main method header is written as \"public static main(String[] args)\"",
+          "id": "The main method header is written as \"public static main(String[] args)\""
+        },
+        "options": [
+          {
+            "en": "True",
+            "id": "Benar (True)"
+          },
+          {
+            "en": "False",
+            "id": "Salah (False)"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "False – void is missing. The correct header is public static void main(String[] args) (without void it does not even compile).",
+          "id": "Salah – void-nya ilang. Header yang bener public static void main(String[] args) (tanpa void malah nggak bisa dikompilasi)."
+        }
+      },
+      {
+        "source": "Mock II-2",
+        "q": {
+          "en": "“boolean even = false; System.out.println((even ? \"true\" : \"false\"));” the output of the codes is “true”",
+          "id": "“boolean even = false; System.out.println((even ? \"true\" : \"false\"));” the output of the codes is “true”"
+        },
+        "options": [
+          {
+            "en": "True",
+            "id": "Benar (True)"
+          },
+          {
+            "en": "False",
+            "id": "Salah (False)"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "False – even is false, so ?: picks the second value: it prints \"false\".",
+          "id": "Salah – even nilainya false, jadi ?: milih nilai kedua: yang dicetak \"false\"."
+        }
+      },
+      {
+        "source": "Mock II-3",
+        "q": {
+          "en": "String s1 = new String(\"Welcome to Java!\");    String s2 = new String(\"Welcome to Java!\"); s1 and s2 reference to the same String object",
+          "id": "String s1 = new String(\"Welcome to Java!\");    String s2 = new String(\"Welcome to Java!\"); s1 and s2 reference to the same String object"
+        },
+        "options": [
+          {
+            "en": "True",
+            "id": "Benar (True)"
+          },
+          {
+            "en": "False",
+            "id": "Salah (False)"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "False – every new creates a NEW object, so s1 and s2 are two different objects with the same text (s1 == s2 is false, s1.equals(s2) is true).",
+          "id": "Salah – tiap new bikin objek BARU, jadi s1 sama s2 dua objek beda yang teksnya sama (s1 == s2 false, s1.equals(s2) true)."
+        }
+      },
+      {
+        "source": "Mock II-4",
+        "q": {
+          "en": "String s1 = \"Welcome to Java!\";  String s2 = \"Welcome to Java!\";s1 and s2 refer to the same String object",
+          "id": "String s1 = \"Welcome to Java!\";  String s2 = \"Welcome to Java!\";s1 and s2 refer to the same String object"
+        },
+        "options": [
+          {
+            "en": "True",
+            "id": "Benar (True)"
+          },
+          {
+            "en": "False",
+            "id": "Salah (False)"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "True – identical string LITERALS are shared (the string pool / interning), so both variables point to one object (checked in Java: s1 == s2 is true).",
+          "id": "Benar – LITERAL string yang sama persis dipake bareng (string pool / interning), jadi dua variabel itu nunjuk ke satu objek yang sama (udah dicek di Java: s1 == s2 true)."
+        }
+      },
+      {
+        "source": "Mock II-5",
+        "q": {
+          "en": "“java ByteCode.class” is correct to run a Java application",
+          "id": "“java ByteCode.class” is correct to run a Java application"
+        },
+        "options": [
+          {
+            "en": "True",
+            "id": "Benar (True)"
+          },
+          {
+            "en": "False",
+            "id": "Salah (False)"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "False – run it with the class name only: java ByteCode (no .class).",
+          "id": "Salah – run pake nama class doang: java ByteCode (tanpa .class)."
+        }
+      },
+      {
+        "source": "Mock II-6",
+        "q": {
+          "en": "An abstract class can have instances created using the constructor of the abstract class",
+          "id": "An abstract class can have instances created using the constructor of the abstract class"
+        },
+        "options": [
+          {
+            "en": "True",
+            "id": "Benar (True)"
+          },
+          {
+            "en": "False",
+            "id": "Salah (False)"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "False – new on an abstract class is a compile error (\"is abstract; cannot be instantiated\"). Its constructor is only used through subclasses (super()).",
+          "id": "Salah – new ke abstract class itu compile error (\"is abstract; cannot be instantiated\"). Constructornya cuma kepake lewat subclass (super())."
+        }
+      },
+      {
+        "source": "Mock II-7",
+        "q": {
+          "en": "An abstract class can be extended",
+          "id": "An abstract class can be extended"
+        },
+        "options": [
+          {
+            "en": "True",
+            "id": "Benar (True)"
+          },
+          {
+            "en": "False",
+            "id": "Salah (False)"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "True – that is the whole point: subclasses extend it and implement its abstract methods.",
+          "id": "Benar – emang itu gunanya: subclass nge-extend dia terus ngimplementasiin method abstract-nya."
+        }
+      },
+      {
+        "source": "Mock II-8",
+        "q": {
+          "en": "A public class can be accessed by a class from a different package",
+          "id": "A public class can be accessed by a class from a different package"
+        },
+        "options": [
+          {
+            "en": "True",
+            "id": "Benar (True)"
+          },
+          {
+            "en": "False",
+            "id": "Salah (False)"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "True – public means visible from every package (after importing it).",
+          "id": "Benar – public artinya keliatan dari package mana aja (asal di-import)."
+        }
+      },
+      {
+        "source": "Mock II-9",
+        "q": {
+          "en": "A protected method can be accessed by a subclass in a different package",
+          "id": "A protected method can be accessed by a subclass in a different package"
+        },
+        "options": [
+          {
+            "en": "True",
+            "id": "Benar (True)"
+          },
+          {
+            "en": "False",
+            "id": "Salah (False)"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "True – protected = same package + subclasses in ANY package.",
+          "id": "Benar – protected = package yang sama + subclass di package MANA AJA."
+        }
+      },
+      {
+        "source": "Mock II-10",
+        "q": {
+          "en": "The two statements are equivalent for an int variable:1)number += 1;2) number = number + 1;",
+          "id": "The two statements are equivalent for an int variable:1)number += 1;2) number = number + 1;"
+        },
+        "options": [
+          {
+            "en": "True",
+            "id": "Benar (True)"
+          },
+          {
+            "en": "False",
+            "id": "Salah (False)"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "True – for an int, number += 1 means number = number + 1.",
+          "id": "Benar – buat int, number += 1 ya sama aja kayak number = number + 1."
+        }
+      }
+    ]
+  }
+]
