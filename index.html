@@ -341,6 +341,30 @@
   .multi-row { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
   .q code.ic, .why code.ic { font: .9em ui-monospace, Menlo, Consolas, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 5px; }
   .why .wrong-why { margin: 4px 0 8px; }
+  /* Bookmark star, Mistakes / Bookmarks / History pages */
+  .q .src { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .q .src > span { flex: 1; min-width: 0; }
+  .q .src a { font-weight: 600; }
+  .star { min-height: 32px; padding: 3px 10px; font: 600 .8rem system-ui, sans-serif; border-radius: 999px; background: transparent; color: var(--muted); }
+  .star[aria-pressed="true"] { color: var(--warn); border-color: var(--warn); background: var(--warn-bg); }
+  .qc-head { display: flex; align-items: center; gap: 8px; }
+  .qc-head .star { margin-left: auto; }
+  .fixed-list { margin-top: 22px; }
+  .fixed-list summary { cursor: pointer; font-weight: 700; min-height: 28px; }
+  .hist-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 10px; }
+  .hist-tools .primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+  .hist-a { margin-top: 10px; }
+  .hist-a b.ok { color: var(--right); } .hist-a b.no { color: var(--wrong); }
+  .hist-v { font-family: ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .hist .why { border-top: 1px dashed var(--line); padding-top: 10px; }
+  @media print {  /* "Download PDF" on the history page: only the answers, black on white */
+    :root, :root[data-theme="light"] { --bg: #fff; --card: #fff; --text: #000; --muted: #555; --line: #bbb; --code-bg: #f3f3f3;
+      --right: #1f7a4f; --wrong: #b3261e; color-scheme: light; }
+    .bar, .rail, .rail-grip, .scrim, .crumb, .star, .hist-tools button, .no-print { display: none !important; }
+    .shell { display: block; } main { max-width: none; padding: 0; }
+    .q { box-shadow: none; animation: none; break-inside: avoid; padding: 12px 14px; margin-top: 10px; }
+    pre { white-space: pre-wrap; }
+  }
   .proj-guide summary { cursor: pointer; font-weight: 600; min-height: 28px; }
   .proj-guide table { border-collapse: collapse; margin: 8px 0; display: block; overflow-x: auto; }
   .proj-guide th, .proj-guide td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
@@ -582,6 +606,7 @@ const ICON_GATE = SVG_OPEN + '<path d="M7 5h5a7 7 0 0 1 0 14H7z"/><path d="M2 9h
 const ICON_ATOM = SVG_OPEN + '<circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>';
 const ICON_ZI = SVG_OPEN + '<text x="12" y="18" text-anchor="middle" font-size="17" fill="currentColor" stroke="none">字</text></svg>';
 const ICON_CUP = SVG_OPEN + '<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg>';
+const ICON_STAR = SVG_OPEN + '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9Z"/></svg>';
 const ICON_CODE = SVG_OPEN + '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>';
 const ICON_PHONE = SVG_OPEN + '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>';
 const SUBJECTS = [
@@ -659,6 +684,14 @@ const UI = {
         stSubjects: "subjects", stSlides: "slides", stQuestions: "quiz questions", stDemos: "interactive demos",
         subjects: "Subjects", home: "Home", pSlides: "Slides", pQuiz: "Quizzes", pHw: "Homework",
         quizDone: (d, t) => `${d} / ${t} quizzes done`, bestAvg: p => `best average ${p}%`, best: p => `Best ${p}%`,
+        mistakes: "My mistakes", mistakesSub: (w, f) => `${w} to practise again · ${f} fixed`,
+        mistakesIntro: "Wrong on the first Check. Answer them again: a right answer moves the question to Fixed.",
+        noMistakes: "No mistakes saved yet. A wrong answer on the first Check lands here.", missed: n => `missed ${n}×`, fixedLbl: n => `✅ Fixed (${n})`,
+        bookmarks: "Bookmarked", bookmarksSub: n => n + " saved", noBookmarks: "Nothing bookmarked yet: press ☆ Bookmark on a question.",
+        star: "☆ Bookmark", starred: "★ Bookmarked", fromSlide: "Slide ",
+        history: "Answer history", historySub: n => n + " answers · download as PDF", noHistory: "No answers yet. Every first Check is saved here.",
+        histScore: (r, n) => `${r} / ${n} right on the first try`, downloadPdf: "⬇ Download PDF", pdfTip: "In the print window, pick “Save as PDF”.",
+        yourAnswer: "Your answer: ", rightAnswer: "Right answer: ", gaveUp: "(gave up)",
         lgOk: "right", lgBad: "wrong", lgShown: "answer shown", lgTodo: "not yet", toLight: "Light theme", toDark: "Dark theme", menu: "Menu" },
   id: { pick: "Pilih mata kuliah.", all: "← Semua mata kuliah", soon: "Segera hadir", quizzes: "Kuis kelas",
         toPractice: n => n + " untuk latihan", lectures: "Materi kuliah", chaptersOf: n => n + " bab slide",
@@ -708,6 +741,14 @@ const UI = {
         stSubjects: "mata kuliah", stSlides: "slide", stQuestions: "soal kuis", stDemos: "demo interaktif",
         subjects: "Mata kuliah", home: "Beranda", pSlides: "Slide", pQuiz: "Kuis", pHw: "PR",
         quizDone: (d, t) => `${d} / ${t} kuis selesai`, bestAvg: p => `rata-rata terbaik ${p}%`, best: p => `Terbaik ${p}%`,
+        mistakes: "Soal yang salah", mistakesSub: (w, f) => `${w} buat dilatih lagi · ${f} udah bener`,
+        mistakesIntro: "Salah di Periksa pertama. Jawab lagi: kalau bener, soalnya pindah ke Udah bener.",
+        noMistakes: "Belum ada soal yang salah. Jawaban salah di Periksa pertama bakal masuk sini.", missed: n => `salah ${n}×`, fixedLbl: n => `✅ Udah bener (${n})`,
+        bookmarks: "Bookmark", bookmarksSub: n => n + " disimpan", noBookmarks: "Belum ada bookmark: pencet ☆ Bookmark di soal.",
+        star: "☆ Bookmark", starred: "★ Bookmarked", fromSlide: "Slide ",
+        history: "Riwayat jawaban", historySub: n => n + " jawaban · bisa download PDF", noHistory: "Belum ada jawaban. Tiap Periksa pertama disimpan di sini.",
+        histScore: (r, n) => `${r} / ${n} bener di percobaan pertama`, downloadPdf: "⬇ Download PDF", pdfTip: "Di jendela print, pilih “Save as PDF”.",
+        yourAnswer: "Jawabanmu: ", rightAnswer: "Jawaban benar: ", gaveUp: "(nyerah)",
         lgOk: "benar", lgBad: "salah", lgShown: "jawaban dilihat", lgTodo: "belum", toLight: "Tema terang", toDark: "Tema gelap", menu: "Menu" },
 };
 
@@ -720,6 +761,47 @@ const ui = () => UI[lang];
 const bestKey = (id, n) => "best:" + id + "/" + n;
 function getBest(id, n) { try { const v = localStorage.getItem(bestKey(id, n)); return v === null ? null : +v; } catch (e) { return null; } }
 function setBest(id, n, pct) { const b = getBest(id, n); if (b === null || pct > b) try { localStorage.setItem(bestKey(id, n), pct); } catch (e) {} }
+
+// ---------- Mistakes, bookmarks and answer history (this browser only, one set per subject) ----------
+// Like the Java exam app: the first Periksa on a question counts. Wrong → "wrong:<subject>", and a later right answer
+// moves it to "fixed:<subject>". Every first Periksa also goes into "history:<subject>" (the newest 500).
+// A question's id is a hash of its own text, so it still finds the question if quiz.json or slides.json is
+// reordered; if the text itself is edited, the old entry just stops showing.
+const keep = {
+  get: (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+};
+const hashOf = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
+const quizId = q => "q" + hashOf(JSON.stringify([q.q, q.code || "", q.options || q.accept || ""]));
+const slideId = s => "s" + hashOf(JSON.stringify([s.title, s.quick_check.q]));  // a slide's quick check (English text)
+const codeId = ref => "c" + ref;                                                  // a "Latihan coding" problem (bookmark only)
+
+// Save one answer. answer: picked option numbers [1, 3], typed text, or null (gave up).
+// Returns an undo, for "✓ My answer is also right".
+function recordAnswer(sid, id, ok, answer) {
+  const W = "wrong:" + sid, F = "fixed:" + sid, H = "history:" + sid, now = Date.now();
+  const w = keep.get(W, {}), fx = keep.get(F, {}), h = keep.get(H, []), before = [w[id], fx[id]];
+  if (ok) { if (w[id]) { fx[id] = { n: w[id].n, t: now }; delete w[id]; } }
+  else { w[id] = { n: ((w[id] || fx[id] || {}).n || 0) + 1, t: now }; delete fx[id]; }
+  h.push({ id, ok, a: answer, t: now });
+  keep.set(W, w); keep.set(F, fx); keep.set(H, h.slice(-500));
+  return () => {
+    const w = keep.get(W, {}), fx = keep.get(F, {}), h = keep.get(H, []);
+    if (before[0]) w[id] = before[0]; else delete w[id];
+    if (before[1]) fx[id] = before[1]; else delete fx[id];
+    const k = h.findIndex(e => e.id === id && e.t === now); if (k >= 0) h.splice(k, 1);
+    keep.set(W, w); keep.set(F, fx); keep.set(H, h);
+  };
+}
+
+// ☆ Bookmark / ★ Bookmarked toggle; bookmarks are {id: time} in "flags:<subject>".
+function starBtn(sid, id) {
+  const b = el("button", { type: "button", class: "star" });
+  const paint = () => { const on = !!keep.get("flags:" + sid, {})[id]; b.textContent = on ? ui().starred : ui().star; b.setAttribute("aria-pressed", String(on)); };
+  b.onclick = () => { const f = keep.get("flags:" + sid, {}); if (f[id]) delete f[id]; else f[id] = Date.now(); keep.set("flags:" + sid, f); paint(); };
+  paint();
+  return b;
+}
 const tr = o => (o && typeof o === "object" ? o[lang] || o.en : o);  // pick {en, id} text
 
 function el(tag, attrs = {}, ...kids) {
@@ -836,6 +918,9 @@ async function renderRail(subject, view) {
     if (s.code) sub.append(link("#/" + s.id + "/code", view === "code", ui().coding));
     if (s.projects) sub.append(link("#/" + s.id + "/projects", view === "projects", ui().projects));
     if (quiz) sub.append(link("#/" + s.id + "/quiz", view === "quiz", ui().quizzes));
+    if (quiz || slides) sub.append(link("#/" + s.id + "/mistakes", view === "mistakes", ui().mistakes),
+                                   link("#/" + s.id + "/bookmarks", view === "bookmarks", ui().bookmarks),
+                                   link("#/" + s.id + "/history", view === "history", ui().history));
     if (slides) sub.append(link("#/" + s.id + "/lectures", view === "lectures" || view === "slides", ui().lectures));
     if (hw) sub.append(link("#/" + s.id + "/homework", view === "homework", ui().hwPractice),
                        link("#/" + s.id + "/solutions", view === "solutions", ui().hwSolutions));
@@ -902,6 +987,12 @@ async function renderSubject(subject) {
   const pj = subject.projects && await load(subject.id, "projects");
   if (pj) rows.push(row("#/" + subject.id + "/projects", ICON_HW, ui().projects, ui().projectsSub(pj.projects.length)));
   if (quiz) rows.push(row("#/" + subject.id + "/quiz", ICON_QUIZ, ui().quizzes, ui().toPractice(quiz.length)));
+  if (quiz || slides) {  // counts are the raw saved entries; the pages themselves skip any that no longer match a question
+    const n = k => Object.keys(keep.get(k + ":" + subject.id, {})).length;
+    rows.push(row("#/" + subject.id + "/mistakes", ICON_QUIZ, ui().mistakes, ui().mistakesSub(n("wrong"), n("fixed"))),
+              row("#/" + subject.id + "/bookmarks", ICON_STAR, ui().bookmarks, ui().bookmarksSub(n("flags"))),
+              row("#/" + subject.id + "/history", ICON_PDF, ui().history, ui().historySub(keep.get("history:" + subject.id, []).length)));
+  }
   if (slides) rows.push(row("#/" + subject.id + "/lectures", ICON_LECTURE, ui().lectures, ui().chaptersOf(chaptersOf(slides).length)));
   if (hw) {
     rows.push(row("#/" + subject.id + "/homework", ICON_HW, ui().hwPractice, ui().hwSets(hw.length)));
@@ -945,97 +1036,17 @@ async function renderQuiz(subject, n) {
     // a 课文/阅读 question gets its story above it, once for each run of questions about that story
     const story = q.story && q.story !== lastStory ? storyBox(chap.stories[q.story]) : null;
     lastStory = q.story || null;
-    const why = el("div", { class: "why" }); why.hidden = true;
     const nb = el("button", { class: "qn", onclick: () => card.scrollIntoView({ behavior: "smooth", block: "start" }) }, String(qi + 1));
     navBtns.push(nb);
-    // bad = the wrong options the student picked; each one's own reason (q.wrong) comes before the explanation
-    const mark = (ok, bad = []) => {
-      answered++; if (ok) correct++;
-      const reasons = bad.filter(oi => q.wrong && q.wrong[oi]).map(oi =>
-        el("div", { class: "wrong-why" }, el("b", {}, String.fromCharCode(65 + oi) + ". "), codeText(tr(q.wrong[oi]))));
-      why.replaceChildren(el("b", { class: ok ? "ok" : "no" }, ok ? ui().correct : ui().wrong), ...reasons, " ", codeText(tr(q.why)));
-      why.hidden = false;
+    const scored = () => {
       scoreText.textContent = ui().score(correct, answered, total);
-      nb.classList.add(ok ? "ok" : "bad");
-      card.classList.add(ok ? "is-ok" : "is-bad");
       if (answered === total) setBest(subject.id, n, Math.round(100 * correct / total));
     };
-    // The student's own call that a "wrong" typed answer is just another right way to say it.
-    const markRight = () => {
-      correct++;
-      why.firstChild.replaceWith(el("b", { class: "ok" }, ui().countedRight));
-      scoreText.textContent = ui().score(correct, answered, total);
-      nb.classList.replace("bad", "ok");
-      card.classList.replace("is-bad", "is-ok");
-      if (answered === total) setBest(subject.id, n, Math.round(100 * correct / total));
-    };
-    let answerBox;
-    if (q.model) {  // open question: many answers are right, so show a sample answer to compare with
-      const input = el("input", { type: "text", class: "fill", placeholder: ui().typeHere, lang: "zh-CN" });
-      const btn = el("button", { onclick: () => {
-        btn.disabled = true;
-        nb.classList.add("shown");
-        why.replaceChildren(el("b", {}, ui().sampleAnswer), " ", tr(q.model));
-        why.hidden = false;
-      } }, ui().showSample);
-      answerBox = el("div", { class: "opts" }, el("div", { class: "fill-row open" }, input, btn));
-    } else if (q.accept) {  // fill-in question: typed answer, checked against the accepted answers
-      const norm = s => s.replace(/[\s\p{P}]/gu, "").toLowerCase();
-      const input = el("input", { type: "text", class: "fill", placeholder: ui().typeHere, lang: "zh-CN" });
-      const err = el("div", { class: "fill-err" }); err.hidden = true;
-      const btn = el("button", { onclick: () => {
-        if (!norm(input.value)) { err.textContent = ui().typeFirst; err.hidden = false; return; }
-        input.disabled = btn.disabled = true;
-        const ok = q.accept.some(a => norm(a) === norm(input.value));
-        input.classList.add(ok ? "correct" : "chosen-wrong");
-        mark(ok);
-        if (!ok) {
-          const own = el("button", { class: "own-right", onclick: () => {
-            own.remove();
-            input.classList.replace("chosen-wrong", "correct");
-            markRight();
-          } }, ui().alsoRight);
-          why.append(el("div", {}, ui().answerIs + q.accept[0]), own);
-        }
-      } }, ui().check);
-      input.oninput = () => { err.hidden = true; };
-      input.onkeydown = e => { if (e.key === "Enter") btn.click(); };
-      answerBox = el("div", { class: "opts" }, el("div", { class: "fill-row" }, input, btn), err);
-    } else if (Array.isArray(q.answer)) {  // several right options: pick all of them, then Check
-      const picked = new Set();
-      const err = el("div", { class: "fill-err" }, ui().pickFirst); err.hidden = true;
-      const buttons = q.options.map((o, oi) => el("button", { "aria-pressed": "false", onclick: () => {
-        if (picked.has(oi)) picked.delete(oi); else picked.add(oi);
-        buttons[oi].classList.toggle("picked", picked.has(oi));
-        buttons[oi].setAttribute("aria-pressed", String(picked.has(oi)));
-        err.hidden = true;
-      } }, optLabel(o, oi)));
-      const btn = el("button", { onclick: () => {
-        if (!picked.size) { err.hidden = false; return; }
-        buttons.forEach(b => { b.disabled = true; b.classList.remove("picked"); }); btn.disabled = true;
-        q.answer.forEach(a => buttons[a].classList.add("correct"));
-        const bad = [...picked].filter(oi => !q.answer.includes(oi)).sort();
-        bad.forEach(oi => buttons[oi].classList.add("chosen-wrong"));
-        mark(!bad.length && picked.size === q.answer.length, bad);
-      } }, ui().check);
-      answerBox = el("div", {}, el("div", { class: "opts" }, el("div", { class: "multi" }, ui().pickAll(q.answer.length)), ...buttons),
-        el("div", { class: "multi-row" }, btn, err));
-    } else {
-      const buttons = q.options.map((o, oi) => el("button", { onclick: () => {
-        buttons.forEach(b => b.disabled = true);
-        buttons[q.answer].classList.add("correct");
-        const ok = oi === q.answer;
-        if (!ok) buttons[oi].classList.add("chosen-wrong");
-        mark(ok, ok ? [] : [oi]);
-      } }, optLabel(o, oi)));
-      answerBox = el("div", { class: "opts" }, ...buttons);
-    }
-    const card = el("div", { class: "q" },
-      el("div", { class: "src" }, (qi + 1) + " / " + count + " · " + q.source),
-      el("p", { class: "stem" }, codeText(tr(q.q))),
-      q.code ? el("pre", {}, q.code) : null,
-      answerBox,
-      why);
+    const card = quizCard(subject, q, (qi + 1) + " / " + count + " · " + q.source, {
+      mark: ok => { answered++; if (ok) correct++; nb.classList.add(ok ? "ok" : "bad"); scored(); },
+      right: () => { correct++; nb.classList.replace("bad", "ok"); scored(); },
+      shown: () => nb.classList.add("shown"),
+    });
     return story ? [story, card] : [card];
   });
 
@@ -1049,6 +1060,194 @@ async function renderQuiz(subject, n) {
         ...(chap.questions.some(q => q.model) ? [legend("shown-sw", ui().lgShown)] : []), legend("todo-sw", ui().lgTodo))),
     ...cards,
     el("div", { class: "score" }, scoreText, el("button", { onclick: () => { renderQuiz(subject, n); window.scrollTo(0, 0); } }, ui().retry)));
+}
+
+// One class-quiz question as a card. Its first Periksa is saved (recordAnswer), so a question behaves the same on
+// the quiz page and on the Mistakes / Bookmarks pages; `on` (mark / right / shown) lets the quiz page keep its score.
+function quizCard(subject, q, src, on = {}) {
+  const id = quizId(q);
+  let undo = () => {};
+  const why = el("div", { class: "why" }); why.hidden = true;
+  // bad = the wrong options the student picked; each one's own reason (q.wrong) comes before the explanation
+  const mark = (ok, answer, bad = []) => {
+    undo = recordAnswer(subject.id, id, ok, answer);
+    const reasons = bad.filter(oi => q.wrong && q.wrong[oi]).map(oi =>
+      el("div", { class: "wrong-why" }, el("b", {}, String.fromCharCode(65 + oi) + ". "), codeText(tr(q.wrong[oi]))));
+    why.replaceChildren(el("b", { class: ok ? "ok" : "no" }, ok ? ui().correct : ui().wrong), ...reasons, " ", codeText(tr(q.why)));
+    why.hidden = false;
+    card.classList.add(ok ? "is-ok" : "is-bad");
+    if (on.mark) on.mark(ok);
+  };
+  // The student's own call that a "wrong" typed answer is just another right way to say it: saved as right instead.
+  const markRight = answer => {
+    undo();
+    recordAnswer(subject.id, id, true, answer);
+    why.firstChild.replaceWith(el("b", { class: "ok" }, ui().countedRight));
+    card.classList.replace("is-bad", "is-ok");
+    if (on.right) on.right();
+  };
+  let answerBox;
+  if (q.model) {  // open question: many answers are right, so show a sample answer to compare with (not saved)
+    const input = el("input", { type: "text", class: "fill", placeholder: ui().typeHere, lang: "zh-CN" });
+    const btn = el("button", { onclick: () => {
+      btn.disabled = true;
+      if (on.shown) on.shown();
+      why.replaceChildren(el("b", {}, ui().sampleAnswer), " ", tr(q.model));
+      why.hidden = false;
+    } }, ui().showSample);
+    answerBox = el("div", { class: "opts" }, el("div", { class: "fill-row open" }, input, btn));
+  } else if (q.accept) {  // fill-in question: typed answer, checked against the accepted answers
+    const norm = s => s.replace(/[\s\p{P}]/gu, "").toLowerCase();
+    const input = el("input", { type: "text", class: "fill", placeholder: ui().typeHere, lang: "zh-CN" });
+    const err = el("div", { class: "fill-err" }); err.hidden = true;
+    const btn = el("button", { onclick: () => {
+      if (!norm(input.value)) { err.textContent = ui().typeFirst; err.hidden = false; return; }
+      input.disabled = btn.disabled = true;
+      const ok = q.accept.some(a => norm(a) === norm(input.value));
+      input.classList.add(ok ? "correct" : "chosen-wrong");
+      mark(ok, input.value);
+      if (!ok) {
+        const own = el("button", { class: "own-right", onclick: () => {
+          own.remove();
+          input.classList.replace("chosen-wrong", "correct");
+          markRight(input.value);
+        } }, ui().alsoRight);
+        why.append(el("div", {}, ui().answerIs + q.accept[0]), own);
+      }
+    } }, ui().check);
+    input.oninput = () => { err.hidden = true; };
+    input.onkeydown = e => { if (e.key === "Enter") btn.click(); };
+    answerBox = el("div", { class: "opts" }, el("div", { class: "fill-row" }, input, btn), err);
+  } else if (Array.isArray(q.answer)) {  // several right options: pick all of them, then Check
+    const picked = new Set();
+    const err = el("div", { class: "fill-err" }, ui().pickFirst); err.hidden = true;
+    const buttons = q.options.map((o, oi) => el("button", { "aria-pressed": "false", onclick: () => {
+      if (picked.has(oi)) picked.delete(oi); else picked.add(oi);
+      buttons[oi].classList.toggle("picked", picked.has(oi));
+      buttons[oi].setAttribute("aria-pressed", String(picked.has(oi)));
+      err.hidden = true;
+    } }, optLabel(o, oi)));
+    const btn = el("button", { onclick: () => {
+      if (!picked.size) { err.hidden = false; return; }
+      buttons.forEach(b => { b.disabled = true; b.classList.remove("picked"); }); btn.disabled = true;
+      q.answer.forEach(a => buttons[a].classList.add("correct"));
+      const bad = [...picked].filter(oi => !q.answer.includes(oi)).sort();
+      bad.forEach(oi => buttons[oi].classList.add("chosen-wrong"));
+      mark(!bad.length && picked.size === q.answer.length, [...picked].sort(), bad);
+    } }, ui().check);
+    answerBox = el("div", {}, el("div", { class: "opts" }, el("div", { class: "multi" }, ui().pickAll(q.answer.length)), ...buttons),
+      el("div", { class: "multi-row" }, btn, err));
+  } else {
+    const buttons = q.options.map((o, oi) => el("button", { onclick: () => {
+      buttons.forEach(b => b.disabled = true);
+      buttons[q.answer].classList.add("correct");
+      const ok = oi === q.answer;
+      if (!ok) buttons[oi].classList.add("chosen-wrong");
+      mark(ok, [oi], ok ? [] : [oi]);
+    } }, optLabel(o, oi)));
+    answerBox = el("div", { class: "opts" }, ...buttons);
+  }
+  const card = el("div", { class: "q" },
+    el("div", { class: "src" }, el("span", {}, src), starBtn(subject.id, id)),
+    el("p", { class: "stem" }, codeText(tr(q.q))),
+    q.code ? el("pre", {}, q.code) : null,
+    answerBox,
+    why);
+  return card;
+}
+
+// Every question of a subject that can be saved, by id, in course order:
+// {q, chap} a class-quiz question, {s, si} a slide's quick check, {p, s} a coding problem.
+async function questionIndex(subject) {
+  const [quiz, slides, code] = await Promise.all([load(subject.id, "quiz"), load(subject.id, "slides"), subject.code ? load(subject.id, "code") : null]);
+  const m = new Map();
+  (quiz || []).forEach(c => c.questions.forEach(q => m.set(quizId(q), { q, chap: c })));
+  (slides || []).forEach((s, si) => { if (s.quick_check) m.set(slideId(s), { s, si }); });
+  (code || []).forEach(p => m.set(codeId(p.ref), { p, s: (slides || []).find(s => refOf(s) === p.ref) }));
+  return m;
+}
+const slideT = s => (lang === "id" && s.id ? s.id : s);
+const srcOf = hit => hit.q ? tr(hit.chap.chapter) + " · " + hit.q.source
+  : hit.p ? hit.p.ref : ui().fromSlide + (hit.si + 1) + " · " + slideT(hit.s).chapter;
+
+// A saved question as a live card again: the quiz card, the slide's quick check (with the slide's code), or a link to a coding problem.
+function savedCard(subject, hit, src) {
+  if (hit.q) return quizCard(subject, hit.q, src);
+  const t = slideT(hit.s);
+  if (hit.p) return row("#/" + subject.id + "/code/" + hit.p.ref, ICON_CODE, t.title, ui().kind[hit.p.kind]);
+  return el("div", { class: "q" },
+    el("div", { class: "src" }, el("span", {}, src), el("a", { href: "#/" + subject.id + "/slides/" + (hit.si + 1) }, ui().toSlide)),
+    el("p", { class: "stem" }, t.title),
+    hit.s.code ? el("pre", {}, hit.s.code) : null,
+    quickCheck(t.quick_check, { sid: subject.id, id: slideId(hit.s) }));
+}
+
+async function renderMistakes(subject) {
+  const idx = await questionIndex(subject);
+  const w = keep.get("wrong:" + subject.id, {}), fx = keep.get("fixed:" + subject.id, {});
+  const ids = Object.keys(w).filter(id => idx.has(id)).sort((a, b) => w[b].n - w[a].n || w[b].t - w[a].t);
+  const fixed = Object.keys(fx).filter(id => idx.has(id)).sort((a, b) => fx[b].t - fx[a].t);
+  app.replaceChildren(topbar("#/" + subject.id, "← " + subject.name), el("h1", {}, ui().mistakes),
+    el("p", { class: "muted" }, ids.length ? ui().mistakesIntro : ui().noMistakes),
+    ...ids.map(id => savedCard(subject, idx.get(id), srcOf(idx.get(id)) + " · " + ui().missed(w[id].n))),
+    ...(fixed.length ? [el("details", { class: "box fixed-list" }, el("summary", {}, ui().fixedLbl(fixed.length)),
+      ...fixed.map(id => savedCard(subject, idx.get(id), srcOf(idx.get(id)) + " · " + ui().missed(fx[id].n))))] : []));
+}
+
+async function renderBookmarks(subject) {
+  const idx = await questionIndex(subject), f = keep.get("flags:" + subject.id, {});
+  const ids = [...idx.keys()].filter(id => f[id]);
+  app.replaceChildren(topbar("#/" + subject.id, "← " + subject.name), el("h1", {}, ui().bookmarks),
+    ...(ids.length ? [] : [el("p", { class: "muted" }, ui().noBookmarks)]),
+    ...ids.map(id => savedCard(subject, idx.get(id), srcOf(idx.get(id)))));
+}
+
+// Answer history, newest first: the question, your answer, the right answer and the explanation.
+// "Download PDF" prints this page; the print styles at the top hide everything else.
+async function renderHistory(subject) {
+  const idx = await questionIndex(subject);
+  const h = keep.get("history:" + subject.id, []).filter(e => idx.has(e.id) && !idx.get(e.id).p).reverse();
+  const pdf = () => {
+    const title = document.title;
+    document.title = ui().history + " · " + subject.name + " · " + new Date().toISOString().slice(0, 10);  // the PDF's file name
+    window.print();
+    document.title = title;
+  };
+  app.replaceChildren(topbar("#/" + subject.id, "← " + subject.name), el("h1", {}, ui().history + " · " + subject.name),
+    h.length ? el("div", { class: "hist-tools" },
+      el("span", {}, ui().histScore(h.filter(e => e.ok).length, h.length)),
+      el("button", { class: "primary", onclick: pdf }, ui().downloadPdf),
+      el("span", { class: "muted no-print" }, ui().pdfTip)) : el("p", { class: "muted" }, ui().noHistory),
+    ...h.map(e => histEntry(idx.get(e.id), e)));
+}
+
+function histEntry(hit, e) {
+  let stem, code, yours, right, why, reasons = [];
+  if (hit.q) {
+    const q = hit.q, opt = i => String.fromCharCode(65 + i) + ". " + tr(q.options[i]);
+    stem = tr(q.q); code = q.code;
+    yours = Array.isArray(e.a) ? e.a.map(opt).join("\n") : e.a;
+    right = q.accept ? q.accept[0] : [].concat(q.answer).map(opt).join("\n");
+    why = tr(q.why);
+    if (Array.isArray(e.a) && q.wrong) reasons = e.a.filter(i => q.wrong[i]).map(i =>
+      el("div", { class: "wrong-why" }, el("b", {}, String.fromCharCode(65 + i) + ". "), codeText(tr(q.wrong[i]))));
+  } else {
+    const t = slideT(hit.s), qc = t.quick_check, opt = i => qc.options[i].text ? qc.options[i].k + ") " + qc.options[i].text : qc.options[i].k;
+    stem = t.title + "\n" + qc.q; code = [hit.s.code, qc.code].filter(x => x).join("\n\n");
+    yours = typeof e.a === "number" ? opt(e.a) : e.a;
+    right = qc.options ? qc.options.map((o, i) => o.ok ? opt(i) : null).filter(x => x).join("\n") : qc.accept[0];
+    why = qc.a;
+    if (typeof e.a === "number" && qc.options[e.a].why && !qc.options[e.a].ok) reasons = [el("div", { class: "wrong-why" }, qc.options[e.a].why)];
+  }
+  const when = new Date(e.t).toLocaleString(lang === "id" ? "id-ID" : "en-GB", { dateStyle: "medium", timeStyle: "short" });
+  return el("div", { class: "q hist " + (e.ok ? "is-ok" : "is-bad") },
+    el("div", { class: "src" }, el("span", {}, when + " · " + srcOf(hit))),
+    el("p", { class: "stem" }, codeText(stem)),
+    code ? el("pre", {}, code) : null,
+    el("div", { class: "hist-a" }, el("b", { class: e.ok ? "ok" : "no" }, e.ok ? "✓ " : "✗ "), ui().yourAnswer,
+      el("span", { class: "hist-v" }, e.a == null ? ui().gaveUp : yours)),
+    e.ok ? null : el("div", { class: "hist-a" }, el("b", { class: "ok" }, "✓ "), ui().rightAnswer, el("span", { class: "hist-v" }, right)),
+    el("div", { class: "why" }, ...reasons, codeText(why), hit.s && slideT(hit.s).quick_check.solution ? el("pre", {}, slideT(hit.s).quick_check.solution) : null));
 }
 
 function renderSlide(subject, slides, i) {
@@ -1084,7 +1283,7 @@ function renderSlide(subject, slides, i) {
         el("div", { class: "wrong" }, el("div", { class: "label" }, ui().wrongLbl), el("pre", {}, s.wrong_right.wrong)),
         el("div", { class: "right" }, el("div", { class: "label" }, ui().rightLbl), el("pre", {}, s.wrong_right.right))),
       el("div", { class: "reason" }, t.wrong_right_reason || s.wrong_right.reason)) : null,
-    t.quick_check ? quickCheck(t.quick_check) : null
+    t.quick_check ? quickCheck(t.quick_check, { sid: subject.id, id: slideId(s) }) : null
   );
   const forward = () => lastInChapter ? chapterDone(subject, slides, i) : go(i + 1);
   const next = prevNext(lastInChapter ? ui().finish : ui().next, true, forward);
@@ -1387,7 +1586,7 @@ async function renderCode(subject, ref) {
     answer.hidden = false; showAns.remove();
   } }, ui().showSolution);
   const left = el("section", { class: "lc-prob" },
-    el("div", { class: "slide-top" }, el("span", { class: "tag HOW" }, p.ref), el("span", { class: "pill" }, ui().kind[p.kind]),
+    el("div", { class: "slide-top" }, el("span", { class: "tag HOW" }, p.ref), el("span", { class: "pill" }, ui().kind[p.kind]), starBtn(subject.id, codeId(p.ref)),
       el("a", { class: "count", href: "#/" + subject.id + "/slides/" + (si + 1) }, ui().toSlide)),
     el("h2", {}, t.title), statement, ...samples,
     p.note ? el("div", { class: "box" }, tr(p.note)) : null,
@@ -1525,11 +1724,15 @@ function prevNext(label, enabled, fn) {
 
 // Quick check. With `accept` it's a fill-in: try as often as you like (a wrong try shows the hint, not the answer),
 // or give up to see the answer. Without `accept` it's the old "show answer" button.
-function quickCheck(qc) {
+// save = {sid, id}: the question can be bookmarked, and its first Periksa (or giving up) is saved with recordAnswer.
+function quickCheck(qc, save) {
   const ans = el("div", { class: "answer" }, qc.a, qc.solution ? el("pre", {}, qc.solution) : null);  // solution: a task's model answer
   ans.hidden = true;
-  const head = [el("div", { class: "label" }, ui().quickCheck), el("div", { class: "qc-q" }, qc.q), qc.code ? el("pre", {}, qc.code) : null];
-  if (qc.options) return pickAnswer(qc, head, ans);
+  const head = [el("div", { class: "qc-head" }, el("div", { class: "label" }, ui().quickCheck), save ? starBtn(save.sid, save.id) : null),
+    el("div", { class: "qc-q" }, qc.q), qc.code ? el("pre", {}, qc.code) : null];
+  let first = true;
+  const rec = (ok, answer) => { if (first && save) recordAnswer(save.sid, save.id, ok, answer); first = false; };
+  if (qc.options) return pickAnswer(qc, head, ans, rec);
   if (!qc.accept) {
     const btn = el("button", { onclick: () => { ans.hidden = false; btn.remove(); } }, ui().show);
     return el("div", { class: "qc" }, ...head, btn, ans);
@@ -1551,13 +1754,15 @@ function quickCheck(qc) {
   };
   const check = el("button", { class: "primary", onclick: () => {
     if (!norm(input.value)) { msg.className = "qc-msg"; msg.textContent = ui().typeFirst; return; }
-    if (qc.accept.some(a => norm(a) === norm(input.value))) return finish(true);
+    const ok = qc.accept.some(a => norm(a) === norm(input.value));
+    rec(ok, input.value);
+    if (ok) return finish(true);
     tries++;
     input.classList.add("chosen-wrong");
     msg.className = "qc-msg bad";
     msg.textContent = ui().qcWrong + (qc.hint ? " " + ui().qcHint + qc.hint : " " + ui().qcAgain);
   } }, ui().check);
-  const giveUp = el("button", { class: "ghost", onclick: () => finish(false) }, ui().giveUp);
+  const giveUp = el("button", { class: "ghost", onclick: () => { rec(false, null); finish(false); } }, ui().giveUp);
   input.oninput = () => input.classList.remove("chosen-wrong");
   input.onkeydown = e => { if (e.key === "Enter" && (!multi || e.ctrlKey || e.metaKey)) { e.preventDefault(); check.click(); } };
   return el("div", { class: "qc" }, ...head,
@@ -1566,7 +1771,7 @@ function quickCheck(qc) {
 
 // Multiple choice: a wrong pick says why THAT option is wrong and you pick again; the full explanation
 // only opens once you get it right or give up. options: [{k, text, ok, why}].
-function pickAnswer(qc, head, ans) {
+function pickAnswer(qc, head, ans, rec) {
   const msg = el("div", { class: "qc-msg" });
   const label = o => o.text ? o.k + ") " + o.text : o.k;
   let tries = 0;
@@ -1579,6 +1784,7 @@ function pickAnswer(qc, head, ans) {
     ans.hidden = false;
   };
   const btns = qc.options.map((o, k) => el("button", { onclick: () => {
+    rec(o.ok, k);
     if (o.ok) return finish(true);
     tries++;
     btns[k].disabled = true;
@@ -1586,7 +1792,7 @@ function pickAnswer(qc, head, ans) {
     msg.className = "qc-msg bad";
     msg.textContent = ui().qcWrong + " " + (o.why || ui().qcAgain);
   } }, label(o)));
-  const give = el("div", { class: "give-row" }, el("button", { onclick: () => finish(false) }, ui().giveUp));
+  const give = el("div", { class: "give-row" }, el("button", { onclick: () => { rec(false, null); finish(false); } }, ui().giveUp));
   return el("div", { class: "qc" }, ...head, el("div", { class: "opts" }, ...btns), msg, give, ans);
 }
 
@@ -1690,6 +1896,9 @@ async function route() {
   if (view === "homework") return num ? renderHomework(subject, parseInt(num) || 1) : renderHomeworkList(subject, false);
   if (view === "solutions") return renderHomeworkList(subject, true);
   if (view === "code") return num ? renderCode(subject, decodeURIComponent(num)) : renderCodeList(subject);
+  if (view === "mistakes") return renderMistakes(subject);
+  if (view === "bookmarks") return renderBookmarks(subject);
+  if (view === "history") return renderHistory(subject);
   if (view === "projects") return num ? renderProject(subject, decodeURIComponent(num)) : renderProjectList(subject);
   if (view === "slides") {
     if (subject.code) await load(id, "code");
