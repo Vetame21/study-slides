@@ -1,0 +1,663 @@
+{
+  "guide": {
+    "en": "<h4>1. The method: Analysis, Design, Coding, Testing</h4>\n<p>Every course project has the same four sections. Work through them in order, and <strong>do not write code until the first two are done</strong>.</p>\n<table>\n<tr><th>Phase</th><th>The question you answer</th><th>Result</th></tr>\n<tr><td><strong>Analysis</strong></td><td>What is the input? What is the output? Which formulas/rules apply?</td><td>A description in your own words, a list of inputs and outputs</td></tr>\n<tr><td><strong>Design</strong></td><td>Which steps lead from the input to the output?</td><td>Numbered steps or pseudo-code; for OOP a UML diagram</td></tr>\n<tr><td><strong>Coding</strong></td><td>How is each step written in Java?</td><td>A commented program</td></tr>\n<tr><td><strong>Testing</strong></td><td>Does the program work for typical and boundary cases?</td><td>A table: case, input, expected, actual</td></tr>\n</table>\n\n<h4>2. How to read a problem statement</h4>\n<ol>\n<li>Underline the <strong>verbs</strong>: \"read\", \"compute\", \"display\", \"count\" - they are the steps of the program.</li>\n<li>Underline the <strong>nouns that carry values</strong>: loan amount, number of years, card number - they are your variables.</li>\n<li>Decide the <strong>input</strong> (what the user types) and the <strong>output</strong> (what is printed, in which format). The sample run in the task is a contract: your output must look like it.</li>\n<li>Write down <strong>constraints and special cases</strong>: \"input ends with 0\", \"13 to 16 digits\".</li>\n<li>Check the formula <strong>by hand on the example from the task</strong> before coding.</li>\n<li>Choose the data types: <code>int</code> for counting, <code>double</code> for money and fractions, <code>long</code> for big integers, <code>String</code>/<code>char</code> for text.</li>\n</ol>\n\n<h4>3. Typical patterns</h4>\n<p><strong>Input loop with a sentinel</strong> - you do not know how many inputs there will be; a value such as 0 or -1 marks the end. Read the first value <em>before</em> the loop and the next one at the <em>end</em> of the loop body.</p>\n<pre><code>int number = input.nextInt();\nwhile (number != 0) {\n    // process number\n    number = input.nextInt();\n}</code></pre>\n<p><strong>Accumulator and counter</strong> - <code>sum += x;</code> and <code>count++;</code>. Initialise them (to 0) before the loop. The average is <code>(double) sum / count</code>.</p>\n<p><strong>Tracking a maximum</strong> - <code>max</code> starts with the first element (not with 0!). If a new value is larger: store it and reset the occurrence counter; if equal: increment the counter.</p>\n<p><strong>Formatted table with printf</strong> - print the header once before the loop and a row inside it. Formats: <code>%d</code> integer, <code>%.2f</code> two decimals, <code>%-10s</code> text left-aligned in 10 columns, <code>%8.2f</code> width 8, <code>%n</code> newline.</p>\n<p><strong>Method decomposition</strong> - if you can say \"this is a sub-problem\", or code repeats, it is a method. Each does <em>one</em> thing and has a clear input (parameters) and output (return value). Design top-down, write and test bottom-up.</p>\n<p><strong>Digit extraction</strong> - <code>n % 10</code> is the last digit, <code>n / 10</code> removes the last digit; <code>n / 100</code> skips two.</p>\n<pre><code>int sum = 0;\nwhile (n &gt; 0) {\n    sum += n % 10;   // take the last digit\n    n = n / 10;      // remove it\n}</code></pre>\n<p><strong>Array traversal</strong> - <code>for (int i = 0; i &lt; a.length; i++)</code>. Patterns: sum, count, maximum, linear search with a <code>found</code> flag, copying into a new array. Indexes run from <code>0</code> to <code>length - 1</code>.</p>\n<p><strong>Two-dimensional arrays</strong> - <code>a[row][column]</code>, two nested loops: the outer over rows, the inner over columns. Row sum: inner loop over <code>j</code> with fixed <code>i</code>; column sum: the other way round.</p>\n<pre><code>for (int i = 0; i &lt; m.length; i++)          // rows\n    for (int j = 0; j &lt; m[i].length; j++)   // columns\n        System.out.print(m[i][j] + \" \");</code></pre>\n<p><strong>Class design (UML)</strong> - find the \"thing\" in the task (Account, Course). Fields = what the object <em>knows</em> (private); methods = what it <em>does</em> (public). A UML box has three parts: name, fields, methods (<code>-</code> private, <code>+</code> public). Add constructors, getters/setters and behaviour methods. The client (<code>main</code>) uses only public methods. Inheritance: common parts go to the superclass, specific parts to subclasses; make a class abstract when the superclass cannot sensibly implement a method.</p>\n<p><strong>Exceptions and files</strong> - ask what can go wrong. Wrap it in <code>try/catch</code>; for files use <code>try-with-resources</code> so the file closes itself.</p>\n\n<h4>4. Common mistakes</h4>\n<div class=\"warn\"><ul>\n<li>Integer division: <code>1 / 2</code> is <code>0</code>. Use <code>1.0 / 2</code> or a <code>(double)</code> cast.</li>\n<li>Comparing strings with <code>==</code>; use <code>equals()</code>.</li>\n<li>Forgetting the next <code>nextInt()</code> at the end of the loop - infinite loop.</li>\n<li>Counter/accumulator not initialised, or initialised <em>inside</em> the loop.</li>\n<li>Maximum initialised to 0 (wrong when all numbers are negative).</li>\n<li>Off-by-one: <code>i &lt;= a.length</code> instead of <code>i &lt; a.length</code> gives ArrayIndexOutOfBoundsException.</li>\n<li>Percent not divided by 100 (and monthly rate by 12): <code>annual / 1200</code>.</li>\n<li>Mixing <code>nextInt()</code> and <code>nextLine()</code>: a newline stays in the buffer after <code>nextInt()</code>.</li>\n<li>Output that does not look like the sample (spaces, decimals, capitalisation).</li>\n<li>Using <code>int</code> for a 16-digit card number - use <code>long</code>.</li>\n</ul></div>\n\n<h4>5. How to test</h4>\n<ul>\n<li><strong>The examples from the task</strong> - the output must match.</li>\n<li><strong>Boundary cases</strong>: empty input (only the sentinel), one element, all values equal, negative numbers, zero, the smallest/largest allowed value.</li>\n<li><strong>Invalid input</strong> if the task asks for it (number too short, unknown file).</li>\n<li>Compare with a <strong>hand calculation</strong> or calculator. Record in a table: case, input, expected, actual.</li>\n</ul>\n\n<h4>6. A fully worked mini example</h4>\n<p><strong>Task:</strong> Read scores until -1 is entered. Display the number of scores and their average.</p>\n<p><strong>Analysis.</strong> Input: real numbers, ended by -1 (a sentinel, not data). Output: the number of scores and the average with two decimals. Average = sum / count. Special case: no scores at all.</p>\n<p><strong>Design.</strong></p>\n<ol><li>sum = 0, count = 0.</li><li>Read the first score.</li><li>While the score is not -1: sum += score, count++, read the next one.</li><li>If count == 0 print a message, otherwise print count and sum / count.</li></ol>\n<p><strong>Coding.</strong></p>\n<pre><code>import java.util.Scanner;\n\npublic class AverageScore {\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        double sum = 0;       // accumulator\n        int count = 0;        // counter\n\n        System.out.print(\"Enter scores (-1 to stop): \");\n        double score = input.nextDouble();\n        while (score != -1) {          // sentinel loop\n            sum += score;\n            count++;\n            score = input.nextDouble();\n        }\n\n        if (count == 0)\n            System.out.println(\"No scores entered.\");\n        else\n            System.out.printf(\"Average of %d scores: %.2f%n\", count, sum / count);\n    }\n}</code></pre>\n<p><strong>Testing.</strong></p>\n<table>\n<tr><th>Case</th><th>Input</th><th>Expected</th></tr>\n<tr><td>Typical</td><td><code>80 90 100 -1</code></td><td>Average of 3 scores: 90.00</td></tr>\n<tr><td>One score</td><td><code>75 -1</code></td><td>Average of 1 scores: 75.00</td></tr>\n<tr><td>Empty input</td><td><code>-1</code></td><td>No scores entered.</td></tr>\n<tr><td>Decimals</td><td><code>1 2 -1</code></td><td>Average of 2 scores: 1.50</td></tr>\n</table>\n<div class=\"tip\">Tip: always read the task PDF first, try at least Analysis and Design yourself, and only then open the solution. Use the step-by-step hints of each project.</div>",
+    "id": "<h4>1. Metodenya: Analisis, Desain, Coding, Testing</h4>\n<p>Setiap proyek mata kuliah punya empat bagian yang sama. Kerjakan berurutan, dan <strong>jangan menulis kode sebelum dua bagian pertama selesai</strong>.</p>\n<table>\n<tr><th>Fase</th><th>Pertanyaan yang kamu jawab</th><th>Hasil</th></tr>\n<tr><td><strong>Analisis</strong></td><td>Apa inputnya? Apa outputnya? Rumus/aturan apa yang berlaku?</td><td>Deskripsi dengan kata-katamu sendiri, daftar input dan output</td></tr>\n<tr><td><strong>Desain</strong></td><td>Langkah apa saja yang membawa dari input ke output?</td><td>Langkah bernomor atau pseudocode; untuk OOP diagram UML</td></tr>\n<tr><td><strong>Coding</strong></td><td>Bagaimana setiap langkah ditulis dalam Java?</td><td>Program yang diberi komentar</td></tr>\n<tr><td><strong>Testing</strong></td><td>Apakah program bekerja untuk kasus biasa dan kasus batas?</td><td>Tabel: kasus, input, yang diharapkan, hasil sebenarnya</td></tr>\n</table>\n\n<h4>2. Cara membaca soal</h4>\n<ol>\n<li>Garis bawahi <strong>kata kerja</strong>: \"baca\", \"hitung\", \"tampilkan\", \"hitung jumlahnya\" - itulah langkah-langkah programnya.</li>\n<li>Garis bawahi <strong>kata benda yang punya nilai</strong>: jumlah pinjaman, jumlah tahun, nomor kartu - itulah variabelmu.</li>\n<li>Tentukan <strong>input</strong> (apa yang diketik pengguna) dan <strong>output</strong> (apa yang dicetak, dengan format apa). Contoh jalannya program di soal adalah kontrak: output-mu harus terlihat seperti itu.</li>\n<li>Catat <strong>batasan dan kasus khusus</strong>: \"input diakhiri 0\", \"13 sampai 16 digit\".</li>\n<li>Cek rumusnya <strong>secara manual dengan contoh dari soal</strong> sebelum coding.</li>\n<li>Pilih tipe datanya: <code>int</code> untuk menghitung, <code>double</code> untuk uang dan pecahan, <code>long</code> untuk integer besar, <code>String</code>/<code>char</code> untuk teks.</li>\n</ol>\n\n<h4>3. Pola yang umum</h4>\n<p><strong>Loop input dengan sentinel</strong> - kamu tidak tahu ada berapa input; nilai seperti 0 atau -1 menandai akhirnya. Baca nilai pertama <em>sebelum</em> loop dan nilai berikutnya di <em>akhir</em> badan loop.</p>\n<pre><code>int number = input.nextInt();\nwhile (number != 0) {\n    // process number\n    number = input.nextInt();\n}</code></pre>\n<p><strong>Akumulator dan penghitung</strong> - <code>sum += x;</code> dan <code>count++;</code>. Inisialisasi (ke 0) sebelum loop. Rata-ratanya <code>(double) sum / count</code>.</p>\n<p><strong>Melacak nilai maksimum</strong> - <code>max</code> dimulai dari elemen pertama (bukan dari 0!). Kalau nilai baru lebih besar: simpan dan reset penghitung kemunculannya; kalau sama: tambah penghitungnya.</p>\n<p><strong>Tabel berformat dengan printf</strong> - cetak header sekali sebelum loop dan satu baris di dalam loop. Format: <code>%d</code> integer, <code>%.2f</code> dua desimal, <code>%-10s</code> teks rata kiri dalam 10 kolom, <code>%8.2f</code> lebar 8, <code>%n</code> baris baru.</p>\n<p><strong>Memecah menjadi method</strong> - kalau kamu bisa bilang \"ini submasalah\", atau ada kode yang berulang, jadikan method. Setiap method mengerjakan <em>satu</em> hal dan punya input (parameter) dan output (nilai return) yang jelas. Rancang top-down, tulis dan tes bottom-up.</p>\n<p><strong>Mengambil digit</strong> - <code>n % 10</code> adalah digit terakhir, <code>n / 10</code> membuang digit terakhir; <code>n / 100</code> melompati dua digit.</p>\n<pre><code>int sum = 0;\nwhile (n &gt; 0) {\n    sum += n % 10;   // take the last digit\n    n = n / 10;      // remove it\n}</code></pre>\n<p><strong>Menelusuri array</strong> - <code>for (int i = 0; i &lt; a.length; i++)</code>. Polanya: jumlah, hitung, maksimum, pencarian linear dengan flag <code>found</code>, menyalin ke array baru. Indeks berjalan dari <code>0</code> sampai <code>length - 1</code>.</p>\n<p><strong>Array dua dimensi</strong> - <code>a[row][column]</code>, dua loop bersarang: loop luar untuk baris, loop dalam untuk kolom. Jumlah per baris: loop dalam atas <code>j</code> dengan <code>i</code> tetap; jumlah per kolom: kebalikannya.</p>\n<pre><code>for (int i = 0; i &lt; m.length; i++)          // rows\n    for (int j = 0; j &lt; m[i].length; j++)   // columns\n        System.out.print(m[i][j] + \" \");</code></pre>\n<p><strong>Desain class (UML)</strong> - temukan \"benda\" di soal (Account, Course). Field = apa yang <em>diketahui</em> objek (private); method = apa yang <em>dilakukan</em> objek (public). Kotak UML punya tiga bagian: nama, field, method (<code>-</code> private, <code>+</code> public). Tambahkan constructor, getter/setter, dan method perilaku. Klien (<code>main</code>) hanya memakai method public. Inheritance: bagian yang sama ke superclass, bagian khusus ke subclass; buat class abstract kalau superclass tidak bisa mengimplementasikan suatu method dengan masuk akal.</p>\n<p><strong>Exception dan file</strong> - tanyakan apa yang bisa salah. Bungkus dengan <code>try/catch</code>; untuk file pakai <code>try-with-resources</code> supaya file tertutup sendiri.</p>\n\n<h4>4. Kesalahan umum</h4>\n<div class=\"warn\"><ul>\n<li>Pembagian integer: <code>1 / 2</code> hasilnya <code>0</code>. Pakai <code>1.0 / 2</code> atau cast <code>(double)</code>.</li>\n<li>Membandingkan string dengan <code>==</code>; pakai <code>equals()</code>.</li>\n<li>Lupa <code>nextInt()</code> berikutnya di akhir loop - infinite loop.</li>\n<li>Penghitung/akumulator tidak diinisialisasi, atau diinisialisasi <em>di dalam</em> loop.</li>\n<li>Maksimum diinisialisasi 0 (salah kalau semua angkanya negatif).</li>\n<li>Off-by-one: <code>i &lt;= a.length</code> bukan <code>i &lt; a.length</code> menghasilkan ArrayIndexOutOfBoundsException.</li>\n<li>Persen tidak dibagi 100 (dan suku bunga bulanan tidak dibagi 12): <code>annual / 1200</code>.</li>\n<li>Mencampur <code>nextInt()</code> dan <code>nextLine()</code>: baris baru masih tersisa di buffer setelah <code>nextInt()</code>.</li>\n<li>Output yang tidak sama dengan contoh (spasi, desimal, huruf besar-kecil).</li>\n<li>Memakai <code>int</code> untuk nomor kartu 16 digit - pakai <code>long</code>.</li>\n</ul></div>\n\n<h4>5. Cara mengetes</h4>\n<ul>\n<li><strong>Contoh dari soal</strong> - output-nya harus cocok.</li>\n<li><strong>Kasus batas</strong>: input kosong (hanya sentinel), satu elemen, semua nilai sama, bilangan negatif, nol, nilai terkecil/terbesar yang diizinkan.</li>\n<li><strong>Input tidak valid</strong> kalau soal memintanya (angka terlalu pendek, file tidak dikenal).</li>\n<li>Bandingkan dengan <strong>hitungan manual</strong> atau kalkulator. Catat di tabel: kasus, input, yang diharapkan, hasil sebenarnya.</li>\n</ul>\n\n<h4>6. Contoh mini yang dikerjakan lengkap</h4>\n<p><strong>Soal:</strong> Baca nilai-nilai sampai -1 dimasukkan. Tampilkan jumlah nilai dan rata-ratanya.</p>\n<p><strong>Analisis.</strong> Input: bilangan real, diakhiri -1 (sentinel, bukan data). Output: jumlah nilai dan rata-rata dengan dua desimal. Rata-rata = total / jumlah. Kasus khusus: tidak ada nilai sama sekali.</p>\n<p><strong>Desain.</strong></p>\n<ol><li>sum = 0, count = 0.</li><li>Baca nilai pertama.</li><li>Selama nilai bukan -1: sum += score, count++, baca nilai berikutnya.</li><li>Kalau count == 0 cetak pesan, kalau tidak cetak count dan sum / count.</li></ol>\n<p><strong>Coding.</strong></p>\n<pre><code>import java.util.Scanner;\n\npublic class AverageScore {\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        double sum = 0;       // accumulator\n        int count = 0;        // counter\n\n        System.out.print(\"Enter scores (-1 to stop): \");\n        double score = input.nextDouble();\n        while (score != -1) {          // sentinel loop\n            sum += score;\n            count++;\n            score = input.nextDouble();\n        }\n\n        if (count == 0)\n            System.out.println(\"No scores entered.\");\n        else\n            System.out.printf(\"Average of %d scores: %.2f%n\", count, sum / count);\n    }\n}</code></pre>\n<p><strong>Testing.</strong></p>\n<table>\n<tr><th>Kasus</th><th>Input</th><th>Yang diharapkan</th></tr>\n<tr><td>Biasa</td><td><code>80 90 100 -1</code></td><td>Average of 3 scores: 90.00</td></tr>\n<tr><td>Satu nilai</td><td><code>75 -1</code></td><td>Average of 1 scores: 75.00</td></tr>\n<tr><td>Input kosong</td><td><code>-1</code></td><td>No scores entered.</td></tr>\n<tr><td>Desimal</td><td><code>1 2 -1</code></td><td>Average of 2 scores: 1.50</td></tr>\n</table>\n<div class=\"tip\">Tips: selalu baca PDF soalnya dulu, coba minimal Analisis dan Desain sendiri, baru buka solusinya. Pakai petunjuk langkah demi langkah dari setiap proyek.</div>"
+  },
+  "tasks": "java-programming/projects/practice-projects-tasks.pdf",
+  "projects": [
+    {
+      "id": "Exercise02_21",
+      "kind": "existing",
+      "chapter": 2,
+      "title": "Calculating Future Investment Value",
+      "summary": "Read an investment amount, an annual interest rate and a number of years, and display the future investment value using monthly compounding.",
+      "hints": {
+        "en": [
+          "The input is three numbers: the amount (double), the annual interest rate in percent (double) and the number of years (int). Read them with a Scanner in the order the task gives.",
+          "Turn the annual rate in percent into a monthly rate as a fraction: annualRate / 1200 (divide by 100 for the percent and by 12 for the months).",
+          "The formula is amount * (1 + monthlyRate)^(years * 12). Compute the power with Math.pow(base, exponent) - in Java ^ is NOT a power operator.",
+          "The number of months is years * 12; since years is an int the product is an int, which is fine as the exponent of Math.pow.",
+          "Print the result with two decimals: System.out.printf(\"Accumulated value is %.2f%n\", value). Check by hand: 1000, 4.25, 1 gives 1043.34."
+        ],
+        "id": [
+          "Inputnya tiga angka: jumlah uang (double), suku bunga tahunan dalam persen (double), dan jumlah tahun (int). Baca dengan Scanner sesuai urutan yang diberikan soal.",
+          "Ubah suku bunga tahunan dalam persen menjadi suku bunga bulanan dalam bentuk pecahan: annualRate / 1200 (bagi 100 untuk persen dan 12 untuk bulan).",
+          "Rumusnya amount * (1 + monthlyRate)^(years * 12). Hitung pangkat dengan Math.pow(base, exponent) - di Java ^ BUKAN operator pangkat.",
+          "Jumlah bulan adalah years * 12; karena years bertipe int hasil kalinya int, dan itu tidak masalah sebagai eksponen Math.pow.",
+          "Cetak hasilnya dengan dua desimal: System.out.printf(\"Accumulated value is %.2f%n\", value). Cek manual: 1000, 4.25, 1 menghasilkan 1043.34."
+        ]
+      },
+      "pdf": "java-programming/projects/Exercise02_21-solution.pdf"
+    },
+    {
+      "id": "Exercise03_01Extra",
+      "kind": "existing",
+      "chapter": 3,
+      "title": "Proper, Improper and Mixed Fractions",
+      "summary": "Read a numerator and a denominator, tell whether the fraction is proper or improper, and for an improper fraction show its mixed form a + b / c or the whole number.",
+      "hints": {
+        "en": [
+          "The input is two whole numbers: the numerator and the denominator; read them as int one after the other, each with its own prompt.",
+          "A fraction is proper if the numerator is smaller than the denominator; otherwise it is improper. That is the first decision in the if / else if chain.",
+          "For an improper fraction the whole part is numerator / denominator (integer division) and the remainder is numerator % denominator.",
+          "If the remainder is 0, print only the whole number (e.g. 6 / 2 becomes 3); otherwise print the mixed form: whole part + remainder / denominator (e.g. 16 / 3 is 5 + 1 / 3).",
+          "Watch the special cases: a numerator equal to the denominator (5 / 5) is an improper fraction that reduces to 1, and a denominator of 0 must be handled separately to avoid division by zero."
+        ],
+        "id": [
+          "Inputnya dua bilangan bulat: pembilang dan penyebut; baca sebagai int satu per satu, masing-masing dengan prompt sendiri.",
+          "Pecahan disebut proper (biasa) kalau pembilangnya lebih kecil dari penyebutnya; kalau tidak, improper. Itulah keputusan pertama di rantai if / else if.",
+          "Untuk pecahan improper, bagian bulatnya adalah numerator / denominator (pembagian integer) dan sisanya numerator % denominator.",
+          "Kalau sisanya 0, cetak bilangan bulatnya saja (misalnya 6 / 2 menjadi 3); kalau tidak, cetak bentuk campuran: bagian bulat + sisa / penyebut (misalnya 16 / 3 adalah 5 + 1 / 3).",
+          "Perhatikan kasus khusus: pembilang sama dengan penyebut (5 / 5) adalah pecahan improper yang sama dengan 1, dan penyebut 0 harus ditangani terpisah supaya tidak terjadi pembagian dengan nol."
+        ]
+      },
+      "pdf": "java-programming/projects/Exercise03_01Extra-solution.pdf"
+    },
+    {
+      "id": "Exercise03_13",
+      "kind": "existing",
+      "chapter": 3,
+      "title": "Computing Tax",
+      "summary": "Read a filing status (0-3) and a taxable income and compute the 2009 U.S. federal personal income tax from the marginal tax brackets.",
+      "hints": {
+        "en": [
+          "The input is two values: the filing status (int, 0 to 3) and the taxable income (double). Every status has its own table of limits, so branch on the status first (if / else if).",
+          "The tax is 'stepped': only the part of the income that falls into a bracket is taxed at that bracket's rate. For a single filer with 10,000: the first 8,350 at 10%, the remaining 1,650 at 15%, total 1,082.5.",
+          "Within each status find the bracket the income falls into (if / else if starting from the lowest bracket) and add the tax of all the full lower brackets plus (income - lower limit) * rate of the current bracket.",
+          "Watch the limits in the table: e.g. for married filing jointly the 28% bracket ends at 208,850, not 171,950; copy the numbers from the table carefully and check them against the task's samples.",
+          "Print an invalid status (e.g. 4) as an error and stop the program (System.exit). The task's samples are truncated to two decimals, e.g. 76932.87: (long)(tax * 100) / 100.0."
+        ],
+        "id": [
+          "Inputnya dua nilai: status pelaporan (int, 0 sampai 3) dan penghasilan kena pajak (double). Setiap status punya tabel batas sendiri, jadi cabangkan berdasarkan status dulu (if / else if).",
+          "Pajaknya 'bertingkat': hanya bagian penghasilan yang masuk ke suatu tingkat yang dikenai tarif tingkat itu. Untuk pelapor lajang dengan 10.000: 8.350 pertama kena 10%, sisa 1.650 kena 15%, total 1.082,5.",
+          "Di setiap status, cari tingkat tempat penghasilan itu berada (if / else if mulai dari tingkat terendah) lalu jumlahkan pajak dari semua tingkat bawah yang penuh ditambah (penghasilan - batas bawah) * tarif tingkat saat ini.",
+          "Perhatikan batas di tabel: misalnya untuk menikah lapor bersama, tingkat 28% berakhir di 208.850, bukan 171.950; salin angkanya dari tabel dengan teliti dan cek dengan contoh di soal.",
+          "Cetak status yang tidak valid (misalnya 4) sebagai error dan hentikan program (System.exit). Contoh di soal dipotong menjadi dua desimal, misalnya 76932.87: (long)(tax * 100) / 100.0."
+        ]
+      },
+      "pdf": "java-programming/projects/Exercise03_13-solution.pdf"
+    },
+    {
+      "id": "Exercise03_23",
+      "kind": "existing",
+      "chapter": 3,
+      "title": "Geometry: Point in a Rectangle?",
+      "summary": "Read a point (x, y) and decide whether it lies inside the rectangle centered at (0, 0) with width 10 and height 5.",
+      "hints": {
+        "en": [
+          "The input is two double coordinates, x and y; read them with one Scanner, one after the other (separated by a space).",
+          "The rectangle is centered at (0, 0), so it spans -5 to 5 in x and -2.5 to 2.5 in y. Instead of two comparisons per axis use the absolute value: Math.abs(x) and Math.abs(y).",
+          "The point is inside if Math.abs(x) <= 10 / 2.0 and at the same time Math.abs(y) <= 5 / 2.0. Note the 2.0: integer 5 / 2 gives 2, not 2.5.",
+          "Both conditions must hold, so join them with && (logical AND). A point exactly on the edge (e.g. (5, 2.5)) counts as inside because the test is <=.",
+          "The output has the form Point (2.0, 2.0) is in the rectangle or ... is not in the rectangle; the coordinates are printed as doubles, so 2 becomes 2.0."
+        ],
+        "id": [
+          "Inputnya dua koordinat double, x dan y; baca dengan satu Scanner, satu per satu (dipisah spasi).",
+          "Persegi panjangnya berpusat di (0, 0), jadi rentangnya -5 sampai 5 di x dan -2,5 sampai 2,5 di y. Daripada dua perbandingan per sumbu, pakai nilai mutlak: Math.abs(x) dan Math.abs(y).",
+          "Titiknya di dalam kalau Math.abs(x) <= 10 / 2.0 dan sekaligus Math.abs(y) <= 5 / 2.0. Perhatikan 2.0: integer 5 / 2 menghasilkan 2, bukan 2.5.",
+          "Kedua kondisi harus terpenuhi, jadi gabungkan dengan && (AND logika). Titik yang tepat di tepi (misalnya (5, 2.5)) dihitung di dalam karena tesnya <=.",
+          "Output-nya berbentuk Point (2.0, 2.0) is in the rectangle atau ... is not in the rectangle; koordinatnya dicetak sebagai double, jadi 2 menjadi 2.0."
+        ]
+      },
+      "pdf": "java-programming/projects/Exercise03_23-solution.pdf"
+    },
+    {
+      "id": "Exercise04_15",
+      "kind": "existing",
+      "chapter": 4,
+      "title": "Phone Keypads",
+      "summary": "Read a letter and display the digit of the international telephone keypad that carries it (A, B, C = 2, ..., W, X, Y, Z = 9).",
+      "hints": {
+        "en": [
+          "The input is one letter. Read a whole line with input.nextLine() and take its first character with charAt(0) (Scanner has no nextChar()).",
+          "To make it work for lowercase letters too, convert the character to uppercase with Character.toUpperCase(ch) before comparing.",
+          "The letters are grouped by digit: ABC is 2, DEF is 3, GHI is 4, JKL is 5, MNO is 6, PQRS is 7, TUV is 8, WXYZ is 9 (digits 1 and 0 have no letters).",
+          "The clearest is a switch with several 'case' labels sharing one body: case 'A': case 'B': case 'C': number = 2; break; and so on for the other groups.",
+          "For everything that is not a letter (the default branch) print a message that the input is invalid and end the program; don't forget the break at the end of each group."
+        ],
+        "id": [
+          "Inputnya satu huruf. Baca seluruh baris dengan input.nextLine() lalu ambil karakter pertamanya dengan charAt(0) (Scanner tidak punya nextChar()).",
+          "Supaya juga bisa untuk huruf kecil, ubah karakternya ke huruf besar dengan Character.toUpperCase(ch) sebelum dibandingkan.",
+          "Huruf-huruf dikelompokkan per digit: ABC adalah 2, DEF 3, GHI 4, JKL 5, MNO 6, PQRS 7, TUV 8, WXYZ 9 (digit 1 dan 0 tidak punya huruf).",
+          "Yang paling jelas adalah switch dengan beberapa label 'case' yang berbagi satu badan: case 'A': case 'B': case 'C': number = 2; break; dan seterusnya untuk kelompok lainnya.",
+          "Untuk semua yang bukan huruf (cabang default), cetak pesan bahwa inputnya tidak valid lalu akhiri program; jangan lupa break di akhir setiap kelompok."
+        ]
+      },
+      "pdf": "java-programming/projects/Exercise04_15-solution.pdf"
+    },
+    {
+      "id": "Exercise05_21",
+      "kind": "existing",
+      "chapter": 5,
+      "title": "Comparing Loans",
+      "summary": "Read a loan amount and a loan period in years, then print a table with the monthly and total payment for every annual interest rate from 5% to 8% in steps of 1/8 percent.",
+      "hints": {
+        "en": [
+          "What do you need from the user? Only the loan amount and the number of years. The rates are produced by the loop itself.",
+          "Rates go from 5 to 8 in steps of 1/8. Use a for loop with a double counter: for (double r = 5.0; r <= 8.0; r += 1.0 / 8). 0.125 is exactly representable in binary, so there is no rounding drift.",
+          "The monthly rate as a fraction is annualRate / 1200 (percent, and 12 months).",
+          "Monthly payment = amount * r / (1 - 1 / Math.pow(1 + r, years * 12)). Total = payment * years * 12.",
+          "Print the table with System.out.printf and column widths, e.g. \"%-20s%-20.2f%-20.2f%n\". Print the header once, before the loop."
+        ],
+        "id": [
+          "Apa yang kamu butuhkan dari pengguna? Hanya jumlah pinjaman dan jumlah tahun. Suku bunganya dihasilkan oleh loop itu sendiri.",
+          "Suku bunga dari 5 sampai 8 dengan langkah 1/8. Pakai loop for dengan penghitung double: for (double r = 5.0; r <= 8.0; r += 1.0 / 8). 0.125 bisa direpresentasikan tepat dalam biner, jadi tidak ada pergeseran pembulatan.",
+          "Suku bunga bulanan dalam bentuk pecahan adalah annualRate / 1200 (persen, dan 12 bulan).",
+          "Cicilan bulanan = amount * r / (1 - 1 / Math.pow(1 + r, years * 12)). Total = cicilan * years * 12.",
+          "Cetak tabelnya dengan System.out.printf dan lebar kolom, misalnya \"%-20s%-20.2f%-20.2f%n\". Cetak header sekali, sebelum loop."
+        ]
+      },
+      "pdf": "java-programming/projects/Exercise05_21-solution.pdf"
+    },
+    {
+      "id": "Exercise05_41",
+      "kind": "existing",
+      "chapter": 5,
+      "title": "Occurrence of Max Value",
+      "summary": "Read integers until 0 is entered, find the largest one and count how many times it occurs.",
+      "hints": {
+        "en": [
+          "You do not know how many numbers will come, so use a while loop that stops when 0 (the sentinel) is entered.",
+          "You do not need an array: two variables are enough, max (largest so far) and count (how many times it appeared).",
+          "Read the first number before the loop and set max = that number, count = 1. (What if the first number is 0?)",
+          "In the loop: if number > max set max = number and count = 1; if number == max do count++.",
+          "At the end of the loop body read the next number, otherwise you get an infinite loop."
+        ],
+        "id": [
+          "Kamu tidak tahu akan ada berapa angka, jadi pakai loop while yang berhenti saat 0 (sentinel) dimasukkan.",
+          "Kamu tidak butuh array: dua variabel sudah cukup, max (terbesar sejauh ini) dan count (berapa kali muncul).",
+          "Baca angka pertama sebelum loop dan set max = angka itu, count = 1. (Bagaimana kalau angka pertamanya 0?)",
+          "Di dalam loop: kalau number > max set max = number dan count = 1; kalau number == max lakukan count++.",
+          "Di akhir badan loop baca angka berikutnya, kalau tidak hasilnya infinite loop."
+        ]
+      },
+      "pdf": "java-programming/projects/Exercise05_41-solution.pdf"
+    },
+    {
+      "id": "Exercise06_07",
+      "kind": "existing",
+      "chapter": 6,
+      "title": "Computing Future Investment Value",
+      "summary": "Write the method futureInvestmentValue(amount, monthlyRate, years) and use it to print a table of future values for 1 to 30 years.",
+      "hints": {
+        "en": [
+          "Write the method first: the header is given. The body is one line with Math.pow.",
+          "The method takes the MONTHLY rate as a fraction. If the user enters 9 (%), convert in main: 9 / 1200 = 0.0075.",
+          "Check the method with the example from the task: futureInvestmentValue(10000, 0.05/12, 5) must give 12833.59.",
+          "In main, a for loop from 1 to 30 calls the method for each year.",
+          "Column alignment: printf(\"%-10d%12.2f%n\", years, value)."
+        ],
+        "id": [
+          "Tulis method-nya dulu: header-nya sudah diberikan. Badannya satu baris dengan Math.pow.",
+          "Method menerima suku bunga BULANAN dalam bentuk pecahan. Kalau pengguna memasukkan 9 (%), konversi di main: 9 / 1200 = 0.0075.",
+          "Cek method dengan contoh dari soal: futureInvestmentValue(10000, 0.05/12, 5) harus menghasilkan 12833.59.",
+          "Di main, loop for dari 1 sampai 30 memanggil method untuk setiap tahun.",
+          "Perataan kolom: printf(\"%-10d%12.2f%n\", years, value)."
+        ]
+      },
+      "pdf": "java-programming/projects/Exercise06_07-solution.pdf"
+    },
+    {
+      "id": "Exercise06_31",
+      "kind": "existing",
+      "chapter": 6,
+      "title": "Validating Credit Cards (Luhn Check)",
+      "summary": "Read a credit card number as a long and decide whether it is valid: 13-16 digits, a known prefix (4, 5, 37, 6) and a passing Luhn (mod 10) check, implemented with small helper methods.",
+      "hints": {
+        "en": [
+          "Split the problem into small methods: isValid (main one), getSize, getPrefix, prefixMatched, sumOfDoubleEvenPlace, getDigit, sumOfOddPlace. Write and test them one at a time.",
+          "Digit extraction: n % 10 gives the last digit, n / 10 removes it. Repeat in a loop while n > 0.",
+          "getSize: how many times you can divide by 10 until one digit is left. getPrefix: cut digits from the right until k digits remain.",
+          "sumOfOddPlace: take the last digit, skip one (number / 100), repeat. sumOfDoubleEvenPlace: first number / 10, then the same, but double the digit and pass it to getDigit (if two digits, add them).",
+          "isValid: size 13-16, prefix 4, 5, 37 or 6, and (sum1 + sum2) % 10 == 0.",
+          "Check by hand with the example from the task: 4388576018402626 gives 37 + 38 = 75, hence invalid."
+        ],
+        "id": [
+          "Pecah masalahnya menjadi method-method kecil: isValid (yang utama), getSize, getPrefix, prefixMatched, sumOfDoubleEvenPlace, getDigit, sumOfOddPlace. Tulis dan tes satu per satu.",
+          "Mengambil digit: n % 10 menghasilkan digit terakhir, n / 10 membuangnya. Ulangi dalam loop selama n > 0.",
+          "getSize: berapa kali kamu bisa membagi dengan 10 sampai tersisa satu digit. getPrefix: potong digit dari kanan sampai tersisa k digit.",
+          "sumOfOddPlace: ambil digit terakhir, lompati satu (number / 100), ulangi. sumOfDoubleEvenPlace: pertama number / 10, lalu sama, tapi gandakan digitnya dan kirim ke getDigit (kalau dua digit, jumlahkan).",
+          "isValid: ukuran 13-16, prefix 4, 5, 37, atau 6, dan (sum1 + sum2) % 10 == 0.",
+          "Cek manual dengan contoh dari soal: 4388576018402626 menghasilkan 37 + 38 = 75, jadi tidak valid."
+        ]
+      },
+      "pdf": "java-programming/projects/Exercise06_31-solution.pdf"
+    },
+    {
+      "id": "Exercise07_23",
+      "kind": "existing",
+      "chapter": 7,
+      "title": "Locker Puzzle",
+      "summary": "Simulate 100 students toggling 100 lockers (student k changes every k-th locker) and display which lockers are open at the end.",
+      "hints": {
+        "en": [
+          "This program has no input. Keep the state of all lockers in a boolean[100] array: true means open, false means closed; at the start all are closed (false is the default value).",
+          "Locker number k is at index k - 1. So student j starts at index j - 1 and goes in steps of j: for (int i = j - 1; i < 100; i += j).",
+          "Every change flips the state: lockers[i] = !lockers[i]. The outer loop goes over students 1 to 100, the inner one over the lockers that student changes.",
+          "At the end pass over the array once and for every element that is true print Locker <number> is open, where number = index + 1.",
+          "For a check: locker k is changed as many times as k has divisors; it stays open only if that count is odd, which happens only for perfect squares (1, 4, 9, ..., 100)."
+        ],
+        "id": [
+          "Program ini tidak punya input. Simpan status semua loker di array boolean[100]: true berarti terbuka, false berarti tertutup; di awal semuanya tertutup (false adalah nilai default).",
+          "Loker nomor k ada di indeks k - 1. Jadi mahasiswa j mulai dari indeks j - 1 dan maju dengan langkah j: for (int i = j - 1; i < 100; i += j).",
+          "Setiap perubahan membalik statusnya: lockers[i] = !lockers[i]. Loop luar untuk mahasiswa 1 sampai 100, loop dalam untuk loker yang diubah mahasiswa itu.",
+          "Di akhir, telusuri array sekali dan untuk setiap elemen yang true cetak Locker <number> is open, dengan number = index + 1.",
+          "Untuk mengecek: loker k diubah sebanyak jumlah pembagi k; loker tetap terbuka hanya kalau jumlah itu ganjil, yang hanya terjadi untuk bilangan kuadrat (1, 4, 9, ..., 100)."
+        ]
+      },
+      "pdf": "java-programming/projects/Exercise07_23-solution.pdf"
+    },
+    {
+      "id": "Exercise08_13",
+      "kind": "existing",
+      "chapter": 8,
+      "title": "Locate the Largest Element",
+      "summary": "Write locateLargest(double[][] a), which returns the row and column of the largest element of a two-dimensional array, and a test program that reads the array and displays that location.",
+      "hints": {
+        "en": [
+          "The test program reads the number of rows and columns, then the values into a double[][] row by row (nextDouble()). The method locateLargest prints nothing, it only returns the result.",
+          "Use a one-dimensional array of two elements as the result: result[0] is the row index, result[1] the column index. In main print them as (row, column).",
+          "Start the maximum at a[0][0] (not at 0), otherwise an array with only negative numbers would give a wrong answer. Remember its row and column too.",
+          "Scan all elements with a double loop and update the maximum only when a[i][j] is STRICTLY greater than the current one; on ties this keeps the first element (in row order).",
+          "Indices count from 0: in the sample the largest number 45 is in row 1 and column 2, so the program prints (1, 2). Take the row length from a[i].length."
+        ],
+        "id": [
+          "Program tes membaca jumlah baris dan kolom, lalu nilai-nilainya ke double[][] baris demi baris (nextDouble()). Method locateLargest tidak mencetak apa pun, hanya mengembalikan hasilnya.",
+          "Pakai array satu dimensi berisi dua elemen sebagai hasil: result[0] adalah indeks baris, result[1] indeks kolom. Di main cetak sebagai (row, column).",
+          "Mulai maksimum dari a[0][0] (bukan dari 0), kalau tidak array yang isinya negatif semua akan memberi jawaban salah. Ingat juga baris dan kolomnya.",
+          "Telusuri semua elemen dengan loop ganda dan perbarui maksimum hanya kalau a[i][j] LEBIH BESAR (ketat) dari yang sekarang; kalau sama, ini mempertahankan elemen pertama (dalam urutan baris).",
+          "Indeks dihitung dari 0: di contoh, angka terbesar 45 ada di baris 1 dan kolom 2, jadi program mencetak (1, 2). Ambil panjang baris dari a[i].length."
+        ]
+      },
+      "pdf": "java-programming/projects/Exercise08_13-solution.pdf"
+    },
+    {
+      "id": "Exercise08_19",
+      "kind": "existing",
+      "chapter": 8,
+      "title": "Pattern Recognition: Four Consecutive Equal Numbers",
+      "summary": "Write isConsecutiveFour(int[][] values), which tests whether a two-dimensional list has four consecutive equal numbers horizontally, vertically or diagonally, and a test program that reads the list from the user.",
+      "hints": {
+        "en": [
+          "The method takes the whole matrix and returns a boolean. The test program first reads the number of rows and columns, creates new int[rows][columns] and reads the values row by row with a double loop.",
+          "Instead of four separate sets of loops (horizontal, vertical, two diagonals), keep the directions as pairs of steps: {0,1} right, {1,0} down, {1,1} down-right diagonal, {1,-1} down-left diagonal.",
+          "Try every cell (i, j) as the start of a run of four: check whether the other three cells in the chosen direction equal values[i][j].",
+          "Before comparing, check that the LAST cell of the run (i + 3 * dRow, j + 3 * dCol) is inside the matrix; this avoids an ArrayIndexOutOfBoundsException and needs no special case for the edges.",
+          "As soon as you find one run of four, return true right away; only after all cells and all directions have been tried return false. Do not forget a test with only three equal numbers, which must give False."
+        ],
+        "id": [
+          "Method menerima seluruh matriks dan mengembalikan boolean. Program tes membaca jumlah baris dan kolom dulu, membuat new int[rows][columns], lalu membaca nilai baris demi baris dengan loop ganda.",
+          "Daripada empat set loop terpisah (horizontal, vertikal, dua diagonal), simpan arah sebagai pasangan langkah: {0,1} kanan, {1,0} bawah, {1,1} diagonal kanan bawah, {1,-1} diagonal kiri bawah.",
+          "Coba setiap sel (i, j) sebagai awal deretan empat: cek apakah tiga sel lain di arah yang dipilih sama dengan values[i][j].",
+          "Sebelum membandingkan, cek bahwa sel TERAKHIR dari deretan (i + 3 * dRow, j + 3 * dCol) ada di dalam matriks; ini mencegah ArrayIndexOutOfBoundsException dan tidak butuh kasus khusus untuk tepi.",
+          "Begitu kamu menemukan satu deretan empat, langsung return true; baru setelah semua sel dan semua arah dicoba, return false. Jangan lupa tes dengan hanya tiga angka yang sama, yang harus menghasilkan False."
+        ]
+      },
+      "pdf": "java-programming/projects/Exercise08_19-solution.pdf"
+    },
+    {
+      "id": "Exercise10_03",
+      "kind": "existing",
+      "chapter": 9,
+      "title": "The MyInteger Class",
+      "summary": "Design and implement the MyInteger class that wraps an int and provides instance and static isEven/isOdd/isPrime, equals(int)/equals(MyInteger) and parseInt(char[])/parseInt(String), with a client that tests all methods.",
+      "hints": {
+        "en": [
+          "The class has just one field: private int value. The constructor sets it and getValue() returns it; all other methods work on that value.",
+          "Write the static methods isEven(int), isOdd(int) and isPrime(int) only once; the instance methods (isEven(), ...) and the static versions with a MyInteger parameter simply call the static int version.",
+          "isPrime: numbers below 2 are not prime; for the rest try divisors from 2 up to sqrt(n) (condition i * i <= n). Watch out for 0, 1 and negative numbers, which a simple loop easily declares prime.",
+          "equals(int) compares value with the given number, and equals(MyInteger) compares value with the other object's getValue(). Both are overloaded, so the compiler picks the one matching the argument type.",
+          "parseInt: for each digit do result = result * 10 + (ch - '0'). The expression ch - '0' converts a digit character to its number, because the digits are in order in Unicode."
+        ],
+        "id": [
+          "Class ini hanya punya satu field: private int value. Constructor mengisinya dan getValue() mengembalikannya; semua method lain bekerja dengan nilai itu.",
+          "Tulis method static isEven(int), isOdd(int), dan isPrime(int) sekali saja; method instance (isEven(), ...) dan versi static dengan parameter MyInteger cukup memanggil versi static int.",
+          "isPrime: angka di bawah 2 bukan prima; untuk sisanya coba pembagi dari 2 sampai sqrt(n) (kondisi i * i <= n). Hati-hati dengan 0, 1, dan bilangan negatif, yang mudah dianggap prima oleh loop sederhana.",
+          "equals(int) membandingkan value dengan angka yang diberikan, dan equals(MyInteger) membandingkan value dengan getValue() objek lain. Keduanya di-overload, jadi compiler memilih yang sesuai tipe argumennya.",
+          "parseInt: untuk setiap digit lakukan result = result * 10 + (ch - '0'). Ekspresi ch - '0' mengubah karakter digit menjadi angkanya, karena digit-digit berurutan di Unicode."
+        ]
+      },
+      "pdf": "java-programming/projects/Exercise10_03-solution.pdf"
+    },
+    {
+      "id": "Exercise10_11",
+      "kind": "existing",
+      "chapter": 10,
+      "title": "The Circle2D Class",
+      "summary": "Define the Circle2D class (center, radius, area, perimeter, contains(point), contains(circle), overlaps(circle)) and a test program that exercises it.",
+      "hints": {
+        "en": [
+          "The fields are private double x, y and radius; you need get methods (getX, getY, getRadius) and two constructors. The default circle (0, 0) with radius 1 is easiest to build with this(0, 0, 1).",
+          "The area is Math.PI * radius * radius and the perimeter is 2 * Math.PI * radius. For the distance between two points write one private helper distance(x1, y1, x2, y2) and use it in all other methods.",
+          "contains(x, y): a point is inside the circle if its distance from the center is less than or equal to the radius (the boundary counts as inside).",
+          "contains(Circle2D): the other circle is completely inside this one if the distance between the centers + the other radius <= this radius. Do not test only the four extreme points - that can give a wrong answer for circles shifted diagonally.",
+          "overlaps(Circle2D): the circles overlap if the distance between the centers <= the sum of the radii. Check the task's example by hand: the centers (2, 2) and (3, 5) are sqrt(10) = 3.16 apart and the sum of the radii is 5.5 + 2.3 = 7.8, so the result is true."
+        ],
+        "id": [
+          "Field-nya private double x, y, dan radius; kamu butuh method get (getX, getY, getRadius) dan dua constructor. Lingkaran default (0, 0) dengan radius 1 paling mudah dibuat dengan this(0, 0, 1).",
+          "Luasnya Math.PI * radius * radius dan kelilingnya 2 * Math.PI * radius. Untuk jarak antara dua titik, tulis satu method pembantu private distance(x1, y1, x2, y2) dan pakai di semua method lain.",
+          "contains(x, y): titik ada di dalam lingkaran kalau jaraknya dari pusat kurang dari atau sama dengan radius (tepinya dihitung di dalam).",
+          "contains(Circle2D): lingkaran lain sepenuhnya ada di dalam lingkaran ini kalau jarak antar pusat + radius lingkaran lain <= radius lingkaran ini. Jangan hanya mengetes empat titik ekstrem - itu bisa memberi jawaban salah untuk lingkaran yang bergeser diagonal.",
+          "overlaps(Circle2D): lingkaran-lingkaran saling tumpang tindih kalau jarak antar pusat <= jumlah radiusnya. Cek manual contoh dari soal: pusat (2, 2) dan (3, 5) berjarak sqrt(10) = 3,16 dan jumlah radiusnya 5,5 + 2,3 = 7,8, jadi hasilnya true."
+        ]
+      },
+      "pdf": "java-programming/projects/Exercise10_11-solution.pdf"
+    },
+    {
+      "id": "Exercise11_01",
+      "kind": "existing",
+      "chapter": 11,
+      "title": "The Triangle Class",
+      "summary": "Design a Triangle class that extends GeometricObject, with three sides, constructors, accessors, getArea(), getPerimeter() and toString(), and a test program that displays its area, perimeter, color and filled state.",
+      "hints": {
+        "en": [
+          "Triangle inherits GeometricObject (class Triangle extends GeometricObject), so it does not rewrite the color and filled state - it gets them from the superclass through getColor()/setColor()/isFilled()/setFilled().",
+          "The fields side1, side2, side3 are private doubles with the default value 1.0. The no-arg constructor can be empty; the constructor with three arguments sets the sides. Add getSide1(), getSide2() and getSide3().",
+          "The perimeter is the sum of the three sides. Compute the area with Heron's formula: s = (side1 + side2 + side3) / 2, then area = Math.sqrt(s * (s - side1) * (s - side2) * (s - side3)).",
+          "toString() must return exactly \"Triangle: side1 = \" + side1 + \" side2 = \" + side2 + \" side3 = \" + side3. Because the fields are doubles, 1 is printed as 1.0.",
+          "For sides that do not form a triangle (e.g. 1, 2, 5) the expression under the root is negative and Math.sqrt returns NaN. If you like, check the triangle inequality (the sum of any two sides is greater than the third) before creating the object."
+        ],
+        "id": [
+          "Triangle mewarisi GeometricObject (class Triangle extends GeometricObject), jadi tidak menulis ulang status warna dan filled - didapat dari superclass lewat getColor()/setColor()/isFilled()/setFilled().",
+          "Field side1, side2, side3 adalah double private dengan nilai default 1.0. No-arg constructor boleh kosong; constructor dengan tiga argumen mengisi sisi-sisinya. Tambahkan getSide1(), getSide2(), dan getSide3().",
+          "Kelilingnya adalah jumlah ketiga sisi. Hitung luasnya dengan rumus Heron: s = (side1 + side2 + side3) / 2, lalu area = Math.sqrt(s * (s - side1) * (s - side2) * (s - side3)).",
+          "toString() harus mengembalikan persis \"Triangle: side1 = \" + side1 + \" side2 = \" + side2 + \" side3 = \" + side3. Karena field-nya double, 1 dicetak sebagai 1.0.",
+          "Untuk sisi yang tidak membentuk segitiga (misalnya 1, 2, 5) ekspresi di bawah akar bernilai negatif dan Math.sqrt mengembalikan NaN. Kalau mau, cek pertidaksamaan segitiga (jumlah dua sisi mana pun lebih besar dari sisi ketiga) sebelum membuat objeknya."
+        ]
+      },
+      "pdf": "java-programming/projects/Exercise11_01-solution.pdf"
+    },
+    {
+      "id": "Exercise12_01Extra",
+      "kind": "existing",
+      "chapter": 12,
+      "title": "Names Used for Both Genders",
+      "summary": "Read a baby name ranking file and display how many names, and which names, are used for both boys and girls.",
+      "hints": {
+        "en": [
+          "The input is a file name (or URL) in the format of Exercise12_31. Read it with nextLine() and try to open it; if it does not exist, print a message instead of crashing.",
+          "Split each line with split(\"\\\\s+\"): the boy name is t[1], the girl name t[3]. Keep the boy names in an ArrayList (to preserve the rank order) and the girl names in a HashSet (for a fast contains check).",
+          "A name is used for both genders if it appears among the boys and among the girls. Go through the boy names and check girls.contains(name) for each.",
+          "Make sure the same name is not added twice to the result (check !both.contains(name)) - the count must be right.",
+          "Print the count first (\"N names used for both genders\"), then on a new line \"They are\" and the names separated by spaces. For a real URL open new URL(name).openStream() instead of a file."
+        ],
+        "id": [
+          "Inputnya nama file (atau URL) dengan format Exercise12_31. Baca dengan nextLine() lalu coba buka; kalau tidak ada, cetak pesan alih-alih crash.",
+          "Pecah setiap baris dengan split(\"\\\\s+\"): nama anak laki-laki t[1], nama anak perempuan t[3]. Simpan nama laki-laki di ArrayList (untuk menjaga urutan peringkat) dan nama perempuan di HashSet (untuk pengecekan contains yang cepat).",
+          "Sebuah nama dipakai untuk kedua gender kalau muncul di antara nama laki-laki dan nama perempuan. Telusuri nama laki-laki dan cek girls.contains(name) untuk masing-masing.",
+          "Pastikan nama yang sama tidak ditambahkan dua kali ke hasil (cek !both.contains(name)) - jumlahnya harus benar.",
+          "Cetak jumlahnya dulu (\"N names used for both genders\"), lalu di baris baru \"They are\" dan nama-namanya dipisah spasi. Untuk URL sungguhan buka new URL(name).openStream() alih-alih file."
+        ]
+      },
+      "pdf": "java-programming/projects/Exercise12_01Extra-solution.pdf"
+    },
+    {
+      "id": "Exercise12_31",
+      "kind": "existing",
+      "chapter": 12,
+      "title": "Baby Name Popularity Ranking",
+      "summary": "Read the year, gender and a name, load that year's baby name ranking file into two-dimensional arrays and display the rank of the name (or that it is not ranked).",
+      "hints": {
+        "en": [
+          "The input is the year (int), the gender (M or F) and the name (String). Read them with a Scanner and check that the year is between 2001 and 2010 and the gender is M or F before opening any file.",
+          "Build the file name from the year: \"babynameranking\" + year + \".txt\". Open it with new Scanner(new File(...)) and catch FileNotFoundException to print a message instead of crashing.",
+          "Each line has 5 fields separated by tabs/spaces: rank, boy name, count, girl name, count. Split it with line.split(\"\\\\s+\") - the rank is t[0], the boy name t[1], the girl name t[3]. You do not need the counts with commas (21,875), so do not parse them.",
+          "Follow the hint of the task: String[][] boyNames = new String[10][1000] and girlNames. The row is year - 2001, the column is rank - 1, so boyNames[0][0] is the name of rank #1 for 2001.",
+          "Find the rank with a plain linear search through the row of the chosen array (watch for null in unfilled slots). If the name is found at index i the rank is i + 1; if not, print \"The name ... is not ranked in year ...\"."
+        ],
+        "id": [
+          "Inputnya tahun (int), gender (M atau F), dan nama (String). Baca dengan Scanner dan cek bahwa tahunnya antara 2001 dan 2010 dan gendernya M atau F sebelum membuka file apa pun.",
+          "Susun nama file dari tahunnya: \"babynameranking\" + year + \".txt\". Buka dengan new Scanner(new File(...)) dan tangkap FileNotFoundException untuk mencetak pesan alih-alih crash.",
+          "Setiap baris punya 5 field yang dipisah tab/spasi: peringkat, nama laki-laki, jumlah, nama perempuan, jumlah. Pecah dengan line.split(\"\\\\s+\") - peringkat t[0], nama laki-laki t[1], nama perempuan t[3]. Kamu tidak butuh jumlah yang pakai koma (21,875), jadi tidak perlu di-parse.",
+          "Ikuti petunjuk soal: String[][] boyNames = new String[10][1000] dan girlNames. Barisnya year - 2001, kolomnya rank - 1, jadi boyNames[0][0] adalah nama peringkat #1 untuk tahun 2001.",
+          "Cari peringkatnya dengan pencarian linear biasa di baris array yang dipilih (hati-hati dengan null di slot yang belum terisi). Kalau nama ditemukan di indeks i, peringkatnya i + 1; kalau tidak, cetak \"The name ... is not ranked in year ...\"."
+        ]
+      },
+      "pdf": "java-programming/projects/Exercise12_31-solution.pdf"
+    },
+    {
+      "id": "Exercise13_05",
+      "kind": "existing",
+      "chapter": 13,
+      "title": "Enabling GeometricObject Comparable",
+      "summary": "Make the abstract GeometricObject class implement Comparable (ordered by area), add a static max method, and use it to find the larger of two circles and of two rectangles.",
+      "hints": {
+        "en": [
+          "Declare the abstract class as abstract class GeometricObject implements Comparable<GeometricObject>. Since the type argument is GeometricObject, compareTo takes a GeometricObject, so no cast is needed inside compareTo.",
+          "Implement compareTo by comparing areas: Double.compare(getArea(), o.getArea()). Circle and Rectangle are then compared by the same rule and GeometricObject needs to know nothing about its subclasses.",
+          "max is a static method of GeometricObject: it takes two GeometricObjects and returns the larger one (compareTo(o2) > 0 ? o1 : o2). Decide, and document, what is returned when the areas are equal.",
+          "Circle and Rectangle extend GeometricObject and implement getArea() and getPerimeter(); add constructors, getters/setters and toString.",
+          "max returns a GeometricObject, so the test program needs a cast: Circle c = (Circle)GeometricObject.max(c1, c2). Check by hand: radii 5 and 4 give areas 78.54 and 50.27, so the circle with radius 5 is larger."
+        ],
+        "id": [
+          "Deklarasikan abstract class sebagai abstract class GeometricObject implements Comparable<GeometricObject>. Karena argumen tipenya GeometricObject, compareTo menerima GeometricObject, jadi tidak perlu cast di dalam compareTo.",
+          "Implementasikan compareTo dengan membandingkan luas: Double.compare(getArea(), o.getArea()). Circle dan Rectangle lalu dibandingkan dengan aturan yang sama dan GeometricObject tidak perlu tahu apa-apa tentang subclass-nya.",
+          "max adalah method static milik GeometricObject: menerima dua GeometricObject dan mengembalikan yang lebih besar (compareTo(o2) > 0 ? o1 : o2). Tentukan, dan dokumentasikan, apa yang dikembalikan kalau luasnya sama.",
+          "Circle dan Rectangle meng-extend GeometricObject dan mengimplementasikan getArea() dan getPerimeter(); tambahkan constructor, getter/setter, dan toString.",
+          "max mengembalikan GeometricObject, jadi program tes butuh cast: Circle c = (Circle)GeometricObject.max(c1, c2). Cek manual: radius 5 dan 4 menghasilkan luas 78,54 dan 50,27, jadi lingkaran dengan radius 5 yang lebih besar."
+        ]
+      },
+      "pdf": "java-programming/projects/Exercise13_05-solution.pdf"
+    },
+    {
+      "id": "Exercise13_17",
+      "kind": "existing",
+      "chapter": 13,
+      "title": "The Complex Class",
+      "summary": "Design a Cloneable Complex class for numbers a + bi with add, subtract, multiply, divide, abs and toString, and a test program that reads two complex numbers and prints the results.",
+      "hints": {
+        "en": [
+          "The class keeps two private double fields: a (real part) and b (imaginary part). Chain the three constructors with this(...): Complex() is this(0, 0) and Complex(a) is this(a, 0).",
+          "Formulas: (a+bi)+(c+di) = (a+c)+(b+d)i, subtraction likewise, product (ac-bd)+(bc+ad)i, quotient (ac+bd)/(c²+d²) + (bc-ad)/(c²+d²)i. Every method returns a NEW Complex object and does not change its operands.",
+          "abs is the square root of a*a + b*b (Math.sqrt) - the distance of the point (a, b) from the origin.",
+          "toString returns a + \" + \" + b + \"i\", or just a when b == 0 (concatenating a double with a String gives 3.5, 0.0 etc.). When dividing by zero (c = d = 0) the denominator is 0 - throw an ArithmeticException.",
+          "For Cloneable write implements Cloneable and override clone() so that it calls super.clone() (catch CloneNotSupportedException). In the test the clone is a different object (c1 == c3 is false) with the same parts."
+        ],
+        "id": [
+          "Class menyimpan dua field double private: a (bagian real) dan b (bagian imajiner). Rangkai ketiga constructor dengan this(...): Complex() adalah this(0, 0) dan Complex(a) adalah this(a, 0).",
+          "Rumus: (a+bi)+(c+di) = (a+c)+(b+d)i, pengurangan juga sama, perkalian (ac-bd)+(bc+ad)i, pembagian (ac+bd)/(c²+d²) + (bc-ad)/(c²+d²)i. Setiap method mengembalikan objek Complex BARU dan tidak mengubah operand-nya.",
+          "abs adalah akar kuadrat dari a*a + b*b (Math.sqrt) - jarak titik (a, b) dari titik asal.",
+          "toString mengembalikan a + \" + \" + b + \"i\", atau hanya a kalau b == 0 (menggabungkan double dengan String menghasilkan 3.5, 0.0, dll.). Saat membagi dengan nol (c = d = 0) penyebutnya 0 - lempar ArithmeticException.",
+          "Untuk Cloneable tulis implements Cloneable dan override clone() supaya memanggil super.clone() (tangkap CloneNotSupportedException). Di tes, hasil clone adalah objek berbeda (c1 == c3 bernilai false) dengan bagian-bagian yang sama."
+        ]
+      },
+      "pdf": "java-programming/projects/Exercise13_17-solution.pdf"
+    },
+    {
+      "id": "PracticeProject01",
+      "kind": "practice",
+      "chapter": 5,
+      "title": "Prime Numbers and Twin Primes",
+      "summary": "Read n, display all prime numbers up to n ten per line, then print how many primes there are and how many twin prime pairs (p, p+2) exist.",
+      "hints": {
+        "en": [
+          "Split it in two: the outer loop walks over candidates 2..n; the inner loop checks whether the candidate is prime.",
+          "A candidate is prime if no divisor from 2 to sqrt(candidate) divides it. Loop condition: divisor * divisor <= candidate.",
+          "Use a boolean isPrime (initially true). As soon as you find a divisor set it to false and leave the inner loop with break.",
+          "Ten per line: after printing check primeCount % 10 == 0 and start a new line. After the loop add a newline if the last line is not full.",
+          "Twin primes: remember the previous prime. If current - previous == 2 increment the counter. Mind the initial value (so that 2 is not a twin)."
+        ],
+        "id": [
+          "Pecah jadi dua: loop luar menelusuri kandidat 2..n; loop dalam mengecek apakah kandidat itu prima.",
+          "Kandidat adalah prima kalau tidak ada pembagi dari 2 sampai sqrt(candidate) yang membaginya. Kondisi loop: divisor * divisor <= candidate.",
+          "Pakai boolean isPrime (awalnya true). Begitu kamu menemukan pembagi, set ke false dan keluar dari loop dalam dengan break.",
+          "Sepuluh per baris: setelah mencetak, cek primeCount % 10 == 0 lalu mulai baris baru. Setelah loop, tambahkan baris baru kalau baris terakhir belum penuh.",
+          "Prima kembar: ingat prima sebelumnya. Kalau current - previous == 2, tambah penghitungnya. Perhatikan nilai awalnya (supaya 2 tidak dianggap kembar)."
+        ]
+      },
+      "pdf": "java-programming/projects/PracticeProject01-solution.pdf"
+    },
+    {
+      "id": "PracticeProject02",
+      "kind": "practice",
+      "chapter": 6,
+      "title": "Check Password",
+      "summary": "Write methods that validate a password: at least 8 characters, only letters and digits, and at least two digits; the main method reports Valid password or Invalid password.",
+      "hints": {
+        "en": [
+          "Three rules = three methods. Each returns a boolean (or an int for the digit count), and the main method joins them with &&.",
+          "Looping over a string: for (int i = 0; i < s.length(); i++) { char c = s.charAt(i); ... }",
+          "For \"only letters and digits\": as soon as you FIND a character that is not Character.isLetterOrDigit, return false immediately. Only after the loop return true.",
+          "For digits use a counter and Character.isDigit(c). The rule is \">= 2\" digits.",
+          "Read the whole line with nextLine() (not next()), so that a space is not silently dropped."
+        ],
+        "id": [
+          "Tiga aturan = tiga method. Masing-masing mengembalikan boolean (atau int untuk jumlah digit), dan method utama menggabungkannya dengan &&.",
+          "Menelusuri string: for (int i = 0; i < s.length(); i++) { char c = s.charAt(i); ... }",
+          "Untuk \"hanya huruf dan digit\": begitu kamu MENEMUKAN karakter yang bukan Character.isLetterOrDigit, langsung return false. Baru setelah loop return true.",
+          "Untuk digit pakai penghitung dan Character.isDigit(c). Aturannya \">= 2\" digit.",
+          "Baca seluruh baris dengan nextLine() (bukan next()), supaya spasi tidak hilang diam-diam."
+        ]
+      },
+      "pdf": "java-programming/projects/PracticeProject02-solution.pdf"
+    },
+    {
+      "id": "PracticeProject03",
+      "kind": "practice",
+      "chapter": 7,
+      "title": "Distinct Numbers and Occurrences",
+      "summary": "Read ten integers into an array, display the distinct values in order of first appearance (method eliminateDuplicates) and how many times each value occurs.",
+      "hints": {
+        "en": [
+          "Create int[] numbers = new int[10] and fill it with a for loop. The length is known, so an array is the right choice.",
+          "eliminateDuplicates: you do not know how many distinct values there will be, so make a temporary array of the same length (worst case) and a counter size.",
+          "For every input element scan the first size elements of the temporary array. If it is not found, store it at temp[size] and increment size.",
+          "At the end create an array of the exact size (new int[size]) and copy the first size elements. Return that array.",
+          "countOccurrences is a plain counter loop: if list[i] == value, count++."
+        ],
+        "id": [
+          "Buat int[] numbers = new int[10] dan isi dengan loop for. Panjangnya sudah diketahui, jadi array adalah pilihan yang tepat.",
+          "eliminateDuplicates: kamu tidak tahu akan ada berapa nilai yang berbeda, jadi buat array sementara dengan panjang yang sama (kasus terburuk) dan penghitung size.",
+          "Untuk setiap elemen input, telusuri size elemen pertama di array sementara. Kalau tidak ditemukan, simpan di temp[size] dan tambah size.",
+          "Di akhir, buat array dengan ukuran tepat (new int[size]) dan salin size elemen pertama. Kembalikan array itu.",
+          "countOccurrences adalah loop penghitung biasa: kalau list[i] == value, count++."
+        ]
+      },
+      "pdf": "java-programming/projects/PracticeProject03-solution.pdf"
+    },
+    {
+      "id": "PracticeProject04",
+      "kind": "practice",
+      "chapter": 8,
+      "title": "Grading a Multiple-Choice Test",
+      "summary": "Read the answers of several students into a two-dimensional char array, grade them against a key, print each student's score and find the question that was missed most often.",
+      "hints": {
+        "en": [
+          "Rows are students, columns are questions: char[][] answers = new char[students][10].",
+          "Read every student as one word (input.next()) and copy the letters into row i: answers[i][j] = line.charAt(j).",
+          "Grading is two nested loops: outer over students (i), inner over questions (j). Compare answers[i][j] with key[j].",
+          "In the same pass keep two arrays: scores[i] (correct per student) and missed[j] (wrong per question).",
+          "Hardest question = index of the largest missed[j]. Start with 0 and replace only when the value is STRICTLY larger, so the first question wins a tie."
+        ],
+        "id": [
+          "Baris adalah mahasiswa, kolom adalah soal: char[][] answers = new char[students][10].",
+          "Baca setiap mahasiswa sebagai satu kata (input.next()) lalu salin huruf-hurufnya ke baris i: answers[i][j] = line.charAt(j).",
+          "Penilaiannya dua loop bersarang: loop luar untuk mahasiswa (i), loop dalam untuk soal (j). Bandingkan answers[i][j] dengan key[j].",
+          "Dalam penelusuran yang sama, simpan dua array: scores[i] (benar per mahasiswa) dan missed[j] (salah per soal).",
+          "Soal tersulit = indeks dari missed[j] terbesar. Mulai dari 0 dan ganti hanya kalau nilainya LEBIH BESAR (ketat), supaya soal pertama menang kalau seri."
+        ]
+      },
+      "pdf": "java-programming/projects/PracticeProject04-solution.pdf"
+    },
+    {
+      "id": "PracticeProject05",
+      "kind": "practice",
+      "chapter": 9,
+      "title": "The Account Class",
+      "summary": "Design an Account class (id, balance, annual interest rate, date created) with constructors, getters/setters, monthly interest and deposit/withdraw methods, and write a test program that uses it.",
+      "hints": {
+        "en": [
+          "Draw the UML first: four private fields, two constructors, getters/setters and the behaviour methods.",
+          "Fields are private; main reaches them only through public methods (encapsulation).",
+          "Both constructors must set dateCreated = new Date(). In the constructor with parameters use this.id = id because the names clash.",
+          "Monthly rate = annualInterestRate / 12 (in percent); monthly interest = balance * monthlyRate / 100.",
+          "withdraw returns a boolean: if amount > balance (or negative) return false and change nothing; otherwise subtract and return true. Check the result in main."
+        ],
+        "id": [
+          "Gambar UML-nya dulu: empat field private, dua constructor, getter/setter, dan method perilaku.",
+          "Field-nya private; main hanya bisa mengaksesnya lewat method public (enkapsulasi).",
+          "Kedua constructor harus mengisi dateCreated = new Date(). Di constructor dengan parameter pakai this.id = id karena namanya bertabrakan.",
+          "Suku bunga bulanan = annualInterestRate / 12 (dalam persen); bunga bulanan = balance * monthlyRate / 100.",
+          "withdraw mengembalikan boolean: kalau amount > balance (atau negatif) return false dan tidak mengubah apa-apa; kalau tidak, kurangi lalu return true. Cek hasilnya di main."
+        ]
+      },
+      "pdf": "java-programming/projects/PracticeProject05-solution.pdf"
+    },
+    {
+      "id": "PracticeProject06",
+      "kind": "practice",
+      "chapter": 10,
+      "title": "The Course Class",
+      "summary": "Design a Course class that stores student names in a growing array (add and drop students) and write a test program that builds a course from user input.",
+      "hints": {
+        "en": [
+          "Start with the UML: fields courseName, students (String[]), numberOfStudents; a constructor and 5 methods.",
+          "addStudent: if numberOfStudents == students.length create a bigger array (2 * length), copy the elements, then students = newArray. Only then add.",
+          "Compare names with equals(), never with ==.",
+          "dropStudent: find the index i, then shift every element after it one place left with a loop; decrement numberOfStudents; return true. If not found, return false.",
+          "In main: course name with nextLine(), student names with next() until \"done\" is entered. Print up to getNumberOfStudents(), not students.length."
+        ],
+        "id": [
+          "Mulai dari UML: field courseName, students (String[]), numberOfStudents; satu constructor dan 5 method.",
+          "addStudent: kalau numberOfStudents == students.length buat array yang lebih besar (2 * length), salin elemennya, lalu students = newArray. Baru tambahkan.",
+          "Bandingkan nama dengan equals(), jangan pernah dengan ==.",
+          "dropStudent: cari indeks i, lalu geser setiap elemen setelahnya satu posisi ke kiri dengan loop; kurangi numberOfStudents; return true. Kalau tidak ketemu, return false.",
+          "Di main: nama mata kuliah dengan nextLine(), nama mahasiswa dengan next() sampai \"done\" dimasukkan. Cetak sampai getNumberOfStudents(), bukan students.length."
+        ]
+      },
+      "pdf": "java-programming/projects/PracticeProject06-solution.pdf"
+    },
+    {
+      "id": "PracticeProject07",
+      "kind": "practice",
+      "chapter": 13,
+      "title": "Sorting Geometric Objects by Area",
+      "summary": "Build a hierarchy GeometricObject (abstract, Comparable) - Circle, Rectangle, Square; read shapes from the user, sort them by area with Arrays.sort and print them with their total area.",
+      "hints": {
+        "en": [
+          "Draw the hierarchy: GeometricObject (abstract) -> Circle, Rectangle -> Square (extends Rectangle).",
+          "The abstract class has the abstract methods getArea() and getPerimeter() (no body) and implements Comparable<GeometricObject>.",
+          "compareTo returns Double.compare(getArea(), other.getArea()), so Arrays.sort knows how to order objects by area.",
+          "Square calls super(side, side) in its constructor; it needs no new area formula.",
+          "In main the array is GeometricObject[] but holds new Circle(...), new Rectangle(...)... That is polymorphism; println(shapes[i]) calls the right toString().",
+          "Some lines may be skipped, so sort only the filled part: Arrays.sort(shapes, 0, count)."
+        ],
+        "id": [
+          "Gambar hierarkinya: GeometricObject (abstract) -> Circle, Rectangle -> Square (extends Rectangle).",
+          "Abstract class punya abstract method getArea() dan getPerimeter() (tanpa badan) dan mengimplementasikan Comparable<GeometricObject>.",
+          "compareTo mengembalikan Double.compare(getArea(), other.getArea()), jadi Arrays.sort tahu cara mengurutkan objek berdasarkan luas.",
+          "Square memanggil super(side, side) di constructor-nya; tidak butuh rumus luas baru.",
+          "Di main array-nya bertipe GeometricObject[] tapi berisi new Circle(...), new Rectangle(...)... Itulah polimorfisme; println(shapes[i]) memanggil toString() yang tepat.",
+          "Beberapa baris mungkin dilewati, jadi urutkan hanya bagian yang terisi: Arrays.sort(shapes, 0, count)."
+        ]
+      },
+      "pdf": "java-programming/projects/PracticeProject07-solution.pdf"
+    },
+    {
+      "id": "PracticeProject08",
+      "kind": "practice",
+      "chapter": 12,
+      "title": "Scores from a File with Exception Handling",
+      "summary": "Read integer scores from a text file, skip invalid data (non-numbers and values outside 0-100) with warnings, handle a missing file, and write a statistics report to another file.",
+      "hints": {
+        "en": [
+          "First think about what can go wrong: the file does not exist, a token is not a number, a number is outside 0-100, the file is empty.",
+          "Read with Scanner(File) inside try-with-resources: try (Scanner in = new Scanner(file)) { ... } catch (FileNotFoundException ex) { ... }.",
+          "Before nextInt() ask hasNextInt(). If false, read the token with next() (to consume it and avoid an infinite loop) and print a warning.",
+          "Write a checkScore method that throws IllegalArgumentException; call it inside a try-catch in the loop and do continue on error.",
+          "Initialise min and max with Integer.MAX_VALUE and Integer.MIN_VALUE respectively. Average: (double) sum / count, otherwise it is integer division.",
+          "Write the report with a PrintWriter (also try-with-resources) and print a confirmation on the screen."
+        ],
+        "id": [
+          "Pikirkan dulu apa yang bisa salah: file tidak ada, token bukan angka, angka di luar 0-100, file kosong.",
+          "Baca dengan Scanner(File) di dalam try-with-resources: try (Scanner in = new Scanner(file)) { ... } catch (FileNotFoundException ex) { ... }.",
+          "Sebelum nextInt() tanyakan hasNextInt(). Kalau false, baca token-nya dengan next() (untuk membuangnya dan mencegah infinite loop) lalu cetak peringatan.",
+          "Tulis method checkScore yang melempar IllegalArgumentException; panggil di dalam try-catch di loop dan lakukan continue kalau error.",
+          "Inisialisasi min dan max dengan Integer.MAX_VALUE dan Integer.MIN_VALUE. Rata-rata: (double) sum / count, kalau tidak jadinya pembagian integer.",
+          "Tulis laporannya dengan PrintWriter (juga try-with-resources) lalu cetak konfirmasi di layar."
+        ]
+      },
+      "pdf": "java-programming/projects/PracticeProject08-solution.pdf"
+    }
+  ]
+}

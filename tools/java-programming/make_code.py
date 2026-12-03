@@ -64,7 +64,7 @@ P.append({"ref": "I-40", "kind": "fill", "blank": "__________", "answer": "void"
 def slide_code(slides, ref):
     for s in slides:
         if s["title"].startswith(ref + " "):
-            return s["code"]
+            return s.get("code") or s["quick_check"]["solution"]  # make_mock.py moves a task's model answer here
     sys.exit("no slide " + ref)
 
 
