@@ -334,6 +334,18 @@
   .opts button.correct { border-color: var(--right); background: var(--right-bg); }
   .opts button.chosen-wrong { border-color: var(--wrong); background: var(--wrong-bg); }
   .opts button:disabled { opacity: 1; cursor: default; }
+  .opts .ot { white-space: pre-wrap; }  /* an option can be several output lines */
+  .opts .ot, .q .stem, .why { overflow-wrap: anywhere; }  /* long code like calendar.get(Calendar.MONTH_OF_YEAR) on a phone */
+  .opts button.picked { border-color: var(--accent); background: var(--accent-soft); }
+  .opts .multi { font-size: .85rem; font-weight: 600; color: var(--accent); }
+  .multi-row { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+  .q code.ic, .why code.ic { font: .9em ui-monospace, Menlo, Consolas, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 5px; }
+  .why .wrong-why { margin: 4px 0 8px; }
+  .proj-guide summary { cursor: pointer; font-weight: 600; min-height: 28px; }
+  .proj-guide table { border-collapse: collapse; margin: 8px 0; display: block; overflow-x: auto; }
+  .proj-guide th, .proj-guide td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .proj-hints { padding-left: 22px; } .proj-hints li { margin: 8px 0; overflow-wrap: anywhere; }
+  .proj-hints code.ic, .proj-sum code.ic { font: .9em ui-monospace, Menlo, Consolas, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 5px; }
   .fill-row { display: flex; gap: 8px; }
   .fill-row.open { flex-wrap: wrap; }
   .fill-row.open .fill { flex-basis: 100%; }
@@ -343,6 +355,63 @@
   .fill.correct { border-color: var(--right); background: var(--right-bg); }
   .fill.chosen-wrong { border-color: var(--wrong); background: var(--wrong-bg); }
   .fill-err { font-size: .85rem; color: var(--wrong); }
+  /* Quick check as a fill-in */
+  .qc-q { font-weight: 650; }
+  .qc-row { display: flex; gap: 8px; margin-top: 10px; align-items: flex-start; }
+  .qc-row .fill { flex: 1; }
+  .qc-row textarea.fill { font-family: var(--mono, ui-monospace, monospace); resize: vertical; }
+  .qc-btns { display: flex; gap: 8px; }
+  .qc-btns button { min-height: 48px; }
+  .qc-btns .primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+  .qc-btns .ghost { background: transparent; color: var(--muted); }
+  .fill.gave-up { border-style: dashed; }
+  .qc-msg { margin-top: 8px; font-size: .95rem; }
+  .qc-msg.ok { color: var(--right); font-weight: 700; }
+  .qc-msg.bad { color: var(--wrong); }
+  .qc-msg.shown { color: var(--muted); font-weight: 700; }
+  @media (max-width: 600px) { .qc-row { flex-direction: column; align-items: stretch; } .qc-btns button { flex: 1; } }
+  .qc .opts button.tried { opacity: .75; }
+  .qc .give-row { margin-top: 10px; }
+  .qc .give-row button { min-height: 44px; background: transparent; color: var(--muted); }
+  /* Mock Guru: a mini lesson before the question */
+  .concept { margin: 14px 0 18px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 14px; padding: 14px 16px; background: var(--surface-2); }
+  .concept-text { white-space: pre-line; }
+  .concept pre { margin-top: 12px; }
+  .concept .trace { background: var(--card); }
+  .ctable-wrap { overflow-x: auto; margin-top: 12px; }
+  .ctable { border-collapse: collapse; font: .9rem var(--mono, ui-monospace, monospace); }
+  .ctable th, .ctable td { border: 1px solid var(--line); padding: 6px 12px; text-align: center; white-space: nowrap; }
+  .ctable th { color: var(--muted); font-weight: 700; }
+  .ctable tr.hl td { background: var(--accent-soft); font-weight: 700; }
+  .ctable td.t { color: var(--right); } .ctable td.f { color: var(--wrong); }
+  .ctable-cap { font-size: .85rem; margin-top: 6px; }
+  @media (max-width: 600px) { .concept { padding: 12px 10px; } .ctable { font-size: .74rem; } .ctable th, .ctable td { padding: 4px 5px; white-space: normal; } }
+  .q-label { margin-top: 6px; }
+  /* Step-by-step code run */
+  .trace { margin-top: 16px; border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: var(--surface-2); }
+  .tr-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; margin-top: 8px; }
+  .tr-code { background: var(--code-bg); border-radius: 10px; padding: 8px 0; overflow-x: auto; font: .85rem/1.55 var(--mono, ui-monospace, monospace); }
+  .tr-line { display: flex; gap: 10px; padding: 0 10px; white-space: pre; border-left: 3px solid transparent; }
+  .tr-line.on { background: var(--accent-soft); border-left-color: var(--accent); }
+  .tr-no { color: var(--muted); min-width: 1.6em; text-align: right; user-select: none; }
+  .tr-h { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 4px 0 6px; }
+  .tr-vars { display: flex; flex-direction: column; gap: 4px; font: .85rem var(--mono, ui-monospace, monospace); }
+  .tr-var { display: flex; gap: 8px; padding: 4px 8px; border-radius: 8px; background: var(--card); transition: background .3s; }
+  .tr-var b { color: var(--accent); }
+  .tr-var.new { background: var(--warn-bg); }
+  .tr-out { margin: 0; min-height: 2.4em; }
+  .tr-note { margin-top: 10px; min-height: 1.5em; }
+  .tr-ctl { display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+  .tr-ctl button { min-height: 44px; min-width: 52px; }
+  .tr-ctl .primary:not(:disabled) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .tr-count { margin-left: auto; font-size: .85rem; }
+  @media (max-width: 700px) { .tr-grid { grid-template-columns: 1fr; } }
+  /* End of a chapter */
+  .done-card { text-align: center; }
+  .done-big { font-size: 3rem; }
+  .done-btns { display: flex; flex-direction: column; gap: 10px; max-width: 420px; margin: 18px auto 0; }
+  .done-btns button { min-height: 48px; font-weight: 700; }
+  .done-btns .primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .own-right { margin-top: 10px; font-size: .9rem; border-style: dashed; color: var(--right); }
   .why { margin-top: 12px; font-size: .95rem; }
   .why b.ok { color: var(--right); } .why b.no { color: var(--wrong); }
@@ -527,8 +596,9 @@ const SUBJECTS = [
   { id: "comprehensive-chinese-a", name: "Comprehensive Chinese A",  icon: ICON_ZI, color: "#f472b6", defaultLang: "id" },
   { id: "mobile-development",     name: "Mobile Application Development", icon: ICON_PHONE, color: "#4ade80" },
   // `app` is a standalone page in this repo that the subject page links to first;
-  // `code: true` means the folder has code.json (problems for the "Latihan coding" editor)
-  { id: "java-programming",       name: "Java Programming",          icon: ICON_CUP, color: "#fbbf24", defaultLang: "id", app: "java/", code: true,
+  // `code: true` means the folder has code.json (problems for the "Latihan coding" editor),
+  // `projects: true` that it has projects.json (projects with hints and solution PDFs)
+  { id: "java-programming",       name: "Java Programming",          icon: ICON_CUP, color: "#fbbf24", defaultLang: "id", app: "java/", code: true, projects: true,
     book: "Introduction to Java Programming, Y. Daniel Liang" },
 ];
 const PALETTE = ["#60a5fa", "#2dd4bf", "#a78bfa", "#fb923c", "#f472b6", "#4ade80", "#facc15", "#f87171"];
@@ -553,9 +623,21 @@ const UI = {
         answerIs: "Answer: ", missingFig: "Figure not available: the original homework file was missing when this was made.",
         problem: "Problem", method: "Why this method: ", gradeable: (c, a, t) => `Score: ${c} / ${t}  (${a} answered; problems aren't scored)`,
         wrongLbl: "✗ Wrong", rightLbl: "✓ Right", quickCheck: "Quick check",
+        qcRight: "✅ Right!", qcRightAfter: n => `✅ Right, on try ${n}!`, qcWrong: "❌ Not yet.", qcHint: "Hint: ", qcAgain: "Try again.",
+        qcAnswerIs: "🏳️ The answer: ", giveUp: "🏳️ Give up", concept: "🧠 Concept first", question: "📝 The question",
+        trLbl: "▶ Watch it run", trVars: "Variables", trOut: "Output", trPlay: "▶ Play", trPause: "⏸ Pause",
+        trStep: (a, b) => `step ${a} / ${b}`, finish: "Done ✅",
+        chapterDone: c => "Finished: " + c, chapterDoneSub: n => n + " slides done. Where to next?",
+        nextChapter: c => "Next: " + c + " →", redoChapter: "⟲ Redo this chapter", toList: "☰ Chapter list",
         check: "Check", typeHere: "Type your answer", typeFirst: "Type an answer first.",
+        pickAll: n => `Pick all that apply (${n} correct).`, pickFirst: "Pick at least one option first.",
         alsoRight: "✓ My answer is also right", countedRight: "Counted as right (your call).",
         coding: "Coding practice", codingSub: n => n + " problems · write and run real Java here", openEditor: "💻 Open in the editor",
+        projects: "Projects", projectsSub: n => n + " projects · hints and solution PDFs", chapterN: n => "Chapter " + n,
+        projIntro: "Try it yourself first: open the hints one at a time, and the solution only at the end.",
+        projGuide: "How to work on a project", projExisting: "Textbook exercises", projPractice: "Practice projects",
+        projTasks: "📄 Practice projects: task sheet (PDF)", hints: "Hints", showHint: (k, n) => `💡 Show hint ${k} / ${n}`,
+        openSolution: "📄 Open the solution (PDF)",
         codingIntro: "Every Mock Guru question with code, LeetCode style: the problem on one side, an editor that runs real Java on the other.",
         codeDone: (d, t) => `${d} / ${t} solved`, toSlide: "View slide →", showSolution: "Show the answer",
         kind: { run: "Run & check", fill: "Fill the blank", output: "Predict the output", task: "Write the program" },
@@ -590,9 +672,21 @@ const UI = {
         answerIs: "Jawaban: ", missingFig: "Gambar tidak tersedia: file PR asli hilang saat ini dibuat.",
         problem: "Soal", method: "Mengapa metode ini: ", gradeable: (c, a, t) => `Skor: ${c} / ${t}  (${a} dijawab; soal uraian tidak dinilai)`,
         wrongLbl: "✗ Salah", rightLbl: "✓ Benar", quickCheck: "Cek cepat",
+        qcRight: "✅ Bener!", qcRightAfter: n => `✅ Bener, di percobaan ke-${n}!`, qcWrong: "❌ Belum.", qcHint: "Hint: ", qcAgain: "Coba lagi.",
+        qcAnswerIs: "🏳️ Jawabannya: ", giveUp: "🏳️ Nyerah", concept: "🧠 Konsep dulu", question: "📝 Soalnya",
+        trLbl: "▶ Liat kodenya jalan", trVars: "Variabel", trOut: "Output", trPlay: "▶ Putar", trPause: "⏸ Jeda",
+        trStep: (a, b) => `langkah ${a} / ${b}`, finish: "Selesai ✅",
+        chapterDone: c => "Beres: " + c, chapterDoneSub: n => n + " slide udah lu lewatin. Mau ke mana sekarang?",
+        nextChapter: c => "Lanjut: " + c + " →", redoChapter: "⟲ Ulang bab ini", toList: "☰ Daftar bab",
         check: "Periksa", typeHere: "Ketik jawabanmu", typeFirst: "Ketik jawaban dulu.",
+        pickAll: n => `Pilih semua yang benar (${n} jawaban).`, pickFirst: "Pilih minimal satu opsi dulu.",
         alsoRight: "✓ Jawabanku juga benar", countedRight: "Dihitung benar (menurut penilaianmu).",
         coding: "Latihan coding", codingSub: n => n + " soal · nulis dan run Java beneran di sini", openEditor: "💻 Buka di editor",
+        projects: "Proyek", projectsSub: n => n + " proyek · hint dan PDF solusi", chapterN: n => "Bab " + n,
+        projIntro: "Coba kerjakan sendiri dulu: buka hint satu per satu, solusinya paling akhir.",
+        projGuide: "Cara mengerjakan proyek", projExisting: "Latihan dari buku", projPractice: "Proyek latihan",
+        projTasks: "📄 Proyek latihan: lembar soal (PDF)", hints: "Hint", showHint: (k, n) => `💡 Lihat hint ${k} / ${n}`,
+        openSolution: "📄 Buka solusi (PDF)",
         codingIntro: "Semua soal Mock Guru yang ada kodenya, gaya LeetCode: soal di satu sisi, editor yang nge-run Java beneran di sisi lain.",
         codeDone: (d, t) => `${d} / ${t} beres`, toSlide: "Liat slide →", showSolution: "Liat jawabannya",
         kind: { run: "Run & cek", fill: "Isi yang kosong", output: "Tebak output", task: "Bikin program" },
@@ -740,6 +834,7 @@ async function renderRail(subject, view) {
     const sub = el("div", { class: "sub" });
     if (s.app) sub.append(link(s.app, false, ui().app));
     if (s.code) sub.append(link("#/" + s.id + "/code", view === "code", ui().coding));
+    if (s.projects) sub.append(link("#/" + s.id + "/projects", view === "projects", ui().projects));
     if (quiz) sub.append(link("#/" + s.id + "/quiz", view === "quiz", ui().quizzes));
     if (slides) sub.append(link("#/" + s.id + "/lectures", view === "lectures" || view === "slides", ui().lectures));
     if (hw) sub.append(link("#/" + s.id + "/homework", view === "homework", ui().hwPractice),
@@ -804,6 +899,8 @@ async function renderSubject(subject) {
   if (subject.app) rows.push(row(subject.app, ICON_LECTURE, ui().app, ui().appSub));
   const code = subject.code && await load(subject.id, "code");
   if (code) rows.push(row("#/" + subject.id + "/code", ICON_CODE, ui().coding, ui().codingSub(code.length)));
+  const pj = subject.projects && await load(subject.id, "projects");
+  if (pj) rows.push(row("#/" + subject.id + "/projects", ICON_HW, ui().projects, ui().projectsSub(pj.projects.length)));
   if (quiz) rows.push(row("#/" + subject.id + "/quiz", ICON_QUIZ, ui().quizzes, ui().toPractice(quiz.length)));
   if (slides) rows.push(row("#/" + subject.id + "/lectures", ICON_LECTURE, ui().lectures, ui().chaptersOf(chaptersOf(slides).length)));
   if (hw) {
@@ -851,9 +948,12 @@ async function renderQuiz(subject, n) {
     const why = el("div", { class: "why" }); why.hidden = true;
     const nb = el("button", { class: "qn", onclick: () => card.scrollIntoView({ behavior: "smooth", block: "start" }) }, String(qi + 1));
     navBtns.push(nb);
-    const mark = ok => {
+    // bad = the wrong options the student picked; each one's own reason (q.wrong) comes before the explanation
+    const mark = (ok, bad = []) => {
       answered++; if (ok) correct++;
-      why.replaceChildren(el("b", { class: ok ? "ok" : "no" }, ok ? ui().correct : ui().wrong), " ", tr(q.why));
+      const reasons = bad.filter(oi => q.wrong && q.wrong[oi]).map(oi =>
+        el("div", { class: "wrong-why" }, el("b", {}, String.fromCharCode(65 + oi) + ". "), codeText(tr(q.wrong[oi]))));
+      why.replaceChildren(el("b", { class: ok ? "ok" : "no" }, ok ? ui().correct : ui().wrong), ...reasons, " ", codeText(tr(q.why)));
       why.hidden = false;
       scoreText.textContent = ui().score(correct, answered, total);
       nb.classList.add(ok ? "ok" : "bad");
@@ -901,19 +1001,38 @@ async function renderQuiz(subject, n) {
       input.oninput = () => { err.hidden = true; };
       input.onkeydown = e => { if (e.key === "Enter") btn.click(); };
       answerBox = el("div", { class: "opts" }, el("div", { class: "fill-row" }, input, btn), err);
+    } else if (Array.isArray(q.answer)) {  // several right options: pick all of them, then Check
+      const picked = new Set();
+      const err = el("div", { class: "fill-err" }, ui().pickFirst); err.hidden = true;
+      const buttons = q.options.map((o, oi) => el("button", { "aria-pressed": "false", onclick: () => {
+        if (picked.has(oi)) picked.delete(oi); else picked.add(oi);
+        buttons[oi].classList.toggle("picked", picked.has(oi));
+        buttons[oi].setAttribute("aria-pressed", String(picked.has(oi)));
+        err.hidden = true;
+      } }, optLabel(o, oi)));
+      const btn = el("button", { onclick: () => {
+        if (!picked.size) { err.hidden = false; return; }
+        buttons.forEach(b => { b.disabled = true; b.classList.remove("picked"); }); btn.disabled = true;
+        q.answer.forEach(a => buttons[a].classList.add("correct"));
+        const bad = [...picked].filter(oi => !q.answer.includes(oi)).sort();
+        bad.forEach(oi => buttons[oi].classList.add("chosen-wrong"));
+        mark(!bad.length && picked.size === q.answer.length, bad);
+      } }, ui().check);
+      answerBox = el("div", {}, el("div", { class: "opts" }, el("div", { class: "multi" }, ui().pickAll(q.answer.length)), ...buttons),
+        el("div", { class: "multi-row" }, btn, err));
     } else {
       const buttons = q.options.map((o, oi) => el("button", { onclick: () => {
         buttons.forEach(b => b.disabled = true);
         buttons[q.answer].classList.add("correct");
         const ok = oi === q.answer;
         if (!ok) buttons[oi].classList.add("chosen-wrong");
-        mark(ok);
-      } }, String.fromCharCode(65 + oi) + ". " + tr(o)));
+        mark(ok, ok ? [] : [oi]);
+      } }, optLabel(o, oi)));
       answerBox = el("div", { class: "opts" }, ...buttons);
     }
     const card = el("div", { class: "q" },
       el("div", { class: "src" }, (qi + 1) + " / " + count + " · " + q.source),
-      el("p", { class: "stem" }, tr(q.q)),
+      el("p", { class: "stem" }, codeText(tr(q.q))),
       q.code ? el("pre", {}, q.code) : null,
       answerBox,
       why);
@@ -936,19 +1055,25 @@ function renderSlide(subject, slides, i) {
   const s = slides[i];
   const t = lang === "id" && s.id ? s.id : s;  // Indonesian fields live in slide.id
   const go = k => { location.hash = "#/" + subject.id + "/slides/" + (k + 1); };
+  // Count inside the chapter, and stop at its end, so spamming Next never lands you in the next chapter unnoticed.
+  const first = slides.findIndex(x => x.chapter === s.chapter);
+  const total = slides.filter(x => x.chapter === s.chapter).length, pos = i - first + 1, lastInChapter = pos === total;
   const card = el("div", { class: "card" },
     el("div", { class: "chapter" }, t.chapter),
     el("div", { class: "slide-top" }, el("span", { class: "tag " + s.tag }, s.tag),
       s.practice ? el("span", { class: "practice" }, ui().practised + s.practice) : null,
-      el("span", { class: "count" }, (i + 1) + " / " + slides.length)),
-    el("div", { class: "prog slide-prog" }, el("i", { style: `width:${100 * (i + 1) / slides.length}%` })),
+      el("span", { class: "count" }, pos + " / " + total)),
+    el("div", { class: "prog slide-prog" }, el("i", { style: `width:${100 * pos / total}%` })),
     el("h2", {}, t.title),
     s.word || s.zh ? zhTools() : null,
     s.word ? wordBoxes(s.word) : null,
+    s.concept ? conceptBox(s.concept, (t.concept || s.concept).text) : null,
+    s.concept ? el("div", { class: "label q-label" }, ui().question) : null,
     el("div", { class: "body" }, t.body),
     s.zh ? zhLines(s.zh) : null,
     s.formula ? formulaBox(s.formula) : null,
     s.code ? el("pre", {}, s.code) : null,
+    s.trace ? traceBox(s.trace) : null,
     s.images ? el("div", { class: "figs" }, ...s.images.map(im => figure(subject.id + "/" + im.src, tr(im.caption)))) : null,
     s.demo && window.DEMOS && DEMOS[s.demo] ? demoBox(s.demo) : null,
     (cache[subject.id + "/code"] || []).some(p => p.ref === refOf(s))
@@ -961,18 +1086,20 @@ function renderSlide(subject, slides, i) {
       el("div", { class: "reason" }, t.wrong_right_reason || s.wrong_right.reason)) : null,
     t.quick_check ? quickCheck(t.quick_check) : null
   );
-  const next = prevNext(ui().next, i < slides.length - 1, () => go(i + 1));
+  const forward = () => lastInChapter ? chapterDone(subject, slides, i) : go(i + 1);
+  const next = prevNext(lastInChapter ? ui().finish : ui().next, true, forward);
   next.classList.add("primary");
   app.replaceChildren(
     topbar("#/" + subject.id + "/lectures", "← " + subject.name + " · " + ui().lectures),
     card,
     el("div", { class: "nav" },
-      prevNext(ui().back, i > 0, () => go(i - 1)),
-      el("span", { class: "muted" }, (i + 1) + " / " + slides.length),
+      prevNext(ui().back, pos > 1, () => go(i - 1)),
+      el("span", { class: "muted" }, pos + " / " + total),
       next));
   document.onkeydown = e => {
-    if (e.key === "ArrowLeft" && i > 0) go(i - 1);
-    if (e.key === "ArrowRight" && i < slides.length - 1) go(i + 1);
+    if (e.target.matches && e.target.matches("input, textarea")) return;  // arrows move the cursor while typing an answer
+    if (e.key === "ArrowLeft" && pos > 1) go(i - 1);
+    if (e.key === "ArrowRight") forward();
   };
 }
 
@@ -1054,6 +1181,18 @@ function figure(url, caption) {
   });
   return fig;
 }
+
+// Quiz text with `code` and **bold** (the Java app's questions use both). No LaTeX here, so "$343" stays "$343".
+function codeText(text) {
+  const node = el("span", {});
+  for (const t of String(text).split(/(`[^`]+`|\*\*[^*]+\*\*)/)) {
+    if (t.length > 2 && t[0] === "`" && t.endsWith("`")) node.append(el("code", { class: "ic" }, t.slice(1, -1)));
+    else if (t.length > 4 && t.startsWith("**") && t.endsWith("**")) node.append(el("b", {}, t.slice(2, -2)));
+    else if (t) node.append(t);
+  }
+  return node;
+}
+const optLabel = (o, oi) => el("span", { class: "ot" }, String.fromCharCode(65 + oi) + ". ", codeText(tr(o)));
 
 // Text with $inline$ / $$display$$ LaTeX and **bold**, typeset by KaTeX (plain text if KaTeX is missing).
 // Only used for our own homework files, so the text is trusted.
@@ -1150,6 +1289,37 @@ function formulaBox(lines) {
     else { line.textContent = tex; line.classList.add("raw"); }
     return line;
   }));
+}
+
+// ---------- Projects: the Java app's projects in <subject>/projects.json (task, hints one at a time, solution PDF) ----------
+async function renderProjectList(subject) {
+  const pj = await load(subject.id, "projects");
+  if (!pj) return renderSubject(subject);
+  const group = (existing, title) => [el("h2", {}, title), el("div", { class: "rows" },
+    ...pj.projects.filter(p => (p.kind === "existing") === existing).map(p =>
+      row("#/" + subject.id + "/projects/" + p.id, ICON_HW, p.title, ui().chapterN(p.chapter) + " · " + p.id)))];
+  app.replaceChildren(topbar("#/" + subject.id, "← " + subject.name), el("h1", {}, ui().projects),
+    el("p", { class: "muted" }, ui().projIntro),
+    el("details", { class: "box proj-guide" }, el("summary", {}, ui().projGuide), el("div", { html: tr(pj.guide) })),  // our own HTML from the app
+    ...group(true, ui().projExisting), ...group(false, ui().projPractice),
+    el("a", { class: "btn-link", href: pj.tasks, target: "_blank", rel: "noopener" }, ui().projTasks));
+}
+
+async function renderProject(subject, id) {
+  const pj = await load(subject.id, "projects"), p = pj && pj.projects.find(x => x.id === id);
+  if (!p) return renderProjectList(subject);
+  const hints = tr(p.hints), list = el("ol", { class: "proj-hints" });
+  const more = el("button", { onclick: () => {  // one hint per click, so you can stop as soon as you're unstuck
+    list.append(el("li", {}, codeText(hints[list.children.length])));
+    if (list.children.length === hints.length) more.remove(); else more.textContent = ui().showHint(list.children.length + 1, hints.length);
+  } }, ui().showHint(1, hints.length));
+  app.replaceChildren(topbar("#/" + subject.id + "/projects", "← " + ui().projects),
+    el("p", { class: "muted" }, ui().chapterN(p.chapter) + " · " + p.id),
+    el("h1", {}, p.title),
+    el("p", { class: "proj-sum" }, codeText(p.summary)),
+    ...(p.kind === "practice" ? [el("a", { class: "btn-link", href: pj.tasks, target: "_blank", rel: "noopener" }, ui().projTasks)] : []),
+    el("h2", {}, ui().hints), list, more,
+    el("div", {}, el("a", { class: "btn-link", href: p.pdf, target: "_blank", rel: "noopener" }, ui().openSolution)));
 }
 
 // ---------- "Latihan coding": LeetCode-style editor for the problems in <subject>/code.json ----------
@@ -1353,11 +1523,150 @@ function prevNext(label, enabled, fn) {
   return b;
 }
 
+// Quick check. With `accept` it's a fill-in: try as often as you like (a wrong try shows the hint, not the answer),
+// or give up to see the answer. Without `accept` it's the old "show answer" button.
 function quickCheck(qc) {
-  const ans = el("div", { class: "answer" }, qc.a);
+  const ans = el("div", { class: "answer" }, qc.a, qc.solution ? el("pre", {}, qc.solution) : null);  // solution: a task's model answer
   ans.hidden = true;
-  const btn = el("button", { onclick: () => { ans.hidden = false; btn.remove(); } }, ui().show);
-  return el("div", { class: "qc" }, el("div", { class: "label" }, ui().quickCheck), el("div", {}, qc.q), btn, ans);
+  const head = [el("div", { class: "label" }, ui().quickCheck), el("div", { class: "qc-q" }, qc.q), qc.code ? el("pre", {}, qc.code) : null];
+  if (qc.options) return pickAnswer(qc, head, ans);
+  if (!qc.accept) {
+    const btn = el("button", { onclick: () => { ans.hidden = false; btn.remove(); } }, ui().show);
+    return el("div", { class: "qc" }, ...head, btn, ans);
+  }
+  const norm = s => s.trim().replace(/\s+/g, " ").toLowerCase();  // spaces and case don't matter
+  const multi = qc.accept.some(a => a.includes("\n"));
+  const input = multi ? el("textarea", { class: "fill", rows: "3", placeholder: ui().typeHere, spellcheck: "false" })
+                      : el("input", { type: "text", class: "fill", placeholder: ui().typeHere, spellcheck: "false", autocomplete: "off" });
+  const msg = el("div", { class: "qc-msg" });
+  let tries = 0;
+  const finish = ok => {
+    input.disabled = check.disabled = true;
+    giveUp.remove();
+    input.classList.remove("chosen-wrong");
+    input.classList.add(ok ? "correct" : "gave-up");
+    msg.className = "qc-msg " + (ok ? "ok" : "shown");
+    msg.textContent = ok ? (tries ? ui().qcRightAfter(tries + 1) : ui().qcRight) : ui().qcAnswerIs + qc.accept[0];
+    ans.hidden = false;
+  };
+  const check = el("button", { class: "primary", onclick: () => {
+    if (!norm(input.value)) { msg.className = "qc-msg"; msg.textContent = ui().typeFirst; return; }
+    if (qc.accept.some(a => norm(a) === norm(input.value))) return finish(true);
+    tries++;
+    input.classList.add("chosen-wrong");
+    msg.className = "qc-msg bad";
+    msg.textContent = ui().qcWrong + (qc.hint ? " " + ui().qcHint + qc.hint : " " + ui().qcAgain);
+  } }, ui().check);
+  const giveUp = el("button", { class: "ghost", onclick: () => finish(false) }, ui().giveUp);
+  input.oninput = () => input.classList.remove("chosen-wrong");
+  input.onkeydown = e => { if (e.key === "Enter" && (!multi || e.ctrlKey || e.metaKey)) { e.preventDefault(); check.click(); } };
+  return el("div", { class: "qc" }, ...head,
+    el("div", { class: "qc-row" }, input, el("div", { class: "qc-btns" }, check, giveUp)), msg, ans);
+}
+
+// Multiple choice: a wrong pick says why THAT option is wrong and you pick again; the full explanation
+// only opens once you get it right or give up. options: [{k, text, ok, why}].
+function pickAnswer(qc, head, ans) {
+  const msg = el("div", { class: "qc-msg" });
+  const label = o => o.text ? o.k + ") " + o.text : o.k;
+  let tries = 0;
+  const finish = ok => {
+    btns.forEach((b, k) => { b.disabled = true; if (qc.options[k].ok) b.classList.add("correct"); });
+    give.remove();
+    msg.className = "qc-msg " + (ok ? "ok" : "shown");
+    msg.textContent = ok ? (tries ? ui().qcRightAfter(tries + 1) : ui().qcRight)
+                         : ui().qcAnswerIs + qc.options.filter(o => o.ok).map(label).join("  /  ");
+    ans.hidden = false;
+  };
+  const btns = qc.options.map((o, k) => el("button", { onclick: () => {
+    if (o.ok) return finish(true);
+    tries++;
+    btns[k].disabled = true;
+    btns[k].classList.add("chosen-wrong", "tried");
+    msg.className = "qc-msg bad";
+    msg.textContent = ui().qcWrong + " " + (o.why || ui().qcAgain);
+  } }, label(o)));
+  const give = el("div", { class: "give-row" }, el("button", { onclick: () => finish(false) }, ui().giveUp));
+  return el("div", { class: "qc" }, ...head, el("div", { class: "opts" }, ...btns), msg, give, ans);
+}
+
+// Mock Guru's mini lesson before a question: text, then an optional truth table / picture / step-by-step run.
+// table: {head: [...], rows: [[...]], hl: [row numbers], caption}; a cell is text or {en, id}; "true"/"false" cells get coloured.
+function conceptBox(c, text) {
+  const cell = v => (v = tr(v), el("td", { class: v === "true" ? "t" : v === "false" ? "f" : "" }, v));
+  const table = c.table ? el("div", { class: "ctable-wrap" },
+    el("table", { class: "ctable" },
+      el("tr", {}, ...c.table.head.map(h => el("th", {}, tr(h)))),
+      ...c.table.rows.map((r, k) => el("tr", { class: (c.table.hl || []).includes(k) ? "hl" : "" }, ...r.map(cell)))),
+    c.table.caption ? el("div", { class: "ctable-cap muted" }, tr(c.table.caption)) : null) : null;
+  return el("div", { class: "concept" },
+    el("div", { class: "label" }, ui().concept),
+    el("div", { class: "concept-text" }, text),
+    c.pic ? el("pre", {}, tr(c.pic)) : null,
+    table,
+    c.trace ? traceBox(c.trace) : null);
+}
+
+// Step-by-step run of a small program: the current line lights up, the variables and the output follow along.
+function traceBox(t) {
+  const rows = t.code.split("\n").map((l, k) => el("div", { class: "tr-line" }, el("span", { class: "tr-no" }, String(k + 1)), el("span", {}, l || " ")));
+  const vars = el("div", { class: "tr-vars" }), out = el("pre", { class: "tr-out" }), note = el("div", { class: "tr-note" });
+  const count = el("span", { class: "tr-count muted" });
+  let i = 0, timer = null;
+  const stop = () => { clearInterval(timer); timer = null; play.textContent = ui().trPlay; };
+  const show = () => {
+    const s = t.steps[i], before = i ? Object.fromEntries(t.steps[i - 1].vars) : {};
+    rows.forEach((r, k) => r.classList.toggle("on", k + 1 === s.line));
+    vars.replaceChildren(...(s.vars.length ? s.vars.map(([n, v]) =>
+      el("div", { class: "tr-var" + (i && before[n] !== v ? " new" : "") }, el("b", {}, n), el("span", {}, v))) : [el("span", { class: "muted" }, "—")]));
+    out.textContent = s.out || " ";
+    note.replaceChildren(codeText(tr(s.note) || ""));  // the Java app's notes mark code with `backticks`
+    count.textContent = ui().trStep(i + 1, t.steps.length);
+    back.disabled = i === 0; fwd.disabled = i === t.steps.length - 1;
+  };
+  const go = k => { i = Math.max(0, Math.min(t.steps.length - 1, k)); show(); };
+  const back = el("button", { onclick: () => { stop(); go(i - 1); } }, "◀");
+  const fwd = el("button", { class: "primary", onclick: () => { stop(); go(i + 1); } }, "▶");
+  const play = el("button", { onclick: () => {
+    if (timer) return stop();
+    if (i === t.steps.length - 1) go(0);
+    play.textContent = ui().trPause;
+    timer = setInterval(() => {
+      if (!box.isConnected || i === t.steps.length - 1) return stop();
+      go(i + 1);
+    }, 1300);
+  } }, ui().trPlay);
+  const box = el("div", { class: "trace" },
+    el("div", { class: "label" }, t.title ? ui().trLbl + " · " + tr(t.title) : ui().trLbl),
+    el("div", { class: "tr-grid" },
+      el("div", { class: "tr-code" }, ...rows),
+      el("div", { class: "tr-side" },
+        el("div", { class: "tr-h" }, ui().trVars), vars,
+        el("div", { class: "tr-h" }, ui().trOut), out)),
+    note,
+    el("div", { class: "tr-ctl" }, back, fwd, play, count));
+  show();
+  return box;
+}
+
+// Shown instead of jumping into the next chapter: you finished this one, now choose where to go.
+function chapterDone(subject, slides, i) {
+  const s = slides[i], t = lang === "id" && s.id ? s.id : s;
+  const first = slides.findIndex(x => x.chapter === s.chapter);
+  const nx = slides[i + 1], nt = nx && (lang === "id" && nx.id ? nx.id : nx);
+  const go = k => { location.hash = "#/" + subject.id + "/slides/" + (k + 1); };
+  document.onkeydown = null;
+  app.replaceChildren(
+    topbar("#/" + subject.id + "/lectures", "← " + subject.name + " · " + ui().lectures),
+    el("div", { class: "card done-card" },
+      el("div", { class: "done-big" }, "✅"),
+      el("h2", {}, ui().chapterDone(t.chapter)),
+      el("p", { class: "muted" }, ui().chapterDoneSub(i - first + 1)),
+      el("div", { class: "done-btns" },
+        nx ? el("button", { class: "primary", onclick: () => go(i + 1) }, ui().nextChapter(nt.chapter)) : null,
+        el("button", { onclick: () => go(first) }, ui().redoChapter),
+        el("button", { onclick: () => { location.hash = "#/" + subject.id + "/lectures"; } }, ui().toList))));
+  window.scrollTo(0, 0);
 }
 
 // Routes:
@@ -1381,6 +1690,7 @@ async function route() {
   if (view === "homework") return num ? renderHomework(subject, parseInt(num) || 1) : renderHomeworkList(subject, false);
   if (view === "solutions") return renderHomeworkList(subject, true);
   if (view === "code") return num ? renderCode(subject, decodeURIComponent(num)) : renderCodeList(subject);
+  if (view === "projects") return num ? renderProject(subject, decodeURIComponent(num)) : renderProjectList(subject);
   if (view === "slides") {
     if (subject.code) await load(id, "code");
     const slides = await load(id, "slides");
