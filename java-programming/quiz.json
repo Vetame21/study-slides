@@ -9268,5 +9268,217 @@
         "why": "A is not good because there is no need to define the data field if it can be derived from other data fields. B is not good because it is highly problematic to impose any order for invoking the methods. C is a bad design because in this case the method should be defined as static. D is not good because a static data field is now tied to the creation of a specific object, which should not be the case."
       }
     ]
+  },
+  {
+    "chapter": {
+      "en": "Mock Guru · III. Predict the output (8)",
+      "id": "Mock Guru · III. Tebak output (8)"
+    },
+    "note": {
+      "en": "Type the whole output. Spaces and line breaks don't count here.",
+      "id": "Ketik seluruh outputnya. Spasi sama enter gak diitung di sini."
+    },
+    "questions": [
+      {
+        "source": "Mock III-1",
+        "q": {
+          "en": "Show the output of the following code.\n\nWhat does it print?",
+          "id": "Tebak output kode di bawah ini.\n\nOutputnya apa?"
+        },
+        "accept": [
+          "2 5 9 13 "
+        ],
+        "why": {
+          "en": "2·5·9·13·\n(· = a space)\n\nmatrix[i][1] is column 1 (the SECOND column) of each row i: 2, 5, 9, 13. print (not println) keeps everything on one line, separated by spaces.",
+          "id": "2·5·9·13·\n(· = spasi)\n\nmatrix[i][1] itu kolom 1 (kolom KEDUA) dari tiap baris i: 2, 5, 9, 13. print (bukan println) bikin semuanya nyambung di satu baris, dipisah spasi."
+        },
+        "code": "public class Test {\n  public static void main(String[] args) {\n    int[][] matrix =\n      {{1, 2, 3, 4},\n       {4, 5, 6, 7},\n       {8, 9, 10, 11},\n       {12, 13, 14, 15}};\n\n    for (int i = 0; i < 4; i++)\n      System.out.print(matrix[i][1] + \" \");\n  }\n}"
+      },
+      {
+        "source": "Mock III-2",
+        "q": {
+          "en": "Show the output of the following code.\n\nWhat does it print? One output line per line (Ctrl+Enter to check).",
+          "id": "Tebak output kode di bawah ini.\n\nOutputnya apa? Satu baris output satu baris (Ctrl+Enter buat ngecek)."
+        },
+        "accept": [
+          "What is i? 6\nWhat is j? 1\nWhat is i? 11\nWhat is j? 2"
+        ],
+        "why": {
+          "en": "What·is·i?·6\nWhat·is·j?·1\nWhat·is·i?·11\nWhat·is·j?·2\n(· = a space)\n\nEvaluated left to right. ++j makes j = 1 FIRST and gives 1; then j * 5 = 5 → i = 6. Next, j++ gives the OLD value 1 and THEN j = 2, so j * 5 = 10 → i = 11, j = 2.",
+          "id": "What·is·i?·6\nWhat·is·j?·1\nWhat·is·i?·11\nWhat·is·j?·2\n(· = spasi)\n\nItung dari kiri ke kanan. ++j bikin j = 1 DULUAN terus ngasih 1; jadi j * 5 = 5 → i = 6. Abis itu j++ ngasih nilai LAMA 1, BARU j jadi 2, jadi j * 5 = 10 → i = 11, j = 2."
+        },
+        "code": "public class Test {\n  public static void main(String[] args) {\n    int j = 0;\n    int i = ++j + j * 5;\n\nSystem.out.println(\"What is i? \" + i);\nSystem.out.println(\"What is j? \" + j);\n\ni = j++ + j * 5;\nSystem.out.println(\"What is i? \" + i);\nSystem.out.println(\"What is j? \" + j);\n  }\n}"
+      },
+      {
+        "source": "Mock III-3",
+        "q": {
+          "en": "Show the output of the following code.\n\nWhat does it print?",
+          "id": "Tebak output kode di bawah ini.\n\nOutputnya apa?"
+        },
+        "accept": [
+          "A B C D "
+        ],
+        "why": {
+          "en": "A·B·C·D·\n(· = a space)\n\n[,;] is a regular expression meaning \"a comma OR a semicolon\". Every , and ; is a separator, so tokens = {\"A\", \"B\", \"C\", \"D\"}, printed with a space after each.",
+          "id": "A·B·C·D·\n(· = spasi)\n\n[,;] itu regular expression artinya \"koma ATAU titik koma\". Tiap , dan ; jadi pemisah, jadi tokens = {\"A\", \"B\", \"C\", \"D\"}, dicetak pake spasi di belakang masing-masing."
+        },
+        "code": "public class Main {\n  public static void main(String[] args) {\n    String[] tokens = \"A,B;C;D\".split(\"[,;]\");\n    for (int i = 0; i < tokens.length; i++)\n      System.out.print(tokens[i] +  \" \");\n  }\n}"
+      },
+      {
+        "source": "Mock III-4",
+        "q": {
+          "en": "Show the output of the following code.\n\nWhat does it print?",
+          "id": "Tebak output kode di bawah ini.\n\nOutputnya apa?"
+        },
+        "accept": [
+          "5 33 "
+        ],
+        "why": {
+          "en": "5·33·\n(· = a space)\n\nvalues has 2 rows. m() returns the LARGEST element of the row it gets: max of {3, 4, 5, 1} is 5, max of {33, 6, 1, 2} is 33.",
+          "id": "5·33·\n(· = spasi)\n\nvalues punya 2 baris. m() ngembaliin elemen PALING GEDE dari baris yang dia terima: max {3, 4, 5, 1} = 5, max {33, 6, 1, 2} = 33."
+        },
+        "code": "public class Test {\n  public static void main(String[] args) {\n    int[][] values = {{3, 4, 5, 1}, {33, 6, 1, 2}};\n\n    for (int row = 0; row < values.length; row++) {\n      System.out.print(m(values[row]) + \" \");\n    }\n  }\n\n  public static int m(int[] list) {\n    int v = list[0];\n    for (int i = 1; i < list.length; i++)\n      if (v < list[i])\n        v = list[i];\n    return v;\n  }\n}"
+      },
+      {
+        "source": "Mock III-5",
+        "q": {
+          "en": "Show the output of the following code.\n\nWhat does it print? One output line per line (Ctrl+Enter to check).",
+          "id": "Tebak output kode di bawah ini.\n\nOutputnya apa? Satu baris output satu baris (Ctrl+Enter buat ngecek)."
+        },
+        "accept": [
+          "y is 3\nx is 2\ny is 5\nx is 3"
+        ],
+        "why": {
+          "en": "y·is·3\nx·is·2\ny·is·5\nx·is·3\n(· = a space)\n\nLeft to right: x++ gives 1 and x becomes 2 IMMEDIATELY, so the right x is already 2 → y = 1 + 2 = 3. Second time: x++ gives 2 (x → 3), + 3 → y = 5, x = 3.",
+          "id": "y·is·3\nx·is·2\ny·is·5\nx·is·3\n(· = spasi)\n\nKiri ke kanan: x++ ngasih 1 dan x LANGSUNG jadi 2, jadi x di kanan udah 2 → y = 1 + 2 = 3. Yang kedua: x++ ngasih 2 (x → 3), + 3 → y = 5, x = 3."
+        },
+        "code": "public class Test {\n  public static void main(String[] args) {\n    int x = 1;\n    int y = x++ + x;\nSystem.out.println(\"y is \" + y);\nSystem.out.println(\"x is \" + x);\n\n\ny = x++ + x;\nSystem.out.println(\"y is \" + y);\nSystem.out.println(\"x is \" + x);\n  }  \n}"
+      },
+      {
+        "source": "Mock III-6",
+        "q": {
+          "en": "Show the output of the following code.\n\nWhat does it print? One output line per line (Ctrl+Enter to check).",
+          "id": "Tebak output kode di bawah ini.\n\nOutputnya apa? Satu baris output satu baris (Ctrl+Enter buat ngecek)."
+        },
+        "accept": [
+          "myCount.count =   101\ntimes = 0"
+        ],
+        "why": {
+          "en": "myCount.count·=···101\ntimes·=·0\n(· = a space)\n\nnew Count() uses the no-arg constructor → count starts at 1. c is a copy of the REFERENCE, so c.count++ changes the one shared object 100 times → 101. times is an int: the method gets a copy, so main's times stays 0. (Note the 3 spaces after = in the output.)\n\n[NOTE] The document shows i&lt;100 – that is i<100 broken by a copy from a web page (&lt; is the HTML code for <). The ▶ Run button uses <.",
+          "id": "myCount.count·=···101\ntimes·=·0\n(· = spasi)\n\nnew Count() pake constructor tanpa argumen → count mulai dari 1. c itu fotokopi REFERENSI, jadi c.count++ ngubah objek yang sama 100 kali → 101. times itu int: method cuma dapet fotokopinya, jadi times di main tetep 0. (Awas: ada 3 spasi setelah = di output.)\n\n[NOTE] Di dokumennya ketulis i&lt;100 – itu sebenernya i<100 yang rusak gara-gara dicopas dari web (&lt; itu kode HTML buat <). Tombol ▶ Run pake <."
+        },
+        "code": "public class Test {\n  public static void main(String[] args) {\n    Count myCount = new Count();\n    int times = 0;\n\n    for (int i=0; i<100; i++)\n      increment(myCount, times);\n\n    System.out.println(\n      \"myCount.count =   \" + myCount.count);\n    System.out.println(\"times = \"+ times);\n  }\n\n  public static void increment(Count c, int times) {\n    c.count++;\n    times++;\n  }\n}\n\nclass Count {\n  int count;\n\n  Count(int c) {\n    count = c;\n  }\n\n  Count() {\n    count = 1;\n  }\n}"
+      },
+      {
+        "source": "Mock III-7",
+        "q": {
+          "en": "Show the output of the following code.\n\nWhat does it print? One output line per line (Ctrl+Enter to check).",
+          "id": "Tebak output kode di bawah ini.\n\nOutputnya apa? Satu baris output satu baris (Ctrl+Enter buat ngecek)."
+        },
+        "accept": [
+          "1\n1 2\n1 2 3\n1 2 3 4\n1 2 3 4 5"
+        ],
+        "why": {
+          "en": "1\n1·2\n1·2·3\n1·2·3·4\n1·2·3·4·5\n(· = a space)\n\nThe outer loop makes rows i = 1 … 5; the inner loop prints 1 … i. The space is printed only BETWEEN numbers (j < i), so no row ends with a space. println() ends each row.",
+          "id": "1\n1·2\n1·2·3\n1·2·3·4\n1·2·3·4·5\n(· = spasi)\n\nLoop luar bikin baris i = 1 … 5; loop dalem nyetak 1 … i. Spasi cuma dicetak DI ANTARA angka (j < i), jadi nggak ada baris yang ujungnya spasi. println() nutup tiap baris."
+        },
+        "code": "public class NestedWhilePattern {\n    public static void main(String[] args) {\n        int i = 1;\n        while (i <= 5) {\n            int j = 1;\n            while (j <= i) {\n                System.out.print(j);\n                if (j < i) {\n                    System.out.print(\" \");\n                }\n                j++;\n            }\n            System.out.println();\n            i++;\n        }\n    }\n}"
+      },
+      {
+        "source": "Mock III-8",
+        "q": {
+          "en": "Show the output of the following code.\n\nWhat does it print? One output line per line (Ctrl+Enter to check).",
+          "id": "Tebak output kode di bawah ini.\n\nOutputnya apa? Satu baris output satu baris (Ctrl+Enter buat ngecek)."
+        },
+        "accept": [
+          "f1.i is 1 f1.s is 1\nf2.i is 1 f2.s is 2\nf3.i is 1 f3.s is 3"
+        ],
+        "why": {
+          "en": "f1.i·is·1·f1.s·is·1\nf2.i·is·1·f2.s·is·2\nf3.i·is·1·f3.s·is·3\n(· = a space)\n\ni is an instance variable: every new Foo gets its own i, starting at 0 → always 1 after i++. s is static: ONE variable shared by all objects, so it keeps counting 1, 2, 3.",
+          "id": "f1.i·is·1·f1.s·is·1\nf2.i·is·1·f2.s·is·2\nf3.i·is·1·f3.s·is·3\n(· = spasi)\n\ni itu variabel instance: tiap Foo baru punya i sendiri, mulai dari 0 → abis i++ selalu 1. s itu static: SATU variabel dipake bareng semua objek, jadi naik terus 1, 2, 3."
+        },
+        "code": "public class Foo {\n  int i;\n  static int s;\n\n  public static void main(String[] args) {\n    Foo f1 = new Foo();\n    System.out.println(\"f1.i is \" + f1.i + \" f1.s is \" + f1.s);\n    Foo f2 = new Foo();\n    System.out.println(\"f2.i is \" + f2.i + \" f2.s is \" + f2.s);\n    Foo f3 = new Foo();\n    System.out.println(\"f3.i is \" + f3.i + \" f3.s is \" + f3.s);\n  }\n\n  public Foo() {\n    i++;\n    s++;\n  }\n}"
+      }
+    ]
+  },
+  {
+    "chapter": {
+      "en": "Mock Guru · IV. Programming tasks (4)",
+      "id": "Mock Guru · IV. Bikin program (4)"
+    },
+    "note": {
+      "en": "Write each program yourself first (paper or IDE), then answer its check. The model program opens after.",
+      "id": "Tulis programnya sendiri dulu (di kertas atau IDE), baru jawab cek-nya. Contoh programnya kebuka setelahnya."
+    },
+    "questions": [
+      {
+        "source": "Mock IV-1",
+        "q": {
+          "en": "Task: read the investment amount, the annual interest rate (in %) and the number of years, then print the future value.\nTeacher's sample: 1000 / 4.25 / 1 → Accumulated value is 1043.34\n\nFor the input 1000 / 3.25 / 1, what value does it print?",
+          "id": "Soal: baca jumlah investasi, bunga tahunan (dalam %) sama jumlah tahun, terus print nilai masa depannya.\nContoh dari guru: 1000 / 4.25 / 1 → Accumulated value is 1043.34\n\nKalau inputnya 1000 / 3.25 / 1, nilai yang kecetak berapa?"
+        },
+        "accept": [
+          "1032.99",
+          "1032.98",
+          "Accumulated value is 1032.99",
+          "Accumulated value is 1032.98"
+        ],
+        "why": {
+          "en": "Accumulated value is 1032.99  (1032.98 also accepted)\n\nThe annual rate is typed as a PERCENT (4.25), so the monthly rate is 4.25 / 100 / 12 = annualRate / 1200. Interest is added every month for years × 12 months, which is why the power is numberOfYears * 12. printf(\"%.2f\") prints 2 decimals. Classic mistakes: forgetting / 100, or using years instead of months as the power.\n\n[NOTE] Two small things in the document: (1) Sample 2 is an exact copy of Sample 1. (2) With 3.25% Java's printf(\"%.2f\") prints 1032.99, not 1032.98 – the textbook CUTS the decimals off instead of rounding. Both are accepted here.",
+          "id": "Accumulated value is 1032.99  (1032.98 also accepted)\n\nBunga tahunan diketik dalam PERSEN (4.25), jadi bunga per bulan = 4.25 / 100 / 12 = annualRate / 1200. Bunganya nambah tiap bulan selama tahun × 12 bulan, makanya pangkatnya numberOfYears * 12. printf(\"%.2f\") nyetak 2 desimal. Salah klasik: lupa / 100, atau pangkatnya pake tahun, bukan bulan.\n\n[NOTE] Ada dua hal kecil di dokumennya: (1) Sample 2 sama persis kayak Sample 1. (2) Pake 3.25%, printf(\"%.2f\") di Java nyetak 1032.99, bukan 1032.98 – buku teksnya MOTONG desimal, bukan ngebulatin. Di sini dua-duanya diterima."
+        },
+        "solution": "import java.util.Scanner;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner input = new Scanner(System.in);\n\n    System.out.print(\"Enter investment amount: \");\n    double investmentAmount = input.nextDouble();\n\n    System.out.print(\"Enter annual interest rate: \");\n    double annualInterestRate = input.nextDouble();\n\n    System.out.print(\"Enter number of years: \");\n    int numberOfYears = input.nextInt();\n\n    // 4.25 (%) -> 0.0425 per year -> divide by 12 for one month\n    double monthlyInterestRate = annualInterestRate / 1200;\n\n    double futureInvestmentValue =\n      investmentAmount * Math.pow(1 + monthlyInterestRate, numberOfYears * 12);\n\n    System.out.printf(\"Accumulated value is %.2f%n\", futureInvestmentValue);\n  }\n}\n"
+      },
+      {
+        "source": "Mock IV-2",
+        "q": {
+          "en": "Task: read one letter and print the number on a phone keypad that has it.\nTeacher's sample: A → The corresponding number is 2\n\nFor the input D, what number does it print?",
+          "id": "Soal: baca satu huruf terus print angka di keypad telepon yang ada huruf itu.\nContoh dari guru: A → The corresponding number is 2\n\nKalau inputnya D, angka yang kecetak berapa?"
+        },
+        "accept": [
+          "3",
+          "The corresponding number is 3"
+        ],
+        "why": {
+          "en": "3\n\nRead a String with input.next() and take its first char with charAt(0). Character.toUpperCase makes lowercase work too. Because letters are consecutive Unicode values, a range like ch >= 'P' && ch <= 'S' covers P, Q, R, S. Watch out: 7 (PQRS) and 9 (WXYZ) have FOUR letters.",
+          "id": "3\n\nBaca String pake input.next() terus ambil char pertamanya pake charAt(0). Character.toUpperCase bikin huruf kecil juga jalan. Karena nilai Unicode huruf itu urut, range kayak ch >= 'P' && ch <= 'S' udah nyakup P, Q, R, S. Awas: 7 (PQRS) sama 9 (WXYZ) punya EMPAT huruf."
+        },
+        "solution": "import java.util.Scanner;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner input = new Scanner(System.in);\n\n    System.out.print(\"Enter a letter: \");\n    char ch = Character.toUpperCase(input.next().charAt(0));\n\n    int number;\n    if (ch >= 'A' && ch <= 'C') number = 2;\n    else if (ch >= 'D' && ch <= 'F') number = 3;\n    else if (ch >= 'G' && ch <= 'I') number = 4;\n    else if (ch >= 'J' && ch <= 'L') number = 5;\n    else if (ch >= 'M' && ch <= 'O') number = 6;\n    else if (ch >= 'P' && ch <= 'S') number = 7;\n    else if (ch >= 'T' && ch <= 'V') number = 8;\n    else if (ch >= 'W' && ch <= 'Z') number = 9;\n    else number = -1;\n\n    if (number == -1)\n      System.out.println(ch + \" is an invalid input\");\n    else\n      System.out.println(\"The corresponding number is \" + number);\n  }\n}\n"
+      },
+      {
+        "source": "Mock IV-3",
+        "q": {
+          "en": "Task: a rectangle is centred at (0, 0), 10 wide and 5 high. Read a point (x, y) and say whether it's inside.\nTeacher's sample: 2 2 → Point (2.0, 2.0) is in the rectangle\n\nFor the input 6 4, is the point in the rectangle? (in / not in)",
+          "id": "Soal: persegi panjang di tengah (0, 0), lebar 10, tinggi 5. Baca titik (x, y) terus bilang dia di dalam atau nggak.\nContoh dari guru: 2 2 → Point (2.0, 2.0) is in the rectangle\n\nKalau inputnya 6 4, titiknya di dalam persegi panjang? (in / not in)"
+        },
+        "accept": [
+          "not in",
+          "Point (6.0, 4.0) is not in the rectangle",
+          "not in the rectangle"
+        ],
+        "why": {
+          "en": "Point (6.0, 4.0) is not in the rectangle\n\nThe distance to (0, 0) along one axis is the absolute value: Math.abs(x). Inside means BOTH |x| <= 5 AND |y| <= 2.5 (use &&). Two traps: write 5.0 / 2 (2.5) – 5 / 2 in int arithmetic is 2! And read x and y as double, then printing them gives 2.0 like the sample.",
+          "id": "Point (6.0, 4.0) is not in the rectangle\n\nJarak ke (0, 0) di satu sumbu itu nilai mutlak: Math.abs(x). \"Di dalam\" artinya DUA-DUANYA |x| <= 5 DAN |y| <= 2.5 (pake &&). Dua jebakan: tulis 5.0 / 2 (2.5) – 5 / 2 pake int hasilnya 2! Terus baca x, y sebagai double, biar pas dicetak jadi 2.0 kayak contohnya."
+        },
+        "solution": "import java.util.Scanner;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner input = new Scanner(System.in);\n\n    System.out.print(\"Enter a point with two coordinates: \");\n    double x = input.nextDouble();\n    double y = input.nextDouble();\n\n    // inside if the horizontal distance <= 10 / 2 and the vertical distance <= 5 / 2\n    boolean inside = Math.abs(x) <= 10.0 / 2 && Math.abs(y) <= 5.0 / 2;\n\n    System.out.println(\"Point (\" + x + \", \" + y + \") is \"\n      + (inside ? \"in\" : \"not in\") + \" the rectangle\");\n  }\n}\n"
+      },
+      {
+        "source": "Mock IV-4",
+        "q": {
+          "en": "Task: read integers until 0. Print the largest one and how many times it appears (the 0 doesn't count).\nTeacher's sample: 3 5 2 5 5 5 0 → largest 5, count 4\n\nFor the input 3 6 5 4 2 4 5 4 5 5 0: the largest number and its count? (two numbers, like 5 4)",
+          "id": "Soal: baca bilangan bulat sampe ketemu 0. Print yang terbesar dan berapa kali dia muncul (0-nya gak diitung).\nContoh dari guru: 3 5 2 5 5 5 0 → terbesar 5, muncul 4 kali\n\nKalau inputnya 3 6 5 4 2 4 5 4 5 5 0: angka terbesar sama jumlah munculnya? (dua angka, kayak 5 4)"
+        },
+        "accept": [
+          "6 1",
+          "6, 1",
+          "largest 6, count 1"
+        ],
+        "why": {
+          "en": "largest 6, count 1\n\nThis is a sentinel loop: keep reading until 0. Start with max = the first number and count = 1 (NOT max = 0 – that breaks for all-negative input). For each next number: bigger → new max, count = 1; equal → count++. Do not count the 0 itself.",
+          "id": "largest 6, count 1\n\nIni loop sentinel: baca terus sampe ketemu 0. Mulai dari max = angka pertama dan count = 1 (BUKAN max = 0 – itu salah kalau inputnya negatif semua). Tiap angka berikutnya: lebih gede → max baru, count = 1; sama → count++. Angka 0-nya jangan ikut diitung."
+        },
+        "solution": "import java.util.Scanner;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner input = new Scanner(System.in);\n\n    System.out.print(\"Enter numbers: \");\n    int number = input.nextInt();\n    int max = number; // the first number is the largest so far\n    int count = 1;\n\n    while (number != 0) {\n      number = input.nextInt();\n      if (number == 0) break;      // 0 ends the input, it is not a value\n      if (number > max) {\n        max = number;              // new largest: start counting again\n        count = 1;\n      } else if (number == max) {\n        count++;                   // the largest appears once more\n      }\n    }\n\n    System.out.println(\"The largest number is \" + max);\n    System.out.println(\"The occurrence count of the largest number is \" + count);\n  }\n}\n"
+      }
+    ]
   }
 ]

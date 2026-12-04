@@ -451,7 +451,7 @@
   .done-btns button { min-height: 48px; font-weight: 700; }
   .done-btns .primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .own-right { margin-top: 10px; font-size: .9rem; border-style: dashed; color: var(--right); }
-  .why { margin-top: 12px; font-size: .95rem; }
+  .why { margin-top: 12px; font-size: .95rem; white-space: pre-line; }  /* multi-line explanations (Mock III/IV) */
   .why b.ok { color: var(--right); } .why b.no { color: var(--wrong); }
   .score { position: sticky; bottom: max(10px, env(safe-area-inset-bottom)); margin-top: 20px; padding: 10px 12px 10px 18px; border-radius: 14px;
            background: var(--bar-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--line); box-shadow: var(--shadow);
@@ -1091,7 +1091,8 @@ function quizCard(subject, q, src, on = {}) {
     undo = recordAnswer(subject.id, id, ok, answer);
     const reasons = bad.filter(oi => q.wrong && q.wrong[oi]).map(oi =>
       el("div", { class: "wrong-why" }, el("b", {}, String.fromCharCode(65 + oi) + ". "), codeText(tr(q.wrong[oi]))));
-    why.replaceChildren(el("b", { class: ok ? "ok" : "no" }, ok ? ui().correct : ui().wrong), ...reasons, " ", codeText(tr(q.why)));
+    why.replaceChildren(el("b", { class: ok ? "ok" : "no" }, ok ? ui().correct : ui().wrong), ...reasons, " ", codeText(tr(q.why)),
+      ...(q.solution ? [el("pre", {}, q.solution)] : []));  // a Mock IV task: its model program, only after answering
     why.hidden = false;
     card.classList.add(ok ? "is-ok" : "is-bad");
     if (on.mark) on.mark(ok);

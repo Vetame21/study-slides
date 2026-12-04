@@ -7,7 +7,7 @@ then option lines "a. ...", then "Key:ab optional explanation".
 bank/fixes.json holds the class site's corrected versions of a few questions and keys; it is applied last.
 Fields per question: source (section), q, code, options, answer (an index, or a list when ALL listed
 options must be picked), why (the bank's explanation, if any).
-The Mock Guru quizzes already in quiz.json are kept as they are; old chapter quizzes are replaced.
+The Mock Guru I/II quizzes already in quiz.json are kept as they are; Mock Guru III/IV and the chapter quizzes are rebuilt.
 Run again after a bank file changes:  python tools/java-programming/make_quiz.py
 """
 import glob, importlib.util, json, os, re, textwrap
@@ -105,9 +105,35 @@ for f in json.load(open(os.path.join(BANK, "fixes.json"), encoding="utf-8")):
         ans = ["abcdefgh".index(c) for c in f["answer"]]
         q["answer"] = ans[0] if len(ans) == 1 else ans
 
+# Mock Guru III (write the output) and IV (programs) as quizzes too, rebuilt each run from the Mock Guru slides,
+# whose accepted answers make_mock.py already checked with the JDK. IV's "plan it above / try it in the editor"
+# line only makes sense on the slide, so it is dropped; its model program opens after answering (q["solution"]).
+IS_MOCK34 = re.compile(r"^Mock Guru · (III|IV)\.")
+SLIDE_ONLY = re.compile(r"\n(Plan it with|Rencanain pake).*$")
+mock34 = {"III": {"chapter": {"en": "Mock Guru · III. Predict the output", "id": "Mock Guru · III. Tebak output"},
+                  "note": {"en": "Type the whole output. Spaces and line breaks don't count here.",
+                           "id": "Ketik seluruh outputnya. Spasi sama enter gak diitung di sini."}, "questions": []},
+          "IV": {"chapter": {"en": "Mock Guru · IV. Programming tasks", "id": "Mock Guru · IV. Bikin program"},
+                 "note": {"en": "Write each program yourself first (paper or IDE), then answer its check. The model program opens after.",
+                          "id": "Tulis programnya sendiri dulu (di kertas atau IDE), baru jawab cek-nya. Contoh programnya kebuka setelahnya."},
+                 "questions": []}}
+for s in json.load(open(os.path.join(ROOT, "java-programming", "slides.json"), encoding="utf-8")):
+    part = re.match(r"Mock Guru · (III|IV)\.", str(s.get("chapter")))
+    if not part: continue
+    qc, i = s["quick_check"], s["id"]
+    q = {"source": "Mock " + s["title"].split(" · ")[0],
+         "q": {"en": SLIDE_ONLY.sub("", s["body"]) + "\n\n" + qc["q"], "id": SLIDE_ONLY.sub("", i["body"]) + "\n\n" + i["quick_check"]["q"]},
+         "accept": qc["accept"], "why": {"en": qc["a"], "id": i["quick_check"]["a"]}}
+    if s.get("code"): q["code"] = s["code"]
+    if qc.get("solution"): q["solution"] = qc["solution"]
+    mock34[part[1]]["questions"].append(q)
+for m in mock34.values():
+    m["chapter"] = {k: f"{v} ({len(m['questions'])})" for k, v in m["chapter"].items()}
+
 old = json.load(open(QUIZ, encoding="utf-8"))
-keep = [x for x in old if not IS_CHAPTER.match(x["chapter"]["en"])]
-json.dump(keep + made, open(QUIZ, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=2)
+keep = [x for x in old if not IS_CHAPTER.match(x["chapter"]["en"]) and not IS_MOCK34.match(x["chapter"]["en"])]
+# III/IV go last: best scores are saved by quiz position (getBest), so the chapter quizzes must keep theirs.
+json.dump(keep + made + [mock34["III"], mock34["IV"]], open(QUIZ, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=2)
 print(len(keep), "kept +", len(made), "chapter quizzes,", sum(len(x["questions"]) for x in made), "questions,",
       sum(isinstance(q["answer"], list) for x in made for q in x["questions"]), "with several answers")
 print("per chapter:", [len(x["questions"]) for x in made])
