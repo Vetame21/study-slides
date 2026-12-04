@@ -1,26 +1,28 @@
-"""Puts the chapter quizzes from the Java app (java/index.html, window.DATA) into java-programming/quiz.json.
+"""Puts the teacher's chapter quizzes (tools/java-programming/bank/chapterN.txt) into java-programming/quiz.json.
 
-Each chapter gets two quizzes: "Practice" (the app's lesson questions) and "Mock" (its mock-exam pool).
-The questions are English only (the app has no Indonesian for them); in ID mode the site falls back to English.
+The bank files are the class's question bank (Liang test bank), the same questions as the 13 "Class quizzes"
+on the class site. One quiz per chapter, English only (in ID mode the site falls back to English).
+File format: questions separated by a "#" line; "Section ..." lines name the section; "N. stem",
+then option lines "a. ...", then "Key:ab optional explanation".
+bank/fixes.json holds the class site's corrected versions of a few questions and keys; it is applied last.
 Fields per question: source (section), q, code, options, answer (an index, or a list when ALL listed
-options must be picked), why (explanation), wrong ({option index: why that option is wrong}).
+options must be picked), why (the bank's explanation, if any).
 The Mock Guru quizzes already in quiz.json are kept as they are; old chapter quizzes are replaced.
-Run again after the app changes:  python tools/java-programming/make_quiz.py
+Run again after a bank file changes:  python tools/java-programming/make_quiz.py
 """
-import glob, importlib.util, json, os, re
+import glob, importlib.util, json, os, re, textwrap
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
 QUIZ = os.path.join(ROOT, "java-programming", "quiz.json")
-APP = os.path.join(ROOT, "java", "index.html")
+BANK = os.path.join(HERE, "bank")
 IS_CHAPTER = re.compile(r"^Chapter \d+ · ")
-
-
-def app_data():
-    for line in open(APP, encoding="utf-8"):
-        if line.startswith("window.DATA="):
-            return json.loads(line[len("window.DATA="):].rstrip().rstrip(";"))
-    raise SystemExit("window.DATA not found in java/index.html")
+NUM = re.compile(r"^\s*(\d+)\.\s*(.*)$")
+OPT = re.compile(r"^ ?([a-hA-H])\.\s*(.*)$")  # not indented: "    a.print();" is code
+KEY = re.compile(r"^\s*[Kk]ey:\s*([a-hA-H]+)\b\s*(.*)$")
+# a line that looks like Java code (the first stem line never counts: it is the question)
+CODE = re.compile(r"[;{}]\s*$|^\s{2,}\S|^\s*(public|private|protected|class|interface|import|int|double|String|"
+                  r"for|while|do|if|else|switch|case|System|return|//|/\*|\*|@|[A-Za-z_][\w<>\[\]]* \w+ =)\b")
 
 
 def chapter_names():  # same chapter names as the lesson slides: {number: (en, id)}
@@ -32,28 +34,80 @@ def chapter_names():  # same chapter names as the lesson slides: {number: (en, i
     return names
 
 
-def convert(q):
-    assert q["answer"] and all(0 <= a < len(q["options"]) for a in q["answer"]), q["id"]
-    out = {"source": q["section"], "q": q["q"]}
-    if q.get("code"): out["code"] = q["code"]
-    out["options"] = q["options"]
-    out["answer"] = q["answer"][0] if len(q["answer"]) == 1 else sorted(q["answer"])
-    out["why"] = q["explain"]
-    wrong = {k: v for k, v in q.get("wrong", {}).items() if int(k) not in q["answer"]}
-    if wrong: out["wrong"] = wrong
+def split_stem(lines):
+    """Stem lines -> (question text, code). Code is the run from the first to the last code-looking line."""
+    code_at = [i for i, l in enumerate(lines) if i > 0 and CODE.search(l) and not l.rstrip().endswith("?")]
+    if not code_at:
+        return " ".join(l.strip() for l in lines if l.strip()), ""
+    a, b = code_at[0], code_at[-1]
+    code = textwrap.dedent("\n".join(lines[a:b + 1]).expandtabs(4)).strip("\n")
+    q = " ".join(l.strip() for l in lines[:a] + lines[b + 1:] if l.strip())
+    return q, code
+
+
+def parse(path):
+    section, out = "", []
+    # a few questions miss their "#" line: also start a new block at a numbered line that follows a Key line
+    text = re.sub(r"(?m)^(\s*key:.*\n(?:.*\n)*?)(?=\s*\d+\.)", r"\1#\n", open(path, encoding="utf-8").read(), flags=re.I)
+    for block in re.split(r"(?m)^\s*#\s*$", text):
+        lines = block.split("\n")
+        start = next((i for i, l in enumerate(lines) if NUM.match(l)), None)
+        for l in lines[:start if start is not None else len(lines)]:
+            if l.strip().startswith("Section "): section = l.strip()
+        if start is None:
+            continue
+        stem, opts, key, why, part = [NUM.match(lines[start]).group(2)], [], None, [], "stem"
+        for l in lines[start + 1:]:
+            k, o = KEY.match(l), OPT.match(l)
+            if k:
+                key, part = k.group(1).lower(), "key"; why.append(k.group(2))
+            elif part == "key":
+                why.append(l)
+            elif o and len(opts) < 8 and o.group(1).lower() == "abcdefgh"[len(opts)]:
+                opts.append(o.group(2).rstrip()); part = "opts"
+            elif part == "opts":
+                if l.strip(): opts[-1] += "\n" + l.rstrip()  # an option that runs over several lines
+            else:
+                stem.append(l.rstrip())
+        n = NUM.match(lines[start]).group(1)
+        assert key and opts, f"{os.path.basename(path)} q{n}: no key or options"
+        ans = ["abcdefgh".index(c) for c in key]
+        assert all(a < len(opts) for a in ans), f"{os.path.basename(path)} q{n}: key {key} but {len(opts)} options"
+        q, code = split_stem(stem)
+        item = {"source": section.replace("Section ", "", 1) or "Chapter quiz", "q": q}
+        if code: item["code"] = code
+        item["options"] = opts
+        item["answer"] = ans[0] if len(ans) == 1 else sorted(ans)
+        item["why"] = re.sub(r"\s+", " ", " ".join(why)).strip()
+        out.append(item)
     return out
 
 
 names = chapter_names()
 made = []
-for c in sorted(app_data()["chapters"], key=lambda c: c["id"]):
-    en, idn = names[c["id"]]
-    for pool, label_en, label_id in (("lesson", "Practice", "Latihan"), ("mock", "Mock", "Mock")):
-        qs = [convert(q) for q in c["questions"] if (q.get("pool") == "mock") == (pool == "mock")]
-        made.append({"chapter": {"en": f"{en} · {label_en}", "id": f"{idn} · {label_id}"}, "questions": qs})
+for n in range(1, 14):
+    en, idn = names[n]
+    made.append({"chapter": {"en": en, "id": idn}, "questions": parse(os.path.join(BANK, f"chapter{n}.txt"))})
+
+# bank/fixes.json: the class site's corrected versions of some questions (typos, broken code, 4 wrong keys).
+# "text" is the stem with any code after its first blank line; "answer" is letters like "abd".
+for f in json.load(open(os.path.join(BANK, "fixes.json"), encoding="utf-8")):
+    q = made[f["c"] - 1]["questions"][f["i"] - 1]
+    if "text" in f:
+        stem, _, code = f["text"].partition("\n\n")
+        q["q"] = stem
+        if code: q["code"] = code
+        else: q.pop("code", None)
+    if "options" in f:
+        assert len(f["options"]) == len(q["options"]), f
+        q["options"] = f["options"]
+    if "answer" in f:
+        ans = ["abcdefgh".index(c) for c in f["answer"]]
+        q["answer"] = ans[0] if len(ans) == 1 else ans
 
 old = json.load(open(QUIZ, encoding="utf-8"))
 keep = [x for x in old if not IS_CHAPTER.match(x["chapter"]["en"])]
 json.dump(keep + made, open(QUIZ, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=2)
 print(len(keep), "kept +", len(made), "chapter quizzes,", sum(len(x["questions"]) for x in made), "questions,",
       sum(isinstance(q["answer"], list) for x in made for q in x["questions"]), "with several answers")
+print("per chapter:", [len(x["questions"]) for x in made])
