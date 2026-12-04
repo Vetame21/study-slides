@@ -170,6 +170,20 @@
   .card > .tag { margin-top: 8px; }
   h2 { margin: 10px 0 12px; font-size: 1.5rem; line-height: 1.25; font-weight: 800; letter-spacing: -0.015em; }
   .body { white-space: pre-line; }
+  /* A tutor-style lesson (Java chapters): headings, lists, notes, tables and code inside the text */
+  .lesson { line-height: 1.6; }
+  .lesson p { margin: 12px 0 0; }
+  .lesson h3 { margin: 20px 0 4px; font-size: 1.1rem; font-weight: 800; }
+  .lesson ul, .lesson ol { margin: 10px 0 0; padding-left: 1.4em; }
+  .lesson li { margin: 3px 0; }
+  .lesson hr { border: 0; border-top: 1px dashed var(--line); margin: 18px 0; }
+  .lesson pre { margin-top: 10px; }
+  .lesson code.ic { font: .9em ui-monospace, Menlo, Consolas, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 5px; }
+  .lesson-note { margin-top: 12px; padding: 10px 14px; border-left: 3px solid var(--warn); border-radius: 8px; background: var(--warn-bg); }
+  .lesson-table { overflow-x: auto; margin-top: 12px; }
+  .lesson table { border-collapse: collapse; font-size: .95rem; }
+  .lesson th, .lesson td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+  .lesson th { background: var(--surface-2); }
   .qc .answer { white-space: pre-line; }  /* keep line breaks in answers (e.g. multi-line program output) */
   pre { background: var(--code-bg); padding: 14px; border-radius: 10px; border: 1px solid var(--line); overflow-x: auto;
         font: 14px/1.45 ui-monospace, Menlo, Consolas, monospace; margin: 14px 0 0; }
@@ -1268,16 +1282,16 @@ function renderSlide(subject, slides, i) {
     s.word ? wordBoxes(s.word) : null,
     s.concept ? conceptBox(s.concept, (t.concept || s.concept).text) : null,
     s.concept ? el("div", { class: "label q-label" }, ui().question) : null,
-    el("div", { class: "body" }, t.body),
+    t.lesson ? lessonText(t.lesson) : el("div", { class: "body" }, t.body),
     s.zh ? zhLines(s.zh) : null,
     s.formula ? formulaBox(s.formula) : null,
-    s.code ? el("pre", {}, s.code) : null,
+    s.code && !t.lesson ? el("pre", {}, s.code) : null,  // a lesson has its code inside
     s.trace ? traceBox(s.trace) : null,
     s.images ? el("div", { class: "figs" }, ...s.images.map(im => figure(subject.id + "/" + im.src, tr(im.caption)))) : null,
     s.demo && window.DEMOS && DEMOS[s.demo] ? demoBox(s.demo) : null,
     (cache[subject.id + "/code"] || []).some(p => p.ref === refOf(s))
       ? el("a", { class: "btn-link", href: "#/" + subject.id + "/code/" + refOf(s) }, ui().openEditor) : null,
-    t.explain ? el("div", { class: "box" }, el("div", { class: "label" }, ui().explain), t.explain) : null,
+    t.explain && !t.lesson ? el("div", { class: "box" }, el("div", { class: "label" }, ui().explain), t.explain) : null,  // a lesson has its trap inside
     s.wrong_right ? el("div", {},
       el("div", { class: "wr" },
         el("div", { class: "wrong" }, el("div", { class: "label" }, ui().wrongLbl), el("pre", {}, s.wrong_right.wrong)),
@@ -1390,6 +1404,50 @@ function codeText(text) {
     else if (t) node.append(t);
   }
   return node;
+}
+// A slide's "lesson": the Java chapters written like the tutor chat. A small Markdown subset:
+// ## heading, - / 1. lists, > note, | tables |, ---, ```code```, and `code` / **bold** inside a line.
+function lessonInline(text) {
+  const node = el("span", {});
+  for (const t of String(text).split(/(\*\*(?:`[^`]*`|[^*`])+\*\*|`[^`]*`)/)) {  // code spans first, so a ** inside `…` is not bold
+    if (t.length > 4 && t.startsWith("**") && t.endsWith("**")) node.append(el("b", {}, codeText(t.slice(2, -2))));
+    else if (t) node.append(codeText(t));
+  }
+  return node;
+}
+function lessonText(md) {
+  const out = el("div", { class: "lesson" }), lines = md.split("\n");
+  for (let i = 0; i < lines.length;) {
+    const l = lines[i];
+    if (l.startsWith("```")) {
+      const code = [];
+      for (i++; i < lines.length && !lines[i].startsWith("```"); i++) code.push(lines[i]);
+      out.append(el("pre", {}, code.join("\n"))); i++;
+    } else if (/^#{2,4} /.test(l)) { out.append(el("h3", {}, lessonInline(l.replace(/^#+ /, "")))); i++; }
+    else if (/^---+$/.test(l.trim())) { out.append(el("hr")); i++; }
+    else if (l.startsWith("|")) {
+      const rows = [];
+      for (; i < lines.length && lines[i].startsWith("|"); i++)
+        if (!/^\|[\s:|-]+\|$/.test(lines[i].trim())) rows.push(lines[i].trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map(c => c.trim().replace(/\\\|/g, "|")));  // \| = a | inside a cell
+      out.append(el("div", { class: "lesson-table" }, el("table", {}, ...rows.map((r, k) =>
+        el("tr", {}, ...r.map(c => el(k ? "td" : "th", {}, lessonInline(c))))))));
+    } else if (/^(- |• |\d+\. )/.test(l)) {
+      const ordered = /^\d+\. /.test(l), list = el(ordered ? "ol" : "ul");
+      for (; i < lines.length && /^(- |• |\d+\. )/.test(lines[i]); i++) list.append(el("li", {}, lessonInline(lines[i].replace(/^(- |• |\d+\. )/, ""))));
+      out.append(list);
+    } else if (l.startsWith(">")) {
+      const note = el("div", { class: "lesson-note" });
+      for (; i < lines.length && lines[i].startsWith(">"); i++) note.append(el("div", {}, lessonInline(lines[i].replace(/^> ?/, ""))));
+      out.append(note);
+    } else if (!l.trim()) i++;
+    else {
+      const p = el("p");
+      for (; i < lines.length && lines[i].trim() && !/^(```|#{2,4} |---+$|\||- |• |\d+\. |>)/.test(lines[i]); i++)
+        p.append(...(p.childNodes.length ? [el("br")] : []), lessonInline(lines[i]));
+      out.append(p);
+    }
+  }
+  return out;
 }
 const optLabel = (o, oi) => el("span", { class: "ot" }, String.fromCharCode(65 + oi) + ". ", codeText(tr(o)));
 

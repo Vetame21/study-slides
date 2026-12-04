@@ -29,6 +29,14 @@ for f in sorted(glob.glob(os.path.join(HERE, "chapters", "ch*.py"))):
     m = load(f)
     ch_en, ch_id = m.CHAPTER
     assert IS_LESSON.match(ch_en), ch_en
+    # lessons/chNN.py: the slide's full lesson, written like the tutor chat (Markdown subset, see lessonText in
+    # index.html), keyed by the slide's English title: ID = Indonesian, EN = English. The site shows it in place
+    # of body + code; a slide without one keeps its short body.
+    lp = os.path.join(HERE, "lessons", os.path.basename(f))
+    les = load(lp) if os.path.exists(lp) else None
+    les_en, les_id = getattr(les, "EN", {}), getattr(les, "ID", {})
+    unknown = (set(les_en) | set(les_id)) - {s["title"][0] for s in m.SLIDES}
+    assert not unknown, f"{lp}: no slide with the title {sorted(unknown)}"
     for k, s in enumerate(m.SLIDES, 1):
         where = f"{os.path.basename(f)} slide {k} ({s['title'][0]})"
         for t in s.get("tests", []): check(t, where)
@@ -36,7 +44,9 @@ for f in sorted(glob.glob(os.path.join(HERE, "chapters", "ch*.py"))):
         if s.get("practice"): slide["practice"] = s["practice"]
         slide["body"] = s["body"][0]
         if s.get("code"): slide["code"] = s["code"]
+        if s["title"][0] in les_en: slide["lesson"] = les_en[s["title"][0]].strip()
         idf = {"chapter": ch_id, "title": s["title"][1], "body": s["body"][1]}
+        if s["title"][0] in les_id: idf["lesson"] = les_id[s["title"][0]].strip()
         if s.get("explain"):
             slide["explain"], idf["explain"] = s["explain"]
         if s.get("wr"):
