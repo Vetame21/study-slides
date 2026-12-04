@@ -1,0 +1,3137 @@
+[
+ {
+  "chapter": 10,
+  "title": "Thinking in Objects",
+  "sub": "Dari class yang sekadar jalan, ke class yang enak dipake ulang",
+  "slides": [
+   {
+    "title": "Thinking in Objects",
+    "kind": "section",
+    "sub": "Bab 9 ngajarin **cara** bikin class. Bab ini soal **class apa** yang perlu dibikin, plus class-class yang udah disiapin Java.",
+    "blocks": []
+   },
+   {
+    "title": "Masalah pembuka",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Lu mau ngitung cicilan pinjaman. Dua-duanya jalan. Kalau temen lu mau make, mana yang lu kasih?"
+     },
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Method doang",
+        "kind": "bad",
+        "code": "double bayar = monthlyPayment(1000, 2.5, 5);\ndouble total = totalPayment(1000, 2.5, 5);\n// angka yang sama dioper terus-terusan.\n// 1000 itu jumlah pinjaman atau bunganya?"
+       },
+       {
+        "label": "Satu object",
+        "kind": "good",
+        "code": "Loan loan = new Loan(2.5, 5, 1000);\ndouble bayar = loan.getMonthlyPayment();\ndouble total = loan.getTotalPayment();\n// datanya dibawa object-nya sendiri"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "Yang kanan menang. Datanya **dibungkus sekali** waktu `new`, abis itu tinggal tanya ke object-nya. Gak ada lagi angka yang ketuker urutannya."
+     }
+    ]
+   },
+   {
+    "title": "Target bab ini",
+    "blocks": [
+     {
+      "t": "goals",
+      "items": [
+       "Jelasin **abstraksi** dan **enkapsulasi** pakai contoh `Loan`",
+       "Bedain gaya **prosedural** sama **OOP**",
+       "Nyebut hubungan class: **association, aggregation, composition**",
+       "Bikin dan nge-trace class **stack**",
+       "Make **wrapper class**, autoboxing, `BigInteger`, `BigDecimal`",
+       "Nguasain jebakan **String**: immutable, `==`, `+`, `split`, regex",
+       "Make **StringBuilder**, termasuk `length` vs `capacity`"
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "Bab ini **paling banyak jebakan output** di ujian, terutama bagian String. Jadi pelan-pelan aja."
+     }
+    ]
+   },
+   {
+    "title": "Abstraksi class",
+    "kind": "section",
+    "sub": "Tau **apa** yang dilakuin class. **Gimana** caranya? Itu urusan dalemnya.",
+    "blocks": []
+   },
+   {
+    "title": "Dua sisi sebuah class",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Pembuat class",
+        "text": "Nulis isinya, terus ngejelasin method `public`-nya ngapain aja."
+       },
+       {
+        "title": "Pemakai class",
+        "text": "Baca penjelasannya, terus pake. Gak perlu tau isinya."
+       },
+       {
+        "title": "Kontrak",
+        "text": "Field, constructor, sama method `public` beserta janjinya. Ini yang dipegang pemakai."
+       },
+       {
+        "title": "Enkapsulasi",
+        "text": "Isi dalemnya (field `private`, rumus) **disembunyiin** di balik kontrak itu."
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "Kayak **HP**: lu tau tombol volume buat apa, tapi gak perlu ngerti chip di dalemnya. Pabriknya bisa ganti chip, dan cara lu make HP tetep sama."
+     }
+    ]
+   },
+   {
+    "title": "Desain dulu, baru nulis",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Sebelum nulis kode, tulis dulu **kontraknya**: class ini ditanya apa aja?\n\n| Method `Loan` | Janjinya |\n|---|---|\n| `Loan(rate, years, amount)` | bikin pinjaman |\n| `getMonthlyPayment()` | cicilan per bulan |\n| `getTotalPayment()` | total yang dibayar |\n| `getLoanAmount()` / `setLoanAmount(x)` | baca / ganti jumlah pinjaman |"
+     },
+     {
+      "t": "code",
+      "code": "class Loan {\n  private double annualInterestRate;   // disembunyiin\n  private int numberOfYears;           // disembunyiin\n  private double loanAmount;           // disembunyiin\n\n  public Loan(double rate, int years, double amount) {\n    annualInterestRate = rate; numberOfYears = years; loanAmount = amount;\n  }\n  public double getMonthlyPayment() {\n    double r = annualInterestRate / 1200;   // 2.5 % per tahun -> per bulan\n    return loanAmount * r / (1 - 1 / Math.pow(1 + r, numberOfYears * 12));\n  }\n  public double getTotalPayment() { return getMonthlyPayment() * numberOfYears * 12; }\n}"
+     },
+     {
+      "t": "tutor",
+      "md": "Pemakai cuma liat baris-baris `public`. Kalau suatu hari rumusnya diganti, program yang manggil `getMonthlyPayment()` **gak perlu diubah sama sekali**."
+     }
+    ]
+   },
+   {
+    "title": "Contoh: make class Loan",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "Loan loan = new Loan(2.5, 5, 1000);\nSystem.out.printf(\"Per bulan: %.2f%n\", loan.getMonthlyPayment());\nSystem.out.printf(\"Total:     %.2f%n\", loan.getTotalPayment());",
+      "out": "Per bulan: 17.75\nTotal:     1064.84"
+     },
+     {
+      "t": "trap",
+      "md": "Soal yang bilang \"pemakai gak tergantung sama **implementasi**-nya\" atau \"**nyembunyiin detail**\" → jawabannya **abstraksi / enkapsulasi**."
+     }
+    ]
+   },
+   {
+    "title": "Prosedural vs berorientasi object",
+    "kind": "section",
+    "sub": "Bedanya ada di **siapa yang bawa datanya**.",
+    "blocks": []
+   },
+   {
+    "title": "Apa yang berubah?",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Prosedural",
+        "kind": "bad",
+        "code": "// data sama method kepisah\ndouble bmi = getBMI(70, 1.75);\nString status = getStatus(bmi);"
+       },
+       {
+        "label": "OOP",
+        "kind": "good",
+        "code": "// object bawa datanya sendiri\nBMI b = new BMI(\"Andi\", 70, 1.75);\nb.getBMI();\nb.getStatus();"
+       }
+      ]
+     },
+     {
+      "t": "md",
+      "md": "| | Prosedural | OOP |\n|---|---|---|\n| Data | kepisah dari method | **tinggal bareng** method-nya di object |\n| Manggilnya | data dioper lewat argumen | object-nya udah pegang datanya |\n| Dipake ulang | copas fungsi + variabel | tinggal `new` class-nya |"
+     },
+     {
+      "t": "tutor",
+      "md": "Kayak **dompet**: daripada uang sama KTP dipegang kepisah terus dioper-oper, semuanya masuk satu dompet. Ke mana pun dompetnya pergi, isinya ikut."
+     }
+    ]
+   },
+   {
+    "title": "Hubungan antar class",
+    "kind": "section",
+    "sub": "Tanya dulu: A **ngapain** B? A **punya** B? Atau A **adalah** B?",
+    "blocks": []
+   },
+   {
+    "title": "Empat jenis hubungan",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Hubungan | Kalimatnya | Contoh | Di kode |\n|---|---|---|---|\n| **association** | A **ngapain** B | mahasiswa **ngambil** matkul | method / field |\n| **aggregation** | A **punya** B, B bisa hidup sendiri | klub **punya** anggota | field |\n| **composition** | A **punya** B, B **ikut mati** tanpa A | rumah **punya** kamar | field |\n| **inheritance** | A **adalah** B | mahasiswa **adalah** orang | `extends` (Bab 11) |"
+     },
+     {
+      "t": "md",
+      "md": "Di diagram UML, aggregation digambar pakai **berlian kosong ◇** dan composition pakai **berlian penuh ◆**. Berliannya nempel di sisi class **pemilik**."
+     },
+     {
+      "t": "tutor",
+      "md": "Cara bedain aggregation vs composition: \"Kalau pemiliknya dihapus, bagiannya masih masuk akal gak?\"\n- Anggota tanpa klub → masih orang → **aggregation**\n- Kamar tanpa rumah → gak ada → **composition**"
+     }
+    ]
+   },
+   {
+    "title": "\"Punya\" di kode = sebuah field",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "class Name    { String first, last; }\nclass Address { String street, city; }\n\nclass Student {\n  private Name name;          // Student punya Name     (composition)\n  private Address address;    // Student punya Address  (aggregation)\n}"
+     },
+     {
+      "t": "md",
+      "md": "Di Java, **aggregation dan composition ditulis sama persis**: dua-duanya field. Bedanya cuma di **arti**-nya: bagiannya boleh dipake object lain atau gak."
+     },
+     {
+      "t": "trap",
+      "md": "Soal \"hubungan **has-a** diwujudkan pakai apa?\" → **data field**. Bukan `extends`, itu buat **is-a**."
+     }
+    ]
+   },
+   {
+    "title": "Class yang punya tipe dirinya sendiri",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "class Person {\n  private String name;\n  private Person supervisor;   // atasannya juga Person\n  private Person[] team;       // lebih dari satu? pakai array\n}"
+     },
+     {
+      "t": "md",
+      "md": "Boleh banget: field **bertipe class-nya sendiri**. Isinya cuma **referensi** ke object lain, jadi gak bikin object di dalem object tanpa ujung."
+     },
+     {
+      "t": "tutor",
+      "md": "Ini dasar **linked list** nanti: tiap `Node` nyimpen `Node next`."
+     }
+    ]
+   },
+   {
+    "title": "Ngedesain class: Stack",
+    "kind": "section",
+    "sub": "Satu contoh lengkap, dari kontrak sampai isi dalemnya.",
+    "blocks": []
+   },
+   {
+    "title": "Contoh: stack",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Stack** itu tumpukan piring: yang **masuk terakhir keluar duluan** (LIFO, *last in first out*).\n\n| Method | Kerjanya |\n|---|---|\n| `push(x)` | taruh `x` di paling atas |\n| `pop()` | **ambil** yang paling atas, terus balikin nilainya |\n| `peek()` | **liat** yang paling atas, **gak** diambil |\n| `empty()` | kosong gak? |\n| `getSize()` | ada berapa |"
+     },
+     {
+      "t": "tutor",
+      "md": "Kontrak dulu. Pemakai cuma butuh tabel ini, gak peduli dalemnya array atau yang lain."
+     }
+    ]
+   },
+   {
+    "title": "Isi dalem stack",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "class StackOfIntegers {\n  private int[] elements;\n  private int size;\n\n  public StackOfIntegers() { this(16); }\n  public StackOfIntegers(int capacity) { elements = new int[capacity]; }\n\n  public void push(int value) {\n    if (size >= elements.length) {               // penuh? bikin array 2x lebih gede\n      int[] temp = new int[elements.length * 2];\n      System.arraycopy(elements, 0, temp, 0, elements.length);\n      elements = temp;\n    }\n    elements[size++] = value;\n  }\n  public int pop()  { return elements[--size]; }\n  public int peek() { return elements[size - 1]; }\n  public boolean empty() { return size == 0; }\n  public int getSize() { return size; }\n}"
+     },
+     {
+      "t": "trace",
+      "trace": {
+       "code": "StackOfIntegers s = new StackOfIntegers();\ns.push(10);\ns.push(20);\ns.push(30);\nSystem.out.println(s.pop());\nSystem.out.println(s.peek());\nSystem.out.println(s.getSize());",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "s",
+           "[ ]  size 0"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "Stack kosong: array-nya udah ada, `size` masih 0.",
+          "id": "Stack kosong: array-nya udah ada, `size` masih 0."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "s",
+           "[10]  size 1"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`push` naruh 10 di `elements[0]`, terus `size++`.",
+          "id": "`push` naruh 10 di `elements[0]`, terus `size++`."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "s",
+           "[10, 20]  size 2"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "20 ditaruh di atas 10.",
+          "id": "20 ditaruh di atas 10."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "s",
+           "[10, 20, 30]  size 3"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "Sekarang 30 yang paling atas.",
+          "id": "Sekarang 30 yang paling atas."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "s",
+           "[10, 20]  size 2"
+          ]
+         ],
+         "out": "30\n",
+         "note": {
+          "en": "`pop`: `--size` dulu, terus balikin `elements[2]` = 30. Masuk terakhir, keluar duluan.",
+          "id": "`pop`: `--size` dulu, terus balikin `elements[2]` = 30. Masuk terakhir, keluar duluan."
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "s",
+           "[10, 20]  size 2"
+          ]
+         ],
+         "out": "30\n20\n",
+         "note": {
+          "en": "`peek` nunjukin yang paling atas (20) tapi **gak** ngambil.",
+          "id": "`peek` nunjukin yang paling atas (20) tapi **gak** ngambil."
+         }
+        },
+        {
+         "line": 7,
+         "vars": [
+          [
+           "s",
+           "[10, 20]  size 2"
+          ]
+         ],
+         "out": "30\n20\n2\n",
+         "note": {
+          "en": "Sisa dua, soalnya `peek` gak ngambil apa-apa.",
+          "id": "Sisa dua, soalnya `peek` gak ngambil apa-apa."
+         }
+        }
+       ]
+      }
+     },
+     {
+      "t": "trap",
+      "md": "`pop()` di dalem `println` tetep **ngambil** elemennya. Jadi `System.out.println(s.pop() + \" \" + s.pop());` nge-pop **dua kali**, dari kiri ke kanan."
+     },
+     {
+      "t": "quiz",
+      "q": "Ini nge-print apa?",
+      "options": [
+       "`3 2`",
+       "`4 2`",
+       "`4 3`",
+       "`2 1`"
+      ],
+      "answer": 1,
+      "why": "Gambar tumpukannya: push 1, 2, 3 → `[1, 2, 3]`. `pop()` → `[1, 2]`. `push(4)` → `[1, 2, 4]`.\n`pop()` pertama ngasih **4**, yang kedua ngasih **2**. Jadi `4 2`.",
+      "code": "StackOfIntegers s = new StackOfIntegers();\ns.push(1); s.push(2); s.push(3);\ns.pop();\ns.push(4);\nSystem.out.println(s.pop() + \" \" + s.pop());"
+     }
+    ]
+   },
+   {
+    "title": "Wrapper class",
+    "kind": "section",
+    "sub": "Primitive yang dibungkus jadi object.",
+    "blocks": []
+   },
+   {
+    "title": "Kenapa butuh wrapper?",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "`int`, `double`, `char`… itu **bukan object**. Padahal banyak tempat yang **cuma nerima object**, misalnya `ArrayList` (Bab 11). Solusinya, bungkus pakai **wrapper class**:\n\n| Primitive | Wrapper |\n|---|---|\n| `byte` `short` `long` `float` `double` `boolean` | `Byte` `Short` `Long` `Float` `Double` `Boolean` |\n| `int` | **`Integer`** ← bukan `Int` |\n| `char` | **`Character`** ← bukan `Char` |"
+     },
+     {
+      "t": "trap",
+      "md": "Yang namanya beda cuma dua: **`Integer`** dan **`Character`**. Sisanya tinggal huruf depannya dibesarin."
+     }
+    ]
+   },
+   {
+    "title": "Integer dan Double",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "Integer a = Integer.valueOf(42);           // bungkus\nint x = a.intValue();                      // buka lagi\nint y = Integer.parseInt(\"123\");           // String -> int\ndouble d = Double.parseDouble(\"3.5\");      // String -> double\nSystem.out.println(x + y);\nSystem.out.println(d * 2);\nSystem.out.println(Integer.MAX_VALUE);\nSystem.out.println(a.compareTo(50));       // 42 < 50 -> negatif",
+      "out": "165\n7.0\n2147483647\n-1"
+     },
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "`valueOf(...)`",
+        "text": "bikin object wrapper"
+       },
+       {
+        "title": "`xxxValue()`",
+        "text": "`intValue()`, `doubleValue()`… buka jadi primitive"
+       },
+       {
+        "title": "`parseXxx(s)`",
+        "text": "String → primitive"
+       },
+       {
+        "title": "`compareTo`",
+        "text": "negatif / 0 / positif"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "parseInt pakai basis",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "`Integer.parseInt(s, basis)` baca string dalam **basis** tertentu, terus hasilnya angka biasa (desimal)."
+     },
+     {
+      "t": "code",
+      "code": "System.out.println(Integer.parseInt(\"11\", 2));     // biner\nSystem.out.println(Integer.parseInt(\"12\", 8));     // oktal\nSystem.out.println(Integer.parseInt(\"1A\", 16));    // heksa\nSystem.out.println(Integer.toBinaryString(10));    // kebalikannya\nSystem.out.println(Integer.toHexString(255));",
+      "out": "3\n10\n26\n1010\nff"
+     },
+     {
+      "t": "tutor",
+      "md": "Cara ngitungnya: `\"12\"` basis 8 = 1×8 + 2 = **10**. `\"1A\"` basis 16 = 1×16 + 10 = **26**.\nKalau string-nya gak valid buat basis itu (misal `parseInt(\"12\", 2)`), Java ngelempar **`NumberFormatException`**."
+     }
+    ]
+   },
+   {
+    "title": "Boxing dan unboxing",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Java ngebungkus dan ngebuka **otomatis**:\n- **autoboxing**: `int` → `Integer`, waktu butuh object\n- **unboxing**: `Integer` → `int`, waktu butuh angka"
+     },
+     {
+      "t": "trace",
+      "trace": {
+       "code": "Integer a = 5;\nint b = a + 3;\nInteger[] arr = {1, 2, 3};\nSystem.out.println(arr[0] + arr[1] + arr[2]);",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "a",
+           "Integer(5)"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "Autoboxing: 5 dibungkus jadi object `Integer`.",
+          "id": "Autoboxing: 5 dibungkus jadi object `Integer`."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "a",
+           "Integer(5)"
+          ],
+          [
+           "b",
+           "8"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "Unboxing: `a` dibuka jadi 5, terus ditambah 3.",
+          "id": "Unboxing: `a` dibuka jadi 5, terus ditambah 3."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "a",
+           "Integer(5)"
+          ],
+          [
+           "b",
+           "8"
+          ],
+          [
+           "arr",
+           "{1, 2, 3} (Integer)"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "Tiap angka di-autobox jadi `Integer`.",
+          "id": "Tiap angka di-autobox jadi `Integer`."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "a",
+           "Integer(5)"
+          ],
+          [
+           "b",
+           "8"
+          ],
+          [
+           "arr",
+           "{1, 2, 3} (Integer)"
+          ]
+         ],
+         "out": "6\n",
+         "note": {
+          "en": "Di-unbox lagi biar bisa dijumlah: 1 + 2 + 3 = 6.",
+          "id": "Di-unbox lagi biar bisa dijumlah: 1 + 2 + 3 = 6."
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "title": "Jebakan == di wrapper",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "Integer a = 127, b = 127;\nInteger c = 128, d = 128;\nSystem.out.println(a == b);\nSystem.out.println(c == d);\nSystem.out.println(c.equals(d));",
+      "out": "true\nfalse\ntrue"
+     },
+     {
+      "t": "trap",
+      "md": "`==` di object ngebandingin **alamat**, bukan nilai. Java nyimpen cache `Integer` dari **-128 sampai 127**, jadi di rentang itu kebetulan object-nya sama → `true`. Mulai 128, object-nya beda → `false`.\n**Aturan aman: bandingin isi wrapper pakai `equals`.**"
+     }
+    ]
+   },
+   {
+    "title": "BigInteger dan BigDecimal",
+    "kind": "section",
+    "sub": "Angka yang terlalu gede, atau desimal yang harus pas.",
+    "blocks": []
+   },
+   {
+    "title": "BigInteger: segede apa pun",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "`long` mentok di sekitar 9,2 × 10¹⁸. Lewat dari itu, pakai **`BigInteger`** (`java.math`). Gak ada batasnya."
+     },
+     {
+      "t": "code",
+      "code": "BigInteger f = BigInteger.ONE;\nfor (int i = 1; i <= 30; i++)\n  f = f.multiply(BigInteger.valueOf(i));   // gak bisa pakai *\nSystem.out.println(\"30! = \" + f);\nSystem.out.println(new BigInteger(\"99999999999999999999\").add(BigInteger.ONE));",
+      "out": "30! = 265252859812191058636308480000000\n100000000000000000000"
+     },
+     {
+      "t": "tutor",
+      "md": "Operator `+ - * /` **gak bisa** dipake. Pakainya method: `add`, `subtract`, `multiply`, `divide`, `remainder`, `compareTo`."
+     }
+    ]
+   },
+   {
+    "title": "BigDecimal: desimal yang pas",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "double",
+        "kind": "bad",
+        "code": "System.out.println(1.0 - 0.9);",
+        "out": "0.09999999999999998"
+       },
+       {
+        "label": "BigDecimal",
+        "kind": "good",
+        "code": "BigDecimal a = new BigDecimal(\"1.0\");\nBigDecimal b = new BigDecimal(\"0.9\");\nSystem.out.println(a.subtract(b));",
+        "out": "0.1"
+       }
+      ]
+     },
+     {
+      "t": "code",
+      "code": "BigDecimal satu = new BigDecimal(\"1\"), tiga = new BigDecimal(\"3\");\nSystem.out.println(satu.divide(tiga, 20, RoundingMode.HALF_UP));\nSystem.out.println(satu.divide(tiga));   // gak ada ujungnya!",
+      "out": "0.33333333333333333333\nException in thread \"main\" java.lang.ArithmeticException: Non-terminating decimal expansion..."
+     },
+     {
+      "t": "trap",
+      "md": "`divide` yang hasilnya desimal **tak berujung** (1/3) tanpa ngasih skala → **`ArithmeticException`**. Kasih jumlah digit + cara pembulatan.\nBikin `BigDecimal` dari **String** (`\"0.9\"`), jangan dari `double` (`0.9`), soalnya `double`-nya sendiri udah gak pas."
+     }
+    ]
+   },
+   {
+    "title": "Awas: dua-duanya immutable",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Hasilnya kebuang",
+        "kind": "bad",
+        "code": "BigInteger x = new BigInteger(\"3\");\nx.add(new BigInteger(\"4\"));\nSystem.out.println(x);",
+        "out": "3"
+       },
+       {
+        "label": "Disimpen lagi",
+        "kind": "good",
+        "code": "BigInteger x = new BigInteger(\"3\");\nx = x.add(new BigInteger(\"4\"));\nSystem.out.println(x);",
+        "out": "7"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "**Immutable** = object-nya gak pernah berubah. `add` gak ngubah `x`, tapi **bikin object baru**. Kalau gak lu tampung, hasilnya ilang. Ini sama kayak `String`, `Integer`, `Double`."
+     }
+    ]
+   },
+   {
+    "title": "Class String",
+    "kind": "section",
+    "sub": "Bagian yang paling sering keluar jadi soal output.",
+    "blocks": []
+   },
+   {
+    "title": "String itu immutable",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "String s = \"Java\";\nString t = s;\ns = s + \"!\";\ns.toUpperCase();\nSystem.out.println(s + \" \" + t);",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "s",
+           "→ \"Java\""
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`s` nunjuk ke object `\"Java\"`.",
+          "id": "`s` nunjuk ke object `\"Java\"`."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "s",
+           "→ \"Java\""
+          ],
+          [
+           "t",
+           "→ \"Java\" (object yang sama)"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`t` nunjuk ke object **yang sama**.",
+          "id": "`t` nunjuk ke object **yang sama**."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "s",
+           "→ \"Java!\" (object baru)"
+          ],
+          [
+           "t",
+           "→ \"Java\""
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`+` bikin object **baru**. `\"Java\"` yang lama gak berubah, `t` masih nunjuk ke situ.",
+          "id": "`+` bikin object **baru**. `\"Java\"` yang lama gak berubah, `t` masih nunjuk ke situ."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "s",
+           "→ \"Java!\""
+          ],
+          [
+           "t",
+           "→ \"Java\""
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`toUpperCase()` juga bikin object baru… tapi gak ditampung, jadi kebuang.",
+          "id": "`toUpperCase()` juga bikin object baru… tapi gak ditampung, jadi kebuang."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "s",
+           "→ \"Java!\""
+          ],
+          [
+           "t",
+           "→ \"Java\""
+          ]
+         ],
+         "out": "Java! Java\n",
+         "note": {
+          "en": "Jadi tetep huruf kecil.",
+          "id": "Jadi tetep huruf kecil."
+         }
+        }
+       ]
+      }
+     },
+     {
+      "t": "trap",
+      "md": "Method String (`toUpperCase`, `replace`, `trim`, `concat`…) **gak pernah ngubah** string aslinya. Harus `s = s.toUpperCase();`."
+     }
+    ]
+   },
+   {
+    "title": "String pool dan ==",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "String s1 = \"Welcome\";                // literal -> masuk pool\nString s2 = \"Welcome\";                // ketemu di pool, dipake ulang\nString s3 = new String(\"Welcome\");    // new -> selalu object baru\nSystem.out.println(s1 == s2);\nSystem.out.println(s1 == s3);\nSystem.out.println(s1.equals(s3));\nSystem.out.println(s1 == s3.intern());",
+      "out": "true\nfalse\ntrue\ntrue"
+     },
+     {
+      "t": "md",
+      "md": "| Cara bikin | Masuk pool? | `==` sama literal lain |\n|---|---|---|\n| `\"Welcome\"` (literal) | **iya**, dipake bareng (*interned*) | `true` |\n| `new String(\"Welcome\")` | **gak**, object baru | `false` |\n| `s.intern()` | balikin versi pool-nya | `true` |"
+     },
+     {
+      "t": "tutor",
+      "md": "`==` = **alamatnya sama?** `equals` = **isinya sama?** Buat ngecek isi String, selalu pakai `equals`."
+     }
+    ]
+   },
+   {
+    "title": "+ jalan dari kiri ke kanan",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "System.out.println(\"Java\" + 1 + 2);\nSystem.out.println(1 + 2 + \"Java\");\nSystem.out.println(\"Java\" + (1 + 2));\nSystem.out.println('a' + 'b');\nSystem.out.println(\"\" + 'a' + 'b');",
+      "out": "Java12\n3Java\nJava3\n195\nab"
+     },
+     {
+      "t": "trap",
+      "md": "Begitu ketemu String, **semua `+` setelahnya jadi sambung teks**. Sebelum ketemu String, `+` masih ngitung angka.\n`char + char` itu **angka** (97 + 98 = 195), bukan teks. Biar jadi teks, mulai dari `\"\"`."
+     },
+     {
+      "t": "quiz",
+      "q": "`\"Come\" + 7 + (5 + 6)` hasilnya?",
+      "options": [
+       "`Come711`",
+       "`Come18`",
+       "`Come756`",
+       "`Come7 11`"
+      ],
+      "answer": 0,
+      "why": "Kurung dulu: `5 + 6` = 11. Terus dari kiri: `\"Come\" + 7` = `\"Come7\"`, lalu `+ 11` = **`Come711`**.",
+      "code": "System.out.println(\"Come\" + 7 + (5 + 6));"
+     }
+    ]
+   },
+   {
+    "title": "Method String yang sering keluar",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "String s = \"Study in SCUT\";\nSystem.out.println(s.length());\nSystem.out.println(s.charAt(6));\nSystem.out.println(s.substring(1, 3));\nSystem.out.println(s.substring(9));\nSystem.out.println(s.indexOf(\"in\"));\nSystem.out.println(s.indexOf('z'));\nSystem.out.println(s.toLowerCase());",
+      "out": "13\ni\ntu\nSCUT\n6\n-1\nstudy in scut"
+     },
+     {
+      "t": "trap",
+      "md": "- Index mulai dari **0**. `charAt(6)` = huruf ke-7.\n- `substring(a, b)` ngambil dari `a` sampai **sebelum** `b` → panjangnya `b - a`. `substring(1, 3)` = 2 huruf: `\"tu\"`.\n- `indexOf` yang gak ketemu → **-1**, bukan error."
+     }
+    ]
+   },
+   {
+    "title": "Ngeganti dan motong",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "System.out.println(\"Java\".replace('a', 'o'));\nSystem.out.println(\"a1b22c\".replaceAll(\"\\\\d\", \"#\"));\nSystem.out.println(\"a1b22c\".replaceAll(\"\\\\d+\", \"#\"));\nSystem.out.println(\"a1b22c\".replaceFirst(\"\\\\d\", \"#\"));\nString[] t = \"x-y--z--\".split(\"-\");\nSystem.out.println(t.length + \" \" + java.util.Arrays.toString(t));",
+      "out": "Jovo\na#b##c\na#b#c\na#b22c\n4 [x, y, , z]"
+     },
+     {
+      "t": "trap",
+      "md": "- `\\d` = **satu** digit, `\\d+` = **satu atau lebih** digit berurutan. `\"22\"` kena `#` dua kali vs sekali.\n- `split`: dua pemisah nempel → ada string **kosong** di tengah. Tapi string kosong di **ujung** dibuang."
+     }
+    ]
+   },
+   {
+    "title": "Cocokin pakai pola (regex)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Pola | Artinya | Cocok sama |\n|---|---|---|\n| `.` | karakter apa aja | `a`, `7`, `#` |\n| `\\d` | satu digit | `5` |\n| `\\w` | huruf/angka/`_` | `x`, `9` |\n| `\\s` | spasi | ` ` |\n| `[abc]` / `[a-z]` | salah satu dari daftar | `b` |\n| `X*` `X+` `X?` | 0+ kali, 1+ kali, 0 atau 1 kali | |\n| `X{3}` `X{2,4}` | pas 3 kali, 2 sampai 4 kali | |"
+     },
+     {
+      "t": "code",
+      "code": "System.out.println(\"440-02-4534\".matches(\"\\\\d{3}-\\\\d{2}-\\\\d{4}\"));\nSystem.out.println(\"Java\".matches(\"J.*\"));\nSystem.out.println(\"A,B;C;D\".split(\"[,;]\").length);",
+      "out": "true\ntrue\n4"
+     },
+     {
+      "t": "tutor",
+      "md": "Di kode Java, backslash ditulis **dua kali** (`\"\\\\d\"`), soalnya `\\` di dalem string itu karakter escape."
+     }
+    ]
+   },
+   {
+    "title": "String ↔ angka ↔ array",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "char[] cs = \"Java\".toCharArray();           // String -> char[]\ncs[0] = 'L';\nSystem.out.println(new String(cs));         // char[] -> String\nSystem.out.println(String.valueOf(3.5) + 1);   // angka -> String\nSystem.out.println(Integer.parseInt(\"3\") + 1); // String -> angka\nSystem.out.println(String.format(\"%.2f|%5d|%s\", 3.14159, 42, \"ok\"));",
+      "out": "Lava\n3.51\n4\n3.14|   42|ok"
+     },
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "`toCharArray()`",
+        "text": "String → `char[]`, bisa diubah-ubah"
+       },
+       {
+        "title": "`new String(chars)`",
+        "text": "`char[]` → String"
+       },
+       {
+        "title": "`String.valueOf(x)`",
+        "text": "apa aja → String"
+       },
+       {
+        "title": "`String.format`",
+        "text": "kayak `printf`, tapi hasilnya String"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "StringBuilder",
+    "kind": "section",
+    "sub": "String yang **bisa diubah**.",
+    "blocks": []
+   },
+   {
+    "title": "Kenapa butuh class lain?",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "String di loop",
+        "kind": "bad",
+        "code": "String s = \"\";\nfor (int i = 0; i < 5; i++)\n  s += i;          // tiap putaran bikin object baru\nSystem.out.println(s);",
+        "out": "01234"
+       },
+       {
+        "label": "StringBuilder",
+        "kind": "good",
+        "code": "StringBuilder sb = new StringBuilder();\nfor (int i = 0; i < 5; i++)\n  sb.append(i);    // ngubah object yang sama\nSystem.out.println(sb);",
+        "out": "01234"
+       }
+      ]
+     },
+     {
+      "t": "md",
+      "md": "| Method | Kerjanya |\n|---|---|\n| `append(x)` | tambah di belakang |\n| `insert(i, x)` | sisipin di index `i` |\n| `delete(a, b)` / `deleteCharAt(i)` | hapus `a` sampai sebelum `b` / satu huruf |\n| `replace(a, b, s)` | ganti `a` sampai sebelum `b` jadi `s` |\n| `reverse()` | dibalik |\n| `setCharAt(i, c)` | ganti satu huruf |\n| `toString()` | jadiin String |"
+     },
+     {
+      "t": "tutor",
+      "md": "Hasilnya sama, tapi `String` bikin 6 object, sedangkan `StringBuilder` cuma ngubah satu object. Di loop gede, bedanya kerasa banget."
+     }
+    ]
+   },
+   {
+    "title": "Trace StringBuilder",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "StringBuilder sb = new StringBuilder(\"Java\");\nsb.append(\" is fun\");\nsb.insert(0, \"I think \");\nsb.delete(8, 13);\nsb.reverse();\nSystem.out.println(sb);",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "sb",
+           "\"Java\""
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "Isinya `\"Java\"`.",
+          "id": "Isinya `\"Java\"`."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "sb",
+           "\"Java is fun\""
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`append` nambah di belakang.",
+          "id": "`append` nambah di belakang."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "sb",
+           "\"I think Java is fun\""
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`insert(0, …)` nyisipin di paling depan.",
+          "id": "`insert(0, …)` nyisipin di paling depan."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "sb",
+           "\"I think is fun\""
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`delete(8, 13)` hapus index 8 sampai 12: `\"Java \"`.",
+          "id": "`delete(8, 13)` hapus index 8 sampai 12: `\"Java \"`."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "sb",
+           "\"nuf si kniht I\""
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`reverse` ngebalik **object yang sama**, gak bikin baru.",
+          "id": "`reverse` ngebalik **object yang sama**, gak bikin baru."
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "sb",
+           "\"nuf si kniht I\""
+          ]
+         ],
+         "out": "nuf si kniht I\n",
+         "note": {
+          "en": "`println` manggil `toString()`.",
+          "id": "`println` manggil `toString()`."
+         }
+        }
+       ]
+      }
+     },
+     {
+      "t": "trap",
+      "md": "Beda sama String: method `StringBuilder` **ngubah object-nya langsung**. `sb.reverse();` tanpa ditampung pun udah kebalik."
+     }
+    ]
+   },
+   {
+    "title": "length vs capacity",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "StringBuilder a = new StringBuilder();\nStringBuilder b = new StringBuilder(\"Welcome to Java\");\nSystem.out.println(a.length() + \" \" + a.capacity());\nSystem.out.println(b.length() + \" \" + b.capacity());\na.append(\"12345678901234567\");   // 17 huruf, lewat dari 16\nSystem.out.println(a.length() + \" \" + a.capacity());\nb.trimToSize();\nSystem.out.println(b.capacity());",
+      "out": "0 16\n15 31\n17 34\n15"
+     },
+     {
+      "t": "md",
+      "md": "| | Artinya |\n|---|---|\n| `length()` | jumlah huruf yang **beneran ada** |\n| `capacity()` | ukuran **tempat** yang udah disiapin |\n| `new StringBuilder()` | capacity **16** |\n| `new StringBuilder(s)` | capacity **16 + panjang `s`** |\n| kepenuhan | capacity baru = **(lama + 1) × 2** |"
+     },
+     {
+      "t": "trap",
+      "md": "`charAt(i)` cuma boleh `i < length()`, **bukan** `< capacity()`. Kalau lewat → `StringIndexOutOfBoundsException`."
+     }
+    ]
+   },
+   {
+    "title": "Soal: palindrom dalam kalimat",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Tugasnya:** cek apakah kalimat itu palindrom kalau **cuma huruf dan angka** yang dihitung (spasi, koma, besar-kecil huruf diabaikan)."
+     },
+     {
+      "t": "flow",
+      "items": [
+       "Saring: ambil cuma huruf/angka pakai `Character.isLetterOrDigit`, masukin ke `StringBuilder`",
+       "Samain besar-kecil hurufnya pakai `toLowerCase()`",
+       "Balik pakai `reverse()`, terus bandingin pakai `equals`"
+      ]
+     },
+     {
+      "t": "code",
+      "code": "public static boolean isPalindrome(String s) {\n  StringBuilder sb = new StringBuilder();\n  for (char c : s.toCharArray())\n    if (Character.isLetterOrDigit(c)) sb.append(c);\n  String clean = sb.toString().toLowerCase();\n  String back = new StringBuilder(clean).reverse().toString();\n  return clean.equals(back);\n}\n\nSystem.out.println(isPalindrome(\"Ah, Satan sees Natasha\"));\nSystem.out.println(isPalindrome(\"Java\"));",
+      "out": "true\nfalse"
+     },
+     {
+      "t": "trap",
+      "md": "Kenapa `new StringBuilder(clean).reverse()` dan bukan `sb.reverse()`? Soalnya `reverse` **ngubah `sb` sendiri**. Abis itu kita gak punya versi aslinya lagi buat dibandingin."
+     }
+    ]
+   },
+   {
+    "title": "Cek diri sendiri",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Outputnya?",
+      "options": [
+       "`true true`",
+       "`true false`",
+       "`false true`",
+       "`false false`"
+      ],
+      "answer": 1,
+      "why": "Dua literal yang sama → object yang sama di pool → `true`. `new String` → object baru → `==` jadi `false`.",
+      "code": "String a = \"SCUT\", b = \"SCUT\", c = new String(\"SCUT\");\nSystem.out.println((a == b) + \" \" + (a == c));"
+     },
+     {
+      "t": "quiz",
+      "q": "Outputnya?",
+      "options": [
+       "`3`",
+       "`4`",
+       "`5`",
+       "`6`"
+      ],
+      "answer": 1,
+      "why": "`\"1,,2,3,,\"` dipotong pakai `,` → `[\"1\", \"\", \"2\", \"3\", \"\", \"\"]`. String kosong di **ujung** dibuang → `[\"1\", \"\", \"2\", \"3\"]` = **4**.",
+      "code": "System.out.println(\"1,,2,3,,\".split(\",\").length);"
+     },
+     {
+      "t": "quiz",
+      "q": "Outputnya?",
+      "options": [
+       "`Javaabc`",
+       "`JAVA`",
+       "`Java`",
+       "`JAVAabc`"
+      ],
+      "answer": 2,
+      "why": "String immutable: `toUpperCase()` sama `concat` bikin object baru yang **gak ditampung**. `s` tetep `\"Java\"`.",
+      "code": "String s = \"Java\";\ns.toUpperCase();\ns.concat(\"abc\");\nSystem.out.println(s);"
+     },
+     {
+      "t": "quiz",
+      "q": "Mana yang **bener** soal `StringBuilder sb = new StringBuilder(\"abc\");`?",
+      "options": [
+       "`sb.length()` = 3 dan `sb.capacity()` = 19",
+       "`sb.length()` = 3 dan `sb.capacity()` = 16",
+       "`sb.reverse()` gak ngubah `sb`",
+       "`sb.charAt(10)` balikin spasi"
+      ],
+      "answer": 0,
+      "why": "Capacity awal = 16 + panjang string = 19. `reverse()` ngubah `sb` langsung. `charAt(10)` lewat dari `length()` → exception."
+     },
+     {
+      "t": "quiz",
+      "q": "`Integer x = 1000, y = 1000;` mana yang **true**?",
+      "options": [
+       "`x == y`",
+       "`x.equals(y)`",
+       "dua-duanya",
+       "gak ada"
+      ],
+      "answer": 1,
+      "why": "1000 di luar cache -128..127, jadi `x` sama `y` object yang **beda** → `==` false. `equals` ngebandingin isi → **true**.",
+      "code": "Integer x = 1000, y = 1000;\nSystem.out.println((x == y) + \" \" + x.equals(y));"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "chapter": 11,
+  "title": "Inheritance and Polymorphism",
+  "sub": "Satu class nurunin isinya ke class lain, terus satu variabel bisa megang banyak bentuk",
+  "slides": [
+   {
+    "title": "Inheritance and Polymorphism",
+    "kind": "section",
+    "sub": "Bikin class baru dari class yang udah ada, terus satu variabel bisa megang object dengan **banyak bentuk**.",
+    "blocks": []
+   },
+   {
+    "title": "Masalah pembuka",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Lu punya `Circle` sama `Rectangle`. Dua-duanya punya `color`, `filled`, sama getter-setter-nya. Kodenya **copas** dua kali."
+     },
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Copas di tiap class",
+        "kind": "bad",
+        "code": "class Circle {\n  private String color; private boolean filled;\n  public String getColor() { ... }   // sama persis\n  ...\n}\nclass Rectangle {\n  private String color; private boolean filled;\n  public String getColor() { ... }   // sama persis\n  ...\n}"
+       },
+       {
+        "label": "Tulis sekali, turunin",
+        "kind": "good",
+        "code": "class Shape {\n  private String color; private boolean filled;\n  public String getColor() { ... }\n}\nclass Circle extends Shape { ... }\nclass Rectangle extends Shape { ... }"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "Yang sama ditaruh di **superclass** sekali aja. `Circle` sama `Rectangle` tinggal **`extends`** dan nambahin yang khusus punya mereka."
+     }
+    ]
+   },
+   {
+    "title": "Target bab ini",
+    "blocks": [
+     {
+      "t": "goals",
+      "items": [
+       "Bikin **subclass** pakai `extends` dan `super`",
+       "Nge-trace **constructor chaining**",
+       "Bedain **overriding** vs **overloading**",
+       "Jelasin **polymorphism** dan **dynamic binding**",
+       "**Casting** object + `instanceof`, nulis `equals` yang bener",
+       "Pakai **`ArrayList`** tanpa kena jebakan `remove`",
+       "Pakai `protected` dan `final`"
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "Bab ini nyumbang **banyak soal output** di mock: I-7, I-10, I-11, I-35, I-38. Fokus di trace."
+     }
+    ]
+   },
+   {
+    "title": "Superclass, subclass, dan super",
+    "kind": "section",
+    "sub": "Hubungan **is-a**: subclass **adalah** superclass, plus tambahan.",
+    "blocks": []
+   },
+   {
+    "title": "Nurunin sebuah class",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "class Shape {\n  private String color = \"putih\";\n  public String getColor() { return color; }\n  public void setColor(String c) { color = c; }\n}\n\nclass Circle extends Shape {          // Circle ADALAH Shape\n  private double radius;\n  public Circle(double r) { radius = r; }\n  public double getArea() { return Math.PI * radius * radius; }\n}\n\nCircle c = new Circle(2);\nc.setColor(\"merah\");                   // method warisan dari Shape\nSystem.out.println(c.getColor());\nSystem.out.printf(\"%.2f%n\", c.getArea());   // method punya Circle sendiri",
+      "out": "merah\n12.57"
+     },
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Superclass",
+        "text": "`Shape`: class induk, isinya yang umum"
+       },
+       {
+        "title": "Subclass",
+        "text": "`Circle`: class turunan, isinya lebih **spesifik**"
+       },
+       {
+        "title": "`extends`",
+        "text": "kata kunci buat nurunin"
+       },
+       {
+        "title": "is-a",
+        "text": "Circle **adalah** Shape → cocok pakai inheritance"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Aturan inheritance",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Aturan | Artinya |\n|---|---|\n| Subclass **bukan** bagian kecil superclass | justru biasanya **lebih banyak** isinya |\n| Field `private` superclass | **ikut diwarisi**, tapi gak bisa diakses langsung → pakai getter/setter |\n| Cuma **satu** `extends` | Java gak ada *multiple inheritance* class (interface boleh banyak, Bab 13) |\n| Harus beneran **is-a** | `Apel extends Buah` ✓, `Orang extends Kepala` ✗ (itu has-a) |"
+     },
+     {
+      "t": "trap",
+      "md": "Di dalem `Circle`, nulis `color = \"biru\";` → **compile error**, soalnya `color` itu `private` punya `Shape`. Harus `setColor(\"biru\")`."
+     }
+    ]
+   },
+   {
+    "title": "Constructor gak diwarisi",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Method diwarisi, tapi **constructor enggak**. Constructor subclass **selalu** manggil constructor superclass duluan:\n- pakai `super(...)` yang lu tulis sendiri, **atau**\n- kalau gak nulis apa-apa, Java diem-diem nyisipin **`super();`** di baris pertama."
+     },
+     {
+      "t": "code",
+      "code": "public Circle(double r, String color) {\n  super();            // harus baris PERTAMA (kalau ditulis)\n  this.radius = r;\n  setColor(color);\n}"
+     },
+     {
+      "t": "trap",
+      "md": "`super(...)` atau `this(...)` harus jadi **statement pertama** di constructor. Ditaruh di baris kedua → compile error."
+     }
+    ]
+   },
+   {
+    "title": "Constructor chaining",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "new Taksi();",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "dipanggil",
+           "Taksi()"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`Taksi()` gak nulis `super`, jadi Java nyisipin `super()` → lompat ke `Mobil()` dulu.",
+          "id": "`Taksi()` gak nulis `super`, jadi Java nyisipin `super()` → lompat ke `Mobil()` dulu."
+         }
+        },
+        {
+         "line": 1,
+         "vars": [
+          [
+           "dipanggil",
+           "Mobil() → this(\"2. ...\")"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`Mobil()` manggil `this(...)`, constructor `Mobil(String)`.",
+          "id": "`Mobil()` manggil `this(...)`, constructor `Mobil(String)`."
+         }
+        },
+        {
+         "line": 1,
+         "vars": [
+          [
+           "dipanggil",
+           "Mobil(String) → super()"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`Mobil(String)` juga nyisipin `super()` → lompat ke `Kendaraan()`.",
+          "id": "`Mobil(String)` juga nyisipin `super()` → lompat ke `Kendaraan()`."
+         }
+        },
+        {
+         "line": 1,
+         "vars": [
+          [
+           "dipanggil",
+           "Kendaraan()"
+          ]
+         ],
+         "out": "1. Kendaraan\n",
+         "note": {
+          "en": "Yang paling atas jalan **duluan**.",
+          "id": "Yang paling atas jalan **duluan**."
+         }
+        },
+        {
+         "line": 1,
+         "vars": [
+          [
+           "dipanggil",
+           "Mobil(String)"
+          ]
+         ],
+         "out": "1. Kendaraan\n2. Mobil (versi String)\n",
+         "note": {
+          "en": "Balik ke `Mobil(String)`, nge-print argumennya.",
+          "id": "Balik ke `Mobil(String)`, nge-print argumennya."
+         }
+        },
+        {
+         "line": 1,
+         "vars": [
+          [
+           "dipanggil",
+           "Mobil()"
+          ]
+         ],
+         "out": "1. Kendaraan\n2. Mobil (versi String)\n3. Mobil\n",
+         "note": {
+          "en": "Balik ke `Mobil()`, lanjut baris setelah `this(...)`.",
+          "id": "Balik ke `Mobil()`, lanjut baris setelah `this(...)`."
+         }
+        },
+        {
+         "line": 1,
+         "vars": [
+          [
+           "dipanggil",
+           "Taksi()"
+          ]
+         ],
+         "out": "1. Kendaraan\n2. Mobil (versi String)\n3. Mobil\n4. Taksi\n",
+         "note": {
+          "en": "Terakhir badan `Taksi()` sendiri.",
+          "id": "Terakhir badan `Taksi()` sendiri."
+         }
+        }
+       ],
+       "title": {
+        "en": "new Taksi()",
+        "id": "new Taksi()"
+       }
+      }
+     },
+     {
+      "t": "code",
+      "code": "class Kendaraan {\n  public Kendaraan() { System.out.println(\"1. Kendaraan\"); }\n}\nclass Mobil extends Kendaraan {\n  public Mobil() { this(\"2. Mobil (versi String)\"); System.out.println(\"3. Mobil\"); }\n  public Mobil(String s) { System.out.println(s); }\n}\nclass Taksi extends Mobil {\n  public Taksi() { System.out.println(\"4. Taksi\"); }\n}",
+      "label": "Class-nya"
+     },
+     {
+      "t": "tutor",
+      "md": "Urutannya selalu **dari atas ke bawah**: kakek dulu, terus bapak, terus anak. Kayak bangun rumah: fondasi dulu, baru atap."
+     }
+    ]
+   },
+   {
+    "title": "Superclass tanpa constructor kosong",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Compile error",
+        "kind": "bad",
+        "code": "class Buah {\n  public Buah(String nama) { }\n}\nclass Apel extends Buah { }\n// Java nyisipin Apel() { super(); }\n// padahal Buah() gak ada!"
+       },
+       {
+        "label": "Bener",
+        "kind": "good",
+        "code": "class Buah {\n  public Buah(String nama) { }\n}\nclass Apel extends Buah {\n  public Apel() { super(\"apel\"); }\n}"
+       }
+      ]
+     },
+     {
+      "t": "trap",
+      "md": "Begitu lu nulis constructor **pakai parameter**, Java **gak bikin** constructor kosong otomatis lagi. Subclass yang diem-diem manggil `super()` jadi error.\n**Tips:** kalau class-nya mau diturunin, kasih constructor tanpa argumen."
+     }
+    ]
+   },
+   {
+    "title": "Overriding dan overloading",
+    "kind": "section",
+    "sub": "Nama method sama, tapi kerjanya beda.",
+    "blocks": []
+   },
+   {
+    "title": "Overriding sebuah method",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Override** = subclass nulis ulang method warisan dengan **header yang sama persis** (nama, parameter, return type) supaya kerjanya beda."
+     },
+     {
+      "t": "code",
+      "code": "class Hewan {\n  public String suara() { return \"...\"; }\n  public void bicara() { System.out.println(suara()); }\n}\nclass Kucing extends Hewan {\n  @Override public String suara() { return \"Meong\"; }\n}\nclass Anjing extends Hewan {\n  @Override public String suara() { return \"Guk\"; }\n}\n\nnew Kucing().bicara();\nnew Hewan().bicara();",
+      "out": "Meong\n..."
+     },
+     {
+      "t": "tutor",
+      "md": "`@Override` itu **opsional**, tapi pakai aja: kalau header-nya salah ketik, compiler langsung protes.\nMau manggil versi induknya dari dalem subclass? Pakai `super.suara()`."
+     }
+    ]
+   },
+   {
+    "title": "Gak semua bisa di-override",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Method | Bisa di-override? |\n|---|---|\n| `public` / `protected` / default biasa | ✓ |\n| `private` | ✗ gak keliatan di subclass, jadi cuma bikin method baru |\n| `static` | ✗ cuma **disembunyiin** (*hidden*), gak ada dynamic binding |\n| `final` | ✗ compile error |"
+     },
+     {
+      "t": "code",
+      "code": "class A {\n  static String siapa() { return \"A\"; }\n  String aku() { return \"A\"; }\n}\nclass B extends A {\n  static String siapa() { return \"B\"; }   // hiding, bukan override\n  String aku() { return \"B\"; }            // override\n}\n\nA x = new B();\nSystem.out.println(x.siapa() + \" \" + x.aku());",
+      "out": "A B"
+     },
+     {
+      "t": "trap",
+      "md": "Method `static` ngikutin **tipe variabelnya** (`A`), bukan object aslinya. Method biasa ngikutin **object aslinya** (`B`)."
+     }
+    ]
+   },
+   {
+    "title": "Override atau overload?",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Override: header sama",
+        "kind": "good",
+        "code": "class A { void p(double i) { System.out.println(i * 2); } }\nclass B extends A { void p(double i) { System.out.println(i); } }\n\nB b = new B();\nb.p(10);\nb.p(10.0);",
+        "out": "10.0\n10.0"
+       },
+       {
+        "label": "Overload: parameter beda",
+        "kind": "good",
+        "code": "class A { void p(double i) { System.out.println(i * 2); } }\nclass B extends A { void p(int i) { System.out.println(i); } }\n\nB b = new B();\nb.p(10);\nb.p(10.0);",
+        "out": "10\n20.0"
+       }
+      ]
+     },
+     {
+      "t": "md",
+      "md": "| | Overriding | Overloading |\n|---|---|---|\n| Di mana | subclass vs superclass | class yang sama **atau** subclass |\n| Parameter | **sama** | **beda** |\n| Return type | sama (atau subtipe) | bebas |\n| Dipilih kapan | **runtime** (object asli) | **compile time** (tipe argumen) |"
+     },
+     {
+      "t": "tutor",
+      "md": "Kiri: `B` cuma punya **satu** `p`, yang nimpa punya `A`, jadi dua-duanya nge-print apa adanya. Kanan: `B` punya **dua** `p`. `10` cocok sama `p(int)`, `10.0` cuma cocok sama `p(double)` warisan `A` → dikali 2."
+     }
+    ]
+   },
+   {
+    "title": "Class Object dan toString",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Semua class di Java **diam-diam `extends Object`**. Jadi tiap object punya `toString()`, `equals()`, `hashCode()`.\n`toString()` bawaan nge-print nama class + `@` + angka heksa, misalnya `Circle@15db9742`. Biasanya di-override."
+     },
+     {
+      "t": "code",
+      "code": "class Titik {\n  int x, y;\n  Titik(int x, int y) { this.x = x; this.y = y; }\n  @Override public String toString() { return \"(\" + x + \", \" + y + \")\"; }\n}\n\nTitik t = new Titik(3, 4);\nSystem.out.println(t);              // println manggil toString()\nSystem.out.println(\"Titik \" + t);   // + juga manggil toString()",
+      "out": "(3, 4)\nTitik (3, 4)"
+     }
+    ]
+   },
+   {
+    "title": "Polymorphism",
+    "kind": "section",
+    "sub": "Satu variabel supertype bisa megang object subtype apa aja.",
+    "blocks": []
+   },
+   {
+    "title": "Variabel supertype, object subtype",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "class Hewan {\n  public String suara() { return \"...\"; }\n  public void bicara() { System.out.println(suara()); }\n}\nclass Kucing extends Hewan {\n  @Override public String suara() { return \"Meong\"; }\n}\nclass Anjing extends Hewan {\n  @Override public String suara() { return \"Guk\"; }\n}\n\nHewan[] kebun = { new Hewan(), new Kucing(), new Anjing() };\nfor (Hewan h : kebun)\n  h.bicara();",
+      "out": "...\nMeong\nGuk"
+     },
+     {
+      "t": "tutor",
+      "md": "**Polymorphism** = \"banyak bentuk\". Variabel bertipe `Hewan` boleh nunjuk ke `Kucing` atau `Anjing`, soalnya kucing **adalah** hewan.\nKebalikannya **gak** boleh: `Kucing k = new Hewan();` → compile error. Gak semua hewan itu kucing."
+     }
+    ]
+   },
+   {
+    "title": "Dynamic binding: method mana yang jalan?",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Waktu `h.bicara()` manggil `suara()`, Java nyari `suara()` mulai dari **class object aslinya**, terus naik ke atas sampai ketemu."
+     },
+     {
+      "t": "flow",
+      "items": [
+       "Object aslinya `Kucing` → `Kucing` punya `suara()`? **Ada** → pakai itu → `\"Meong\"`",
+       "Object aslinya `Hewan` → `Hewan` punya `suara()`? **Ada** → `\"...\"`",
+       "Kalau gak ketemu di class itu, naik ke superclass-nya, terus sampai `Object`"
+      ]
+     },
+     {
+      "t": "trap",
+      "md": "Ini persis mock **I-11** dan **I-35**: method yang dipanggil **dari dalem superclass** (bahkan dari constructor-nya!) tetep pakai versi **object aslinya**."
+     }
+    ]
+   },
+   {
+    "title": "Dua momen: matching dan binding",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Momen | Kapan | Yang dicek |\n|---|---|---|\n| **Matching** | compile time | **tipe variabel** punya method itu gak? |\n| **Binding** | runtime | versi method milik **object aslinya** |"
+     },
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Compile error",
+        "kind": "bad",
+        "code": "Object o = \"Java\";\nSystem.out.println(o.length());\n// tipe variabelnya Object,\n// Object gak punya length()"
+       },
+       {
+        "label": "Bener",
+        "kind": "good",
+        "code": "Object o = \"Java\";\nSystem.out.println(o.toString());\n// Object punya toString() → lolos compile,\n// jalan versi String-nya",
+        "out": "Java"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "Compiler cuma liat **label di variabel**. Isi aslinya baru ketauan pas program jalan."
+     }
+    ]
+   },
+   {
+    "title": "Casting dan equals",
+    "kind": "section",
+    "sub": "Turun dari supertype ke subtype, dan ngebandingin isi object.",
+    "blocks": []
+   },
+   {
+    "title": "Casting object",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "- **Upcasting** (subtype → supertype): otomatis. `Object o = new Kucing();`\n- **Downcasting** (supertype → subtype): harus **ditulis**. `Kucing k = (Kucing) o;`"
+     },
+     {
+      "t": "code",
+      "code": "Object o = \"Java\";\nString s = (String) o;          // aman: isinya emang String\nSystem.out.println(s.length());\nInteger n = (Integer) o;        // lolos compile, error pas jalan",
+      "out": "4\nException in thread \"main\" java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer"
+     },
+     {
+      "t": "trap",
+      "md": "Cast yang **salah isi** tetep lolos compile, tapi pas jalan → **`ClassCastException`**. Mock 11-23 nanya ini."
+     }
+    ]
+   },
+   {
+    "title": "Tanya dulu: instanceof",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "Object[] isi = { \"halo\", 42, 3.5 };\nfor (Object x : isi) {\n  if (x instanceof String)\n    System.out.println(\"String panjang \" + ((String) x).length());\n  else if (x instanceof Integer)\n    System.out.println(\"Integer, dikali 2 = \" + ((Integer) x * 2));\n  else\n    System.out.println(\"lainnya: \" + x);\n}",
+      "out": "String panjang 4\nInteger, dikali 2 = 84\nlainnya: 3.5"
+     },
+     {
+      "t": "md",
+      "md": "`x instanceof T` = `true` kalau object di `x` itu **T atau turunannya**. Contoh mock **I-10**:\n\n| class | `h3 instanceof H1` |\n|---|---|\n| `H3 extends H2`, `H2 extends H1` | **true** (cucu juga terhitung) |\n| `H4 extends H1`, ditanya `h4 instanceof H2` | **false** (saudara, bukan turunan) |"
+     },
+     {
+      "t": "tutor",
+      "md": "Selalu `instanceof` dulu sebelum downcast. Dengan begitu `ClassCastException` gak bakal kejadian."
+     }
+    ]
+   },
+   {
+    "title": "Method equals",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Overload, bukan override!",
+        "kind": "bad",
+        "code": "class P {\n  int x; P(int x) { this.x = x; }\n  public boolean equals(P o) { return x == o.x; }\n}\nObject a = new P(1), b = new P(1);\nSystem.out.println(a.equals(b));",
+        "out": "false"
+       },
+       {
+        "label": "Override yang bener",
+        "kind": "good",
+        "code": "class P {\n  int x; P(int x) { this.x = x; }\n  @Override public boolean equals(Object o) {\n    return o instanceof P && x == ((P) o).x;\n  }\n}\nObject a = new P(1), b = new P(1);\nSystem.out.println(a.equals(b));",
+        "out": "true"
+       }
+      ]
+     },
+     {
+      "t": "trap",
+      "md": "Parameter `equals` harus **`Object`**. Kalau ditulis `equals(P o)`, itu **overload**. Variabel bertipe `Object` tetep manggil `equals` bawaan yang ngebandingin **alamat** → `false`."
+     }
+    ]
+   },
+   {
+    "title": "ArrayList",
+    "kind": "section",
+    "sub": "Array yang ukurannya bisa nambah dan ngurang sendiri.",
+    "blocks": []
+   },
+   {
+    "title": "Array atau ArrayList?",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Mau ngapain | Array | `ArrayList<E>` |\n|---|---|---|\n| Bikin | `String[] a = new String[10];` | `ArrayList<String> a = new ArrayList<>();` |\n| Ambil | `a[i]` | `a.get(i)` |\n| Ganti | `a[i] = x;` | `a.set(i, x);` |\n| Ukuran | `a.length` | `a.size()` |\n| Tambah | ✗ ukurannya tetap | `a.add(x)`, `a.add(i, x)` |\n| Hapus | ✗ | `a.remove(i)`, `a.remove(x)` |\n| Cari | loop sendiri | `a.contains(x)`, `a.indexOf(x)` |"
+     },
+     {
+      "t": "trap",
+      "md": "`ArrayList` cuma bisa nyimpen **object**: `ArrayList<int>` ✗, `ArrayList<Integer>` ✓ (inget wrapper di Bab 10)."
+     }
+    ]
+   },
+   {
+    "title": "Trace sebuah ArrayList",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "ArrayList<String> kota = new ArrayList<>();\nkota.add(\"Beijing\");\nkota.add(\"Singapore\");\nkota.add(0, \"Jakarta\");\nkota.remove(\"Singapore\");\nkota.set(1, \"Guangzhou\");\nSystem.out.println(kota + \" \" + kota.size());",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "kota",
+           "[]"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "List kosong.",
+          "id": "List kosong."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "kota",
+           "[Beijing]"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`add` nambah di belakang.",
+          "id": "`add` nambah di belakang."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "kota",
+           "[Beijing, Singapore]"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "kota",
+           "[Jakarta, Beijing, Singapore]"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`add(0, …)` nyisipin di depan, sisanya geser ke kanan.",
+          "id": "`add(0, …)` nyisipin di depan, sisanya geser ke kanan."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "kota",
+           "[Jakarta, Beijing]"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`remove(Object)` ngapus elemen yang **isinya** itu.",
+          "id": "`remove(Object)` ngapus elemen yang **isinya** itu."
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "kota",
+           "[Jakarta, Guangzhou]"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`set(1, …)` ganti elemen di index 1.",
+          "id": "`set(1, …)` ganti elemen di index 1."
+         }
+        },
+        {
+         "line": 7,
+         "vars": [
+          [
+           "kota",
+           "[Jakarta, Guangzhou]"
+          ]
+         ],
+         "out": "[Jakarta, Guangzhou] 2\n",
+         "note": {
+          "en": "`toString` milik ArrayList nge-print pakai kurung siku.",
+          "id": "`toString` milik ArrayList nge-print pakai kurung siku."
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "title": "remove(int) vs remove(Object)",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "ArrayList<Integer> a = new ArrayList<>(Arrays.asList(10, 20, 30));\na.remove(1);                     // int -> hapus INDEX 1\nSystem.out.println(a);\na.remove(Integer.valueOf(10));   // Object -> hapus NILAI 10\nSystem.out.println(a);",
+      "out": "[10, 30]\n[30]"
+     },
+     {
+      "t": "trap",
+      "md": "Di list `Integer`, `remove(1)` itu **index**, bukan angka 1. Mau ngapus nilainya? Bungkus dulu: `remove(Integer.valueOf(1))`.\nMock 11-39/40: `x.remove(1)` di `[Beijing, Singapore]` → jadi `[Beijing]`. `x.remove(2)` → **`IndexOutOfBoundsException`**."
+     }
+    ]
+   },
+   {
+    "title": "Awas: ngapus di dalem loop",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Kelewatan satu",
+        "kind": "bad",
+        "code": "ArrayList<Integer> a = new ArrayList<>(Arrays.asList(1, 2, 2, 3));\nfor (int i = 0; i < a.size(); i++)\n  if (a.get(i) == 2) a.remove(i);\nSystem.out.println(a);",
+        "out": "[1, 2, 3]"
+       },
+       {
+        "label": "Loop dari belakang",
+        "kind": "good",
+        "code": "ArrayList<Integer> a = new ArrayList<>(Arrays.asList(1, 2, 2, 3));\nfor (int i = a.size() - 1; i >= 0; i--)\n  if (a.get(i) == 2) a.remove(i);\nSystem.out.println(a);",
+        "out": "[1, 3]"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "Abis `remove(1)`, angka 2 yang kedua **geser** ke index 1. Tapi `i` udah naik jadi 2, jadi dia kelewat. Dari belakang, yang geser cuma elemen yang udah dicek."
+     }
+    ]
+   },
+   {
+    "title": "Soal: kata yang beda-beda",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Tugasnya:** dari sebuah kalimat, ambil tiap kata **sekali aja**, urutannya sesuai kemunculan pertama."
+     },
+     {
+      "t": "code",
+      "code": "String[] kata = \"to be or not to be\".split(\" \");\nArrayList<String> beda = new ArrayList<>();\nfor (String k : kata)\n  if (!beda.contains(k)) beda.add(k);\nSystem.out.println(beda + \" \" + beda.size());",
+      "out": "[to, be, or, not] 4"
+     },
+     {
+      "t": "tutor",
+      "md": "`contains` pakai `equals` di dalemnya, jadi aman buat String."
+     }
+    ]
+   },
+   {
+    "title": "List, array, dan Collections",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "Integer[] arr = {3, 1, 4, 1, 5};\nArrayList<Integer> list = new ArrayList<>(Arrays.asList(arr));  // array -> list\nSystem.out.println(Collections.max(list) + \" \" + Collections.min(list));\nCollections.sort(list);\nSystem.out.println(list);\nInteger[] balik = list.toArray(new Integer[0]);                 // list -> array\nSystem.out.println(balik.length);",
+      "out": "5 1\n[1, 1, 3, 4, 5]\n5"
+     },
+     {
+      "t": "trap",
+      "md": "`Collections.max(c)` cuma nerima **collection** (list). Dikasih array `double[] c = {1, 2, 3}` → **compile error** (mock 11-54)."
+     }
+    ]
+   },
+   {
+    "title": "Stack dari ArrayList",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "class MyStack {\n  private ArrayList<Object> list = new ArrayList<>();   // has-a\n  public boolean isEmpty() { return list.isEmpty(); }\n  public void push(Object o) { list.add(o); }\n  public Object pop() { return list.remove(list.size() - 1); }\n  public Object peek() { return list.get(list.size() - 1); }\n}\n\nMyStack s = new MyStack();\ns.push(\"A\"); s.push(\"B\"); s.push(\"C\");\nSystem.out.println(s.pop() + \" \" + s.peek());",
+      "out": "C B"
+     },
+     {
+      "t": "tutor",
+      "md": "Kenapa **gak** `class MyStack extends ArrayList`? Soalnya stack **bukan** list: kalau extends, orang bisa `add(0, x)` nyelip ke tengah tumpukan. Pakai **has-a** (field), jadi yang keliatan cuma method stack."
+     }
+    ]
+   },
+   {
+    "title": "protected dan final",
+    "kind": "section",
+    "sub": "Ngatur siapa yang boleh liat, dan apa yang gak boleh diubah.",
+    "blocks": []
+   },
+   {
+    "title": "Modifier protected",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Modifier | Class sendiri | Package sama | Subclass beda package | Mana aja |\n|---|---|---|---|---|\n| `public` | ✓ | ✓ | ✓ | ✓ |\n| `protected` | ✓ | ✓ | ✓ | ✗ |\n| *(default, gak ditulis)* | ✓ | ✓ | ✗ | ✗ |\n| `private` | ✓ | ✗ | ✗ | ✗ |"
+     },
+     {
+      "t": "trap",
+      "md": "Mock **I-37**: \"class se-package boleh, beda package (termasuk subclass) gak boleh\" → **default** (gak pakai modifier).\nMock **I-38**: method di `B` bisa akses `j` (`protected`) dari `A` plus `k`, `m` milik sendiri, tapi **bukan** `i` (`private` milik `A`)."
+     }
+    ]
+   },
+   {
+    "title": "Subclass gak boleh mempersempit",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "public jadi default",
+        "kind": "bad",
+        "code": "class A { public void m() { } }\nclass B extends A {\n  void m() { }   // lebih sempit → error\n}"
+       },
+       {
+        "label": "protected jadi public",
+        "kind": "good",
+        "code": "class A { protected void m() { } }\nclass B extends A {\n  public void m() { }   // diperluas: boleh\n}"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "Urutan lebarnya: `private` < default < `protected` < `public`. Override boleh **sama atau lebih lebar**, gak boleh lebih sempit."
+     }
+    ]
+   },
+   {
+    "title": "Modifier final",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| `final` di… | Artinya |\n|---|---|\n| class | **gak bisa diturunin** (contoh: `String`, `Math`) |\n| method | **gak bisa di-override** |\n| variabel | **konstanta**, gak bisa diubah setelah dikasih nilai |"
+     },
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Nurunin class final",
+        "kind": "bad",
+        "code": "final class A { }\nclass B extends A { }   // error"
+       },
+       {
+        "label": "Class biasa",
+        "kind": "good",
+        "code": "class A { }\nclass B extends A { }   // boleh"
+       }
+      ]
+     },
+     {
+      "t": "trap",
+      "md": "Mock 11-63: class yang **gak bisa** di-extend → `final class A { }`. Kalau constructor-nya `private` juga, class itu praktis gak bisa diturunin (subclass gak bisa manggil `super()`)."
+     }
+    ]
+   },
+   {
+    "title": "Cek diri sendiri",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "`new C();` nge-print apa?",
+      "options": [
+       "`C`",
+       "`A B C`",
+       "`C B A`",
+       "`A C`"
+      ],
+      "answer": 1,
+      "why": "Constructor chaining jalan dari **atas**: `C()` → diem-diem `super()` → `B()` → `super()` → `A()`. Yang nge-print duluan `A`, terus `B`, terus `C`.",
+      "code": "class A { A() { System.out.print(\"A \"); } }\nclass B extends A { B() { System.out.print(\"B \"); } }\nclass C extends B { C() { System.out.print(\"C\"); } }"
+     },
+     {
+      "t": "quiz",
+      "q": "Outputnya?",
+      "options": [
+       "`10`",
+       "`20`",
+       "`30`",
+       "`0`"
+      ],
+      "answer": 2,
+      "why": "Waktu `new Y()`, constructor `X()` jalan dulu dan manggil `set(10)`. Dynamic binding → yang jalan `Y.set`, jadi `v = 3 * 10 = 30`. Terus `print` nge-print 30.",
+      "code": "class X {\n  int v;\n  X() { set(10); }\n  void set(int i) { v = 2 * i; }\n}\nclass Y extends X {\n  @Override void set(int i) { v = 3 * i; }\n}\nSystem.out.println(new Y().v);"
+     },
+     {
+      "t": "quiz",
+      "q": "`list` isinya `[5, 6, 7]` (Integer). Abis `list.remove(1);` jadi?",
+      "options": [
+       "`[6, 7]`",
+       "`[5, 7]`",
+       "`[5, 6]`",
+       "error"
+      ],
+      "answer": 1,
+      "why": "`remove(1)` dengan argumen `int` = hapus **index 1** = angka 6 → `[5, 7]`.",
+      "code": "ArrayList<Integer> list = new ArrayList<>(Arrays.asList(5, 6, 7));\nlist.remove(1);\nSystem.out.println(list);"
+     },
+     {
+      "t": "quiz",
+      "q": "Mana yang **compile error**?",
+      "options": [
+       "`Object o = new Kucing();`",
+       "`Hewan h = new Kucing();`",
+       "`Kucing k = new Hewan();`",
+       "`Hewan h = (Hewan) new Kucing();`"
+      ],
+      "answer": 2,
+      "why": "Subtype boleh masuk ke variabel supertype (kucing **adalah** hewan), tapi gak sebaliknya. `Kucing k = new Hewan();` → compile error."
+     },
+     {
+      "t": "quiz",
+      "q": "Pilih **semua** yang bener soal overriding.",
+      "options": [
+       "Header method-nya harus sama",
+       "Method `private` bisa di-override",
+       "Method `static` di-override pakai dynamic binding",
+       "Override boleh bikin akses lebih lebar"
+      ],
+      "answer": [
+       0,
+       3
+      ],
+      "why": "`private` gak keliatan, jadi gak bisa di-override. `static` cuma **hidden**, gak ada dynamic binding. Akses boleh **lebih lebar**, gak boleh lebih sempit."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "chapter": 12,
+  "title": "Exception Handling and Text I/O",
+  "sub": "Program gak langsung mati pas ada yang salah, terus bisa baca dan nulis file",
+  "slides": [
+   {
+    "title": "Exception Handling and Text I/O",
+    "kind": "section",
+    "sub": "Gimana caranya program **gak langsung crash** pas ada error, terus nyimpen dan baca data dari **file**.",
+    "blocks": []
+   },
+   {
+    "title": "Masalah pembuka",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "User ngetik angka pembagi **0**. Programnya langsung mati, baris sesudahnya gak pernah jalan:"
+     },
+     {
+      "t": "code",
+      "code": "int a = 10, b = 0;\nSystem.out.println(a / b);\nSystem.out.println(\"baris ini gak pernah jalan\");",
+      "out": "Exception in thread \"main\" java.lang.ArithmeticException: / by zero"
+     },
+     {
+      "t": "tutor",
+      "md": "**Exception** = object yang mewakili error **pas program jalan**. Kalau gak ada yang nangkep, program mati dan nge-print *stack trace* kayak di atas.\nBab ini ngajarin cara **nangkep** exception, terus lanjut jalan."
+     }
+    ]
+   },
+   {
+    "title": "Target bab ini",
+    "blocks": [
+     {
+      "t": "goals",
+      "items": [
+       "Pakai **try-catch-finally** dan ngerti alurnya",
+       "Bedain **checked** vs **unchecked** exception",
+       "Bedain **`throw`** vs **`throws`**",
+       "Nge-trace exception yang **naik** lewat beberapa method",
+       "Bikin **exception sendiri**",
+       "Nulis file pakai **`PrintWriter`**, baca pakai **`Scanner`**",
+       "Pakai **try-with-resources**"
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "Mock sering nanya: **baris mana yang jalan** kalau exception muncul di tengah `try`. Itu inti bab ini."
+     }
+    ]
+   },
+   {
+    "title": "Dasar exception",
+    "kind": "section",
+    "sub": "Lempar, tangkep, terus lanjut.",
+    "blocks": []
+   },
+   {
+    "title": "throw dan catch",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Cek pakai if",
+        "kind": "bad",
+        "code": "int a = 10, b = 0;\nif (b != 0)\n  System.out.println(a / b);\nelse\n  System.out.println(\"Pembagi gak boleh 0\");\nSystem.out.println(\"lanjut\");",
+        "out": "Pembagi gak boleh 0\nlanjut"
+       },
+       {
+        "label": "Pakai try-catch",
+        "kind": "good",
+        "code": "int a = 10, b = 0;\ntry {\n  System.out.println(a / b);\n} catch (ArithmeticException e) {\n  System.out.println(\"Pembagi gak boleh 0\");\n}\nSystem.out.println(\"lanjut\");",
+        "out": "Pembagi gak boleh 0\nlanjut"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "Kiri gak salah, tapi kalau errornya muncul **jauh di dalem method lain**, `if` gak bisa ngasih tau pemanggilnya. Exception bisa **dilempar** dari method mana aja dan **ditangkep** di pemanggil."
+     }
+    ]
+   },
+   {
+    "title": "Lempar sendiri pakai throw",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "static int bagi(int a, int b) {\n  if (b == 0)\n    throw new ArithmeticException(\"Pembagi gak boleh 0\");   // lempar\n  return a / b;\n}\n\n// di main:\ntry {\n  System.out.println(bagi(10, 2));\n  System.out.println(bagi(10, 0));\n  System.out.println(\"gak kesini\");\n} catch (ArithmeticException e) {                      // tangkep\n  System.out.println(\"Error: \" + e.getMessage());\n}",
+      "out": "5\nError: Pembagi gak boleh 0"
+     },
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "`throw`",
+        "text": "**melempar** satu object exception: `throw new X(\"pesan\");`"
+       },
+       {
+        "title": "`try`",
+        "text": "blok kode yang **mungkin** error"
+       },
+       {
+        "title": "`catch (X e)`",
+        "text": "nangkep exception tipe **X** (atau turunannya)"
+       },
+       {
+        "title": "Sisa `try`",
+        "text": "begitu exception dilempar, baris sisanya di `try` **di-skip**"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Minta ulang sampai inputnya bener",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "Scanner in = new Scanner(System.in);\nboolean lanjut = true;\nwhile (lanjut) {\n  try {\n    System.out.print(\"Angka: \");\n    int n = in.nextInt();\n    System.out.println(\"Dapet \" + n);\n    lanjut = false;\n  } catch (InputMismatchException e) {\n    System.out.println(\"Salah, harus angka bulat.\");\n    in.nextLine();              // buang input yang salah\n  }\n}",
+      "out": "Angka: Salah, harus angka bulat.\nAngka: Dapet 5",
+      "label": "User ngetik abc, terus 5"
+     },
+     {
+      "t": "trap",
+      "md": "Lupa `in.nextLine()` di `catch`? Tulisan `abc` masih nyangkut di Scanner, `nextInt()` gagal lagi, gagal lagi… **loop selamanya**."
+     }
+    ]
+   },
+   {
+    "title": "Keluarga exception",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "```\nThrowable\n├── Error                  ← masalah JVM, jangan ditangkep (OutOfMemoryError, StackOverflowError)\n└── Exception\n    ├── IOException        ← checked (FileNotFoundException, ...)\n    ├── ... checked lain\n    └── RuntimeException   ← unchecked\n        ├── ArithmeticException\n        ├── NullPointerException\n        ├── IndexOutOfBoundsException (ArrayIndexOutOfBounds, StringIndexOutOfBounds)\n        ├── ClassCastException\n        ├── IllegalArgumentException (NumberFormatException)\n        └── InputMismatchException\n```"
+     },
+     {
+      "t": "md",
+      "md": "| Jenis | Siapa | Wajib ditangkep/di-`throws`? |\n|---|---|---|\n| **Unchecked** | `RuntimeException`, `Error`, dan turunannya | ✗ biasanya bug programmer |\n| **Checked** | sisanya (`IOException`, `Exception`, …) | ✓ compiler maksa |"
+     },
+     {
+      "t": "trap",
+      "md": "`NumberFormatException` itu turunan **`IllegalArgumentException`**, jadi **unchecked**. `FileNotFoundException` turunan `IOException`, jadi **checked**."
+     }
+    ]
+   },
+   {
+    "title": "Checked: tangkep atau deklarasiin",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Compile error",
+        "kind": "bad",
+        "code": "static void baca() {\n  throw new IOException(\"gagal\");\n  // checked, tapi gak di-catch\n  // dan gak ada throws\n}"
+       },
+       {
+        "label": "Bener",
+        "kind": "good",
+        "code": "static void baca() throws IOException {\n  throw new IOException(\"gagal\");\n}\n\n// di main:\ntry { baca(); }\ncatch (IOException e) { System.out.println(e.getMessage()); }",
+        "out": "gagal"
+       }
+      ]
+     },
+     {
+      "t": "md",
+      "md": "| | `throw` | `throws` |\n|---|---|---|\n| Tempat | **di dalem** method | di **header** method |\n| Isinya | **satu object** exception | **daftar tipe** exception |\n| Artinya | \"lempar sekarang!\" | \"hati-hati, method ini bisa ngelempar ini\" |"
+     },
+     {
+      "t": "tutor",
+      "md": "Aturan **catch or declare**: method yang bisa ngelempar *checked* exception harus nangkep sendiri, **atau** nulis `throws` biar pemanggilnya yang ngurus."
+     }
+    ]
+   },
+   {
+    "title": "Exception naik lewat method",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "static int bagi(int a, int b) {\n  return a / b;\n}\nstatic int hitung(int x) {\n  int h = bagi(10, x);\n  System.out.println(\"hasil \" + h);\n  return h;\n}\n// di main:\ntry {\n  hitung(0);\n  System.out.println(\"selesai\");\n} catch (ArithmeticException e) {\n  System.out.println(\"ketangkep: \" + e.getMessage());\n}\nSystem.out.println(\"lanjut\");",
+       "steps": [
+        {
+         "line": 11,
+         "vars": [
+          [
+           "dipanggil",
+           "main"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`main` manggil `hitung(0)`.",
+          "id": "`main` manggil `hitung(0)`."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "dipanggil",
+           "main → hitung"
+          ],
+          [
+           "x",
+           "0"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`hitung` manggil `bagi(10, 0)`.",
+          "id": "`hitung` manggil `bagi(10, 0)`."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "dipanggil",
+           "main → hitung → bagi"
+          ],
+          [
+           "b",
+           "0"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`10 / 0` → **ArithmeticException** dilempar di sini.",
+          "id": "`10 / 0` → **ArithmeticException** dilempar di sini."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "dipanggil",
+           "main → hitung"
+          ],
+          [
+           "exception",
+           "ArithmeticException"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`bagi` gak punya `catch` → exception naik ke `hitung`. Di sana juga gak ada `catch`, jadi `println(\"hasil\")` **di-skip**.",
+          "id": "`bagi` gak punya `catch` → exception naik ke `hitung`. Di sana juga gak ada `catch`, jadi `println(\"hasil\")` **di-skip**."
+         }
+        },
+        {
+         "line": 11,
+         "vars": [
+          [
+           "dipanggil",
+           "main"
+          ],
+          [
+           "exception",
+           "ArithmeticException"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "Naik lagi ke `main`. Ini di dalem `try`, jadi `println(\"selesai\")` juga di-skip.",
+          "id": "Naik lagi ke `main`. Ini di dalem `try`, jadi `println(\"selesai\")` juga di-skip."
+         }
+        },
+        {
+         "line": 14,
+         "vars": [
+          [
+           "e",
+           "/ by zero"
+          ]
+         ],
+         "out": "ketangkep: / by zero\n",
+         "note": {
+          "en": "Ketemu `catch` yang cocok. Jalan di sini.",
+          "id": "Ketemu `catch` yang cocok. Jalan di sini."
+         }
+        },
+        {
+         "line": 16,
+         "vars": [],
+         "out": "ketangkep: / by zero\nlanjut\n",
+         "note": {
+          "en": "Abis `catch`, program **lanjut normal**.",
+          "id": "Abis `catch`, program **lanjut normal**."
+         }
+        }
+       ]
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "Exception **naik** terus dari method ke pemanggilnya sampai ketemu `catch` yang cocok. Kalau sampai `main` juga gak ketemu → program mati."
+     }
+    ]
+   },
+   {
+    "title": "Isi object exception",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "try {\n  int[] a = new int[2];\n  a[5] = 1;\n} catch (ArrayIndexOutOfBoundsException e) {\n  System.out.println(e.getMessage());\n  System.out.println(e);\n}",
+      "out": "Index 5 out of bounds for length 2\njava.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 2"
+     },
+     {
+      "t": "md",
+      "md": "| Method | Isinya |\n|---|---|\n| `getMessage()` | pesannya aja |\n| `toString()` | **nama class lengkap** + `: ` + pesan |\n| `printStackTrace()` | `toString()` + daftar method yang dilewatin (ke `System.err`) |\n| `getStackTrace()` | array `StackTraceElement` (nama method, nomor baris) |"
+     }
+    ]
+   },
+   {
+    "title": "Contoh: setter yang nolak nilai ngaco",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "class Lingkaran {\n  private double radius;\n  public void setRadius(double r) {\n    if (r < 0)\n      throw new IllegalArgumentException(\"Radius gak boleh negatif\");\n    radius = r;\n  }\n  public double getRadius() { return radius; }\n}\n\nLingkaran c = new Lingkaran();\ntry {\n  c.setRadius(5);\n  c.setRadius(-1);\n} catch (IllegalArgumentException e) {\n  System.out.println(e.getMessage());\n}\nSystem.out.println(c.getRadius());",
+      "out": "Radius gak boleh negatif\n5.0"
+     },
+     {
+      "t": "tutor",
+      "md": "`IllegalArgumentException` itu unchecked, jadi `setRadius` gak perlu `throws`. Radius-nya tetep 5.0, soalnya baris `radius = r` gak sempet jalan."
+     }
+    ]
+   },
+   {
+    "title": "finally dan kawan-kawan",
+    "kind": "section",
+    "sub": "Yang selalu jalan, ngelempar ulang, dan exception buatan sendiri.",
+    "blocks": []
+   },
+   {
+    "title": "finally selalu jalan",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "for (int b : new int[]{2, 0}) {\n  try {\n    System.out.println(\"hasil \" + 10 / b);\n  } catch (ArithmeticException e) {\n    System.out.println(\"error\");\n  } finally {\n    System.out.println(\"finally\");\n  }\n}",
+      "out": "hasil 5\nfinally\nerror\nfinally"
+     },
+     {
+      "t": "md",
+      "md": "| Yang kejadian di `try` | Alurnya |\n|---|---|\n| Gak ada exception | `try` selesai → **`finally`** → lanjut |\n| Exception, ada `catch` cocok | sisa `try` di-skip → `catch` → **`finally`** → lanjut |\n| Exception, **gak** ada `catch` cocok | sisa `try` di-skip → **`finally`** → exception naik ke pemanggil |"
+     },
+     {
+      "t": "tutor",
+      "md": "`finally` cocok buat **beres-beres**: nutup file, nutup koneksi. Jalan apa pun yang kejadian."
+     }
+    ]
+   },
+   {
+    "title": "finally bahkan setelah return",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "static int f() {\n  try {\n    return 1;\n  } finally {\n    System.out.println(\"finally jalan\");\n  }\n}\n\nSystem.out.println(f());",
+      "out": "finally jalan\n1"
+     },
+     {
+      "t": "trap",
+      "md": "`return` di `try` **gak bikin `finally` di-skip**. Nilai `1` disiapin, `finally` jalan dulu, baru method-nya beneran balik.\nKalau `finally` juga punya `return`, nilai dari `finally` yang **menang**."
+     }
+    ]
+   },
+   {
+    "title": "Lempar ulang dan chained exception",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "static void b() throws Exception {\n  throw new Exception(\"gagal di b\");\n}\nstatic void a() throws Exception {\n  try {\n    b();\n  } catch (Exception e) {\n    throw new Exception(\"gagal di a\", e);   // e jadi \"penyebab\"\n  }\n}\n\n// di main:\ntry {\n  a();\n} catch (Exception e) {\n  System.out.println(e.getMessage());\n  System.out.println(e.getCause().getMessage());\n}",
+      "out": "gagal di a\ngagal di b"
+     },
+     {
+      "t": "tutor",
+      "md": "**Rethrow**: tangkep, lakuin sesuatu (misalnya catat log), terus `throw e;` lagi biar pemanggil tau.\n**Chained**: bungkus exception lama ke exception baru yang lebih jelas. Yang lama tetep bisa diambil lewat `getCause()`."
+     }
+    ]
+   },
+   {
+    "title": "Bikin exception sendiri",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "class SaldoKurangException extends Exception {\n  private double kurang;\n  public SaldoKurangException(double kurang) {\n    super(\"Saldo kurang \" + kurang);\n    this.kurang = kurang;\n  }\n  public double getKurang() { return kurang; }\n}\n\nclass Rekening {\n  double saldo = 100;\n  void tarik(double x) throws SaldoKurangException {\n    if (x > saldo) throw new SaldoKurangException(x - saldo);\n    saldo -= x;\n  }\n}\n\nRekening r = new Rekening();\ntry {\n  r.tarik(30);\n  r.tarik(100);\n  System.out.println(\"gak kesini\");\n} catch (SaldoKurangException e) {\n  System.out.println(e.getMessage() + \", saldo \" + r.saldo);\n}",
+      "out": "Saldo kurang 30.0, saldo 70.0"
+     },
+     {
+      "t": "tutor",
+      "md": "`extends Exception` → **checked** (pemanggil wajib ngurus). `extends RuntimeException` → unchecked.\nPanggil `super(\"pesan\")` biar `getMessage()` ada isinya."
+     }
+    ]
+   },
+   {
+    "title": "Kapan pakai exception?",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Exception buat hal biasa",
+        "kind": "bad",
+        "code": "try {\n  System.out.println(s.length());\n} catch (NullPointerException e) {\n  System.out.println(\"s kosong\");\n}"
+       },
+       {
+        "label": "Cukup pakai if",
+        "kind": "good",
+        "code": "if (s != null)\n  System.out.println(s.length());\nelse\n  System.out.println(\"s kosong\");"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "Exception itu **mahal** (Java harus nyusun stack trace) dan bikin kode susah dibaca.\nPakai buat hal yang **beneran gak terduga** dan harus diurus pemanggil. Yang bisa dicek pakai `if`, cek aja pakai `if`."
+     }
+    ]
+   },
+   {
+    "title": "Urutan catch: yang spesifik duluan",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Compile error",
+        "kind": "bad",
+        "code": "try {\n  int x = 1 / 0;\n} catch (Exception e) {\n  System.out.println(\"umum\");\n} catch (ArithmeticException e) {\n  // gak akan pernah kepake\n}"
+       },
+       {
+        "label": "Subclass dulu",
+        "kind": "good",
+        "code": "try {\n  int x = 1 / 0;\n} catch (ArithmeticException e) {\n  System.out.println(\"aritmatika\");\n} catch (Exception e) {\n  System.out.println(\"umum\");\n}",
+        "out": "aritmatika"
+       }
+      ]
+     },
+     {
+      "t": "trap",
+      "md": "`catch` dicek **dari atas**. Kalau `Exception` duluan, dia nangkep semua, jadi `catch` di bawahnya gak kepake → **compile error**."
+     }
+    ]
+   },
+   {
+    "title": "Multi-catch",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "for (String s : new String[]{\"4\", \"0\", \"abc\"}) {\n  try {\n    System.out.println(100 / Integer.parseInt(s));\n  } catch (ArithmeticException | NumberFormatException e) {\n    System.out.println(\"gagal: \" + e.getClass().getSimpleName());\n  }\n}",
+      "out": "25\ngagal: ArithmeticException\ngagal: NumberFormatException"
+     },
+     {
+      "t": "tutor",
+      "md": "Penanganannya sama? Gabungin pakai `|`. Syaratnya: tipe-tipenya **gak boleh** saling turunan."
+     }
+    ]
+   },
+   {
+    "title": "Assertion",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "int umur = -3;\nassert umur >= 0 : \"umur negatif: \" + umur;"
+     },
+     {
+      "t": "md",
+      "md": "- `assert kondisi;` atau `assert kondisi : pesan;`\n- Kalau kondisinya `false` → `AssertionError`.\n- **Defaultnya mati.** Baru jalan kalau dijalanin pakai `java -ea Main`.\n- Buat ngecek **asumsi programmer** pas development, bukan buat ngecek input user."
+     }
+    ]
+   },
+   {
+    "title": "Text I/O",
+    "kind": "section",
+    "sub": "Nyimpen data ke file, terus dibaca lagi.",
+    "blocks": []
+   },
+   {
+    "title": "Class File",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "File f = new File(\"data/skor.txt\");   // cuma nama, file-nya belum tentu ada\nSystem.out.println(f.exists());\nSystem.out.println(f.getName());      // skor.txt\nSystem.out.println(f.length());       // ukuran byte, 0 kalau gak ada\nSystem.out.println(f.isDirectory());\nSystem.out.println(f.getAbsolutePath());\nf.delete();"
+     },
+     {
+      "t": "md",
+      "md": "| Method | Isinya |\n|---|---|\n| `exists()`, `isFile()`, `isDirectory()` | cek ada/jenisnya |\n| `getName()`, `getPath()`, `getAbsolutePath()` | nama dan lokasi |\n| `length()`, `lastModified()` | ukuran, waktu terakhir diubah |\n| `delete()`, `renameTo(f2)`, `mkdir()` | ngubah file/folder |"
+     },
+     {
+      "t": "trap",
+      "md": "`new File(...)` **gak bikin file** dan gak bisa baca/nulis isinya. Itu cuma \"alamat\". Buat isi file pakai `PrintWriter` dan `Scanner`.\nDi Windows path pakai `\\\\` di string (`\"c:\\\\book\\\\a.txt\"`), atau pakai `/` aja."
+     }
+    ]
+   },
+   {
+    "title": "Nulis dan baca file",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "import java.io.*;\nimport java.util.Scanner;\n\npublic class Main {\n  public static void main(String[] args) throws IOException {\n    File f = File.createTempFile(\"skor\", \".txt\");\n\n    try (PrintWriter out = new PrintWriter(f)) {   // nulis\n      out.println(\"Budi 90\");\n      out.println(\"Sari 85\");\n    }                                              // otomatis close()\n\n    try (Scanner in = new Scanner(f)) {            // baca\n      int total = 0;\n      while (in.hasNext()) {\n        String nama = in.next();\n        int nilai = in.nextInt();\n        System.out.println(nama + \" -> \" + nilai);\n        total += nilai;\n      }\n      System.out.println(\"Total \" + total);\n    }\n    f.delete();\n  }\n}",
+      "out": "Budi -> 90\nSari -> 85\nTotal 175"
+     },
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "`new PrintWriter(file)`",
+        "text": "bikin file baru (**nimpa** kalau udah ada), terus `print`/`println`/`printf` ke file"
+       },
+       {
+        "title": "`new Scanner(file)`",
+        "text": "baca file pakai `next()`, `nextInt()`, `nextLine()`, `hasNext()`"
+       },
+       {
+        "title": "`throws IOException`",
+        "text": "bikin `PrintWriter`/`Scanner` dari file bisa ngelempar `FileNotFoundException` (checked)"
+       },
+       {
+        "title": "try-with-resources",
+        "text": "`try (X x = ...) { }` nutup otomatis, gak perlu `close()`"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "try-with-resources",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "close manual",
+        "kind": "bad",
+        "code": "PrintWriter out = new PrintWriter(f);\nout.println(\"halo\");\nout.close();   // lupa ini → isi file bisa kosong\n// kalau println error, close gak kepanggil"
+       },
+       {
+        "label": "Otomatis",
+        "kind": "good",
+        "code": "try (PrintWriter out = new PrintWriter(f)) {\n  out.println(\"halo\");\n}   // close() dipanggil walaupun ada exception"
+       }
+      ]
+     },
+     {
+      "t": "trap",
+      "md": "`PrintWriter` nyimpen tulisan di **buffer** dulu. Kalau gak di-`close()`, file-nya bisa **kosong**.\nResource di dalem `try (...)` harus class yang `implements AutoCloseable`."
+     }
+    ]
+   },
+   {
+    "title": "Cara Scanner baca token",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "- `next()`, `nextInt()`, `nextDouble()`: **lewatin spasi/enter di depan**, terus baca sampai ketemu spasi/enter. Spasi/enter di belakangnya **gak dibuang**.\n- `nextLine()`: baca **semua sisa baris** sampai enter, terus buang enter-nya."
+     },
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Jebakan nextInt + nextLine",
+        "kind": "bad",
+        "code": "Scanner in = new Scanner(\"25\\nBudi Santoso\\n\");\nint umur = in.nextInt();\nString nama = in.nextLine();     // sisa baris \"25\" → \"\"\nSystem.out.println(\"[\" + umur + \"][\" + nama + \"]\");",
+        "out": "[25][]"
+       },
+       {
+        "label": "Buang dulu sisa barisnya",
+        "kind": "good",
+        "code": "Scanner in = new Scanner(\"25\\nBudi Santoso\\n\");\nint umur = in.nextInt();\nin.nextLine();                   // buang enter\nString nama = in.nextLine();\nSystem.out.println(\"[\" + umur + \"][\" + nama + \"]\");",
+        "out": "[25][Budi Santoso]"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "`new Scanner(String)` baca dari **teks**, bukan dari file. Enak buat latihan dan sering muncul di soal."
+     }
+    ]
+   },
+   {
+    "title": "Soal: ganti kata di file",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Tugasnya:** `java ReplaceText asal.txt tujuan.txt lama baru` → salin file, tiap `lama` diganti `baru`."
+     },
+     {
+      "t": "code",
+      "code": "public static void main(String[] args) throws Exception {\n  if (args.length != 4) {\n    System.out.println(\"Pakai: java ReplaceText asal tujuan lama baru\");\n    System.exit(1);\n  }\n  File asal = new File(args[0]), tujuan = new File(args[1]);\n  if (!asal.exists()) { System.out.println(\"File asal gak ada\"); System.exit(2); }\n  if (tujuan.exists()) { System.out.println(\"File tujuan udah ada\"); System.exit(3); }\n\n  try (Scanner in = new Scanner(asal);\n       PrintWriter out = new PrintWriter(tujuan)) {\n    while (in.hasNextLine())\n      out.println(in.nextLine().replaceAll(args[2], args[3]));\n  }\n}"
+     },
+     {
+      "t": "tutor",
+      "md": "Dua resource sekaligus di satu `try (...)`, dipisah `;`. Ditutup **kebalikan** urutan bukanya."
+     }
+    ]
+   },
+   {
+    "title": "Baca dari web",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "URL url = new URL(\"https://www.example.com/index.html\");\ntry (Scanner in = new Scanner(url.openStream())) {\n  int baris = 0;\n  while (in.hasNextLine()) { in.nextLine(); baris++; }\n  System.out.println(baris + \" baris\");\n} catch (MalformedURLException e) {\n  System.out.println(\"URL-nya salah format\");\n} catch (IOException e) {\n  System.out.println(\"Gak bisa konek\");\n}"
+     },
+     {
+      "t": "md",
+      "md": "- `url.openStream()` ngasih `InputStream`, terus dibungkus `Scanner`. Bacanya sama kayak file.\n- **Web crawler** = baca halaman, cari semua `http...`, masukin ke antrian (`ArrayList`), kunjungin satu-satu, catat yang udah dikunjungin biar gak muter."
+     },
+     {
+      "t": "trap",
+      "md": "`MalformedURLException` turunan `IOException`, jadi `catch`-nya harus **duluan**."
+     }
+    ]
+   },
+   {
+    "title": "Cek diri sendiri",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Outputnya?",
+      "options": [
+       "`1 2 4 5`",
+       "`1 3 4 5`",
+       "`1 3 5`",
+       "`1 3 4`"
+      ],
+      "answer": 1,
+      "why": "`5 / 0` ngelempar exception → `print(\"2 \")` di-skip → `catch` (3) → `finally` (4) → lanjut normal (5).",
+      "code": "try {\n  System.out.print(\"1 \");\n  int x = 5 / 0;\n  System.out.print(\"2 \");\n} catch (ArithmeticException e) {\n  System.out.print(\"3 \");\n} finally {\n  System.out.print(\"4 \");\n}\nSystem.out.print(\"5\");"
+     },
+     {
+      "t": "quiz",
+      "q": "Pilih **semua** yang **checked** exception.",
+      "options": [
+       "`IOException`",
+       "`ArithmeticException`",
+       "`NullPointerException`",
+       "`FileNotFoundException`"
+      ],
+      "answer": [
+       0,
+       3
+      ],
+      "why": "Turunan `RuntimeException` (Arithmetic, NullPointer) itu unchecked. `IOException` dan turunannya (`FileNotFoundException`) itu checked."
+     },
+     {
+      "t": "quiz",
+      "q": "Outputnya?",
+      "options": [
+       "`[567]`",
+       "`[ 567]`",
+       "`[]`",
+       "`[34 567]`"
+      ],
+      "answer": 1,
+      "why": "`nextInt()` baca `34` dan **berhenti sebelum spasi**. `nextLine()` ngambil sisa barisnya, termasuk spasi di depan → `\" 567\"`.",
+      "code": "Scanner in = new Scanner(\"34 567\");\nint a = in.nextInt();\nString s = in.nextLine();\nSystem.out.println(\"[\" + s + \"]\");"
+     },
+     {
+      "t": "quiz",
+      "q": "`f()` ngembaliin berapa?",
+      "options": [
+       "`1`",
+       "`2`",
+       "compile error",
+       "exception"
+      ],
+      "answer": 1,
+      "why": "`return 1` disiapin, tapi `finally` jalan dulu dan **`return 2`**. Return dari `finally` yang menang.",
+      "code": "static int f() {\n  try { return 1; }\n  finally { return 2; }\n}"
+     },
+     {
+      "t": "quiz",
+      "q": "Bedanya `throw` sama `throws`?",
+      "options": [
+       "Sama aja",
+       "`throw` di header, `throws` di dalem method",
+       "`throw` ngelempar satu object di dalem method, `throws` di header buat daftar tipe",
+       "`throws` cuma buat unchecked"
+      ],
+      "answer": 2,
+      "why": "`throw new X()` = aksi ngelempar sekarang. `throws X, Y` = pengumuman di header bahwa method ini bisa ngelempar X atau Y."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "chapter": 13,
+  "title": "Abstract Classes and Interfaces",
+  "sub": "Class yang setengah jadi, dan kontrak yang bisa dipakai class mana aja",
+  "slides": [
+   {
+    "title": "Abstract Classes and Interfaces",
+    "kind": "section",
+    "sub": "Class yang **sengaja dibikin setengah jadi**, dan **kontrak** yang bisa ditempel ke class mana aja.",
+    "blocks": []
+   },
+   {
+    "title": "Masalah pembuka",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Di Bab 11, `Shape` punya warna. Tapi **luasnya berapa?** `Shape` gak tau, soalnya rumus luas beda-beda tiap bentuk.\nKalau `getLuas()` ditaruh di `Shape` dengan `return 0;`, itu bohong. Kalau gak ditaruh, `shape.getLuas()` gak bisa dipanggil (compile error, inget *matching* di Bab 11)."
+     },
+     {
+      "t": "tutor",
+      "md": "Solusinya: **abstract method**. `Shape` bilang \"semua bentuk **pasti** punya `getLuas()`, tapi isinya diurus anak-anaknya\"."
+     }
+    ]
+   },
+   {
+    "title": "Target bab ini",
+    "blocks": [
+     {
+      "t": "goals",
+      "items": [
+       "Bikin **abstract class** dan **abstract method**",
+       "Hafal **aturan** abstract class (apa yang boleh, apa yang error)",
+       "Pakai class **`Number`** dan **`Calendar`**",
+       "Bikin dan pakai **interface**",
+       "Implement **`Comparable`** biar bisa di-sort",
+       "Bedain **shallow** vs **deep** copy pakai **`Cloneable`**",
+       "Milih: **abstract class atau interface?**"
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "Soal Bab 13 di mock kebanyakan soal **aturan**: \"mana yang compile?\". Fokus di slide aturan."
+     }
+    ]
+   },
+   {
+    "title": "Abstract class",
+    "kind": "section",
+    "sub": "Class yang gak bisa di-`new`, isinya cetakan buat anak-anaknya.",
+    "blocks": []
+   },
+   {
+    "title": "Abstract class dan method",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "abstract class Bentuk {\n  private String warna = \"putih\";\n  public String getWarna() { return warna; }\n  public abstract double getLuas();          // gak ada badan\n  public boolean lebihBesar(Bentuk lain) {\n    return getLuas() > lain.getLuas();       // dipakai walaupun belum ada isinya\n  }\n}\nclass Lingkaran extends Bentuk {\n  private double r;\n  Lingkaran(double r) { this.r = r; }\n  public double getLuas() { return Math.PI * r * r; }\n}\nclass Persegi extends Bentuk {\n  private double s;\n  Persegi(double s) { this.s = s; }\n  public double getLuas() { return s * s; }\n}\n\nBentuk[] b = { new Lingkaran(1), new Persegi(2) };\nfor (Bentuk x : b)\n  System.out.printf(\"%.2f%n\", x.getLuas());\nSystem.out.println(b[1].lebihBesar(b[0]));",
+      "out": "3.14\n4.00\ntrue"
+     },
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "`abstract class`",
+        "text": "class yang **gak bisa** di-`new`, cuma buat diturunin"
+       },
+       {
+        "title": "`abstract` method",
+        "text": "cuma header + `;`, **gak ada badan** `{ }`"
+       },
+       {
+        "title": "Subclass",
+        "text": "**wajib** ngisi semua abstract method (atau ikut jadi abstract)"
+       },
+       {
+        "title": "Gunanya",
+        "text": "`Bentuk x` bisa manggil `x.getLuas()` → polymorphism"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Method abstract dipanggil, isinya dari anak",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "Bentuk a = new Lingkaran(1);\nBentuk b = new Persegi(2);\nboolean hasil = b.lebihBesar(a);\nSystem.out.println(hasil);",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "a",
+           "Lingkaran r=1"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "Variabelnya bertipe `Bentuk`, object aslinya `Lingkaran`.",
+          "id": "Variabelnya bertipe `Bentuk`, object aslinya `Lingkaran`."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "a",
+           "Lingkaran r=1"
+          ],
+          [
+           "b",
+           "Persegi s=2"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "b.getLuas()",
+           "4.0 (versi Persegi)"
+          ],
+          [
+           "a.getLuas()",
+           "3.14… (versi Lingkaran)"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`lebihBesar` ditulis di `Bentuk`, tapi `getLuas()` di dalemnya kena **dynamic binding** → versi object aslinya.",
+          "id": "`lebihBesar` ditulis di `Bentuk`, tapi `getLuas()` di dalemnya kena **dynamic binding** → versi object aslinya."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "hasil",
+           "true"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`4.0 > 3.14` → `true`.",
+          "id": "`4.0 > 3.14` → `true`."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "hasil",
+           "true"
+          ]
+         ],
+         "out": "true\n",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        }
+       ]
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "Superclass bisa **pakai** method yang isinya belum ada. Isinya baru ketauan pas jalan, dari object aslinya."
+     }
+    ]
+   },
+   {
+    "title": "Aturan abstract class",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Pernyataan | Bener? |\n|---|---|\n| Abstract method **cuma boleh** ada di abstract class | ✓ |\n| Abstract class **gak bisa** di-`new` | ✓ `new Bentuk()` error |\n| Abstract class **boleh punya constructor** | ✓ dipanggil lewat `super()` dari anaknya |\n| Abstract class **boleh gak punya** abstract method sama sekali | ✓ |\n| Subclass dari class konkret **boleh** jadi abstract | ✓ (`Object` konkret, `Bentuk` abstract) |\n| Subclass boleh override method konkret jadi **abstract** | ✓ |\n| Abstract class bisa dipakai jadi **tipe** | ✓ `Bentuk[] b = new Bentuk[10];` (array-nya, bukan object Bentuk) |\n| Abstract method boleh `static` | ✗ |"
+     },
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Class biasa + abstract method",
+        "kind": "bad",
+        "code": "class A {\n  abstract void m();   // error: A harus abstract\n}"
+       },
+       {
+        "label": "new abstract class",
+        "kind": "bad",
+        "code": "abstract class A { }\nA x = new A();         // error"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Class Number",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "`Number` itu **abstract class**, induk dari `Integer`, `Double`, `Long`, `BigInteger`, `BigDecimal`, …\nIsinya abstract method `intValue()`, `longValue()`, `doubleValue()`, `floatValue()`."
+     },
+     {
+      "t": "code",
+      "code": "Number[] angka = { 5, 2.5, new BigInteger(\"100\") };\ndouble total = 0;\nfor (Number n : angka)\n  total += n.doubleValue();     // tiap anak punya versinya sendiri\nSystem.out.println(total);",
+      "out": "107.5"
+     },
+     {
+      "t": "trap",
+      "md": "`Number n = 7; Double d = (Double) n;` → lolos compile, tapi object aslinya `Integer`, jadi pas jalan **`ClassCastException`**. Mau angkanya? Pakai `n.doubleValue()`."
+     }
+    ]
+   },
+   {
+    "title": "Calendar dan GregorianCalendar",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "Calendar c = new GregorianCalendar(2026, 11, 4);   // bulan mulai dari 0 → 11 = Desember\nSystem.out.println(c.get(Calendar.YEAR));\nSystem.out.println(c.get(Calendar.MONTH));\nSystem.out.println(c.get(Calendar.DAY_OF_MONTH));\nSystem.out.println(c.get(Calendar.DAY_OF_WEEK));     // 1 = Minggu, ..., 7 = Sabtu\nc.add(Calendar.DAY_OF_MONTH, 30);\nSystem.out.println(c.get(Calendar.MONTH) + \" \" + c.get(Calendar.DAY_OF_MONTH));",
+      "out": "2026\n11\n4\n6\n0 3"
+     },
+     {
+      "t": "tutor",
+      "md": "`Calendar` itu **abstract class**, `GregorianCalendar` anaknya yang konkret. Contoh nyata pola Bab 13.\nTanggal 4 Desember 2026 hari **Jumat** (6). Tambah 30 hari → 3 Januari 2027, bulannya `0`."
+     },
+     {
+      "t": "trap",
+      "md": "`MONTH` mulai dari **0** (Januari = 0, Desember = 11), tapi `DAY_OF_MONTH` mulai dari **1**."
+     }
+    ]
+   },
+   {
+    "title": "Interface",
+    "kind": "section",
+    "sub": "Kontrak \"bisa ngapain\", boleh dipasang ke class mana aja.",
+    "blocks": []
+   },
+   {
+    "title": "Bikin dan pakai interface",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "interface BisaTerbang {\n  String terbang();\n}\nclass Hewan { }\nclass Burung extends Hewan implements BisaTerbang {\n  public String terbang() { return \"kepak sayap\"; }\n}\nclass Pesawat implements BisaTerbang {\n  public String terbang() { return \"nyalain mesin jet\"; }\n}\n\nObject[] benda = { new Burung(), new Pesawat(), new Hewan() };\nfor (Object o : benda)\n  if (o instanceof BisaTerbang)\n    System.out.println(((BisaTerbang) o).terbang());\n  else\n    System.out.println(\"gak bisa terbang\");",
+      "out": "kepak sayap\nnyalain mesin jet\ngak bisa terbang"
+     },
+     {
+      "t": "tutor",
+      "md": "`Burung` sama `Pesawat` gak ada hubungan keluarga sama sekali, tapi dua-duanya **bisa terbang**. Itu yang dikasih interface: sifat yang sama buat class yang beda keluarga.\nSatu class boleh `extends` **satu** class, tapi `implements` **banyak** interface: `class Bebek extends Hewan implements BisaTerbang, BisaRenang`."
+     }
+    ]
+   },
+   {
+    "title": "Isi interface",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Yang ditulis | Yang dibaca compiler |\n|---|---|\n| `int MAX = 10;` | `public static final int MAX = 10;` (konstanta) |\n| `void m();` | `public abstract void m();` |\n| `default void n() { ... }` | method **dengan badan**, boleh di-override (Java 8+) |\n| `static void s() { ... }` | method static, dipanggil `NamaInterface.s()` |"
+     },
+     {
+      "t": "code",
+      "code": "interface Sapa {\n  String nama();\n  default String halo() { return \"Halo, \" + nama(); }\n}\nclass Budi implements Sapa {\n  public String nama() { return \"Budi\"; }\n}\n\nSystem.out.println(new Budi().halo());",
+      "out": "Halo, Budi"
+     },
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Lupa public",
+        "kind": "bad",
+        "code": "interface I { void m(); }\nclass A implements I {\n  void m() { }   // default < public → error\n}"
+       },
+       {
+        "label": "Pakai public",
+        "kind": "good",
+        "code": "interface I { void m(); }\nclass A implements I {\n  public void m() { }\n}"
+       }
+      ]
+     },
+     {
+      "t": "trap",
+      "md": "Method interface otomatis **`public`**. Class yang implement **wajib** nulis `public`, kalau gak, aksesnya jadi lebih sempit → compile error."
+     }
+    ]
+   },
+   {
+    "title": "Interface Comparable",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "class Mahasiswa implements Comparable<Mahasiswa> {\n  String nama; double ipk;\n  Mahasiswa(String n, double i) { nama = n; ipk = i; }\n  @Override public int compareTo(Mahasiswa o) {\n    if (ipk > o.ipk) return 1;\n    else if (ipk < o.ipk) return -1;\n    else return 0;\n  }\n  @Override public String toString() { return nama + \"(\" + ipk + \")\"; }\n}\n\nMahasiswa[] m = { new Mahasiswa(\"Budi\", 3.2), new Mahasiswa(\"Sari\", 3.8), new Mahasiswa(\"Andi\", 2.9) };\nArrays.sort(m);                        // sort pakai compareTo kita\nSystem.out.println(Arrays.toString(m));\nSystem.out.println(m[0].compareTo(m[2]));",
+      "out": "[Andi(2.9), Budi(3.2), Sari(3.8)]\n-1"
+     },
+     {
+      "t": "md",
+      "md": "`x.compareTo(y)` → **negatif** kalau `x` lebih kecil, **0** kalau sama, **positif** kalau lebih besar."
+     },
+     {
+      "t": "trap",
+      "md": "`Arrays.sort` sama `Collections.sort` butuh elemen yang **`implements Comparable`**. Kalau gak → **`ClassCastException`** pas jalan."
+     }
+    ]
+   },
+   {
+    "title": "compareTo bawaan",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "System.out.println(\"apel\".compareTo(\"jeruk\"));   // 'a' - 'j'\nSystem.out.println(\"abc\".compareTo(\"abcde\"));    // panjang 3 - 5\nSystem.out.println(Integer.valueOf(7).compareTo(3));\nSystem.out.println(Double.valueOf(2.5).compareTo(2.5));",
+      "out": "-9\n-2\n1\n0"
+     },
+     {
+      "t": "tutor",
+      "md": "`String`, `Integer`, `Double`, `Character`, `BigInteger`, `Date`… semuanya udah `implements Comparable`.\n`String.compareTo` ngasih **selisih huruf pertama yang beda**. Kalau satu awalan dari yang lain, selisih **panjangnya**."
+     }
+    ]
+   },
+   {
+    "title": "Cloneable: shallow vs deep copy",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Shallow: array-nya dipakai bareng",
+        "kind": "bad",
+        "code": "class Kelas implements Cloneable {\n  String nama; int[] nilai;\n  Kelas(String n, int[] v) { nama = n; nilai = v; }\n  @Override public Kelas clone() {\n    try {\n      return (Kelas) super.clone();        // salin field apa adanya\n    } catch (CloneNotSupportedException e) { return null; }\n  }\n}\n\nKelas a = new Kelas(\"A\", new int[]{80, 90});\nKelas b = a.clone();\nb.nilai[0] = 0;\nSystem.out.println(a == b);\nSystem.out.println(a.nilai == b.nilai);\nSystem.out.println(a.nilai[0]);",
+        "out": "false\ntrue\n0"
+       },
+       {
+        "label": "Deep: array-nya disalin juga",
+        "kind": "good",
+        "code": "class Kelas implements Cloneable {\n  String nama; int[] nilai;\n  Kelas(String n, int[] v) { nama = n; nilai = v; }\n  @Override public Kelas clone() {\n    try {\n      Kelas k = (Kelas) super.clone();\n      k.nilai = nilai.clone();             // array-nya disalin juga\n      return k;\n    } catch (CloneNotSupportedException e) { return null; }\n  }\n}\n\nKelas a = new Kelas(\"A\", new int[]{80, 90});\nKelas b = a.clone();\nb.nilai[0] = 0;\nSystem.out.println(a == b);\nSystem.out.println(a.nilai == b.nilai);\nSystem.out.println(a.nilai[0]);",
+        "out": "false\nfalse\n80"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "`super.clone()` nyalin field **apa adanya**. Field `int` nilainya kesalin, tapi field array/object yang kesalin cuma **alamatnya** → `a` sama `b` megang array yang **sama**. Itu **shallow copy**.\n**Deep copy** = field object-nya di-clone juga."
+     },
+     {
+      "t": "trap",
+      "md": "`Cloneable` itu **marker interface**: isinya kosong, cuma tanda. Lupa `implements Cloneable`? `super.clone()` ngelempar **`CloneNotSupportedException`**."
+     }
+    ]
+   },
+   {
+    "title": "Interface atau abstract class?",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| | Abstract class | Interface |\n|---|---|---|\n| Field | bebas | cuma `public static final` |\n| Constructor | **ada** | **gak ada** |\n| Method | bebas (abstract atau konkret) | abstract, `default`, `static` |\n| Diwarisi | cuma **satu** (`extends`) | **banyak** (`implements A, B`) |\n| Hubungannya | **is-a kuat**: \"Lingkaran **adalah** Bentuk\" | **is-kind-of / bisa**: \"Burung **bisa** terbang\" |"
+     },
+     {
+      "t": "tutor",
+      "md": "Pegangan simpel: hubungan keluarga yang jelas (anak-induk) → **abstract class**. Sifat/kemampuan yang bisa ditempel ke siapa aja → **interface**.\nInterface juga bisa `extends` interface lain, boleh **lebih dari satu**: `interface C extends A, B`."
+     },
+     {
+      "t": "trap",
+      "md": "Dua interface punya **konstanta** nama sama, atau **default method** dengan header sama → class yang implement dua-duanya harus override biar jelas (kalau enggak, compile error)."
+     }
+    ]
+   },
+   {
+    "title": "Soal: class Rasional",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Tugasnya:** bikin pecahan yang selalu **disederhanain** (pakai FPB/gcd), bisa ditambah, bisa dibandingin."
+     },
+     {
+      "t": "code",
+      "code": "class Rasional implements Comparable<Rasional> {\n  private long a, b;                       // artinya a/b, b selalu positif\n  Rasional(long a, long b) {\n    long g = gcd(Math.abs(a), Math.abs(b));\n    this.a = (b > 0 ? 1 : -1) * a / g;\n    this.b = Math.abs(b) / g;\n  }\n  static long gcd(long x, long y) { return y == 0 ? x : gcd(y, x % y); }\n  Rasional tambah(Rasional o) { return new Rasional(a * o.b + b * o.a, b * o.b); }\n  @Override public int compareTo(Rasional o) { return Long.compare(a * o.b, o.a * b); }\n  @Override public String toString() { return b == 1 ? a + \"\" : a + \"/\" + b; }\n}\n\nRasional x = new Rasional(1, 2), y = new Rasional(1, 3);\nSystem.out.println(x.tambah(y));\nSystem.out.println(new Rasional(4, -6));\nSystem.out.println(x.compareTo(y));\nSystem.out.println(new Rasional(2, 4).tambah(new Rasional(1, 2)));",
+      "out": "5/6\n-2/3\n1\n1"
+     },
+     {
+      "t": "tutor",
+      "md": "Constructor-nya langsung nyederhanain: `4/-6` → bagi gcd 2 → tanda minus dipindah ke atas → `-2/3`.\nObject-nya **immutable** (gak ada setter), `tambah` bikin object **baru**. Persis kayak `BigInteger` di Bab 10."
+     }
+    ]
+   },
+   {
+    "title": "Panduan desain class",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Prinsip | Maksudnya |\n|---|---|\n| **Cohesion** | satu class = satu hal. `Mahasiswa` gak ngurusin gaji dosen |\n| **Consistency** | nama dan gaya seragam, kasih constructor tanpa argumen kalau masuk akal |\n| **Encapsulation** | field `private`, akses lewat getter/setter |\n| **Clarity** | method gampang ditebak gunanya, gak bergantung urutan pemanggilan |\n| **Completeness** | sediain method yang wajar dibutuhin pemakainya |\n| **Instance vs static** | data yang beda tiap object → instance. Data bersama → `static` |\n| **Inheritance vs composition** | is-a → `extends`, has-a → field |"
+     },
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Desain jelek",
+        "kind": "bad",
+        "code": "class Akun {\n  public double saldo;            // bisa diubah siapa aja\n  public static String pemilik;   // semua akun pemiliknya sama?!\n}"
+       },
+       {
+        "label": "Lebih baik",
+        "kind": "good",
+        "code": "class Akun {\n  private double saldo;\n  private String pemilik;\n  public double getSaldo() { return saldo; }\n  public void setor(double x) { if (x > 0) saldo += x; }\n}"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Cek diri sendiri",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Mana yang **compile**?",
+      "options": [
+       "`class A { abstract void m(); }`",
+       "`abstract class A { abstract void m() { } }`",
+       "`abstract class A { abstract void m(); }`",
+       "`abstract class A { void m(); }`"
+      ],
+      "answer": 2,
+      "why": "Abstract method harus di abstract class **dan** gak punya badan. Method biasa (bukan abstract) harus punya badan."
+     },
+     {
+      "t": "quiz",
+      "q": "Outputnya?",
+      "options": [
+       "`7.0`",
+       "`7`",
+       "compile error",
+       "`ClassCastException` pas jalan"
+      ],
+      "answer": 3,
+      "why": "`7` di-autobox jadi **`Integer`**. Cast `Number` → `Double` lolos compile (Double turunan Number), tapi object aslinya Integer → error pas jalan.",
+      "code": "Number n = 7;\nDouble d = (Double) n;\nSystem.out.println(d);"
+     },
+     {
+      "t": "quiz",
+      "q": "Outputnya?",
+      "options": [
+       "`9`",
+       "`1`",
+       "`0`",
+       "compile error"
+      ],
+      "answer": 1,
+      "why": "`clone()` array bikin array **baru**. `b[0] = 9` gak ngubah `a`.",
+      "code": "int[] a = {1, 2};\nint[] b = a.clone();\nb[0] = 9;\nSystem.out.println(a[0]);"
+     },
+     {
+      "t": "quiz",
+      "q": "Di `interface I { int X = 5; }`, `X` itu…",
+      "options": [
+       "variabel instance biasa",
+       "`private static`",
+       "`public static final`",
+       "`public abstract`"
+      ],
+      "answer": 2,
+      "why": "Semua field di interface otomatis **`public static final`** = konstanta. `I.X = 6;` → compile error."
+     },
+     {
+      "t": "quiz",
+      "q": "Pilih **semua** yang bener.",
+      "options": [
+       "Abstract class boleh punya constructor",
+       "Interface boleh punya constructor",
+       "Satu class boleh implement banyak interface",
+       "Abstract class bisa di-`new` kalau gak punya abstract method"
+      ],
+      "answer": [
+       0,
+       2
+      ],
+      "why": "Interface **gak punya** constructor. Abstract class **tetep gak bisa** di-`new`, walaupun isinya gak ada abstract method."
+     }
+    ]
+   }
+  ]
+ }
+]
