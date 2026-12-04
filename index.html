@@ -397,7 +397,7 @@
   .qc-q { font-weight: 650; }
   .qc-row { display: flex; gap: 8px; margin-top: 10px; align-items: flex-start; }
   .qc-row .fill { flex: 1; }
-  .qc-row textarea.fill { font-family: var(--mono, ui-monospace, monospace); resize: vertical; }
+  .qc-row textarea.fill, .fill-row textarea.fill { font-family: var(--mono, ui-monospace, monospace); resize: vertical; }
   .qc-btns { display: flex; gap: 8px; }
   .qc-btns button { min-height: 48px; }
   .qc-btns .primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
@@ -1117,7 +1117,10 @@ function quizCard(subject, q, src, on = {}) {
     answerBox = el("div", { class: "opts" }, el("div", { class: "fill-row open" }, input, btn));
   } else if (q.accept) {  // fill-in question: typed answer, checked against the accepted answers
     const norm = s => s.replace(/[\s\p{P}]/gu, "").toLowerCase();
-    const input = el("input", { type: "text", class: "fill", placeholder: ui().typeHere, lang: "zh-CN" });
+    // a "write the output" question (it has code) gets a box where Enter starts a new line; Ctrl+Enter checks
+    const lines = !!q.code;
+    const input = lines ? el("textarea", { class: "fill", rows: 4, placeholder: ui().typeHere, spellcheck: "false" })
+                        : el("input", { type: "text", class: "fill", placeholder: ui().typeHere, lang: "zh-CN" });
     const err = el("div", { class: "fill-err" }); err.hidden = true;
     const btn = el("button", { onclick: () => {
       if (!norm(input.value)) { err.textContent = ui().typeFirst; err.hidden = false; return; }
@@ -1135,8 +1138,8 @@ function quizCard(subject, q, src, on = {}) {
       }
     } }, ui().check);
     input.oninput = () => { err.hidden = true; };
-    input.onkeydown = e => { if (e.key === "Enter") btn.click(); };
-    answerBox = el("div", { class: "opts" }, el("div", { class: "fill-row" }, input, btn), err);
+    input.onkeydown = e => { if (e.key === "Enter" && (!lines || e.ctrlKey || e.metaKey)) { e.preventDefault(); btn.click(); } };
+    answerBox = el("div", { class: "opts" }, el("div", { class: "fill-row" + (lines ? " open" : "") }, input, btn), err);
   } else if (Array.isArray(q.answer)) {  // several right options: pick all of them, then Check
     const picked = new Set();
     const err = el("div", { class: "fill-err" }, ui().pickFirst); err.hidden = true;
