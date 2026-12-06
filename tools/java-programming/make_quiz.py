@@ -108,6 +108,7 @@ for f in json.load(open(os.path.join(BANK, "fixes.json"), encoding="utf-8")):
 # Mock Guru III (write the output) and IV (programs) as quizzes too, rebuilt each run from the Mock Guru slides,
 # whose accepted answers make_mock.py already checked with the JDK. IV's "plan it above / try it in the editor"
 # line only makes sense on the slide, so it is dropped; its model program opens after answering (q["solution"]).
+# Each IV task also links to its LeetCode-style page in the Code editor (q["code_ref"]).
 IS_MOCK34 = re.compile(r"^Mock Guru · (III|IV)\.")
 SLIDE_ONLY = re.compile(r"\n(Plan it with|Rencanain pake).*$")
 mock34 = {"III": {"chapter": {"en": "Mock Guru · III. Predict the output", "id": "Mock Guru · III. Tebak output"},
@@ -126,6 +127,7 @@ for s in json.load(open(os.path.join(ROOT, "java-programming", "slides.json"), e
          "accept": qc["accept"], "why": {"en": qc["a"], "id": i["quick_check"]["a"]}}
     if s.get("code"): q["code"] = s["code"]
     if qc.get("solution"): q["solution"] = qc["solution"]
+    if part[1] == "IV": q["code_ref"] = s["title"].split(" · ")[0]  # the same task in the Code editor (code.json ref)
     mock34[part[1]]["questions"].append(q)
 for m in mock34.values():
     m["chapter"] = {k: f"{v} ({len(m['questions'])})" for k, v in m["chapter"].items()}

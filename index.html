@@ -516,6 +516,7 @@
   .lc-test summary { cursor: pointer; font: 600 .9rem ui-monospace, Menlo, Consolas, monospace; min-height: 28px; }
   .lc-test pre { margin-top: 6px; }
   .lc-total { margin-top: 6px; }
+  .code-it { display: inline-block; margin: 4px 0 12px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--text); font-weight: 700; text-decoration: none; }
   .btn-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; padding: 8px 16px; border-radius: 10px; text-decoration: none;
               font-weight: 700; color: var(--on-accent); background: var(--accent); }
 
@@ -679,7 +680,7 @@ const UI = {
         projTasks: "📄 Practice projects: task sheet (PDF)", hints: "Hints", showHint: (k, n) => `💡 Show hint ${k} / ${n}`,
         openSolution: "📄 Open the solution (PDF)",
         codingIntro: "Every Mock Guru question with code, LeetCode style: the problem on one side, an editor that runs real Java on the other.",
-        codeDone: (d, t) => `${d} / ${t} solved`, toSlide: "View slide →", showSolution: "Show the answer",
+        codeDone: (d, t) => `${d} / ${t} solved`, toSlide: "View slide →", showSolution: "Show the answer", codeIt: "⌨ Code it in the editor (Run + Submit)",
         kind: { run: "Run & check", fill: "Fill the blank", output: "Predict the output", task: "Write the program" },
         how: { run: "▶ Run the code to check your answer, then change it and see what happens.",
                fill: "Replace the ____ so the program compiles, then ✓ Submit.",
@@ -736,7 +737,7 @@ const UI = {
         projTasks: "📄 Proyek latihan: lembar soal (PDF)", hints: "Hint", showHint: (k, n) => `💡 Lihat hint ${k} / ${n}`,
         openSolution: "📄 Buka solusi (PDF)",
         codingIntro: "Semua soal Mock Guru yang ada kodenya, gaya LeetCode: soal di satu sisi, editor yang nge-run Java beneran di sisi lain.",
-        codeDone: (d, t) => `${d} / ${t} beres`, toSlide: "Liat slide →", showSolution: "Liat jawabannya",
+        codeDone: (d, t) => `${d} / ${t} beres`, toSlide: "Liat slide →", showSolution: "Liat jawabannya", codeIt: "⌨ Kerjain di editor (Run + Submit)",
         kind: { run: "Run & cek", fill: "Isi yang kosong", output: "Tebak output", task: "Bikin program" },
         how: { run: "▶ Run kodenya buat ngecek jawaban lu, terus coba ubah-ubah dan liat apa yang kejadian.",
                fill: "Ganti ____ biar programnya bisa di-compile, terus ✓ Submit.",
@@ -1173,6 +1174,7 @@ function quizCard(subject, q, src, on = {}) {
     el("div", { class: "src" }, el("span", {}, src), starBtn(subject.id, id)),
     el("p", { class: "stem" }, codeText(tr(q.q))),
     q.code ? el("pre", {}, q.code) : null,
+    q.code_ref && subject.code ? el("a", { class: "code-it", href: "#/" + subject.id + "/code/" + q.code_ref }, ui().codeIt) : null,  // Mock IV: the same task with an editor and hidden tests
     answerBox,
     why);
   return card;
