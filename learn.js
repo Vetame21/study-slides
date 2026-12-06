@@ -165,8 +165,10 @@ function lxKmap(b) {
     }
     const done = G.slice(0, Math.max(0, i - 1));
     f.replaceChildren(el("span", {}, "F = "), ...(done.length ? done.flatMap((g, k) => [k ? " + " : "", el("b", { style: "color:" + col(k) }, g.term)]) : [el("span", { class: "muted" }, "…")]));
-    note.replaceChildren(lessonInline(i === 0 ? "Peta kosong. Angka kecil di pojok = **nomor minterm**. Perhatiin urutannya 00, 01, **11, 10**."
-      : i === 1 ? "Isi **1** di minterm-nya" + (dc.size ? ", **d** di don't care" : "") + ". Sel kosong = 0."
+    note.replaceChildren(lessonInline(i === 0 ? (lang === "id" ? "Peta kosong. Angka kecil di pojok = **nomor minterm**. Perhatiin urutannya 00, 01, **11, 10**."
+        : "An empty map. The small number in the corner = the **minterm number**. Note the order 00, 01, **11, 10**.")
+      : i === 1 ? (lang === "id" ? "Isi **1** di minterm-nya" + (dc.size ? ", **d** di don't care" : "") + ". Sel kosong = 0."
+        : "Put **1** in its minterms" + (dc.size ? ", **d** in the don't cares" : "") + ". An empty cell = 0.")
       : (G[i - 2].note || "") + (i === last && b.note ? " " + b.note : "")));
     count.textContent = ui().trStep(i + 1, last + 1);
     back.disabled = i === 0; fwd.disabled = i === last;
@@ -277,7 +279,8 @@ function lxPla(b) {
     for (const [c, k, x] of cells) { c.textContent = x && k < i ? "×" : ""; c.classList.toggle("cur", k === i - 1); }
     heads.forEach((h, k) => h.classList.toggle("cur", k === i - 1));
     fs.replaceChildren(...b.outputs.map(o => el("div", {}, o + " = " + (T.slice(0, i).filter(t => t.outs.includes(o)).map(t => t.text).join(" + ") || "…"))));
-    note.replaceChildren(lessonInline(i === 0 ? "Baris = garis input (biasa dan komplemen) lalu output. Kolom = product term. × = nyambung." : T[i - 1].note || (T[i - 1].name + " = " + T[i - 1].text)));
+    note.replaceChildren(lessonInline(i === 0 ? (lang === "id" ? "Baris = garis input (biasa dan komplemen) lalu output. Kolom = product term. × = nyambung."
+      : "Rows = the input lines (true and complemented), then the outputs. Columns = product terms. × = connected.") : T[i - 1].note || (T[i - 1].name + " = " + T[i - 1].text)));
   }, box);
   box.append(st.ctl); st.go(0);
   return box;
@@ -302,8 +305,9 @@ function lxFsm(b) {
     for (const [k, c] of Object.entries(cell)) c.classList.toggle("cur", x !== undefined && k === s + x);
     for (const [k, c] of Object.entries(colH)) c.classList.toggle("cur", k === x);
     hist.replaceChildren(el("span", {}, b.seq.slice(0, i + 1).map((y, k) => path[k] + " --" + y + "/" + b.table[path[k]][y][1] + "→ ").join("") + (i < b.seq.length ? "" : path[i])));
-    note.replaceChildren(lessonInline(x === undefined ? "Inputnya habis. Mesin berhenti di **" + s + "**." :
-      (b.notes && b.notes[i] ? b.notes[i] + " " : "") + "State **" + s + "**, input " + b.inputName + " = **" + x + "** → output Z = **" + b.table[s][x][1] + "**, abis clock pindah ke **" + b.table[s][x][0] + "**."));
+    note.replaceChildren(lessonInline(x === undefined ? (lang === "id" ? "Inputnya habis. Mesin berhenti di **" + s + "**." : "No more input. The machine stops in **" + s + "**.") :
+      (b.notes && b.notes[i] ? b.notes[i] + " " : "") + "State **" + s + "**, input " + b.inputName + " = **" + x + "** → output Z = **" + b.table[s][x][1] + "**, "
+      + (lang === "id" ? "abis clock pindah ke **" : "after the clock it moves to **") + b.table[s][x][0] + "**."));
   }, box);
   box.append(st.ctl); st.go(0);
   return box;

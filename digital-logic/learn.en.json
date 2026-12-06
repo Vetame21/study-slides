@@ -1,0 +1,7001 @@
+[
+ {
+  "chapter": 1,
+  "unit": "HW",
+  "title": "Number system conversions",
+  "sub": "HW Sep 4: binary, octal, decimal, hex, plus base 3",
+  "slides": [
+   {
+    "title": "Number system conversions",
+    "kind": "section",
+    "sub": "HW Sep 4. Every problem here uses just **two tricks**: *multiply by position* to get to decimal, *cut into groups* for binary ↔ octal/hex.",
+    "blocks": []
+   },
+   {
+    "title": "The homework",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**1.** Convert: (a) 1101011₂ = ?₁₆ (b) 174003₈ = ?₂ (c) 10100.1101₂ = ?₁₆ (d) F3A5₁₆ = ?₂ (e) 101111.0111₂ = ?₈ (f) 15C.38₁₆ = ?₂\n\n**2.** Convert to decimal: (a) 1101011₂ (b) 174003₈ (c) 10100.1101₂ (d) F3A5₁₆ (e) 12010₃ (f) 15C.38₁₆"
+     },
+     {
+      "t": "tutor",
+      "md": "The teacher said to study from the homework. So we don't memorize the answers, we learn the **tricks**: after this deck you can do the same problems with **other numbers**."
+     }
+    ]
+   },
+   {
+    "title": "Goals for this homework",
+    "blocks": [
+     {
+      "t": "goals",
+      "items": [
+       "Convert a number in **any base** to decimal (including ones with a point)",
+       "Convert **binary ↔ octal** (3-bit groups) and **binary ↔ hex** (4-bit groups) without going through decimal",
+       "Convert **decimal → binary** by dividing by 2 again and again",
+       "Avoid the traps: **adding 0s on the wrong side**, dropping zeros in the middle, digits outside the base"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Trick 1: to decimal",
+    "kind": "section",
+    "sub": "Each digit is multiplied by **the base to the power of its position**, then everything is added.",
+    "blocks": []
+   },
+   {
+    "title": "Place value",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "In decimal, 345 = 3×10² + 4×10¹ + 5×10⁰. Other bases work **exactly the same**, just with the base in place of 10.\n\n| Base | Allowed digits | Example |\n|---|---|---|\n| 2 (binary) | 0 1 | 1101₂ |\n| 3 | 0 1 2 | 12010₃ |\n| 8 (octal) | 0–7 | 174003₈ |\n| 10 (decimal) | 0–9 | 107₁₀ |\n| 16 (hex) | 0–9, A=10 B=11 C=12 D=13 E=14 F=15 | F3A5₁₆ |"
+     },
+     {
+      "t": "tutor",
+      "md": "Positions are counted **from the point going left, starting at 0**: position 0, 1, 2, … Right of the point: −1, −2, −3, …"
+     }
+    ]
+   },
+   {
+    "title": "Binary → decimal (HW 2a)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "1 × 2⁶ = 64\n1 × 2⁵ = 32\n0 × 2⁴ = 0\n1 × 2³ = 8\n0 × 2² = 0\n1 × 2¹ = 2\n1 × 2⁰ = 1",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "position",
+           "6"
+          ],
+          [
+           "value",
+           "64"
+          ]
+         ],
+         "out": "sum = 64",
+         "note": {
+          "en": "Digit **1** is in position **6**, so it's worth 1 × 2⁶.",
+          "id": "Digit **1** is in position **6**, so it's worth 1 × 2⁶."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "position",
+           "5"
+          ],
+          [
+           "value",
+           "32"
+          ]
+         ],
+         "out": "sum = 96",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "digit",
+           "0"
+          ],
+          [
+           "position",
+           "4"
+          ],
+          [
+           "value",
+           "0"
+          ]
+         ],
+         "out": "sum = 96",
+         "note": {
+          "en": "A 0 digit adds 0, but its position still counts.",
+          "id": "A 0 digit adds 0, but its position still counts."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "position",
+           "3"
+          ],
+          [
+           "value",
+           "8"
+          ]
+         ],
+         "out": "sum = 104",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "digit",
+           "0"
+          ],
+          [
+           "position",
+           "2"
+          ],
+          [
+           "value",
+           "0"
+          ]
+         ],
+         "out": "sum = 104",
+         "note": {
+          "en": "A 0 digit adds 0, but its position still counts.",
+          "id": "A 0 digit adds 0, but its position still counts."
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "position",
+           "1"
+          ],
+          [
+           "value",
+           "2"
+          ]
+         ],
+         "out": "sum = 106",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 7,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "position",
+           "0"
+          ],
+          [
+           "value",
+           "1"
+          ]
+         ],
+         "out": "sum = 107",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 7,
+         "vars": [
+          [
+           "sum",
+           "107"
+          ]
+         ],
+         "out": "1101011₂ = 107₁₀",
+         "note": {
+          "en": "Add up all the values. Done.",
+          "id": "Add up all the values. Done."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "1101011₂ → decimal",
+        "id": "1101011₂ → decimal"
+       }
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "To go fast: memorize the powers of 2 → **1 2 4 8 16 32 64 128 256**. Then just add the ones whose digit is 1: 64+32+8+2+1 = **107**."
+     }
+    ]
+   },
+   {
+    "title": "With a point (HW 2c)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "1 × 2⁴ = 16\n0 × 2³ = 0\n1 × 2² = 4\n0 × 2¹ = 0\n0 × 2⁰ = 0\n1 × 2⁻¹ = 0.5\n1 × 2⁻² = 0.25\n0 × 2⁻³ = 0\n1 × 2⁻⁴ = 0.0625",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "position",
+           "4"
+          ],
+          [
+           "value",
+           "16"
+          ]
+         ],
+         "out": "sum = 16",
+         "note": {
+          "en": "Digit **1** is in position **4**, so it's worth 1 × 2⁴.",
+          "id": "Digit **1** is in position **4**, so it's worth 1 × 2⁴."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "digit",
+           "0"
+          ],
+          [
+           "position",
+           "3"
+          ],
+          [
+           "value",
+           "0"
+          ]
+         ],
+         "out": "sum = 16",
+         "note": {
+          "en": "A 0 digit adds 0, but its position still counts.",
+          "id": "A 0 digit adds 0, but its position still counts."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "position",
+           "2"
+          ],
+          [
+           "value",
+           "4"
+          ]
+         ],
+         "out": "sum = 20",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "digit",
+           "0"
+          ],
+          [
+           "position",
+           "1"
+          ],
+          [
+           "value",
+           "0"
+          ]
+         ],
+         "out": "sum = 20",
+         "note": {
+          "en": "A 0 digit adds 0, but its position still counts.",
+          "id": "A 0 digit adds 0, but its position still counts."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "digit",
+           "0"
+          ],
+          [
+           "position",
+           "0"
+          ],
+          [
+           "value",
+           "0"
+          ]
+         ],
+         "out": "sum = 20",
+         "note": {
+          "en": "A 0 digit adds 0, but its position still counts.",
+          "id": "A 0 digit adds 0, but its position still counts."
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "position",
+           "-1"
+          ],
+          [
+           "value",
+           "0.5"
+          ]
+         ],
+         "out": "sum = 20.5",
+         "note": {
+          "en": "Right of the point the powers are **negative**: 2⁻¹ = 0.5, 2⁻² = 0.25, and so on.",
+          "id": "Right of the point the powers are **negative**: 2⁻¹ = 0.5, 2⁻² = 0.25, and so on."
+         }
+        },
+        {
+         "line": 7,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "position",
+           "-2"
+          ],
+          [
+           "value",
+           "0.25"
+          ]
+         ],
+         "out": "sum = 20.75",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 8,
+         "vars": [
+          [
+           "digit",
+           "0"
+          ],
+          [
+           "position",
+           "-3"
+          ],
+          [
+           "value",
+           "0"
+          ]
+         ],
+         "out": "sum = 20.75",
+         "note": {
+          "en": "A 0 digit adds 0, but its position still counts.",
+          "id": "A 0 digit adds 0, but its position still counts."
+         }
+        },
+        {
+         "line": 9,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "position",
+           "-4"
+          ],
+          [
+           "value",
+           "0.0625"
+          ]
+         ],
+         "out": "sum = 20.8125",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 9,
+         "vars": [
+          [
+           "sum",
+           "20.8125"
+          ]
+         ],
+         "out": "10100.1101₂ = 20.8125₁₀",
+         "note": {
+          "en": "Add up all the values. Done.",
+          "id": "Add up all the values. Done."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "10100.1101₂ → decimal",
+        "id": "10100.1101₂ → decimal"
+       }
+      }
+     },
+     {
+      "t": "md",
+      "md": "Right of the point: **0.5  0.25  0.125  0.0625** (keep halving)."
+     },
+     {
+      "t": "trap",
+      "md": "Right of the point the powers start at **−1**, not 0. Start at 0 and every value comes out 2× too big."
+     }
+    ]
+   },
+   {
+    "title": "Octal & hex → decimal (HW 2b, 2d)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "F × 16³ = 61440\n3 × 16² = 768\nA × 16¹ = 160\n5 × 16⁰ = 5",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "digit",
+           "F"
+          ],
+          [
+           "position",
+           "3"
+          ],
+          [
+           "value",
+           "61440"
+          ]
+         ],
+         "out": "sum = 61440",
+         "note": {
+          "en": "Digit **F** is in position **3**, so it's worth F × 16³.",
+          "id": "Digit **F** is in position **3**, so it's worth F × 16³."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "digit",
+           "3"
+          ],
+          [
+           "position",
+           "2"
+          ],
+          [
+           "value",
+           "768"
+          ]
+         ],
+         "out": "sum = 62208",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "digit",
+           "A"
+          ],
+          [
+           "position",
+           "1"
+          ],
+          [
+           "value",
+           "160"
+          ]
+         ],
+         "out": "sum = 62368",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "digit",
+           "5"
+          ],
+          [
+           "position",
+           "0"
+          ],
+          [
+           "value",
+           "5"
+          ]
+         ],
+         "out": "sum = 62373",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "sum",
+           "62373"
+          ]
+         ],
+         "out": "F3A5₁₆ = 62373₁₀",
+         "note": {
+          "en": "Add up all the values. Done.",
+          "id": "Add up all the values. Done."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "F3A5₁₆ → decimal",
+        "id": "F3A5₁₆ → decimal"
+       }
+      }
+     },
+     {
+      "t": "md",
+      "md": "Octal works the same, with base 8: 174003₈ = 1×8⁵ + 7×8⁴ + 4×8³ + 0 + 0 + 3 = 32768 + 28672 + 2048 + 3 = **63491**."
+     },
+     {
+      "t": "trap",
+      "md": "Replace hex letters with their **values** first: F = 15, A = 10. Don't treat them like a digit 1 or skip them."
+     }
+    ]
+   },
+   {
+    "title": "Hex with a point (HW 2f)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "1 × 16² = 256\n5 × 16¹ = 80\nC × 16⁰ = 12\n3 × 16⁻¹ = 0.1875\n8 × 16⁻² = 0.03125",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "position",
+           "2"
+          ],
+          [
+           "value",
+           "256"
+          ]
+         ],
+         "out": "sum = 256",
+         "note": {
+          "en": "Digit **1** is in position **2**, so it's worth 1 × 16².",
+          "id": "Digit **1** is in position **2**, so it's worth 1 × 16²."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "digit",
+           "5"
+          ],
+          [
+           "position",
+           "1"
+          ],
+          [
+           "value",
+           "80"
+          ]
+         ],
+         "out": "sum = 336",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "digit",
+           "C"
+          ],
+          [
+           "position",
+           "0"
+          ],
+          [
+           "value",
+           "12"
+          ]
+         ],
+         "out": "sum = 348",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "digit",
+           "3"
+          ],
+          [
+           "position",
+           "-1"
+          ],
+          [
+           "value",
+           "0.1875"
+          ]
+         ],
+         "out": "sum = 348.1875",
+         "note": {
+          "en": "Right of the point the powers are **negative**: 2⁻¹ = 0.5, 2⁻² = 0.25, and so on.",
+          "id": "Right of the point the powers are **negative**: 2⁻¹ = 0.5, 2⁻² = 0.25, and so on."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "digit",
+           "8"
+          ],
+          [
+           "position",
+           "-2"
+          ],
+          [
+           "value",
+           "0.03125"
+          ]
+         ],
+         "out": "sum = 348.21875",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "sum",
+           "348.21875"
+          ]
+         ],
+         "out": "15C.38₁₆ = 348.21875₁₀",
+         "note": {
+          "en": "Add up all the values. Done.",
+          "id": "Add up all the values. Done."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "15C.38₁₆ → decimal",
+        "id": "15C.38₁₆ → decimal"
+       }
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "16⁻¹ = 1/16 = 0.0625 and 16⁻² = 1/256. So .38₁₆ = 3/16 + 8/256 = 0.1875 + 0.03125 = **0.21875**."
+     }
+    ]
+   },
+   {
+    "title": "Base 3 (HW 2e)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "1 × 3⁴ = 81\n2 × 3³ = 54\n0 × 3² = 0\n1 × 3¹ = 3\n0 × 3⁰ = 0",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "position",
+           "4"
+          ],
+          [
+           "value",
+           "81"
+          ]
+         ],
+         "out": "sum = 81",
+         "note": {
+          "en": "Digit **1** is in position **4**, so it's worth 1 × 3⁴.",
+          "id": "Digit **1** is in position **4**, so it's worth 1 × 3⁴."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "digit",
+           "2"
+          ],
+          [
+           "position",
+           "3"
+          ],
+          [
+           "value",
+           "54"
+          ]
+         ],
+         "out": "sum = 135",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "digit",
+           "0"
+          ],
+          [
+           "position",
+           "2"
+          ],
+          [
+           "value",
+           "0"
+          ]
+         ],
+         "out": "sum = 135",
+         "note": {
+          "en": "A 0 digit adds 0, but its position still counts.",
+          "id": "A 0 digit adds 0, but its position still counts."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "position",
+           "1"
+          ],
+          [
+           "value",
+           "3"
+          ]
+         ],
+         "out": "sum = 138",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "digit",
+           "0"
+          ],
+          [
+           "position",
+           "0"
+          ],
+          [
+           "value",
+           "0"
+          ]
+         ],
+         "out": "sum = 138",
+         "note": {
+          "en": "A 0 digit adds 0, but its position still counts.",
+          "id": "A 0 digit adds 0, but its position still counts."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "sum",
+           "138"
+          ]
+         ],
+         "out": "12010₃ = 138₁₀",
+         "note": {
+          "en": "Add up all the values. Done.",
+          "id": "Add up all the values. Done."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "12010₃ → decimal",
+        "id": "12010₃ → decimal"
+       }
+      }
+     },
+     {
+      "t": "trap",
+      "md": "Base 3 only has the digits **0, 1, 2**. If an exam question has a 3 in a base-3 number, it's a typo or a trap."
+     }
+    ]
+   },
+   {
+    "title": "Trick 2: cut into groups",
+    "kind": "section",
+    "sub": "Binary ↔ octal uses **3-bit** groups, binary ↔ hex uses **4-bit** groups. No need to go through decimal.",
+    "blocks": []
+   },
+   {
+    "title": "Why can we cut?",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "8 = 2³ and 16 = 2⁴. So **one octal digit = exactly 3 bits**, **one hex digit = exactly 4 bits**.\n\n| Octal | Binary | | Hex | Binary | | Hex | Binary |\n|---|---|---|---|---|---|---|---|\n| 0 | 000 | | 0 | 0000 | | 8 | 1000 |\n| 1 | 001 | | 1 | 0001 | | 9 | 1001 |\n| 2 | 010 | | 2 | 0010 | | A | 1010 |\n| 3 | 011 | | 3 | 0011 | | B | 1011 |\n| 4 | 100 | | 4 | 0100 | | C | 1100 |\n| 5 | 101 | | 5 | 0101 | | D | 1101 |\n| 6 | 110 | | 6 | 0110 | | E | 1110 |\n| 7 | 111 | | 7 | 0111 | | F | 1111 |"
+     },
+     {
+      "t": "tutor",
+      "md": "No need to memorize this table: each row is just the number written in binary. **8 4 2 1** → C = 12 = 8+4 = 1100."
+     }
+    ]
+   },
+   {
+    "title": "Binary → hex (HW 1a)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "0110 → 6\n1011 → B",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "group",
+           "0110"
+          ],
+          [
+           "digit",
+           "6"
+          ]
+         ],
+         "out": "6",
+         "note": {
+          "en": "Cut into **4-bit groups going left from the point**. The leftmost one is 1 bit(s) short → add **0s on the left**.",
+          "id": "Cut into **4-bit groups going left from the point**. The leftmost one is 1 bit(s) short → add **0s on the left**."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "group",
+           "1011"
+          ],
+          [
+           "digit",
+           "B"
+          ]
+         ],
+         "out": "6B",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "result",
+           "6B"
+          ]
+         ],
+         "out": "1101011₂ = 6B₁₆",
+         "note": {
+          "en": "Done, no need to go through decimal.",
+          "id": "Done, no need to go through decimal."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "1101011₂ → hex",
+        "id": "1101011₂ → hex"
+       }
+      }
+     },
+     {
+      "t": "trap",
+      "md": "Cut **from the right** (from the point). Cut from the left: 1101 011 → D3, **wrong**. The right way: 0110 1011 → **6B**."
+     }
+    ]
+   },
+   {
+    "title": "Binary → hex with a point (HW 1c)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "0001 → 1\n0100 → 4\n. (point)\n1101 → D",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "group",
+           "0001"
+          ],
+          [
+           "digit",
+           "1"
+          ]
+         ],
+         "out": "1",
+         "note": {
+          "en": "Cut into **4-bit groups going left from the point**. The leftmost one is 3 bit(s) short → add **0s on the left**.",
+          "id": "Cut into **4-bit groups going left from the point**. The leftmost one is 3 bit(s) short → add **0s on the left**."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "group",
+           "0100"
+          ],
+          [
+           "digit",
+           "4"
+          ]
+         ],
+         "out": "14",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [],
+         "out": "14.",
+         "note": {
+          "en": "The fraction part is cut **going right from the point**.",
+          "id": "The fraction part is cut **going right from the point**."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "group",
+           "1101"
+          ],
+          [
+           "digit",
+           "D"
+          ]
+         ],
+         "out": "14.D",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "result",
+           "14.D"
+          ]
+         ],
+         "out": "10100.1101₂ = 14.D₁₆",
+         "note": {
+          "en": "Done, no need to go through decimal.",
+          "id": "Done, no need to go through decimal."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "10100.1101₂ → hex",
+        "id": "10100.1101₂ → hex"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "title": "Binary → octal with a point (HW 1e)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "101 → 5\n111 → 7\n. (point)\n011 → 3\n100 → 4",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "group",
+           "101"
+          ],
+          [
+           "digit",
+           "5"
+          ]
+         ],
+         "out": "5",
+         "note": {
+          "en": "Cut into **3-bit groups going left from the point**.",
+          "id": "Cut into **3-bit groups going left from the point**."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "group",
+           "111"
+          ],
+          [
+           "digit",
+           "7"
+          ]
+         ],
+         "out": "57",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [],
+         "out": "57.",
+         "note": {
+          "en": "The fraction part is cut **going right from the point**.",
+          "id": "The fraction part is cut **going right from the point**."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "group",
+           "011"
+          ],
+          [
+           "digit",
+           "3"
+          ]
+         ],
+         "out": "57.3",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "group",
+           "100"
+          ],
+          [
+           "digit",
+           "4"
+          ]
+         ],
+         "out": "57.34",
+         "note": {
+          "en": "The last group is 2 bit(s) short → add **0s on the right** (not the left!).",
+          "id": "The last group is 2 bit(s) short → add **0s on the right** (not the left!)."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "result",
+           "57.34"
+          ]
+         ],
+         "out": "101111.0111₂ = 57.34₈",
+         "note": {
+          "en": "Done, no need to go through decimal.",
+          "id": "Done, no need to go through decimal."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "101111.0111₂ → octal",
+        "id": "101111.0111₂ → octal"
+       }
+      }
+     },
+     {
+      "t": "trap",
+      "md": "The fraction part: **.011 1** → the last group gets a zero on the **right**, making **100** = 4. The result is **57.34₈**.\nPut the zeros on the left (001 = 1) and you get 57.31₈, **wrong**: a 0 on the right of a fraction doesn't change its value, a 0 on the left does."
+     }
+    ]
+   },
+   {
+    "title": "Octal → binary (HW 1b)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "1 → 001\n7 → 111\n4 → 100\n0 → 000\n0 → 000\n3 → 011",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "bits",
+           "001"
+          ]
+         ],
+         "out": "001",
+         "note": {
+          "en": "Each digit becomes **exactly 3 bits**, don't drop its leading zeros.",
+          "id": "Each digit becomes **exactly 3 bits**, don't drop its leading zeros."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "digit",
+           "7"
+          ],
+          [
+           "bits",
+           "111"
+          ]
+         ],
+         "out": "001111",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "digit",
+           "4"
+          ],
+          [
+           "bits",
+           "100"
+          ]
+         ],
+         "out": "001111100",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "digit",
+           "0"
+          ],
+          [
+           "bits",
+           "000"
+          ]
+         ],
+         "out": "001111100000",
+         "note": {
+          "en": "A 0 digit still becomes **000**.",
+          "id": "A 0 digit still becomes **000**."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "digit",
+           "0"
+          ],
+          [
+           "bits",
+           "000"
+          ]
+         ],
+         "out": "001111100000000",
+         "note": {
+          "en": "A 0 digit still becomes **000**.",
+          "id": "A 0 digit still becomes **000**."
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "digit",
+           "3"
+          ],
+          [
+           "bits",
+           "011"
+          ]
+         ],
+         "out": "001111100000000011",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "result",
+           "1111100000000011"
+          ]
+         ],
+         "out": "174003₈ = 1111100000000011₂",
+         "note": {
+          "en": "Last: zeros on the **far left** (and on the far right after the point) can be dropped.",
+          "id": "Last: zeros on the **far left** (and on the far right after the point) can be dropped."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "174003₈ → binary",
+        "id": "174003₈ → binary"
+       }
+      }
+     },
+     {
+      "t": "trap",
+      "md": "A **0 digit in the middle still becomes 000**. Drop it and the bits shift, and the value is completely different."
+     }
+    ]
+   },
+   {
+    "title": "Hex → binary (HW 1d, 1f)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "1 → 0001\n5 → 0101\nC → 1100\n. (point)\n3 → 0011\n8 → 1000",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "bits",
+           "0001"
+          ]
+         ],
+         "out": "0001",
+         "note": {
+          "en": "Each digit becomes **exactly 4 bits**, don't drop its leading zeros.",
+          "id": "Each digit becomes **exactly 4 bits**, don't drop its leading zeros."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "digit",
+           "5"
+          ],
+          [
+           "bits",
+           "0101"
+          ]
+         ],
+         "out": "00010101",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "digit",
+           "C"
+          ],
+          [
+           "bits",
+           "1100"
+          ]
+         ],
+         "out": "000101011100",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [],
+         "out": "000101011100.",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "digit",
+           "3"
+          ],
+          [
+           "bits",
+           "0011"
+          ]
+         ],
+         "out": "000101011100.0011",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "digit",
+           "8"
+          ],
+          [
+           "bits",
+           "1000"
+          ]
+         ],
+         "out": "000101011100.00111000",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "result",
+           "101011100.00111"
+          ]
+         ],
+         "out": "15C.38₁₆ = 101011100.00111₂",
+         "note": {
+          "en": "Last: zeros on the **far left** (and on the far right after the point) can be dropped.",
+          "id": "Last: zeros on the **far left** (and on the far right after the point) can be dropped."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "15C.38₁₆ → binary",
+        "id": "15C.38₁₆ → binary"
+       }
+      }
+     },
+     {
+      "t": "md",
+      "md": "HW 1d works the same way: F3A5₁₆ → 1111 0011 1010 0101 = **1111001110100101₂**."
+     }
+    ]
+   },
+   {
+    "title": "Bonus: decimal → binary",
+    "kind": "section",
+    "sub": "Not in the homework, but it's the reverse of Trick 1 and comes up often.",
+    "blocks": []
+   },
+   {
+    "title": "Divide by 2 again and again",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "107 ÷ 2 = 53  rem 1\n53 ÷ 2 = 26  rem 1\n26 ÷ 2 = 13  rem 0\n13 ÷ 2 = 6  rem 1\n6 ÷ 2 = 3  rem 0\n3 ÷ 2 = 1  rem 1\n1 ÷ 2 = 0  rem 1",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "divided",
+           "107"
+          ],
+          [
+           "quotient",
+           "53"
+          ],
+          [
+           "remainder",
+           "1"
+          ]
+         ],
+         "out": "digits (read from the bottom): 1",
+         "note": {
+          "en": "Keep dividing by the base. The **remainder** is the rightmost digit.",
+          "id": "Keep dividing by the base. The **remainder** is the rightmost digit."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "divided",
+           "53"
+          ],
+          [
+           "quotient",
+           "26"
+          ],
+          [
+           "remainder",
+           "1"
+          ]
+         ],
+         "out": "digits (read from the bottom): 11",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "divided",
+           "26"
+          ],
+          [
+           "quotient",
+           "13"
+          ],
+          [
+           "remainder",
+           "0"
+          ]
+         ],
+         "out": "digits (read from the bottom): 011",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "divided",
+           "13"
+          ],
+          [
+           "quotient",
+           "6"
+          ],
+          [
+           "remainder",
+           "1"
+          ]
+         ],
+         "out": "digits (read from the bottom): 1011",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "divided",
+           "6"
+          ],
+          [
+           "quotient",
+           "3"
+          ],
+          [
+           "remainder",
+           "0"
+          ]
+         ],
+         "out": "digits (read from the bottom): 01011",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "divided",
+           "3"
+          ],
+          [
+           "quotient",
+           "1"
+          ],
+          [
+           "remainder",
+           "1"
+          ]
+         ],
+         "out": "digits (read from the bottom): 101011",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 7,
+         "vars": [
+          [
+           "divided",
+           "1"
+          ],
+          [
+           "quotient",
+           "0"
+          ],
+          [
+           "remainder",
+           "1"
+          ]
+         ],
+         "out": "digits (read from the bottom): 1101011",
+         "note": {
+          "en": "The quotient is 0 → stop. This last remainder is the **leftmost** digit.",
+          "id": "The quotient is 0 → stop. This last remainder is the **leftmost** digit."
+         }
+        },
+        {
+         "line": 7,
+         "vars": [
+          [
+           "result",
+           "1101011"
+          ]
+         ],
+         "out": "107₁₀ = 1101011₂",
+         "note": {
+          "en": "Remainders are read **from the bottom up**.",
+          "id": "Remainders are read **from the bottom up**."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "107₁₀ → binary",
+        "id": "107₁₀ → binary"
+       }
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "Check it backwards: the result is **1101011₂**, exactly the number in HW 2a, worth 107. So these two tricks undo each other."
+     },
+     {
+      "t": "md",
+      "md": "Want octal or hex? Divide by **8** or **16** the same way: 107 ÷ 16 = 6 rem 11 (B) → **6B₁₆**."
+     }
+    ]
+   },
+   {
+    "title": "Summary",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "→ decimal",
+        "text": "digit × base^position, add them up. Right of the point: powers −1, −2, …"
+       },
+       {
+        "title": "binary → octal / hex",
+        "text": "cut 3 / 4 bits **from the point**. Short? zeros on the **left** (whole part) or **right** (fraction)"
+       },
+       {
+        "title": "octal / hex → binary",
+        "text": "each digit becomes exactly 3 / 4 bits, zeros in the middle must not vanish"
+       },
+       {
+        "title": "decimal → base b",
+        "text": "keep dividing by b, read the remainders **from the bottom up**"
+       }
+      ]
+     },
+     {
+      "t": "md",
+      "md": "| Homework | Answer |\n|---|---|\n| 1101011₂ | 6B₁₆ = 107₁₀ |\n| 174003₈ | 1111100000000011₂ = 63491₁₀ |\n| 10100.1101₂ | 14.D₁₆ = 20.8125₁₀ |\n| F3A5₁₆ | 1111001110100101₂ = 62373₁₀ |\n| 101111.0111₂ | 57.34₈ |\n| 12010₃ | 138₁₀ |\n| 15C.38₁₆ | 101011100.00111₂ = 348.21875₁₀ |"
+     }
+    ]
+   },
+   {
+    "title": "Practice: new numbers",
+    "kind": "section",
+    "sub": "Problems like the homework, with different numbers. Work them on paper first, then pick.",
+    "blocks": []
+   },
+   {
+    "title": "Practice 1 · binary → hex",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**1011101₂ = ?₁₆**",
+      "options": [
+       "B5",
+       "BA",
+       "5C",
+       "5D"
+      ],
+      "answer": 3,
+      "why": "Cut from the right: **0101 1101** → 5 D → **5D**. B5 is what you get cutting from the left (1011 101 → B 5)."
+     },
+     {
+      "t": "tutor",
+      "md": "Don't look at the answer yet. Write the groups on paper: where do you start cutting?"
+     }
+    ]
+   },
+   {
+    "title": "Practice 2 · octal → binary",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**3047₈ = ?₂**",
+      "options": [
+       "110001000111",
+       "11000100111",
+       "1100100111",
+       "11100111"
+      ],
+      "answer": 1,
+      "why": "3 bits per digit: 3→011, 0→**000**, 4→100, 7→111 → 011000100111 → drop the leading zero: **11000100111**. 11100111 is what you get if the 0 is dropped."
+     }
+    ]
+   },
+   {
+    "title": "Practice 3 · binary with a point → octal",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**11010.11₂ = ?₈**",
+      "options": [
+       "32.3",
+       "32.03",
+       "32.6",
+       "62.6"
+      ],
+      "answer": 2,
+      "why": "Whole part: 011 010 → 3 2. Fraction: .11 → **110** (zero on the right) → 6. So **32.6₈**. 32.3 is what you get putting the zero on the left (011)."
+     }
+    ]
+   },
+   {
+    "title": "Practice 4 · to decimal",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**2C.4₁₆ = ?₁₀**",
+      "options": [
+       "44.4",
+       "28.4",
+       "32.25",
+       "44.25"
+      ],
+      "answer": 3,
+      "why": "2×16 + 12 = 44. Fraction: 4 × 16⁻¹ = 4/16 = **0.25**. So **44.25**. 44.4 is what you get reading .4 as decimal 0.4."
+     }
+    ]
+   },
+   {
+    "title": "Practice 5 · base 3",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**2102₃ = ?₁₀**",
+      "options": [
+       "2102",
+       "65",
+       "68",
+       "59"
+      ],
+      "answer": 1,
+      "why": "2×27 + 1×9 + 0×3 + 2×1 = 54 + 9 + 0 + 2 = **65**."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "chapter": 2,
+  "unit": "HW",
+  "title": "Switching algebra",
+  "sub": "HW Sep 11: prove identities, simplify functions, write canonical sums",
+  "slides": [
+   {
+    "title": "Switching algebra",
+    "kind": "section",
+    "sub": "HW Sep 11. Boolean algebra: the rules look like ordinary algebra, but a few are **completely different**.",
+    "blocks": []
+   },
+   {
+    "title": "The homework",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**1.** Prove with switching algebra: (1) BC + D + D'(B'+C')(AD+B) = B + D  (2) AB + A'C + (B'+C')D = AB + A'C + D\n\n**2.** Simplify: (1) F = A + ABC + AB'C' + CB + C'B'  (2) F = (AB + A'B' + A'B + AB')'\n\n**3.** Write the canonical sum: (a) F(X,Y) = Σ(1, 2)  (b) F(A,B,C) = Σ(1, 2, 4, 6)"
+     },
+     {
+      "t": "tutor",
+      "md": "Notation: **'** = NOT, **AB** = A AND B, **+** = OR. So D'(B'+C') means \"not D, AND (not B OR not C)\"."
+     }
+    ]
+   },
+   {
+    "title": "Goals for this homework",
+    "blocks": [
+     {
+      "t": "goals",
+      "items": [
+       "Know the **theorems** used in the homework (and their names)",
+       "**Prove** an identity step by step",
+       "**Simplify** functions with covering, combining, X + X'Y",
+       "Turn **Σ(…)** into a canonical sum (minterms)"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Theorems",
+    "kind": "section",
+    "sub": "The tools first. Every line of a proof later uses one of these.",
+    "blocks": []
+   },
+   {
+    "title": "The theorems we use",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Name | Form | Dual form |\n|---|---|---|\n| Identity | X + 0 = X | X · 1 = X |\n| Null | X + 1 = 1 | X · 0 = 0 |\n| Idempotent | X + X = X | X · X = X |\n| Complement | X + X' = 1 | X · X' = 0 |\n| Involution | (X')' = X | |\n| Distributive | X(Y + Z) = XY + XZ | **X + YZ = (X + Y)(X + Z)** |\n| Covering | **X + XY = X** | X(X + Y) = X |\n| Combining | **XY + XY' = X** | (X + Y)(X + Y') = X |\n| Important | **X + X'Y = X + Y** | X(X' + Y) = XY |\n| Consensus | **XY + X'Z + YZ = XY + X'Z** | |\n| DeMorgan | **(X + Y)' = X'Y'** | **(XY)' = X' + Y'** |"
+     },
+     {
+      "t": "tutor",
+      "md": "The bold ones are the ones that **show up in the homework**. If you blank in the exam, try the bold ones one by one."
+     }
+    ]
+   },
+   {
+    "title": "What's different from ordinary algebra",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "X + X = X",
+        "text": "not 2X. There's no number 2 in Boolean algebra."
+       },
+       {
+        "title": "X + 1 = 1",
+        "text": "not X + 1. OR with 1 is always 1."
+       },
+       {
+        "title": "X + YZ = (X+Y)(X+Z)",
+        "text": "wrong in ordinary algebra, **true** in Boolean algebra."
+       },
+       {
+        "title": "Dual",
+        "text": "swap + ↔ ·, 0 ↔ 1 → a new theorem that's also true."
+       }
+      ]
+     },
+     {
+      "t": "trap",
+      "md": "**(AB)' ≠ A'B'**. The correct one is **(AB)' = A' + B'**. When you \"break the bar\" with DeMorgan, the operator **changes too**."
+     }
+    ]
+   },
+   {
+    "title": "Why is X + X'Y = X + Y?",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "  X + X'Y\n= (X + X')(X + Y)\n= 1·(X + Y)\n= X + Y",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [],
+         "out": "X + X'Y",
+         "note": {
+          "en": "The theorem used most in this homework. Its proof is in the teacher's solution too.",
+          "id": "The theorem used most in this homework. Its proof is in the teacher's solution too."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "using",
+           "X + YZ = (X+Y)(X+Z)"
+          ]
+         ],
+         "out": "(X + X')(X + Y)",
+         "note": {
+          "en": "The Boolean version of distributive.",
+          "id": "The Boolean version of distributive."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "using",
+           "X + X' = 1"
+          ]
+         ],
+         "out": "1·(X + Y)",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "using",
+           "X·1 = X"
+          ]
+         ],
+         "out": "X + Y",
+         "note": {
+          "en": "∎ Meaning: once X is there, **the X' in another term can be crossed out**.",
+          "id": "∎ Meaning: once X is there, **the X' in another term can be crossed out**."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "X + X'Y = X + Y",
+        "id": "X + X'Y = X + Y"
+       }
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "How to feel it: if X = 1, both sides are 1. If X = 0, X' = 1, and both sides become Y. Same."
+     }
+    ]
+   },
+   {
+    "title": "Problem 1: prove",
+    "kind": "section",
+    "sub": "Start from the **messier** side, and transform it until it becomes the other side.",
+    "blocks": []
+   },
+   {
+    "title": "Proof (1)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "  BC + D + D'(B'+C')(AD+B)\n= BC + D + (B'+C')(AD'D + BD')\n= BC + D + (B'+C')BD'\n= BC + D + BB'D' + BC'D'\n= BC + D + BC'D'\n= B(C + C'D') + D\n= B(C + D') + D\n= BC + BD' + D\n= BC + B + D\n= B + D",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [],
+         "out": "BC + D + D'(B'+C')(AD+B)",
+         "note": {
+          "en": "The left side. The target is **B + D**. Start with the messiest part: **D'(…)(AD+B)**.",
+          "id": "The left side. The target is **B + D**. Start with the messiest part: **D'(…)(AD+B)**."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "using",
+           "distributive"
+          ]
+         ],
+         "out": "BC + D + (B'+C')(AD'D + BD')",
+         "note": {
+          "en": "Multiply D' into (AD + B).",
+          "id": "Multiply D' into (AD + B)."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "using",
+           "X·X' = 0"
+          ]
+         ],
+         "out": "BC + D + (B'+C')BD'",
+         "note": {
+          "en": "**D'D = 0**, so AD'D disappears.",
+          "id": "**D'D = 0**, so AD'D disappears."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "using",
+           "distributive"
+          ]
+         ],
+         "out": "BC + D + BB'D' + BC'D'",
+         "note": {
+          "en": "Multiply (B' + C') by BD'.",
+          "id": "Multiply (B' + C') by BD'."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "using",
+           "X·X' = 0"
+          ]
+         ],
+         "out": "BC + D + BC'D'",
+         "note": {
+          "en": "**BB' = 0**.",
+          "id": "**BB' = 0**."
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "using",
+           "factor out B"
+          ]
+         ],
+         "out": "B(C + C'D') + D",
+         "note": {
+          "en": "BC and BC'D' both have B.",
+          "id": "BC and BC'D' both have B."
+         }
+        },
+        {
+         "line": 7,
+         "vars": [
+          [
+           "using",
+           "X + X'Y = X + Y"
+          ]
+         ],
+         "out": "B(C + D') + D",
+         "note": {
+          "en": "**C + C'D' = C + D'**. This theorem is the key to this homework, memorize it.",
+          "id": "**C + C'D' = C + D'**. This theorem is the key to this homework, memorize it."
+         }
+        },
+        {
+         "line": 8,
+         "vars": [
+          [
+           "using",
+           "distributive"
+          ]
+         ],
+         "out": "BC + BD' + D",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 9,
+         "vars": [
+          [
+           "using",
+           "X + X'Y = X + Y"
+          ]
+         ],
+         "out": "BC + B + D",
+         "note": {
+          "en": "**D + D'B = D + B**. The same theorem again.",
+          "id": "**D + D'B = D + B**. The same theorem again."
+         }
+        },
+        {
+         "line": 10,
+         "vars": [
+          [
+           "using",
+           "X + XY = X (covering)"
+          ]
+         ],
+         "out": "B + D",
+         "note": {
+          "en": "**B + BC = B**. Equal to the right side. ∎",
+          "id": "**B + BC = B**. Equal to the right side. ∎"
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "BC + D + D'(B'+C')(AD+B) = B + D",
+        "id": "BC + D + D'(B'+C')(AD+B) = B + D"
+       }
+      }
+     },
+     {
+      "t": "trap",
+      "md": "Don't change **both sides at once** and \"meet in the middle\" without writing every step. Take one side from start to finish until it becomes the other, and name the theorem."
+     }
+    ]
+   },
+   {
+    "title": "Proof (2), the teacher's way",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "  AB + A'C + (B'+C')D\n= AB + A'C + B'D + C'D\n= AB + A'C + BC + B'D + C'D\n= AB + A'C + BC + B'D + CD + C'D\n= AB + A'C + BC + B'D + D\n= AB + A'C + BC + D\n= AB + A'C + D",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [],
+         "out": "AB + A'C + (B'+C')D",
+         "note": {
+          "en": "The left side. The target is **AB + A'C + D**.",
+          "id": "The left side. The target is **AB + A'C + D**."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "using",
+           "distributive"
+          ]
+         ],
+         "out": "AB + A'C + B'D + C'D",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "using",
+           "consensus (add)"
+          ]
+         ],
+         "out": "AB + A'C + BC + B'D + C'D",
+         "note": {
+          "en": "AB and A'C → their consensus is **BC**. It can be **added** without changing the function.",
+          "id": "AB and A'C → their consensus is **BC**. It can be **added** without changing the function."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "using",
+           "consensus (add)"
+          ]
+         ],
+         "out": "AB + A'C + BC + B'D + CD + C'D",
+         "note": {
+          "en": "BC and B'D → their consensus is **CD**, add it too.",
+          "id": "BC and B'D → their consensus is **CD**, add it too."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "using",
+           "XY + XY' = X"
+          ]
+         ],
+         "out": "AB + A'C + BC + B'D + D",
+         "note": {
+          "en": "**CD + C'D = D**.",
+          "id": "**CD + C'D = D**."
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "using",
+           "X + XY = X (covering)"
+          ]
+         ],
+         "out": "AB + A'C + BC + D",
+         "note": {
+          "en": "**D + B'D = D**.",
+          "id": "**D + B'D = D**."
+         }
+        },
+        {
+         "line": 7,
+         "vars": [
+          [
+           "using",
+           "consensus (remove)"
+          ]
+         ],
+         "out": "AB + A'C + D",
+         "note": {
+          "en": "BC is the consensus of AB and A'C, so it can be **removed** again. Equal to the right side. ∎",
+          "id": "BC is the consensus of AB and A'C, so it can be **removed** again. Equal to the right side. ∎"
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "AB + A'C + (B'+C')D = AB + A'C + D",
+        "id": "AB + A'C + (B'+C')D = AB + A'C + D"
+       }
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "The **consensus** trick: sometimes, to simplify, you have to **add** a term first. The consensus of XY and X'Z is YZ: drop the X, join what's left."
+     }
+    ]
+   },
+   {
+    "title": "Proof (2), the shortcut",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "  AB + A'C + (B'+C')D\n= AB + A'C + (BC)'D\n= AB + A'C + BC + (BC)'D\n= AB + A'C + BC + D\n= AB + A'C + D",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [],
+         "out": "AB + A'C + (B'+C')D",
+         "note": {
+          "en": "A shortcut: see **(B' + C')** as **(BC)'** (DeMorgan).",
+          "id": "A shortcut: see **(B' + C')** as **(BC)'** (DeMorgan)."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "using",
+           "DeMorgan"
+          ]
+         ],
+         "out": "AB + A'C + (BC)'D",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "using",
+           "consensus (add)"
+          ]
+         ],
+         "out": "AB + A'C + BC + (BC)'D",
+         "note": {
+          "en": "Add the consensus **BC** of AB and A'C.",
+          "id": "Add the consensus **BC** of AB and A'C."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "using",
+           "X + X'Y = X + Y"
+          ]
+         ],
+         "out": "AB + A'C + BC + D",
+         "note": {
+          "en": "With X = BC: **BC + (BC)'D = BC + D**.",
+          "id": "With X = BC: **BC + (BC)'D = BC + D**."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "using",
+           "consensus (remove)"
+          ]
+         ],
+         "out": "AB + A'C + D",
+         "note": {
+          "en": "Remove BC again. ∎ Shorter, same result.",
+          "id": "Remove BC again. ∎ Shorter, same result."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "DeMorgan first",
+        "id": "DeMorgan first"
+       }
+      }
+     },
+     {
+      "t": "md",
+      "md": "Both are correct. In the exam pick the one you remember; what matters is that **every step has its theorem**."
+     }
+    ]
+   },
+   {
+    "title": "Problem 2: simplify",
+    "kind": "section",
+    "sub": "Look for terms that can be **swallowed** or **combined**.",
+    "blocks": []
+   },
+   {
+    "title": "Simplify (1)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "  A + ABC + AB'C' + CB + C'B'\n= A(1 + BC + B'C') + BC + B'C'\n= A·1 + BC + B'C'\n= A + BC + B'C'",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [],
+         "out": "A + ABC + AB'C' + CB + C'B'",
+         "note": {
+          "en": "Look at the terms **with A**: A, ABC, AB'C'.",
+          "id": "Look at the terms **with A**: A, ABC, AB'C'."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "using",
+           "factor out A"
+          ]
+         ],
+         "out": "A(1 + BC + B'C') + BC + B'C'",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "using",
+           "1 + X = 1"
+          ]
+         ],
+         "out": "A·1 + BC + B'C'",
+         "note": {
+          "en": "Anything plus 1 is 1.",
+          "id": "Anything plus 1 is 1."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "using",
+           "X·1 = X"
+          ]
+         ],
+         "out": "A + BC + B'C'",
+         "note": {
+          "en": "Done. It's the same as using **covering** directly: A swallows ABC and AB'C'.",
+          "id": "Done. It's the same as using **covering** directly: A swallows ABC and AB'C'."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "F = A + ABC + AB'C' + CB + C'B'",
+        "id": "F = A + ABC + AB'C' + CB + C'B'"
+       }
+      }
+     },
+     {
+      "t": "trap",
+      "md": "BC + B'C' **can't** be simplified further. It's XNOR (B ⊙ C). Don't force it into 1."
+     }
+    ]
+   },
+   {
+    "title": "Simplify (2)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "  (AB + A'B' + A'B + AB')'\n= (A(B + B') + A'(B' + B))'\n= (A + A')'\n= 1'\n= 0",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [],
+         "out": "(AB + A'B' + A'B + AB')'",
+         "note": {
+          "en": "Inside the brackets are **4 terms**: every combination of A and B.",
+          "id": "Inside the brackets are **4 terms**: every combination of A and B."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "using",
+           "factor"
+          ]
+         ],
+         "out": "(A(B + B') + A'(B' + B))'",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "using",
+           "X + X' = 1"
+          ]
+         ],
+         "out": "(A + A')'",
+         "note": {
+          "en": "B + B' = 1.",
+          "id": "B + B' = 1."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "using",
+           "X + X' = 1"
+          ]
+         ],
+         "out": "1'",
+         "note": {
+          "en": "A + A' = 1.",
+          "id": "A + A' = 1."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "using",
+           "1' = 0"
+          ]
+         ],
+         "out": "0",
+         "note": {
+          "en": "The result is **0**: this function is always 0.",
+          "id": "The result is **0**: this function is always 0."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "F = (AB + A'B' + A'B + AB')'",
+        "id": "F = (AB + A'B' + A'B + AB')'"
+       }
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "Shortcut: AB + A'B' + A'B + AB' is **all 4 combinations** of A, B. The OR of every combination = 1. So the result is 1' = 0."
+     }
+    ]
+   },
+   {
+    "title": "Problem 3: canonical sum",
+    "kind": "section",
+    "sub": "Σ(…) is the list of truth-table rows where the output is 1.",
+    "blocks": []
+   },
+   {
+    "title": "Minterms and Σ",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Minterm** = an AND term containing **every variable**, each plain or with '. Each minterm is 1 in **exactly one row**.\n\n| A B C | minterm | number |\n|---|---|---|\n| 0 0 0 | A'B'C' | 0 |\n| 0 0 1 | A'B'C | 1 |\n| 0 1 0 | A'BC' | 2 |\n| … | … | … |\n| 1 1 1 | ABC | 7 |\n\n**Canonical sum** = the OR of every minterm where the function is 1. F(A,B,C) = Σ(1, 2, 4, 6) means F = 1 in rows 1, 2, 4, 6."
+     }
+    ]
+   },
+   {
+    "title": "Canonical sum (a)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "1 = 01 → X'Y\n2 = 10 → XY'",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "minterm",
+           "1"
+          ],
+          [
+           "bits",
+           "01"
+          ]
+         ],
+         "out": "F = X'Y",
+         "note": {
+          "en": "Write 1 in **2 bits** (variable order X, Y). A **1** bit → the plain variable, a **0** bit → add **'**.",
+          "id": "Write 1 in **2 bits** (variable order X, Y). A **1** bit → the plain variable, a **0** bit → add **'**."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "minterm",
+           "2"
+          ],
+          [
+           "bits",
+           "10"
+          ]
+         ],
+         "out": "F = X'Y + XY'",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 2,
+         "vars": [],
+         "out": "F = X'Y + XY'",
+         "note": {
+          "en": "Join all the minterms with **+**. That's the canonical sum.",
+          "id": "Join all the minterms with **+**. That's the canonical sum."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "F(X,Y) = Σ(1, 2)",
+        "id": "F(X,Y) = Σ(1, 2)"
+       }
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "The result **X'Y + XY'** is XOR (X ⊕ Y): 1 when X and Y differ."
+     }
+    ]
+   },
+   {
+    "title": "Canonical sum (b)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "1 = 001 → A'B'C\n2 = 010 → A'BC'\n4 = 100 → AB'C'\n6 = 110 → ABC'",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "minterm",
+           "1"
+          ],
+          [
+           "bits",
+           "001"
+          ]
+         ],
+         "out": "F = A'B'C",
+         "note": {
+          "en": "Write 1 in **3 bits** (variable order A, B, C). A **1** bit → the plain variable, a **0** bit → add **'**.",
+          "id": "Write 1 in **3 bits** (variable order A, B, C). A **1** bit → the plain variable, a **0** bit → add **'**."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "minterm",
+           "2"
+          ],
+          [
+           "bits",
+           "010"
+          ]
+         ],
+         "out": "F = A'B'C + A'BC'",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "minterm",
+           "4"
+          ],
+          [
+           "bits",
+           "100"
+          ]
+         ],
+         "out": "F = A'B'C + A'BC' + AB'C'",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "minterm",
+           "6"
+          ],
+          [
+           "bits",
+           "110"
+          ]
+         ],
+         "out": "F = A'B'C + A'BC' + AB'C' + ABC'",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [],
+         "out": "F = A'B'C + A'BC' + AB'C' + ABC'",
+         "note": {
+          "en": "Join all the minterms with **+**. That's the canonical sum.",
+          "id": "Join all the minterms with **+**. That's the canonical sum."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "F(A,B,C) = Σ(1, 2, 4, 6)",
+        "id": "F(A,B,C) = Σ(1, 2, 4, 6)"
+       }
+      }
+     },
+     {
+      "t": "trap",
+      "md": "The variable order under Σ **matters**: A = the leftmost (biggest) bit. Reverse it and every minterm changes."
+     }
+    ]
+   },
+   {
+    "title": "Summary",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Proof",
+        "text": "one side, transform it step by step until it becomes the other, every step with its theorem"
+       },
+       {
+        "title": "Simplify",
+        "text": "covering X + XY = X, combining XY + XY' = X, X + X'Y = X + Y, consensus"
+       },
+       {
+        "title": "DeMorgan",
+        "text": "(X+Y)' = X'Y', (XY)' = X'+Y', the operator changes too"
+       },
+       {
+        "title": "Canonical sum",
+        "text": "each number → binary → 0 bits get ', join with +"
+       }
+      ]
+     },
+     {
+      "t": "md",
+      "md": "| Homework | Answer |\n|---|---|\n| 2(1) | F = A + BC + B'C' |\n| 2(2) | F = 0 |\n| 3(a) | F = X'Y + XY' |\n| 3(b) | F = A'B'C + A'BC' + AB'C' + ABC' |"
+     }
+    ]
+   },
+   {
+    "title": "Practice: new problems",
+    "kind": "section",
+    "sub": "Same shape as the homework, different contents. Scribble on paper first.",
+    "blocks": []
+   },
+   {
+    "title": "Practice 1 · simplify",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**F = XY + X'Z + YZ + X** becomes?",
+      "options": [
+       "X + Z",
+       "X + YZ",
+       "XY + X'Z",
+       "1"
+      ],
+      "answer": 0,
+      "why": "X swallows XY (covering). That leaves X + X'Z + YZ → X + Z + YZ (X + X'Y = X + Y) → **X + Z** (Z swallows YZ)."
+     }
+    ]
+   },
+   {
+    "title": "Practice 2 · DeMorgan",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**(A'B + C)'** equals…",
+      "options": [
+       "AB'C'",
+       "(A + B')C'",
+       "A + B' + C'",
+       "(A' + B)C'"
+      ],
+      "answer": 1,
+      "why": "(P + C)' = P'·C', with P = A'B → P' = A + B'. So **(A + B')C'**. AB'C' is wrong because (A'B)' ≠ AB'."
+     }
+    ]
+   },
+   {
+    "title": "Practice 3 · canonical sum",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "The canonical sum of **F(A,B,C) = Σ(0, 3, 5)** is…",
+      "options": [
+       "A'B'C' + A'BC + AB'C",
+       "ABC + AB'C' + A'BC'",
+       "A'B'C' + AB'C + ABC'",
+       "A'B'C + A'BC + AB'C"
+      ],
+      "answer": 0,
+      "why": "0 = 000 → A'B'C', 3 = 011 → A'BC, 5 = 101 → AB'C."
+     }
+    ]
+   },
+   {
+    "title": "Practice 4 · consensus",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**F = AB' + A'C + B'C** at its simplest is…",
+      "options": [
+       "AB' + A'C",
+       "AB' + B'C",
+       "B'C + A'C",
+       "B' + C"
+      ],
+      "answer": 0,
+      "why": "XY + X'Z + YZ with X = A, Y = B', Z = C. **B'C** is the consensus → removed. Result: **AB' + A'C**."
+     }
+    ]
+   },
+   {
+    "title": "Practice 5 · which theorem?",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "The step **AB'C + AB'C' = AB'** uses which theorem?",
+      "options": [
+       "Covering X + XY = X",
+       "Combining XY + XY' = X",
+       "Consensus",
+       "DeMorgan"
+      ],
+      "answer": 1,
+      "why": "X = AB', Y = C: **XY + XY' = X**. Covering is when one term **swallows** another (X + XY); here the two terms only differ in C vs C'."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "chapter": 3,
+  "unit": "HW",
+  "title": "Karnaugh maps",
+  "sub": "HW Sep 18: minimal sum-of-products with K-maps, don't cares included",
+  "slides": [
+   {
+    "title": "Karnaugh maps",
+    "kind": "section",
+    "sub": "HW Sep 18. A truth table drawn as a **grid of boxes**, so the terms that can be combined become **visible**.",
+    "blocks": []
+   },
+   {
+    "title": "The homework",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**1.** Use a K-map to find the minimal sum-of-products: (1) F(x,y,z) = Σ(1, 3, 5, 6, 7)  (2) F(w,x,y,z) = Σ(1, 4, 5, 6, 7, 9, 14, 15)\n\n**2.** The same, but with **don't cares** d(…): (1) F(w,x,y,z) = Σ(0, 1, 2, 8, 11) + d(3, 9, 15)  (2) F(A,B,C,D) = Σ(1, 5, 12, 13, 14, 15) + d(7, 9)"
+     },
+     {
+      "t": "tutor",
+      "md": "In HW 2 we simplified with theorems, and it's easy to **miss** a step. A K-map is a **visual** way to do all the combining (XY + XY' = X) at once, and the result is guaranteed minimal if the groups are right."
+     }
+    ]
+   },
+   {
+    "title": "Goals for this homework",
+    "blocks": [
+     {
+      "t": "goals",
+      "items": [
+       "Draw **3- and 4-variable** K-maps with the right cell numbers",
+       "Make **groups** by the rules (1, 2, 4, 8 cells, may wrap around the edges)",
+       "Read the **term** of each group",
+       "Use **don't cares** to make groups bigger"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The shape of a K-map",
+    "kind": "section",
+    "sub": "The key idea: **neighboring** cells differ in only **1 bit**.",
+    "blocks": []
+   },
+   {
+    "title": "The order 00, 01, 11, 10",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Rows and columns are ordered in **Gray code**: **00, 01, 11, 10**. Not 00, 01, 10, 11.\n\nCell numbers in a 4-variable map (rows = wx, columns = yz):\n\n| wx \\ yz | 00 | 01 | 11 | 10 |\n|---|---|---|---|---|\n| **00** | 0 | 1 | 3 | 2 |\n| **01** | 4 | 5 | 7 | 6 |\n| **11** | 12 | 13 | 15 | 14 |\n| **10** | 8 | 9 | 11 | 10 |\n\nA 3-variable map (rows = x, columns = yz): top row **0 1 3 2**, bottom row **4 5 7 6**."
+     },
+     {
+      "t": "trap",
+      "md": "The cell numbers are **out of order**: 3 comes before 2, and row 11 (12–15) comes before row 10 (8–11). This is the most common mistake when filling in a map."
+     }
+    ]
+   },
+   {
+    "title": "Who neighbors whom?",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Left-right, up-down",
+        "text": "differ in exactly 1 bit → can be combined"
+       },
+       {
+        "title": "The sides wrap",
+        "text": "the leftmost column neighbors the rightmost (0 and 2, 4 and 6, …)"
+       },
+       {
+        "title": "Top and bottom wrap",
+        "text": "the top row neighbors the bottom row (0 and 8, 1 and 9, …)"
+       },
+       {
+        "title": "Diagonal",
+        "text": "**not** neighbors: they differ in 2 bits"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "Picture the map rolled into a **donut**: the left edge touches the right, the top touches the bottom. That's why the 4 corners (0, 2, 8, 10) can form one group."
+     }
+    ]
+   },
+   {
+    "title": "Group rules",
+    "blocks": [
+     {
+      "t": "flow",
+      "items": [
+       "A group has **1, 2, 4, 8, or 16** cells, in a **rectangle** (it may wrap around the edges). Groups of 3 or 6 cells are **not allowed**.",
+       "It holds only **1s** (and d's if you like). **No** 0s allowed.",
+       "Make groups **as big as possible**: the bigger the group, the shorter the term.",
+       "Make **as few groups as possible**, but **every 1** must be covered at least once. Groups may overlap.",
+       "Start with the 1s that have **only one way** to be grouped. That group is always needed (essential)."
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "How to read a group's term: see which variables have **the same value** in every cell of the group. The ones that **change** are dropped. A 2-cell group → drop 1 variable, 4 cells → drop 2, 8 cells → drop 3."
+     }
+    ]
+   },
+   {
+    "title": "Problem 1: no don't cares",
+    "kind": "section",
+    "sub": "Follow the animation: ◀ ▶ or Play.",
+    "blocks": []
+   },
+   {
+    "title": "Problem 1(1) · 3 variables",
+    "blocks": [
+     {
+      "t": "kmap",
+      "vars": [
+       "x",
+       "y",
+       "z"
+      ],
+      "on": [
+       1,
+       3,
+       5,
+       6,
+       7
+      ],
+      "dc": [],
+      "groups": [
+       {
+        "cells": [
+         1,
+         3,
+         5,
+         7
+        ],
+        "term": "z",
+        "note": "Columns 01 and 11 are all the cells where **z = 1**: 1, 3, 5, 7. A 4-cell group → x and y change, so they're dropped. What's left: **z**."
+       },
+       {
+        "cells": [
+         6,
+         7
+        ],
+        "term": "xy",
+        "note": "Only cell 6 is left. Join it with 7 (its neighbor): x = 1, y = 1, z changes → **xy**. Cell 7 is used twice, that's fine."
+       }
+      ],
+      "title": "F(x,y,z) = Σ(1, 3, 5, 6, 7)"
+     },
+     {
+      "t": "tutor",
+      "md": "Answer: **F = z + xy**. Check: the term z is 4 minterms at once. The canonical sum needs 5 terms of 3 variables, here it's just 2 terms."
+     }
+    ]
+   },
+   {
+    "title": "Problem 1(2) · 4 variables",
+    "blocks": [
+     {
+      "t": "kmap",
+      "vars": [
+       "w",
+       "x",
+       "y",
+       "z"
+      ],
+      "on": [
+       1,
+       4,
+       5,
+       6,
+       7,
+       9,
+       14,
+       15
+      ],
+      "dc": [],
+      "groups": [
+       {
+        "cells": [
+         1,
+         9
+        ],
+        "term": "x'y'z",
+        "note": "Start with the hardest: cell **9**. Its only 1 neighbor is 1 (8, 11, 13 are 0). So the group {1, 9}: x = 0, y = 0, z = 1 → **x'y'z**."
+       },
+       {
+        "cells": [
+         4,
+         5,
+         6,
+         7
+        ],
+        "term": "w'x",
+        "note": "Row **wx = 01** is all 1s: 4, 5, 7, 6. A 4-cell group → **w'x**."
+       },
+       {
+        "cells": [
+         6,
+         7,
+         14,
+         15
+        ],
+        "term": "xy",
+        "note": "Cells 14 and 15 aren't covered yet. Join them with 6 and 7 above: a 2×2 square, x = 1, y = 1 → **xy**."
+       }
+      ],
+      "title": "F(w,x,y,z) = Σ(1, 4, 5, 6, 7, 9, 14, 15)"
+     },
+     {
+      "t": "trap",
+      "md": "Don't make the group {1, 5} for cell 1. Cell 5 is already covered by w'x, and cell 9 still needs its own group. Start with the cell that has **the fewest choices**."
+     }
+    ]
+   },
+   {
+    "title": "Problem 2: with don't cares",
+    "kind": "section",
+    "sub": "d = an input combination that never happens, so its value is free.",
+    "blocks": []
+   },
+   {
+    "title": "What is a don't care?",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**d** means \"whatever\": treat it as **1** if it makes a group bigger, treat it as **0** if it's not needed.\n\nExample: a BCD input only goes 0–9, so the combinations 10–15 never appear. The output there is up to us."
+     },
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Allowed",
+        "text": "put a d in a group to make it 4 or 8 cells"
+       },
+       {
+        "title": "Not required",
+        "text": "a d doesn't have to be covered. Only the 1s **must** be"
+       },
+       {
+        "title": "Don't",
+        "text": "make a group that holds **only d's**. That adds a term for nothing"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Problem 2(1)",
+    "blocks": [
+     {
+      "t": "kmap",
+      "vars": [
+       "w",
+       "x",
+       "y",
+       "z"
+      ],
+      "on": [
+       0,
+       1,
+       2,
+       8,
+       11
+      ],
+      "dc": [
+       3,
+       9,
+       15
+      ],
+      "groups": [
+       {
+        "cells": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "term": "w'x'",
+        "note": "Row **wx = 00**: 0, 1, 2 are 1, and **3 = d**. Treat d as 1 → a 4-cell group → **w'x'**."
+       },
+       {
+        "cells": [
+         0,
+         1,
+         8,
+         9
+        ],
+        "term": "x'y'",
+        "note": "Cell 8: join it with 0, 1, 9 (**9 = d**). A 2×2 square wrapping top to bottom: x = 0, y = 0 → **x'y'**."
+       },
+       {
+        "cells": [
+         1,
+         3,
+         9,
+         11
+        ],
+        "term": "x'z",
+        "note": "Cell 11: join it with 1, 3, 9 (3 and 9 = d). x = 0, z = 1 → **x'z**. The d at 15 isn't used, that's fine."
+       }
+      ],
+      "title": "F = Σ(0, 1, 2, 8, 11) + d(3, 9, 15)"
+     },
+     {
+      "t": "tutor",
+      "md": "Answer: **F = w'x' + x'y' + x'z**. Without the d's, cell 11 could only be a 1-cell group (wx'yz, 4 literals). With them it's x'z, just 2 literals."
+     }
+    ]
+   },
+   {
+    "title": "Problem 2(2)",
+    "blocks": [
+     {
+      "t": "kmap",
+      "vars": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "on": [
+       1,
+       5,
+       12,
+       13,
+       14,
+       15
+      ],
+      "dc": [
+       7,
+       9
+      ],
+      "groups": [
+       {
+        "cells": [
+         12,
+         13,
+         14,
+         15
+        ],
+        "term": "AB",
+        "note": "Row **AB = 11**: 12, 13, 15, 14 are all 1 → **AB**."
+       },
+       {
+        "cells": [
+         1,
+         5,
+         9,
+         13
+        ],
+        "term": "C'D",
+        "note": "Column **CD = 01**: 1, 5, 13 are 1, and **9 = d**. Treat 9 as 1 → a full column → **C'D**. The d at 7 isn't needed."
+       }
+      ],
+      "title": "F = Σ(1, 5, 12, 13, 14, 15) + d(7, 9)"
+     },
+     {
+      "t": "trap",
+      "md": "Without the d at 9, cell 1 can only join 5 → A'C'D (3 literals). The answer is still correct, but **not minimal**, and the question asks for minimal."
+     }
+    ]
+   },
+   {
+    "title": "Try it yourself",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Click a cell to fill it: empty → 1 → d → empty. The map shows its minimal answer right away. Enter a homework or practice problem below to check your work."
+     },
+     {
+      "t": "demo",
+      "demo": "kmap"
+     }
+    ]
+   },
+   {
+    "title": "Summary",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Order",
+        "text": "00, 01, **11, 10**. Cell numbers 0 1 3 2 / 4 5 7 6 / 12 13 15 14 / 8 9 11 10"
+       },
+       {
+        "title": "Groups",
+        "text": "1/2/4/8 cells, rectangles, may wrap around the edges, as big as possible, as few as possible"
+       },
+       {
+        "title": "Term",
+        "text": "the variables that **stay fixed** in the group. 1 → plain, 0 → with '"
+       },
+       {
+        "title": "Don't care",
+        "text": "use it if it makes a group bigger, it doesn't have to be covered"
+       }
+      ]
+     },
+     {
+      "t": "md",
+      "md": "| Homework | Minimal answer |\n|---|---|\n| 1(1) | F = z + xy |\n| 1(2) | F = w'x + xy + x'y'z |\n| 2(1) | F = w'x' + x'y' + x'z |\n| 2(2) | F = AB + C'D |"
+     }
+    ]
+   },
+   {
+    "title": "Practice: new maps",
+    "kind": "section",
+    "sub": "Draw the map on paper, make the groups, then pick. You can also check on the \"Try it yourself\" slide.",
+    "blocks": []
+   },
+   {
+    "title": "Practice 1 · 3 variables",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "The minimal form of **F(x,y,z) = Σ(0, 2, 4, 5, 6)** is…",
+      "options": [
+       "z' + xy'",
+       "x'z' + xz' + xy'",
+       "z' + xy",
+       "x' + y'z'"
+      ],
+      "answer": 0,
+      "why": "Cells 0, 2, 4, 6 = every cell with **z = 0** (columns 00 and 10, wrapping around the edge) → **z'**. Cell 5 is left: join it with 4 → x = 1, y = 0 → **xy'**. The second option is the right function but **not minimal**."
+     }
+    ]
+   },
+   {
+    "title": "Practice 2 · the four corners",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "The minimal form of **F(w,x,y,z) = Σ(0, 2, 5, 7, 8, 10, 13, 15)** is…",
+      "options": [
+       "x'z' + xz",
+       "w'x'z' + wx'z' + xz",
+       "x'z + xz'",
+       "y'z' + yz"
+      ],
+      "answer": 0,
+      "why": "The four corners 0, 2, 8, 10 are one group (the map wraps like a donut) → **x'z'**. The middle 5, 7, 13, 15 → **xz**."
+     }
+    ]
+   },
+   {
+    "title": "Practice 3 · with don't cares",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "The minimal form of **F(w,x,y,z) = Σ(2, 3, 7, 9, 11, 13) + d(1, 10, 15)** is…",
+      "options": [
+       "yz + x'y + wz",
+       "w'yz + x'yz' + wx'z + wxy'z",
+       "x'y + wz",
+       "yz + x'z + wz"
+      ],
+      "answer": 0,
+      "why": "{3, 7, 11, 15} → **yz** (15 = d). {2, 3, 10, 11} → **x'y** (10 = d). {9, 11, 13, 15} → **wz**. The last option is wrong: x'z covers cell 1 (a d, fine) but doesn't cover cell 2."
+     }
+    ]
+   },
+   {
+    "title": "Practice 4 · edge columns",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "The minimal form of **F(A,B,C,D) = Σ(0, 3, 4, 7, 8, 12) + d(11, 15)** is…",
+      "options": [
+       "C'D' + CD",
+       "C'D' + A'CD",
+       "A'C'D' + CD",
+       "D' + CD"
+      ],
+      "answer": 0,
+      "why": "Column **CD = 00** is full (0, 4, 12, 8) → **C'D'**. Column **CD = 11**: 3, 7 plus the d's 15, 11 → full → **CD**. Without the d's it would be A'CD, longer."
+     }
+    ]
+   },
+   {
+    "title": "Practice 5 · the rules",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Which group is **allowed** in a 4-variable K-map?",
+      "options": [
+       "Cells 0, 1, 3 (three in a row)",
+       "Cells 0 and 5 (diagonal)",
+       "Cells 0, 2, 8, 10 (the four corners)",
+       "Cells 1, 2 (neighbors in columns 01 and 10)"
+      ],
+      "answer": 2,
+      "why": "The four corners connect around the left-right **and** top-bottom edges → a 4-cell group, valid (x'z'). 3-cell groups aren't allowed, diagonals aren't neighbors, and columns 01 and 10 aren't next to each other (they differ in 2 bits)."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "chapter": 4,
+  "unit": "HW",
+  "title": "Structural VHDL: full adder",
+  "sub": "HW Oct 9: write the entity and architecture from a circuit drawing",
+  "slides": [
+   {
+    "title": "Structural VHDL: full adder",
+    "kind": "section",
+    "sub": "HW Oct 9. Turn a **circuit drawing** into a **VHDL program**: every gate in the drawing becomes one `port map` line.",
+    "blocks": []
+   },
+   {
+    "title": "The homework",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Write a **structural** VHDL program (entity and architecture) for the full adder circuit in the drawing.\n\nWhat's in the drawing (read left to right):\n\n| Gate | Type | Inputs | Output |\n|---|---|---|---|\n| U1 | XOR2 | X, Y | X_xor_Y |\n| U2 | AND2 | X, CIN | X_CIN |\n| U3 | AND2 | Y, CIN | Y_CIN |\n| U4 | AND2 | X, Y | X_Y |\n| U5 | XOR2 | X_xor_Y, CIN | **S** |\n| U6 | OR3 | X_CIN, Y_CIN, X_Y | **COUT** |"
+     },
+     {
+      "t": "tutor",
+      "md": "The first step in a problem like this is **always** the same: make this table from the drawing first. After that, the program is just copied out of the table."
+     }
+    ]
+   },
+   {
+    "title": "Goals for this homework",
+    "blocks": [
+     {
+      "t": "goals",
+      "items": [
+       "Know the parts of a VHDL program: **entity, architecture, signal, component, port map**",
+       "Read a circuit drawing into a **gate table**",
+       "Write **port maps** with the pins in the right order",
+       "Check the program with the full adder **truth table**"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The parts of a program",
+    "kind": "section",
+    "sub": "Like a class in Java: there's an \"outside\" (the pins) and an \"inside\" (the circuit).",
+    "blocks": []
+   },
+   {
+    "title": "Five keywords",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "`entity`",
+        "text": "**the outside**: the circuit's name and its pins (inputs `in`, outputs `out`)"
+       },
+       {
+        "title": "`architecture`",
+        "text": "**the inside**: what the circuit looks like"
+       },
+       {
+        "title": "`signal`",
+        "text": "**internal wires**: wires that aren't inputs/outputs of the circuit"
+       },
+       {
+        "title": "`component`",
+        "text": "**a gate type** that's used (once per type, not per gate)"
+       },
+       {
+        "title": "`port map`",
+        "text": "**one gate** placed in the circuit: which wire connects to which pin"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "A Java analogy: a `component` is like a **class**, and the line `U1: XOR2 port map (...)` is like **`new XOR2(...)`**. One class can be `new`-ed many times (XOR2 is used by U1 and U5)."
+     }
+    ]
+   },
+   {
+    "title": "The complete program",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "library IEEE;\nuse IEEE.std_logic_1164.all;\n\nentity full_adder is\n  port ( X, Y, CIN : in  STD_LOGIC;\n         S, COUT   : out STD_LOGIC );\nend full_adder;\n\narchitecture full_adder_arch of full_adder is\n  signal X_xor_Y, X_CIN, Y_CIN, X_Y : STD_LOGIC;\n  component XOR2 port (I0, I1: in STD_LOGIC; O: out STD_LOGIC); end component;\n  component AND2 port (I0, I1: in STD_LOGIC; O: out STD_LOGIC); end component;\n  component OR3  port (I0, I1, I2: in STD_LOGIC; O: out STD_LOGIC); end component;\nbegin\n  U1: XOR2 port map (X, Y, X_xor_Y);\n  U2: AND2 port map (X, CIN, X_CIN);\n  U3: AND2 port map (Y, CIN, Y_CIN);\n  U4: AND2 port map (X, Y, X_Y);\n  U5: XOR2 port map (X_xor_Y, CIN, S);\n  U6: OR3  port map (X_CIN, Y_CIN, X_Y, COUT);\nend full_adder_arch;",
+      "label": "full_adder.vhd"
+     },
+     {
+      "t": "md",
+      "md": "Counted from the table: **3 components** (XOR2, AND2, OR3), **4 signals** (X_xor_Y, X_CIN, Y_CIN, X_Y), **6 port maps** (U1–U6)."
+     },
+     {
+      "t": "tutor",
+      "md": "The teacher's solution adds `library UNISIM; use UNISIM.VComponents.all;` (Xilinx's gate library). Apart from that it's exactly the same."
+     }
+    ]
+   },
+   {
+    "title": "Which wires need a `signal`?",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Check every wire in the drawing:\n\n| Wire | From | To | Needs a `signal`? |\n|---|---|---|---|\n| X, Y, CIN | outside | gates | ✗ already in the `entity` (in) |\n| X_xor_Y | U1 | U5 | **✓** internal wire |\n| X_CIN, Y_CIN, X_Y | U2, U3, U4 | U6 | **✓** internal wires |\n| S, COUT | U5, U6 | outside | ✗ already in the `entity` (out) |"
+     },
+     {
+      "t": "trap",
+      "md": "The two most common mistakes: **forgetting** a signal for an internal wire (compile error: unknown wire), or **declaring** S and COUT as signals again (they're already ports)."
+     }
+    ]
+   },
+   {
+    "title": "Port map",
+    "kind": "section",
+    "sub": "The order follows the pin order in the `component`: **inputs first, output last**.",
+    "blocks": []
+   },
+   {
+    "title": "Pin order",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "`component AND2 port (I0, I1: in …; O: out …)` → the order is **I0, I1, O**.\n\nSo `U2: AND2 port map (X, CIN, X_CIN);` means I0 = X, I1 = CIN, **O = X_CIN**."
+     },
+     {
+      "t": "code",
+      "code": "-- positional: follows the pin order\nU2: AND2 port map (X, CIN, X_CIN);\n\n-- named: any order, the pins are spelled out\nU2: AND2 port map (I0 => X, I1 => CIN, O => X_CIN);",
+      "label": "two ways to write a port map, same meaning"
+     },
+     {
+      "t": "trap",
+      "md": "Put the output **first** (`port map (X_CIN, X, CIN)`) and the compiler won't complain, but the circuit is wrong: X_CIN becomes an input."
+     },
+     {
+      "t": "tutor",
+      "md": "Unsure about the order? Use **named** (`=>`). Longer, but it can't get mixed up."
+     }
+    ]
+   },
+   {
+    "title": "The program running: X=1, Y=0, CIN=1",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "U1: XOR2 port map (X, Y, X_xor_Y);\nU2: AND2 port map (X, CIN, X_CIN);\nU3: AND2 port map (Y, CIN, Y_CIN);\nU4: AND2 port map (X, Y, X_Y);\nU5: XOR2 port map (X_xor_Y, CIN, S);\nU6: OR3  port map (X_CIN, Y_CIN, X_Y, COUT);",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "X",
+           "1"
+          ],
+          [
+           "Y",
+           "0"
+          ],
+          [
+           "X_xor_Y",
+           "1"
+          ]
+         ],
+         "out": "X_xor_Y = 1",
+         "note": {
+          "en": "The first gate: X XOR Y. Its result goes into the **signal** X_xor_Y. (XOR2 of X=1, Y=0)",
+          "id": "The first gate: X XOR Y. Its result goes into the **signal** X_xor_Y. (XOR2 of X=1, Y=0)"
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "X",
+           "1"
+          ],
+          [
+           "CIN",
+           "1"
+          ],
+          [
+           "X_CIN",
+           "1"
+          ]
+         ],
+         "out": "X_CIN = 1",
+         "note": {
+          "en": "These three ANDs look for pairs of inputs that are **both 1**. (AND2 of X=1, CIN=1)",
+          "id": "These three ANDs look for pairs of inputs that are **both 1**. (AND2 of X=1, CIN=1)"
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "Y",
+           "0"
+          ],
+          [
+           "CIN",
+           "1"
+          ],
+          [
+           "Y_CIN",
+           "0"
+          ]
+         ],
+         "out": "Y_CIN = 0",
+         "note": {
+          "en": " (AND2 of Y=0, CIN=1)",
+          "id": " (AND2 of Y=0, CIN=1)"
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "X",
+           "1"
+          ],
+          [
+           "Y",
+           "0"
+          ],
+          [
+           "X_Y",
+           "0"
+          ]
+         ],
+         "out": "X_Y = 0",
+         "note": {
+          "en": " (AND2 of X=1, Y=0)",
+          "id": " (AND2 of X=1, Y=0)"
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "X_xor_Y",
+           "1"
+          ],
+          [
+           "CIN",
+           "1"
+          ],
+          [
+           "S",
+           "0"
+          ]
+         ],
+         "out": "S = 0",
+         "note": {
+          "en": "S = (X ⊕ Y) ⊕ CIN: **1 when an odd number of inputs are 1**. (XOR2 of X_xor_Y=1, CIN=1)",
+          "id": "S = (X ⊕ Y) ⊕ CIN: **1 when an odd number of inputs are 1**. (XOR2 of X_xor_Y=1, CIN=1)"
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "X_CIN",
+           "1"
+          ],
+          [
+           "Y_CIN",
+           "0"
+          ],
+          [
+           "X_Y",
+           "0"
+          ],
+          [
+           "COUT",
+           "1"
+          ]
+         ],
+         "out": "COUT = 1",
+         "note": {
+          "en": "COUT = 1 when **at least two** inputs are 1 (one of the ANDs is on). (OR3 of X_CIN=1, Y_CIN=0, X_Y=0)",
+          "id": "COUT = 1 when **at least two** inputs are 1 (one of the ANDs is on). (OR3 of X_CIN=1, Y_CIN=0, X_Y=0)"
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "S",
+           "0"
+          ],
+          [
+           "COUT",
+           "1"
+          ]
+         ],
+         "out": "S = 0, COUT = 1",
+         "note": {
+          "en": "Check: 1 + 0 + 1 = 2 = **10₂** → carry 1, sum 0. Correct.",
+          "id": "Check: 1 + 0 + 1 = 2 = **10₂** → carry 1, sum 0. Correct."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "X=1, Y=0, CIN=1",
+        "id": "X=1, Y=0, CIN=1"
+       }
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "All gates in VHDL work **at the same time** (concurrently), so the line order doesn't matter. Here we run them in order to make it easy to follow, along the signal flow."
+     }
+    ]
+   },
+   {
+    "title": "Try every input",
+    "blocks": [
+     {
+      "t": "circuit",
+      "inputs": [
+       "X",
+       "Y",
+       "CIN"
+      ],
+      "outputs": [
+       "S",
+       "COUT"
+      ],
+      "start": {
+       "X": 1,
+       "Y": 1,
+       "CIN": 0
+      },
+      "gates": [
+       {
+        "name": "U1",
+        "type": "XOR",
+        "ins": [
+         "X",
+         "Y"
+        ],
+        "out": "X_xor_Y"
+       },
+       {
+        "name": "U2",
+        "type": "AND",
+        "ins": [
+         "X",
+         "CIN"
+        ],
+        "out": "X_CIN"
+       },
+       {
+        "name": "U3",
+        "type": "AND",
+        "ins": [
+         "Y",
+         "CIN"
+        ],
+        "out": "Y_CIN"
+       },
+       {
+        "name": "U4",
+        "type": "AND",
+        "ins": [
+         "X",
+         "Y"
+        ],
+        "out": "X_Y"
+       },
+       {
+        "name": "U5",
+        "type": "XOR",
+        "ins": [
+         "X_xor_Y",
+         "CIN"
+        ],
+        "out": "S"
+       },
+       {
+        "name": "U6",
+        "type": "OR",
+        "ins": [
+         "X_CIN",
+         "Y_CIN",
+         "X_Y"
+        ],
+        "out": "COUT"
+       }
+      ],
+      "title": "full adder U1–U6",
+      "notes": {
+       "000": "0 + 0 + 0 = 0 → COUT S = **00**.",
+       "001": "0 + 0 + 1 = 1 → COUT S = **01**.",
+       "010": "0 + 1 + 0 = 1 → COUT S = **01**.",
+       "011": "0 + 1 + 1 = 2 → COUT S = **10**.",
+       "100": "1 + 0 + 0 = 1 → COUT S = **01**.",
+       "101": "1 + 0 + 1 = 2 → COUT S = **10**.",
+       "110": "1 + 1 + 0 = 2 → COUT S = **10**.",
+       "111": "1 + 1 + 1 = 3 → COUT S = **11**."
+      }
+     },
+     {
+      "t": "md",
+      "md": "Click X, Y, CIN. The gates light up one by one along the signal flow, then S and COUT come out."
+     }
+    ]
+   },
+   {
+    "title": "Check with the truth table",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| X Y CIN | X_xor_Y | X_CIN | Y_CIN | X_Y | **S** | **COUT** |\n|---|---|---|---|---|---|---|\n| 0 0 0 | 0 | 0 | 0 | 0 | **0** | **0** |\n| 0 0 1 | 0 | 0 | 0 | 0 | **1** | **0** |\n| 0 1 0 | 1 | 0 | 0 | 0 | **1** | **0** |\n| 0 1 1 | 1 | 0 | 1 | 0 | **0** | **1** |\n| 1 0 0 | 1 | 0 | 0 | 0 | **1** | **0** |\n| 1 0 1 | 1 | 1 | 0 | 0 | **0** | **1** |\n| 1 1 0 | 0 | 0 | 0 | 1 | **0** | **1** |\n| 1 1 1 | 0 | 1 | 1 | 1 | **1** | **1** |"
+     },
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "S",
+        "text": "X ⊕ Y ⊕ CIN: 1 when the number of 1s is **odd**"
+       },
+       {
+        "title": "COUT",
+        "text": "X·CIN + Y·CIN + X·Y: 1 when **at least two** inputs are 1 (the majority function)"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Common mistakes",
+    "blocks": [
+     {
+      "t": "flow",
+      "items": [
+       "Forgetting `signal X_xor_Y, X_CIN, Y_CIN, X_Y : STD_LOGIC;`",
+       "Declaring S or COUT as a signal again",
+       "Putting the output first in a port map",
+       "Using OR2 for U6, when it has **3** inputs → it must be **OR3** (with a 3-input component)",
+       "Giving U5 (X, Y, S), when its inputs are **(X_xor_Y, CIN, S)**",
+       "Writing `component` three times for AND2 because 3 gates use it. **Once per type** is enough"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Summary",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Step 1",
+        "text": "drawing → gate table (type, inputs, output)"
+       },
+       {
+        "title": "Step 2",
+        "text": "`entity`: every outside pin, in / out"
+       },
+       {
+        "title": "Step 3",
+        "text": "`signal`: every internal wire; `component`: once per gate type"
+       },
+       {
+        "title": "Step 4",
+        "text": "one `port map` per gate, **inputs first, output last**"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Practice",
+    "kind": "section",
+    "sub": "Problems like the homework, with a different circuit.",
+    "blocks": []
+   },
+   {
+    "title": "Practice 1 · signals",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Half adder: **U1: XOR2 (A, B) → SUM**, **U2: AND2 (A, B) → CARRY**. SUM and CARRY are the circuit's outputs. How many `signal`s must be declared?",
+      "options": [
+       "0",
+       "1",
+       "2",
+       "4"
+      ],
+      "answer": 0,
+      "why": "Every wire is an input (A, B) or an output (SUM, CARRY) of the circuit, so it's already in the `entity`. **No internal wires**, so no signals at all."
+     }
+    ]
+   },
+   {
+    "title": "Practice 2 · spot the mistake",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Which line is **wrong** for the gate \"U5 XOR2, inputs X_xor_Y and CIN, output S\"?",
+      "options": [
+       "U5: XOR2 port map (X_xor_Y, CIN, S);",
+       "U5: XOR2 port map (I0 => X_xor_Y, I1 => CIN, O => S);",
+       "U5: XOR2 port map (S, X_xor_Y, CIN);",
+       "U5: XOR2 port map (O => S, I0 => X_xor_Y, I1 => CIN);"
+      ],
+      "answer": 2,
+      "why": "Positional must be **inputs first, output last**: (S, X_xor_Y, CIN) makes S into I0. The named ones (`=>`) may be in any order."
+     }
+    ]
+   },
+   {
+    "title": "Practice 3 · components",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "A circuit uses **4 AND2 gates** and **2 OR2 gates**. How many `component` declarations are written?",
+      "options": [
+       "2",
+       "4",
+       "6",
+       "1"
+      ],
+      "answer": 0,
+      "why": "A `component` is per gate **type**: AND2 once, OR2 once = **2**. The number of gates shows in the number of port map lines (6)."
+     }
+    ]
+   },
+   {
+    "title": "Practice 4 · read a port map",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "`U7: OR3 port map (P, Q, R, Z);` means…",
+      "options": [
+       "Z = P + Q + R",
+       "P = Q + R + Z",
+       "Z = P · Q · R",
+       "R = P + Q, Z is a second output"
+      ],
+      "answer": 0,
+      "why": "OR3 has the pins (I0, I1, I2, O). The first three are inputs, the last is the output: **Z = P + Q + R**."
+     }
+    ]
+   },
+   {
+    "title": "Practice 5 · compute",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "A full adder gets **X=1, Y=1, CIN=1**. What are S and COUT?",
+      "options": [
+       "S=1, COUT=1",
+       "S=0, COUT=1",
+       "S=1, COUT=0",
+       "S=0, COUT=0"
+      ],
+      "answer": 0,
+      "why": "1 + 1 + 1 = 3 = **11₂** → S = 1, COUT = 1. From the gates: X_xor_Y = 0, S = 0 ⊕ 1 = 1; every AND is on, COUT = 1."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "chapter": 5,
+  "unit": "HW",
+  "title": "PLDs and decoders",
+  "sub": "HW Oct 23: simplify and build on a PLD, then make functions with a 4-to-16 decoder + NAND",
+  "slides": [
+   {
+    "title": "PLDs and decoders",
+    "kind": "section",
+    "sub": "HW Oct 23. Two ways to build a function with a chip: a **PLD** (a programmable AND–OR) and a **decoder** (which outputs every minterm).",
+    "blocks": []
+   },
+   {
+    "title": "The homework",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**1.** Simplify, then build on a **PLD**, drawn in compact notation:\nF1 = A'BCD + AC'D' + B'CD  ·  F2 = A'B + AB' + C'D + CD'  ·  F3 = (A+B+CD)(A'+B+C'+D) + A'B'C'\n\n**2.** Build with a **4-to-16 decoder** and **NAND** gates:\n(1) F(A,B,C,D) = Σ(0, 4, 5, 8, 12, 13, 14)  (2) F(A,B,C,D) = A'BCD + AC'D' + B'CD"
+     },
+     {
+      "t": "tutor",
+      "md": "Problem 1 is HW 2 + HW 3 (simplifying) plus how to draw a PLD. Problem 2 is the canonical sum (HW 2) plus DeMorgan. So you already have every ingredient."
+     }
+    ]
+   },
+   {
+    "title": "Goals for this homework",
+    "blocks": [
+     {
+      "t": "goals",
+      "items": [
+       "Simplify a function (algebra or K-map) before putting it on a PLD",
+       "Draw a **PLA** in compact notation: × in the AND array and the OR array",
+       "Understand an active-low **decoder** and why **NAND** = OR of minterms",
+       "Build any function with a decoder: **turn it into minterms first**"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Problem 1: simplify",
+    "kind": "section",
+    "sub": "Fewer product terms means a smaller PLD.",
+    "blocks": []
+   },
+   {
+    "title": "F1",
+    "blocks": [
+     {
+      "t": "kmap",
+      "vars": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "on": [
+       3,
+       7,
+       8,
+       11,
+       12
+      ],
+      "dc": [],
+      "groups": [
+       {
+        "cells": [
+         3,
+         7
+        ],
+        "term": "A'CD",
+        "note": "m7 can only join m3 (m15 = 0) → **A'CD**. So the problem's A'BCD **shrinks** to A'CD."
+       },
+       {
+        "cells": [
+         3,
+         11
+        ],
+        "term": "B'CD",
+        "note": "m11 can only join m3 → **B'CD**."
+       },
+       {
+        "cells": [
+         8,
+         12
+        ],
+        "term": "AC'D'",
+        "note": "m8 and m12 → **AC'D'**. No bigger group exists."
+       }
+      ],
+      "title": "F1 = Σ(3, 7, 8, 11, 12)"
+     },
+     {
+      "t": "tutor",
+      "md": "Result: **F1 = A'CD + B'CD + AC'D'**. Only one term changed (A'BCD → A'CD), but that saves one × on the PLD."
+     }
+    ]
+   },
+   {
+    "title": "F2",
+    "blocks": [
+     {
+      "t": "kmap",
+      "vars": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "on": [
+       1,
+       2,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       13,
+       14
+      ],
+      "dc": [],
+      "groups": [
+       {
+        "cells": [
+         4,
+         5,
+         6,
+         7
+        ],
+        "term": "A'B",
+        "note": "Four groups of 4 cells. A'B: row AB = 01."
+       },
+       {
+        "cells": [
+         8,
+         9,
+         10,
+         11
+        ],
+        "term": "AB'",
+        "note": "AB': row AB = 10."
+       },
+       {
+        "cells": [
+         1,
+         5,
+         9,
+         13
+        ],
+        "term": "C'D",
+        "note": "C'D: column CD = 01."
+       },
+       {
+        "cells": [
+         2,
+         6,
+         10,
+         14
+        ],
+        "term": "CD'",
+        "note": "CD': column CD = 10. Each group has a cell no other group covers → **all of them are needed**."
+       }
+      ],
+      "title": "F2"
+     },
+     {
+      "t": "tutor",
+      "md": "F2 = (A ⊕ B) + (C ⊕ D). It turns out it's **already minimal** as given and can't be simplified further. That's a valid answer too."
+     }
+    ]
+   },
+   {
+    "title": "F3 with algebra",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "  (A+B+CD)(A'+B+C'+D) + A'B'C'\n= B + AC' + AD + CD + A'B'C'\n= B + C'(A + A'B') + AD + CD\n= B + C'(A + B') + AD + CD\n= B + AC' + B'C' + AD + CD\n= B + C' + AD + CD\n= B + C' + D",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [],
+         "out": "(A+B+CD)(A'+B+C'+D) + A'B'C'",
+         "note": {
+          "en": "Multiply out the first two brackets. AA' = 0 and CC' = 0 vanish right away.",
+          "id": "Multiply out the first two brackets. AA' = 0 and CC' = 0 vanish right away."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "using",
+           "distributive + covering"
+          ]
+         ],
+         "out": "B + AC' + AD + CD + A'B'C'",
+         "note": {
+          "en": "Every term with B is swallowed by **B**; A'CD and BCD are swallowed by **CD**.",
+          "id": "Every term with B is swallowed by **B**; A'CD and BCD are swallowed by **CD**."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "using",
+           "factor out C'"
+          ]
+         ],
+         "out": "B + C'(A + A'B') + AD + CD",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "using",
+           "X + X'Y = X + Y"
+          ]
+         ],
+         "out": "B + C'(A + B') + AD + CD",
+         "note": {
+          "en": "A + A'B' = A + B'.",
+          "id": "A + A'B' = A + B'."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "using",
+           "distributive"
+          ]
+         ],
+         "out": "B + AC' + B'C' + AD + CD",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "using",
+           "X + X'Y = X + Y"
+          ]
+         ],
+         "out": "B + C' + AD + CD",
+         "note": {
+          "en": "B + B'C' = B + C', then AC' is swallowed by C'.",
+          "id": "B + B'C' = B + C', then AC' is swallowed by C'."
+         }
+        },
+        {
+         "line": 7,
+         "vars": [
+          [
+           "using",
+           "X + X'Y = X + Y"
+          ]
+         ],
+         "out": "B + C' + D",
+         "note": {
+          "en": "C' + CD = C' + D, then AD is swallowed by D. ∎",
+          "id": "C' + CD = C' + D, then AD is swallowed by D. ∎"
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "F3",
+        "id": "F3"
+       }
+      }
+     },
+     {
+      "t": "kmap",
+      "vars": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "on": [
+       0,
+       1,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "dc": [],
+      "groups": [
+       {
+        "cells": [
+         4,
+         5,
+         6,
+         7,
+         12,
+         13,
+         14,
+         15
+        ],
+        "term": "B",
+        "note": "Check with a K-map: F3 = 0 **only at m2 and m10**. An 8-cell group: **B**."
+       },
+       {
+        "cells": [
+         0,
+         1,
+         4,
+         5,
+         8,
+         9,
+         12,
+         13
+        ],
+        "term": "C'",
+        "note": "An 8-cell group: **C'**."
+       },
+       {
+        "cells": [
+         1,
+         3,
+         5,
+         7,
+         9,
+         11,
+         13,
+         15
+        ],
+        "term": "D",
+        "note": "An 8-cell group: **D**. Same result: **B + C' + D**."
+       }
+      ],
+      "title": "F3 = everything except m2, m10"
+     },
+     {
+      "t": "tutor",
+      "md": "If the algebra gets too long, first find **where F = 0**. Only 2 cells, so the K-map reads fast."
+     }
+    ]
+   },
+   {
+    "title": "Problem 1: build on a PLD",
+    "kind": "section",
+    "sub": "PLA = an AND array (makes product terms) + an OR array (joins them into outputs). Both are programmable.",
+    "blocks": []
+   },
+   {
+    "title": "Compact notation",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Instead of drawing each AND gate, a PLD is drawn as a **grid**:\n\n- **Top rows** = input lines: A, A', B, B', C, C', D, D' (each input in plain and complemented form)\n- **A column** = one product term (one AND gate)\n- **×** at a crossing = that line is **connected** to the AND gate\n- **Bottom rows** = outputs (OR gates); × means that product term goes into that output"
+     },
+     {
+      "t": "tutor",
+      "md": "So the drawing is just a table of ×s. One column = one term. The number of × in a column = the number of literals in that term."
+     }
+    ]
+   },
+   {
+    "title": "A PLA for F1, F2, F3",
+    "blocks": [
+     {
+      "t": "pla",
+      "inputs": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "outputs": [
+       "F1",
+       "F2",
+       "F3"
+      ],
+      "title": "10 product terms",
+      "terms": [
+       {
+        "name": "P1",
+        "text": "A'CD",
+        "lits": {
+         "A": 0,
+         "C": 1,
+         "D": 1
+        },
+        "outs": [
+         "F1"
+        ],
+        "note": "P1 = A'CD: × on **A'**, **C**, **D**. It goes into **F1**'s OR."
+       },
+       {
+        "name": "P2",
+        "text": "B'CD",
+        "lits": {
+         "B": 0,
+         "C": 1,
+         "D": 1
+        },
+        "outs": [
+         "F1"
+        ],
+        "note": "P2 = B'CD → F1."
+       },
+       {
+        "name": "P3",
+        "text": "AC'D'",
+        "lits": {
+         "A": 1,
+         "C": 0,
+         "D": 0
+        },
+        "outs": [
+         "F1"
+        ],
+        "note": "P3 = AC'D' → F1."
+       },
+       {
+        "name": "P4",
+        "text": "A'B",
+        "lits": {
+         "A": 0,
+         "B": 1
+        },
+        "outs": [
+         "F2"
+        ],
+        "note": "Now F2. P4 = A'B: only 2 literals, so only 2 × in the AND array."
+       },
+       {
+        "name": "P5",
+        "text": "AB'",
+        "lits": {
+         "A": 1,
+         "B": 0
+        },
+        "outs": [
+         "F2"
+        ],
+        "note": "P5 = AB' → F2."
+       },
+       {
+        "name": "P6",
+        "text": "C'D",
+        "lits": {
+         "C": 0,
+         "D": 1
+        },
+        "outs": [
+         "F2"
+        ],
+        "note": "P6 = C'D → F2."
+       },
+       {
+        "name": "P7",
+        "text": "CD'",
+        "lits": {
+         "C": 1,
+         "D": 0
+        },
+        "outs": [
+         "F2"
+        ],
+        "note": "P7 = CD' → F2."
+       },
+       {
+        "name": "P8",
+        "text": "B",
+        "lits": {
+         "B": 1
+        },
+        "outs": [
+         "F3"
+        ],
+        "note": "F3 = B + C' + D: each term is **one literal**, so each column has just **one ×** on the inputs."
+       },
+       {
+        "name": "P9",
+        "text": "C'",
+        "lits": {
+         "C": 0
+        },
+        "outs": [
+         "F3"
+        ],
+        "note": "P9 = C' → F3."
+       },
+       {
+        "name": "P10",
+        "text": "D",
+        "lits": {
+         "D": 1
+        },
+        "outs": [
+         "F3"
+        ],
+        "note": "P10 = D → F3."
+       }
+      ]
+     },
+     {
+      "t": "md",
+      "md": "The result needs a PLA with at least **4 inputs, 3 outputs, 10 product terms**. No term is shared, so a PAL (fixed OR array) works too."
+     },
+     {
+      "t": "trap",
+      "md": "The × in the AND array must be on the **right** line: A'CD → × on A' (not A), C, D. A literal that's not in the term (B here) **gets no ×**."
+     }
+    ]
+   },
+   {
+    "title": "Problem 2: decoder + NAND",
+    "kind": "section",
+    "sub": "A 4-to-16 decoder = a machine that makes **all 16 minterms**.",
+    "blocks": []
+   },
+   {
+    "title": "The 74x154 decoder",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Inputs",
+        "text": "A B C D (A = the biggest bit, weight 8)"
+       },
+       {
+        "title": "Outputs",
+        "text": "Y0_L … Y15_L. **Active-low**: Yi_L = 0 only when the input = i"
+       },
+       {
+        "title": "Meaning",
+        "text": "Yi_L = **mi'** (minterm i, NOT-ed)"
+       },
+       {
+        "title": "Enable",
+        "text": "G1_L and G2_L are tied to **0** so the decoder is active"
+       }
+      ]
+     },
+     {
+      "t": "md",
+      "md": "Why NAND? Because of DeMorgan: **(ma' · mb' · mc')' = ma + mb + mc**.\nThe NAND of decoder outputs = **the OR of their minterms**. That's exactly the canonical sum."
+     },
+     {
+      "t": "tutor",
+      "md": "The recipe: write F as a Σ of minterms → connect the Y outputs whose numbers are in the Σ → all into **one NAND** → out comes F."
+     }
+    ]
+   },
+   {
+    "title": "Problem 2(1)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "F(A,B,C,D) = Σ(0, 4, 5, 8, 12, 13, 14) is already in minterm form. So directly: **F = NAND(Y0_L, Y4_L, Y5_L, Y8_L, Y12_L, Y13_L, Y14_L)**, a 7-input NAND."
+     },
+     {
+      "t": "circuit",
+      "inputs": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "outputs": [
+       "F"
+      ],
+      "start": {
+       "A": 1,
+       "B": 1,
+       "C": 1,
+       "D": 0
+      },
+      "gates": [
+       {
+        "name": "NA",
+        "type": "NOT",
+        "ins": [
+         "A"
+        ],
+        "out": "A'"
+       },
+       {
+        "name": "NB",
+        "type": "NOT",
+        "ins": [
+         "B"
+        ],
+        "out": "B'"
+       },
+       {
+        "name": "NC",
+        "type": "NOT",
+        "ins": [
+         "C"
+        ],
+        "out": "C'"
+       },
+       {
+        "name": "ND",
+        "type": "NOT",
+        "ins": [
+         "D"
+        ],
+        "out": "D'"
+       },
+       {
+        "name": "Y0",
+        "type": "NAND",
+        "ins": [
+         "A'",
+         "B'",
+         "C'",
+         "D'"
+        ],
+        "out": "Y0_L"
+       },
+       {
+        "name": "Y4",
+        "type": "NAND",
+        "ins": [
+         "A'",
+         "B",
+         "C'",
+         "D'"
+        ],
+        "out": "Y4_L"
+       },
+       {
+        "name": "Y5",
+        "type": "NAND",
+        "ins": [
+         "A'",
+         "B",
+         "C'",
+         "D"
+        ],
+        "out": "Y5_L"
+       },
+       {
+        "name": "Y8",
+        "type": "NAND",
+        "ins": [
+         "A",
+         "B'",
+         "C'",
+         "D'"
+        ],
+        "out": "Y8_L"
+       },
+       {
+        "name": "Y12",
+        "type": "NAND",
+        "ins": [
+         "A",
+         "B",
+         "C'",
+         "D'"
+        ],
+        "out": "Y12_L"
+       },
+       {
+        "name": "Y13",
+        "type": "NAND",
+        "ins": [
+         "A",
+         "B",
+         "C'",
+         "D"
+        ],
+        "out": "Y13_L"
+       },
+       {
+        "name": "Y14",
+        "type": "NAND",
+        "ins": [
+         "A",
+         "B",
+         "C",
+         "D'"
+        ],
+        "out": "Y14_L"
+       },
+       {
+        "name": "NAND",
+        "type": "NAND",
+        "ins": [
+         "Y0_L",
+         "Y4_L",
+         "Y5_L",
+         "Y8_L",
+         "Y12_L",
+         "Y13_L",
+         "Y14_L"
+        ],
+        "out": "F"
+       }
+      ],
+      "title": "decoder + NAND7",
+      "notes": {
+       "0000": "Input = 0 → **Y0_L = 0** and it's connected to the NAND → F = 1.",
+       "0001": "Input = 1 → Y1_L = 0, but Y1 **isn't connected**. Every NAND input = 1 → F = 0.",
+       "0010": "Input = 2 → Y2_L = 0, but Y2 **isn't connected**. Every NAND input = 1 → F = 0.",
+       "0011": "Input = 3 → Y3_L = 0, but Y3 **isn't connected**. Every NAND input = 1 → F = 0.",
+       "0100": "Input = 4 → **Y4_L = 0** and it's connected to the NAND → F = 1.",
+       "0101": "Input = 5 → **Y5_L = 0** and it's connected to the NAND → F = 1.",
+       "0110": "Input = 6 → Y6_L = 0, but Y6 **isn't connected**. Every NAND input = 1 → F = 0.",
+       "0111": "Input = 7 → Y7_L = 0, but Y7 **isn't connected**. Every NAND input = 1 → F = 0.",
+       "1000": "Input = 8 → **Y8_L = 0** and it's connected to the NAND → F = 1.",
+       "1001": "Input = 9 → Y9_L = 0, but Y9 **isn't connected**. Every NAND input = 1 → F = 0.",
+       "1010": "Input = 10 → Y10_L = 0, but Y10 **isn't connected**. Every NAND input = 1 → F = 0.",
+       "1011": "Input = 11 → Y11_L = 0, but Y11 **isn't connected**. Every NAND input = 1 → F = 0.",
+       "1100": "Input = 12 → **Y12_L = 0** and it's connected to the NAND → F = 1.",
+       "1101": "Input = 13 → **Y13_L = 0** and it's connected to the NAND → F = 1.",
+       "1110": "Input = 14 → **Y14_L = 0** and it's connected to the NAND → F = 1.",
+       "1111": "Input = 15 → Y15_L = 0, but Y15 **isn't connected**. Every NAND input = 1 → F = 0."
+      }
+     },
+     {
+      "t": "md",
+      "md": "The NOT and Y rows above are the inside of the decoder (so you can see how it works). In the exam just draw a 74x154 box and connect Y0, Y4, Y5, Y8, Y12, Y13, Y14 to the NAND."
+     }
+    ]
+   },
+   {
+    "title": "Problem 2(2): minterms first",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "A'BCD = 0111 → m7\nAC'D' = 1-00 → m8, m12\nB'CD = -011 → m3, m11",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "term",
+           "A'BCD"
+          ],
+          [
+           "minterms",
+           "7"
+          ]
+         ],
+         "out": "Σm(7)",
+         "note": {
+          "en": "Write the ABCD pattern: **1** = plain, **0** = with ', **-** = missing (can be 0 or 1). Every variable is there → 1 minterm.",
+          "id": "Write the ABCD pattern: **1** = plain, **0** = with ', **-** = missing (can be 0 or 1). Every variable is there → 1 minterm."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "term",
+           "AC'D'"
+          ],
+          [
+           "minterms",
+           "8, 12"
+          ]
+         ],
+         "out": "Σm(7, 8, 12)",
+         "note": {
+          "en": " B missing → 2 minterms.",
+          "id": " B missing → 2 minterms."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "term",
+           "B'CD"
+          ],
+          [
+           "minterms",
+           "3, 11"
+          ]
+         ],
+         "out": "Σm(3, 7, 8, 11, 12)",
+         "note": {
+          "en": " A missing → 2 minterms.",
+          "id": " A missing → 2 minterms."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "A'BCD + AC'D' + B'CD → minterms",
+        "id": "A'BCD + AC'D' + B'CD → minterms"
+       }
+      }
+     },
+     {
+      "t": "md",
+      "md": "So **F = Σ(3, 7, 8, 11, 12)** → **F = NAND(Y3_L, Y7_L, Y8_L, Y11_L, Y12_L)**, a 5-input NAND."
+     },
+     {
+      "t": "trap",
+      "md": "Don't simplify first and then try to connect a term like A'CD to the decoder. A decoder **only** gives minterms, so always **break it into minterms**."
+     }
+    ]
+   },
+   {
+    "title": "Problem 2(2): check",
+    "blocks": [
+     {
+      "t": "circuit",
+      "inputs": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "outputs": [
+       "F"
+      ],
+      "start": {
+       "A": 0,
+       "B": 0,
+       "C": 1,
+       "D": 1
+      },
+      "gates": [
+       {
+        "name": "NA",
+        "type": "NOT",
+        "ins": [
+         "A"
+        ],
+        "out": "A'"
+       },
+       {
+        "name": "NB",
+        "type": "NOT",
+        "ins": [
+         "B"
+        ],
+        "out": "B'"
+       },
+       {
+        "name": "NC",
+        "type": "NOT",
+        "ins": [
+         "C"
+        ],
+        "out": "C'"
+       },
+       {
+        "name": "ND",
+        "type": "NOT",
+        "ins": [
+         "D"
+        ],
+        "out": "D'"
+       },
+       {
+        "name": "Y3",
+        "type": "NAND",
+        "ins": [
+         "A'",
+         "B'",
+         "C",
+         "D"
+        ],
+        "out": "Y3_L"
+       },
+       {
+        "name": "Y7",
+        "type": "NAND",
+        "ins": [
+         "A'",
+         "B",
+         "C",
+         "D"
+        ],
+        "out": "Y7_L"
+       },
+       {
+        "name": "Y8",
+        "type": "NAND",
+        "ins": [
+         "A",
+         "B'",
+         "C'",
+         "D'"
+        ],
+        "out": "Y8_L"
+       },
+       {
+        "name": "Y11",
+        "type": "NAND",
+        "ins": [
+         "A",
+         "B'",
+         "C",
+         "D"
+        ],
+        "out": "Y11_L"
+       },
+       {
+        "name": "Y12",
+        "type": "NAND",
+        "ins": [
+         "A",
+         "B",
+         "C'",
+         "D'"
+        ],
+        "out": "Y12_L"
+       },
+       {
+        "name": "NAND",
+        "type": "NAND",
+        "ins": [
+         "Y3_L",
+         "Y7_L",
+         "Y8_L",
+         "Y11_L",
+         "Y12_L"
+        ],
+        "out": "F"
+       }
+      ],
+      "title": "decoder + NAND5",
+      "notes": {
+       "0000": "m0 isn't in the Σ → F = 0.",
+       "0001": "m1 isn't in the Σ → F = 0.",
+       "0010": "m2 isn't in the Σ → F = 0.",
+       "0011": "m3 is in the Σ → F = 1.",
+       "0100": "m4 isn't in the Σ → F = 0.",
+       "0101": "m5 isn't in the Σ → F = 0.",
+       "0110": "m6 isn't in the Σ → F = 0.",
+       "0111": "m7 is in the Σ → F = 1.",
+       "1000": "m8 is in the Σ → F = 1.",
+       "1001": "m9 isn't in the Σ → F = 0.",
+       "1010": "m10 isn't in the Σ → F = 0.",
+       "1011": "m11 is in the Σ → F = 1.",
+       "1100": "m12 is in the Σ → F = 1.",
+       "1101": "m13 isn't in the Σ → F = 0.",
+       "1110": "m14 isn't in the Σ → F = 0.",
+       "1111": "m15 isn't in the Σ → F = 0."
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "This is the same function as F1 in problem 1. A good check: two ways of building it, and the results must match."
+     }
+    ]
+   },
+   {
+    "title": "Summary",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "PLD",
+        "text": "simplify first → each term = 1 column → × on its literals and on its output"
+       },
+       {
+        "title": "Decoder",
+        "text": "active-low outputs Yi_L = mi'"
+       },
+       {
+        "title": "NAND",
+        "text": "the NAND of Yi_L = the OR of mi (DeMorgan)"
+       },
+       {
+        "title": "Decoder recipe",
+        "text": "F → Σ of minterms → connect those Ys to one NAND"
+       }
+      ]
+     },
+     {
+      "t": "md",
+      "md": "| Homework | Answer |\n|---|---|\n| F1 | A'CD + B'CD + AC'D' |\n| F2 | A'B + AB' + C'D + CD' (already minimal) |\n| F3 | B + C' + D |\n| 2(1) | F = NAND(Y0, Y4, Y5, Y8, Y12, Y13, Y14) |\n| 2(2) | Σ(3, 7, 8, 11, 12) → F = NAND(Y3, Y7, Y8, Y11, Y12) |"
+     }
+    ]
+   },
+   {
+    "title": "Practice",
+    "kind": "section",
+    "sub": "Problems like the homework, with different functions.",
+    "blocks": []
+   },
+   {
+    "title": "Practice 1 · decoder",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "With a 3-to-8 decoder (active-low) + NAND, which outputs does **F(A,B,C) = AB + C'** need?",
+      "options": [
+       "Y0, Y2, Y4, Y6, Y7",
+       "Y6, Y7, Y0",
+       "Y1, Y3, Y5",
+       "Y0, Y2, Y4, Y6"
+      ],
+      "answer": 0,
+      "why": "Break it into minterms: AB = 110, 111 → m6, m7. C' = --0 → m0, m2, m4, m6. Together: **m0, m2, m4, m6, m7**. Y6, Y7, Y0 is what you get if C' is taken as just 1 minterm."
+     }
+    ]
+   },
+   {
+    "title": "Practice 2 · NAND",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Why are the decoder outputs joined with a **NAND**, not an OR?",
+      "options": [
+       "Because the outputs are active-low: NAND(m1', m2') = m1 + m2",
+       "Because NAND is cheaper than OR, the result is the same",
+       "Because the decoder outputs maxterms",
+       "So the output is active-low too"
+      ],
+      "answer": 0,
+      "why": "Yi_L = mi'. DeMorgan: (m1'·m2')' = m1 + m2. So the NAND of active-low outputs = the **OR** of their minterms. A plain OR would give m1' + m2', which is wrong."
+     }
+    ]
+   },
+   {
+    "title": "Practice 3 · PLA",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "In a PLA, the column for the term **AB'D** has × on which lines?",
+      "options": [
+       "A, B', D",
+       "A, B, D",
+       "A', B, D'",
+       "A, B', C, D"
+      ],
+      "answer": 0,
+      "why": "One × per literal: A (plain), B' (complemented), D (plain). C isn't in the term → **no ×** on C or C'."
+     }
+    ]
+   },
+   {
+    "title": "Practice 4 · simplify",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**F = AB'C + AB'C' + A'B'C** at its simplest is…",
+      "options": [
+       "AB' + B'C",
+       "AB'",
+       "B'",
+       "B'C + A'B'"
+      ],
+      "answer": 0,
+      "why": "AB'C + AB'C' = AB' (combining). AB'C + A'B'C = B'C. So **AB' + B'C** (AB'C may be used twice)."
+     }
+    ]
+   },
+   {
+    "title": "Practice 5 · into minterms",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**F(A,B,C,D) = AB'C + BCD'** broken into minterms is…",
+      "options": [
+       "Σ(10, 11, 6, 14)",
+       "Σ(10, 6)",
+       "Σ(5, 6, 14)",
+       "Σ(10, 11, 14, 15)"
+      ],
+      "answer": 0,
+      "why": "AB'C = 101- → m10, m11. BCD' = -110 → m6, m14. So **Σ(6, 10, 11, 14)**."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "chapter": 6,
+  "unit": "HW",
+  "title": "Multiplexers",
+  "sub": "HW Oct 30: build a 4-variable function with an 8-to-1 MUX",
+  "slides": [
+   {
+    "title": "Multiplexers",
+    "kind": "section",
+    "sub": "HW Oct 30. A MUX = a **selector switch**: its select inputs decide which data input is passed to the output.",
+    "blocks": []
+   },
+   {
+    "title": "The homework",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Build this function with an **8-to-1 MUX**:\n\n**F(A,B,C,D) = Σ(0, 4, 5, 8, 12, 13, 14)**"
+     },
+     {
+      "t": "tutor",
+      "md": "The catch: F has **4** variables, but an 8-to-1 MUX only has **3** selects. So 3 variables go to the selects, and the 4th goes into the **data inputs**. That's the trick."
+     }
+    ]
+   },
+   {
+    "title": "Goals for this homework",
+    "blocks": [
+     {
+      "t": "goals",
+      "items": [
+       "Understand how a MUX works: **Y = Di** with i = the select value",
+       "Make a **pair table** to find D0–D7 (each is 0, 1, x, or x')",
+       "Build a 4-variable function on a 3-select MUX",
+       "Understand why the choice of selects **changes** the circuit"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "How a MUX works",
+    "kind": "section",
+    "sub": "Select = an address. The data input at that address comes out.",
+    "blocks": []
+   },
+   {
+    "title": "The 8-to-1 MUX (74x151)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Select S2 S1 S0 | Output Y |\n|---|---|\n| 000 | D0 |\n| 001 | D1 |\n| … | … |\n| 111 | D7 |\n\nThe formula: **Y = S2'S1'S0'·D0 + S2'S1'S0·D1 + … + S2S1S0·D7**. Each Di is ANDed with its select minterm."
+     },
+     {
+      "t": "tutor",
+      "md": "If the function has only 3 variables, it's easy: they all go to the selects, and **Di = F in row i** (0 or 1). With 4 variables you need one more step."
+     }
+    ]
+   },
+   {
+    "title": "The teacher's way: select = BCD",
+    "kind": "section",
+    "sub": "The teacher's solution in the PDF uses B, C, D as selects and A as data.",
+    "blocks": []
+   },
+   {
+    "title": "Pair table (select BCD)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "BCD=000: m0, m8 → F = 1, 1 → D0 = 1\nBCD=001: m1, m9 → F = 0, 0 → D1 = 0\nBCD=010: m2, m10 → F = 0, 0 → D2 = 0\nBCD=011: m3, m11 → F = 0, 0 → D3 = 0\nBCD=100: m4, m12 → F = 1, 1 → D4 = 1\nBCD=101: m5, m13 → F = 1, 1 → D5 = 1\nBCD=110: m6, m14 → F = 0, 1 → D6 = A\nBCD=111: m7, m15 → F = 0, 0 → D7 = 0",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "BCD",
+           "000"
+          ],
+          [
+           "m (A=0, A=1)",
+           "m0, m8"
+          ],
+          [
+           "F",
+           "1, 1"
+          ]
+         ],
+         "out": "D0=1",
+         "note": {
+          "en": "Each select value has **two truth-table rows**: A = 0 and A = 1. F = 1, 1: both 1 → **1**.",
+          "id": "Each select value has **two truth-table rows**: A = 0 and A = 1. F = 1, 1: both 1 → **1**."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "BCD",
+           "001"
+          ],
+          [
+           "m (A=0, A=1)",
+           "m1, m9"
+          ],
+          [
+           "F",
+           "0, 0"
+          ]
+         ],
+         "out": "D0=1, D1=0",
+         "note": {
+          "en": "F = 0, 0: both 0 → **0**.",
+          "id": "F = 0, 0: both 0 → **0**."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "BCD",
+           "010"
+          ],
+          [
+           "m (A=0, A=1)",
+           "m2, m10"
+          ],
+          [
+           "F",
+           "0, 0"
+          ]
+         ],
+         "out": "D0=1, D1=0, D2=0",
+         "note": {
+          "en": "F = 0, 0: both 0 → **0**.",
+          "id": "F = 0, 0: both 0 → **0**."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "BCD",
+           "011"
+          ],
+          [
+           "m (A=0, A=1)",
+           "m3, m11"
+          ],
+          [
+           "F",
+           "0, 0"
+          ]
+         ],
+         "out": "D0=1, D1=0, D2=0, D3=0",
+         "note": {
+          "en": "F = 0, 0: both 0 → **0**.",
+          "id": "F = 0, 0: both 0 → **0**."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "BCD",
+           "100"
+          ],
+          [
+           "m (A=0, A=1)",
+           "m4, m12"
+          ],
+          [
+           "F",
+           "1, 1"
+          ]
+         ],
+         "out": "D0=1, D1=0, D2=0, D3=0, D4=1",
+         "note": {
+          "en": "F = 1, 1: both 1 → **1**.",
+          "id": "F = 1, 1: both 1 → **1**."
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "BCD",
+           "101"
+          ],
+          [
+           "m (A=0, A=1)",
+           "m5, m13"
+          ],
+          [
+           "F",
+           "1, 1"
+          ]
+         ],
+         "out": "D0=1, D1=0, D2=0, D3=0, D4=1, D5=1",
+         "note": {
+          "en": "F = 1, 1: both 1 → **1**.",
+          "id": "F = 1, 1: both 1 → **1**."
+         }
+        },
+        {
+         "line": 7,
+         "vars": [
+          [
+           "BCD",
+           "110"
+          ],
+          [
+           "m (A=0, A=1)",
+           "m6, m14"
+          ],
+          [
+           "F",
+           "0, 1"
+          ]
+         ],
+         "out": "D0=1, D1=0, D2=0, D3=0, D4=1, D5=1, D6=A",
+         "note": {
+          "en": "F = 0, 1: follows A → **A**.",
+          "id": "F = 0, 1: follows A → **A**."
+         }
+        },
+        {
+         "line": 8,
+         "vars": [
+          [
+           "BCD",
+           "111"
+          ],
+          [
+           "m (A=0, A=1)",
+           "m7, m15"
+          ],
+          [
+           "F",
+           "0, 0"
+          ]
+         ],
+         "out": "D0=1, D1=0, D2=0, D3=0, D4=1, D5=1, D6=A, D7=0",
+         "note": {
+          "en": "F = 0, 0: both 0 → **0**.",
+          "id": "F = 0, 0: both 0 → **0**."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "select = BCD, data = A",
+        "id": "select = BCD, data = A"
+       }
+      }
+     },
+     {
+      "t": "md",
+      "md": "The rule: **(0, 0) → 0**, **(1, 1) → 1**, **(0, 1) → A**, **(1, 0) → A'**."
+     },
+     {
+      "t": "trap",
+      "md": "When A is the data input, the pairs are **mi and mi+8** (A = the biggest bit, weight 8). Not two neighboring minterms."
+     }
+    ]
+   },
+   {
+    "title": "The teacher's result",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**D0 = D4 = D5 = 1, D6 = A, D1 = D2 = D3 = D7 = 0**. Select S2 S1 S0 = B C D."
+     },
+     {
+      "t": "mux",
+      "vars": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "sel": [
+       "B",
+       "C",
+       "D"
+      ],
+      "data": [
+       "1",
+       "0",
+       "0",
+       "0",
+       "1",
+       "1",
+       "A",
+       "0"
+      ],
+      "on": [
+       0,
+       4,
+       5,
+       8,
+       12,
+       13,
+       14
+      ],
+      "title": "select BCD"
+     },
+     {
+      "t": "tutor",
+      "md": "Click A, B, C, D. The selected D row lights up, and the ✓ shows Y equals F. Try all 16 combinations if you want to be sure."
+     }
+    ]
+   },
+   {
+    "title": "The second way: select = ABC",
+    "kind": "section",
+    "sub": "The teacher's solution shows this version too. Both are correct.",
+    "blocks": []
+   },
+   {
+    "title": "Pair table (select ABC)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "ABC=000: m0, m1 → F = 1, 0 → D0 = D'\nABC=001: m2, m3 → F = 0, 0 → D1 = 0\nABC=010: m4, m5 → F = 1, 1 → D2 = 1\nABC=011: m6, m7 → F = 0, 0 → D3 = 0\nABC=100: m8, m9 → F = 1, 0 → D4 = D'\nABC=101: m10, m11 → F = 0, 0 → D5 = 0\nABC=110: m12, m13 → F = 1, 1 → D6 = 1\nABC=111: m14, m15 → F = 1, 0 → D7 = D'",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "ABC",
+           "000"
+          ],
+          [
+           "m (D=0, D=1)",
+           "m0, m1"
+          ],
+          [
+           "F",
+           "1, 0"
+          ]
+         ],
+         "out": "D0=D'",
+         "note": {
+          "en": "Each select value has **two truth-table rows**: D = 0 and D = 1. F = 1, 0: the opposite of D → **D'**.",
+          "id": "Each select value has **two truth-table rows**: D = 0 and D = 1. F = 1, 0: the opposite of D → **D'**."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "ABC",
+           "001"
+          ],
+          [
+           "m (D=0, D=1)",
+           "m2, m3"
+          ],
+          [
+           "F",
+           "0, 0"
+          ]
+         ],
+         "out": "D0=D', D1=0",
+         "note": {
+          "en": "F = 0, 0: both 0 → **0**.",
+          "id": "F = 0, 0: both 0 → **0**."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "ABC",
+           "010"
+          ],
+          [
+           "m (D=0, D=1)",
+           "m4, m5"
+          ],
+          [
+           "F",
+           "1, 1"
+          ]
+         ],
+         "out": "D0=D', D1=0, D2=1",
+         "note": {
+          "en": "F = 1, 1: both 1 → **1**.",
+          "id": "F = 1, 1: both 1 → **1**."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "ABC",
+           "011"
+          ],
+          [
+           "m (D=0, D=1)",
+           "m6, m7"
+          ],
+          [
+           "F",
+           "0, 0"
+          ]
+         ],
+         "out": "D0=D', D1=0, D2=1, D3=0",
+         "note": {
+          "en": "F = 0, 0: both 0 → **0**.",
+          "id": "F = 0, 0: both 0 → **0**."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "ABC",
+           "100"
+          ],
+          [
+           "m (D=0, D=1)",
+           "m8, m9"
+          ],
+          [
+           "F",
+           "1, 0"
+          ]
+         ],
+         "out": "D0=D', D1=0, D2=1, D3=0, D4=D'",
+         "note": {
+          "en": "F = 1, 0: the opposite of D → **D'**.",
+          "id": "F = 1, 0: the opposite of D → **D'**."
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "ABC",
+           "101"
+          ],
+          [
+           "m (D=0, D=1)",
+           "m10, m11"
+          ],
+          [
+           "F",
+           "0, 0"
+          ]
+         ],
+         "out": "D0=D', D1=0, D2=1, D3=0, D4=D', D5=0",
+         "note": {
+          "en": "F = 0, 0: both 0 → **0**.",
+          "id": "F = 0, 0: both 0 → **0**."
+         }
+        },
+        {
+         "line": 7,
+         "vars": [
+          [
+           "ABC",
+           "110"
+          ],
+          [
+           "m (D=0, D=1)",
+           "m12, m13"
+          ],
+          [
+           "F",
+           "1, 1"
+          ]
+         ],
+         "out": "D0=D', D1=0, D2=1, D3=0, D4=D', D5=0, D6=1",
+         "note": {
+          "en": "F = 1, 1: both 1 → **1**.",
+          "id": "F = 1, 1: both 1 → **1**."
+         }
+        },
+        {
+         "line": 8,
+         "vars": [
+          [
+           "ABC",
+           "111"
+          ],
+          [
+           "m (D=0, D=1)",
+           "m14, m15"
+          ],
+          [
+           "F",
+           "1, 0"
+          ]
+         ],
+         "out": "D0=D', D1=0, D2=1, D3=0, D4=D', D5=0, D6=1, D7=D'",
+         "note": {
+          "en": "F = 1, 0: the opposite of D → **D'**.",
+          "id": "F = 1, 0: the opposite of D → **D'**."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "select = ABC, data = D",
+        "id": "select = ABC, data = D"
+       }
+      }
+     },
+     {
+      "t": "md",
+      "md": "Here D is the data input, so the pairs are **m2i and m2i+1** (neighbors)."
+     },
+     {
+      "t": "trap",
+      "md": "D' needs an **inverter** for D. The BCD version needs no inverter at all (it only uses 0, 1, A), so it's cheaper."
+     }
+    ]
+   },
+   {
+    "title": "The second result",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**D0 = D4 = D7 = D', D1 = D3 = D5 = 0, D2 = D6 = 1**. Select S2 S1 S0 = A B C."
+     },
+     {
+      "t": "mux",
+      "vars": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "sel": [
+       "A",
+       "B",
+       "C"
+      ],
+      "data": [
+       "D'",
+       "0",
+       "1",
+       "0",
+       "D'",
+       "0",
+       "1",
+       "D'"
+      ],
+      "on": [
+       0,
+       4,
+       5,
+       8,
+       12,
+       13,
+       14
+      ],
+      "title": "select ABC"
+     }
+    ]
+   },
+   {
+    "title": "Summary",
+    "blocks": [
+     {
+      "t": "flow",
+      "items": [
+       "Pick 3 variables for the selects (if the problem doesn't say; the teacher uses BCD)",
+       "Make the table: each select value → two minterms (data variable = 0 and 1) → their F values",
+       "(0,0) → 0, (1,1) → 1, (0,1) → x, (1,0) → x'",
+       "Write D0–D7, draw the MUX: selects, data, enable EN_L = 0, Y = F"
+      ]
+     },
+     {
+      "t": "md",
+      "md": "| Select | D0 | D1 | D2 | D3 | D4 | D5 | D6 | D7 |\n|---|---|---|---|---|---|---|---|---|\n| BCD (teacher) | 1 | 0 | 0 | 0 | 1 | 1 | A | 0 |\n| ABC | D' | 0 | 1 | 0 | D' | 0 | 1 | D' |"
+     }
+    ]
+   },
+   {
+    "title": "Practice",
+    "kind": "section",
+    "sub": "New functions, same method.",
+    "blocks": []
+   },
+   {
+    "title": "Practice 1 · 3 variables, 4-to-1 MUX",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**F(A,B,C) = Σ(1, 3, 6, 7)** with a 4-to-1 MUX, select = **AB**, data = C. D0..D3 = ?",
+      "options": [
+       "D0..D3 = C, C, 0, 1",
+       "D0..D3 = C', C', 0, 1",
+       "D0..D3 = C, C, 1, 0",
+       "D0..D3 = 1, 1, 0, 1"
+      ],
+      "answer": 0,
+      "why": "AB=00: m0=0, m1=1 → **C**. AB=01: m2=0, m3=1 → **C**. AB=10: m4, m5 = 0, 0 → **0**. AB=11: m6, m7 = 1, 1 → **1**."
+     }
+    ]
+   },
+   {
+    "title": "Practice 2 · the value of Y",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "The teacher's MUX (select BCD: D0=1, D1=0, D2=0, D3=0, D4=1, D5=1, D6=A, D7=0). Input **ABCD = 0110**. Y = ?",
+      "options": [
+       "0",
+       "1",
+       "A",
+       "D6"
+      ],
+      "answer": 0,
+      "why": "Select BCD = 110 = 6 → Y = D6 = A = **0**. Check: 0110 = m6, and m6 isn't in the Σ → F = 0. ✓"
+     }
+    ]
+   },
+   {
+    "title": "Practice 3 · 4 variables",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**F(A,B,C,D) = Σ(1, 2, 3, 7, 9, 10, 11, 15)** with an 8-to-1 MUX, select = **ABC**, data = D. D0..D7 = ?",
+      "options": [
+       "D0..D7 = D, 1, 0, D, D, 1, 0, D",
+       "D0..D7 = D', 1, 0, D, D', 1, 0, D",
+       "D0..D7 = D, 1, 0, 1, D, 1, 0, 1",
+       "D0..D7 = 1, D, 0, D, 1, D, 0, D"
+      ],
+      "answer": 0,
+      "why": "ABC=000: m0=0, m1=1 → D. 001: m2, m3 = 1, 1 → 1. 010: m4, m5 = 0 → 0. 011: m6=0, m7=1 → D. The A=1 half (100–111) has the **same** pattern: D, 1, 0, D."
+     }
+    ]
+   },
+   {
+    "title": "Practice 4 · pairs",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "A 4-variable F, MUX select = **BCD**, data = **A**. For D3, the two minterms you look at are…",
+      "options": [
+       "m3 and m11",
+       "m6 and m7",
+       "m3 and m4",
+       "m6 and m14"
+      ],
+      "answer": 0,
+      "why": "BCD = 011 and A = 0 / 1 → 0011 = **m3** and 1011 = **m11**. A has weight 8, so the pair is m3 and m3+8."
+     }
+    ]
+   },
+   {
+    "title": "Practice 5 · the rule",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "In the pair table, F = **1 when the data variable is 0** and **0 when it's 1**. What goes into Di?",
+      "options": [
+       "The complement of the data variable (x')",
+       "The data variable (x)",
+       "1",
+       "0"
+      ],
+      "answer": 0,
+      "why": "F is the opposite of the data variable → **x'** (needs an inverter). If F equals the data variable → x. If both values are the same → 0 or 1."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "chapter": 7,
+  "unit": "HW",
+  "title": "State machine analysis",
+  "sub": "HW Nov 6: from a flip-flop circuit to a state table and state diagram",
+  "slides": [
+   {
+    "title": "State machine analysis",
+    "kind": "section",
+    "sub": "HW Nov 6. You're given a **circuit** (flip-flops + gates) and asked to find **what it does**: the state table and state diagram.",
+    "blocks": []
+   },
+   {
+    "title": "The homework",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Analyze this state machine. Write the **state table** and the **state diagram**.\n\nWhat's in the circuit:\n- Two **D flip-flops** on the same clock, with outputs **Q0** and **Q1**\n- An AND gate: X and Y → into **D0**\n- An inverter: X → into **D1**\n- Output **Z** = the OR of Q1 and (the AND of XY with Q0)"
+     },
+     {
+      "t": "tutor",
+      "md": "Analysis is the reverse of design: the circuit already exists and we're looking for its table. The steps are **always the same**, just follow them."
+     }
+    ]
+   },
+   {
+    "title": "Goals for this homework",
+    "blocks": [
+     {
+      "t": "goals",
+      "items": [
+       "Write the **excitation, transition, and output equations** from the circuit",
+       "Fill in the **transition/output table** (state × input)",
+       "Name the states and draw the **state diagram**",
+       "Tell **Mealy** from **Moore** machines"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Step 1: equations",
+    "kind": "section",
+    "sub": "Read the circuit into formulas.",
+    "blocks": []
+   },
+   {
+    "title": "Four analysis steps",
+    "blocks": [
+     {
+      "t": "flow",
+      "items": [
+       "**Excitation equations**: what goes into each flip-flop input (D0 = …, D1 = …)",
+       "**Characteristic equation**: D flip-flop → **Q* = D** (the next state = D at the clock)",
+       "**Transition equations**: combine the two above → Q0* = …, Q1* = …",
+       "**Output equation**: Z = … , then fill in the **table** and draw the **diagram**"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Equations from the circuit",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "D0 = X·Y\nD1 = X'\nQ0* = D0 = X·Y\nQ1* = D1 = X'\nZ = X·Y·Q0 + Q1",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "excitation",
+           "D0"
+          ]
+         ],
+         "out": "D0 = XY",
+         "note": {
+          "en": "The AND of X and Y goes into the top flip-flop.",
+          "id": "The AND of X and Y goes into the top flip-flop."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "excitation",
+           "D1"
+          ]
+         ],
+         "out": "D0 = XY, D1 = X'",
+         "note": {
+          "en": "The inverted X goes into the bottom flip-flop.",
+          "id": "The inverted X goes into the bottom flip-flop."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "characteristic",
+           "Q* = D"
+          ]
+         ],
+         "out": "Q0* = XY",
+         "note": {
+          "en": "A D flip-flop just **copies D** on the rising clock edge.",
+          "id": "A D flip-flop just **copies D** on the rising clock edge."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "characteristic",
+           "Q* = D"
+          ]
+         ],
+         "out": "Q0* = XY, Q1* = X'",
+         "note": {
+          "en": "Those are the transition equations.",
+          "id": "Those are the transition equations."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "output",
+           "Z"
+          ]
+         ],
+         "out": "Z = XYQ0 + Q1",
+         "note": {
+          "en": "The second AND (XY with Q0) goes into the OR along with Q1.",
+          "id": "The second AND (XY with Q0) goes into the OR along with Q1."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "circuit → formulas",
+        "id": "circuit → formulas"
+       }
+      }
+     },
+     {
+      "t": "trap",
+      "md": "Q0* and Q1* here **don't depend on the current state**, only on X and Y. That's not a calculation mistake, the circuit really is like that."
+     }
+    ]
+   },
+   {
+    "title": "Mealy or Moore?",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Moore",
+        "text": "the output depends **only** on the state (Z = f(Q))"
+       },
+       {
+        "title": "Mealy",
+        "text": "the output depends on the state **and the inputs** (Z = f(Q, X, Y))"
+       },
+       {
+        "title": "This machine",
+        "text": "Z = XYQ0 + Q1 → it has X, Y → **Mealy**"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "The quick way: look at the output formula. Any input variable in it? Mealy. Only Qs? Moore."
+     }
+    ]
+   },
+   {
+    "title": "Step 2: the table",
+    "kind": "section",
+    "sub": "Rows = the current state (Q1Q0), columns = the input XY. Each cell: next state, output.",
+    "blocks": []
+   },
+   {
+    "title": "Fill in one row",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "XY=00: Q1* = X' = 1, Q0* = XY = 0, Z = XYQ0 + Q1 = 0\nXY=01: Q1* = X' = 1, Q0* = XY = 0, Z = XYQ0 + Q1 = 0\nXY=11: Q1* = X' = 0, Q0* = XY = 1, Z = XYQ0 + Q1 = 1\nXY=10: Q1* = X' = 0, Q0* = XY = 0, Z = XYQ0 + Q1 = 0",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "X",
+           "0"
+          ],
+          [
+           "Y",
+           "0"
+          ],
+          [
+           "Q1*Q0*",
+           "10"
+          ],
+          [
+           "Z",
+           "0"
+          ]
+         ],
+         "out": "row 01: 10, 0",
+         "note": {
+          "en": "Take one row: state **01** (Q1 = 0, Q0 = 1). Fill each XY column using the equations.",
+          "id": "Take one row: state **01** (Q1 = 0, Q0 = 1). Fill each XY column using the equations."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "X",
+           "0"
+          ],
+          [
+           "Y",
+           "1"
+          ],
+          [
+           "Q1*Q0*",
+           "10"
+          ],
+          [
+           "Z",
+           "0"
+          ]
+         ],
+         "out": "row 01: 10, 0 | 10, 0",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "X",
+           "1"
+          ],
+          [
+           "Y",
+           "1"
+          ],
+          [
+           "Q1*Q0*",
+           "01"
+          ],
+          [
+           "Z",
+           "1"
+          ]
+         ],
+         "out": "row 01: 10, 0 | 10, 0 | 01, 1",
+         "note": {
+          "en": "Only here is **Z = 1** for state 01: X = Y = 1 **and** Q0 = 1.",
+          "id": "Only here is **Z = 1** for state 01: X = Y = 1 **and** Q0 = 1."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "X",
+           "1"
+          ],
+          [
+           "Y",
+           "0"
+          ],
+          [
+           "Q1*Q0*",
+           "00"
+          ],
+          [
+           "Z",
+           "0"
+          ]
+         ],
+         "out": "row 01: 10, 0 | 10, 0 | 01, 1 | 00, 0",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "fill in the row for state 01",
+        "id": "fill in the row for state 01"
+       }
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "Each cell = **Q1*Q0*, Z**. For Q1* just look at X, for Q0* look at XY, and for Z look at Q1 first: if Q1 = 1, then Z = 1 right away."
+     }
+    ]
+   },
+   {
+    "title": "The transition/output table",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Q1Q0 | XY=00 | XY=01 | XY=11 | XY=10 |\n|---|---|---|---|---|\n| 00 | 10, 0 | 10, 0 | 01, 0 | 00, 0 |\n| 01 | 10, 0 | 10, 0 | 01, 1 | 00, 0 |\n| 10 | 10, 1 | 10, 1 | 01, 1 | 00, 1 |\n| 11 | 10, 1 | 10, 1 | 01, 1 | 00, 1 |"
+     },
+     {
+      "t": "md",
+      "md": "The pattern: columns XY = 00 and 01 → always **10**; XY = 11 → **01**; XY = 10 → **00**. Z = 1 in every row with Q1 = 1, plus one cell (01, XY = 11)."
+     }
+    ]
+   },
+   {
+    "title": "Name the states",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "A = 00, B = 01, C = 10, D = 11:\n\n| State | XY=00 | XY=01 | XY=11 | XY=10 |\n|---|---|---|---|---|\n| A (00) | C, 0 | C, 0 | B, 0 | A, 0 |\n| B (01) | C, 0 | C, 0 | B, 1 | A, 0 |\n| C (10) | C, 1 | C, 1 | B, 1 | A, 1 |\n| D (11) | C, 1 | C, 1 | B, 1 | A, 1 |"
+     },
+     {
+      "t": "trap",
+      "md": "The column order follows the teacher: **00, 01, 11, 10** (Gray, like a K-map). If you write 00, 01, 10, 11, the contents are still right as long as the columns are clearly labeled."
+     }
+    ]
+   },
+   {
+    "title": "Step 3: run it",
+    "kind": "section",
+    "sub": "Watch the machine work, one clock per step.",
+    "blocks": []
+   },
+   {
+    "title": "The machine running",
+    "blocks": [
+     {
+      "t": "fsm",
+      "states": [
+       [
+        "A",
+        "00"
+       ],
+       [
+        "B",
+        "01"
+       ],
+       [
+        "C",
+        "10"
+       ],
+       [
+        "D",
+        "11"
+       ]
+      ],
+      "inputName": "XY",
+      "cols": [
+       "00",
+       "01",
+       "11",
+       "10"
+      ],
+      "table": {
+       "A": {
+        "00": [
+         "C",
+         0
+        ],
+        "01": [
+         "C",
+         0
+        ],
+        "11": [
+         "B",
+         0
+        ],
+        "10": [
+         "A",
+         0
+        ]
+       },
+       "B": {
+        "00": [
+         "C",
+         0
+        ],
+        "01": [
+         "C",
+         0
+        ],
+        "11": [
+         "B",
+         1
+        ],
+        "10": [
+         "A",
+         0
+        ]
+       },
+       "C": {
+        "00": [
+         "C",
+         1
+        ],
+        "01": [
+         "C",
+         1
+        ],
+        "11": [
+         "B",
+         1
+        ],
+        "10": [
+         "A",
+         1
+        ]
+       },
+       "D": {
+        "00": [
+         "C",
+         1
+        ],
+        "01": [
+         "C",
+         1
+        ],
+        "11": [
+         "B",
+         1
+        ],
+        "10": [
+         "A",
+         1
+        ]
+       }
+      },
+      "start": "A",
+      "seq": [
+       "11",
+       "11",
+       "10",
+       "00",
+       "01",
+       "11"
+      ],
+      "title": "starting at A",
+      "notes": [
+       "Start at **A**.",
+       "",
+       "XY = 10 → every state goes to **A**.",
+       "",
+       "",
+       ""
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "Notice: **state D is never visited**. No arrow goes into D, so D can only happen right at power-up."
+     }
+    ]
+   },
+   {
+    "title": "The state diagram",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Each state becomes a circle, each table cell becomes an **arrow** labeled **XY / Z**:\n\n| From | XY = 00, 01 | XY = 11 | XY = 10 |\n|---|---|---|---|\n| A (00) | → C, Z = 0 | → B, Z = 0 | → A, Z = 0 |\n| B (01) | → C, Z = 0 | → B, Z = **1** | → A, Z = 0 |\n| C (10) | → C, Z = 1 | → B, Z = 1 | → A, Z = 1 |\n| D (11) | → C, Z = 1 | → B, Z = 1 | → A, Z = 1 |\n\nSo from any state: **X' (00, 01) → C**, **11 → B**, **10 → A**. The drawing has 4 circles, each with 3 arrows going out. The 00 and 01 arrows may share one label \"00, 01 / Z\"."
+     },
+     {
+      "t": "tutor",
+      "md": "Mealy: an arrow's label = **input / output** (because the output follows the input). For Moore, the output is written **inside the circle**."
+     }
+    ]
+   },
+   {
+    "title": "Summary",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Excitation",
+        "text": "D0 = XY, D1 = X'"
+       },
+       {
+        "title": "Transition",
+        "text": "Q0* = XY, Q1* = X' (D flip-flop: Q* = D)"
+       },
+       {
+        "title": "Output",
+        "text": "Z = XYQ0 + Q1 → **Mealy**"
+       },
+       {
+        "title": "Table",
+        "text": "4 states × 4 inputs, each cell Q1*Q0*, Z; named A–D; D can't be reached"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Practice",
+    "kind": "section",
+    "sub": "The same or a similar circuit, different questions.",
+    "blocks": []
+   },
+   {
+    "title": "Practice 1 · read the table",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "This homework's machine is in state **B (01)**, input **XY = 11**. The output and the next state?",
+      "options": [
+       "Z = 1, to B",
+       "Z = 0, to B",
+       "Z = 1, to C",
+       "Z = 0, to A"
+      ],
+      "answer": 0,
+      "why": "Z = XYQ0 + Q1 = 1·1·1 + 0 = **1**. Q1* = X' = 0, Q0* = XY = 1 → 01 = **B** again."
+     }
+    ]
+   },
+   {
+    "title": "Practice 2 · Mealy / Moore",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Another circuit: Q0* = X ⊕ Q0, Q1* = Q0, output **Z = Q1·Q0'**. What kind of machine?",
+      "options": [
+       "Moore",
+       "Mealy",
+       "Both",
+       "Not a state machine"
+      ],
+      "answer": 0,
+      "why": "The output formula only uses Q1 and Q0, no X → **Moore**. (The Q* formulas may use inputs; only the output formula decides.)"
+     }
+    ]
+   },
+   {
+    "title": "Practice 3 · a sequence",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "This homework's machine starts at **A** with the inputs **11, 11, 00** in a row. Its Z outputs are…",
+      "options": [
+       "0, 1, 0",
+       "0, 0, 0",
+       "0, 1, 1",
+       "1, 1, 0"
+      ],
+      "answer": 0,
+      "why": "A --11/0→ B --11/1→ B --00/0→ C. Z = **0, 1, 0**. (A Mealy output is taken **before** the clock, from the current state.)"
+     }
+    ]
+   },
+   {
+    "title": "Practice 4 · equations",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "A circuit uses a D flip-flop with **D = X + Q**. Its transition equation is…",
+      "options": [
+       "Q* = X + Q",
+       "Q* = X",
+       "Q* = Q",
+       "Q* = X'Q"
+      ],
+      "answer": 0,
+      "why": "D flip-flop: **Q* = D**. So Q* just takes D's formula: Q* = X + Q."
+     }
+    ]
+   },
+   {
+    "title": "Practice 5 · an unused state",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Why is state D still written in this homework's table?",
+      "options": [
+       "Because it's one of the 4 Q1Q0 combinations and can appear at power-up",
+       "Because an arrow goes into D",
+       "Because Z is always 1 in D",
+       "It doesn't need to be written"
+      ],
+      "answer": 0,
+      "why": "Two flip-flops = 4 states (00–11). D is never **reached** by an arrow, but the machine can **start** there at power-up, so it still goes in the table and diagram."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "chapter": 8,
+  "unit": "HW",
+  "title": "Modulo-N counters (74x163)",
+  "sub": "HW Nov 20: a modulo-9 counter using LD_L, plus the gates it needs",
+  "slides": [
+   {
+    "title": "Modulo-N counters",
+    "kind": "section",
+    "sub": "HW Nov 20. A 4-bit counter normally counts 0–15. We **cut** its cycle down to just 9 states.",
+    "blocks": []
+   },
+   {
+    "title": "The homework",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Design a **modulo-9 counter** using a **74x163** with the **LD_L** input. Draw the connections and the gates needed in the diagram."
+     },
+     {
+      "t": "tutor",
+      "md": "Modulo-9 = **9 states**, then it repeats. The easiest way: 0, 1, 2, …, 8, then back to 0."
+     }
+    ]
+   },
+   {
+    "title": "Goals for this homework",
+    "blocks": [
+     {
+      "t": "goals",
+      "items": [
+       "Know the **74x163**'s pins and what they do",
+       "Understand **synchronous** vs **asynchronous** (why you decode 8, not 9)",
+       "Design a modulo-N counter using **LD_L**",
+       "Draw the connections and check them with the **count sequence**"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Meet the 74x163",
+    "kind": "section",
+    "sub": "A 4-bit binary counter that can be cleared, loaded, and enabled.",
+    "blocks": []
+   },
+   {
+    "title": "Its pins",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Pin | What it does |\n|---|---|\n| CLK | the clock, every action happens on the **rising edge** |\n| CLR_L | clear (active-low) → becomes 0000. **Synchronous** on the 74x163 |\n| LD_L | load (active-low) → counter = D C B A. **Synchronous** |\n| ENP, ENT | enables, both must be 1 for it to count |\n| A B C D | the value to load (D = MSB) |\n| QA QB QC QD | the counter's outputs (**QD = MSB**) |\n| RCO | ripple carry out, 1 when the counter = 15 (and ENT = 1) |"
+     },
+     {
+      "t": "md",
+      "md": "Priority at each clock: **CLR_L = 0** → 0000; otherwise **LD_L = 0** → load DCBA; otherwise **ENP = ENT = 1** → +1; otherwise, hold."
+     },
+     {
+      "t": "trap",
+      "md": "**Active-low** (the _L suffix): active when **0**. So CLR_L = 1 means **not** cleared."
+     }
+    ]
+   },
+   {
+    "title": "Synchronous vs asynchronous",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Synchronous (74x163)",
+        "text": "LD_L = 0 **waits for the next clock** before loading. The decoded state stays visible for one period"
+       },
+       {
+        "title": "Asynchronous (e.g. CLR on the 74x161)",
+        "text": "becomes 0 **right away**, without waiting for the clock"
+       },
+       {
+        "title": "The consequence",
+        "text": "synchronous → decode the **last** state (N−1 = 8). Asynchronous → decode state **N** (9), which only flashes by"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "This is the heart of the homework. Almost every wrong answer to this problem decodes 9, when the 74x163 is **synchronous**."
+     }
+    ]
+   },
+   {
+    "title": "Designing modulo-9",
+    "kind": "section",
+    "sub": "Four steps, following the teacher's solution.",
+    "blocks": []
+   },
+   {
+    "title": "The steps",
+    "blocks": [
+     {
+      "t": "flow",
+      "items": [
+       "**The cycle**: 0 → 1 → … → 8 → 0. The start value is 0, so **A = B = C = D = 0** (to GND)",
+       "**When to load?** While the counter is at **8 (1000)** → LD_L = 0, so the next clock loads 0000",
+       "**The gate**: among 0–8, **only 8 has QD = 1**. So **LD_L = QD'** is enough → one inverter",
+       "**The rest**: CLR_L = 1, ENP = ENT = 1, CLK to the clock, RCO unused"
+      ]
+     },
+     {
+      "t": "md",
+      "md": "Fully decoding 1000 would be LD_L = (QD·QC'·QB'·QA')'. But since states 9–15 **never happen**, QD alone is enough to recognize 8."
+     }
+    ]
+   },
+   {
+    "title": "The connections",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| 74x163 pin | Connected to |\n|---|---|\n| CLK | CLOCK |\n| CLR_L | 1 (+5 V) |\n| ENP, ENT | 1 (+5 V) |\n| A, B, C, D | 0 (GND) |\n| LD_L | **QD through an inverter** (QD') |\n| QA–QD | the counter outputs |\n| RCO | unused |"
+     },
+     {
+      "t": "tutor",
+      "md": "In the exam drawing: run a line from **QD** into an **inverter** (triangle + bubble), and its output to **LD_L**. Write 0 / 1 next to the constant pins."
+     }
+    ]
+   },
+   {
+    "title": "Timing diagram",
+    "blocks": [
+     {
+      "t": "wave",
+      "cols": [
+       "t0",
+       "t1",
+       "t2",
+       "t3",
+       "t4",
+       "t5",
+       "t6",
+       "t7",
+       "t8",
+       "t9",
+       "t10"
+      ],
+      "signals": [
+       {
+        "name": "QD",
+        "vals": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0
+        ]
+       },
+       {
+        "name": "QC",
+        "vals": [
+         0,
+         0,
+         0,
+         0,
+         1,
+         1,
+         1,
+         1,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "name": "QB",
+        "vals": [
+         0,
+         0,
+         1,
+         1,
+         0,
+         0,
+         1,
+         1,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "name": "QA",
+        "vals": [
+         0,
+         1,
+         0,
+         1,
+         0,
+         1,
+         0,
+         1,
+         0,
+         0,
+         1
+        ]
+       },
+       {
+        "name": "LD_L",
+        "vals": [
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         0,
+         1,
+         1
+        ]
+       },
+       {
+        "name": "value",
+        "vals": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         0,
+         1
+        ]
+       }
+      ],
+      "notes": [
+       "Start at **0000**. LD_L = QD' = 1 → the counter **counts**.",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "At **8 = 1000**: QD becomes 1, so **LD_L = 0**. But the load is **synchronous**: nothing happens yet, state 8 lasts one full period.",
+       "On the next rising clock edge: since LD_L = 0, the counter **loads 0000** (instead of going on to 9).",
+       "Around again: 0 → 1 → … → 8 → 0. A total of **9 states** = modulo 9. ✓"
+      ],
+      "title": "LD_L = QD'"
+     },
+     {
+      "t": "tutor",
+      "md": "Look at column t8: LD_L is already 0, but the output is still 1000. Only at t9 does it become 0000. That's what a **synchronous load** is."
+     }
+    ]
+   },
+   {
+    "title": "The classic mistake: decoding 9",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "If LD_L = 0 when the counter = **9 (1001)**: the counter goes through 0, 1, …, 8, **9**, and only then loads 0.\nThe sequence is **0, 1, 2, 3, 4, 5, 6, 7, 8, 9** → **10 states** = modulo 10, **wrong**."
+     },
+     {
+      "t": "trap",
+      "md": "Decoding **N** (9) is for an **asynchronous** clear/load. The 74x163 is **synchronous**, so decode **N−1** (8)."
+     }
+    ]
+   },
+   {
+    "title": "Another way: preset 7 + RCO",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Count up to 15, then load **16 − 9 = 7 = 0111** (A = B = C = 1, D = 0).\nRCO = 1 only at 15, so **LD_L = RCO'** (one inverter).\n\nThe sequence: **7 → 8 → 9 → 10 → 11 → 12 → 13 → 14 → 15 → 7** = 9 states. ✓"
+     },
+     {
+      "t": "tutor",
+      "md": "Both are accepted. What matters is that you **write the sequence** and **count the states** so the teacher sees you understand."
+     }
+    ]
+   },
+   {
+    "title": "Summary",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "74x163",
+        "text": "CLR_L and LD_L are **synchronous**, active-low; ENP = ENT = 1 to count"
+       },
+       {
+        "title": "Modulo-N (starting at 0)",
+        "text": "load 0000 at state **N−1**"
+       },
+       {
+        "title": "Modulo-9",
+        "text": "LD_L = **QD'**, A = B = C = D = 0, CLR_L = ENP = ENT = 1"
+       },
+       {
+        "title": "Check",
+        "text": "write the sequence 0 → … → 8 → 0, count: 9 states"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Practice",
+    "kind": "section",
+    "sub": "The modulus changes. Remember: the 74x163 is synchronous.",
+    "blocks": []
+   },
+   {
+    "title": "Practice 1 · modulo-6",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "A **modulo-6** counter (0–5) with a 74x163, loading 0000 through LD_L. **LD_L = ?**",
+      "options": [
+       "(QC·QA)'",
+       "(QC·QB)'",
+       "QC'",
+       "(QB·QA)'"
+      ],
+      "answer": 0,
+      "why": "The last state = **5 = 0101** → QC = 1, QA = 1. Among 0–5, only 5 has QC **and** QA both 1. (QC·QB) is 6, one too many. QC' alone loads at 4."
+     }
+    ]
+   },
+   {
+    "title": "Practice 2 · modulo-12",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "A **modulo-12** counter (0–11), loading 0000 through LD_L. **LD_L = ?**",
+      "options": [
+       "(QD·QB·QA)'",
+       "(QD·QC)'",
+       "(QD·QA)'",
+       "QD'"
+      ],
+      "answer": 0,
+      "why": "The last state = **11 = 1011**. Among 0–11, only 11 has QD = QB = QA = 1. QD·QA already fires at 9, QD alone at 8."
+     }
+    ]
+   },
+   {
+    "title": "Practice 3 · synchronous",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Why do you decode **8**, not 9, for modulo-9 on the 74x163?",
+      "options": [
+       "The load is synchronous: it only happens on the next clock, so 8 is still visible for one period",
+       "Because 9 can't be written in 4 bits",
+       "Because RCO is already 1 at 9",
+       "Because it starts at 1"
+      ],
+      "answer": 0,
+      "why": "LD_L = 0 at state 8 → the next clock loads 0. So 8 still counts, for a total of 0–8 = 9 states. Decoding 9 gives 10 states."
+     }
+    ]
+   },
+   {
+    "title": "Practice 4 · preset",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Using the **RCO** method for a **modulo-5** counter. The value to load (DCBA)?",
+      "options": [
+       "1011 (11)",
+       "0101 (5)",
+       "0100 (4)",
+       "1010 (10)"
+      ],
+      "answer": 0,
+      "why": "16 − 5 = **11 = 1011**. The sequence 11 → 12 → 13 → 14 → 15 → 11 = 5 states."
+     }
+    ]
+   },
+   {
+    "title": "Practice 5 · pins",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "The modulo-9 counter from this homework, but **ENT** is accidentally tied to 0. What happens?",
+      "options": [
+       "The counter stays at 0 forever",
+       "It's still modulo-9",
+       "It becomes modulo-16",
+       "It loads over and over"
+      ],
+      "answer": 0,
+      "why": "ENP **and** ENT must be 1 for it to count. ENT = 0 → no counting. LD_L = QD' = 1 at state 0, so no load either → **stuck at 0**."
+     }
+    ]
+   }
+  ]
+ }
+]
