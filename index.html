@@ -628,7 +628,7 @@ const SUBJECTS = [
     book: "Data Structures and Algorithm Analysis in C++, Third Edition, Clifford A. Shaffer" },
   { id: "statistics-probability", name: "Statistics and Probability", icon: ICON_BELL, color: "#2dd4bf",
     book: "Probability and Statistics for Engineering and the Sciences, International 9th ed. (2017), Jay L. Devore" },
-  { id: "digital-logic",          name: "Digital Logic",             icon: ICON_GATE, color: "#a78bfa",
+  { id: "digital-logic",          name: "Digital Logic",             icon: ICON_GATE, color: "#a78bfa", learn: true,
     book: "Digital Design: Principles and Practices, 4th ed., John F. Wakerly · lecture slides © Dr. HeWei Yu (hwyu@scut.edu.cn)" },
   { id: "college-physics-2",      name: "College Physics 2",         icon: ICON_ATOM, color: "#fb923c",
     book: "Fundamentals of Physics (Halliday, Resnick & Walker) · lecture slides © mxhuang@scut.edu.cn" },
@@ -1880,6 +1880,7 @@ function conceptBox(c, text) {
 }
 
 // Step-by-step run of a small program: the current line lights up, the variables and the output follow along.
+// t.heads (optional) renames the box and its two side panels, for step lists that are not Java code.
 function traceBox(t) {
   const rows = t.code.split("\n").map((l, k) => el("div", { class: "tr-line" }, el("span", { class: "tr-no" }, String(k + 1)), el("span", {}, l || " ")));
   const vars = el("div", { class: "tr-vars" }), out = el("pre", { class: "tr-out" }), note = el("div", { class: "tr-note" });
@@ -1909,12 +1910,12 @@ function traceBox(t) {
     }, 1300);
   } }, ui().trPlay);
   const box = el("div", { class: "trace" },
-    el("div", { class: "label" }, t.title ? ui().trLbl + " · " + tr(t.title) : ui().trLbl),
+    el("div", { class: "label" }, (t.heads ? tr(t.heads.label) : ui().trLbl) + (t.title ? " · " + tr(t.title) : "")),
     el("div", { class: "tr-grid" },
       el("div", { class: "tr-code" }, ...rows),
       el("div", { class: "tr-side" },
-        el("div", { class: "tr-h" }, ui().trVars), vars,
-        el("div", { class: "tr-h" }, ui().trOut), out)),
+        el("div", { class: "tr-h" }, t.heads ? tr(t.heads.vars) : ui().trVars), vars,
+        el("div", { class: "tr-h" }, t.heads ? tr(t.heads.out) : ui().trOut), out)),
     note,
     el("div", { class: "tr-ctl" }, back, fwd, play, count));
   show();

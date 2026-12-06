@@ -1,0 +1,7001 @@
+[
+ {
+  "chapter": 1,
+  "unit": "PR",
+  "title": "Konversi sistem bilangan",
+  "sub": "PR 4 Sep: biner, oktal, desimal, heksa, plus basis 3",
+  "slides": [
+   {
+    "title": "Konversi sistem bilangan",
+    "kind": "section",
+    "sub": "PR 4 Sep. Semua soal di sini cuma **dua jurus**: *kali posisi* buat ke desimal, *potong per grup* buat biner ↔ oktal/heksa.",
+    "blocks": []
+   },
+   {
+    "title": "Soal PR-nya",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**1.** Konversi: (a) 1101011₂ = ?₁₆ (b) 174003₈ = ?₂ (c) 10100.1101₂ = ?₁₆ (d) F3A5₁₆ = ?₂ (e) 101111.0111₂ = ?₈ (f) 15C.38₁₆ = ?₂\n\n**2.** Ubah ke desimal: (a) 1101011₂ (b) 174003₈ (c) 10100.1101₂ (d) F3A5₁₆ (e) 12010₃ (f) 15C.38₁₆"
+     },
+     {
+      "t": "tutor",
+      "md": "Guru bilang belajar dari PR. Jadi kita gak ngapalin jawabannya, tapi **jurusnya**: abis deck ini lu bisa ngerjain soal yang sama dengan **angka lain**."
+     }
+    ]
+   },
+   {
+    "title": "Target PR ini",
+    "blocks": [
+     {
+      "t": "goals",
+      "items": [
+       "Ubah bilangan **basis berapa pun** ke desimal (termasuk yang ada komanya)",
+       "Ubah **biner ↔ oktal** (grup 3 bit) dan **biner ↔ heksa** (grup 4 bit) tanpa lewat desimal",
+       "Ubah **desimal → biner** dengan bagi 2 berulang",
+       "Hindarin jebakan: **nambah 0 di sisi yang salah**, buang nol di tengah, digit di luar basis"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Jurus 1: ke desimal",
+    "kind": "section",
+    "sub": "Tiap digit dikali **basis pangkat posisinya**, terus dijumlah.",
+    "blocks": []
+   },
+   {
+    "title": "Nilai posisi",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Di desimal, 345 = 3×10² + 4×10¹ + 5×10⁰. Basis lain **sama persis**, cuma 10-nya diganti basisnya.\n\n| Basis | Digit yang boleh | Contoh |\n|---|---|---|\n| 2 (biner) | 0 1 | 1101₂ |\n| 3 | 0 1 2 | 12010₃ |\n| 8 (oktal) | 0–7 | 174003₈ |\n| 10 (desimal) | 0–9 | 107₁₀ |\n| 16 (heksa) | 0–9, A=10 B=11 C=12 D=13 E=14 F=15 | F3A5₁₆ |"
+     },
+     {
+      "t": "tutor",
+      "md": "Posisi dihitung dari **koma ke kiri mulai 0**: posisi 0, 1, 2, … Di kanan koma: −1, −2, −3, …"
+     }
+    ]
+   },
+   {
+    "title": "Biner → desimal (PR 2a)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "1 × 2⁶ = 64\n1 × 2⁵ = 32\n0 × 2⁴ = 0\n1 × 2³ = 8\n0 × 2² = 0\n1 × 2¹ = 2\n1 × 2⁰ = 1",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "posisi",
+           "6"
+          ],
+          [
+           "nilai",
+           "64"
+          ]
+         ],
+         "out": "jumlah = 64",
+         "note": {
+          "en": "Digit **1** ada di posisi **6**, jadi nilainya 1 × 2⁶.",
+          "id": "Digit **1** ada di posisi **6**, jadi nilainya 1 × 2⁶."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "posisi",
+           "5"
+          ],
+          [
+           "nilai",
+           "32"
+          ]
+         ],
+         "out": "jumlah = 96",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "digit",
+           "0"
+          ],
+          [
+           "posisi",
+           "4"
+          ],
+          [
+           "nilai",
+           "0"
+          ]
+         ],
+         "out": "jumlah = 96",
+         "note": {
+          "en": "Digit 0 nyumbang 0, tapi posisinya tetep dihitung.",
+          "id": "Digit 0 nyumbang 0, tapi posisinya tetep dihitung."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "posisi",
+           "3"
+          ],
+          [
+           "nilai",
+           "8"
+          ]
+         ],
+         "out": "jumlah = 104",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "digit",
+           "0"
+          ],
+          [
+           "posisi",
+           "2"
+          ],
+          [
+           "nilai",
+           "0"
+          ]
+         ],
+         "out": "jumlah = 104",
+         "note": {
+          "en": "Digit 0 nyumbang 0, tapi posisinya tetep dihitung.",
+          "id": "Digit 0 nyumbang 0, tapi posisinya tetep dihitung."
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "posisi",
+           "1"
+          ],
+          [
+           "nilai",
+           "2"
+          ]
+         ],
+         "out": "jumlah = 106",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 7,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "posisi",
+           "0"
+          ],
+          [
+           "nilai",
+           "1"
+          ]
+         ],
+         "out": "jumlah = 107",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 7,
+         "vars": [
+          [
+           "jumlah",
+           "107"
+          ]
+         ],
+         "out": "1101011₂ = 107₁₀",
+         "note": {
+          "en": "Jumlahin semua nilainya. Selesai.",
+          "id": "Jumlahin semua nilainya. Selesai."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "1101011₂ → desimal",
+        "id": "1101011₂ → desimal"
+       }
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "Biar cepet: hafalin pangkat 2 → **1 2 4 8 16 32 64 128 256**. Tinggal jumlahin yang digitnya 1: 64+32+8+2+1 = **107**."
+     }
+    ]
+   },
+   {
+    "title": "Ada komanya (PR 2c)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "1 × 2⁴ = 16\n0 × 2³ = 0\n1 × 2² = 4\n0 × 2¹ = 0\n0 × 2⁰ = 0\n1 × 2⁻¹ = 0.5\n1 × 2⁻² = 0.25\n0 × 2⁻³ = 0\n1 × 2⁻⁴ = 0.0625",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "posisi",
+           "4"
+          ],
+          [
+           "nilai",
+           "16"
+          ]
+         ],
+         "out": "jumlah = 16",
+         "note": {
+          "en": "Digit **1** ada di posisi **4**, jadi nilainya 1 × 2⁴.",
+          "id": "Digit **1** ada di posisi **4**, jadi nilainya 1 × 2⁴."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "digit",
+           "0"
+          ],
+          [
+           "posisi",
+           "3"
+          ],
+          [
+           "nilai",
+           "0"
+          ]
+         ],
+         "out": "jumlah = 16",
+         "note": {
+          "en": "Digit 0 nyumbang 0, tapi posisinya tetep dihitung.",
+          "id": "Digit 0 nyumbang 0, tapi posisinya tetep dihitung."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "posisi",
+           "2"
+          ],
+          [
+           "nilai",
+           "4"
+          ]
+         ],
+         "out": "jumlah = 20",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "digit",
+           "0"
+          ],
+          [
+           "posisi",
+           "1"
+          ],
+          [
+           "nilai",
+           "0"
+          ]
+         ],
+         "out": "jumlah = 20",
+         "note": {
+          "en": "Digit 0 nyumbang 0, tapi posisinya tetep dihitung.",
+          "id": "Digit 0 nyumbang 0, tapi posisinya tetep dihitung."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "digit",
+           "0"
+          ],
+          [
+           "posisi",
+           "0"
+          ],
+          [
+           "nilai",
+           "0"
+          ]
+         ],
+         "out": "jumlah = 20",
+         "note": {
+          "en": "Digit 0 nyumbang 0, tapi posisinya tetep dihitung.",
+          "id": "Digit 0 nyumbang 0, tapi posisinya tetep dihitung."
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "posisi",
+           "-1"
+          ],
+          [
+           "nilai",
+           "0.5"
+          ]
+         ],
+         "out": "jumlah = 20.5",
+         "note": {
+          "en": "Di kanan koma pangkatnya **negatif**: 2⁻¹ = 0.5, 2⁻² = 0.25, dst.",
+          "id": "Di kanan koma pangkatnya **negatif**: 2⁻¹ = 0.5, 2⁻² = 0.25, dst."
+         }
+        },
+        {
+         "line": 7,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "posisi",
+           "-2"
+          ],
+          [
+           "nilai",
+           "0.25"
+          ]
+         ],
+         "out": "jumlah = 20.75",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 8,
+         "vars": [
+          [
+           "digit",
+           "0"
+          ],
+          [
+           "posisi",
+           "-3"
+          ],
+          [
+           "nilai",
+           "0"
+          ]
+         ],
+         "out": "jumlah = 20.75",
+         "note": {
+          "en": "Digit 0 nyumbang 0, tapi posisinya tetep dihitung.",
+          "id": "Digit 0 nyumbang 0, tapi posisinya tetep dihitung."
+         }
+        },
+        {
+         "line": 9,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "posisi",
+           "-4"
+          ],
+          [
+           "nilai",
+           "0.0625"
+          ]
+         ],
+         "out": "jumlah = 20.8125",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 9,
+         "vars": [
+          [
+           "jumlah",
+           "20.8125"
+          ]
+         ],
+         "out": "10100.1101₂ = 20.8125₁₀",
+         "note": {
+          "en": "Jumlahin semua nilainya. Selesai.",
+          "id": "Jumlahin semua nilainya. Selesai."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "10100.1101₂ → desimal",
+        "id": "10100.1101₂ → desimal"
+       }
+      }
+     },
+     {
+      "t": "md",
+      "md": "Di kanan koma: **0.5  0.25  0.125  0.0625** (dibagi 2 terus)."
+     },
+     {
+      "t": "trap",
+      "md": "Di kanan koma pangkatnya mulai dari **−1**, bukan 0. Kalau mulai dari 0, semua nilainya kegedean 2×."
+     }
+    ]
+   },
+   {
+    "title": "Oktal & heksa → desimal (PR 2b, 2d)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "F × 16³ = 61440\n3 × 16² = 768\nA × 16¹ = 160\n5 × 16⁰ = 5",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "digit",
+           "F"
+          ],
+          [
+           "posisi",
+           "3"
+          ],
+          [
+           "nilai",
+           "61440"
+          ]
+         ],
+         "out": "jumlah = 61440",
+         "note": {
+          "en": "Digit **F** ada di posisi **3**, jadi nilainya F × 16³.",
+          "id": "Digit **F** ada di posisi **3**, jadi nilainya F × 16³."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "digit",
+           "3"
+          ],
+          [
+           "posisi",
+           "2"
+          ],
+          [
+           "nilai",
+           "768"
+          ]
+         ],
+         "out": "jumlah = 62208",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "digit",
+           "A"
+          ],
+          [
+           "posisi",
+           "1"
+          ],
+          [
+           "nilai",
+           "160"
+          ]
+         ],
+         "out": "jumlah = 62368",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "digit",
+           "5"
+          ],
+          [
+           "posisi",
+           "0"
+          ],
+          [
+           "nilai",
+           "5"
+          ]
+         ],
+         "out": "jumlah = 62373",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "jumlah",
+           "62373"
+          ]
+         ],
+         "out": "F3A5₁₆ = 62373₁₀",
+         "note": {
+          "en": "Jumlahin semua nilainya. Selesai.",
+          "id": "Jumlahin semua nilainya. Selesai."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "F3A5₁₆ → desimal",
+        "id": "F3A5₁₆ → desimal"
+       }
+      }
+     },
+     {
+      "t": "md",
+      "md": "Yang oktal sama aja, basisnya 8: 174003₈ = 1×8⁵ + 7×8⁴ + 4×8³ + 0 + 0 + 3 = 32768 + 28672 + 2048 + 3 = **63491**."
+     },
+     {
+      "t": "trap",
+      "md": "Huruf heksa diganti **nilainya** dulu: F = 15, A = 10. Jangan dihitung kayak digit 1 atau dilewatin."
+     }
+    ]
+   },
+   {
+    "title": "Heksa pakai koma (PR 2f)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "1 × 16² = 256\n5 × 16¹ = 80\nC × 16⁰ = 12\n3 × 16⁻¹ = 0.1875\n8 × 16⁻² = 0.03125",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "posisi",
+           "2"
+          ],
+          [
+           "nilai",
+           "256"
+          ]
+         ],
+         "out": "jumlah = 256",
+         "note": {
+          "en": "Digit **1** ada di posisi **2**, jadi nilainya 1 × 16².",
+          "id": "Digit **1** ada di posisi **2**, jadi nilainya 1 × 16²."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "digit",
+           "5"
+          ],
+          [
+           "posisi",
+           "1"
+          ],
+          [
+           "nilai",
+           "80"
+          ]
+         ],
+         "out": "jumlah = 336",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "digit",
+           "C"
+          ],
+          [
+           "posisi",
+           "0"
+          ],
+          [
+           "nilai",
+           "12"
+          ]
+         ],
+         "out": "jumlah = 348",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "digit",
+           "3"
+          ],
+          [
+           "posisi",
+           "-1"
+          ],
+          [
+           "nilai",
+           "0.1875"
+          ]
+         ],
+         "out": "jumlah = 348.1875",
+         "note": {
+          "en": "Di kanan koma pangkatnya **negatif**: 2⁻¹ = 0.5, 2⁻² = 0.25, dst.",
+          "id": "Di kanan koma pangkatnya **negatif**: 2⁻¹ = 0.5, 2⁻² = 0.25, dst."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "digit",
+           "8"
+          ],
+          [
+           "posisi",
+           "-2"
+          ],
+          [
+           "nilai",
+           "0.03125"
+          ]
+         ],
+         "out": "jumlah = 348.21875",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "jumlah",
+           "348.21875"
+          ]
+         ],
+         "out": "15C.38₁₆ = 348.21875₁₀",
+         "note": {
+          "en": "Jumlahin semua nilainya. Selesai.",
+          "id": "Jumlahin semua nilainya. Selesai."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "15C.38₁₆ → desimal",
+        "id": "15C.38₁₆ → desimal"
+       }
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "16⁻¹ = 1/16 = 0.0625 dan 16⁻² = 1/256. Jadi .38₁₆ = 3/16 + 8/256 = 0.1875 + 0.03125 = **0.21875**."
+     }
+    ]
+   },
+   {
+    "title": "Basis 3 (PR 2e)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "1 × 3⁴ = 81\n2 × 3³ = 54\n0 × 3² = 0\n1 × 3¹ = 3\n0 × 3⁰ = 0",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "posisi",
+           "4"
+          ],
+          [
+           "nilai",
+           "81"
+          ]
+         ],
+         "out": "jumlah = 81",
+         "note": {
+          "en": "Digit **1** ada di posisi **4**, jadi nilainya 1 × 3⁴.",
+          "id": "Digit **1** ada di posisi **4**, jadi nilainya 1 × 3⁴."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "digit",
+           "2"
+          ],
+          [
+           "posisi",
+           "3"
+          ],
+          [
+           "nilai",
+           "54"
+          ]
+         ],
+         "out": "jumlah = 135",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "digit",
+           "0"
+          ],
+          [
+           "posisi",
+           "2"
+          ],
+          [
+           "nilai",
+           "0"
+          ]
+         ],
+         "out": "jumlah = 135",
+         "note": {
+          "en": "Digit 0 nyumbang 0, tapi posisinya tetep dihitung.",
+          "id": "Digit 0 nyumbang 0, tapi posisinya tetep dihitung."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "posisi",
+           "1"
+          ],
+          [
+           "nilai",
+           "3"
+          ]
+         ],
+         "out": "jumlah = 138",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "digit",
+           "0"
+          ],
+          [
+           "posisi",
+           "0"
+          ],
+          [
+           "nilai",
+           "0"
+          ]
+         ],
+         "out": "jumlah = 138",
+         "note": {
+          "en": "Digit 0 nyumbang 0, tapi posisinya tetep dihitung.",
+          "id": "Digit 0 nyumbang 0, tapi posisinya tetep dihitung."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "jumlah",
+           "138"
+          ]
+         ],
+         "out": "12010₃ = 138₁₀",
+         "note": {
+          "en": "Jumlahin semua nilainya. Selesai.",
+          "id": "Jumlahin semua nilainya. Selesai."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "12010₃ → desimal",
+        "id": "12010₃ → desimal"
+       }
+      }
+     },
+     {
+      "t": "trap",
+      "md": "Basis 3 cuma punya digit **0, 1, 2**. Kalau di soal ujian ada angka 3 di bilangan basis 3, itu pasti salah ketik atau jebakan."
+     }
+    ]
+   },
+   {
+    "title": "Jurus 2: potong per grup",
+    "kind": "section",
+    "sub": "Biner ↔ oktal pakai grup **3 bit**, biner ↔ heksa pakai grup **4 bit**. Gak usah lewat desimal.",
+    "blocks": []
+   },
+   {
+    "title": "Kenapa bisa dipotong?",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "8 = 2³ dan 16 = 2⁴. Jadi **satu digit oktal = pas 3 bit**, **satu digit heksa = pas 4 bit**.\n\n| Oktal | Biner | | Heksa | Biner | | Heksa | Biner |\n|---|---|---|---|---|---|---|---|\n| 0 | 000 | | 0 | 0000 | | 8 | 1000 |\n| 1 | 001 | | 1 | 0001 | | 9 | 1001 |\n| 2 | 010 | | 2 | 0010 | | A | 1010 |\n| 3 | 011 | | 3 | 0011 | | B | 1011 |\n| 4 | 100 | | 4 | 0100 | | C | 1100 |\n| 5 | 101 | | 5 | 0101 | | D | 1101 |\n| 6 | 110 | | 6 | 0110 | | E | 1110 |\n| 7 | 111 | | 7 | 0111 | | F | 1111 |"
+     },
+     {
+      "t": "tutor",
+      "md": "Tabel ini gak usah dihafal: tiap baris itu cuma angkanya ditulis dalam biner. **8 4 2 1** → C = 12 = 8+4 = 1100."
+     }
+    ]
+   },
+   {
+    "title": "Biner → heksa (PR 1a)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "0110 → 6\n1011 → B",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "grup",
+           "0110"
+          ],
+          [
+           "digit",
+           "6"
+          ]
+         ],
+         "out": "6",
+         "note": {
+          "en": "Potong per **4 bit mulai dari titik ke kiri**. Kurang 1 bit di paling kiri → tambah **0 di kiri**.",
+          "id": "Potong per **4 bit mulai dari titik ke kiri**. Kurang 1 bit di paling kiri → tambah **0 di kiri**."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "grup",
+           "1011"
+          ],
+          [
+           "digit",
+           "B"
+          ]
+         ],
+         "out": "6B",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "hasil",
+           "6B"
+          ]
+         ],
+         "out": "1101011₂ = 6B₁₆",
+         "note": {
+          "en": "Selesai, gak perlu lewat desimal.",
+          "id": "Selesai, gak perlu lewat desimal."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "1101011₂ → heksa",
+        "id": "1101011₂ → heksa"
+       }
+      }
+     },
+     {
+      "t": "trap",
+      "md": "Potongnya **dari kanan** (dari titik). Kalau dipotong dari kiri: 1101 011 → D3, **salah**. Yang bener 0110 1011 → **6B**."
+     }
+    ]
+   },
+   {
+    "title": "Biner → heksa pakai koma (PR 1c)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "0001 → 1\n0100 → 4\n. (titik)\n1101 → D",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "grup",
+           "0001"
+          ],
+          [
+           "digit",
+           "1"
+          ]
+         ],
+         "out": "1",
+         "note": {
+          "en": "Potong per **4 bit mulai dari titik ke kiri**. Kurang 3 bit di paling kiri → tambah **0 di kiri**.",
+          "id": "Potong per **4 bit mulai dari titik ke kiri**. Kurang 3 bit di paling kiri → tambah **0 di kiri**."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "grup",
+           "0100"
+          ],
+          [
+           "digit",
+           "4"
+          ]
+         ],
+         "out": "14",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [],
+         "out": "14.",
+         "note": {
+          "en": "Bagian koma dipotong **dari titik ke kanan**.",
+          "id": "Bagian koma dipotong **dari titik ke kanan**."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "grup",
+           "1101"
+          ],
+          [
+           "digit",
+           "D"
+          ]
+         ],
+         "out": "14.D",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "hasil",
+           "14.D"
+          ]
+         ],
+         "out": "10100.1101₂ = 14.D₁₆",
+         "note": {
+          "en": "Selesai, gak perlu lewat desimal.",
+          "id": "Selesai, gak perlu lewat desimal."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "10100.1101₂ → heksa",
+        "id": "10100.1101₂ → heksa"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "title": "Biner → oktal pakai koma (PR 1e)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "101 → 5\n111 → 7\n. (titik)\n011 → 3\n100 → 4",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "grup",
+           "101"
+          ],
+          [
+           "digit",
+           "5"
+          ]
+         ],
+         "out": "5",
+         "note": {
+          "en": "Potong per **3 bit mulai dari titik ke kiri**.",
+          "id": "Potong per **3 bit mulai dari titik ke kiri**."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "grup",
+           "111"
+          ],
+          [
+           "digit",
+           "7"
+          ]
+         ],
+         "out": "57",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [],
+         "out": "57.",
+         "note": {
+          "en": "Bagian koma dipotong **dari titik ke kanan**.",
+          "id": "Bagian koma dipotong **dari titik ke kanan**."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "grup",
+           "011"
+          ],
+          [
+           "digit",
+           "3"
+          ]
+         ],
+         "out": "57.3",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "grup",
+           "100"
+          ],
+          [
+           "digit",
+           "4"
+          ]
+         ],
+         "out": "57.34",
+         "note": {
+          "en": "Grup terakhir kurang 2 bit → tambah **0 di kanan** (bukan di kiri!).",
+          "id": "Grup terakhir kurang 2 bit → tambah **0 di kanan** (bukan di kiri!)."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "hasil",
+           "57.34"
+          ]
+         ],
+         "out": "101111.0111₂ = 57.34₈",
+         "note": {
+          "en": "Selesai, gak perlu lewat desimal.",
+          "id": "Selesai, gak perlu lewat desimal."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "101111.0111₂ → oktal",
+        "id": "101111.0111₂ → oktal"
+       }
+      }
+     },
+     {
+      "t": "trap",
+      "md": "Bagian koma: **.011 1** → grup terakhir ditambah nol di **kanan** jadi **100** = 4. Hasilnya **57.34₈**.\nKalau nolnya ditaruh di kiri (001 = 1) jadi 57.31₈, **salah**: 0 di kanan koma gak ngubah nilai, 0 di kiri ngubah."
+     }
+    ]
+   },
+   {
+    "title": "Oktal → biner (PR 1b)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "1 → 001\n7 → 111\n4 → 100\n0 → 000\n0 → 000\n3 → 011",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "bit",
+           "001"
+          ]
+         ],
+         "out": "001",
+         "note": {
+          "en": "Tiap digit jadi **tepat 3 bit**, nol di depannya jangan dibuang.",
+          "id": "Tiap digit jadi **tepat 3 bit**, nol di depannya jangan dibuang."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "digit",
+           "7"
+          ],
+          [
+           "bit",
+           "111"
+          ]
+         ],
+         "out": "001111",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "digit",
+           "4"
+          ],
+          [
+           "bit",
+           "100"
+          ]
+         ],
+         "out": "001111100",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "digit",
+           "0"
+          ],
+          [
+           "bit",
+           "000"
+          ]
+         ],
+         "out": "001111100000",
+         "note": {
+          "en": "Digit 0 tetep jadi **000**.",
+          "id": "Digit 0 tetep jadi **000**."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "digit",
+           "0"
+          ],
+          [
+           "bit",
+           "000"
+          ]
+         ],
+         "out": "001111100000000",
+         "note": {
+          "en": "Digit 0 tetep jadi **000**.",
+          "id": "Digit 0 tetep jadi **000**."
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "digit",
+           "3"
+          ],
+          [
+           "bit",
+           "011"
+          ]
+         ],
+         "out": "001111100000000011",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "hasil",
+           "1111100000000011"
+          ]
+         ],
+         "out": "174003₈ = 1111100000000011₂",
+         "note": {
+          "en": "Terakhir: nol di **paling kiri** (dan di paling kanan setelah koma) boleh dibuang.",
+          "id": "Terakhir: nol di **paling kiri** (dan di paling kanan setelah koma) boleh dibuang."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "174003₈ → biner",
+        "id": "174003₈ → biner"
+       }
+      }
+     },
+     {
+      "t": "trap",
+      "md": "Digit **0 di tengah tetep jadi 000**. Kalau 0-nya dibuang, bilangannya geser dan nilainya beda total."
+     }
+    ]
+   },
+   {
+    "title": "Heksa → biner (PR 1d, 1f)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "1 → 0001\n5 → 0101\nC → 1100\n. (titik)\n3 → 0011\n8 → 1000",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "digit",
+           "1"
+          ],
+          [
+           "bit",
+           "0001"
+          ]
+         ],
+         "out": "0001",
+         "note": {
+          "en": "Tiap digit jadi **tepat 4 bit**, nol di depannya jangan dibuang.",
+          "id": "Tiap digit jadi **tepat 4 bit**, nol di depannya jangan dibuang."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "digit",
+           "5"
+          ],
+          [
+           "bit",
+           "0101"
+          ]
+         ],
+         "out": "00010101",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "digit",
+           "C"
+          ],
+          [
+           "bit",
+           "1100"
+          ]
+         ],
+         "out": "000101011100",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [],
+         "out": "000101011100.",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "digit",
+           "3"
+          ],
+          [
+           "bit",
+           "0011"
+          ]
+         ],
+         "out": "000101011100.0011",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "digit",
+           "8"
+          ],
+          [
+           "bit",
+           "1000"
+          ]
+         ],
+         "out": "000101011100.00111000",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "hasil",
+           "101011100.00111"
+          ]
+         ],
+         "out": "15C.38₁₆ = 101011100.00111₂",
+         "note": {
+          "en": "Terakhir: nol di **paling kiri** (dan di paling kanan setelah koma) boleh dibuang.",
+          "id": "Terakhir: nol di **paling kiri** (dan di paling kanan setelah koma) boleh dibuang."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "15C.38₁₆ → biner",
+        "id": "15C.38₁₆ → biner"
+       }
+      }
+     },
+     {
+      "t": "md",
+      "md": "PR 1d sama caranya: F3A5₁₆ → 1111 0011 1010 0101 = **1111001110100101₂**."
+     }
+    ]
+   },
+   {
+    "title": "Bonus: desimal → biner",
+    "kind": "section",
+    "sub": "Gak ada di PR, tapi ini kebalikannya Jurus 1 dan sering muncul.",
+    "blocks": []
+   },
+   {
+    "title": "Bagi 2 berulang",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "107 ÷ 2 = 53  sisa 1\n53 ÷ 2 = 26  sisa 1\n26 ÷ 2 = 13  sisa 0\n13 ÷ 2 = 6  sisa 1\n6 ÷ 2 = 3  sisa 0\n3 ÷ 2 = 1  sisa 1\n1 ÷ 2 = 0  sisa 1",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "dibagi",
+           "107"
+          ],
+          [
+           "hasil",
+           "53"
+          ],
+          [
+           "sisa",
+           "1"
+          ]
+         ],
+         "out": "digit (dibaca dari bawah): 1",
+         "note": {
+          "en": "Bagi terus sama basisnya. **Sisanya** itu digit paling kanan.",
+          "id": "Bagi terus sama basisnya. **Sisanya** itu digit paling kanan."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "dibagi",
+           "53"
+          ],
+          [
+           "hasil",
+           "26"
+          ],
+          [
+           "sisa",
+           "1"
+          ]
+         ],
+         "out": "digit (dibaca dari bawah): 11",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "dibagi",
+           "26"
+          ],
+          [
+           "hasil",
+           "13"
+          ],
+          [
+           "sisa",
+           "0"
+          ]
+         ],
+         "out": "digit (dibaca dari bawah): 011",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "dibagi",
+           "13"
+          ],
+          [
+           "hasil",
+           "6"
+          ],
+          [
+           "sisa",
+           "1"
+          ]
+         ],
+         "out": "digit (dibaca dari bawah): 1011",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "dibagi",
+           "6"
+          ],
+          [
+           "hasil",
+           "3"
+          ],
+          [
+           "sisa",
+           "0"
+          ]
+         ],
+         "out": "digit (dibaca dari bawah): 01011",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "dibagi",
+           "3"
+          ],
+          [
+           "hasil",
+           "1"
+          ],
+          [
+           "sisa",
+           "1"
+          ]
+         ],
+         "out": "digit (dibaca dari bawah): 101011",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 7,
+         "vars": [
+          [
+           "dibagi",
+           "1"
+          ],
+          [
+           "hasil",
+           "0"
+          ],
+          [
+           "sisa",
+           "1"
+          ]
+         ],
+         "out": "digit (dibaca dari bawah): 1101011",
+         "note": {
+          "en": "Hasil baginya 0 → berhenti. Sisa terakhir ini digit paling **kiri**.",
+          "id": "Hasil baginya 0 → berhenti. Sisa terakhir ini digit paling **kiri**."
+         }
+        },
+        {
+         "line": 7,
+         "vars": [
+          [
+           "hasil",
+           "1101011"
+          ]
+         ],
+         "out": "107₁₀ = 1101011₂",
+         "note": {
+          "en": "Sisa dibaca dari **bawah ke atas**.",
+          "id": "Sisa dibaca dari **bawah ke atas**."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "107₁₀ → biner",
+        "id": "107₁₀ → biner"
+       }
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "Cek balik: hasilnya **1101011₂**, persis bilangan di PR 2a yang nilainya 107. Jadi dua jurus ini saling kebalikan."
+     },
+     {
+      "t": "md",
+      "md": "Mau ke oktal atau heksa? Bagi **8** atau **16** dengan cara yang sama: 107 ÷ 16 = 6 sisa 11 (B) → **6B₁₆**."
+     }
+    ]
+   },
+   {
+    "title": "Ringkasan",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "→ desimal",
+        "text": "digit × basis^posisi, jumlahin. Kanan koma: pangkat −1, −2, …"
+       },
+       {
+        "title": "biner → oktal / heksa",
+        "text": "potong 3 / 4 bit **dari titik**. Kurang? nol di **kiri** (bulat) atau **kanan** (koma)"
+       },
+       {
+        "title": "oktal / heksa → biner",
+        "text": "tiap digit jadi tepat 3 / 4 bit, nol di tengah gak boleh hilang"
+       },
+       {
+        "title": "desimal → basis b",
+        "text": "bagi b terus, sisa dibaca dari **bawah ke atas**"
+       }
+      ]
+     },
+     {
+      "t": "md",
+      "md": "| Soal PR | Jawaban |\n|---|---|\n| 1101011₂ | 6B₁₆ = 107₁₀ |\n| 174003₈ | 1111100000000011₂ = 63491₁₀ |\n| 10100.1101₂ | 14.D₁₆ = 20.8125₁₀ |\n| F3A5₁₆ | 1111001110100101₂ = 62373₁₀ |\n| 101111.0111₂ | 57.34₈ |\n| 12010₃ | 138₁₀ |\n| 15C.38₁₆ | 101011100.00111₂ = 348.21875₁₀ |"
+     }
+    ]
+   },
+   {
+    "title": "Latihan: angkanya diganti",
+    "kind": "section",
+    "sub": "Soal kayak PR, angkanya beda. Kerjain di kertas dulu, baru pilih.",
+    "blocks": []
+   },
+   {
+    "title": "Latihan 1 · biner → heksa",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**1011101₂ = ?₁₆**",
+      "options": [
+       "B5",
+       "BA",
+       "5C",
+       "5D"
+      ],
+      "answer": 3,
+      "why": "Potong dari kanan: **0101 1101** → 5 D → **5D**. B5 itu kalau dipotong dari kiri (1011 101 → B 5)."
+     },
+     {
+      "t": "tutor",
+      "md": "Jangan liat jawabannya dulu. Tulis grupnya di kertas: dari mana lu mulai motong?"
+     }
+    ]
+   },
+   {
+    "title": "Latihan 2 · oktal → biner",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**3047₈ = ?₂**",
+      "options": [
+       "110001000111",
+       "11000100111",
+       "1100100111",
+       "11100111"
+      ],
+      "answer": 1,
+      "why": "Tiap digit 3 bit: 3→011, 0→**000**, 4→100, 7→111 → 011000100111 → buang nol depan: **11000100111**. Yang 11100111 itu kalau 0-nya dibuang."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 3 · biner pakai koma → oktal",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**11010.11₂ = ?₈**",
+      "options": [
+       "32.3",
+       "32.03",
+       "32.6",
+       "62.6"
+      ],
+      "answer": 2,
+      "why": "Bulat: 011 010 → 3 2. Koma: .11 → **110** (nol di kanan) → 6. Jadi **32.6₈**. 32.3 itu kalau nolnya ditaruh di kiri (011)."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 4 · ke desimal",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**2C.4₁₆ = ?₁₀**",
+      "options": [
+       "44.4",
+       "28.4",
+       "32.25",
+       "44.25"
+      ],
+      "answer": 3,
+      "why": "2×16 + 12 = 44. Koma: 4 × 16⁻¹ = 4/16 = **0.25**. Jadi **44.25**. 44.4 itu kalau .4 dikira 0.4 desimal."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 5 · basis 3",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**2102₃ = ?₁₀**",
+      "options": [
+       "2102",
+       "65",
+       "68",
+       "59"
+      ],
+      "answer": 1,
+      "why": "2×27 + 1×9 + 0×3 + 2×1 = 54 + 9 + 0 + 2 = **65**."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "chapter": 2,
+  "unit": "PR",
+  "title": "Aljabar switching",
+  "sub": "PR 11 Sep: buktiin persamaan, sederhanain fungsi, tulis canonical sum",
+  "slides": [
+   {
+    "title": "Aljabar switching",
+    "kind": "section",
+    "sub": "PR 11 Sep. Aljabar Boolean: aturannya mirip aljabar biasa, tapi ada beberapa yang **beda total**.",
+    "blocks": []
+   },
+   {
+    "title": "Soal PR-nya",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**1.** Buktiin pakai aljabar switching: (1) BC + D + D'(B'+C')(AD+B) = B + D  (2) AB + A'C + (B'+C')D = AB + A'C + D\n\n**2.** Sederhanain: (1) F = A + ABC + AB'C' + CB + C'B'  (2) F = (AB + A'B' + A'B + AB')'\n\n**3.** Tulis canonical sum: (a) F(X,Y) = Σ(1, 2)  (b) F(A,B,C) = Σ(1, 2, 4, 6)"
+     },
+     {
+      "t": "tutor",
+      "md": "Notasinya: **'** = NOT, **AB** = A AND B, **+** = OR. Jadi D'(B'+C') artinya \"bukan D, AND (bukan B OR bukan C)\"."
+     }
+    ]
+   },
+   {
+    "title": "Target PR ini",
+    "blocks": [
+     {
+      "t": "goals",
+      "items": [
+       "Kenal **teorema-teorema** yang dipakai di PR (dan namanya)",
+       "**Buktiin** persamaan langkah demi langkah",
+       "**Sederhanain** fungsi pakai covering, combining, X + X'Y",
+       "Ubah **Σ(…)** jadi canonical sum (minterm)"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Teorema",
+    "kind": "section",
+    "sub": "Alat-alatnya dulu. Tiap baris pembuktian nanti pakai salah satu ini.",
+    "blocks": []
+   },
+   {
+    "title": "Teorema yang kepake",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Nama | Bentuk | Bentuk dual |\n|---|---|---|\n| Identitas | X + 0 = X | X · 1 = X |\n| Null | X + 1 = 1 | X · 0 = 0 |\n| Idempoten | X + X = X | X · X = X |\n| Komplemen | X + X' = 1 | X · X' = 0 |\n| Involusi | (X')' = X | |\n| Distributif | X(Y + Z) = XY + XZ | **X + YZ = (X + Y)(X + Z)** |\n| Covering | **X + XY = X** | X(X + Y) = X |\n| Combining | **XY + XY' = X** | (X + Y)(X + Y') = X |\n| Penting | **X + X'Y = X + Y** | X(X' + Y) = XY |\n| Consensus | **XY + X'Z + YZ = XY + X'Z** | |\n| DeMorgan | **(X + Y)' = X'Y'** | **(XY)' = X' + Y'** |"
+     },
+     {
+      "t": "tutor",
+      "md": "Yang ditebelin itu yang **muncul di PR**. Kalau ngeblank pas ujian, coba satu-satu dari yang ditebelin."
+     }
+    ]
+   },
+   {
+    "title": "Yang beda dari aljabar biasa",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "X + X = X",
+        "text": "bukan 2X. Gak ada angka 2 di Boolean."
+       },
+       {
+        "title": "X + 1 = 1",
+        "text": "bukan X + 1. OR sama 1 selalu 1."
+       },
+       {
+        "title": "X + YZ = (X+Y)(X+Z)",
+        "text": "di aljabar biasa ini salah, di Boolean **bener**."
+       },
+       {
+        "title": "Dual",
+        "text": "tukar + ↔ ·, 0 ↔ 1 → teorema baru yang juga bener."
+       }
+      ]
+     },
+     {
+      "t": "trap",
+      "md": "**(AB)' ≠ A'B'**. Yang bener **(AB)' = A' + B'**. Pas \"motong garis\" DeMorgan, operatornya **ikut ganti**."
+     }
+    ]
+   },
+   {
+    "title": "Kenapa X + X'Y = X + Y?",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "  X + X'Y\n= (X + X')(X + Y)\n= 1·(X + Y)\n= X + Y",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [],
+         "out": "X + X'Y",
+         "note": {
+          "en": "Teorema paling sering kepake di PR ini. Buktinya juga ada di solusi guru.",
+          "id": "Teorema paling sering kepake di PR ini. Buktinya juga ada di solusi guru."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "pakai",
+           "X + YZ = (X+Y)(X+Z)"
+          ]
+         ],
+         "out": "(X + X')(X + Y)",
+         "note": {
+          "en": "Distributif versi Boolean.",
+          "id": "Distributif versi Boolean."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "pakai",
+           "X + X' = 1"
+          ]
+         ],
+         "out": "1·(X + Y)",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "pakai",
+           "X·1 = X"
+          ]
+         ],
+         "out": "X + Y",
+         "note": {
+          "en": "∎ Artinya: kalau X udah ada, **X' di suku lain boleh dicoret**.",
+          "id": "∎ Artinya: kalau X udah ada, **X' di suku lain boleh dicoret**."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "X + X'Y = X + Y",
+        "id": "X + X'Y = X + Y"
+       }
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "Cara ngerasainnya: kalau X = 1, dua ruas 1. Kalau X = 0, X' = 1, dua ruas jadi Y. Sama."
+     }
+    ]
+   },
+   {
+    "title": "Soal 1: buktiin",
+    "kind": "section",
+    "sub": "Mulai dari ruas yang **lebih ribet**, ubah sampai jadi ruas satunya.",
+    "blocks": []
+   },
+   {
+    "title": "Bukti (1)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "  BC + D + D'(B'+C')(AD+B)\n= BC + D + (B'+C')(AD'D + BD')\n= BC + D + (B'+C')BD'\n= BC + D + BB'D' + BC'D'\n= BC + D + BC'D'\n= B(C + C'D') + D\n= B(C + D') + D\n= BC + BD' + D\n= BC + B + D\n= B + D",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [],
+         "out": "BC + D + D'(B'+C')(AD+B)",
+         "note": {
+          "en": "Ruas kiri. Targetnya **B + D**. Mulai dari bagian yang paling ribet: **D'(…)(AD+B)**.",
+          "id": "Ruas kiri. Targetnya **B + D**. Mulai dari bagian yang paling ribet: **D'(…)(AD+B)**."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "pakai",
+           "distributif"
+          ]
+         ],
+         "out": "BC + D + (B'+C')(AD'D + BD')",
+         "note": {
+          "en": "Kaliin D' masuk ke (AD + B).",
+          "id": "Kaliin D' masuk ke (AD + B)."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "pakai",
+           "X·X' = 0"
+          ]
+         ],
+         "out": "BC + D + (B'+C')BD'",
+         "note": {
+          "en": "**D'D = 0**, jadi AD'D hilang.",
+          "id": "**D'D = 0**, jadi AD'D hilang."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "pakai",
+           "distributif"
+          ]
+         ],
+         "out": "BC + D + BB'D' + BC'D'",
+         "note": {
+          "en": "Kaliin (B' + C') sama BD'.",
+          "id": "Kaliin (B' + C') sama BD'."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "pakai",
+           "X·X' = 0"
+          ]
+         ],
+         "out": "BC + D + BC'D'",
+         "note": {
+          "en": "**BB' = 0**.",
+          "id": "**BB' = 0**."
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "pakai",
+           "faktorin B"
+          ]
+         ],
+         "out": "B(C + C'D') + D",
+         "note": {
+          "en": "BC dan BC'D' sama-sama punya B.",
+          "id": "BC dan BC'D' sama-sama punya B."
+         }
+        },
+        {
+         "line": 7,
+         "vars": [
+          [
+           "pakai",
+           "X + X'Y = X + Y"
+          ]
+         ],
+         "out": "B(C + D') + D",
+         "note": {
+          "en": "**C + C'D' = C + D'**. Teorema ini kuncinya PR ini, hafalin.",
+          "id": "**C + C'D' = C + D'**. Teorema ini kuncinya PR ini, hafalin."
+         }
+        },
+        {
+         "line": 8,
+         "vars": [
+          [
+           "pakai",
+           "distributif"
+          ]
+         ],
+         "out": "BC + BD' + D",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 9,
+         "vars": [
+          [
+           "pakai",
+           "X + X'Y = X + Y"
+          ]
+         ],
+         "out": "BC + B + D",
+         "note": {
+          "en": "**D + D'B = D + B**. Teorema yang sama lagi.",
+          "id": "**D + D'B = D + B**. Teorema yang sama lagi."
+         }
+        },
+        {
+         "line": 10,
+         "vars": [
+          [
+           "pakai",
+           "X + XY = X (covering)"
+          ]
+         ],
+         "out": "B + D",
+         "note": {
+          "en": "**B + BC = B**. Sama dengan ruas kanan. ∎",
+          "id": "**B + BC = B**. Sama dengan ruas kanan. ∎"
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "BC + D + D'(B'+C')(AD+B) = B + D",
+        "id": "BC + D + D'(B'+C')(AD+B) = B + D"
+       }
+      }
+     },
+     {
+      "t": "trap",
+      "md": "Jangan ngubah **dua ruas sekaligus** terus \"ketemu di tengah\" tanpa nulis tiap langkah. Tulis satu ruas dari awal sampai jadi ruas satunya, dan sebut teoremanya."
+     }
+    ]
+   },
+   {
+    "title": "Bukti (2) cara guru",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "  AB + A'C + (B'+C')D\n= AB + A'C + B'D + C'D\n= AB + A'C + BC + B'D + C'D\n= AB + A'C + BC + B'D + CD + C'D\n= AB + A'C + BC + B'D + D\n= AB + A'C + BC + D\n= AB + A'C + D",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [],
+         "out": "AB + A'C + (B'+C')D",
+         "note": {
+          "en": "Ruas kiri. Targetnya **AB + A'C + D**.",
+          "id": "Ruas kiri. Targetnya **AB + A'C + D**."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "pakai",
+           "distributif"
+          ]
+         ],
+         "out": "AB + A'C + B'D + C'D",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "pakai",
+           "consensus (tambah)"
+          ]
+         ],
+         "out": "AB + A'C + BC + B'D + C'D",
+         "note": {
+          "en": "AB dan A'C → consensus-nya **BC**. Boleh **ditambah** tanpa ngubah fungsi.",
+          "id": "AB dan A'C → consensus-nya **BC**. Boleh **ditambah** tanpa ngubah fungsi."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "pakai",
+           "consensus (tambah)"
+          ]
+         ],
+         "out": "AB + A'C + BC + B'D + CD + C'D",
+         "note": {
+          "en": "BC dan B'D → consensus-nya **CD**, tambahin juga.",
+          "id": "BC dan B'D → consensus-nya **CD**, tambahin juga."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "pakai",
+           "XY + XY' = X"
+          ]
+         ],
+         "out": "AB + A'C + BC + B'D + D",
+         "note": {
+          "en": "**CD + C'D = D**.",
+          "id": "**CD + C'D = D**."
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "pakai",
+           "X + XY = X (covering)"
+          ]
+         ],
+         "out": "AB + A'C + BC + D",
+         "note": {
+          "en": "**D + B'D = D**.",
+          "id": "**D + B'D = D**."
+         }
+        },
+        {
+         "line": 7,
+         "vars": [
+          [
+           "pakai",
+           "consensus (buang)"
+          ]
+         ],
+         "out": "AB + A'C + D",
+         "note": {
+          "en": "BC itu consensus dari AB dan A'C, jadi bisa **dibuang** lagi. Sama dengan ruas kanan. ∎",
+          "id": "BC itu consensus dari AB dan A'C, jadi bisa **dibuang** lagi. Sama dengan ruas kanan. ∎"
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "AB + A'C + (B'+C')D = AB + A'C + D",
+        "id": "AB + A'C + (B'+C')D = AB + A'C + D"
+       }
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "Trik **consensus**: kadang biar bisa nyederhanain, lu harus **nambah** suku dulu. Consensus dari XY dan X'Z itu YZ: buang X-nya, gabungin sisanya."
+     }
+    ]
+   },
+   {
+    "title": "Bukti (2) jalan pintas",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "  AB + A'C + (B'+C')D\n= AB + A'C + (BC)'D\n= AB + A'C + BC + (BC)'D\n= AB + A'C + BC + D\n= AB + A'C + D",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [],
+         "out": "AB + A'C + (B'+C')D",
+         "note": {
+          "en": "Jalan pintas: liat **(B' + C')** sebagai **(BC)'** (DeMorgan).",
+          "id": "Jalan pintas: liat **(B' + C')** sebagai **(BC)'** (DeMorgan)."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "pakai",
+           "DeMorgan"
+          ]
+         ],
+         "out": "AB + A'C + (BC)'D",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "pakai",
+           "consensus (tambah)"
+          ]
+         ],
+         "out": "AB + A'C + BC + (BC)'D",
+         "note": {
+          "en": "Tambah consensus **BC** dari AB dan A'C.",
+          "id": "Tambah consensus **BC** dari AB dan A'C."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "pakai",
+           "X + X'Y = X + Y"
+          ]
+         ],
+         "out": "AB + A'C + BC + D",
+         "note": {
+          "en": "Dengan X = BC: **BC + (BC)'D = BC + D**.",
+          "id": "Dengan X = BC: **BC + (BC)'D = BC + D**."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "pakai",
+           "consensus (buang)"
+          ]
+         ],
+         "out": "AB + A'C + D",
+         "note": {
+          "en": "Buang BC lagi. ∎ Lebih pendek, hasil sama.",
+          "id": "Buang BC lagi. ∎ Lebih pendek, hasil sama."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "pakai DeMorgan dulu",
+        "id": "pakai DeMorgan dulu"
+       }
+      }
+     },
+     {
+      "t": "md",
+      "md": "Dua-duanya bener. Di ujian pilih yang lu inget, yang penting **tiap langkah ada teoremanya**."
+     }
+    ]
+   },
+   {
+    "title": "Soal 2: sederhanain",
+    "kind": "section",
+    "sub": "Cari suku yang bisa **ditelen** atau **digabung**.",
+    "blocks": []
+   },
+   {
+    "title": "Sederhanain (1)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "  A + ABC + AB'C' + CB + C'B'\n= A(1 + BC + B'C') + BC + B'C'\n= A·1 + BC + B'C'\n= A + BC + B'C'",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [],
+         "out": "A + ABC + AB'C' + CB + C'B'",
+         "note": {
+          "en": "Liat suku yang **punya A**: A, ABC, AB'C'.",
+          "id": "Liat suku yang **punya A**: A, ABC, AB'C'."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "pakai",
+           "faktorin A"
+          ]
+         ],
+         "out": "A(1 + BC + B'C') + BC + B'C'",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "pakai",
+           "1 + X = 1"
+          ]
+         ],
+         "out": "A·1 + BC + B'C'",
+         "note": {
+          "en": "Apa pun ditambah 1 hasilnya 1.",
+          "id": "Apa pun ditambah 1 hasilnya 1."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "pakai",
+           "X·1 = X"
+          ]
+         ],
+         "out": "A + BC + B'C'",
+         "note": {
+          "en": "Selesai. Ini sama aja kayak langsung pakai **covering**: A nelen ABC dan AB'C'.",
+          "id": "Selesai. Ini sama aja kayak langsung pakai **covering**: A nelen ABC dan AB'C'."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "F = A + ABC + AB'C' + CB + C'B'",
+        "id": "F = A + ABC + AB'C' + CB + C'B'"
+       }
+      }
+     },
+     {
+      "t": "trap",
+      "md": "BC + B'C' **gak** bisa disederhanain lagi. Itu XNOR (B ⊙ C). Jangan dipaksa jadi 1."
+     }
+    ]
+   },
+   {
+    "title": "Sederhanain (2)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "  (AB + A'B' + A'B + AB')'\n= (A(B + B') + A'(B' + B))'\n= (A + A')'\n= 1'\n= 0",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [],
+         "out": "(AB + A'B' + A'B + AB')'",
+         "note": {
+          "en": "Isi kurungnya ada **4 suku**: semua kombinasi A dan B.",
+          "id": "Isi kurungnya ada **4 suku**: semua kombinasi A dan B."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "pakai",
+           "faktorin"
+          ]
+         ],
+         "out": "(A(B + B') + A'(B' + B))'",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "pakai",
+           "X + X' = 1"
+          ]
+         ],
+         "out": "(A + A')'",
+         "note": {
+          "en": "B + B' = 1.",
+          "id": "B + B' = 1."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "pakai",
+           "X + X' = 1"
+          ]
+         ],
+         "out": "1'",
+         "note": {
+          "en": "A + A' = 1.",
+          "id": "A + A' = 1."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "pakai",
+           "1' = 0"
+          ]
+         ],
+         "out": "0",
+         "note": {
+          "en": "Hasilnya **0**: fungsi ini selalu 0.",
+          "id": "Hasilnya **0**: fungsi ini selalu 0."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "F = (AB + A'B' + A'B + AB')'",
+        "id": "F = (AB + A'B' + A'B + AB')'"
+       }
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "Shortcut: AB + A'B' + A'B + AB' itu **semua 4 kombinasi** A, B. OR dari semua kombinasi = 1. Jadi hasilnya 1' = 0."
+     }
+    ]
+   },
+   {
+    "title": "Soal 3: canonical sum",
+    "kind": "section",
+    "sub": "Σ(…) itu daftar baris truth table yang hasilnya 1.",
+    "blocks": []
+   },
+   {
+    "title": "Minterm dan Σ",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Minterm** = suku AND yang isinya **semua variabel**, masing-masing biasa atau pakai '. Tiap minterm cuma bernilai 1 di **satu baris**.\n\n| A B C | minterm | nomor |\n|---|---|---|\n| 0 0 0 | A'B'C' | 0 |\n| 0 0 1 | A'B'C | 1 |\n| 0 1 0 | A'BC' | 2 |\n| … | … | … |\n| 1 1 1 | ABC | 7 |\n\n**Canonical sum** = OR dari semua minterm yang fungsinya 1. F(A,B,C) = Σ(1, 2, 4, 6) artinya F = 1 di baris 1, 2, 4, 6."
+     }
+    ]
+   },
+   {
+    "title": "Canonical sum (a)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "1 = 01 → X'Y\n2 = 10 → XY'",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "minterm",
+           "1"
+          ],
+          [
+           "bit",
+           "01"
+          ]
+         ],
+         "out": "F = X'Y",
+         "note": {
+          "en": "Tulis 1 dalam **2 bit** (urutan variabel X, Y). Bit **1** → variabelnya biasa, bit **0** → pakai **'**.",
+          "id": "Tulis 1 dalam **2 bit** (urutan variabel X, Y). Bit **1** → variabelnya biasa, bit **0** → pakai **'**."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "minterm",
+           "2"
+          ],
+          [
+           "bit",
+           "10"
+          ]
+         ],
+         "out": "F = X'Y + XY'",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 2,
+         "vars": [],
+         "out": "F = X'Y + XY'",
+         "note": {
+          "en": "Gabungin semua minterm pakai **+**. Itu canonical sum-nya.",
+          "id": "Gabungin semua minterm pakai **+**. Itu canonical sum-nya."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "F(X,Y) = Σ(1, 2)",
+        "id": "F(X,Y) = Σ(1, 2)"
+       }
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "Hasilnya **X'Y + XY'** itu XOR (X ⊕ Y): 1 kalau X dan Y beda."
+     }
+    ]
+   },
+   {
+    "title": "Canonical sum (b)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "1 = 001 → A'B'C\n2 = 010 → A'BC'\n4 = 100 → AB'C'\n6 = 110 → ABC'",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "minterm",
+           "1"
+          ],
+          [
+           "bit",
+           "001"
+          ]
+         ],
+         "out": "F = A'B'C",
+         "note": {
+          "en": "Tulis 1 dalam **3 bit** (urutan variabel A, B, C). Bit **1** → variabelnya biasa, bit **0** → pakai **'**.",
+          "id": "Tulis 1 dalam **3 bit** (urutan variabel A, B, C). Bit **1** → variabelnya biasa, bit **0** → pakai **'**."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "minterm",
+           "2"
+          ],
+          [
+           "bit",
+           "010"
+          ]
+         ],
+         "out": "F = A'B'C + A'BC'",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "minterm",
+           "4"
+          ],
+          [
+           "bit",
+           "100"
+          ]
+         ],
+         "out": "F = A'B'C + A'BC' + AB'C'",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "minterm",
+           "6"
+          ],
+          [
+           "bit",
+           "110"
+          ]
+         ],
+         "out": "F = A'B'C + A'BC' + AB'C' + ABC'",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [],
+         "out": "F = A'B'C + A'BC' + AB'C' + ABC'",
+         "note": {
+          "en": "Gabungin semua minterm pakai **+**. Itu canonical sum-nya.",
+          "id": "Gabungin semua minterm pakai **+**. Itu canonical sum-nya."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "F(A,B,C) = Σ(1, 2, 4, 6)",
+        "id": "F(A,B,C) = Σ(1, 2, 4, 6)"
+       }
+      }
+     },
+     {
+      "t": "trap",
+      "md": "Urutan variabel di bawah Σ itu **penting**: A = bit paling kiri (paling gede). Kalau dibalik, minterm-nya beda semua."
+     }
+    ]
+   },
+   {
+    "title": "Ringkasan",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Bukti",
+        "text": "satu ruas, ubah langkah demi langkah sampai jadi ruas satunya, tiap langkah ada teoremanya"
+       },
+       {
+        "title": "Sederhanain",
+        "text": "covering X + XY = X, combining XY + XY' = X, X + X'Y = X + Y, consensus"
+       },
+       {
+        "title": "DeMorgan",
+        "text": "(X+Y)' = X'Y', (XY)' = X'+Y', operatornya ikut ganti"
+       },
+       {
+        "title": "Canonical sum",
+        "text": "tiap nomor → biner → bit 0 dapet ', gabung pakai +"
+       }
+      ]
+     },
+     {
+      "t": "md",
+      "md": "| Soal PR | Jawaban |\n|---|---|\n| 2(1) | F = A + BC + B'C' |\n| 2(2) | F = 0 |\n| 3(a) | F = X'Y + XY' |\n| 3(b) | F = A'B'C + A'BC' + AB'C' + ABC' |"
+     }
+    ]
+   },
+   {
+    "title": "Latihan: soalnya diganti",
+    "kind": "section",
+    "sub": "Bentuk kayak PR, isinya beda. Coret-coret dulu di kertas.",
+    "blocks": []
+   },
+   {
+    "title": "Latihan 1 · sederhanain",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**F = XY + X'Z + YZ + X** jadi apa?",
+      "options": [
+       "X + Z",
+       "X + YZ",
+       "XY + X'Z",
+       "1"
+      ],
+      "answer": 0,
+      "why": "X nelen XY (covering). Sisa X + X'Z + YZ → X + Z + YZ (X + X'Y = X + Y) → **X + Z** (Z nelen YZ)."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 2 · DeMorgan",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**(A'B + C)'** sama dengan…",
+      "options": [
+       "AB'C'",
+       "(A + B')C'",
+       "A + B' + C'",
+       "(A' + B)C'"
+      ],
+      "answer": 1,
+      "why": "(P + C)' = P'·C', dengan P = A'B → P' = A + B'. Jadi **(A + B')C'**. AB'C' itu salah karena (A'B)' ≠ AB'."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 3 · canonical sum",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**F(A,B,C) = Σ(0, 3, 5)** canonical sum-nya…",
+      "options": [
+       "A'B'C' + A'BC + AB'C",
+       "ABC + AB'C' + A'BC'",
+       "A'B'C' + AB'C + ABC'",
+       "A'B'C + A'BC + AB'C"
+      ],
+      "answer": 0,
+      "why": "0 = 000 → A'B'C', 3 = 011 → A'BC, 5 = 101 → AB'C."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 4 · consensus",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**F = AB' + A'C + B'C** paling sederhana jadi…",
+      "options": [
+       "AB' + A'C",
+       "AB' + B'C",
+       "B'C + A'C",
+       "B' + C"
+      ],
+      "answer": 0,
+      "why": "XY + X'Z + YZ dengan X = A, Y = B', Z = C. **B'C** itu consensus-nya → dibuang. Hasil: **AB' + A'C**."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 5 · teorema mana?",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Langkah **AB'C + AB'C' = AB'** pakai teorema apa?",
+      "options": [
+       "Covering X + XY = X",
+       "Combining XY + XY' = X",
+       "Consensus",
+       "DeMorgan"
+      ],
+      "answer": 1,
+      "why": "X = AB', Y = C: **XY + XY' = X**. Covering itu kalau satu suku **nelen** suku lain (X + XY), di sini dua suku cuma beda di C vs C'."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "chapter": 3,
+  "unit": "PR",
+  "title": "Karnaugh map",
+  "sub": "PR 18 Sep: sum-of-products minimal pakai K-map, termasuk don't care",
+  "slides": [
+   {
+    "title": "Karnaugh map",
+    "kind": "section",
+    "sub": "PR 18 Sep. Truth table yang digambar jadi **kotak-kotak**, biar suku yang bisa digabung **keliatan**.",
+    "blocks": []
+   },
+   {
+    "title": "Soal PR-nya",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**1.** Pakai K-map, cari sum-of-products minimal: (1) F(x,y,z) = Σ(1, 3, 5, 6, 7)  (2) F(w,x,y,z) = Σ(1, 4, 5, 6, 7, 9, 14, 15)\n\n**2.** Sama, tapi ada **don't care** d(…): (1) F(w,x,y,z) = Σ(0, 1, 2, 8, 11) + d(3, 9, 15)  (2) F(A,B,C,D) = Σ(1, 5, 12, 13, 14, 15) + d(7, 9)"
+     },
+     {
+      "t": "tutor",
+      "md": "Di PR 2 kita nyederhanain pakai teorema, dan itu gampang **kelewat** satu langkah. K-map itu cara **visual** buat ngelakuin combining (XY + XY' = X) sekaligus, dan hasilnya pasti minimal kalau grupnya bener."
+     }
+    ]
+   },
+   {
+    "title": "Target PR ini",
+    "blocks": [
+     {
+      "t": "goals",
+      "items": [
+       "Gambar K-map **3 dan 4 variabel** dengan nomor sel yang bener",
+       "Bikin **grup** sesuai aturan (1, 2, 4, 8 sel, boleh nyambung lewat pinggir)",
+       "Baca **suku** dari tiap grup",
+       "Pakai **don't care** biar grupnya lebih gede"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Bentuk K-map",
+    "kind": "section",
+    "sub": "Kunci utamanya: sel yang **sebelahan** cuma beda **1 bit**.",
+    "blocks": []
+   },
+   {
+    "title": "Urutan 00, 01, 11, 10",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Baris dan kolom diurutkan pakai **kode Gray**: **00, 01, 11, 10**. Bukan 00, 01, 10, 11.\n\nNomor sel di peta 4 variabel (baris = wx, kolom = yz):\n\n| wx \\ yz | 00 | 01 | 11 | 10 |\n|---|---|---|---|---|\n| **00** | 0 | 1 | 3 | 2 |\n| **01** | 4 | 5 | 7 | 6 |\n| **11** | 12 | 13 | 15 | 14 |\n| **10** | 8 | 9 | 11 | 10 |\n\nPeta 3 variabel (baris = x, kolom = yz): baris atas **0 1 3 2**, baris bawah **4 5 7 6**."
+     },
+     {
+      "t": "trap",
+      "md": "Nomor selnya **gak urut**: 3 sebelum 2, dan baris 11 (12–15) sebelum baris 10 (8–11). Ini yang paling sering salah pas ngisi peta."
+     }
+    ]
+   },
+   {
+    "title": "Siapa tetangga siapa?",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Kiri-kanan, atas-bawah",
+        "text": "beda tepat 1 bit → bisa digabung"
+       },
+       {
+        "title": "Pinggir nyambung",
+        "text": "kolom paling kiri tetangga kolom paling kanan (0 dan 2, 4 dan 6, …)"
+       },
+       {
+        "title": "Atas-bawah nyambung",
+        "text": "baris paling atas tetangga baris paling bawah (0 dan 8, 1 dan 9, …)"
+       },
+       {
+        "title": "Diagonal",
+        "text": "**bukan** tetangga: beda 2 bit"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "Bayangin petanya digulung jadi **donat**: pinggir kiri nempel kanan, atas nempel bawah. Makanya 4 pojok (0, 2, 8, 10) bisa jadi satu grup."
+     }
+    ]
+   },
+   {
+    "title": "Aturan grup",
+    "blocks": [
+     {
+      "t": "flow",
+      "items": [
+       "Grup isinya **1, 2, 4, 8, atau 16** sel, bentuk **persegi panjang** (boleh lewat pinggir). Grup 3 atau 6 sel **gak boleh**.",
+       "Isinya cuma **1** (dan d kalau mau). **Gak boleh** ada 0.",
+       "Bikin grup **segede mungkin**: makin gede grupnya, makin pendek sukunya.",
+       "Bikin grup **sesedikit mungkin**, tapi **semua 1** harus kena minimal sekali. Grup boleh tumpang tindih.",
+       "Mulai dari 1 yang **cuma punya satu cara** buat digabung. Grup itu pasti kepake (essential)."
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "Cara baca suku dari grup: liat variabel mana yang **nilainya sama** di semua sel grup. Yang **berubah-ubah**, dibuang. Grup 2 sel → buang 1 variabel, 4 sel → buang 2, 8 sel → buang 3."
+     }
+    ]
+   },
+   {
+    "title": "Soal 1: tanpa don't care",
+    "kind": "section",
+    "sub": "Ikutin animasinya: ◀ ▶ atau Putar.",
+    "blocks": []
+   },
+   {
+    "title": "Soal 1(1) · 3 variabel",
+    "blocks": [
+     {
+      "t": "kmap",
+      "vars": [
+       "x",
+       "y",
+       "z"
+      ],
+      "on": [
+       1,
+       3,
+       5,
+       6,
+       7
+      ],
+      "dc": [],
+      "groups": [
+       {
+        "cells": [
+         1,
+         3,
+         5,
+         7
+        ],
+        "term": "z",
+        "note": "Kolom 01 dan 11 itu semua sel yang **z = 1**: 1, 3, 5, 7. Grup 4 sel → x dan y berubah-ubah, dibuang. Sisa: **z**."
+       },
+       {
+        "cells": [
+         6,
+         7
+        ],
+        "term": "xy",
+        "note": "Tinggal sel 6. Gabung sama 7 (tetangganya): x = 1, y = 1, z berubah → **xy**. Sel 7 kepake dua kali, gak apa-apa."
+       }
+      ],
+      "title": "F(x,y,z) = Σ(1, 3, 5, 6, 7)"
+     },
+     {
+      "t": "tutor",
+      "md": "Jawaban: **F = z + xy**. Cek: suku z itu 4 minterm sekaligus. Di canonical sum butuh 5 suku 3 variabel, di sini cuma 2 suku."
+     }
+    ]
+   },
+   {
+    "title": "Soal 1(2) · 4 variabel",
+    "blocks": [
+     {
+      "t": "kmap",
+      "vars": [
+       "w",
+       "x",
+       "y",
+       "z"
+      ],
+      "on": [
+       1,
+       4,
+       5,
+       6,
+       7,
+       9,
+       14,
+       15
+      ],
+      "dc": [],
+      "groups": [
+       {
+        "cells": [
+         1,
+         9
+        ],
+        "term": "x'y'z",
+        "note": "Mulai dari yang paling susah: sel **9**. Tetangganya cuma 1 (8, 11, 13 nol). Jadi grup {1, 9}: x = 0, y = 0, z = 1 → **x'y'z**."
+       },
+       {
+        "cells": [
+         4,
+         5,
+         6,
+         7
+        ],
+        "term": "w'x",
+        "note": "Baris **wx = 01** isinya 1 semua: 4, 5, 7, 6. Grup 4 sel → **w'x**."
+       },
+       {
+        "cells": [
+         6,
+         7,
+         14,
+         15
+        ],
+        "term": "xy",
+        "note": "Sel 14 dan 15 belum kena. Gabung sama 6 dan 7 di atasnya: kotak 2×2, x = 1, y = 1 → **xy**."
+       }
+      ],
+      "title": "F(w,x,y,z) = Σ(1, 4, 5, 6, 7, 9, 14, 15)"
+     },
+     {
+      "t": "trap",
+      "md": "Jangan bikin grup {1, 5} buat sel 1. Sel 5 udah kena w'x, dan sel 9 tetep butuh grup sendiri. Mulai dari sel yang pilihannya **paling sedikit**."
+     }
+    ]
+   },
+   {
+    "title": "Soal 2: pakai don't care",
+    "kind": "section",
+    "sub": "d = kombinasi input yang gak pernah kejadian, jadi nilainya bebas.",
+    "blocks": []
+   },
+   {
+    "title": "Don't care itu apa?",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**d** artinya \"terserah\": boleh dianggap **1** kalau bikin grup lebih gede, boleh dianggap **0** kalau gak kepake.\n\nContoh: input BCD cuma 0–9, jadi kombinasi 10–15 gak pernah muncul. Output-nya di situ terserah kita."
+     },
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Boleh",
+        "text": "masukin d ke grup biar grupnya jadi 4 atau 8 sel"
+       },
+       {
+        "title": "Gak wajib",
+        "text": "d gak harus kena grup. Yang **wajib** kena cuma 1"
+       },
+       {
+        "title": "Jangan",
+        "text": "bikin grup yang isinya **cuma d**. Itu nambah suku tanpa guna"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Soal 2(1)",
+    "blocks": [
+     {
+      "t": "kmap",
+      "vars": [
+       "w",
+       "x",
+       "y",
+       "z"
+      ],
+      "on": [
+       0,
+       1,
+       2,
+       8,
+       11
+      ],
+      "dc": [
+       3,
+       9,
+       15
+      ],
+      "groups": [
+       {
+        "cells": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "term": "w'x'",
+        "note": "Baris **wx = 00**: 0, 1, 2 itu 1, dan **3 = d**. Anggap d = 1 → grup 4 sel → **w'x'**."
+       },
+       {
+        "cells": [
+         0,
+         1,
+         8,
+         9
+        ],
+        "term": "x'y'",
+        "note": "Sel 8: gabung sama 0, 1, 9 (**9 = d**). Kotak 2×2 lewat pinggir atas-bawah: x = 0, y = 0 → **x'y'**."
+       },
+       {
+        "cells": [
+         1,
+         3,
+         9,
+         11
+        ],
+        "term": "x'z",
+        "note": "Sel 11: gabung sama 1, 3, 9 (3 dan 9 = d). x = 0, z = 1 → **x'z**. d 15 gak dipakai, gak apa-apa."
+       }
+      ],
+      "title": "F = Σ(0, 1, 2, 8, 11) + d(3, 9, 15)"
+     },
+     {
+      "t": "tutor",
+      "md": "Jawaban: **F = w'x' + x'y' + x'z**. Tanpa d, sel 11 cuma bisa grup 1 sel (wx'yz, 4 literal). Dengan d jadi x'z, cuma 2 literal."
+     }
+    ]
+   },
+   {
+    "title": "Soal 2(2)",
+    "blocks": [
+     {
+      "t": "kmap",
+      "vars": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "on": [
+       1,
+       5,
+       12,
+       13,
+       14,
+       15
+      ],
+      "dc": [
+       7,
+       9
+      ],
+      "groups": [
+       {
+        "cells": [
+         12,
+         13,
+         14,
+         15
+        ],
+        "term": "AB",
+        "note": "Baris **AB = 11**: 12, 13, 15, 14 semuanya 1 → **AB**."
+       },
+       {
+        "cells": [
+         1,
+         5,
+         9,
+         13
+        ],
+        "term": "C'D",
+        "note": "Kolom **CD = 01**: 1, 5, 13 itu 1, dan **9 = d**. Anggap 9 = 1 → satu kolom penuh → **C'D**. d 7 gak perlu."
+       }
+      ],
+      "title": "F = Σ(1, 5, 12, 13, 14, 15) + d(7, 9)"
+     },
+     {
+      "t": "trap",
+      "md": "Kalau d 9 gak dipakai, sel 1 cuma bisa digabung sama 5 → A'C'D (3 literal). Hasilnya masih bener, tapi **bukan minimal**, dan soalnya minta minimal."
+     }
+    ]
+   },
+   {
+    "title": "Coba sendiri",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Klik sel buat ngisi: kosong → 1 → d → kosong. Peta ini langsung nunjukin jawaban minimalnya. Masukin soal PR atau latihan di bawah buat ngecek kerjaan lu."
+     },
+     {
+      "t": "demo",
+      "demo": "kmap"
+     }
+    ]
+   },
+   {
+    "title": "Ringkasan",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Urutan",
+        "text": "00, 01, **11, 10**. Nomor sel 0 1 3 2 / 4 5 7 6 / 12 13 15 14 / 8 9 11 10"
+       },
+       {
+        "title": "Grup",
+        "text": "1/2/4/8 sel, persegi panjang, boleh lewat pinggir, segede mungkin, sesedikit mungkin"
+       },
+       {
+        "title": "Suku",
+        "text": "variabel yang **tetap** di grup. 1 → biasa, 0 → pakai '"
+       },
+       {
+        "title": "Don't care",
+        "text": "pakai kalau bikin grup lebih gede, gak wajib kena"
+       }
+      ]
+     },
+     {
+      "t": "md",
+      "md": "| Soal PR | Jawaban minimal |\n|---|---|\n| 1(1) | F = z + xy |\n| 1(2) | F = w'x + xy + x'y'z |\n| 2(1) | F = w'x' + x'y' + x'z |\n| 2(2) | F = AB + C'D |"
+     }
+    ]
+   },
+   {
+    "title": "Latihan: peta baru",
+    "kind": "section",
+    "sub": "Gambar petanya di kertas, bikin grupnya, baru pilih. Bisa juga dicek di slide \"Coba sendiri\".",
+    "blocks": []
+   },
+   {
+    "title": "Latihan 1 · 3 variabel",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**F(x,y,z) = Σ(0, 2, 4, 5, 6)** minimalnya…",
+      "options": [
+       "z' + xy'",
+       "x'z' + xz' + xy'",
+       "z' + xy",
+       "x' + y'z'"
+      ],
+      "answer": 0,
+      "why": "Sel 0, 2, 4, 6 = semua **z = 0** (kolom 00 dan 10, nyambung lewat pinggir) → **z'**. Sisa sel 5: gabung sama 4 → x = 1, y = 0 → **xy'**. Pilihan kedua bener fungsinya tapi **gak minimal**."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 2 · empat pojok",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**F(w,x,y,z) = Σ(0, 2, 5, 7, 8, 10, 13, 15)** minimalnya…",
+      "options": [
+       "x'z' + xz",
+       "w'x'z' + wx'z' + xz",
+       "x'z + xz'",
+       "y'z' + yz"
+      ],
+      "answer": 0,
+      "why": "Empat pojok 0, 2, 8, 10 itu satu grup (petanya nyambung kayak donat) → **x'z'**. Tengah 5, 7, 13, 15 → **xz**."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 3 · pakai don't care",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**F(w,x,y,z) = Σ(2, 3, 7, 9, 11, 13) + d(1, 10, 15)** minimalnya…",
+      "options": [
+       "yz + x'y + wz",
+       "w'yz + x'yz' + wx'z + wxy'z",
+       "x'y + wz",
+       "yz + x'z + wz"
+      ],
+      "answer": 0,
+      "why": "{3, 7, 11, 15} → **yz** (15 = d). {2, 3, 10, 11} → **x'y** (10 = d). {9, 11, 13, 15} → **wz**. Pilihan terakhir salah: x'z kena sel 1 (d, boleh) tapi gak nutup sel 2."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 4 · kolom pinggir",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**F(A,B,C,D) = Σ(0, 3, 4, 7, 8, 12) + d(11, 15)** minimalnya…",
+      "options": [
+       "C'D' + CD",
+       "C'D' + A'CD",
+       "A'C'D' + CD",
+       "D' + CD"
+      ],
+      "answer": 0,
+      "why": "Kolom **CD = 00** penuh (0, 4, 12, 8) → **C'D'**. Kolom **CD = 11**: 3, 7 plus d 15, 11 → penuh → **CD**. Tanpa d jadi A'CD, lebih panjang."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 5 · aturan",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Grup mana yang **boleh** di K-map 4 variabel?",
+      "options": [
+       "Sel 0, 1, 3 (tiga sel sebaris)",
+       "Sel 0 dan 5 (diagonal)",
+       "Sel 0, 2, 8, 10 (empat pojok)",
+       "Sel 1, 2 (tetangga di kolom 01 dan 10)"
+      ],
+      "answer": 2,
+      "why": "Empat pojok nyambung lewat pinggir kiri-kanan **dan** atas-bawah → grup 4 sel, sah (x'z'). Grup 3 sel gak boleh, diagonal bukan tetangga, dan kolom 01 sama 10 gak sebelahan (beda 2 bit)."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "chapter": 4,
+  "unit": "PR",
+  "title": "VHDL struktural: full adder",
+  "sub": "PR 9 Okt: tulis entity dan architecture dari gambar rangkaian",
+  "slides": [
+   {
+    "title": "VHDL struktural: full adder",
+    "kind": "section",
+    "sub": "PR 9 Okt. Ubah **gambar rangkaian** jadi **program VHDL**: tiap gerbang di gambar jadi satu baris `port map`.",
+    "blocks": []
+   },
+   {
+    "title": "Soal PR-nya",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Tulis program VHDL **struktural** (entity dan architecture) buat rangkaian full adder di gambar.\n\nIsi gambarnya (dibaca dari kiri ke kanan):\n\n| Gerbang | Jenis | Input | Output |\n|---|---|---|---|\n| U1 | XOR2 | X, Y | X_xor_Y |\n| U2 | AND2 | X, CIN | X_CIN |\n| U3 | AND2 | Y, CIN | Y_CIN |\n| U4 | AND2 | X, Y | X_Y |\n| U5 | XOR2 | X_xor_Y, CIN | **S** |\n| U6 | OR3 | X_CIN, Y_CIN, X_Y | **COUT** |"
+     },
+     {
+      "t": "tutor",
+      "md": "Langkah pertama di soal kayak gini **selalu** sama: bikin tabel ini dulu dari gambar. Abis itu programnya tinggal disalin dari tabel."
+     }
+    ]
+   },
+   {
+    "title": "Target PR ini",
+    "blocks": [
+     {
+      "t": "goals",
+      "items": [
+       "Tau bagian-bagian program VHDL: **entity, architecture, signal, component, port map**",
+       "Baca gambar rangkaian jadi **tabel gerbang**",
+       "Tulis **port map** dengan urutan pin yang bener",
+       "Cek programnya pakai **truth table** full adder"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Bagian-bagian program",
+    "kind": "section",
+    "sub": "Mirip class di Java: ada \"kulit luar\" (pin) dan \"isi dalem\" (rangkaian).",
+    "blocks": []
+   },
+   {
+    "title": "Lima kata kunci",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "`entity`",
+        "text": "**kulit luar**: nama rangkaian dan pin-pinnya (input `in`, output `out`)"
+       },
+       {
+        "title": "`architecture`",
+        "text": "**isi dalemnya**: rangkaiannya kayak apa"
+       },
+       {
+        "title": "`signal`",
+        "text": "**kabel dalem**: kabel yang bukan input/output rangkaian"
+       },
+       {
+        "title": "`component`",
+        "text": "**jenis gerbang** yang dipakai (sekali per jenis, bukan per gerbang)"
+       },
+       {
+        "title": "`port map`",
+        "text": "**satu gerbang** yang dipasang: kabel mana nyambung ke pin mana"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "Analogi Java: `component` itu kayak **class**, baris `U1: XOR2 port map (...)` itu kayak **`new XOR2(...)`**. Satu class bisa di-`new` berkali-kali (XOR2 dipakai U1 dan U5)."
+     }
+    ]
+   },
+   {
+    "title": "Program lengkapnya",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "library IEEE;\nuse IEEE.std_logic_1164.all;\n\nentity full_adder is\n  port ( X, Y, CIN : in  STD_LOGIC;\n         S, COUT   : out STD_LOGIC );\nend full_adder;\n\narchitecture full_adder_arch of full_adder is\n  signal X_xor_Y, X_CIN, Y_CIN, X_Y : STD_LOGIC;\n  component XOR2 port (I0, I1: in STD_LOGIC; O: out STD_LOGIC); end component;\n  component AND2 port (I0, I1: in STD_LOGIC; O: out STD_LOGIC); end component;\n  component OR3  port (I0, I1, I2: in STD_LOGIC; O: out STD_LOGIC); end component;\nbegin\n  U1: XOR2 port map (X, Y, X_xor_Y);\n  U2: AND2 port map (X, CIN, X_CIN);\n  U3: AND2 port map (Y, CIN, Y_CIN);\n  U4: AND2 port map (X, Y, X_Y);\n  U5: XOR2 port map (X_xor_Y, CIN, S);\n  U6: OR3  port map (X_CIN, Y_CIN, X_Y, COUT);\nend full_adder_arch;",
+      "label": "full_adder.vhd"
+     },
+     {
+      "t": "md",
+      "md": "Hitung dari tabel: **3 component** (XOR2, AND2, OR3), **4 signal** (X_xor_Y, X_CIN, Y_CIN, X_Y), **6 port map** (U1–U6)."
+     },
+     {
+      "t": "tutor",
+      "md": "Solusi guru nambahin `library UNISIM; use UNISIM.VComponents.all;` (library gerbang Xilinx). Isinya selain itu sama persis."
+     }
+    ]
+   },
+   {
+    "title": "Mana yang perlu `signal`?",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Cek tiap kabel di gambar:\n\n| Kabel | Dari | Ke | Perlu `signal`? |\n|---|---|---|---|\n| X, Y, CIN | luar | gerbang | ✗ udah ada di `entity` (in) |\n| X_xor_Y | U1 | U5 | **✓** kabel dalem |\n| X_CIN, Y_CIN, X_Y | U2, U3, U4 | U6 | **✓** kabel dalem |\n| S, COUT | U5, U6 | luar | ✗ udah ada di `entity` (out) |"
+     },
+     {
+      "t": "trap",
+      "md": "Dua salah paling sering: **lupa** bikin signal buat kabel dalem (compile error: kabelnya gak dikenal), atau **nulis lagi** S dan COUT sebagai signal (udah jadi port)."
+     }
+    ]
+   },
+   {
+    "title": "Port map",
+    "kind": "section",
+    "sub": "Urutannya ngikutin urutan pin di `component`: **input dulu, output terakhir**.",
+    "blocks": []
+   },
+   {
+    "title": "Urutan pin",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "`component AND2 port (I0, I1: in …; O: out …)` → urutannya **I0, I1, O**.\n\nJadi `U2: AND2 port map (X, CIN, X_CIN);` artinya I0 = X, I1 = CIN, **O = X_CIN**."
+     },
+     {
+      "t": "code",
+      "code": "-- positional: ngikutin urutan pin\nU2: AND2 port map (X, CIN, X_CIN);\n\n-- named: urutan bebas, pin ditulis jelas\nU2: AND2 port map (I0 => X, I1 => CIN, O => X_CIN);",
+      "label": "dua cara nulis port map, artinya sama"
+     },
+     {
+      "t": "trap",
+      "md": "Kalau outputnya ditaruh **di depan** (`port map (X_CIN, X, CIN)`), compiler gak protes, tapi rangkaiannya salah: X_CIN malah jadi input."
+     },
+     {
+      "t": "tutor",
+      "md": "Ragu sama urutan? Pakai **named** (`=>`). Lebih panjang, tapi gak mungkin ketuker."
+     }
+    ]
+   },
+   {
+    "title": "Programnya jalan: X=1, Y=0, CIN=1",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "U1: XOR2 port map (X, Y, X_xor_Y);\nU2: AND2 port map (X, CIN, X_CIN);\nU3: AND2 port map (Y, CIN, Y_CIN);\nU4: AND2 port map (X, Y, X_Y);\nU5: XOR2 port map (X_xor_Y, CIN, S);\nU6: OR3  port map (X_CIN, Y_CIN, X_Y, COUT);",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "X",
+           "1"
+          ],
+          [
+           "Y",
+           "0"
+          ],
+          [
+           "X_xor_Y",
+           "1"
+          ]
+         ],
+         "out": "X_xor_Y = 1",
+         "note": {
+          "en": "Gerbang pertama: X XOR Y. Hasilnya ditaruh di **signal** X_xor_Y. (XOR2 dari X=1, Y=0)",
+          "id": "Gerbang pertama: X XOR Y. Hasilnya ditaruh di **signal** X_xor_Y. (XOR2 dari X=1, Y=0)"
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "X",
+           "1"
+          ],
+          [
+           "CIN",
+           "1"
+          ],
+          [
+           "X_CIN",
+           "1"
+          ]
+         ],
+         "out": "X_CIN = 1",
+         "note": {
+          "en": "Tiga AND ini nyari pasangan input yang **dua-duanya 1**. (AND2 dari X=1, CIN=1)",
+          "id": "Tiga AND ini nyari pasangan input yang **dua-duanya 1**. (AND2 dari X=1, CIN=1)"
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "Y",
+           "0"
+          ],
+          [
+           "CIN",
+           "1"
+          ],
+          [
+           "Y_CIN",
+           "0"
+          ]
+         ],
+         "out": "Y_CIN = 0",
+         "note": {
+          "en": " (AND2 dari Y=0, CIN=1)",
+          "id": " (AND2 dari Y=0, CIN=1)"
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "X",
+           "1"
+          ],
+          [
+           "Y",
+           "0"
+          ],
+          [
+           "X_Y",
+           "0"
+          ]
+         ],
+         "out": "X_Y = 0",
+         "note": {
+          "en": " (AND2 dari X=1, Y=0)",
+          "id": " (AND2 dari X=1, Y=0)"
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "X_xor_Y",
+           "1"
+          ],
+          [
+           "CIN",
+           "1"
+          ],
+          [
+           "S",
+           "0"
+          ]
+         ],
+         "out": "S = 0",
+         "note": {
+          "en": "S = (X ⊕ Y) ⊕ CIN: **1 kalau jumlah input yang 1 ganjil**. (XOR2 dari X_xor_Y=1, CIN=1)",
+          "id": "S = (X ⊕ Y) ⊕ CIN: **1 kalau jumlah input yang 1 ganjil**. (XOR2 dari X_xor_Y=1, CIN=1)"
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "X_CIN",
+           "1"
+          ],
+          [
+           "Y_CIN",
+           "0"
+          ],
+          [
+           "X_Y",
+           "0"
+          ],
+          [
+           "COUT",
+           "1"
+          ]
+         ],
+         "out": "COUT = 1",
+         "note": {
+          "en": "COUT = 1 kalau **minimal dua** input 1 (salah satu AND nyala). (OR3 dari X_CIN=1, Y_CIN=0, X_Y=0)",
+          "id": "COUT = 1 kalau **minimal dua** input 1 (salah satu AND nyala). (OR3 dari X_CIN=1, Y_CIN=0, X_Y=0)"
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "S",
+           "0"
+          ],
+          [
+           "COUT",
+           "1"
+          ]
+         ],
+         "out": "S = 0, COUT = 1",
+         "note": {
+          "en": "Cek: 1 + 0 + 1 = 2 = **10₂** → carry 1, sum 0. Bener.",
+          "id": "Cek: 1 + 0 + 1 = 2 = **10₂** → carry 1, sum 0. Bener."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "X=1, Y=0, CIN=1",
+        "id": "X=1, Y=0, CIN=1"
+       }
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "Semua gerbang di VHDL kerja **barengan** (concurrent), urutan barisnya gak ngaruh. Di sini kita jalanin urut biar gampang diikutin, ngikutin arah sinyal."
+     }
+    ]
+   },
+   {
+    "title": "Coba semua input",
+    "blocks": [
+     {
+      "t": "circuit",
+      "inputs": [
+       "X",
+       "Y",
+       "CIN"
+      ],
+      "outputs": [
+       "S",
+       "COUT"
+      ],
+      "start": {
+       "X": 1,
+       "Y": 1,
+       "CIN": 0
+      },
+      "gates": [
+       {
+        "name": "U1",
+        "type": "XOR",
+        "ins": [
+         "X",
+         "Y"
+        ],
+        "out": "X_xor_Y"
+       },
+       {
+        "name": "U2",
+        "type": "AND",
+        "ins": [
+         "X",
+         "CIN"
+        ],
+        "out": "X_CIN"
+       },
+       {
+        "name": "U3",
+        "type": "AND",
+        "ins": [
+         "Y",
+         "CIN"
+        ],
+        "out": "Y_CIN"
+       },
+       {
+        "name": "U4",
+        "type": "AND",
+        "ins": [
+         "X",
+         "Y"
+        ],
+        "out": "X_Y"
+       },
+       {
+        "name": "U5",
+        "type": "XOR",
+        "ins": [
+         "X_xor_Y",
+         "CIN"
+        ],
+        "out": "S"
+       },
+       {
+        "name": "U6",
+        "type": "OR",
+        "ins": [
+         "X_CIN",
+         "Y_CIN",
+         "X_Y"
+        ],
+        "out": "COUT"
+       }
+      ],
+      "title": "full adder U1–U6",
+      "notes": {
+       "000": "0 + 0 + 0 = 0 → COUT S = **00**.",
+       "001": "0 + 0 + 1 = 1 → COUT S = **01**.",
+       "010": "0 + 1 + 0 = 1 → COUT S = **01**.",
+       "011": "0 + 1 + 1 = 2 → COUT S = **10**.",
+       "100": "1 + 0 + 0 = 1 → COUT S = **01**.",
+       "101": "1 + 0 + 1 = 2 → COUT S = **10**.",
+       "110": "1 + 1 + 0 = 2 → COUT S = **10**.",
+       "111": "1 + 1 + 1 = 3 → COUT S = **11**."
+      }
+     },
+     {
+      "t": "md",
+      "md": "Klik X, Y, CIN. Gerbang nyala satu-satu ngikutin aliran sinyal, terus S dan COUT keluar."
+     }
+    ]
+   },
+   {
+    "title": "Cek pakai truth table",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| X Y CIN | X_xor_Y | X_CIN | Y_CIN | X_Y | **S** | **COUT** |\n|---|---|---|---|---|---|---|\n| 0 0 0 | 0 | 0 | 0 | 0 | **0** | **0** |\n| 0 0 1 | 0 | 0 | 0 | 0 | **1** | **0** |\n| 0 1 0 | 1 | 0 | 0 | 0 | **1** | **0** |\n| 0 1 1 | 1 | 0 | 1 | 0 | **0** | **1** |\n| 1 0 0 | 1 | 0 | 0 | 0 | **1** | **0** |\n| 1 0 1 | 1 | 1 | 0 | 0 | **0** | **1** |\n| 1 1 0 | 0 | 0 | 0 | 1 | **0** | **1** |\n| 1 1 1 | 0 | 1 | 1 | 1 | **1** | **1** |"
+     },
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "S",
+        "text": "X ⊕ Y ⊕ CIN: 1 kalau jumlah 1-nya **ganjil**"
+       },
+       {
+        "title": "COUT",
+        "text": "X·CIN + Y·CIN + X·Y: 1 kalau **minimal dua** input 1 (fungsi mayoritas)"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Salah-salah yang sering",
+    "blocks": [
+     {
+      "t": "flow",
+      "items": [
+       "Lupa `signal X_xor_Y, X_CIN, Y_CIN, X_Y : STD_LOGIC;`",
+       "Nulis S atau COUT sebagai signal lagi",
+       "Output ditaruh di depan port map",
+       "Pakai OR2 buat U6, padahal inputnya **3** → harus **OR3** (dan component-nya 3 input)",
+       "U5 dikasih (X, Y, S), padahal inputnya **(X_xor_Y, CIN, S)**",
+       "Nulis `component` dua kali buat AND2 karena dipakai 3 gerbang. Cukup **sekali per jenis**"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Ringkasan",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Langkah 1",
+        "text": "gambar → tabel gerbang (jenis, input, output)"
+       },
+       {
+        "title": "Langkah 2",
+        "text": "`entity`: semua pin luar, in / out"
+       },
+       {
+        "title": "Langkah 3",
+        "text": "`signal`: semua kabel dalem; `component`: sekali per jenis gerbang"
+       },
+       {
+        "title": "Langkah 4",
+        "text": "satu `port map` per gerbang, **input dulu, output terakhir**"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Latihan",
+    "kind": "section",
+    "sub": "Soal kayak PR, rangkaiannya diganti.",
+    "blocks": []
+   },
+   {
+    "title": "Latihan 1 · signal",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Half adder: **U1: XOR2 (A, B) → SUM**, **U2: AND2 (A, B) → CARRY**. SUM dan CARRY itu output rangkaian. Berapa `signal` yang perlu dideklarasiin?",
+      "options": [
+       "0",
+       "1",
+       "2",
+       "4"
+      ],
+      "answer": 0,
+      "why": "Semua kabel itu input (A, B) atau output (SUM, CARRY) rangkaian, jadi udah ada di `entity`. **Gak ada kabel dalem**, jadi gak perlu signal sama sekali."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 2 · cari yang salah",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Mana baris yang **salah** buat gerbang \"U5 XOR2, input X_xor_Y dan CIN, output S\"?",
+      "options": [
+       "U5: XOR2 port map (X_xor_Y, CIN, S);",
+       "U5: XOR2 port map (I0 => X_xor_Y, I1 => CIN, O => S);",
+       "U5: XOR2 port map (S, X_xor_Y, CIN);",
+       "U5: XOR2 port map (O => S, I0 => X_xor_Y, I1 => CIN);"
+      ],
+      "answer": 2,
+      "why": "Positional harus **input dulu, output terakhir**: (S, X_xor_Y, CIN) bikin S jadi I0. Yang named (`=>`) boleh urutan apa aja."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 3 · component",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Rangkaian pakai **4 gerbang AND2** dan **2 gerbang OR2**. Berapa deklarasi `component` yang ditulis?",
+      "options": [
+       "2",
+       "4",
+       "6",
+       "1"
+      ],
+      "answer": 0,
+      "why": "`component` itu per **jenis** gerbang: AND2 sekali, OR2 sekali = **2**. Jumlah gerbangnya keliatan dari jumlah baris port map (6)."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 4 · baca port map",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "`U7: OR3 port map (P, Q, R, Z);` artinya…",
+      "options": [
+       "Z = P + Q + R",
+       "P = Q + R + Z",
+       "Z = P · Q · R",
+       "R = P + Q, Z keluaran kedua"
+      ],
+      "answer": 0,
+      "why": "OR3 punya pin (I0, I1, I2, O). Tiga pertama input, yang terakhir output: **Z = P + Q + R**."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 5 · hitung",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Full adder dikasih **X=1, Y=1, CIN=1**. S dan COUT berapa?",
+      "options": [
+       "S=1, COUT=1",
+       "S=0, COUT=1",
+       "S=1, COUT=0",
+       "S=0, COUT=0"
+      ],
+      "answer": 0,
+      "why": "1 + 1 + 1 = 3 = **11₂** → S = 1, COUT = 1. Dari gerbang: X_xor_Y = 0, S = 0 ⊕ 1 = 1; semua AND nyala, COUT = 1."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "chapter": 5,
+  "unit": "PR",
+  "title": "PLD dan decoder",
+  "sub": "PR 23 Okt: sederhanain lalu pasang di PLD, terus bikin fungsi pakai decoder 4-ke-16 + NAND",
+  "slides": [
+   {
+    "title": "PLD dan decoder",
+    "kind": "section",
+    "sub": "PR 23 Okt. Dua cara masang fungsi pakai chip: **PLD** (AND–OR yang bisa diprogram) dan **decoder** (yang ngeluarin semua minterm).",
+    "blocks": []
+   },
+   {
+    "title": "Soal PR-nya",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**1.** Sederhanain lalu pasang di **PLD**, gambar pakai notasi ringkas (compact):\nF1 = A'BCD + AC'D' + B'CD  ·  F2 = A'B + AB' + C'D + CD'  ·  F3 = (A+B+CD)(A'+B+C'+D) + A'B'C'\n\n**2.** Pasang pakai **decoder 4-ke-16** dan gerbang **NAND**:\n(1) F(A,B,C,D) = Σ(0, 4, 5, 8, 12, 13, 14)  (2) F(A,B,C,D) = A'BCD + AC'D' + B'CD"
+     },
+     {
+      "t": "tutor",
+      "md": "Soal 1 itu PR 2 + PR 3 (sederhanain) ditambah cara gambar PLD. Soal 2 itu canonical sum (PR 2) ditambah DeMorgan. Jadi bahannya udah lu punya semua."
+     }
+    ]
+   },
+   {
+    "title": "Target PR ini",
+    "blocks": [
+     {
+      "t": "goals",
+      "items": [
+       "Sederhanain fungsi (aljabar atau K-map) sebelum dipasang di PLD",
+       "Gambar **PLA** pakai notasi ringkas: × di AND array dan OR array",
+       "Ngerti **decoder** active-low dan kenapa **NAND** = OR dari minterm",
+       "Pasang fungsi apa pun pakai decoder: **ubah ke minterm dulu**"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Soal 1: sederhanain",
+    "kind": "section",
+    "sub": "Makin sedikit product term, makin kecil PLD yang kepake.",
+    "blocks": []
+   },
+   {
+    "title": "F1",
+    "blocks": [
+     {
+      "t": "kmap",
+      "vars": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "on": [
+       3,
+       7,
+       8,
+       11,
+       12
+      ],
+      "dc": [],
+      "groups": [
+       {
+        "cells": [
+         3,
+         7
+        ],
+        "term": "A'CD",
+        "note": "m7 cuma bisa digabung sama m3 (m15 = 0) → **A'CD**. Jadi A'BCD dari soal **nyusut** jadi A'CD."
+       },
+       {
+        "cells": [
+         3,
+         11
+        ],
+        "term": "B'CD",
+        "note": "m11 cuma bisa digabung sama m3 → **B'CD**."
+       },
+       {
+        "cells": [
+         8,
+         12
+        ],
+        "term": "AC'D'",
+        "note": "m8 dan m12 → **AC'D'**. Gak ada grup yang lebih gede."
+       }
+      ],
+      "title": "F1 = Σ(3, 7, 8, 11, 12)"
+     },
+     {
+      "t": "tutor",
+      "md": "Hasil: **F1 = A'CD + B'CD + AC'D'**. Cuma satu suku yang berubah (A'BCD → A'CD), tapi itu ngirit satu × di PLD."
+     }
+    ]
+   },
+   {
+    "title": "F2",
+    "blocks": [
+     {
+      "t": "kmap",
+      "vars": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "on": [
+       1,
+       2,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       13,
+       14
+      ],
+      "dc": [],
+      "groups": [
+       {
+        "cells": [
+         4,
+         5,
+         6,
+         7
+        ],
+        "term": "A'B",
+        "note": "Empat grup isi 4 sel. A'B: baris AB = 01."
+       },
+       {
+        "cells": [
+         8,
+         9,
+         10,
+         11
+        ],
+        "term": "AB'",
+        "note": "AB': baris AB = 10."
+       },
+       {
+        "cells": [
+         1,
+         5,
+         9,
+         13
+        ],
+        "term": "C'D",
+        "note": "C'D: kolom CD = 01."
+       },
+       {
+        "cells": [
+         2,
+         6,
+         10,
+         14
+        ],
+        "term": "CD'",
+        "note": "CD': kolom CD = 10. Tiap grup punya sel yang gak ditutup grup lain → **semuanya wajib**."
+       }
+      ],
+      "title": "F2"
+     },
+     {
+      "t": "tutor",
+      "md": "F2 = (A ⊕ B) + (C ⊕ D). Ternyata dari soalnya **udah minimal**, gak bisa disederhanain lagi. Itu juga jawaban yang sah."
+     }
+    ]
+   },
+   {
+    "title": "F3 pakai aljabar",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "  (A+B+CD)(A'+B+C'+D) + A'B'C'\n= B + AC' + AD + CD + A'B'C'\n= B + C'(A + A'B') + AD + CD\n= B + C'(A + B') + AD + CD\n= B + AC' + B'C' + AD + CD\n= B + C' + AD + CD\n= B + C' + D",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [],
+         "out": "(A+B+CD)(A'+B+C'+D) + A'B'C'",
+         "note": {
+          "en": "Kaliin dua kurung pertama. AA' = 0 dan CC' = 0 langsung hilang.",
+          "id": "Kaliin dua kurung pertama. AA' = 0 dan CC' = 0 langsung hilang."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "pakai",
+           "distributif + covering"
+          ]
+         ],
+         "out": "B + AC' + AD + CD + A'B'C'",
+         "note": {
+          "en": "Semua suku yang ada B ditelen **B**; A'CD dan BCD ditelen **CD**.",
+          "id": "Semua suku yang ada B ditelen **B**; A'CD dan BCD ditelen **CD**."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "pakai",
+           "faktorin C'"
+          ]
+         ],
+         "out": "B + C'(A + A'B') + AD + CD",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "pakai",
+           "X + X'Y = X + Y"
+          ]
+         ],
+         "out": "B + C'(A + B') + AD + CD",
+         "note": {
+          "en": "A + A'B' = A + B'.",
+          "id": "A + A'B' = A + B'."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "pakai",
+           "distributif"
+          ]
+         ],
+         "out": "B + AC' + B'C' + AD + CD",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "pakai",
+           "X + X'Y = X + Y"
+          ]
+         ],
+         "out": "B + C' + AD + CD",
+         "note": {
+          "en": "B + B'C' = B + C', terus AC' ditelen C'.",
+          "id": "B + B'C' = B + C', terus AC' ditelen C'."
+         }
+        },
+        {
+         "line": 7,
+         "vars": [
+          [
+           "pakai",
+           "X + X'Y = X + Y"
+          ]
+         ],
+         "out": "B + C' + D",
+         "note": {
+          "en": "C' + CD = C' + D, terus AD ditelen D. ∎",
+          "id": "C' + CD = C' + D, terus AD ditelen D. ∎"
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "F3",
+        "id": "F3"
+       }
+      }
+     },
+     {
+      "t": "kmap",
+      "vars": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "on": [
+       0,
+       1,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "dc": [],
+      "groups": [
+       {
+        "cells": [
+         4,
+         5,
+         6,
+         7,
+         12,
+         13,
+         14,
+         15
+        ],
+        "term": "B",
+        "note": "Cek pakai K-map: F3 = 0 **cuma di m2 dan m10**. Grup 8 sel: **B**."
+       },
+       {
+        "cells": [
+         0,
+         1,
+         4,
+         5,
+         8,
+         9,
+         12,
+         13
+        ],
+        "term": "C'",
+        "note": "Grup 8 sel: **C'**."
+       },
+       {
+        "cells": [
+         1,
+         3,
+         5,
+         7,
+         9,
+         11,
+         13,
+         15
+        ],
+        "term": "D",
+        "note": "Grup 8 sel: **D**. Hasilnya sama: **B + C' + D**."
+       }
+      ],
+      "title": "F3 = semua kecuali m2, m10"
+     },
+     {
+      "t": "tutor",
+      "md": "Kalau aljabarnya kepanjangan, cari dulu **di mana F = 0**. Cuma 2 sel, jadi K-map-nya kebaca cepet."
+     }
+    ]
+   },
+   {
+    "title": "Soal 1: pasang di PLD",
+    "kind": "section",
+    "sub": "PLA = AND array (bikin product term) + OR array (gabungin jadi output). Dua-duanya bisa diprogram.",
+    "blocks": []
+   },
+   {
+    "title": "Notasi ringkas (compact)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Daripada gambar gerbang AND satu-satu, PLD digambar sebagai **kisi-kisi**:\n\n- **Baris atas** = garis input: A, A', B, B', C, C', D, D' (tiap input ada versi biasa dan komplemen)\n- **Kolom** = satu product term (satu gerbang AND)\n- **×** di persilangan = garis itu **nyambung** ke gerbang AND-nya\n- **Baris bawah** = output (gerbang OR); × artinya product term itu masuk ke output itu"
+     },
+     {
+      "t": "tutor",
+      "md": "Jadi gambarnya cuma tabel ×. Satu kolom = satu suku. Jumlah × di kolom = jumlah literal suku itu."
+     }
+    ]
+   },
+   {
+    "title": "PLA buat F1, F2, F3",
+    "blocks": [
+     {
+      "t": "pla",
+      "inputs": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "outputs": [
+       "F1",
+       "F2",
+       "F3"
+      ],
+      "title": "10 product term",
+      "terms": [
+       {
+        "name": "P1",
+        "text": "A'CD",
+        "lits": {
+         "A": 0,
+         "C": 1,
+         "D": 1
+        },
+        "outs": [
+         "F1"
+        ],
+        "note": "P1 = A'CD: × di **A'**, **C**, **D**. Masuk ke OR-nya **F1**."
+       },
+       {
+        "name": "P2",
+        "text": "B'CD",
+        "lits": {
+         "B": 0,
+         "C": 1,
+         "D": 1
+        },
+        "outs": [
+         "F1"
+        ],
+        "note": "P2 = B'CD → F1."
+       },
+       {
+        "name": "P3",
+        "text": "AC'D'",
+        "lits": {
+         "A": 1,
+         "C": 0,
+         "D": 0
+        },
+        "outs": [
+         "F1"
+        ],
+        "note": "P3 = AC'D' → F1."
+       },
+       {
+        "name": "P4",
+        "text": "A'B",
+        "lits": {
+         "A": 0,
+         "B": 1
+        },
+        "outs": [
+         "F2"
+        ],
+        "note": "Sekarang F2. P4 = A'B: cuma 2 literal, jadi cuma 2 × di AND array."
+       },
+       {
+        "name": "P5",
+        "text": "AB'",
+        "lits": {
+         "A": 1,
+         "B": 0
+        },
+        "outs": [
+         "F2"
+        ],
+        "note": "P5 = AB' → F2."
+       },
+       {
+        "name": "P6",
+        "text": "C'D",
+        "lits": {
+         "C": 0,
+         "D": 1
+        },
+        "outs": [
+         "F2"
+        ],
+        "note": "P6 = C'D → F2."
+       },
+       {
+        "name": "P7",
+        "text": "CD'",
+        "lits": {
+         "C": 1,
+         "D": 0
+        },
+        "outs": [
+         "F2"
+        ],
+        "note": "P7 = CD' → F2."
+       },
+       {
+        "name": "P8",
+        "text": "B",
+        "lits": {
+         "B": 1
+        },
+        "outs": [
+         "F3"
+        ],
+        "note": "F3 = B + C' + D: tiap suku **satu literal**, jadi tiap kolom cuma **satu ×** di input."
+       },
+       {
+        "name": "P9",
+        "text": "C'",
+        "lits": {
+         "C": 0
+        },
+        "outs": [
+         "F3"
+        ],
+        "note": "P9 = C' → F3."
+       },
+       {
+        "name": "P10",
+        "text": "D",
+        "lits": {
+         "D": 1
+        },
+        "outs": [
+         "F3"
+        ],
+        "note": "P10 = D → F3."
+       }
+      ]
+     },
+     {
+      "t": "md",
+      "md": "Hasilnya butuh PLA minimal **4 input, 3 output, 10 product term**. Gak ada suku yang dipakai bareng, jadi PAL (OR array tetap) juga bisa."
+     },
+     {
+      "t": "trap",
+      "md": "× di AND array harus di garis yang **pas**: A'CD → × di A' (bukan A), C, D. Literal yang gak ada di suku (B di sini) **gak dikasih ×**."
+     }
+    ]
+   },
+   {
+    "title": "Soal 2: decoder + NAND",
+    "kind": "section",
+    "sub": "Decoder 4-ke-16 = mesin pembuat **semua 16 minterm**.",
+    "blocks": []
+   },
+   {
+    "title": "Decoder 74x154",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Input",
+        "text": "A B C D (A = bit paling gede, bobot 8)"
+       },
+       {
+        "title": "Output",
+        "text": "Y0_L … Y15_L. **Active-low**: Yi_L = 0 cuma kalau inputnya = i"
+       },
+       {
+        "title": "Artinya",
+        "text": "Yi_L = **mi'** (minterm i yang di-NOT)"
+       },
+       {
+        "title": "Enable",
+        "text": "G1_L dan G2_L disambung ke **0** biar decoder-nya aktif"
+       }
+      ]
+     },
+     {
+      "t": "md",
+      "md": "Kenapa NAND? Karena DeMorgan: **(ma' · mb' · mc')' = ma + mb + mc**.\nNAND dari output decoder = **OR dari minterm-minterm**-nya. Itu persis canonical sum."
+     },
+     {
+      "t": "tutor",
+      "md": "Resepnya: tulis F sebagai Σ minterm → sambung output Y yang nomornya ada di Σ → semua masuk ke **satu NAND** → keluar F."
+     }
+    ]
+   },
+   {
+    "title": "Soal 2(1)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "F(A,B,C,D) = Σ(0, 4, 5, 8, 12, 13, 14) udah dalam bentuk minterm. Jadi langsung: **F = NAND(Y0_L, Y4_L, Y5_L, Y8_L, Y12_L, Y13_L, Y14_L)**, NAND 7 input."
+     },
+     {
+      "t": "circuit",
+      "inputs": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "outputs": [
+       "F"
+      ],
+      "start": {
+       "A": 1,
+       "B": 1,
+       "C": 1,
+       "D": 0
+      },
+      "gates": [
+       {
+        "name": "NA",
+        "type": "NOT",
+        "ins": [
+         "A"
+        ],
+        "out": "A'"
+       },
+       {
+        "name": "NB",
+        "type": "NOT",
+        "ins": [
+         "B"
+        ],
+        "out": "B'"
+       },
+       {
+        "name": "NC",
+        "type": "NOT",
+        "ins": [
+         "C"
+        ],
+        "out": "C'"
+       },
+       {
+        "name": "ND",
+        "type": "NOT",
+        "ins": [
+         "D"
+        ],
+        "out": "D'"
+       },
+       {
+        "name": "Y0",
+        "type": "NAND",
+        "ins": [
+         "A'",
+         "B'",
+         "C'",
+         "D'"
+        ],
+        "out": "Y0_L"
+       },
+       {
+        "name": "Y4",
+        "type": "NAND",
+        "ins": [
+         "A'",
+         "B",
+         "C'",
+         "D'"
+        ],
+        "out": "Y4_L"
+       },
+       {
+        "name": "Y5",
+        "type": "NAND",
+        "ins": [
+         "A'",
+         "B",
+         "C'",
+         "D"
+        ],
+        "out": "Y5_L"
+       },
+       {
+        "name": "Y8",
+        "type": "NAND",
+        "ins": [
+         "A",
+         "B'",
+         "C'",
+         "D'"
+        ],
+        "out": "Y8_L"
+       },
+       {
+        "name": "Y12",
+        "type": "NAND",
+        "ins": [
+         "A",
+         "B",
+         "C'",
+         "D'"
+        ],
+        "out": "Y12_L"
+       },
+       {
+        "name": "Y13",
+        "type": "NAND",
+        "ins": [
+         "A",
+         "B",
+         "C'",
+         "D"
+        ],
+        "out": "Y13_L"
+       },
+       {
+        "name": "Y14",
+        "type": "NAND",
+        "ins": [
+         "A",
+         "B",
+         "C",
+         "D'"
+        ],
+        "out": "Y14_L"
+       },
+       {
+        "name": "NAND",
+        "type": "NAND",
+        "ins": [
+         "Y0_L",
+         "Y4_L",
+         "Y5_L",
+         "Y8_L",
+         "Y12_L",
+         "Y13_L",
+         "Y14_L"
+        ],
+        "out": "F"
+       }
+      ],
+      "title": "decoder + NAND7",
+      "notes": {
+       "0000": "Input = 0 → **Y0_L = 0** dan nyambung ke NAND → F = 1.",
+       "0001": "Input = 1 → Y1_L = 0, tapi Y1 **gak disambung**. Semua input NAND = 1 → F = 0.",
+       "0010": "Input = 2 → Y2_L = 0, tapi Y2 **gak disambung**. Semua input NAND = 1 → F = 0.",
+       "0011": "Input = 3 → Y3_L = 0, tapi Y3 **gak disambung**. Semua input NAND = 1 → F = 0.",
+       "0100": "Input = 4 → **Y4_L = 0** dan nyambung ke NAND → F = 1.",
+       "0101": "Input = 5 → **Y5_L = 0** dan nyambung ke NAND → F = 1.",
+       "0110": "Input = 6 → Y6_L = 0, tapi Y6 **gak disambung**. Semua input NAND = 1 → F = 0.",
+       "0111": "Input = 7 → Y7_L = 0, tapi Y7 **gak disambung**. Semua input NAND = 1 → F = 0.",
+       "1000": "Input = 8 → **Y8_L = 0** dan nyambung ke NAND → F = 1.",
+       "1001": "Input = 9 → Y9_L = 0, tapi Y9 **gak disambung**. Semua input NAND = 1 → F = 0.",
+       "1010": "Input = 10 → Y10_L = 0, tapi Y10 **gak disambung**. Semua input NAND = 1 → F = 0.",
+       "1011": "Input = 11 → Y11_L = 0, tapi Y11 **gak disambung**. Semua input NAND = 1 → F = 0.",
+       "1100": "Input = 12 → **Y12_L = 0** dan nyambung ke NAND → F = 1.",
+       "1101": "Input = 13 → **Y13_L = 0** dan nyambung ke NAND → F = 1.",
+       "1110": "Input = 14 → **Y14_L = 0** dan nyambung ke NAND → F = 1.",
+       "1111": "Input = 15 → Y15_L = 0, tapi Y15 **gak disambung**. Semua input NAND = 1 → F = 0."
+      }
+     },
+     {
+      "t": "md",
+      "md": "Baris NOT dan Y di atas itu isi decoder-nya (biar keliatan cara kerjanya). Di jawaban ujian cukup gambar kotak 74x154, sambung Y0, Y4, Y5, Y8, Y12, Y13, Y14 ke NAND."
+     }
+    ]
+   },
+   {
+    "title": "Soal 2(2): ubah ke minterm dulu",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "A'BCD = 0111 → m7\nAC'D' = 1-00 → m8, m12\nB'CD = -011 → m3, m11",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "suku",
+           "A'BCD"
+          ],
+          [
+           "minterm",
+           "7"
+          ]
+         ],
+         "out": "Σm(7)",
+         "note": {
+          "en": "Tulis pola ABCD: **1** = biasa, **0** = pakai ', **-** = gak ada (bisa 0 atau 1). Semua variabel ada → 1 minterm.",
+          "id": "Tulis pola ABCD: **1** = biasa, **0** = pakai ', **-** = gak ada (bisa 0 atau 1). Semua variabel ada → 1 minterm."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "suku",
+           "AC'D'"
+          ],
+          [
+           "minterm",
+           "8, 12"
+          ]
+         ],
+         "out": "Σm(7, 8, 12)",
+         "note": {
+          "en": " B gak ada → 2 minterm.",
+          "id": " B gak ada → 2 minterm."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "suku",
+           "B'CD"
+          ],
+          [
+           "minterm",
+           "3, 11"
+          ]
+         ],
+         "out": "Σm(3, 7, 8, 11, 12)",
+         "note": {
+          "en": " A gak ada → 2 minterm.",
+          "id": " A gak ada → 2 minterm."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "A'BCD + AC'D' + B'CD → minterm",
+        "id": "A'BCD + AC'D' + B'CD → minterm"
+       }
+      }
+     },
+     {
+      "t": "md",
+      "md": "Jadi **F = Σ(3, 7, 8, 11, 12)** → **F = NAND(Y3_L, Y7_L, Y8_L, Y11_L, Y12_L)**, NAND 5 input."
+     },
+     {
+      "t": "trap",
+      "md": "Jangan disederhanain dulu terus nyoba masang suku kayak A'CD ke decoder. Decoder **cuma** ngasih minterm, jadi selalu **pecah ke minterm**."
+     }
+    ]
+   },
+   {
+    "title": "Soal 2(2): cek",
+    "blocks": [
+     {
+      "t": "circuit",
+      "inputs": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "outputs": [
+       "F"
+      ],
+      "start": {
+       "A": 0,
+       "B": 0,
+       "C": 1,
+       "D": 1
+      },
+      "gates": [
+       {
+        "name": "NA",
+        "type": "NOT",
+        "ins": [
+         "A"
+        ],
+        "out": "A'"
+       },
+       {
+        "name": "NB",
+        "type": "NOT",
+        "ins": [
+         "B"
+        ],
+        "out": "B'"
+       },
+       {
+        "name": "NC",
+        "type": "NOT",
+        "ins": [
+         "C"
+        ],
+        "out": "C'"
+       },
+       {
+        "name": "ND",
+        "type": "NOT",
+        "ins": [
+         "D"
+        ],
+        "out": "D'"
+       },
+       {
+        "name": "Y3",
+        "type": "NAND",
+        "ins": [
+         "A'",
+         "B'",
+         "C",
+         "D"
+        ],
+        "out": "Y3_L"
+       },
+       {
+        "name": "Y7",
+        "type": "NAND",
+        "ins": [
+         "A'",
+         "B",
+         "C",
+         "D"
+        ],
+        "out": "Y7_L"
+       },
+       {
+        "name": "Y8",
+        "type": "NAND",
+        "ins": [
+         "A",
+         "B'",
+         "C'",
+         "D'"
+        ],
+        "out": "Y8_L"
+       },
+       {
+        "name": "Y11",
+        "type": "NAND",
+        "ins": [
+         "A",
+         "B'",
+         "C",
+         "D"
+        ],
+        "out": "Y11_L"
+       },
+       {
+        "name": "Y12",
+        "type": "NAND",
+        "ins": [
+         "A",
+         "B",
+         "C'",
+         "D'"
+        ],
+        "out": "Y12_L"
+       },
+       {
+        "name": "NAND",
+        "type": "NAND",
+        "ins": [
+         "Y3_L",
+         "Y7_L",
+         "Y8_L",
+         "Y11_L",
+         "Y12_L"
+        ],
+        "out": "F"
+       }
+      ],
+      "title": "decoder + NAND5",
+      "notes": {
+       "0000": "m0 gak ada di Σ → F = 0.",
+       "0001": "m1 gak ada di Σ → F = 0.",
+       "0010": "m2 gak ada di Σ → F = 0.",
+       "0011": "m3 ada di Σ → F = 1.",
+       "0100": "m4 gak ada di Σ → F = 0.",
+       "0101": "m5 gak ada di Σ → F = 0.",
+       "0110": "m6 gak ada di Σ → F = 0.",
+       "0111": "m7 ada di Σ → F = 1.",
+       "1000": "m8 ada di Σ → F = 1.",
+       "1001": "m9 gak ada di Σ → F = 0.",
+       "1010": "m10 gak ada di Σ → F = 0.",
+       "1011": "m11 ada di Σ → F = 1.",
+       "1100": "m12 ada di Σ → F = 1.",
+       "1101": "m13 gak ada di Σ → F = 0.",
+       "1110": "m14 gak ada di Σ → F = 0.",
+       "1111": "m15 gak ada di Σ → F = 0."
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "Fungsinya sama kayak F1 di soal 1. Bagus buat ngecek: dua cara masang, hasilnya harus sama."
+     }
+    ]
+   },
+   {
+    "title": "Ringkasan",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "PLD",
+        "text": "sederhanain dulu → tiap suku = 1 kolom → × di literalnya dan di output-nya"
+       },
+       {
+        "title": "Decoder",
+        "text": "output active-low Yi_L = mi'"
+       },
+       {
+        "title": "NAND",
+        "text": "NAND dari Yi_L = OR dari mi (DeMorgan)"
+       },
+       {
+        "title": "Resep decoder",
+        "text": "F → Σ minterm → sambung Y-nya ke satu NAND"
+       }
+      ]
+     },
+     {
+      "t": "md",
+      "md": "| Soal PR | Jawaban |\n|---|---|\n| F1 | A'CD + B'CD + AC'D' |\n| F2 | A'B + AB' + C'D + CD' (udah minimal) |\n| F3 | B + C' + D |\n| 2(1) | F = NAND(Y0, Y4, Y5, Y8, Y12, Y13, Y14) |\n| 2(2) | Σ(3, 7, 8, 11, 12) → F = NAND(Y3, Y7, Y8, Y11, Y12) |"
+     }
+    ]
+   },
+   {
+    "title": "Latihan",
+    "kind": "section",
+    "sub": "Soal kayak PR, fungsinya diganti.",
+    "blocks": []
+   },
+   {
+    "title": "Latihan 1 · decoder",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Pakai decoder 3-ke-8 (active-low) + NAND, **F(A,B,C) = AB + C'** butuh output mana aja?",
+      "options": [
+       "Y0, Y2, Y4, Y6, Y7",
+       "Y6, Y7, Y0",
+       "Y1, Y3, Y5",
+       "Y0, Y2, Y4, Y6"
+      ],
+      "answer": 0,
+      "why": "Pecah ke minterm: AB = 110, 111 → m6, m7. C' = --0 → m0, m2, m4, m6. Gabung: **m0, m2, m4, m6, m7**. Yang Y6, Y7, Y0 itu kalau C' dikira 1 minterm doang."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 2 · NAND",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Kenapa output decoder digabung pakai **NAND**, bukan OR?",
+      "options": [
+       "Karena outputnya active-low: NAND(m1', m2') = m1 + m2",
+       "Karena NAND lebih murah dari OR, hasilnya sama aja",
+       "Karena decoder ngeluarin maxterm",
+       "Biar outputnya active-low juga"
+      ],
+      "answer": 0,
+      "why": "Yi_L = mi'. DeMorgan: (m1'·m2')' = m1 + m2. Jadi NAND dari output active-low = **OR** dari minterm-nya. Pakai OR biasa malah dapet m1' + m2', salah."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 3 · PLA",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Di PLA, kolom buat suku **AB'D** punya × di garis mana?",
+      "options": [
+       "A, B', D",
+       "A, B, D",
+       "A', B, D'",
+       "A, B', C, D"
+      ],
+      "answer": 0,
+      "why": "Tiap literal = satu ×: A (biasa), B' (komplemen), D (biasa). C gak ada di suku → **gak ada ×** di C maupun C'."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 4 · sederhanain",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**F = AB'C + AB'C' + A'B'C** paling sederhana jadi…",
+      "options": [
+       "AB' + B'C",
+       "AB'",
+       "B'",
+       "B'C + A'B'"
+      ],
+      "answer": 0,
+      "why": "AB'C + AB'C' = AB' (combining). AB'C + A'B'C = B'C. Jadi **AB' + B'C** (AB'C boleh dipakai dua kali)."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 5 · ubah ke minterm",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**F(A,B,C,D) = AB'C + BCD'** kalau dipecah ke minterm…",
+      "options": [
+       "Σ(10, 11, 6, 14)",
+       "Σ(10, 6)",
+       "Σ(5, 6, 14)",
+       "Σ(10, 11, 14, 15)"
+      ],
+      "answer": 0,
+      "why": "AB'C = 101- → m10, m11. BCD' = -110 → m6, m14. Jadi **Σ(6, 10, 11, 14)**."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "chapter": 6,
+  "unit": "PR",
+  "title": "Multiplexer",
+  "sub": "PR 30 Okt: pasang fungsi 4 variabel pakai MUX 8-ke-1",
+  "slides": [
+   {
+    "title": "Multiplexer",
+    "kind": "section",
+    "sub": "PR 30 Okt. MUX = **saklar pilih**: select-nya nentuin input data mana yang diterusin ke output.",
+    "blocks": []
+   },
+   {
+    "title": "Soal PR-nya",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Pasang fungsi ini pakai **MUX 8-ke-1**:\n\n**F(A,B,C,D) = Σ(0, 4, 5, 8, 12, 13, 14)**"
+     },
+     {
+      "t": "tutor",
+      "md": "Masalahnya: F punya **4** variabel, MUX 8-ke-1 cuma punya **3** select. Jadi 3 variabel masuk select, variabel ke-4 masuk ke **input data**. Itu triknya."
+     }
+    ]
+   },
+   {
+    "title": "Target PR ini",
+    "blocks": [
+     {
+      "t": "goals",
+      "items": [
+       "Ngerti cara kerja MUX: **Y = Di** dengan i = nilai select",
+       "Bikin **tabel pasangan** buat nentuin D0–D7 (isinya 0, 1, x, atau x')",
+       "Pasang fungsi 4 variabel di MUX 3 select",
+       "Ngerti kenapa pilihan select **ngaruh** ke rangkaiannya"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Cara kerja MUX",
+    "kind": "section",
+    "sub": "Select = alamat. Input data di alamat itu yang keluar.",
+    "blocks": []
+   },
+   {
+    "title": "MUX 8-ke-1 (74x151)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Select S2 S1 S0 | Output Y |\n|---|---|\n| 000 | D0 |\n| 001 | D1 |\n| … | … |\n| 111 | D7 |\n\nRumusnya: **Y = S2'S1'S0'·D0 + S2'S1'S0·D1 + … + S2S1S0·D7**. Tiap Di dikali minterm select-nya."
+     },
+     {
+      "t": "tutor",
+      "md": "Kalau fungsinya cuma 3 variabel, gampang: semua masuk select, terus **Di = F di baris i** (0 atau 1). Yang 4 variabel butuh satu langkah lagi."
+     }
+    ]
+   },
+   {
+    "title": "Cara guru: select = BCD",
+    "kind": "section",
+    "sub": "Solusi guru di PDF pakai B, C, D sebagai select dan A sebagai data.",
+    "blocks": []
+   },
+   {
+    "title": "Tabel pasangan (select BCD)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "BCD=000: m0, m8 → F = 1, 1 → D0 = 1\nBCD=001: m1, m9 → F = 0, 0 → D1 = 0\nBCD=010: m2, m10 → F = 0, 0 → D2 = 0\nBCD=011: m3, m11 → F = 0, 0 → D3 = 0\nBCD=100: m4, m12 → F = 1, 1 → D4 = 1\nBCD=101: m5, m13 → F = 1, 1 → D5 = 1\nBCD=110: m6, m14 → F = 0, 1 → D6 = A\nBCD=111: m7, m15 → F = 0, 0 → D7 = 0",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "BCD",
+           "000"
+          ],
+          [
+           "m (A=0, A=1)",
+           "m0, m8"
+          ],
+          [
+           "F",
+           "1, 1"
+          ]
+         ],
+         "out": "D0=1",
+         "note": {
+          "en": "Tiap nilai select punya **dua baris** truth table: A = 0 dan A = 1. F = 1, 1: dua-duanya 1 → **1**.",
+          "id": "Tiap nilai select punya **dua baris** truth table: A = 0 dan A = 1. F = 1, 1: dua-duanya 1 → **1**."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "BCD",
+           "001"
+          ],
+          [
+           "m (A=0, A=1)",
+           "m1, m9"
+          ],
+          [
+           "F",
+           "0, 0"
+          ]
+         ],
+         "out": "D0=1, D1=0",
+         "note": {
+          "en": "F = 0, 0: dua-duanya 0 → **0**.",
+          "id": "F = 0, 0: dua-duanya 0 → **0**."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "BCD",
+           "010"
+          ],
+          [
+           "m (A=0, A=1)",
+           "m2, m10"
+          ],
+          [
+           "F",
+           "0, 0"
+          ]
+         ],
+         "out": "D0=1, D1=0, D2=0",
+         "note": {
+          "en": "F = 0, 0: dua-duanya 0 → **0**.",
+          "id": "F = 0, 0: dua-duanya 0 → **0**."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "BCD",
+           "011"
+          ],
+          [
+           "m (A=0, A=1)",
+           "m3, m11"
+          ],
+          [
+           "F",
+           "0, 0"
+          ]
+         ],
+         "out": "D0=1, D1=0, D2=0, D3=0",
+         "note": {
+          "en": "F = 0, 0: dua-duanya 0 → **0**.",
+          "id": "F = 0, 0: dua-duanya 0 → **0**."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "BCD",
+           "100"
+          ],
+          [
+           "m (A=0, A=1)",
+           "m4, m12"
+          ],
+          [
+           "F",
+           "1, 1"
+          ]
+         ],
+         "out": "D0=1, D1=0, D2=0, D3=0, D4=1",
+         "note": {
+          "en": "F = 1, 1: dua-duanya 1 → **1**.",
+          "id": "F = 1, 1: dua-duanya 1 → **1**."
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "BCD",
+           "101"
+          ],
+          [
+           "m (A=0, A=1)",
+           "m5, m13"
+          ],
+          [
+           "F",
+           "1, 1"
+          ]
+         ],
+         "out": "D0=1, D1=0, D2=0, D3=0, D4=1, D5=1",
+         "note": {
+          "en": "F = 1, 1: dua-duanya 1 → **1**.",
+          "id": "F = 1, 1: dua-duanya 1 → **1**."
+         }
+        },
+        {
+         "line": 7,
+         "vars": [
+          [
+           "BCD",
+           "110"
+          ],
+          [
+           "m (A=0, A=1)",
+           "m6, m14"
+          ],
+          [
+           "F",
+           "0, 1"
+          ]
+         ],
+         "out": "D0=1, D1=0, D2=0, D3=0, D4=1, D5=1, D6=A",
+         "note": {
+          "en": "F = 0, 1: ngikutin A → **A**.",
+          "id": "F = 0, 1: ngikutin A → **A**."
+         }
+        },
+        {
+         "line": 8,
+         "vars": [
+          [
+           "BCD",
+           "111"
+          ],
+          [
+           "m (A=0, A=1)",
+           "m7, m15"
+          ],
+          [
+           "F",
+           "0, 0"
+          ]
+         ],
+         "out": "D0=1, D1=0, D2=0, D3=0, D4=1, D5=1, D6=A, D7=0",
+         "note": {
+          "en": "F = 0, 0: dua-duanya 0 → **0**.",
+          "id": "F = 0, 0: dua-duanya 0 → **0**."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "select = BCD, data = A",
+        "id": "select = BCD, data = A"
+       }
+      }
+     },
+     {
+      "t": "md",
+      "md": "Aturannya: **(0, 0) → 0**, **(1, 1) → 1**, **(0, 1) → A**, **(1, 0) → A'**."
+     },
+     {
+      "t": "trap",
+      "md": "Kalau A yang jadi data, pasangannya itu **mi dan mi+8** (A = bit paling gede, bobot 8). Bukan dua minterm sebelahan."
+     }
+    ]
+   },
+   {
+    "title": "Hasil cara guru",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**D0 = D4 = D5 = 1, D6 = A, D1 = D2 = D3 = D7 = 0**. Select S2 S1 S0 = B C D."
+     },
+     {
+      "t": "mux",
+      "vars": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "sel": [
+       "B",
+       "C",
+       "D"
+      ],
+      "data": [
+       "1",
+       "0",
+       "0",
+       "0",
+       "1",
+       "1",
+       "A",
+       "0"
+      ],
+      "on": [
+       0,
+       4,
+       5,
+       8,
+       12,
+       13,
+       14
+      ],
+      "title": "select BCD"
+     },
+     {
+      "t": "tutor",
+      "md": "Klik A, B, C, D. Baris D yang kepilih nyala, dan tanda ✓ nunjukin Y sama dengan F. Coba semua 16 kombinasi kalau mau yakin."
+     }
+    ]
+   },
+   {
+    "title": "Cara kedua: select = ABC",
+    "kind": "section",
+    "sub": "Solusi guru juga nunjukin versi ini. Dua-duanya bener.",
+    "blocks": []
+   },
+   {
+    "title": "Tabel pasangan (select ABC)",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "ABC=000: m0, m1 → F = 1, 0 → D0 = D'\nABC=001: m2, m3 → F = 0, 0 → D1 = 0\nABC=010: m4, m5 → F = 1, 1 → D2 = 1\nABC=011: m6, m7 → F = 0, 0 → D3 = 0\nABC=100: m8, m9 → F = 1, 0 → D4 = D'\nABC=101: m10, m11 → F = 0, 0 → D5 = 0\nABC=110: m12, m13 → F = 1, 1 → D6 = 1\nABC=111: m14, m15 → F = 1, 0 → D7 = D'",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "ABC",
+           "000"
+          ],
+          [
+           "m (D=0, D=1)",
+           "m0, m1"
+          ],
+          [
+           "F",
+           "1, 0"
+          ]
+         ],
+         "out": "D0=D'",
+         "note": {
+          "en": "Tiap nilai select punya **dua baris** truth table: D = 0 dan D = 1. F = 1, 0: kebalikan D → **D'**.",
+          "id": "Tiap nilai select punya **dua baris** truth table: D = 0 dan D = 1. F = 1, 0: kebalikan D → **D'**."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "ABC",
+           "001"
+          ],
+          [
+           "m (D=0, D=1)",
+           "m2, m3"
+          ],
+          [
+           "F",
+           "0, 0"
+          ]
+         ],
+         "out": "D0=D', D1=0",
+         "note": {
+          "en": "F = 0, 0: dua-duanya 0 → **0**.",
+          "id": "F = 0, 0: dua-duanya 0 → **0**."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "ABC",
+           "010"
+          ],
+          [
+           "m (D=0, D=1)",
+           "m4, m5"
+          ],
+          [
+           "F",
+           "1, 1"
+          ]
+         ],
+         "out": "D0=D', D1=0, D2=1",
+         "note": {
+          "en": "F = 1, 1: dua-duanya 1 → **1**.",
+          "id": "F = 1, 1: dua-duanya 1 → **1**."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "ABC",
+           "011"
+          ],
+          [
+           "m (D=0, D=1)",
+           "m6, m7"
+          ],
+          [
+           "F",
+           "0, 0"
+          ]
+         ],
+         "out": "D0=D', D1=0, D2=1, D3=0",
+         "note": {
+          "en": "F = 0, 0: dua-duanya 0 → **0**.",
+          "id": "F = 0, 0: dua-duanya 0 → **0**."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "ABC",
+           "100"
+          ],
+          [
+           "m (D=0, D=1)",
+           "m8, m9"
+          ],
+          [
+           "F",
+           "1, 0"
+          ]
+         ],
+         "out": "D0=D', D1=0, D2=1, D3=0, D4=D'",
+         "note": {
+          "en": "F = 1, 0: kebalikan D → **D'**.",
+          "id": "F = 1, 0: kebalikan D → **D'**."
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "ABC",
+           "101"
+          ],
+          [
+           "m (D=0, D=1)",
+           "m10, m11"
+          ],
+          [
+           "F",
+           "0, 0"
+          ]
+         ],
+         "out": "D0=D', D1=0, D2=1, D3=0, D4=D', D5=0",
+         "note": {
+          "en": "F = 0, 0: dua-duanya 0 → **0**.",
+          "id": "F = 0, 0: dua-duanya 0 → **0**."
+         }
+        },
+        {
+         "line": 7,
+         "vars": [
+          [
+           "ABC",
+           "110"
+          ],
+          [
+           "m (D=0, D=1)",
+           "m12, m13"
+          ],
+          [
+           "F",
+           "1, 1"
+          ]
+         ],
+         "out": "D0=D', D1=0, D2=1, D3=0, D4=D', D5=0, D6=1",
+         "note": {
+          "en": "F = 1, 1: dua-duanya 1 → **1**.",
+          "id": "F = 1, 1: dua-duanya 1 → **1**."
+         }
+        },
+        {
+         "line": 8,
+         "vars": [
+          [
+           "ABC",
+           "111"
+          ],
+          [
+           "m (D=0, D=1)",
+           "m14, m15"
+          ],
+          [
+           "F",
+           "1, 0"
+          ]
+         ],
+         "out": "D0=D', D1=0, D2=1, D3=0, D4=D', D5=0, D6=1, D7=D'",
+         "note": {
+          "en": "F = 1, 0: kebalikan D → **D'**.",
+          "id": "F = 1, 0: kebalikan D → **D'**."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "select = ABC, data = D",
+        "id": "select = ABC, data = D"
+       }
+      }
+     },
+     {
+      "t": "md",
+      "md": "Di sini D yang jadi data, jadi pasangannya **m2i dan m2i+1** (sebelahan)."
+     },
+     {
+      "t": "trap",
+      "md": "D' butuh **inverter** buat D. Versi BCD gak butuh inverter sama sekali (isinya cuma 0, 1, A), jadi lebih murah."
+     }
+    ]
+   },
+   {
+    "title": "Hasil cara kedua",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**D0 = D4 = D7 = D', D1 = D3 = D5 = 0, D2 = D6 = 1**. Select S2 S1 S0 = A B C."
+     },
+     {
+      "t": "mux",
+      "vars": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "sel": [
+       "A",
+       "B",
+       "C"
+      ],
+      "data": [
+       "D'",
+       "0",
+       "1",
+       "0",
+       "D'",
+       "0",
+       "1",
+       "D'"
+      ],
+      "on": [
+       0,
+       4,
+       5,
+       8,
+       12,
+       13,
+       14
+      ],
+      "title": "select ABC"
+     }
+    ]
+   },
+   {
+    "title": "Ringkasan",
+    "blocks": [
+     {
+      "t": "flow",
+      "items": [
+       "Pilih 3 variabel buat select (kalau soal gak nentuin; guru pakai BCD)",
+       "Bikin tabel: tiap nilai select → dua minterm (variabel data = 0 dan 1) → nilai F-nya",
+       "(0,0) → 0, (1,1) → 1, (0,1) → x, (1,0) → x'",
+       "Tulis D0–D7, gambar MUX: select, data, enable EN_L = 0, Y = F"
+      ]
+     },
+     {
+      "t": "md",
+      "md": "| Select | D0 | D1 | D2 | D3 | D4 | D5 | D6 | D7 |\n|---|---|---|---|---|---|---|---|---|\n| BCD (guru) | 1 | 0 | 0 | 0 | 1 | 1 | A | 0 |\n| ABC | D' | 0 | 1 | 0 | D' | 0 | 1 | D' |"
+     }
+    ]
+   },
+   {
+    "title": "Latihan",
+    "kind": "section",
+    "sub": "Fungsi baru, cara yang sama.",
+    "blocks": []
+   },
+   {
+    "title": "Latihan 1 · 3 variabel, MUX 4-ke-1",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**F(A,B,C) = Σ(1, 3, 6, 7)** pakai MUX 4-ke-1, select = **AB**, data = C. D0..D3 = ?",
+      "options": [
+       "D0..D3 = C, C, 0, 1",
+       "D0..D3 = C', C', 0, 1",
+       "D0..D3 = C, C, 1, 0",
+       "D0..D3 = 1, 1, 0, 1"
+      ],
+      "answer": 0,
+      "why": "AB=00: m0=0, m1=1 → **C**. AB=01: m2=0, m3=1 → **C**. AB=10: m4, m5 = 0, 0 → **0**. AB=11: m6, m7 = 1, 1 → **1**."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 2 · nilai Y",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "MUX cara guru (select BCD: D0=1, D1=0, D2=0, D3=0, D4=1, D5=1, D6=A, D7=0). Input **ABCD = 0110**. Y = ?",
+      "options": [
+       "0",
+       "1",
+       "A",
+       "D6"
+      ],
+      "answer": 0,
+      "why": "Select BCD = 110 = 6 → Y = D6 = A = **0**. Cek: 0110 = m6, dan m6 gak ada di Σ → F = 0. ✓"
+     }
+    ]
+   },
+   {
+    "title": "Latihan 3 · 4 variabel",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**F(A,B,C,D) = Σ(1, 2, 3, 7, 9, 10, 11, 15)** pakai MUX 8-ke-1, select = **ABC**, data = D. D0..D7 = ?",
+      "options": [
+       "D0..D7 = D, 1, 0, D, D, 1, 0, D",
+       "D0..D7 = D', 1, 0, D, D', 1, 0, D",
+       "D0..D7 = D, 1, 0, 1, D, 1, 0, 1",
+       "D0..D7 = 1, D, 0, D, 1, D, 0, D"
+      ],
+      "answer": 0,
+      "why": "ABC=000: m0=0, m1=1 → D. 001: m2, m3 = 1, 1 → 1. 010: m4, m5 = 0 → 0. 011: m6=0, m7=1 → D. Bagian A=1 (100–111) polanya **sama**: D, 1, 0, D."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 4 · pasangan",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "F 4 variabel, MUX select = **BCD**, data = **A**. Buat D3, dua minterm yang dilihat itu…",
+      "options": [
+       "m3 dan m11",
+       "m6 dan m7",
+       "m3 dan m4",
+       "m6 dan m14"
+      ],
+      "answer": 0,
+      "why": "BCD = 011 dan A = 0 / 1 → 0011 = **m3** dan 1011 = **m11**. A bobotnya 8, jadi pasangannya m3 dan m3+8."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 5 · aturan",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Di tabel pasangan, F = **1 kalau data-nya 0** dan **0 kalau data-nya 1**. Di diisi apa?",
+      "options": [
+       "Komplemen variabel data (x')",
+       "Variabel data (x)",
+       "1",
+       "0"
+      ],
+      "answer": 0,
+      "why": "F kebalikan dari variabel data → **x'** (butuh inverter). Kalau F sama dengan data → x. Kalau dua-duanya sama → 0 atau 1."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "chapter": 7,
+  "unit": "PR",
+  "title": "Analisis state machine",
+  "sub": "PR 6 Nov: dari rangkaian flip-flop ke tabel state dan diagram state",
+  "slides": [
+   {
+    "title": "Analisis state machine",
+    "kind": "section",
+    "sub": "PR 6 Nov. Dikasih **rangkaian** (flip-flop + gerbang), disuruh nyari **apa yang dia lakuin**: tabel state dan diagram state.",
+    "blocks": []
+   },
+   {
+    "title": "Soal PR-nya",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Analisis state machine ini. Tulis **state table** dan **state diagram**.\n\nIsi rangkaiannya:\n- Dua **D flip-flop** dengan clock yang sama, outputnya **Q0** dan **Q1**\n- Gerbang AND: X dan Y → masuk ke **D0**\n- Inverter: X → masuk ke **D1**\n- Output **Z** = OR dari Q1 dan (AND dari XY dengan Q0)"
+     },
+     {
+      "t": "tutor",
+      "md": "Analisis itu kebalikan dari desain: rangkaiannya udah ada, kita nyari tabelnya. Langkahnya **selalu sama**, tinggal diikutin."
+     }
+    ]
+   },
+   {
+    "title": "Target PR ini",
+    "blocks": [
+     {
+      "t": "goals",
+      "items": [
+       "Tulis **persamaan eksitasi, transisi, dan output** dari rangkaian",
+       "Isi **tabel transisi/output** (state × input)",
+       "Kasih nama state, gambar **diagram state**",
+       "Bedain mesin **Mealy** dan **Moore**"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Langkah 1: persamaan",
+    "kind": "section",
+    "sub": "Baca rangkaian jadi rumus.",
+    "blocks": []
+   },
+   {
+    "title": "Empat langkah analisis",
+    "blocks": [
+     {
+      "t": "flow",
+      "items": [
+       "**Persamaan eksitasi**: apa yang masuk ke tiap input flip-flop (D0 = …, D1 = …)",
+       "**Persamaan karakteristik**: D flip-flop → **Q* = D** (state berikutnya = D waktu clock)",
+       "**Persamaan transisi**: gabungin dua di atas → Q0* = …, Q1* = …",
+       "**Persamaan output**: Z = … , terus isi **tabel** dan gambar **diagram**"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Persamaan dari rangkaian",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "D0 = X·Y\nD1 = X'\nQ0* = D0 = X·Y\nQ1* = D1 = X'\nZ = X·Y·Q0 + Q1",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "eksitasi",
+           "D0"
+          ]
+         ],
+         "out": "D0 = XY",
+         "note": {
+          "en": "AND dari X dan Y masuk ke flip-flop atas.",
+          "id": "AND dari X dan Y masuk ke flip-flop atas."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "eksitasi",
+           "D1"
+          ]
+         ],
+         "out": "D0 = XY, D1 = X'",
+         "note": {
+          "en": "Inverter X masuk ke flip-flop bawah.",
+          "id": "Inverter X masuk ke flip-flop bawah."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "karakteristik",
+           "Q* = D"
+          ]
+         ],
+         "out": "Q0* = XY",
+         "note": {
+          "en": "D flip-flop cuma **nyalin D** waktu clock naik.",
+          "id": "D flip-flop cuma **nyalin D** waktu clock naik."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "karakteristik",
+           "Q* = D"
+          ]
+         ],
+         "out": "Q0* = XY, Q1* = X'",
+         "note": {
+          "en": "Itu persamaan transisinya.",
+          "id": "Itu persamaan transisinya."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "output",
+           "Z"
+          ]
+         ],
+         "out": "Z = XYQ0 + Q1",
+         "note": {
+          "en": "AND kedua (XY dengan Q0) masuk ke OR bareng Q1.",
+          "id": "AND kedua (XY dengan Q0) masuk ke OR bareng Q1."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "rangkaian → rumus",
+        "id": "rangkaian → rumus"
+       }
+      }
+     },
+     {
+      "t": "trap",
+      "md": "Q0* dan Q1* di sini **gak bergantung sama state sekarang**, cuma sama X dan Y. Itu bukan salah hitung, rangkaiannya emang gitu."
+     }
+    ]
+   },
+   {
+    "title": "Mealy atau Moore?",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Moore",
+        "text": "output **cuma** bergantung ke state (Z = f(Q))"
+       },
+       {
+        "title": "Mealy",
+        "text": "output bergantung ke state **dan input** (Z = f(Q, X, Y))"
+       },
+       {
+        "title": "Mesin ini",
+        "text": "Z = XYQ0 + Q1 → ada X, Y → **Mealy**"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "Cara cepet: liat rumus output. Ada variabel input di situ? Mealy. Cuma Q doang? Moore."
+     }
+    ]
+   },
+   {
+    "title": "Langkah 2: tabel",
+    "kind": "section",
+    "sub": "Baris = state sekarang (Q1Q0), kolom = input XY. Isi: state berikutnya, output.",
+    "blocks": []
+   },
+   {
+    "title": "Isi satu baris",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "XY=00: Q1* = X' = 1, Q0* = XY = 0, Z = XYQ0 + Q1 = 0\nXY=01: Q1* = X' = 1, Q0* = XY = 0, Z = XYQ0 + Q1 = 0\nXY=11: Q1* = X' = 0, Q0* = XY = 1, Z = XYQ0 + Q1 = 1\nXY=10: Q1* = X' = 0, Q0* = XY = 0, Z = XYQ0 + Q1 = 0",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "X",
+           "0"
+          ],
+          [
+           "Y",
+           "0"
+          ],
+          [
+           "Q1*Q0*",
+           "10"
+          ],
+          [
+           "Z",
+           "0"
+          ]
+         ],
+         "out": "baris 01: 10, 0",
+         "note": {
+          "en": "Ambil satu baris: state **01** (Q1 = 0, Q0 = 1). Isi tiap kolom XY pakai persamaan.",
+          "id": "Ambil satu baris: state **01** (Q1 = 0, Q0 = 1). Isi tiap kolom XY pakai persamaan."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "X",
+           "0"
+          ],
+          [
+           "Y",
+           "1"
+          ],
+          [
+           "Q1*Q0*",
+           "10"
+          ],
+          [
+           "Z",
+           "0"
+          ]
+         ],
+         "out": "baris 01: 10, 0 | 10, 0",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "X",
+           "1"
+          ],
+          [
+           "Y",
+           "1"
+          ],
+          [
+           "Q1*Q0*",
+           "01"
+          ],
+          [
+           "Z",
+           "1"
+          ]
+         ],
+         "out": "baris 01: 10, 0 | 10, 0 | 01, 1",
+         "note": {
+          "en": "Cuma di sini **Z = 1** buat state 01: X = Y = 1 **dan** Q0 = 1.",
+          "id": "Cuma di sini **Z = 1** buat state 01: X = Y = 1 **dan** Q0 = 1."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "X",
+           "1"
+          ],
+          [
+           "Y",
+           "0"
+          ],
+          [
+           "Q1*Q0*",
+           "00"
+          ],
+          [
+           "Z",
+           "0"
+          ]
+         ],
+         "out": "baris 01: 10, 0 | 10, 0 | 01, 1 | 00, 0",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "isi baris state 01",
+        "id": "isi baris state 01"
+       }
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "Tiap sel = **Q1*Q0*, Z**. Q1* tinggal liat X, Q0* tinggal liat XY, Z liat Q1 dulu: kalau Q1 = 1 langsung Z = 1."
+     }
+    ]
+   },
+   {
+    "title": "Tabel transisi/output",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Q1Q0 | XY=00 | XY=01 | XY=11 | XY=10 |\n|---|---|---|---|---|\n| 00 | 10, 0 | 10, 0 | 01, 0 | 00, 0 |\n| 01 | 10, 0 | 10, 0 | 01, 1 | 00, 0 |\n| 10 | 10, 1 | 10, 1 | 01, 1 | 00, 1 |\n| 11 | 10, 1 | 10, 1 | 01, 1 | 00, 1 |"
+     },
+     {
+      "t": "md",
+      "md": "Polanya: kolom XY = 00 dan 01 → selalu **10**; XY = 11 → **01**; XY = 10 → **00**. Z = 1 di semua baris Q1 = 1, plus satu sel (01, XY = 11)."
+     }
+    ]
+   },
+   {
+    "title": "Kasih nama state",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "A = 00, B = 01, C = 10, D = 11:\n\n| State | XY=00 | XY=01 | XY=11 | XY=10 |\n|---|---|---|---|---|\n| A (00) | C, 0 | C, 0 | B, 0 | A, 0 |\n| B (01) | C, 0 | C, 0 | B, 1 | A, 0 |\n| C (10) | C, 1 | C, 1 | B, 1 | A, 1 |\n| D (11) | C, 1 | C, 1 | B, 1 | A, 1 |"
+     },
+     {
+      "t": "trap",
+      "md": "Urutan kolom ngikutin guru: **00, 01, 11, 10** (Gray, kayak K-map). Kalau lu nulis 00, 01, 10, 11, isinya tetep bener asal kolomnya diberi label jelas."
+     }
+    ]
+   },
+   {
+    "title": "Langkah 3: jalanin",
+    "kind": "section",
+    "sub": "Liat mesinnya kerja, satu clock per langkah.",
+    "blocks": []
+   },
+   {
+    "title": "Mesinnya jalan",
+    "blocks": [
+     {
+      "t": "fsm",
+      "states": [
+       [
+        "A",
+        "00"
+       ],
+       [
+        "B",
+        "01"
+       ],
+       [
+        "C",
+        "10"
+       ],
+       [
+        "D",
+        "11"
+       ]
+      ],
+      "inputName": "XY",
+      "cols": [
+       "00",
+       "01",
+       "11",
+       "10"
+      ],
+      "table": {
+       "A": {
+        "00": [
+         "C",
+         0
+        ],
+        "01": [
+         "C",
+         0
+        ],
+        "11": [
+         "B",
+         0
+        ],
+        "10": [
+         "A",
+         0
+        ]
+       },
+       "B": {
+        "00": [
+         "C",
+         0
+        ],
+        "01": [
+         "C",
+         0
+        ],
+        "11": [
+         "B",
+         1
+        ],
+        "10": [
+         "A",
+         0
+        ]
+       },
+       "C": {
+        "00": [
+         "C",
+         1
+        ],
+        "01": [
+         "C",
+         1
+        ],
+        "11": [
+         "B",
+         1
+        ],
+        "10": [
+         "A",
+         1
+        ]
+       },
+       "D": {
+        "00": [
+         "C",
+         1
+        ],
+        "01": [
+         "C",
+         1
+        ],
+        "11": [
+         "B",
+         1
+        ],
+        "10": [
+         "A",
+         1
+        ]
+       }
+      },
+      "start": "A",
+      "seq": [
+       "11",
+       "11",
+       "10",
+       "00",
+       "01",
+       "11"
+      ],
+      "title": "mulai dari A",
+      "notes": [
+       "Mulai di **A**.",
+       "",
+       "XY = 10 → semua state pindah ke **A**.",
+       "",
+       "",
+       ""
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "Perhatiin: **state D gak pernah didatengin**. Gak ada panah yang masuk ke D, jadi D cuma mungkin pas baru nyala (power-up)."
+     }
+    ]
+   },
+   {
+    "title": "Diagram state",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Tiap state jadi lingkaran, tiap sel tabel jadi **panah** dengan label **XY / Z**:\n\n| Dari | XY = 00, 01 | XY = 11 | XY = 10 |\n|---|---|---|---|\n| A (00) | → C, Z = 0 | → B, Z = 0 | → A, Z = 0 |\n| B (01) | → C, Z = 0 | → B, Z = **1** | → A, Z = 0 |\n| C (10) | → C, Z = 1 | → B, Z = 1 | → A, Z = 1 |\n| D (11) | → C, Z = 1 | → B, Z = 1 | → A, Z = 1 |\n\nJadi dari state mana pun: **X' (00, 01) → C**, **11 → B**, **10 → A**. Gambarnya 4 lingkaran, masing-masing 3 panah keluar. Panah 00 dan 01 boleh digabung jadi satu label \"00, 01 / Z\"."
+     },
+     {
+      "t": "tutor",
+      "md": "Mealy: label panah = **input / output** (karena outputnya ikut input). Kalau Moore, outputnya ditulis **di dalam lingkaran**."
+     }
+    ]
+   },
+   {
+    "title": "Ringkasan",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Eksitasi",
+        "text": "D0 = XY, D1 = X'"
+       },
+       {
+        "title": "Transisi",
+        "text": "Q0* = XY, Q1* = X' (D flip-flop: Q* = D)"
+       },
+       {
+        "title": "Output",
+        "text": "Z = XYQ0 + Q1 → **Mealy**"
+       },
+       {
+        "title": "Tabel",
+        "text": "4 state × 4 input, isi Q1*Q0*, Z; nama A–D; D gak bisa didatengin"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Latihan",
+    "kind": "section",
+    "sub": "Rangkaian yang sama atau mirip, pertanyaannya beda.",
+    "blocks": []
+   },
+   {
+    "title": "Latihan 1 · baca tabel",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Mesin PR ini di state **B (01)**, input **XY = 11**. Output dan state berikutnya?",
+      "options": [
+       "Z = 1, ke B",
+       "Z = 0, ke B",
+       "Z = 1, ke C",
+       "Z = 0, ke A"
+      ],
+      "answer": 0,
+      "why": "Z = XYQ0 + Q1 = 1·1·1 + 0 = **1**. Q1* = X' = 0, Q0* = XY = 1 → 01 = **B** lagi."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 2 · Mealy / Moore",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Rangkaian lain: Q0* = X ⊕ Q0, Q1* = Q0, output **Z = Q1·Q0'**. Mesin apa?",
+      "options": [
+       "Moore",
+       "Mealy",
+       "Dua-duanya",
+       "Bukan state machine"
+      ],
+      "answer": 0,
+      "why": "Rumus output cuma pakai Q1 dan Q0, gak ada X → **Moore**. (Rumus Q* boleh pakai input, yang nentuin cuma rumus output.)"
+     }
+    ]
+   },
+   {
+    "title": "Latihan 3 · urutan",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Mesin PR ini mulai di **A**, input berturut-turut **11, 11, 00**. Output Z-nya…",
+      "options": [
+       "0, 1, 0",
+       "0, 0, 0",
+       "0, 1, 1",
+       "1, 1, 0"
+      ],
+      "answer": 0,
+      "why": "A --11/0→ B --11/1→ B --00/0→ C. Z = **0, 1, 0**. (Output Mealy diambil **sebelum** clock, dari state sekarang.)"
+     }
+    ]
+   },
+   {
+    "title": "Latihan 4 · persamaan",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Rangkaian pakai D flip-flop dengan **D = X + Q**. Persamaan transisinya…",
+      "options": [
+       "Q* = X + Q",
+       "Q* = X",
+       "Q* = Q",
+       "Q* = X'Q"
+      ],
+      "answer": 0,
+      "why": "D flip-flop: **Q* = D**. Jadi Q* tinggal ganti D sama rumusnya: Q* = X + Q."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 5 · state gak kepake",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Kenapa state D di mesin PR ini tetep ditulis di tabel?",
+      "options": [
+       "Karena itu salah satu dari 4 kombinasi Q1Q0, bisa muncul pas power-up",
+       "Karena ada panah yang masuk ke D",
+       "Karena Z selalu 1 di D",
+       "Gak perlu ditulis"
+      ],
+      "answer": 0,
+      "why": "Dua flip-flop = 4 state (00–11). D gak pernah **didatengin** lewat panah, tapi mesin bisa **mulai** di sana pas nyala, jadi tetep masuk tabel dan diagram."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "chapter": 8,
+  "unit": "PR",
+  "title": "Counter modulo-N (74x163)",
+  "sub": "PR 20 Nov: counter modulo-9 pakai LD_L, plus gerbang yang perlu",
+  "slides": [
+   {
+    "title": "Counter modulo-N",
+    "kind": "section",
+    "sub": "PR 20 Nov. Counter 4 bit aslinya ngitung 0–15. Kita **potong** siklusnya biar cuma 9 state.",
+    "blocks": []
+   },
+   {
+    "title": "Soal PR-nya",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Bikin **counter modulo-9** pakai **74x163** dengan input **LD_L**. Gambar sambungannya dan gerbang yang perlu di diagram."
+     },
+     {
+      "t": "tutor",
+      "md": "Modulo-9 = **9 state** terus muter lagi. Cara paling gampang: 0, 1, 2, …, 8, terus balik ke 0."
+     }
+    ]
+   },
+   {
+    "title": "Target PR ini",
+    "blocks": [
+     {
+      "t": "goals",
+      "items": [
+       "Kenal pin-pin **74x163** dan fungsinya",
+       "Ngerti beda **sinkron** dan **asinkron** (kenapa yang di-decode 8, bukan 9)",
+       "Rancang counter modulo-N pakai **LD_L**",
+       "Gambar sambungannya dan cek pakai **urutan hitungan**"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Kenalan sama 74x163",
+    "kind": "section",
+    "sub": "Counter biner 4 bit yang bisa di-clear, di-load, dan di-enable.",
+    "blocks": []
+   },
+   {
+    "title": "Pin-pinnya",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Pin | Fungsi |\n|---|---|\n| CLK | clock, semua aksi terjadi di **tepi naik** |\n| CLR_L | clear (active-low) → jadi 0000. **Sinkron** di 74x163 |\n| LD_L | load (active-low) → isi counter = D C B A. **Sinkron** |\n| ENP, ENT | enable, dua-duanya harus 1 biar ngitung |\n| A B C D | nilai yang di-load (D = MSB) |\n| QA QB QC QD | output counter (**QD = MSB**) |\n| RCO | ripple carry out, 1 pas counter = 15 (dan ENT = 1) |"
+     },
+     {
+      "t": "md",
+      "md": "Prioritas tiap clock: **CLR_L = 0** → 0000; kalau gak, **LD_L = 0** → load DCBA; kalau gak, **ENP = ENT = 1** → +1; kalau gak, diem."
+     },
+     {
+      "t": "trap",
+      "md": "**Active-low** (akhiran _L): aktif kalau **0**. Jadi CLR_L = 1 artinya **gak** di-clear."
+     }
+    ]
+   },
+   {
+    "title": "Sinkron vs asinkron",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Sinkron (74x163)",
+        "text": "LD_L = 0 **nunggu clock berikutnya** baru nge-load. State yang di-decode tetep keliatan satu periode"
+       },
+       {
+        "title": "Asinkron (contoh: CLR di 74x161)",
+        "text": "langsung jadi 0 **saat itu juga**, gak nunggu clock"
+       },
+       {
+        "title": "Akibatnya",
+        "text": "sinkron → decode state **terakhir** (N−1 = 8). Asinkron → decode state **N** (9), yang cuma muncul sekejap"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "Ini inti PR-nya. Hampir semua yang salah di soal ini karena decode 9, padahal 74x163 itu **sinkron**."
+     }
+    ]
+   },
+   {
+    "title": "Rancang modulo-9",
+    "kind": "section",
+    "sub": "Empat langkah, ngikutin solusi guru.",
+    "blocks": []
+   },
+   {
+    "title": "Langkah-langkahnya",
+    "blocks": [
+     {
+      "t": "flow",
+      "items": [
+       "**Siklus**: 0 → 1 → … → 8 → 0. Nilai awal 0, jadi **A = B = C = D = 0** (ke GND)",
+       "**Kapan load?** Selama counter di **8 (1000)** → LD_L = 0, biar clock berikutnya load 0000",
+       "**Gerbangnya**: di antara 0–8, **cuma 8 yang QD = 1**. Jadi cukup **LD_L = QD'** → satu inverter",
+       "**Sisanya**: CLR_L = 1, ENP = ENT = 1, CLK ke clock, RCO gak dipakai"
+      ]
+     },
+     {
+      "t": "md",
+      "md": "Decode lengkap 1000 itu LD_L = (QD·QC'·QB'·QA')'. Tapi karena state 9–15 **gak pernah kejadian**, QD aja udah cukup buat ngenalin 8."
+     }
+    ]
+   },
+   {
+    "title": "Sambungannya",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Pin 74x163 | Disambung ke |\n|---|---|\n| CLK | CLOCK |\n| CLR_L | 1 (+5 V) |\n| ENP, ENT | 1 (+5 V) |\n| A, B, C, D | 0 (GND) |\n| LD_L | **QD lewat inverter** (QD') |\n| QA–QD | output counter |\n| RCO | gak dipakai |"
+     },
+     {
+      "t": "tutor",
+      "md": "Di gambar ujian: tarik garis dari **QD**, masuk ke **inverter** (segitiga + bulatan), keluarnya ke **LD_L**. Pin konstan ditulis 0 / 1 di sebelahnya."
+     }
+    ]
+   },
+   {
+    "title": "Timing diagram",
+    "blocks": [
+     {
+      "t": "wave",
+      "cols": [
+       "t0",
+       "t1",
+       "t2",
+       "t3",
+       "t4",
+       "t5",
+       "t6",
+       "t7",
+       "t8",
+       "t9",
+       "t10"
+      ],
+      "signals": [
+       {
+        "name": "QD",
+        "vals": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0
+        ]
+       },
+       {
+        "name": "QC",
+        "vals": [
+         0,
+         0,
+         0,
+         0,
+         1,
+         1,
+         1,
+         1,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "name": "QB",
+        "vals": [
+         0,
+         0,
+         1,
+         1,
+         0,
+         0,
+         1,
+         1,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "name": "QA",
+        "vals": [
+         0,
+         1,
+         0,
+         1,
+         0,
+         1,
+         0,
+         1,
+         0,
+         0,
+         1
+        ]
+       },
+       {
+        "name": "LD_L",
+        "vals": [
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         0,
+         1,
+         1
+        ]
+       },
+       {
+        "name": "nilai",
+        "vals": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         0,
+         1
+        ]
+       }
+      ],
+      "notes": [
+       "Mulai di **0000**. LD_L = QD' = 1 → counter **ngitung**.",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "Sampai **8 = 1000**: QD jadi 1, jadi **LD_L = 0**. Tapi load-nya **sinkron**: belum ngapa-ngapain, state 8 tetep jalan satu periode penuh.",
+       "Clock naik berikutnya: karena LD_L = 0, counter **nge-load 0000** (bukan lanjut ke 9).",
+       "Muter lagi: 0 → 1 → … → 8 → 0. Total **9 state** = modulo 9. ✓"
+      ],
+      "title": "LD_L = QD'"
+     },
+     {
+      "t": "tutor",
+      "md": "Liat kolom t8: LD_L udah 0, tapi output masih 1000. Baru di t9 jadi 0000. Itu yang namanya **load sinkron**."
+     }
+    ]
+   },
+   {
+    "title": "Salah klasik: decode 9",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Kalau LD_L = 0 pas counter = **9 (1001)**: counter-nya ngelewatin 0, 1, …, 8, **9**, baru load 0.\nUrutannya **0, 1, 2, 3, 4, 5, 6, 7, 8, 9** → **10 state** = modulo 10, **salah**."
+     },
+     {
+      "t": "trap",
+      "md": "Decode **N** (9) itu buat clear/load **asinkron**. 74x163 itu **sinkron**, jadi decode **N−1** (8)."
+     }
+    ]
+   },
+   {
+    "title": "Cara lain: preset 7 + RCO",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Ngitung sampai 15, terus load **16 − 9 = 7 = 0111** (A = B = C = 1, D = 0).\nRCO = 1 cuma di 15, jadi **LD_L = RCO'** (satu inverter).\n\nUrutannya: **7 → 8 → 9 → 10 → 11 → 12 → 13 → 14 → 15 → 7** = 9 state. ✓"
+     },
+     {
+      "t": "tutor",
+      "md": "Dua-duanya diterima. Yang penting **tulis urutannya** dan **hitung state-nya** biar guru liat lu ngerti."
+     }
+    ]
+   },
+   {
+    "title": "Ringkasan",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "74x163",
+        "text": "CLR_L dan LD_L **sinkron**, active-low; ENP = ENT = 1 buat ngitung"
+       },
+       {
+        "title": "Modulo-N (mulai 0)",
+        "text": "load 0000 pas state **N−1**"
+       },
+       {
+        "title": "Modulo-9",
+        "text": "LD_L = **QD'**, A = B = C = D = 0, CLR_L = ENP = ENT = 1"
+       },
+       {
+        "title": "Cek",
+        "text": "tulis urutan 0 → … → 8 → 0, hitung: 9 state"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Latihan",
+    "kind": "section",
+    "sub": "Modulus-nya diganti. Ingat: 74x163 sinkron.",
+    "blocks": []
+   },
+   {
+    "title": "Latihan 1 · modulo-6",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Counter **modulo-6** (0–5) pakai 74x163, load 0000 lewat LD_L. **LD_L = ?**",
+      "options": [
+       "(QC·QA)'",
+       "(QC·QB)'",
+       "QC'",
+       "(QB·QA)'"
+      ],
+      "answer": 0,
+      "why": "State terakhir = **5 = 0101** → QC = 1, QA = 1. Di antara 0–5, cuma 5 yang QC **dan** QA dua-duanya 1. (QC·QB) itu 6, kebanyakan satu. QC' aja bikin load di 4."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 2 · modulo-12",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Counter **modulo-12** (0–11), load 0000 lewat LD_L. **LD_L = ?**",
+      "options": [
+       "(QD·QB·QA)'",
+       "(QD·QC)'",
+       "(QD·QA)'",
+       "QD'"
+      ],
+      "answer": 0,
+      "why": "State terakhir = **11 = 1011**. Di antara 0–11, yang QD = QB = QA = 1 cuma 11. QD·QA udah kena di 9, QD aja kena di 8."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 3 · sinkron",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Kenapa buat modulo-9 di 74x163 yang di-decode **8**, bukan 9?",
+      "options": [
+       "Load-nya sinkron: baru jalan di clock berikutnya, jadi 8 masih keliatan satu periode",
+       "Karena 9 gak bisa ditulis 4 bit",
+       "Karena RCO udah 1 di 9",
+       "Karena mulainya dari 1"
+      ],
+      "answer": 0,
+      "why": "LD_L = 0 di state 8 → clock berikutnya load 0. Jadi 8 tetep dihitung, total 0–8 = 9 state. Decode 9 bikin 10 state."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 4 · preset",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Pakai cara **RCO** buat counter **modulo-5**. Nilai yang di-load (DCBA)?",
+      "options": [
+       "1011 (11)",
+       "0101 (5)",
+       "0100 (4)",
+       "1010 (10)"
+      ],
+      "answer": 0,
+      "why": "16 − 5 = **11 = 1011**. Urutannya 11 → 12 → 13 → 14 → 15 → 11 = 5 state."
+     }
+    ]
+   },
+   {
+    "title": "Latihan 5 · pin",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Counter modulo-9 dari PR ini, tapi **ENT** gak sengaja disambung ke 0. Apa yang terjadi?",
+      "options": [
+       "Counter diem terus di 0",
+       "Counter tetep modulo-9",
+       "Counter jadi modulo-16",
+       "Counter langsung load terus-terusan"
+      ],
+      "answer": 0,
+      "why": "ENP **dan** ENT harus 1 biar ngitung. ENT = 0 → gak nambah. LD_L = QD' = 1 di state 0, jadi gak load juga → **diem di 0**."
+     }
+    ]
+   }
+  ]
+ }
+]

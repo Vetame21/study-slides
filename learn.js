@@ -1,6 +1,7 @@
 // "Belajar" decks: one topic per screen, like a class lecture viewer, with the tutor-style text.
 // Data: <subject>/learn.json = [{chapter, title, sub, slides: [{title, kind?, sub?, blocks: [...]}]}],
-// built by tools/java-programming/make_learn.py (every Java snippet there is run with the JDK first).
+// built by tools/java-programming/make_learn.py (every Java snippet run with the JDK first) and
+// tools/digital-logic/make_learn.py (every number, Boolean step and K-map checked by logic.py first).
 // Routes:  #/<subject>/learn            the chapter list
 //          #/<subject>/learn/<ch>/<n>   slide n of chapter ch
 // Uses el, lessonText, lessonInline, codeText, traceBox, load, topbar, row, ui and lang from index.html.
@@ -16,15 +17,16 @@ const LX = {
         tutor: "Tutor", trap: "⚠️ Jebakan ujian", goals: "Abis bab ini lu bisa:", hits: n => n + " slide" },
 };
 const lx = () => LX[lang] || LX.en;
+const lxCh = d => d.unit ? d.unit + " " + d.chapter : lx().chapter(d.chapter);  // a deck can say "PR 3" instead of "BAB 3"
 let lxQuery = "";  // the search words, highlighted on the slide that was opened from a search result
 
 async function renderLearnList(subject) {
   const decks = await load(subject.id, "learn");
   if (!decks) return renderSubject(subject);
   app.replaceChildren(topbar("#/" + subject.id, "← " + subject.name), el("h1", {}, lx().title),
-    el("p", { class: "muted" }, lx().sub(decks.length)),
+    el("p", { class: "muted" }, decks[0].unit ? lx().sub(decks.length).replace(/^\d+ \S+/, decks.length + " " + decks[0].unit) : lx().sub(decks.length)),
     el("div", { class: "rows" }, ...decks.map(d =>
-      row("#/" + subject.id + "/learn/" + d.chapter + "/1", ICON_LECTURE, lx().chapter(d.chapter) + " · " + d.title, d.sub + " · " + lx().slides(d.slides.length)))));
+      row("#/" + subject.id + "/learn/" + d.chapter + "/1", ICON_LECTURE, lxCh(d) + " · " + d.title, d.sub + " · " + lx().slides(d.slides.length)))));
 }
 
 async function renderLearn(subject, ch, n) {
@@ -38,9 +40,9 @@ async function renderLearn(subject, ch, n) {
   const drawer = lxDrawer(subject, decks, deck, i);
   const card = el("article", { class: "lx-card" + (s.kind === "section" ? " lx-section" : "") },
     ...(s.kind === "section"
-      ? [el("div", { class: "lx-badge" }, String(ch)), el("div", { class: "lx-kicker" }, lx().chapter(ch)),
+      ? [el("div", { class: "lx-badge" }, String(ch)), el("div", { class: "lx-kicker" }, lxCh(deck)),
          el("h2", {}, s.title), s.sub ? el("p", { class: "lx-sub" }, lessonInline(s.sub)) : null]
-      : [el("div", { class: "lx-kicker" }, lx().chapter(ch) + " · " + (i + 1) + " / " + deck.slides.length),
+      : [el("div", { class: "lx-kicker" }, lxCh(deck) + " · " + (i + 1) + " / " + deck.slides.length),
          el("h2", {}, s.title)])
   );
   for (const b of s.blocks || []) card.append(lxBlock(b));
@@ -91,6 +93,13 @@ function lxBlock(b) {
                            el("div", { class: "lx-step" }, el("span", {}, String(k + 1)), el("div", {}, lessonInline(x)))));
     case "trace": return traceBox(b.trace);
     case "quiz": return lxQuiz(b);
+    case "kmap": return lxKmap(b);
+    case "circuit": return lxCircuit(b);
+    case "mux": return lxMux(b);
+    case "pla": return lxPla(b);
+    case "fsm": return lxFsm(b);
+    case "wave": return lxWave(b);
+    case "demo": return window.DEMOS && DEMOS[b.demo] ? demoBox(b.demo) : el("div");
   }
   return el("div");
 }
@@ -118,6 +127,199 @@ function lxQuiz(q) {
   return box;
 }
 
+// Animated K-map: step 1 shows the empty map with minterm numbers, step 2 fills in the 1s and don't cares,
+// then each group lights up in its own colour and adds its term to F. Same ◀ ▶ Play controls as the trace box.
+// Layout like the K-map demo: rows = the first variable(s) (2 of 4, else 1), columns = the rest, in Gray order.
+function lxKmap(b) {
+  const n = b.vars.length, rb = n === 4 ? 2 : 1, cb = n - rb, GRAY = [0, 1, 3, 2];
+  const rows = rb === 2 ? GRAY : [0, 1], cols = cb === 2 ? GRAY : [0, 1];
+  const bits = (v, k) => v.toString(2).padStart(k, "0");
+  const on = new Set(b.on), dc = new Set(b.dc), G = b.groups, last = G.length + 1;
+  const col = k => "var(--c" + (k % 6 + 1) + ")";
+  const cells = {};
+  const grid = el("div", { class: "km-grid", style: "grid-template-columns: auto repeat(" + cols.length + ", minmax(42px, 58px))" },
+    el("div", { class: "km-corner" }, b.vars.slice(0, rb).join("") + " \\ " + b.vars.slice(rb).join("")),
+    ...cols.map(c => el("div", { class: "km-head" }, bits(c, cb))),
+    ...rows.flatMap(r => [el("div", { class: "km-head" }, bits(r, rb)), ...cols.map(c => {
+      const m = (r << cb) | c;
+      return cells[m] = el("div", { class: "km-cell" }, el("small", {}, String(m)), el("b", {}));
+    })]));
+  const f = el("div", { class: "km-f" }), note = el("div", { class: "tr-note" }), count = el("span", { class: "tr-count muted" });
+  let i = 0, timer = null;
+  const show = () => {
+    for (const [m, c] of Object.entries(cells)) {
+      const val = i >= 1 ? (on.has(+m) ? "1" : dc.has(+m) ? "d" : "") : "";
+      c.lastChild.textContent = val;
+      c.classList.toggle("pop", i === 1 && val !== "");
+      const mine = G.map((g, k) => k).filter(k => k <= i - 2 && G[k].cells.includes(+m));
+      c.style.boxShadow = mine.map((k, j) => "inset 0 0 0 " + (3 * (j + 1)) + "px " + col(k)).join(", ");
+      const cur = i >= 2 && G[i - 2].cells.includes(+m);
+      c.style.background = cur ? "color-mix(in srgb, " + col(i - 2) + " 30%, transparent)" : "";
+      c.classList.toggle("flash", cur);
+    }
+    const done = G.slice(0, Math.max(0, i - 1));
+    f.replaceChildren(el("span", {}, "F = "), ...(done.length ? done.flatMap((g, k) => [k ? " + " : "", el("b", { style: "color:" + col(k) }, g.term)]) : [el("span", { class: "muted" }, "…")]));
+    note.replaceChildren(lessonInline(i === 0 ? "Peta kosong. Angka kecil di pojok = **nomor minterm**. Perhatiin urutannya 00, 01, **11, 10**."
+      : i === 1 ? "Isi **1** di minterm-nya" + (dc.size ? ", **d** di don't care" : "") + ". Sel kosong = 0."
+      : (G[i - 2].note || "") + (i === last && b.note ? " " + b.note : "")));
+    count.textContent = ui().trStep(i + 1, last + 1);
+    back.disabled = i === 0; fwd.disabled = i === last;
+  };
+  const stop = () => { clearInterval(timer); timer = null; play.textContent = ui().trPlay; };
+  const go = k => { i = Math.max(0, Math.min(last, k)); show(); };
+  const back = el("button", { onclick: () => { stop(); go(i - 1); } }, "◀");
+  const fwd = el("button", { class: "primary", onclick: () => { stop(); go(i + 1); } }, "▶");
+  const play = el("button", { onclick: () => {
+    if (timer) return stop();
+    if (i === last) go(0);
+    play.textContent = ui().trPause;
+    timer = setInterval(() => { if (!box.isConnected || i === last) return stop(); go(i + 1); }, 1600);
+  } }, ui().trPlay);
+  const box = el("div", { class: "trace km" }, el("div", { class: "label" }, "K-map" + (b.title ? " · " + b.title : "")),
+    el("div", { class: "km-wrap" }, grid), f, note, el("div", { class: "tr-ctl" }, back, fwd, play, count));
+  show();
+  return box;
+}
+
+// ◀ ▶ Play controls shared by the step-by-step widgets below. show(i) draws step i of n.
+function lxStepper(n, show, box, ms = 1500) {
+  let i = 0, timer = null;
+  const count = el("span", { class: "tr-count muted" });
+  const stop = () => { clearInterval(timer); timer = null; play.textContent = ui().trPlay; };
+  const go = k => { i = Math.max(0, Math.min(n - 1, k)); show(i); count.textContent = ui().trStep(i + 1, n); back.disabled = i === 0; fwd.disabled = i === n - 1; };
+  const back = el("button", { onclick: () => { stop(); go(i - 1); } }, "◀");
+  const fwd = el("button", { class: "primary", onclick: () => { stop(); go(i + 1); } }, "▶");
+  const play = el("button", { onclick: () => {
+    if (timer) return stop();
+    if (i === n - 1) go(0);
+    play.textContent = ui().trPause;
+    timer = setInterval(() => { if (!box.isConnected || i === n - 1) return stop(); go(i + 1); }, ms);
+  } }, ui().trPlay);
+  return { ctl: el("div", { class: "tr-ctl" }, back, fwd, play, count), go };
+}
+const lxBit = v => el("span", { class: "lx-bit b" + (v ? 1 : 0) }, v ? "1" : "0");
+const LX_GATE = { AND: a => a.every(x => x), OR: a => a.some(x => x), XOR: a => a.filter(x => x).length % 2 === 1, NOT: a => !a[0],
+                  NAND: a => !a.every(x => x), NOR: a => !a.some(x => x) };
+
+// Gate network: tap an input to flip it; the gates then light up one after another in the order the signal flows.
+// b = {title, inputs: [names], start: {name: 0|1}, gates: [{name, type, ins: [wires], out}], outputs: [wires],
+//      notes: {"101": text shown when the inputs are 1, 0, 1}}
+function lxCircuit(b) {
+  const val = Object.assign({}, b.start);
+  const rows = b.gates.map(g => el("div", { class: "cx-row" }));
+  const outs = el("div", { class: "cx-outs" }), note = el("div", { class: "tr-note" });
+  const btns = b.inputs.map(n => el("button", { class: "cx-in", onclick: () => { val[n] = val[n] ? 0 : 1; draw(true); } }));
+  const draw = animate => {
+    const w = Object.assign({}, val);
+    b.gates.forEach((g, k) => {
+      w[g.out] = LX_GATE[g.type](g.ins.map(x => w[x])) ? 1 : 0;
+      rows[k].replaceChildren(el("b", {}, g.name), el("span", { class: "cx-type" }, g.type + (g.ins.length > 1 && g.type !== "NOT" ? g.ins.length : "")),
+        el("span", { class: "cx-ins" }, "(", ...g.ins.flatMap((x, j) => [j ? ", " : "", x + "=", lxBit(w[x])]), ")"),
+        el("span", {}, "→ " + g.out + " = "), lxBit(w[g.out]));
+      rows[k].classList.remove("hot");
+      if (animate) setTimeout(() => { rows[k].classList.add("hot"); }, 280 * k); else rows[k].classList.add("hot");
+    });
+    btns.forEach((x, k) => { const n = b.inputs[k]; x.replaceChildren(n + " = ", lxBit(val[n])); });
+    outs.replaceChildren(...b.outputs.map(o => el("span", { class: "cx-out" }, o + " = ", lxBit(w[o]))));
+    note.replaceChildren(lessonInline((b.notes && b.notes[b.inputs.map(n => w[n]).join("")]) || ""));
+  };
+  const box = el("div", { class: "trace cx" }, el("div", { class: "label" }, "▶ " + (lang === "id" ? "Klik inputnya" : "Tap the inputs") + (b.title ? " · " + b.title : "")),
+    el("div", { class: "cx-btns" }, ...btns), el("div", { class: "cx-gates" }, ...rows), outs, note);
+  draw(false);
+  return box;
+}
+
+// 8-to-1 (or 4-to-1) multiplexer: flip the select and data inputs; the chosen data line lights up and goes to Y.
+// b = {title, sel: [names, MSB first], dataVar, data: ["0" | "1" | "D" | "D'" …], vars: [function variables], on: [minterms]}
+function lxMux(b) {
+  const vars = b.vars, val = Object.fromEntries(vars.map(v => [v, 0]));
+  const rows = b.data.map(() => el("div", { class: "mx-row" }));
+  const btns = vars.map(v => el("button", { class: "cx-in", onclick: () => { val[v] ^= 1; draw(); } }));
+  const out = el("div", { class: "cx-outs" });
+  const ev = d => d === "0" ? 0 : d === "1" ? 1 : d.endsWith("'") ? 1 - val[d[0]] : val[d];
+  const draw = () => {
+    const s = b.sel.reduce((a, v) => a * 2 + val[v], 0);
+    rows.forEach((r, k) => {
+      r.replaceChildren(el("b", {}, "D" + k), el("span", { class: "mx-sel" }, k.toString(2).padStart(b.sel.length, "0")), el("span", {}, "= " + b.data[k] + " → "), lxBit(ev(b.data[k])));
+      r.classList.toggle("on", k === s);
+    });
+    btns.forEach((x, k) => x.replaceChildren(vars[k] + (b.sel.includes(vars[k]) ? " (S)" : " (data)") + " = ", lxBit(val[vars[k]])));
+    const m = vars.reduce((a, v) => a * 2 + val[v], 0), y = ev(b.data[s]), f = b.on.includes(m) ? 1 : 0;
+    out.replaceChildren(el("span", { class: "cx-out" }, "Y = D" + s + " = ", lxBit(y)),
+      el("span", { class: "muted" }, " · " + vars.join("") + " = " + vars.map(v => val[v]).join("") + " → m" + m + ", F = " + f + (y === f ? " ✓" : " ✗")));
+  };
+  const box = el("div", { class: "trace cx" }, el("div", { class: "label" }, "▶ MUX" + (b.title ? " · " + b.title : "")),
+    el("div", { class: "cx-btns" }, ...btns), el("div", { class: "mx" }, ...rows), out);
+  draw();
+  return box;
+}
+
+// PLA in compact form: input lines (A, A', B, B', …) and outputs as rows, product terms as columns.
+// Each step adds one product term: its × marks appear in the AND array and the OR array.
+// b = {title, inputs: [names], outputs: [names], terms: [{name, text, lits: {A: 0|1}, outs: [names], note}]}
+function lxPla(b) {
+  const lines = b.inputs.flatMap(v => [[v, 1], [v, 0]]), T = b.terms;
+  const cells = [], heads = T.map(t => el("th", {}, t.name));
+  const tbl = el("table", { class: "pla" },
+    el("tr", {}, el("th", {}, ""), ...heads),
+    ...lines.map(([v, p]) => el("tr", {}, el("th", {}, v + (p ? "" : "'")), ...T.map((t, k) => { const c = el("td", {}); cells.push([c, k, t.lits[v] === p]); return c; }))),
+    el("tr", { class: "pla-gap" }, el("td", { colspan: T.length + 1 }, "")),
+    ...b.outputs.map(o => el("tr", {}, el("th", {}, o), ...T.map((t, k) => { const c = el("td", {}); cells.push([c, k, t.outs.includes(o)]); return c; }))));
+  const fs = el("div", { class: "km-f" }), note = el("div", { class: "tr-note" });
+  const box = el("div", { class: "trace" }, el("div", { class: "label" }, "▶ PLA" + (b.title ? " · " + b.title : "")), el("div", { class: "km-wrap" }, tbl), fs, note);
+  const st = lxStepper(T.length + 1, i => {
+    for (const [c, k, x] of cells) { c.textContent = x && k < i ? "×" : ""; c.classList.toggle("cur", k === i - 1); }
+    heads.forEach((h, k) => h.classList.toggle("cur", k === i - 1));
+    fs.replaceChildren(...b.outputs.map(o => el("div", {}, o + " = " + (T.slice(0, i).filter(t => t.outs.includes(o)).map(t => t.text).join(" + ") || "…"))));
+    note.replaceChildren(lessonInline(i === 0 ? "Baris = garis input (biasa dan komplemen) lalu output. Kolom = product term. × = nyambung." : T[i - 1].note || (T[i - 1].name + " = " + T[i - 1].text)));
+  }, box);
+  box.append(st.ctl); st.go(0);
+  return box;
+}
+
+// Clocked state machine: each step is one clock tick. The current state, the input column and the table cell light up.
+// b = {title, states: [[name, code]], inputName, cols: [input values], table: {state: {col: [next, z]}}, start, seq: [inputs], notes: [...]}
+function lxFsm(b) {
+  const nodes = Object.fromEntries(b.states.map(([n, c]) => [n, el("div", { class: "fs-node" }, el("b", {}, n), el("small", {}, c))]));
+  const cell = {}, colH = {};
+  const tbl = el("table", { class: "fs-tbl" },
+    el("tr", {}, el("th", {}, "S \\ " + b.inputName), ...b.cols.map(c => colH[c] = el("th", {}, c))),
+    ...b.states.map(([n, c]) => el("tr", {}, el("th", {}, n + " (" + c + ")"), ...b.cols.map(x => cell[n + x] = el("td", {}, b.table[n][x][0] + ", " + b.table[n][x][1])))));
+  const hist = el("div", { class: "km-f" }), note = el("div", { class: "tr-note" });
+  const path = [b.start];
+  b.seq.forEach(x => path.push(b.table[path[path.length - 1]][x][0]));
+  const box = el("div", { class: "trace fs" }, el("div", { class: "label" }, "▶ " + (lang === "id" ? "Detak clock" : "Clock ticks") + (b.title ? " · " + b.title : "")),
+    el("div", { class: "fs-nodes" }, ...Object.values(nodes)), el("div", { class: "km-wrap" }, tbl), hist, note);
+  const st = lxStepper(b.seq.length + 1, i => {
+    const s = path[Math.min(i, b.seq.length)], x = b.seq[i];
+    for (const [n, d] of Object.entries(nodes)) d.classList.toggle("on", n === s);
+    for (const [k, c] of Object.entries(cell)) c.classList.toggle("cur", x !== undefined && k === s + x);
+    for (const [k, c] of Object.entries(colH)) c.classList.toggle("cur", k === x);
+    hist.replaceChildren(el("span", {}, b.seq.slice(0, i + 1).map((y, k) => path[k] + " --" + y + "/" + b.table[path[k]][y][1] + "→ ").join("") + (i < b.seq.length ? "" : path[i])));
+    note.replaceChildren(lessonInline(x === undefined ? "Inputnya habis. Mesin berhenti di **" + s + "**." :
+      (b.notes && b.notes[i] ? b.notes[i] + " " : "") + "State **" + s + "**, input " + b.inputName + " = **" + x + "** → output Z = **" + b.table[s][x][1] + "**, abis clock pindah ke **" + b.table[s][x][0] + "**."));
+  }, box);
+  box.append(st.ctl); st.go(0);
+  return box;
+}
+
+// Timing diagram that grows one clock period per step. b = {title, cols: [labels], signals: [{name, vals}], notes: [...]}
+function lxWave(b) {
+  const rows = b.signals.map(s => { const bin = s.vals.every(v => v === 0 || v === 1);  // only 0/1 signals get the high/low colour
+    return [s, s.vals.map(v => el("td", { class: "wv" + (bin ? " v" + v : "") }, String(v)))]; });
+  const heads = b.cols.map(c => el("th", {}, c));
+  const tbl = el("table", { class: "wv-tbl" }, el("tr", {}, el("th", {}, ""), ...heads), ...rows.map(([s, cs]) => el("tr", {}, el("th", {}, s.name), ...cs)));
+  const note = el("div", { class: "tr-note" });
+  const box = el("div", { class: "trace" }, el("div", { class: "label" }, "▶ Timing" + (b.title ? " · " + b.title : "")), el("div", { class: "km-wrap" }, tbl), note);
+  const st = lxStepper(b.cols.length, i => {
+    rows.forEach(([, cs]) => cs.forEach((c, k) => { c.style.visibility = k <= i ? "" : "hidden"; c.classList.toggle("cur", k === i); }));
+    heads.forEach((h, k) => h.classList.toggle("cur", k === i));
+    note.replaceChildren(lessonInline((b.notes && b.notes[i]) || ""));
+  }, box, 1100);
+  box.append(st.ctl); st.go(0);
+  return box;
+}
+
 // Slide list with a search over every chapter. Typing filters; with words, the hits from all chapters are listed.
 function lxDrawer(subject, decks, deck, cur) {
   const input = el("input", { type: "search", class: "lx-search", placeholder: lx().search, "aria-label": lx().search });
@@ -136,7 +338,7 @@ function lxDrawer(subject, decks, deck, cur) {
     const hits = [];
     for (const d of decks) d.slides.forEach((s, k) => {
       const text = lxText(s), low = text.toLowerCase();
-      if (words.every(w => low.includes(w))) hits.push(link(d, k, (d === deck ? "" : lx().chapter(d.chapter) + " · ") + s.title, lxSnippet(text, words[0])));
+      if (words.every(w => low.includes(w))) hits.push(link(d, k, (d === deck ? "" : lxCh(d) + " · ") + s.title, lxSnippet(text, words[0])));
     });
     list.replaceChildren(el("div", { class: "lx-hits muted" }, hits.length ? lx().hits(hits.length) : lx().none), ...hits);
     lxMark(list, input.value);
@@ -236,5 +438,32 @@ document.head.append(el("style", {}, `
   .lx-no { color: var(--lx-kick); font-weight: 800; min-width: 2.2em; } .lx-it { display: block; }
   .lx-snip { display: block; font-size: .85rem; color: var(--muted); font-weight: 400; margin-top: 2px; }
   .lx-hits { padding: 6px 10px; font-size: .85rem; }
+  .km-wrap { overflow-x: auto; margin-top: 8px; }
+  .km-grid { display: grid; gap: 4px; width: max-content; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .km-corner { font-size: .8rem; color: var(--muted); align-self: end; padding: 0 6px 4px 0; white-space: nowrap; }
+  .km-head { font-weight: 700; text-align: center; align-self: center; padding: 2px 6px; }
+  .km-cell { position: relative; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 8px; background: var(--card);
+             display: grid; place-items: center; font-size: 1.3rem; transition: background .35s, box-shadow .35s; }
+  .km-cell small { position: absolute; top: 3px; left: 5px; font-size: .65rem; color: var(--muted); }
+  .km-cell.pop b { animation: km-pop .45s ease-out; } .km-cell.flash { animation: km-flash .7s ease-out; }
+  @keyframes km-pop { from { transform: scale(.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @keyframes km-flash { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
+  .km-f { margin-top: 12px; font: 1.15rem ui-monospace, Menlo, Consolas, monospace; }
+  .lx-bit { display: inline-block; min-width: 1.4em; text-align: center; border-radius: 6px; font: 700 .9rem ui-monospace, Menlo, Consolas, monospace; padding: 0 3px; }
+  .lx-bit.b1 { background: var(--right); color: #fff; } .lx-bit.b0 { background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+  .cx-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; } .cx-in { font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .cx-gates, .mx { display: grid; gap: 4px; font: .88rem ui-monospace, Menlo, Consolas, monospace; overflow-x: auto; }
+  .cx-row, .mx-row { display: flex; gap: 8px; align-items: center; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--card);
+                     opacity: .45; transition: opacity .3s, background .3s; flex-wrap: wrap; }
+  .cx-row.hot { opacity: 1; } .mx-row { opacity: .6; } .mx-row.on { opacity: 1; background: var(--accent-soft); border-color: var(--accent); }
+  .cx-type, .mx-sel { color: var(--muted); } .cx-outs { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font: 1.05rem ui-monospace, Menlo, Consolas, monospace; }
+  .pla, .fs-tbl, .wv-tbl { border-collapse: collapse; font: .85rem ui-monospace, Menlo, Consolas, monospace; }
+  .pla th, .pla td, .fs-tbl th, .fs-tbl td, .wv-tbl th, .wv-tbl td { border: 1px solid var(--line); padding: 3px 7px; text-align: center; min-width: 2em; }
+  .pla td { color: var(--accent); font-weight: 800; } .pla-gap td { border: none; height: 6px; padding: 0; }
+  .pla .cur, .fs-tbl .cur, .wv-tbl .cur { background: var(--accent-soft); }
+  .fs-nodes { display: flex; gap: 12px; flex-wrap: wrap; margin: 6px 0 10px; }
+  .fs-node { width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-content: center; text-align: center; transition: all .35s; background: var(--card); }
+  .fs-node small { color: var(--muted); } .fs-node.on { border-color: var(--accent); background: var(--accent-soft); transform: scale(1.12); }
+  .wv.v1 { background: color-mix(in srgb, var(--right) 35%, transparent); font-weight: 800; } .wv.v0 { color: var(--muted); }
   .lx mark { background: #fde047; color: #111; border-radius: 3px; padding: 0 1px; }
 `));
