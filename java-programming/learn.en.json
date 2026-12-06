@@ -1,0 +1,2029 @@
+[
+ {
+  "chapter": 11,
+  "title": "Inheritance and Polymorphism",
+  "sub": "One class hands its contents down to another, and one variable can hold many forms",
+  "slides": [
+   {
+    "title": "Inheritance and Polymorphism",
+    "kind": "section",
+    "sub": "Build a new class from one that already exists, and let one variable hold objects of **many forms**.",
+    "blocks": []
+   },
+   {
+    "title": "The opening problem",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "You have `Circle` and `Rectangle`. Both have `color`, `filled`, and their getters and setters. The code is **copy-pasted** twice."
+     },
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Copy-paste in every class",
+        "kind": "bad",
+        "code": "class Circle {\n  private String color; private boolean filled;\n  public String getColor() { ... }   // exactly the same\n  ...\n}\nclass Rectangle {\n  private String color; private boolean filled;\n  public String getColor() { ... }   // exactly the same\n  ...\n}"
+       },
+       {
+        "label": "Write once, inherit",
+        "kind": "good",
+        "code": "class Shape {\n  private String color; private boolean filled;\n  public String getColor() { ... }\n}\nclass Circle extends Shape { ... }\nclass Rectangle extends Shape { ... }"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "The shared parts go in the **superclass**, once. `Circle` and `Rectangle` just **`extends`** it and add what is special to them."
+     }
+    ]
+   },
+   {
+    "title": "Goals for this chapter",
+    "blocks": [
+     {
+      "t": "goals",
+      "items": [
+       "Make a **subclass** with `extends` and `super`",
+       "Trace **constructor chaining**",
+       "Tell **overriding** from **overloading**",
+       "Explain **polymorphism** and **dynamic binding**",
+       "**Cast** objects + `instanceof`, write a correct `equals`",
+       "Use **`ArrayList`** without falling for the `remove` trap",
+       "Use `protected` and `final`"
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "This chapter gives **lots of output questions** in the mocks: I-7, I-10, I-11, I-35, I-38. Focus on tracing."
+     }
+    ]
+   },
+   {
+    "title": "Superclass, subclass, and super",
+    "kind": "section",
+    "sub": "The **is-a** relationship: a subclass **is a** superclass, plus extras.",
+    "blocks": []
+   },
+   {
+    "title": "Inheriting from a class",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "class Shape {\n  private String color = \"white\";\n  public String getColor() { return color; }\n  public void setColor(String c) { color = c; }\n}\n\nclass Circle extends Shape {          // a Circle IS A Shape\n  private double radius;\n  public Circle(double r) { radius = r; }\n  public double getArea() { return Math.PI * radius * radius; }\n}\n\nCircle c = new Circle(2);\nc.setColor(\"red\");                     // method inherited from Shape\nSystem.out.println(c.getColor());\nSystem.out.printf(\"%.2f%n\", c.getArea());   // Circle's own method",
+      "out": "red\n12.57"
+     },
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Superclass",
+        "text": "`Shape`: the parent class, holds what is general"
+       },
+       {
+        "title": "Subclass",
+        "text": "`Circle`: the child class, more **specific**"
+       },
+       {
+        "title": "`extends`",
+        "text": "the keyword for inheriting"
+       },
+       {
+        "title": "is-a",
+        "text": "a Circle **is a** Shape → inheritance fits"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Inheritance rules",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Rule | Meaning |\n|---|---|\n| A subclass is **not** a smaller part of the superclass | it usually has **more** in it |\n| The superclass's `private` fields | **are inherited**, but can't be reached directly → use getters/setters |\n| Only **one** `extends` | Java has no *multiple inheritance* of classes (many interfaces are fine, Chapter 13) |\n| It must really be **is-a** | `Apple extends Fruit` ✓, `Person extends Head` ✗ (that's has-a) |"
+     },
+     {
+      "t": "trap",
+      "md": "Inside `Circle`, writing `color = \"blue\";` → **compile error**, because `color` is `private` to `Shape`. It has to be `setColor(\"blue\")`."
+     }
+    ]
+   },
+   {
+    "title": "Constructors are not inherited",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Methods are inherited, but **constructors are not**. A subclass constructor **always** calls a superclass constructor first:\n- with a `super(...)` you write yourself, **or**\n- if you write nothing, Java quietly inserts **`super();`** as the first line."
+     },
+     {
+      "t": "code",
+      "code": "public Circle(double r, String color) {\n  super();            // must be the FIRST line (if written)\n  this.radius = r;\n  setColor(color);\n}"
+     },
+     {
+      "t": "trap",
+      "md": "`super(...)` or `this(...)` must be the **first statement** in the constructor. Put it on the second line → compile error."
+     }
+    ]
+   },
+   {
+    "title": "Constructor chaining",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "new Taxi();",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "called",
+           "Taxi()"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`Taxi()` doesn't write `super`, so Java inserts `super()` → jumps to `Car()` first.",
+          "id": "`Taxi()` doesn't write `super`, so Java inserts `super()` → jumps to `Car()` first."
+         }
+        },
+        {
+         "line": 1,
+         "vars": [
+          [
+           "called",
+           "Car() → this(\"2. ...\")"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`Car()` calls `this(...)`, the `Car(String)` constructor.",
+          "id": "`Car()` calls `this(...)`, the `Car(String)` constructor."
+         }
+        },
+        {
+         "line": 1,
+         "vars": [
+          [
+           "called",
+           "Car(String) → super()"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`Car(String)` also gets an inserted `super()` → jumps to `Vehicle()`.",
+          "id": "`Car(String)` also gets an inserted `super()` → jumps to `Vehicle()`."
+         }
+        },
+        {
+         "line": 1,
+         "vars": [
+          [
+           "called",
+           "Vehicle()"
+          ]
+         ],
+         "out": "1. Vehicle\n",
+         "note": {
+          "en": "The one at the top runs **first**.",
+          "id": "The one at the top runs **first**."
+         }
+        },
+        {
+         "line": 1,
+         "vars": [
+          [
+           "called",
+           "Car(String)"
+          ]
+         ],
+         "out": "1. Vehicle\n2. Car (String version)\n",
+         "note": {
+          "en": "Back in `Car(String)`, it prints its argument.",
+          "id": "Back in `Car(String)`, it prints its argument."
+         }
+        },
+        {
+         "line": 1,
+         "vars": [
+          [
+           "called",
+           "Car()"
+          ]
+         ],
+         "out": "1. Vehicle\n2. Car (String version)\n3. Car\n",
+         "note": {
+          "en": "Back in `Car()`, it goes on after `this(...)`.",
+          "id": "Back in `Car()`, it goes on after `this(...)`."
+         }
+        },
+        {
+         "line": 1,
+         "vars": [
+          [
+           "called",
+           "Taxi()"
+          ]
+         ],
+         "out": "1. Vehicle\n2. Car (String version)\n3. Car\n4. Taxi\n",
+         "note": {
+          "en": "Last, the body of `Taxi()` itself.",
+          "id": "Last, the body of `Taxi()` itself."
+         }
+        }
+       ],
+       "title": {
+        "en": "new Taxi()",
+        "id": "new Taxi()"
+       }
+      }
+     },
+     {
+      "t": "code",
+      "code": "class Vehicle {\n  public Vehicle() { System.out.println(\"1. Vehicle\"); }\n}\nclass Car extends Vehicle {\n  public Car() { this(\"2. Car (String version)\"); System.out.println(\"3. Car\"); }\n  public Car(String s) { System.out.println(s); }\n}\nclass Taxi extends Car {\n  public Taxi() { System.out.println(\"4. Taxi\"); }\n}",
+      "label": "The classes"
+     },
+     {
+      "t": "tutor",
+      "md": "The order is always **top to bottom**: grandparent, then parent, then child. Like building a house: foundation first, roof last."
+     }
+    ]
+   },
+   {
+    "title": "A superclass with no no-arg constructor",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Compile error",
+        "kind": "bad",
+        "code": "class Fruit {\n  public Fruit(String name) { }\n}\nclass Apple extends Fruit { }\n// Java inserts Apple() { super(); }\n// but Fruit() doesn't exist!"
+       },
+       {
+        "label": "Correct",
+        "kind": "good",
+        "code": "class Fruit {\n  public Fruit(String name) { }\n}\nclass Apple extends Fruit {\n  public Apple() { super(\"apple\"); }\n}"
+       }
+      ]
+     },
+     {
+      "t": "trap",
+      "md": "As soon as you write a constructor **with parameters**, Java **no longer makes** the empty one for you. A subclass that quietly calls `super()` then fails to compile.\n**Tip:** if a class is meant to be extended, give it a no-arg constructor."
+     }
+    ]
+   },
+   {
+    "title": "Overriding and overloading",
+    "kind": "section",
+    "sub": "Same method name, different behavior.",
+    "blocks": []
+   },
+   {
+    "title": "Overriding a method",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Override** = a subclass rewrites an inherited method with **exactly the same header** (name, parameters, return type) so it behaves differently."
+     },
+     {
+      "t": "code",
+      "code": "class Animal {\n  public String sound() { return \"...\"; }\n  public void speak() { System.out.println(sound()); }\n}\nclass Cat extends Animal {\n  @Override public String sound() { return \"Meow\"; }\n}\nclass Dog extends Animal {\n  @Override public String sound() { return \"Woof\"; }\n}\n\nnew Cat().speak();\nnew Animal().speak();",
+      "out": "Meow\n..."
+     },
+     {
+      "t": "tutor",
+      "md": "`@Override` is **optional**, but use it: if you mistype the header, the compiler complains right away.\nWant to call the parent's version from inside the subclass? Use `super.sound()`."
+     }
+    ]
+   },
+   {
+    "title": "Not everything can be overridden",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Method | Can it be overridden? |\n|---|---|\n| ordinary `public` / `protected` / default | ✓ |\n| `private` | ✗ invisible in the subclass, so you just make a new method |\n| `static` | ✗ only **hidden**, no dynamic binding |\n| `final` | ✗ compile error |"
+     },
+     {
+      "t": "code",
+      "code": "class A {\n  static String who() { return \"A\"; }\n  String me() { return \"A\"; }\n}\nclass B extends A {\n  static String who() { return \"B\"; }   // hiding, not overriding\n  String me() { return \"B\"; }           // overriding\n}\n\nA x = new B();\nSystem.out.println(x.who() + \" \" + x.me());",
+      "out": "A B"
+     },
+     {
+      "t": "trap",
+      "md": "A `static` method follows the **variable's type** (`A`), not the real object. An ordinary method follows the **real object** (`B`)."
+     }
+    ]
+   },
+   {
+    "title": "Override or overload?",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Override: same header",
+        "kind": "good",
+        "code": "class A { void p(double i) { System.out.println(i * 2); } }\nclass B extends A { void p(double i) { System.out.println(i); } }\n\nB b = new B();\nb.p(10);\nb.p(10.0);",
+        "out": "10.0\n10.0"
+       },
+       {
+        "label": "Overload: different parameters",
+        "kind": "good",
+        "code": "class A { void p(double i) { System.out.println(i * 2); } }\nclass B extends A { void p(int i) { System.out.println(i); } }\n\nB b = new B();\nb.p(10);\nb.p(10.0);",
+        "out": "10\n20.0"
+       }
+      ]
+     },
+     {
+      "t": "md",
+      "md": "| | Overriding | Overloading |\n|---|---|---|\n| Where | subclass vs superclass | the same class **or** a subclass |\n| Parameters | **same** | **different** |\n| Return type | same (or a subtype) | anything |\n| Chosen when | **runtime** (the real object) | **compile time** (argument types) |"
+     },
+     {
+      "t": "tutor",
+      "md": "Left: `B` has only **one** `p`, which replaces `A`'s, so both calls print the value as is. Right: `B` has **two** `p`s. `10` matches `p(int)`, `10.0` only matches the `p(double)` inherited from `A` → times 2."
+     }
+    ]
+   },
+   {
+    "title": "The Object class and toString",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Every Java class **quietly `extends Object`**. So every object has `toString()`, `equals()`, `hashCode()`.\nThe built-in `toString()` prints the class name + `@` + a hex number, e.g. `Circle@15db9742`. You usually override it."
+     },
+     {
+      "t": "code",
+      "code": "class Point {\n  int x, y;\n  Point(int x, int y) { this.x = x; this.y = y; }\n  @Override public String toString() { return \"(\" + x + \", \" + y + \")\"; }\n}\n\nPoint p = new Point(3, 4);\nSystem.out.println(p);              // println calls toString()\nSystem.out.println(\"Point \" + p);   // + calls toString() too",
+      "out": "(3, 4)\nPoint (3, 4)"
+     }
+    ]
+   },
+   {
+    "title": "Polymorphism",
+    "kind": "section",
+    "sub": "One supertype variable can hold an object of any subtype.",
+    "blocks": []
+   },
+   {
+    "title": "Supertype variable, subtype object",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "class Animal {\n  public String sound() { return \"...\"; }\n  public void speak() { System.out.println(sound()); }\n}\nclass Cat extends Animal {\n  @Override public String sound() { return \"Meow\"; }\n}\nclass Dog extends Animal {\n  @Override public String sound() { return \"Woof\"; }\n}\n\nAnimal[] zoo = { new Animal(), new Cat(), new Dog() };\nfor (Animal a : zoo)\n  a.speak();",
+      "out": "...\nMeow\nWoof"
+     },
+     {
+      "t": "tutor",
+      "md": "**Polymorphism** = \"many forms\". A variable of type `Animal` may point to a `Cat` or a `Dog`, because a cat **is an** animal.\nThe other way round is **not** allowed: `Cat c = new Animal();` → compile error. Not every animal is a cat."
+     }
+    ]
+   },
+   {
+    "title": "Dynamic binding: which method runs?",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "When `a.speak()` calls `sound()`, Java looks for `sound()` starting at the **class of the real object**, then climbs up until it finds one."
+     },
+     {
+      "t": "flow",
+      "items": [
+       "The real object is a `Cat` → does `Cat` have `sound()`? **Yes** → use it → `\"Meow\"`",
+       "The real object is an `Animal` → does `Animal` have `sound()`? **Yes** → `\"...\"`",
+       "If that class doesn't have it, go up to its superclass, all the way to `Object`"
+      ]
+     },
+     {
+      "t": "trap",
+      "md": "This is exactly mock **I-11** and **I-35**: a method called **from inside the superclass** (even from its constructor!) still uses the **real object's** version."
+     }
+    ]
+   },
+   {
+    "title": "Two moments: matching and binding",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Moment | When | What is checked |\n|---|---|---|\n| **Matching** | compile time | does the **variable's type** have that method? |\n| **Binding** | runtime | the method version of the **real object** |"
+     },
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Compile error",
+        "kind": "bad",
+        "code": "Object o = \"Java\";\nSystem.out.println(o.length());\n// the variable's type is Object,\n// and Object has no length()"
+       },
+       {
+        "label": "Correct",
+        "kind": "good",
+        "code": "Object o = \"Java\";\nSystem.out.println(o.toString());\n// Object has toString() → it compiles,\n// and String's version runs",
+        "out": "Java"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "The compiler only sees the **label on the variable**. What's really inside is only known when the program runs."
+     }
+    ]
+   },
+   {
+    "title": "Casting and equals",
+    "kind": "section",
+    "sub": "Going down from a supertype to a subtype, and comparing objects' contents.",
+    "blocks": []
+   },
+   {
+    "title": "Casting objects",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "- **Upcasting** (subtype → supertype): automatic. `Object o = new Cat();`\n- **Downcasting** (supertype → subtype): must be **written**. `Cat c = (Cat) o;`"
+     },
+     {
+      "t": "code",
+      "code": "Object o = \"Java\";\nString s = (String) o;          // safe: it really is a String\nSystem.out.println(s.length());\nInteger n = (Integer) o;        // compiles, fails when run",
+      "out": "4\nException in thread \"main\" java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer"
+     },
+     {
+      "t": "trap",
+      "md": "A cast to the **wrong type** still compiles, but when it runs → **`ClassCastException`**. Mock 11-23 asks this."
+     }
+    ]
+   },
+   {
+    "title": "Ask first: instanceof",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "Object[] things = { \"hello\", 42, 3.5 };\nfor (Object x : things) {\n  if (x instanceof String)\n    System.out.println(\"String of length \" + ((String) x).length());\n  else if (x instanceof Integer)\n    System.out.println(\"Integer, times 2 = \" + ((Integer) x * 2));\n  else\n    System.out.println(\"other: \" + x);\n}",
+      "out": "String of length 5\nInteger, times 2 = 84\nother: 3.5"
+     },
+     {
+      "t": "md",
+      "md": "`x instanceof T` = `true` if the object in `x` is **a T or a subclass of it**. Mock **I-10** example:\n\n| classes | `h3 instanceof H1` |\n|---|---|\n| `H3 extends H2`, `H2 extends H1` | **true** (a grandchild counts too) |\n| `H4 extends H1`, asked `h4 instanceof H2` | **false** (a sibling, not a descendant) |"
+     },
+     {
+      "t": "tutor",
+      "md": "Always check `instanceof` before a downcast. That way a `ClassCastException` can never happen."
+     }
+    ]
+   },
+   {
+    "title": "The equals method",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Overload, not override!",
+        "kind": "bad",
+        "code": "class P {\n  int x; P(int x) { this.x = x; }\n  public boolean equals(P o) { return x == o.x; }\n}\nObject a = new P(1), b = new P(1);\nSystem.out.println(a.equals(b));",
+        "out": "false"
+       },
+       {
+        "label": "The right override",
+        "kind": "good",
+        "code": "class P {\n  int x; P(int x) { this.x = x; }\n  @Override public boolean equals(Object o) {\n    return o instanceof P && x == ((P) o).x;\n  }\n}\nObject a = new P(1), b = new P(1);\nSystem.out.println(a.equals(b));",
+        "out": "true"
+       }
+      ]
+     },
+     {
+      "t": "trap",
+      "md": "The parameter of `equals` must be **`Object`**. Written as `equals(P o)`, it's an **overload**. A variable of type `Object` still calls the built-in `equals`, which compares **addresses** → `false`."
+     }
+    ]
+   },
+   {
+    "title": "ArrayList",
+    "kind": "section",
+    "sub": "An array that grows and shrinks by itself.",
+    "blocks": []
+   },
+   {
+    "title": "Array or ArrayList?",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| To do | Array | `ArrayList<E>` |\n|---|---|---|\n| Create | `String[] a = new String[10];` | `ArrayList<String> a = new ArrayList<>();` |\n| Get | `a[i]` | `a.get(i)` |\n| Replace | `a[i] = x;` | `a.set(i, x);` |\n| Size | `a.length` | `a.size()` |\n| Add | ✗ fixed size | `a.add(x)`, `a.add(i, x)` |\n| Remove | ✗ | `a.remove(i)`, `a.remove(x)` |\n| Search | your own loop | `a.contains(x)`, `a.indexOf(x)` |"
+     },
+     {
+      "t": "trap",
+      "md": "An `ArrayList` can only hold **objects**: `ArrayList<int>` ✗, `ArrayList<Integer>` ✓ (remember the wrappers from Chapter 10)."
+     }
+    ]
+   },
+   {
+    "title": "Tracing an ArrayList",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "ArrayList<String> cities = new ArrayList<>();\ncities.add(\"Beijing\");\ncities.add(\"Singapore\");\ncities.add(0, \"Jakarta\");\ncities.remove(\"Singapore\");\ncities.set(1, \"Guangzhou\");\nSystem.out.println(cities + \" \" + cities.size());",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "cities",
+           "[]"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "An empty list.",
+          "id": "An empty list."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "cities",
+           "[Beijing]"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`add` appends at the end.",
+          "id": "`add` appends at the end."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "cities",
+           "[Beijing, Singapore]"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "cities",
+           "[Jakarta, Beijing, Singapore]"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`add(0, …)` inserts at the front, the rest shift right.",
+          "id": "`add(0, …)` inserts at the front, the rest shift right."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "cities",
+           "[Jakarta, Beijing]"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`remove(Object)` removes the element **equal to** that value.",
+          "id": "`remove(Object)` removes the element **equal to** that value."
+         }
+        },
+        {
+         "line": 6,
+         "vars": [
+          [
+           "cities",
+           "[Jakarta, Guangzhou]"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`set(1, …)` replaces the element at index 1.",
+          "id": "`set(1, …)` replaces the element at index 1."
+         }
+        },
+        {
+         "line": 7,
+         "vars": [
+          [
+           "cities",
+           "[Jakarta, Guangzhou]"
+          ]
+         ],
+         "out": "[Jakarta, Guangzhou] 2\n",
+         "note": {
+          "en": "ArrayList's `toString` prints with square brackets.",
+          "id": "ArrayList's `toString` prints with square brackets."
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "title": "remove(int) vs remove(Object)",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "ArrayList<Integer> a = new ArrayList<>(Arrays.asList(10, 20, 30));\na.remove(1);                     // int -> removes INDEX 1\nSystem.out.println(a);\na.remove(Integer.valueOf(10));   // Object -> removes the VALUE 10\nSystem.out.println(a);",
+      "out": "[10, 30]\n[30]"
+     },
+     {
+      "t": "trap",
+      "md": "On an `Integer` list, `remove(1)` is an **index**, not the number 1. To remove the value, wrap it first: `remove(Integer.valueOf(1))`.\nMock 11-39/40: `x.remove(1)` on `[Beijing, Singapore]` → becomes `[Beijing]`. `x.remove(2)` → **`IndexOutOfBoundsException`**."
+     }
+    ]
+   },
+   {
+    "title": "Careful: removing inside a loop",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Skips one",
+        "kind": "bad",
+        "code": "ArrayList<Integer> a = new ArrayList<>(Arrays.asList(1, 2, 2, 3));\nfor (int i = 0; i < a.size(); i++)\n  if (a.get(i) == 2) a.remove(i);\nSystem.out.println(a);",
+        "out": "[1, 2, 3]"
+       },
+       {
+        "label": "Loop from the back",
+        "kind": "good",
+        "code": "ArrayList<Integer> a = new ArrayList<>(Arrays.asList(1, 2, 2, 3));\nfor (int i = a.size() - 1; i >= 0; i--)\n  if (a.get(i) == 2) a.remove(i);\nSystem.out.println(a);",
+        "out": "[1, 3]"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "After `remove(1)`, the second 2 **shifts** to index 1. But `i` has already moved on to 2, so it gets skipped. Going from the back, only elements you've already checked shift."
+     }
+    ]
+   },
+   {
+    "title": "Problem: distinct words",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**The task:** from a sentence, take each word **only once**, in order of first appearance."
+     },
+     {
+      "t": "code",
+      "code": "String[] words = \"to be or not to be\".split(\" \");\nArrayList<String> distinct = new ArrayList<>();\nfor (String w : words)\n  if (!distinct.contains(w)) distinct.add(w);\nSystem.out.println(distinct + \" \" + distinct.size());",
+      "out": "[to, be, or, not] 4"
+     },
+     {
+      "t": "tutor",
+      "md": "`contains` uses `equals` inside, so it's safe for Strings."
+     }
+    ]
+   },
+   {
+    "title": "Lists, arrays, and Collections",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "Integer[] arr = {3, 1, 4, 1, 5};\nArrayList<Integer> list = new ArrayList<>(Arrays.asList(arr));  // array -> list\nSystem.out.println(Collections.max(list) + \" \" + Collections.min(list));\nCollections.sort(list);\nSystem.out.println(list);\nInteger[] back = list.toArray(new Integer[0]);                  // list -> array\nSystem.out.println(back.length);",
+      "out": "5 1\n[1, 1, 3, 4, 5]\n5"
+     },
+     {
+      "t": "trap",
+      "md": "`Collections.max(c)` only takes a **collection** (a list). Give it an array `double[] c = {1, 2, 3}` → **compile error** (mock 11-54)."
+     }
+    ]
+   },
+   {
+    "title": "A stack from an ArrayList",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "class MyStack {\n  private ArrayList<Object> list = new ArrayList<>();   // has-a\n  public boolean isEmpty() { return list.isEmpty(); }\n  public void push(Object o) { list.add(o); }\n  public Object pop() { return list.remove(list.size() - 1); }\n  public Object peek() { return list.get(list.size() - 1); }\n}\n\nMyStack s = new MyStack();\ns.push(\"A\"); s.push(\"B\"); s.push(\"C\");\nSystem.out.println(s.pop() + \" \" + s.peek());",
+      "out": "C B"
+     },
+     {
+      "t": "tutor",
+      "md": "Why **not** `class MyStack extends ArrayList`? Because a stack **isn't** a list: with extends, anyone could `add(0, x)` into the middle of the stack. Use **has-a** (a field), so only the stack methods are visible."
+     }
+    ]
+   },
+   {
+    "title": "protected and final",
+    "kind": "section",
+    "sub": "Controlling who can see what, and what can't be changed.",
+    "blocks": []
+   },
+   {
+    "title": "The protected modifier",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Modifier | Same class | Same package | Subclass in another package | Anywhere |\n|---|---|---|---|---|\n| `public` | ✓ | ✓ | ✓ | ✓ |\n| `protected` | ✓ | ✓ | ✓ | ✗ |\n| *(default, nothing written)* | ✓ | ✓ | ✗ | ✗ |\n| `private` | ✓ | ✗ | ✗ | ✗ |"
+     },
+     {
+      "t": "trap",
+      "md": "Mock **I-37**: \"classes in the same package may, other packages (subclasses included) may not\" → **default** (no modifier).\nMock **I-38**: a method in `B` can reach `j` (`protected`) from `A` plus its own `k`, `m`, but **not** `i` (`private` to `A`)."
+     }
+    ]
+   },
+   {
+    "title": "A subclass can't narrow access",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "public becomes default",
+        "kind": "bad",
+        "code": "class A { public void m() { } }\nclass B extends A {\n  void m() { }   // narrower → error\n}"
+       },
+       {
+        "label": "protected becomes public",
+        "kind": "good",
+        "code": "class A { protected void m() { } }\nclass B extends A {\n  public void m() { }   // widened: allowed\n}"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "From narrow to wide: `private` < default < `protected` < `public`. An override may be **the same or wider**, never narrower."
+     }
+    ]
+   },
+   {
+    "title": "The final modifier",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| `final` on… | Meaning |\n|---|---|\n| a class | **can't be extended** (e.g. `String`, `Math`) |\n| a method | **can't be overridden** |\n| a variable | a **constant**, can't change once it has a value |"
+     },
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Extending a final class",
+        "kind": "bad",
+        "code": "final class A { }\nclass B extends A { }   // error"
+       },
+       {
+        "label": "An ordinary class",
+        "kind": "good",
+        "code": "class A { }\nclass B extends A { }   // allowed"
+       }
+      ]
+     },
+     {
+      "t": "trap",
+      "md": "Mock 11-63: a class that **can't** be extended → `final class A { }`. If its constructor is `private` too, the class practically can't be extended either (a subclass can't call `super()`)."
+     }
+    ]
+   },
+   {
+    "title": "Check yourself",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "What does `new C();` print?",
+      "options": [
+       "`C`",
+       "`A B C`",
+       "`C B A`",
+       "`A C`"
+      ],
+      "answer": 1,
+      "why": "Constructor chaining runs from the **top**: `C()` → quietly `super()` → `B()` → `super()` → `A()`. `A` prints first, then `B`, then `C`.",
+      "code": "class A { A() { System.out.print(\"A \"); } }\nclass B extends A { B() { System.out.print(\"B \"); } }\nclass C extends B { C() { System.out.print(\"C\"); } }"
+     },
+     {
+      "t": "quiz",
+      "q": "The output?",
+      "options": [
+       "`10`",
+       "`20`",
+       "`30`",
+       "`0`"
+      ],
+      "answer": 2,
+      "why": "On `new Y()`, the `X()` constructor runs first and calls `set(10)`. Dynamic binding → `Y.set` runs, so `v = 3 * 10 = 30`. Then `print` prints 30.",
+      "code": "class X {\n  int v;\n  X() { set(10); }\n  void set(int i) { v = 2 * i; }\n}\nclass Y extends X {\n  @Override void set(int i) { v = 3 * i; }\n}\nSystem.out.println(new Y().v);"
+     },
+     {
+      "t": "quiz",
+      "q": "`list` holds `[5, 6, 7]` (Integer). After `list.remove(1);` it is?",
+      "options": [
+       "`[6, 7]`",
+       "`[5, 7]`",
+       "`[5, 6]`",
+       "error"
+      ],
+      "answer": 1,
+      "why": "`remove(1)` with an `int` argument = remove **index 1** = the number 6 → `[5, 7]`.",
+      "code": "ArrayList<Integer> list = new ArrayList<>(Arrays.asList(5, 6, 7));\nlist.remove(1);\nSystem.out.println(list);"
+     },
+     {
+      "t": "quiz",
+      "q": "Which one is a **compile error**?",
+      "options": [
+       "`Object o = new Cat();`",
+       "`Animal a = new Cat();`",
+       "`Cat c = new Animal();`",
+       "`Animal a = (Animal) new Cat();`"
+      ],
+      "answer": 2,
+      "why": "A subtype may go into a supertype variable (a cat **is an** animal), but not the other way round. `Cat c = new Animal();` → compile error."
+     },
+     {
+      "t": "quiz",
+      "q": "Pick **all** the true statements about overriding.",
+      "options": [
+       "The method header must be the same",
+       "A `private` method can be overridden",
+       "A `static` method is overridden with dynamic binding",
+       "An override may widen access"
+      ],
+      "answer": [
+       0,
+       3
+      ],
+      "why": "`private` is invisible, so it can't be overridden. `static` is only **hidden**, no dynamic binding. Access may get **wider**, never narrower."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "chapter": 12,
+  "title": "Exception Handling and Text I/O",
+  "sub": "The program doesn't just die when something goes wrong, and it can read and write files",
+  "slides": [
+   {
+    "title": "Exception Handling and Text I/O",
+    "kind": "section",
+    "sub": "How a program can **avoid crashing** when an error happens, and how to save and read data from **files**.",
+    "blocks": []
+   },
+   {
+    "title": "The opening problem",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "The user types **0** as the divisor. The program dies on the spot, and the lines after it never run:"
+     },
+     {
+      "t": "code",
+      "code": "int a = 10, b = 0;\nSystem.out.println(a / b);\nSystem.out.println(\"this line never runs\");",
+      "out": "Exception in thread \"main\" java.lang.ArithmeticException: / by zero"
+     },
+     {
+      "t": "tutor",
+      "md": "**Exception** = an object that represents an error **while the program runs**. If nobody catches it, the program dies and prints a *stack trace* like the one above.\nThis chapter teaches you how to **catch** exceptions and keep going."
+     }
+    ]
+   },
+   {
+    "title": "Goals for this chapter",
+    "blocks": [
+     {
+      "t": "goals",
+      "items": [
+       "Use **try-catch-finally** and understand its flow",
+       "Tell **checked** from **unchecked** exceptions",
+       "Tell **`throw`** from **`throws`**",
+       "Trace an exception that **climbs up** through several methods",
+       "Write **your own exception**",
+       "Write files with **`PrintWriter`**, read them with **`Scanner`**",
+       "Use **try-with-resources**"
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "The mocks often ask: **which lines run** when an exception happens in the middle of a `try`. That's the heart of this chapter."
+     }
+    ]
+   },
+   {
+    "title": "Exception basics",
+    "kind": "section",
+    "sub": "Throw, catch, and carry on.",
+    "blocks": []
+   },
+   {
+    "title": "throw and catch",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Check with if",
+        "kind": "bad",
+        "code": "int a = 10, b = 0;\nif (b != 0)\n  System.out.println(a / b);\nelse\n  System.out.println(\"Divisor can't be 0\");\nSystem.out.println(\"continue\");",
+        "out": "Divisor can't be 0\ncontinue"
+       },
+       {
+        "label": "Use try-catch",
+        "kind": "good",
+        "code": "int a = 10, b = 0;\ntry {\n  System.out.println(a / b);\n} catch (ArithmeticException e) {\n  System.out.println(\"Divisor can't be 0\");\n}\nSystem.out.println(\"continue\");",
+        "out": "Divisor can't be 0\ncontinue"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "The left isn't wrong, but if the error happens **deep inside another method**, an `if` can't tell the caller. An exception can be **thrown** from any method and **caught** by the caller."
+     }
+    ]
+   },
+   {
+    "title": "Throwing your own with throw",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "static int divide(int a, int b) {\n  if (b == 0)\n    throw new ArithmeticException(\"Divisor can't be 0\");   // throw\n  return a / b;\n}\n\n// in main:\ntry {\n  System.out.println(divide(10, 2));\n  System.out.println(divide(10, 0));\n  System.out.println(\"never gets here\");\n} catch (ArithmeticException e) {                     // catch\n  System.out.println(\"Error: \" + e.getMessage());\n}",
+      "out": "5\nError: Divisor can't be 0"
+     },
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "`throw`",
+        "text": "**throws** one exception object: `throw new X(\"message\");`"
+       },
+       {
+        "title": "`try`",
+        "text": "the block of code that **might** fail"
+       },
+       {
+        "title": "`catch (X e)`",
+        "text": "catches exceptions of type **X** (or its subclasses)"
+       },
+       {
+        "title": "The rest of `try`",
+        "text": "once an exception is thrown, the remaining lines in `try` are **skipped**"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Ask again until the input is right",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "Scanner in = new Scanner(System.in);\nboolean again = true;\nwhile (again) {\n  try {\n    System.out.print(\"Number: \");\n    int n = in.nextInt();\n    System.out.println(\"Got \" + n);\n    again = false;\n  } catch (InputMismatchException e) {\n    System.out.println(\"Wrong, it must be a whole number.\");\n    in.nextLine();              // throw away the bad input\n  }\n}",
+      "out": "Number: Wrong, it must be a whole number.\nNumber: Got 5",
+      "label": "The user types abc, then 5"
+     },
+     {
+      "t": "trap",
+      "md": "Forget `in.nextLine()` in the `catch`? The text `abc` stays stuck in the Scanner, `nextInt()` fails again, and again… **an endless loop**."
+     }
+    ]
+   },
+   {
+    "title": "The exception family",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "```\nThrowable\n├── Error                  ← JVM problems, don't catch them (OutOfMemoryError, StackOverflowError)\n└── Exception\n    ├── IOException        ← checked (FileNotFoundException, ...)\n    ├── ... other checked ones\n    └── RuntimeException   ← unchecked\n        ├── ArithmeticException\n        ├── NullPointerException\n        ├── IndexOutOfBoundsException (ArrayIndexOutOfBounds, StringIndexOutOfBounds)\n        ├── ClassCastException\n        ├── IllegalArgumentException (NumberFormatException)\n        └── InputMismatchException\n```"
+     },
+     {
+      "t": "md",
+      "md": "| Kind | Which | Must be caught / declared in `throws`? |\n|---|---|---|\n| **Unchecked** | `RuntimeException`, `Error`, and their subclasses | ✗ usually a programmer bug |\n| **Checked** | everything else (`IOException`, `Exception`, …) | ✓ the compiler forces it |"
+     },
+     {
+      "t": "trap",
+      "md": "`NumberFormatException` is a subclass of **`IllegalArgumentException`**, so it's **unchecked**. `FileNotFoundException` is a subclass of `IOException`, so it's **checked**."
+     }
+    ]
+   },
+   {
+    "title": "Checked: catch or declare",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Compile error",
+        "kind": "bad",
+        "code": "static void read() {\n  throw new IOException(\"failed\");\n  // checked, but not caught\n  // and no throws\n}"
+       },
+       {
+        "label": "Correct",
+        "kind": "good",
+        "code": "static void read() throws IOException {\n  throw new IOException(\"failed\");\n}\n\n// in main:\ntry { read(); }\ncatch (IOException e) { System.out.println(e.getMessage()); }",
+        "out": "failed"
+       }
+      ]
+     },
+     {
+      "t": "md",
+      "md": "| | `throw` | `throws` |\n|---|---|---|\n| Where | **inside** a method | in the method **header** |\n| Holds | **one** exception **object** | a **list of** exception **types** |\n| Means | \"throw it now!\" | \"careful, this method may throw these\" |"
+     },
+     {
+      "t": "tutor",
+      "md": "The **catch or declare** rule: a method that can throw a *checked* exception must catch it itself, **or** write `throws` so its caller deals with it."
+     }
+    ]
+   },
+   {
+    "title": "An exception climbs up through methods",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "static int divide(int a, int b) {\n  return a / b;\n}\nstatic int compute(int x) {\n  int r = divide(10, x);\n  System.out.println(\"result \" + r);\n  return r;\n}\n// in main:\ntry {\n  compute(0);\n  System.out.println(\"done\");\n} catch (ArithmeticException e) {\n  System.out.println(\"caught: \" + e.getMessage());\n}\nSystem.out.println(\"continue\");",
+       "steps": [
+        {
+         "line": 11,
+         "vars": [
+          [
+           "called",
+           "main"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`main` calls `compute(0)`.",
+          "id": "`main` calls `compute(0)`."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "called",
+           "main → compute"
+          ],
+          [
+           "x",
+           "0"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`compute` calls `divide(10, 0)`.",
+          "id": "`compute` calls `divide(10, 0)`."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "called",
+           "main → compute → divide"
+          ],
+          [
+           "b",
+           "0"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`10 / 0` → an **ArithmeticException** is thrown here.",
+          "id": "`10 / 0` → an **ArithmeticException** is thrown here."
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "called",
+           "main → compute"
+          ],
+          [
+           "exception",
+           "ArithmeticException"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`divide` has no `catch` → the exception climbs to `compute`. No `catch` there either, so `println(\"result\")` is **skipped**.",
+          "id": "`divide` has no `catch` → the exception climbs to `compute`. No `catch` there either, so `println(\"result\")` is **skipped**."
+         }
+        },
+        {
+         "line": 11,
+         "vars": [
+          [
+           "called",
+           "main"
+          ],
+          [
+           "exception",
+           "ArithmeticException"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "It climbs again to `main`. This is inside the `try`, so `println(\"done\")` is skipped too.",
+          "id": "It climbs again to `main`. This is inside the `try`, so `println(\"done\")` is skipped too."
+         }
+        },
+        {
+         "line": 14,
+         "vars": [
+          [
+           "e",
+           "/ by zero"
+          ]
+         ],
+         "out": "caught: / by zero\n",
+         "note": {
+          "en": "A matching `catch` is found. It runs here.",
+          "id": "A matching `catch` is found. It runs here."
+         }
+        },
+        {
+         "line": 16,
+         "vars": [],
+         "out": "caught: / by zero\ncontinue\n",
+         "note": {
+          "en": "After the `catch`, the program **continues normally**.",
+          "id": "After the `catch`, the program **continues normally**."
+         }
+        }
+       ]
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "An exception keeps **climbing** from a method to its caller until it meets a matching `catch`. If even `main` doesn't catch it → the program dies."
+     }
+    ]
+   },
+   {
+    "title": "Inside an exception object",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "try {\n  int[] a = new int[2];\n  a[5] = 1;\n} catch (ArrayIndexOutOfBoundsException e) {\n  System.out.println(e.getMessage());\n  System.out.println(e);\n}",
+      "out": "Index 5 out of bounds for length 2\njava.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 2"
+     },
+     {
+      "t": "md",
+      "md": "| Method | Gives |\n|---|---|\n| `getMessage()` | just the message |\n| `toString()` | the **full class name** + `: ` + the message |\n| `printStackTrace()` | `toString()` + the list of methods it passed through (to `System.err`) |\n| `getStackTrace()` | an array of `StackTraceElement` (method name, line number) |"
+     }
+    ]
+   },
+   {
+    "title": "Example: a setter that rejects bad values",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "class Circle {\n  private double radius;\n  public void setRadius(double r) {\n    if (r < 0)\n      throw new IllegalArgumentException(\"Radius can't be negative\");\n    radius = r;\n  }\n  public double getRadius() { return radius; }\n}\n\nCircle c = new Circle();\ntry {\n  c.setRadius(5);\n  c.setRadius(-1);\n} catch (IllegalArgumentException e) {\n  System.out.println(e.getMessage());\n}\nSystem.out.println(c.getRadius());",
+      "out": "Radius can't be negative\n5.0"
+     },
+     {
+      "t": "tutor",
+      "md": "`IllegalArgumentException` is unchecked, so `setRadius` needs no `throws`. The radius stays 5.0, because the line `radius = r` never got to run."
+     }
+    ]
+   },
+   {
+    "title": "finally and friends",
+    "kind": "section",
+    "sub": "What always runs, rethrowing, and your own exceptions.",
+    "blocks": []
+   },
+   {
+    "title": "finally always runs",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "for (int b : new int[]{2, 0}) {\n  try {\n    System.out.println(\"result \" + 10 / b);\n  } catch (ArithmeticException e) {\n    System.out.println(\"error\");\n  } finally {\n    System.out.println(\"finally\");\n  }\n}",
+      "out": "result 5\nfinally\nerror\nfinally"
+     },
+     {
+      "t": "md",
+      "md": "| What happens in `try` | The flow |\n|---|---|\n| No exception | `try` finishes → **`finally`** → continue |\n| Exception, a matching `catch` | rest of `try` skipped → `catch` → **`finally`** → continue |\n| Exception, **no** matching `catch` | rest of `try` skipped → **`finally`** → the exception climbs to the caller |"
+     },
+     {
+      "t": "tutor",
+      "md": "`finally` is for **cleaning up**: closing files, closing connections. It runs no matter what happens."
+     }
+    ]
+   },
+   {
+    "title": "finally even after return",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "static int f() {\n  try {\n    return 1;\n  } finally {\n    System.out.println(\"finally runs\");\n  }\n}\n\nSystem.out.println(f());",
+      "out": "finally runs\n1"
+     },
+     {
+      "t": "trap",
+      "md": "A `return` in `try` **doesn't skip `finally`**. The value `1` is prepared, `finally` runs first, and only then does the method really return.\nIf `finally` has a `return` too, the value from `finally` **wins**."
+     }
+    ]
+   },
+   {
+    "title": "Rethrowing and chained exceptions",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "static void b() throws Exception {\n  throw new Exception(\"failed in b\");\n}\nstatic void a() throws Exception {\n  try {\n    b();\n  } catch (Exception e) {\n    throw new Exception(\"failed in a\", e);   // e becomes the \"cause\"\n  }\n}\n\n// in main:\ntry {\n  a();\n} catch (Exception e) {\n  System.out.println(e.getMessage());\n  System.out.println(e.getCause().getMessage());\n}",
+      "out": "failed in a\nfailed in b"
+     },
+     {
+      "t": "tutor",
+      "md": "**Rethrow**: catch it, do something (say, write a log), then `throw e;` again so the caller knows.\n**Chained**: wrap the old exception in a new, clearer one. The old one can still be fetched with `getCause()`."
+     }
+    ]
+   },
+   {
+    "title": "Writing your own exception",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "class InsufficientFundsException extends Exception {\n  private double shortBy;\n  public InsufficientFundsException(double shortBy) {\n    super(\"Short by \" + shortBy);\n    this.shortBy = shortBy;\n  }\n  public double getShortBy() { return shortBy; }\n}\n\nclass Account {\n  double balance = 100;\n  void withdraw(double x) throws InsufficientFundsException {\n    if (x > balance) throw new InsufficientFundsException(x - balance);\n    balance -= x;\n  }\n}\n\nAccount acc = new Account();\ntry {\n  acc.withdraw(30);\n  acc.withdraw(100);\n  System.out.println(\"never gets here\");\n} catch (InsufficientFundsException e) {\n  System.out.println(e.getMessage() + \", balance \" + acc.balance);\n}",
+      "out": "Short by 30.0, balance 70.0"
+     },
+     {
+      "t": "tutor",
+      "md": "`extends Exception` → **checked** (the caller must deal with it). `extends RuntimeException` → unchecked.\nCall `super(\"message\")` so that `getMessage()` has something in it."
+     }
+    ]
+   },
+   {
+    "title": "When to use exceptions?",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "An exception for ordinary cases",
+        "kind": "bad",
+        "code": "try {\n  System.out.println(s.length());\n} catch (NullPointerException e) {\n  System.out.println(\"s is empty\");\n}"
+       },
+       {
+        "label": "An if is enough",
+        "kind": "good",
+        "code": "if (s != null)\n  System.out.println(s.length());\nelse\n  System.out.println(\"s is empty\");"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "Exceptions are **expensive** (Java has to build a stack trace) and make code harder to read.\nUse them for things that are **really unexpected** and that the caller must handle. If an `if` can check it, just use an `if`."
+     }
+    ]
+   },
+   {
+    "title": "catch order: most specific first",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Compile error",
+        "kind": "bad",
+        "code": "try {\n  int x = 1 / 0;\n} catch (Exception e) {\n  System.out.println(\"general\");\n} catch (ArithmeticException e) {\n  // can never be used\n}"
+       },
+       {
+        "label": "Subclass first",
+        "kind": "good",
+        "code": "try {\n  int x = 1 / 0;\n} catch (ArithmeticException e) {\n  System.out.println(\"arithmetic\");\n} catch (Exception e) {\n  System.out.println(\"general\");\n}",
+        "out": "arithmetic"
+       }
+      ]
+     },
+     {
+      "t": "trap",
+      "md": "`catch` blocks are checked **from the top**. If `Exception` comes first, it catches everything, so the `catch` below can never be used → **compile error**."
+     }
+    ]
+   },
+   {
+    "title": "Multi-catch",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "for (String s : new String[]{\"4\", \"0\", \"abc\"}) {\n  try {\n    System.out.println(100 / Integer.parseInt(s));\n  } catch (ArithmeticException | NumberFormatException e) {\n    System.out.println(\"failed: \" + e.getClass().getSimpleName());\n  }\n}",
+      "out": "25\nfailed: ArithmeticException\nfailed: NumberFormatException"
+     },
+     {
+      "t": "tutor",
+      "md": "Handling is the same? Join them with `|`. The rule: the types **can't** be subclasses of each other."
+     }
+    ]
+   },
+   {
+    "title": "Assertions",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "int age = -3;\nassert age >= 0 : \"negative age: \" + age;"
+     },
+     {
+      "t": "md",
+      "md": "- `assert condition;` or `assert condition : message;`\n- If the condition is `false` → `AssertionError`.\n- **Off by default.** They only run when started with `java -ea Main`.\n- For checking **the programmer's assumptions** during development, not for checking user input."
+     }
+    ]
+   },
+   {
+    "title": "Text I/O",
+    "kind": "section",
+    "sub": "Save data to a file, then read it back.",
+    "blocks": []
+   },
+   {
+    "title": "The File class",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "File f = new File(\"data/scores.txt\");   // just a name, the file may not exist\nSystem.out.println(f.exists());\nSystem.out.println(f.getName());        // scores.txt\nSystem.out.println(f.length());         // size in bytes, 0 if missing\nSystem.out.println(f.isDirectory());\nSystem.out.println(f.getAbsolutePath());\nf.delete();"
+     },
+     {
+      "t": "md",
+      "md": "| Method | Gives |\n|---|---|\n| `exists()`, `isFile()`, `isDirectory()` | whether it exists, and what kind |\n| `getName()`, `getPath()`, `getAbsolutePath()` | name and location |\n| `length()`, `lastModified()` | size, last change time |\n| `delete()`, `renameTo(f2)`, `mkdir()` | change the file/folder |"
+     },
+     {
+      "t": "trap",
+      "md": "`new File(...)` **doesn't create a file** and can't read or write its contents. It's just an \"address\". For the contents use `PrintWriter` and `Scanner`.\nOn Windows, a path in a string uses `\\\\` (`\"c:\\\\book\\\\a.txt\"`), or just use `/`."
+     }
+    ]
+   },
+   {
+    "title": "Writing and reading a file",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "import java.io.*;\nimport java.util.Scanner;\n\npublic class Main {\n  public static void main(String[] args) throws IOException {\n    File f = File.createTempFile(\"scores\", \".txt\");\n\n    try (PrintWriter out = new PrintWriter(f)) {   // write\n      out.println(\"Bob 90\");\n      out.println(\"Sara 85\");\n    }                                              // close() is automatic\n\n    try (Scanner in = new Scanner(f)) {            // read\n      int total = 0;\n      while (in.hasNext()) {\n        String name = in.next();\n        int score = in.nextInt();\n        System.out.println(name + \" -> \" + score);\n        total += score;\n      }\n      System.out.println(\"Total \" + total);\n    }\n    f.delete();\n  }\n}",
+      "out": "Bob -> 90\nSara -> 85\nTotal 175"
+     },
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "`new PrintWriter(file)`",
+        "text": "makes a new file (**overwrites** it if it exists), then `print`/`println`/`printf` into it"
+       },
+       {
+        "title": "`new Scanner(file)`",
+        "text": "reads the file with `next()`, `nextInt()`, `nextLine()`, `hasNext()`"
+       },
+       {
+        "title": "`throws IOException`",
+        "text": "making a `PrintWriter`/`Scanner` from a file can throw `FileNotFoundException` (checked)"
+       },
+       {
+        "title": "try-with-resources",
+        "text": "`try (X x = ...) { }` closes it automatically, no `close()` needed"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "try-with-resources",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Manual close",
+        "kind": "bad",
+        "code": "PrintWriter out = new PrintWriter(f);\nout.println(\"hello\");\nout.close();   // forget this → the file may be empty\n// if println fails, close is never called"
+       },
+       {
+        "label": "Automatic",
+        "kind": "good",
+        "code": "try (PrintWriter out = new PrintWriter(f)) {\n  out.println(\"hello\");\n}   // close() is called even if there's an exception"
+       }
+      ]
+     },
+     {
+      "t": "trap",
+      "md": "`PrintWriter` keeps the text in a **buffer** first. Without `close()`, the file may end up **empty**.\nA resource inside `try (...)` must be a class that `implements AutoCloseable`."
+     }
+    ]
+   },
+   {
+    "title": "How Scanner reads tokens",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "- `next()`, `nextInt()`, `nextDouble()`: **skip leading spaces/newlines**, then read until the next space/newline. The space/newline after it is **not consumed**.\n- `nextLine()`: reads **the rest of the line** up to the newline, then throws the newline away."
+     },
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "The nextInt + nextLine trap",
+        "kind": "bad",
+        "code": "Scanner in = new Scanner(\"25\\nBob Smith\\n\");\nint age = in.nextInt();\nString name = in.nextLine();     // rest of the \"25\" line → \"\"\nSystem.out.println(\"[\" + age + \"][\" + name + \"]\");",
+        "out": "[25][]"
+       },
+       {
+        "label": "Throw away the rest of the line first",
+        "kind": "good",
+        "code": "Scanner in = new Scanner(\"25\\nBob Smith\\n\");\nint age = in.nextInt();\nin.nextLine();                   // throw away the newline\nString name = in.nextLine();\nSystem.out.println(\"[\" + age + \"][\" + name + \"]\");",
+        "out": "[25][Bob Smith]"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "`new Scanner(String)` reads from **text**, not from a file. Handy for practice, and it shows up in questions often."
+     }
+    ]
+   },
+   {
+    "title": "Problem: replace words in a file",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**The task:** `java ReplaceText source.txt target.txt old new` → copy the file, replacing every `old` with `new`."
+     },
+     {
+      "t": "code",
+      "code": "public static void main(String[] args) throws Exception {\n  if (args.length != 4) {\n    System.out.println(\"Usage: java ReplaceText source target old new\");\n    System.exit(1);\n  }\n  File source = new File(args[0]), target = new File(args[1]);\n  if (!source.exists()) { System.out.println(\"Source file doesn't exist\"); System.exit(2); }\n  if (target.exists()) { System.out.println(\"Target file already exists\"); System.exit(3); }\n\n  try (Scanner in = new Scanner(source);\n       PrintWriter out = new PrintWriter(target)) {\n    while (in.hasNextLine())\n      out.println(in.nextLine().replaceAll(args[2], args[3]));\n  }\n}"
+     },
+     {
+      "t": "tutor",
+      "md": "Two resources in one `try (...)`, separated by `;`. They're closed in **reverse** order of opening."
+     }
+    ]
+   },
+   {
+    "title": "Reading from the web",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "URL url = new URL(\"https://www.example.com/index.html\");\ntry (Scanner in = new Scanner(url.openStream())) {\n  int lines = 0;\n  while (in.hasNextLine()) { in.nextLine(); lines++; }\n  System.out.println(lines + \" lines\");\n} catch (MalformedURLException e) {\n  System.out.println(\"The URL is badly formed\");\n} catch (IOException e) {\n  System.out.println(\"Can't connect\");\n}"
+     },
+     {
+      "t": "md",
+      "md": "- `url.openStream()` gives an `InputStream`, which you wrap in a `Scanner`. Reading works just like a file.\n- **Web crawler** = read a page, find every `http...`, put them in a queue (`ArrayList`), visit them one by one, and record the visited ones so you don't go in circles."
+     },
+     {
+      "t": "trap",
+      "md": "`MalformedURLException` is a subclass of `IOException`, so its `catch` has to come **first**."
+     }
+    ]
+   },
+   {
+    "title": "Check yourself",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "The output?",
+      "options": [
+       "`1 2 4 5`",
+       "`1 3 4 5`",
+       "`1 3 5`",
+       "`1 3 4`"
+      ],
+      "answer": 1,
+      "why": "`5 / 0` throws an exception → `print(\"2 \")` is skipped → `catch` (3) → `finally` (4) → continues normally (5).",
+      "code": "try {\n  System.out.print(\"1 \");\n  int x = 5 / 0;\n  System.out.print(\"2 \");\n} catch (ArithmeticException e) {\n  System.out.print(\"3 \");\n} finally {\n  System.out.print(\"4 \");\n}\nSystem.out.print(\"5\");"
+     },
+     {
+      "t": "quiz",
+      "q": "Pick **all** the **checked** exceptions.",
+      "options": [
+       "`IOException`",
+       "`ArithmeticException`",
+       "`NullPointerException`",
+       "`FileNotFoundException`"
+      ],
+      "answer": [
+       0,
+       3
+      ],
+      "why": "Subclasses of `RuntimeException` (Arithmetic, NullPointer) are unchecked. `IOException` and its subclasses (`FileNotFoundException`) are checked."
+     },
+     {
+      "t": "quiz",
+      "q": "The output?",
+      "options": [
+       "`[567]`",
+       "`[ 567]`",
+       "`[]`",
+       "`[34 567]`"
+      ],
+      "answer": 1,
+      "why": "`nextInt()` reads `34` and **stops before the space**. `nextLine()` takes the rest of the line, leading space included → `\" 567\"`.",
+      "code": "Scanner in = new Scanner(\"34 567\");\nint a = in.nextInt();\nString s = in.nextLine();\nSystem.out.println(\"[\" + s + \"]\");"
+     },
+     {
+      "t": "quiz",
+      "q": "What does `f()` return?",
+      "options": [
+       "`1`",
+       "`2`",
+       "compile error",
+       "exception"
+      ],
+      "answer": 1,
+      "why": "`return 1` is prepared, but `finally` runs first and does **`return 2`**. The return from `finally` wins.",
+      "code": "static int f() {\n  try { return 1; }\n  finally { return 2; }\n}"
+     },
+     {
+      "t": "quiz",
+      "q": "The difference between `throw` and `throws`?",
+      "options": [
+       "They're the same",
+       "`throw` goes in the header, `throws` inside the method",
+       "`throw` throws one object inside a method, `throws` lists types in the header",
+       "`throws` is only for unchecked ones"
+      ],
+      "answer": 2,
+      "why": "`throw new X()` = the act of throwing, now. `throws X, Y` = an announcement in the header that this method may throw X or Y."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "chapter": 13,
+  "title": "Abstract Classes and Interfaces",
+  "sub": "Half-finished classes, and contracts that any class can sign",
+  "slides": [
+   {
+    "title": "Abstract Classes and Interfaces",
+    "kind": "section",
+    "sub": "Classes that are **half-finished on purpose**, and **contracts** that can be attached to any class.",
+    "blocks": []
+   },
+   {
+    "title": "The opening problem",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "In Chapter 11, `Shape` has a color. But **what's its area?** `Shape` doesn't know, because the area formula is different for every shape.\nIf you put `getArea()` in `Shape` with `return 0;`, that's a lie. If you leave it out, `shape.getArea()` can't be called (compile error, remember *matching* from Chapter 11)."
+     },
+     {
+      "t": "tutor",
+      "md": "The fix: an **abstract method**. `Shape` says \"every shape **definitely** has `getArea()`, but its children fill in the body\"."
+     }
+    ]
+   },
+   {
+    "title": "Goals for this chapter",
+    "blocks": [
+     {
+      "t": "goals",
+      "items": [
+       "Write **abstract classes** and **abstract methods**",
+       "Know the **rules** of abstract classes (what's allowed, what's an error)",
+       "Use the **`Number`** and **`Calendar`** classes",
+       "Write and use **interfaces**",
+       "Implement **`Comparable`** so objects can be sorted",
+       "Tell **shallow** from **deep** copy with **`Cloneable`**",
+       "Choose: **abstract class or interface?**"
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "Chapter 13 questions in the mocks are mostly about **rules**: \"which one compiles?\". Focus on the rules slide."
+     }
+    ]
+   },
+   {
+    "title": "Abstract classes",
+    "kind": "section",
+    "sub": "Classes you can't `new`: a template for their children.",
+    "blocks": []
+   },
+   {
+    "title": "Abstract classes and methods",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "abstract class Shape {\n  private String color = \"white\";\n  public String getColor() { return color; }\n  public abstract double getArea();          // no body\n  public boolean isBigger(Shape other) {\n    return getArea() > other.getArea();      // used even though it has no body yet\n  }\n}\nclass Circle extends Shape {\n  private double r;\n  Circle(double r) { this.r = r; }\n  public double getArea() { return Math.PI * r * r; }\n}\nclass Square extends Shape {\n  private double s;\n  Square(double s) { this.s = s; }\n  public double getArea() { return s * s; }\n}\n\nShape[] s = { new Circle(1), new Square(2) };\nfor (Shape x : s)\n  System.out.printf(\"%.2f%n\", x.getArea());\nSystem.out.println(s[1].isBigger(s[0]));",
+      "out": "3.14\n4.00\ntrue"
+     },
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "`abstract class`",
+        "text": "a class that **can't** be `new`-ed, only extended"
+       },
+       {
+        "title": "`abstract` method",
+        "text": "just a header + `;`, **no body** `{ }`"
+       },
+       {
+        "title": "Subclass",
+        "text": "**must** fill in every abstract method (or be abstract too)"
+       },
+       {
+        "title": "What for",
+        "text": "a `Shape x` can call `x.getArea()` → polymorphism"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The abstract method is called, the body comes from the child",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "Shape a = new Circle(1);\nShape b = new Square(2);\nboolean result = b.isBigger(a);\nSystem.out.println(result);",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "a",
+           "Circle r=1"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "The variable's type is `Shape`, the real object is a `Circle`.",
+          "id": "The variable's type is `Shape`, the real object is a `Circle`."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "a",
+           "Circle r=1"
+          ],
+          [
+           "b",
+           "Square s=2"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "b.getArea()",
+           "4.0 (Square's version)"
+          ],
+          [
+           "a.getArea()",
+           "3.14… (Circle's version)"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`isBigger` is written in `Shape`, but the `getArea()` calls inside it use **dynamic binding** → the real object's version.",
+          "id": "`isBigger` is written in `Shape`, but the `getArea()` calls inside it use **dynamic binding** → the real object's version."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "result",
+           "true"
+          ]
+         ],
+         "out": "",
+         "note": {
+          "en": "`4.0 > 3.14` → `true`.",
+          "id": "`4.0 > 3.14` → `true`."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "result",
+           "true"
+          ]
+         ],
+         "out": "true\n",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        }
+       ]
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "A superclass can **use** a method that has no body yet. The body is found at runtime, from the real object."
+     }
+    ]
+   },
+   {
+    "title": "Abstract class rules",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Statement | True? |\n|---|---|\n| Abstract methods can **only** be in an abstract class | ✓ |\n| An abstract class **can't** be `new`-ed | ✓ `new Shape()` is an error |\n| An abstract class **may have constructors** | ✓ called through `super()` from its children |\n| An abstract class **may have no** abstract methods at all | ✓ |\n| A subclass of a concrete class **may** be abstract | ✓ (`Object` is concrete, `Shape` is abstract) |\n| A subclass may override a concrete method as **abstract** | ✓ |\n| An abstract class can be used as a **type** | ✓ `Shape[] s = new Shape[10];` (the array, not Shape objects) |\n| An abstract method may be `static` | ✗ |"
+     },
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Ordinary class + abstract method",
+        "kind": "bad",
+        "code": "class A {\n  abstract void m();   // error: A must be abstract\n}"
+       },
+       {
+        "label": "new on an abstract class",
+        "kind": "bad",
+        "code": "abstract class A { }\nA x = new A();         // error"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The Number class",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "`Number` is an **abstract class**, the parent of `Integer`, `Double`, `Long`, `BigInteger`, `BigDecimal`, …\nIt has the abstract methods `intValue()`, `longValue()`, `doubleValue()`, `floatValue()`."
+     },
+     {
+      "t": "code",
+      "code": "Number[] nums = { 5, 2.5, new BigInteger(\"100\") };\ndouble total = 0;\nfor (Number n : nums)\n  total += n.doubleValue();     // each child has its own version\nSystem.out.println(total);",
+      "out": "107.5"
+     },
+     {
+      "t": "trap",
+      "md": "`Number n = 7; Double d = (Double) n;` → compiles, but the real object is an `Integer`, so at runtime: **`ClassCastException`**. Want the number? Use `n.doubleValue()`."
+     }
+    ]
+   },
+   {
+    "title": "Calendar and GregorianCalendar",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "Calendar c = new GregorianCalendar(2026, 11, 4);   // months start at 0 → 11 = December\nSystem.out.println(c.get(Calendar.YEAR));\nSystem.out.println(c.get(Calendar.MONTH));\nSystem.out.println(c.get(Calendar.DAY_OF_MONTH));\nSystem.out.println(c.get(Calendar.DAY_OF_WEEK));     // 1 = Sunday, ..., 7 = Saturday\nc.add(Calendar.DAY_OF_MONTH, 30);\nSystem.out.println(c.get(Calendar.MONTH) + \" \" + c.get(Calendar.DAY_OF_MONTH));",
+      "out": "2026\n11\n4\n6\n0 3"
+     },
+     {
+      "t": "tutor",
+      "md": "`Calendar` is an **abstract class**, and `GregorianCalendar` is its concrete child. A real example of the Chapter 13 pattern.\nDecember 4, 2026 is a **Friday** (6). Add 30 days → January 3, 2027, and the month is `0`."
+     },
+     {
+      "t": "trap",
+      "md": "`MONTH` starts at **0** (January = 0, December = 11), but `DAY_OF_MONTH` starts at **1**."
+     }
+    ]
+   },
+   {
+    "title": "Interfaces",
+    "kind": "section",
+    "sub": "A \"what it can do\" contract that can be attached to any class.",
+    "blocks": []
+   },
+   {
+    "title": "Writing and using an interface",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "interface Flyable {\n  String fly();\n}\nclass Animal { }\nclass Bird extends Animal implements Flyable {\n  public String fly() { return \"flap wings\"; }\n}\nclass Plane implements Flyable {\n  public String fly() { return \"start the jet engines\"; }\n}\n\nObject[] things = { new Bird(), new Plane(), new Animal() };\nfor (Object o : things)\n  if (o instanceof Flyable)\n    System.out.println(((Flyable) o).fly());\n  else\n    System.out.println(\"can't fly\");",
+      "out": "flap wings\nstart the jet engines\ncan't fly"
+     },
+     {
+      "t": "tutor",
+      "md": "`Bird` and `Plane` aren't related at all, but both **can fly**. That's what an interface gives you: a shared ability for classes from different families.\nA class may `extends` **one** class, but `implements` **many** interfaces: `class Duck extends Animal implements Flyable, Swimmable`."
+     }
+    ]
+   },
+   {
+    "title": "What goes in an interface",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| What you write | What the compiler reads |\n|---|---|\n| `int MAX = 10;` | `public static final int MAX = 10;` (a constant) |\n| `void m();` | `public abstract void m();` |\n| `default void n() { ... }` | a method **with a body**, may be overridden (Java 8+) |\n| `static void s() { ... }` | a static method, called as `InterfaceName.s()` |"
+     },
+     {
+      "t": "code",
+      "code": "interface Greeter {\n  String name();\n  default String hello() { return \"Hello, \" + name(); }\n}\nclass Bob implements Greeter {\n  public String name() { return \"Bob\"; }\n}\n\nSystem.out.println(new Bob().hello());",
+      "out": "Hello, Bob"
+     },
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Forgot public",
+        "kind": "bad",
+        "code": "interface I { void m(); }\nclass A implements I {\n  void m() { }   // default < public → error\n}"
+       },
+       {
+        "label": "With public",
+        "kind": "good",
+        "code": "interface I { void m(); }\nclass A implements I {\n  public void m() { }\n}"
+       }
+      ]
+     },
+     {
+      "t": "trap",
+      "md": "Interface methods are automatically **`public`**. The implementing class **must** write `public`, otherwise access gets narrower → compile error."
+     }
+    ]
+   },
+   {
+    "title": "The Comparable interface",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "class Student implements Comparable<Student> {\n  String name; double gpa;\n  Student(String n, double g) { name = n; gpa = g; }\n  @Override public int compareTo(Student o) {\n    if (gpa > o.gpa) return 1;\n    else if (gpa < o.gpa) return -1;\n    else return 0;\n  }\n  @Override public String toString() { return name + \"(\" + gpa + \")\"; }\n}\n\nStudent[] s = { new Student(\"Bob\", 3.2), new Student(\"Sara\", 3.8), new Student(\"Andy\", 2.9) };\nArrays.sort(s);                        // sorts using our compareTo\nSystem.out.println(Arrays.toString(s));\nSystem.out.println(s[0].compareTo(s[2]));",
+      "out": "[Andy(2.9), Bob(3.2), Sara(3.8)]\n-1"
+     },
+     {
+      "t": "md",
+      "md": "`x.compareTo(y)` → **negative** if `x` is smaller, **0** if equal, **positive** if bigger."
+     },
+     {
+      "t": "trap",
+      "md": "`Arrays.sort` and `Collections.sort` need elements that **`implements Comparable`**. If not → **`ClassCastException`** at runtime."
+     }
+    ]
+   },
+   {
+    "title": "Built-in compareTo",
+    "blocks": [
+     {
+      "t": "code",
+      "code": "System.out.println(\"apple\".compareTo(\"jelly\"));  // 'a' - 'j'\nSystem.out.println(\"abc\".compareTo(\"abcde\"));    // length 3 - 5\nSystem.out.println(Integer.valueOf(7).compareTo(3));\nSystem.out.println(Double.valueOf(2.5).compareTo(2.5));",
+      "out": "-9\n-2\n1\n0"
+     },
+     {
+      "t": "tutor",
+      "md": "`String`, `Integer`, `Double`, `Character`, `BigInteger`, `Date`… all of them already `implements Comparable`.\n`String.compareTo` gives the **difference of the first letters that differ**. If one is a prefix of the other, the difference of the **lengths**."
+     }
+    ]
+   },
+   {
+    "title": "Cloneable: shallow vs deep copy",
+    "blocks": [
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Shallow: the array is shared",
+        "kind": "bad",
+        "code": "class Course implements Cloneable {\n  String name; int[] scores;\n  Course(String n, int[] v) { name = n; scores = v; }\n  @Override public Course clone() {\n    try {\n      return (Course) super.clone();       // copies the fields as they are\n    } catch (CloneNotSupportedException e) { return null; }\n  }\n}\n\nCourse a = new Course(\"A\", new int[]{80, 90});\nCourse b = a.clone();\nb.scores[0] = 0;\nSystem.out.println(a == b);\nSystem.out.println(a.scores == b.scores);\nSystem.out.println(a.scores[0]);",
+        "out": "false\ntrue\n0"
+       },
+       {
+        "label": "Deep: the array is copied too",
+        "kind": "good",
+        "code": "class Course implements Cloneable {\n  String name; int[] scores;\n  Course(String n, int[] v) { name = n; scores = v; }\n  @Override public Course clone() {\n    try {\n      Course c = (Course) super.clone();\n      c.scores = scores.clone();           // the array is copied too\n      return c;\n    } catch (CloneNotSupportedException e) { return null; }\n  }\n}\n\nCourse a = new Course(\"A\", new int[]{80, 90});\nCourse b = a.clone();\nb.scores[0] = 0;\nSystem.out.println(a == b);\nSystem.out.println(a.scores == b.scores);\nSystem.out.println(a.scores[0]);",
+        "out": "false\nfalse\n80"
+       }
+      ]
+     },
+     {
+      "t": "tutor",
+      "md": "`super.clone()` copies the fields **as they are**. An `int` field gets its value copied, but for an array/object field only the **address** is copied → `a` and `b` hold the **same** array. That's a **shallow copy**.\n**Deep copy** = the object fields are cloned too."
+     },
+     {
+      "t": "trap",
+      "md": "`Cloneable` is a **marker interface**: it's empty, just a tag. Forgot `implements Cloneable`? `super.clone()` throws **`CloneNotSupportedException`**."
+     }
+    ]
+   },
+   {
+    "title": "Interface or abstract class?",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| | Abstract class | Interface |\n|---|---|---|\n| Fields | anything | only `public static final` |\n| Constructors | **yes** | **no** |\n| Methods | anything (abstract or concrete) | abstract, `default`, `static` |\n| Inherited | only **one** (`extends`) | **many** (`implements A, B`) |\n| Relationship | **strong is-a**: \"a Circle **is a** Shape\" | **is-kind-of / can**: \"a Bird **can** fly\" |"
+     },
+     {
+      "t": "tutor",
+      "md": "A simple rule of thumb: a clear family relationship (parent-child) → **abstract class**. A trait or ability that can be attached to anyone → **interface**.\nAn interface can also `extends` other interfaces, **more than one** even: `interface C extends A, B`."
+     },
+     {
+      "t": "trap",
+      "md": "Two interfaces with a **constant** of the same name, or a **default method** with the same header → a class implementing both must override it to make it clear (otherwise, compile error)."
+     }
+    ]
+   },
+   {
+    "title": "Problem: a Rational class",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**The task:** make a fraction that is always **reduced** (using the gcd), can be added, and can be compared."
+     },
+     {
+      "t": "code",
+      "code": "class Rational implements Comparable<Rational> {\n  private long a, b;                       // means a/b, b is always positive\n  Rational(long a, long b) {\n    long g = gcd(Math.abs(a), Math.abs(b));\n    this.a = (b > 0 ? 1 : -1) * a / g;\n    this.b = Math.abs(b) / g;\n  }\n  static long gcd(long x, long y) { return y == 0 ? x : gcd(y, x % y); }\n  Rational add(Rational o) { return new Rational(a * o.b + b * o.a, b * o.b); }\n  @Override public int compareTo(Rational o) { return Long.compare(a * o.b, o.a * b); }\n  @Override public String toString() { return b == 1 ? a + \"\" : a + \"/\" + b; }\n}\n\nRational x = new Rational(1, 2), y = new Rational(1, 3);\nSystem.out.println(x.add(y));\nSystem.out.println(new Rational(4, -6));\nSystem.out.println(x.compareTo(y));\nSystem.out.println(new Rational(2, 4).add(new Rational(1, 2)));",
+      "out": "5/6\n-2/3\n1\n1"
+     },
+     {
+      "t": "tutor",
+      "md": "The constructor reduces right away: `4/-6` → divide by the gcd 2 → move the minus sign to the top → `-2/3`.\nThe object is **immutable** (no setters), and `add` makes a **new** object. Just like `BigInteger` in Chapter 10."
+     }
+    ]
+   },
+   {
+    "title": "Class design guidelines",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Principle | Meaning |\n|---|---|\n| **Cohesion** | one class = one thing. `Student` doesn't handle teachers' salaries |\n| **Consistency** | uniform names and style, give a no-arg constructor when it makes sense |\n| **Encapsulation** | `private` fields, access through getters/setters |\n| **Clarity** | methods whose purpose is easy to guess, not depending on call order |\n| **Completeness** | provide the methods users would reasonably need |\n| **Instance vs static** | data that differs per object → instance. Shared data → `static` |\n| **Inheritance vs composition** | is-a → `extends`, has-a → a field |"
+     },
+     {
+      "t": "compare",
+      "items": [
+       {
+        "label": "Bad design",
+        "kind": "bad",
+        "code": "class Account {\n  public double balance;          // anyone can change it\n  public static String owner;     // every account has the same owner?!\n}"
+       },
+       {
+        "label": "Better",
+        "kind": "good",
+        "code": "class Account {\n  private double balance;\n  private String owner;\n  public double getBalance() { return balance; }\n  public void deposit(double x) { if (x > 0) balance += x; }\n}"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Check yourself",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "Which one **compiles**?",
+      "options": [
+       "`class A { abstract void m(); }`",
+       "`abstract class A { abstract void m() { } }`",
+       "`abstract class A { abstract void m(); }`",
+       "`abstract class A { void m(); }`"
+      ],
+      "answer": 2,
+      "why": "An abstract method must be in an abstract class **and** have no body. An ordinary (non-abstract) method must have a body."
+     },
+     {
+      "t": "quiz",
+      "q": "The output?",
+      "options": [
+       "`7.0`",
+       "`7`",
+       "compile error",
+       "`ClassCastException` at runtime"
+      ],
+      "answer": 3,
+      "why": "`7` is autoboxed into an **`Integer`**. The cast `Number` → `Double` compiles (Double is a subclass of Number), but the real object is an Integer → an error at runtime.",
+      "code": "Number n = 7;\nDouble d = (Double) n;\nSystem.out.println(d);"
+     },
+     {
+      "t": "quiz",
+      "q": "The output?",
+      "options": [
+       "`9`",
+       "`1`",
+       "`0`",
+       "compile error"
+      ],
+      "answer": 1,
+      "why": "`clone()` on an array makes a **new** array. `b[0] = 9` doesn't change `a`.",
+      "code": "int[] a = {1, 2};\nint[] b = a.clone();\nb[0] = 9;\nSystem.out.println(a[0]);"
+     },
+     {
+      "t": "quiz",
+      "q": "In `interface I { int X = 5; }`, `X` is…",
+      "options": [
+       "an ordinary instance variable",
+       "`private static`",
+       "`public static final`",
+       "`public abstract`"
+      ],
+      "answer": 2,
+      "why": "Every field in an interface is automatically **`public static final`** = a constant. `I.X = 6;` → compile error."
+     },
+     {
+      "t": "quiz",
+      "q": "Pick **all** the true ones.",
+      "options": [
+       "An abstract class may have constructors",
+       "An interface may have constructors",
+       "One class may implement many interfaces",
+       "An abstract class can be `new`-ed if it has no abstract methods"
+      ],
+      "answer": [
+       0,
+       2
+      ],
+      "why": "An interface **has no** constructors. An abstract class **still can't** be `new`-ed, even with no abstract methods in it."
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,4 +1,5 @@
-"""Builds java-programming/learn.json (the "Belajar ala tutor" decks shown by learn.js) from decks/chNN.py.
+"""Builds java-programming/learn.json (the "Belajar ala tutor" decks shown by learn.js) from decks/chNN.py,
+and java-programming/learn.en.json (the English decks) from decks/en/chNN.py.
 
 Every snippet marked with run= is compiled and run with the local JDK first, and must print exactly its shown
 output (or its expect=); every trace must end with Java's real output. One wrong snippet stops the build.
@@ -11,6 +12,7 @@ sys.path[:0] = [HERE, os.path.join(HERE, "decks")]  # jdk.py, and blocks.py for 
 import jdk  # noqa: E402
 
 OUT = os.path.join(HERE, "..", "..", "java-programming", "learn.json")
+OUT_EN = os.path.join(HERE, "..", "..", "java-programming", "learn.en.json")
 
 
 def test_of(run, src):
@@ -31,24 +33,28 @@ def checked(item, where):
     return item
 
 
-decks = []
-for f in sorted(glob.glob(os.path.join(HERE, "decks", "ch*.py"))):
-    spec = importlib.util.spec_from_file_location(os.path.basename(f)[:-3], f)
-    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-    slides = []
-    for n, s in enumerate(m.SLIDES, 1):
-        blocks = []
-        for k, b in enumerate(s["blocks"], 1):
-            where = f"{os.path.basename(f)} slide {n} ({s['title']}) block {k}"
-            if b["t"] == "trace":
-                blocks.append({"t": "trace", "trace": jdk.build_trace(b["_trace"], where)})
-            elif b["t"] == "compare":
-                blocks.append({"t": "compare", "items": [checked(x, where + f" side {j}") for j, x in enumerate(b["items"], 1)]})
-            else:
-                blocks.append(checked(b, where))
-        slides.append(dict(s, blocks=blocks))
-    decks.append({"chapter": m.CHAPTER, "title": m.TITLE, "sub": m.SUB, "slides": slides})
-    print(f"{os.path.basename(f)}: {len(slides)} slides checked")
+def build(folder, out):
+    decks = []
+    for f in sorted(glob.glob(os.path.join(folder, "ch*.py"))):
+        spec = importlib.util.spec_from_file_location(os.path.basename(f)[:-3], f)
+        m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        slides = []
+        for n, s in enumerate(m.SLIDES, 1):
+            blocks = []
+            for k, b in enumerate(s["blocks"], 1):
+                where = f"{os.path.relpath(f, HERE)} slide {n} ({s['title']}) block {k}"
+                if b["t"] == "trace":
+                    blocks.append({"t": "trace", "trace": jdk.build_trace(b["_trace"], where)})
+                elif b["t"] == "compare":
+                    blocks.append({"t": "compare", "items": [checked(x, where + f" side {j}") for j, x in enumerate(b["items"], 1)]})
+                else:
+                    blocks.append(checked(b, where))
+            slides.append(dict(s, blocks=blocks))
+        decks.append({"chapter": m.CHAPTER, "title": m.TITLE, "sub": m.SUB, "slides": slides})
+        print(f"{os.path.relpath(f, HERE)}: {len(slides)} slides checked")
+    json.dump(decks, open(out, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
+    print("wrote", os.path.relpath(out), "-", len(decks), "chapters")
 
-json.dump(decks, open(OUT, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
-print("wrote", os.path.relpath(OUT), "-", len(decks), "chapters")
+
+build(os.path.join(HERE, "decks"), OUT)            # Indonesian, the main decks
+build(os.path.join(HERE, "decks", "en"), OUT_EN)   # English twins; learn.js falls back to Indonesian for chapters without one

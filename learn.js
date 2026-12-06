@@ -18,10 +18,16 @@ const LX = {
 };
 const lx = () => LX[lang] || LX.en;
 const lxCh = d => d.unit ? d.unit + " " + d.chapter : lx().chapter(d.chapter);  // a deck can say "PR 3" instead of "BAB 3"
+// The decks in the current language: <subject>/learn.en.json replaces the chapters it has, the rest stay as learn.json.
+async function lxDecks(subject) {
+  const decks = await load(subject.id, "learn");
+  const en = decks && lang === "en" && await load(subject.id, "learn.en");
+  return en ? decks.map(d => en.find(e => e.chapter === d.chapter) || d) : decks;
+}
 let lxQuery = "";  // the search words, highlighted on the slide that was opened from a search result
 
 async function renderLearnList(subject) {
-  const decks = await load(subject.id, "learn");
+  const decks = await lxDecks(subject);
   if (!decks) return renderSubject(subject);
   app.replaceChildren(topbar("#/" + subject.id, "← " + subject.name), el("h1", {}, lx().title),
     el("p", { class: "muted" }, decks[0].unit ? lx().sub(decks.length).replace(/^\d+ \S+/, decks.length + " " + decks[0].unit) : lx().sub(decks.length)),
@@ -30,7 +36,7 @@ async function renderLearnList(subject) {
 }
 
 async function renderLearn(subject, ch, n) {
-  const decks = await load(subject.id, "learn");
+  const decks = await lxDecks(subject);
   const deck = decks && decks.find(d => d.chapter === ch);
   if (!deck) return renderLearnList(subject);
   const i = Math.min(Math.max(n - 1, 0), deck.slides.length - 1), s = deck.slides[i];
