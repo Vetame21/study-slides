@@ -271,3 +271,62 @@ SLIDES += [
         conv_quiz("**2102₃ = ?₁₀**", "2102", 3, 10, ["59", "68", "2102"],
                   "2×27 + 1×9 + 0×3 + 2×1 = 54 + 9 + 0 + 2 = **65**.")),
 ]
+
+# Extra hex practice: worked examples computed by the step functions, every answer by conv_quiz.
+SLIDES += [
+    section("Khusus heksa", "Heksa paling sering keluar. Tiga contoh lengkap, terus 8 soal dari gampang ke susah."),
+
+    slide("Contoh 1 · heksa → desimal",
+        to_dec_steps("2AF.8", 16, "2AF.8₁₆ → desimal"),
+        tutor("Pangkat 16 yang perlu diinget: **1, 16, 256, 4096**. Di kanan koma: 16⁻¹ = **1/16 = 0.0625**. Jadi .8₁₆ = 8/16 = **0.5**.")),
+
+    slide("Contoh 2 · heksa → biner",
+        expand_steps("2AF.8", 16, "2AF.8₁₆ → biner"),
+        trap("Tiap digit heksa **wajib 4 bit**. 2 itu **0010**, bukan 10. Kalau ditulis 10, semua bit di belakangnya geser.")),
+
+    slide("Contoh 3 · desimal → heksa",
+        division_steps(687, 16, "687₁₀ → heksa"),
+        md("Sisa 10–15 ditulis pakai **huruf**: sisa 15 → **F**, sisa 10 → **A**. Cek balik: 2AF₁₆ = 512 + 160 + 15 = **687**. ✓"),
+        trap("Sisa dibaca dari **bawah ke atas**. Dibaca dari atas jadinya FA2, salah.")),
+
+    slide("Oktal ↔ heksa: lewat biner",
+        flow("Ubah tiap digit ke biner: oktal → **3 bit**, heksa → **4 bit**",
+             "Gabungin jadi satu deret biner",
+             "Potong ulang **dari titik**: ke heksa per **4 bit**, ke oktal per **3 bit**. Kurang? tambah 0 di kiri"),
+        md("Contoh: 725₈ → 111 010 101 → **1 1101 0101** → 0001 1101 0101 → **1D5₁₆**."),
+        tutor("Jangan lewat desimal, kelamaan. Biner itu \"bahasa tengah\" antara oktal sama heksa.")),
+]
+
+SLIDES += [
+    slide("Soal heksa 1 · ke desimal",
+        conv_quiz("**7E₁₆ = ?₁₀**", "7E", 16, 10, ["113", "231", "714"],
+                  "7 × 16 + E × 1 = 112 + **14** = **126**. 113 itu kalau E dihitung 1, 231 itu kalau posisinya kebalik, 714 itu kalau angkanya cuma ditempel.")),
+
+    slide("Soal heksa 2 · ke desimal pakai koma",
+        conv_quiz("**1A.C₁₆ = ?₁₀**", "1A.C", 16, 10, ["26.12", "17.75", "26.6"],
+                  "1 × 16 + 10 = 26. Koma: C × 16⁻¹ = 12/16 = **0.75**. Jadi **26.75**. 26.12 itu kalau C dikira desimal .12.")),
+
+    slide("Soal heksa 3 · desimal → heksa",
+        conv_quiz("**250₁₀ = ?₁₆**", "250", 10, 16, ["AF", "1510", "9A"],
+                  "250 ÷ 16 = 15 sisa **10 (A)**. 15 ÷ 16 = 0 sisa **15 (F)**. Dibaca dari bawah: **FA**. AF itu kalau dibaca dari atas, 1510 itu kalau 15 dan 10 gak diubah jadi huruf.")),
+
+    slide("Soal heksa 4 · desimal → heksa",
+        conv_quiz("**1000₁₀ = ?₁₆**", "1000", 10, 16, ["8E3", "3148", "3E80"],
+                  "1000 ÷ 16 = 62 sisa **8**. 62 ÷ 16 = 3 sisa **14 (E)**. 3 ÷ 16 = 0 sisa **3**. Dari bawah: **3E8**. Cek: 3 × 256 + 14 × 16 + 8 = 768 + 224 + 8 = 1000. ✓")),
+
+    slide("Soal heksa 5 · heksa → biner",
+        conv_quiz("**9C3₁₆ = ?₂**", "9C3", 16, 2, ["1001110011", "10011100011", "11000011"],
+                  "9 → 1001, C → 1100, 3 → **0011** → **100111000011**. 1001110011 itu kalau 3 ditulis 11 aja (nol depannya dibuang).")),
+
+    slide("Soal heksa 6 · biner pakai koma → heksa",
+        conv_quiz("**1011011.101₂ = ?₁₆**", "1011011.101", 2, 16, ["B3.A", "5B.5", "5B.101"],
+                  "Bulat, potong dari titik ke kiri: 0101 1011 → **5B**. Koma: .101 → **1010** (nol di kanan) → **A**. Jadi **5B.A**. B3 itu kalau dipotong dari kiri, .5 itu kalau nolnya di kiri (0101).")),
+
+    slide("Soal heksa 7 · oktal → heksa",
+        conv_quiz("**725₈ = ?₁₆**", "725", 8, 16, ["725", "EA1", "469"],
+                  "111 010 101 → potong 4 dari kanan: 1 1101 0101 → **1D5**. 469 itu nilai desimalnya (bukan heksa), EA1 itu kalau dipotong dari kiri.")),
+
+    slide("Soal heksa 8 · heksa → oktal",
+        conv_quiz("**3F2₁₆ = ?₈**", "3F2", 16, 8, ["7710", "1010", "3762"],
+                  "0011 1111 0010 → 1111110010 → potong 3 dari kanan: 1 111 110 010 → **1762**. 1010 itu nilai desimalnya, 7710 itu kalau dipotong dari kiri.")),
+]

@@ -1954,6 +1954,555 @@
       "why": "2×27 + 1×9 + 0×3 + 2×1 = 54 + 9 + 0 + 2 = **65**."
      }
     ]
+   },
+   {
+    "title": "Khusus heksa",
+    "kind": "section",
+    "sub": "Heksa paling sering keluar. Tiga contoh lengkap, terus 8 soal dari gampang ke susah.",
+    "blocks": []
+   },
+   {
+    "title": "Contoh 1 · heksa → desimal",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "2 × 16² = 512\nA × 16¹ = 160\nF × 16⁰ = 15\n8 × 16⁻¹ = 0.5",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "digit",
+           "2"
+          ],
+          [
+           "posisi",
+           "2"
+          ],
+          [
+           "nilai",
+           "512"
+          ]
+         ],
+         "out": "jumlah = 512",
+         "note": {
+          "en": "Digit **2** ada di posisi **2**, jadi nilainya 2 × 16².",
+          "id": "Digit **2** ada di posisi **2**, jadi nilainya 2 × 16²."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "digit",
+           "A"
+          ],
+          [
+           "posisi",
+           "1"
+          ],
+          [
+           "nilai",
+           "160"
+          ]
+         ],
+         "out": "jumlah = 672",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "digit",
+           "F"
+          ],
+          [
+           "posisi",
+           "0"
+          ],
+          [
+           "nilai",
+           "15"
+          ]
+         ],
+         "out": "jumlah = 687",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "digit",
+           "8"
+          ],
+          [
+           "posisi",
+           "-1"
+          ],
+          [
+           "nilai",
+           "0.5"
+          ]
+         ],
+         "out": "jumlah = 687.5",
+         "note": {
+          "en": "Di kanan koma pangkatnya **negatif**: 2⁻¹ = 0.5, 2⁻² = 0.25, dst.",
+          "id": "Di kanan koma pangkatnya **negatif**: 2⁻¹ = 0.5, 2⁻² = 0.25, dst."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "jumlah",
+           "687.5"
+          ]
+         ],
+         "out": "2AF.8₁₆ = 687.5₁₀",
+         "note": {
+          "en": "Jumlahin semua nilainya. Selesai.",
+          "id": "Jumlahin semua nilainya. Selesai."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "2AF.8₁₆ → desimal",
+        "id": "2AF.8₁₆ → desimal"
+       }
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "Pangkat 16 yang perlu diinget: **1, 16, 256, 4096**. Di kanan koma: 16⁻¹ = **1/16 = 0.0625**. Jadi .8₁₆ = 8/16 = **0.5**."
+     }
+    ]
+   },
+   {
+    "title": "Contoh 2 · heksa → biner",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "2 → 0010\nA → 1010\nF → 1111\n. (titik)\n8 → 1000",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "digit",
+           "2"
+          ],
+          [
+           "bit",
+           "0010"
+          ]
+         ],
+         "out": "0010",
+         "note": {
+          "en": "Tiap digit jadi **tepat 4 bit**, nol di depannya jangan dibuang.",
+          "id": "Tiap digit jadi **tepat 4 bit**, nol di depannya jangan dibuang."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "digit",
+           "A"
+          ],
+          [
+           "bit",
+           "1010"
+          ]
+         ],
+         "out": "00101010",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "digit",
+           "F"
+          ],
+          [
+           "bit",
+           "1111"
+          ]
+         ],
+         "out": "001010101111",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [],
+         "out": "001010101111.",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "digit",
+           "8"
+          ],
+          [
+           "bit",
+           "1000"
+          ]
+         ],
+         "out": "001010101111.1000",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "hasil",
+           "1010101111.1"
+          ]
+         ],
+         "out": "2AF.8₁₆ = 1010101111.1₂",
+         "note": {
+          "en": "Terakhir: nol di **paling kiri** (dan di paling kanan setelah koma) boleh dibuang.",
+          "id": "Terakhir: nol di **paling kiri** (dan di paling kanan setelah koma) boleh dibuang."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "2AF.8₁₆ → biner",
+        "id": "2AF.8₁₆ → biner"
+       }
+      }
+     },
+     {
+      "t": "trap",
+      "md": "Tiap digit heksa **wajib 4 bit**. 2 itu **0010**, bukan 10. Kalau ditulis 10, semua bit di belakangnya geser."
+     }
+    ]
+   },
+   {
+    "title": "Contoh 3 · desimal → heksa",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "687 ÷ 16 = 42  sisa F\n42 ÷ 16 = 2  sisa A\n2 ÷ 16 = 0  sisa 2",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "dibagi",
+           "687"
+          ],
+          [
+           "hasil",
+           "42"
+          ],
+          [
+           "sisa",
+           "F"
+          ]
+         ],
+         "out": "digit (dibaca dari bawah): F",
+         "note": {
+          "en": "Bagi terus sama basisnya. **Sisanya** itu digit paling kanan.",
+          "id": "Bagi terus sama basisnya. **Sisanya** itu digit paling kanan."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "dibagi",
+           "42"
+          ],
+          [
+           "hasil",
+           "2"
+          ],
+          [
+           "sisa",
+           "A"
+          ]
+         ],
+         "out": "digit (dibaca dari bawah): AF",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "dibagi",
+           "2"
+          ],
+          [
+           "hasil",
+           "0"
+          ],
+          [
+           "sisa",
+           "2"
+          ]
+         ],
+         "out": "digit (dibaca dari bawah): 2AF",
+         "note": {
+          "en": "Hasil baginya 0 → berhenti. Sisa terakhir ini digit paling **kiri**.",
+          "id": "Hasil baginya 0 → berhenti. Sisa terakhir ini digit paling **kiri**."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "hasil",
+           "2AF"
+          ]
+         ],
+         "out": "687₁₀ = 2AF₁₆",
+         "note": {
+          "en": "Sisa dibaca dari **bawah ke atas**.",
+          "id": "Sisa dibaca dari **bawah ke atas**."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "687₁₀ → heksa",
+        "id": "687₁₀ → heksa"
+       }
+      }
+     },
+     {
+      "t": "md",
+      "md": "Sisa 10–15 ditulis pakai **huruf**: sisa 15 → **F**, sisa 10 → **A**. Cek balik: 2AF₁₆ = 512 + 160 + 15 = **687**. ✓"
+     },
+     {
+      "t": "trap",
+      "md": "Sisa dibaca dari **bawah ke atas**. Dibaca dari atas jadinya FA2, salah."
+     }
+    ]
+   },
+   {
+    "title": "Oktal ↔ heksa: lewat biner",
+    "blocks": [
+     {
+      "t": "flow",
+      "items": [
+       "Ubah tiap digit ke biner: oktal → **3 bit**, heksa → **4 bit**",
+       "Gabungin jadi satu deret biner",
+       "Potong ulang **dari titik**: ke heksa per **4 bit**, ke oktal per **3 bit**. Kurang? tambah 0 di kiri"
+      ]
+     },
+     {
+      "t": "md",
+      "md": "Contoh: 725₈ → 111 010 101 → **1 1101 0101** → 0001 1101 0101 → **1D5₁₆**."
+     },
+     {
+      "t": "tutor",
+      "md": "Jangan lewat desimal, kelamaan. Biner itu \"bahasa tengah\" antara oktal sama heksa."
+     }
+    ]
+   },
+   {
+    "title": "Soal heksa 1 · ke desimal",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**7E₁₆ = ?₁₀**",
+      "options": [
+       "231",
+       "113",
+       "714",
+       "126"
+      ],
+      "answer": 3,
+      "why": "7 × 16 + E × 1 = 112 + **14** = **126**. 113 itu kalau E dihitung 1, 231 itu kalau posisinya kebalik, 714 itu kalau angkanya cuma ditempel."
+     }
+    ]
+   },
+   {
+    "title": "Soal heksa 2 · ke desimal pakai koma",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**1A.C₁₆ = ?₁₀**",
+      "options": [
+       "26.12",
+       "26.75",
+       "17.75",
+       "26.6"
+      ],
+      "answer": 1,
+      "why": "1 × 16 + 10 = 26. Koma: C × 16⁻¹ = 12/16 = **0.75**. Jadi **26.75**. 26.12 itu kalau C dikira desimal .12."
+     }
+    ]
+   },
+   {
+    "title": "Soal heksa 3 · desimal → heksa",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**250₁₀ = ?₁₆**",
+      "options": [
+       "1510",
+       "9A",
+       "FA",
+       "AF"
+      ],
+      "answer": 2,
+      "why": "250 ÷ 16 = 15 sisa **10 (A)**. 15 ÷ 16 = 0 sisa **15 (F)**. Dibaca dari bawah: **FA**. AF itu kalau dibaca dari atas, 1510 itu kalau 15 dan 10 gak diubah jadi huruf."
+     }
+    ]
+   },
+   {
+    "title": "Soal heksa 4 · desimal → heksa",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**1000₁₀ = ?₁₆**",
+      "options": [
+       "3E80",
+       "8E3",
+       "3148",
+       "3E8"
+      ],
+      "answer": 3,
+      "why": "1000 ÷ 16 = 62 sisa **8**. 62 ÷ 16 = 3 sisa **14 (E)**. 3 ÷ 16 = 0 sisa **3**. Dari bawah: **3E8**. Cek: 3 × 256 + 14 × 16 + 8 = 768 + 224 + 8 = 1000. ✓"
+     }
+    ]
+   },
+   {
+    "title": "Soal heksa 5 · heksa → biner",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**9C3₁₆ = ?₂**",
+      "options": [
+       "11000011",
+       "100111000011",
+       "10011100011",
+       "1001110011"
+      ],
+      "answer": 1,
+      "why": "9 → 1001, C → 1100, 3 → **0011** → **100111000011**. 1001110011 itu kalau 3 ditulis 11 aja (nol depannya dibuang)."
+     }
+    ]
+   },
+   {
+    "title": "Soal heksa 6 · biner pakai koma → heksa",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**1011011.101₂ = ?₁₆**",
+      "options": [
+       "5B.101",
+       "5B.5",
+       "B3.A",
+       "5B.A"
+      ],
+      "answer": 3,
+      "why": "Bulat, potong dari titik ke kiri: 0101 1011 → **5B**. Koma: .101 → **1010** (nol di kanan) → **A**. Jadi **5B.A**. B3 itu kalau dipotong dari kiri, .5 itu kalau nolnya di kiri (0101)."
+     }
+    ]
+   },
+   {
+    "title": "Soal heksa 7 · oktal → heksa",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**725₈ = ?₁₆**",
+      "options": [
+       "EA1",
+       "725",
+       "1D5",
+       "469"
+      ],
+      "answer": 2,
+      "why": "111 010 101 → potong 4 dari kanan: 1 1101 0101 → **1D5**. 469 itu nilai desimalnya (bukan heksa), EA1 itu kalau dipotong dari kiri."
+     }
+    ]
+   },
+   {
+    "title": "Soal heksa 8 · heksa → oktal",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**3F2₁₆ = ?₈**",
+      "options": [
+       "1010",
+       "7710",
+       "1762",
+       "3762"
+      ],
+      "answer": 2,
+      "why": "0011 1111 0010 → 1111110010 → potong 3 dari kanan: 1 111 110 010 → **1762**. 1010 itu nilai desimalnya, 7710 itu kalau dipotong dari kiri."
+     }
+    ]
    }
   ]
  },

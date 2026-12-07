@@ -271,3 +271,62 @@ SLIDES += [
         conv_quiz("**2102₃ = ?₁₀**", "2102", 3, 10, ["59", "68", "2102"],
                   "2×27 + 1×9 + 0×3 + 2×1 = 54 + 9 + 0 + 2 = **65**.")),
 ]
+
+# Extra hex practice: worked examples computed by the step functions, every answer by conv_quiz.
+SLIDES += [
+    section("Hex special", "Hex comes up the most. Three full examples, then 8 problems from easy to hard."),
+
+    slide("Example 1 · hex → decimal",
+        to_dec_steps("2AF.8", 16, "2AF.8₁₆ → decimal"),
+        tutor("The powers of 16 to remember: **1, 16, 256, 4096**. Right of the point: 16⁻¹ = **1/16 = 0.0625**. So .8₁₆ = 8/16 = **0.5**.")),
+
+    slide("Example 2 · hex → binary",
+        expand_steps("2AF.8", 16, "2AF.8₁₆ → binary"),
+        trap("Every hex digit **must be 4 bits**. 2 is **0010**, not 10. Write it as 10 and every bit after it shifts.")),
+
+    slide("Example 3 · decimal → hex",
+        division_steps(687, 16, "687₁₀ → hex"),
+        md("Remainders 10–15 are written as **letters**: remainder 15 → **F**, remainder 10 → **A**. Check it backwards: 2AF₁₆ = 512 + 160 + 15 = **687**. ✓"),
+        trap("Remainders are read **from the bottom up**. Read from the top it becomes FA2, which is wrong.")),
+
+    slide("Octal ↔ hex: through binary",
+        flow("Turn each digit into binary: octal → **3 bits**, hex → **4 bits**",
+             "Join them into one string of bits",
+             "Cut again **from the point**: to hex in **4-bit** groups, to octal in **3-bit** groups. Short? add 0s on the left"),
+        md("Example: 725₈ → 111 010 101 → **1 1101 0101** → 0001 1101 0101 → **1D5₁₆**."),
+        tutor("Don't go through decimal, it takes too long. Binary is the \"middle language\" between octal and hex.")),
+]
+
+SLIDES += [
+    slide("Hex problem 1 · to decimal",
+        conv_quiz("**7E₁₆ = ?₁₀**", "7E", 16, 10, ["113", "231", "714"],
+                  "7 × 16 + E × 1 = 112 + **14** = **126**. 113 is what you get counting E as 1, 231 with the positions swapped, 714 by just gluing the digits together.")),
+
+    slide("Hex problem 2 · to decimal with a point",
+        conv_quiz("**1A.C₁₆ = ?₁₀**", "1A.C", 16, 10, ["26.12", "17.75", "26.6"],
+                  "1 × 16 + 10 = 26. Fraction: C × 16⁻¹ = 12/16 = **0.75**. So **26.75**. 26.12 is what you get reading C as decimal .12.")),
+
+    slide("Hex problem 3 · decimal → hex",
+        conv_quiz("**250₁₀ = ?₁₆**", "250", 10, 16, ["AF", "1510", "9A"],
+                  "250 ÷ 16 = 15 rem **10 (A)**. 15 ÷ 16 = 0 rem **15 (F)**. Read from the bottom: **FA**. AF is reading from the top, 1510 is leaving 15 and 10 as numbers instead of letters.")),
+
+    slide("Hex problem 4 · decimal → hex",
+        conv_quiz("**1000₁₀ = ?₁₆**", "1000", 10, 16, ["8E3", "3148", "3E80"],
+                  "1000 ÷ 16 = 62 rem **8**. 62 ÷ 16 = 3 rem **14 (E)**. 3 ÷ 16 = 0 rem **3**. From the bottom: **3E8**. Check: 3 × 256 + 14 × 16 + 8 = 768 + 224 + 8 = 1000. ✓")),
+
+    slide("Hex problem 5 · hex → binary",
+        conv_quiz("**9C3₁₆ = ?₂**", "9C3", 16, 2, ["1001110011", "10011100011", "11000011"],
+                  "9 → 1001, C → 1100, 3 → **0011** → **100111000011**. 1001110011 is what you get writing 3 as just 11 (its leading zeros dropped).")),
+
+    slide("Hex problem 6 · binary with a point → hex",
+        conv_quiz("**1011011.101₂ = ?₁₆**", "1011011.101", 2, 16, ["B3.A", "5B.5", "5B.101"],
+                  "Whole part, cut left from the point: 0101 1011 → **5B**. Fraction: .101 → **1010** (zero on the right) → **A**. So **5B.A**. B3 is cutting from the left, .5 is putting the zero on the left (0101).")),
+
+    slide("Hex problem 7 · octal → hex",
+        conv_quiz("**725₈ = ?₁₆**", "725", 8, 16, ["725", "EA1", "469"],
+                  "111 010 101 → cut 4 from the right: 1 1101 0101 → **1D5**. 469 is its decimal value (not hex), EA1 is cutting from the left.")),
+
+    slide("Hex problem 8 · hex → octal",
+        conv_quiz("**3F2₁₆ = ?₈**", "3F2", 16, 8, ["7710", "1010", "3762"],
+                  "0011 1111 0010 → 1111110010 → cut 3 from the right: 1 111 110 010 → **1762**. 1010 is its decimal value, 7710 is cutting from the left.")),
+]

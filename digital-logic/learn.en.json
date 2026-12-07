@@ -1954,6 +1954,555 @@
       "why": "2×27 + 1×9 + 0×3 + 2×1 = 54 + 9 + 0 + 2 = **65**."
      }
     ]
+   },
+   {
+    "title": "Hex special",
+    "kind": "section",
+    "sub": "Hex comes up the most. Three full examples, then 8 problems from easy to hard.",
+    "blocks": []
+   },
+   {
+    "title": "Example 1 · hex → decimal",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "2 × 16² = 512\nA × 16¹ = 160\nF × 16⁰ = 15\n8 × 16⁻¹ = 0.5",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "digit",
+           "2"
+          ],
+          [
+           "position",
+           "2"
+          ],
+          [
+           "value",
+           "512"
+          ]
+         ],
+         "out": "sum = 512",
+         "note": {
+          "en": "Digit **2** is in position **2**, so it's worth 2 × 16².",
+          "id": "Digit **2** is in position **2**, so it's worth 2 × 16²."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "digit",
+           "A"
+          ],
+          [
+           "position",
+           "1"
+          ],
+          [
+           "value",
+           "160"
+          ]
+         ],
+         "out": "sum = 672",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "digit",
+           "F"
+          ],
+          [
+           "position",
+           "0"
+          ],
+          [
+           "value",
+           "15"
+          ]
+         ],
+         "out": "sum = 687",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "digit",
+           "8"
+          ],
+          [
+           "position",
+           "-1"
+          ],
+          [
+           "value",
+           "0.5"
+          ]
+         ],
+         "out": "sum = 687.5",
+         "note": {
+          "en": "Right of the point the powers are **negative**: 2⁻¹ = 0.5, 2⁻² = 0.25, and so on.",
+          "id": "Right of the point the powers are **negative**: 2⁻¹ = 0.5, 2⁻² = 0.25, and so on."
+         }
+        },
+        {
+         "line": 4,
+         "vars": [
+          [
+           "sum",
+           "687.5"
+          ]
+         ],
+         "out": "2AF.8₁₆ = 687.5₁₀",
+         "note": {
+          "en": "Add up all the values. Done.",
+          "id": "Add up all the values. Done."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "2AF.8₁₆ → decimal",
+        "id": "2AF.8₁₆ → decimal"
+       }
+      }
+     },
+     {
+      "t": "tutor",
+      "md": "The powers of 16 to remember: **1, 16, 256, 4096**. Right of the point: 16⁻¹ = **1/16 = 0.0625**. So .8₁₆ = 8/16 = **0.5**."
+     }
+    ]
+   },
+   {
+    "title": "Example 2 · hex → binary",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "2 → 0010\nA → 1010\nF → 1111\n. (point)\n8 → 1000",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "digit",
+           "2"
+          ],
+          [
+           "bits",
+           "0010"
+          ]
+         ],
+         "out": "0010",
+         "note": {
+          "en": "Each digit becomes **exactly 4 bits**, don't drop its leading zeros.",
+          "id": "Each digit becomes **exactly 4 bits**, don't drop its leading zeros."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "digit",
+           "A"
+          ],
+          [
+           "bits",
+           "1010"
+          ]
+         ],
+         "out": "00101010",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "digit",
+           "F"
+          ],
+          [
+           "bits",
+           "1111"
+          ]
+         ],
+         "out": "001010101111",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 4,
+         "vars": [],
+         "out": "001010101111.",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "digit",
+           "8"
+          ],
+          [
+           "bits",
+           "1000"
+          ]
+         ],
+         "out": "001010101111.1000",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 5,
+         "vars": [
+          [
+           "result",
+           "1010101111.1"
+          ]
+         ],
+         "out": "2AF.8₁₆ = 1010101111.1₂",
+         "note": {
+          "en": "Last: zeros on the **far left** (and on the far right after the point) can be dropped.",
+          "id": "Last: zeros on the **far left** (and on the far right after the point) can be dropped."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "2AF.8₁₆ → binary",
+        "id": "2AF.8₁₆ → binary"
+       }
+      }
+     },
+     {
+      "t": "trap",
+      "md": "Every hex digit **must be 4 bits**. 2 is **0010**, not 10. Write it as 10 and every bit after it shifts."
+     }
+    ]
+   },
+   {
+    "title": "Example 3 · decimal → hex",
+    "blocks": [
+     {
+      "t": "trace",
+      "trace": {
+       "code": "687 ÷ 16 = 42  rem F\n42 ÷ 16 = 2  rem A\n2 ÷ 16 = 0  rem 2",
+       "steps": [
+        {
+         "line": 1,
+         "vars": [
+          [
+           "divided",
+           "687"
+          ],
+          [
+           "quotient",
+           "42"
+          ],
+          [
+           "remainder",
+           "F"
+          ]
+         ],
+         "out": "digits (read from the bottom): F",
+         "note": {
+          "en": "Keep dividing by the base. The **remainder** is the rightmost digit.",
+          "id": "Keep dividing by the base. The **remainder** is the rightmost digit."
+         }
+        },
+        {
+         "line": 2,
+         "vars": [
+          [
+           "divided",
+           "42"
+          ],
+          [
+           "quotient",
+           "2"
+          ],
+          [
+           "remainder",
+           "A"
+          ]
+         ],
+         "out": "digits (read from the bottom): AF",
+         "note": {
+          "en": "",
+          "id": ""
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "divided",
+           "2"
+          ],
+          [
+           "quotient",
+           "0"
+          ],
+          [
+           "remainder",
+           "2"
+          ]
+         ],
+         "out": "digits (read from the bottom): 2AF",
+         "note": {
+          "en": "The quotient is 0 → stop. This last remainder is the **leftmost** digit.",
+          "id": "The quotient is 0 → stop. This last remainder is the **leftmost** digit."
+         }
+        },
+        {
+         "line": 3,
+         "vars": [
+          [
+           "result",
+           "2AF"
+          ]
+         ],
+         "out": "687₁₀ = 2AF₁₆",
+         "note": {
+          "en": "Remainders are read **from the bottom up**.",
+          "id": "Remainders are read **from the bottom up**."
+         }
+        }
+       ],
+       "heads": {
+        "label": {
+         "en": "▶ Step by step",
+         "id": "▶ Langkah demi langkah"
+        },
+        "vars": {
+         "en": "Values",
+         "id": "Nilai"
+        },
+        "out": {
+         "en": "Result so far",
+         "id": "Hasil sejauh ini"
+        }
+       },
+       "title": {
+        "en": "687₁₀ → hex",
+        "id": "687₁₀ → hex"
+       }
+      }
+     },
+     {
+      "t": "md",
+      "md": "Remainders 10–15 are written as **letters**: remainder 15 → **F**, remainder 10 → **A**. Check it backwards: 2AF₁₆ = 512 + 160 + 15 = **687**. ✓"
+     },
+     {
+      "t": "trap",
+      "md": "Remainders are read **from the bottom up**. Read from the top it becomes FA2, which is wrong."
+     }
+    ]
+   },
+   {
+    "title": "Octal ↔ hex: through binary",
+    "blocks": [
+     {
+      "t": "flow",
+      "items": [
+       "Turn each digit into binary: octal → **3 bits**, hex → **4 bits**",
+       "Join them into one string of bits",
+       "Cut again **from the point**: to hex in **4-bit** groups, to octal in **3-bit** groups. Short? add 0s on the left"
+      ]
+     },
+     {
+      "t": "md",
+      "md": "Example: 725₈ → 111 010 101 → **1 1101 0101** → 0001 1101 0101 → **1D5₁₆**."
+     },
+     {
+      "t": "tutor",
+      "md": "Don't go through decimal, it takes too long. Binary is the \"middle language\" between octal and hex."
+     }
+    ]
+   },
+   {
+    "title": "Hex problem 1 · to decimal",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**7E₁₆ = ?₁₀**",
+      "options": [
+       "231",
+       "113",
+       "714",
+       "126"
+      ],
+      "answer": 3,
+      "why": "7 × 16 + E × 1 = 112 + **14** = **126**. 113 is what you get counting E as 1, 231 with the positions swapped, 714 by just gluing the digits together."
+     }
+    ]
+   },
+   {
+    "title": "Hex problem 2 · to decimal with a point",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**1A.C₁₆ = ?₁₀**",
+      "options": [
+       "26.12",
+       "26.75",
+       "17.75",
+       "26.6"
+      ],
+      "answer": 1,
+      "why": "1 × 16 + 10 = 26. Fraction: C × 16⁻¹ = 12/16 = **0.75**. So **26.75**. 26.12 is what you get reading C as decimal .12."
+     }
+    ]
+   },
+   {
+    "title": "Hex problem 3 · decimal → hex",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**250₁₀ = ?₁₆**",
+      "options": [
+       "1510",
+       "9A",
+       "FA",
+       "AF"
+      ],
+      "answer": 2,
+      "why": "250 ÷ 16 = 15 rem **10 (A)**. 15 ÷ 16 = 0 rem **15 (F)**. Read from the bottom: **FA**. AF is reading from the top, 1510 is leaving 15 and 10 as numbers instead of letters."
+     }
+    ]
+   },
+   {
+    "title": "Hex problem 4 · decimal → hex",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**1000₁₀ = ?₁₆**",
+      "options": [
+       "3E80",
+       "8E3",
+       "3148",
+       "3E8"
+      ],
+      "answer": 3,
+      "why": "1000 ÷ 16 = 62 rem **8**. 62 ÷ 16 = 3 rem **14 (E)**. 3 ÷ 16 = 0 rem **3**. From the bottom: **3E8**. Check: 3 × 256 + 14 × 16 + 8 = 768 + 224 + 8 = 1000. ✓"
+     }
+    ]
+   },
+   {
+    "title": "Hex problem 5 · hex → binary",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**9C3₁₆ = ?₂**",
+      "options": [
+       "11000011",
+       "100111000011",
+       "10011100011",
+       "1001110011"
+      ],
+      "answer": 1,
+      "why": "9 → 1001, C → 1100, 3 → **0011** → **100111000011**. 1001110011 is what you get writing 3 as just 11 (its leading zeros dropped)."
+     }
+    ]
+   },
+   {
+    "title": "Hex problem 6 · binary with a point → hex",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**1011011.101₂ = ?₁₆**",
+      "options": [
+       "5B.101",
+       "5B.5",
+       "B3.A",
+       "5B.A"
+      ],
+      "answer": 3,
+      "why": "Whole part, cut left from the point: 0101 1011 → **5B**. Fraction: .101 → **1010** (zero on the right) → **A**. So **5B.A**. B3 is cutting from the left, .5 is putting the zero on the left (0101)."
+     }
+    ]
+   },
+   {
+    "title": "Hex problem 7 · octal → hex",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**725₈ = ?₁₆**",
+      "options": [
+       "EA1",
+       "725",
+       "1D5",
+       "469"
+      ],
+      "answer": 2,
+      "why": "111 010 101 → cut 4 from the right: 1 1101 0101 → **1D5**. 469 is its decimal value (not hex), EA1 is cutting from the left."
+     }
+    ]
+   },
+   {
+    "title": "Hex problem 8 · hex → octal",
+    "blocks": [
+     {
+      "t": "quiz",
+      "q": "**3F2₁₆ = ?₈**",
+      "options": [
+       "1010",
+       "7710",
+       "1762",
+       "3762"
+      ],
+      "answer": 2,
+      "why": "0011 1111 0010 → 1111110010 → cut 3 from the right: 1 111 110 010 → **1762**. 1010 is its decimal value, 7710 is cutting from the left."
+     }
+    ]
    }
   ]
  },
