@@ -1,0 +1,1493 @@
+[
+ {
+  "pr": 1,
+  "title": {
+   "id": "Konversi sistem bilangan",
+   "en": "Number system conversions"
+  },
+  "items": [
+   {
+    "kind": "num",
+    "q": {
+     "id": "**1101011₂ = ?₁₆**",
+     "en": "**1101011₂ = ?₁₆**"
+    },
+    "base": 16,
+    "answer": "6B",
+    "show": "6B₁₆",
+    "hint": {
+     "id": "Biner ↔ oktal/heksa: 1 digit oktal = 3 bit, 1 digit heksa = 4 bit. Potong **mulai dari titik**, jangan dari ujung kiri.",
+     "en": "Binary ↔ octal/hex: 1 octal digit = 3 bits, 1 hex digit = 4 bits. Cut **starting at the point**, not from the left end."
+    },
+    "sol": {
+     "id": "Potong per 4 bit **dari titik** (tambah nol di kiri bagian bulat, di kanan bagian koma): 0110 1011 → **6B**.",
+     "en": "Cut into groups of 4 **from the point** (pad zeros on the left of the whole part, on the right of the fraction): 0110 1011 → **6B**."
+    }
+   },
+   {
+    "kind": "num",
+    "q": {
+     "id": "**174003₈ = ?₂**",
+     "en": "**174003₈ = ?₂**"
+    },
+    "base": 2,
+    "answer": "1111100000000011",
+    "show": "1111100000000011₂",
+    "hint": {
+     "id": "Biner ↔ oktal/heksa: 1 digit oktal = 3 bit, 1 digit heksa = 4 bit. Potong **mulai dari titik**, jangan dari ujung kiri.",
+     "en": "Binary ↔ octal/hex: 1 octal digit = 3 bits, 1 hex digit = 4 bits. Cut **starting at the point**, not from the left end."
+    },
+    "sol": {
+     "id": "Tiap digit basis 8 = 3 bit: 001 111 100 000 000 011. Buang nol di depan (dan nol di ujung koma): **1111100000000011**.",
+     "en": "Each base-8 digit = 3 bits: 001 111 100 000 000 011. Drop the leading zeros (and the trailing zeros after the point): **1111100000000011**."
+    }
+   },
+   {
+    "kind": "num",
+    "q": {
+     "id": "**10100.1101₂ = ?₁₆**",
+     "en": "**10100.1101₂ = ?₁₆**"
+    },
+    "base": 16,
+    "answer": "14.D",
+    "show": "14.D₁₆",
+    "hint": {
+     "id": "Biner ↔ oktal/heksa: 1 digit oktal = 3 bit, 1 digit heksa = 4 bit. Potong **mulai dari titik**, jangan dari ujung kiri.",
+     "en": "Binary ↔ octal/hex: 1 octal digit = 3 bits, 1 hex digit = 4 bits. Cut **starting at the point**, not from the left end."
+    },
+    "sol": {
+     "id": "Potong per 4 bit **dari titik** (tambah nol di kiri bagian bulat, di kanan bagian koma): 0001 0100 . 1101 → **14.D**.",
+     "en": "Cut into groups of 4 **from the point** (pad zeros on the left of the whole part, on the right of the fraction): 0001 0100 . 1101 → **14.D**."
+    }
+   },
+   {
+    "kind": "num",
+    "q": {
+     "id": "**F3A5₁₆ = ?₂**",
+     "en": "**F3A5₁₆ = ?₂**"
+    },
+    "base": 2,
+    "answer": "1111001110100101",
+    "show": "1111001110100101₂",
+    "hint": {
+     "id": "Biner ↔ oktal/heksa: 1 digit oktal = 3 bit, 1 digit heksa = 4 bit. Potong **mulai dari titik**, jangan dari ujung kiri.",
+     "en": "Binary ↔ octal/hex: 1 octal digit = 3 bits, 1 hex digit = 4 bits. Cut **starting at the point**, not from the left end."
+    },
+    "sol": {
+     "id": "Tiap digit basis 16 = 4 bit: 1111 0011 1010 0101. Buang nol di depan (dan nol di ujung koma): **1111001110100101**.",
+     "en": "Each base-16 digit = 4 bits: 1111 0011 1010 0101. Drop the leading zeros (and the trailing zeros after the point): **1111001110100101**."
+    }
+   },
+   {
+    "kind": "num",
+    "q": {
+     "id": "**101111.0111₂ = ?₈**",
+     "en": "**101111.0111₂ = ?₈**"
+    },
+    "base": 8,
+    "answer": "57.34",
+    "show": "57.34₈",
+    "hint": {
+     "id": "Biner ↔ oktal/heksa: 1 digit oktal = 3 bit, 1 digit heksa = 4 bit. Potong **mulai dari titik**, jangan dari ujung kiri.",
+     "en": "Binary ↔ octal/hex: 1 octal digit = 3 bits, 1 hex digit = 4 bits. Cut **starting at the point**, not from the left end."
+    },
+    "sol": {
+     "id": "Potong per 3 bit **dari titik** (tambah nol di kiri bagian bulat, di kanan bagian koma): 101 111 . 011 100 → **57.34**.",
+     "en": "Cut into groups of 3 **from the point** (pad zeros on the left of the whole part, on the right of the fraction): 101 111 . 011 100 → **57.34**."
+    }
+   },
+   {
+    "kind": "num",
+    "q": {
+     "id": "**15C.38₁₆ = ?₂**",
+     "en": "**15C.38₁₆ = ?₂**"
+    },
+    "base": 2,
+    "answer": "101011100.00111",
+    "show": "101011100.00111₂",
+    "hint": {
+     "id": "Biner ↔ oktal/heksa: 1 digit oktal = 3 bit, 1 digit heksa = 4 bit. Potong **mulai dari titik**, jangan dari ujung kiri.",
+     "en": "Binary ↔ octal/hex: 1 octal digit = 3 bits, 1 hex digit = 4 bits. Cut **starting at the point**, not from the left end."
+    },
+    "sol": {
+     "id": "Tiap digit basis 16 = 4 bit: 0001 0101 1100 . 0011 1000. Buang nol di depan (dan nol di ujung koma): **101011100.00111**.",
+     "en": "Each base-16 digit = 4 bits: 0001 0101 1100 . 0011 1000. Drop the leading zeros (and the trailing zeros after the point): **101011100.00111**."
+    }
+   },
+   {
+    "kind": "num",
+    "q": {
+     "id": "**1101011₂ = ?₁₀**",
+     "en": "**1101011₂ = ?₁₀**"
+    },
+    "base": 10,
+    "answer": "107",
+    "show": "107₁₀",
+    "hint": {
+     "id": "Kali posisi: digit × basis^posisi, terus jumlahin. Posisi pertama di kiri titik = 0.",
+     "en": "Place values: digit × base^position, then add them up. The first place left of the point is 0."
+    },
+    "sol": {
+     "id": "Kali posisi: tiap digit × basis pangkat posisinya (kanan titik pangkatnya negatif). 1·2⁶ + 1·2⁵ + 1·2³ + 1·2¹ + 1·2⁰ = **107**",
+     "en": "Place values: each digit × the base to the power of its position (negative right of the point). 1·2⁶ + 1·2⁵ + 1·2³ + 1·2¹ + 1·2⁰ = **107**"
+    }
+   },
+   {
+    "kind": "num",
+    "q": {
+     "id": "**174003₈ = ?₁₀**",
+     "en": "**174003₈ = ?₁₀**"
+    },
+    "base": 10,
+    "answer": "63491",
+    "show": "63491₁₀",
+    "hint": {
+     "id": "Kali posisi: digit × basis^posisi, terus jumlahin. Posisi pertama di kiri titik = 0.",
+     "en": "Place values: digit × base^position, then add them up. The first place left of the point is 0."
+    },
+    "sol": {
+     "id": "Kali posisi: tiap digit × basis pangkat posisinya (kanan titik pangkatnya negatif). 1·8⁵ + 7·8⁴ + 4·8³ + 3·8⁰ = **63491**",
+     "en": "Place values: each digit × the base to the power of its position (negative right of the point). 1·8⁵ + 7·8⁴ + 4·8³ + 3·8⁰ = **63491**"
+    }
+   },
+   {
+    "kind": "num",
+    "q": {
+     "id": "**10100.1101₂ = ?₁₀**",
+     "en": "**10100.1101₂ = ?₁₀**"
+    },
+    "base": 10,
+    "answer": "20.8125",
+    "show": "20.8125₁₀",
+    "hint": {
+     "id": "Kali posisi: digit × basis^posisi, terus jumlahin. Posisi pertama di kiri titik = 0.",
+     "en": "Place values: digit × base^position, then add them up. The first place left of the point is 0."
+    },
+    "sol": {
+     "id": "Kali posisi: tiap digit × basis pangkat posisinya (kanan titik pangkatnya negatif). 1·2⁴ + 1·2² + 1·2⁻¹ + 1·2⁻² + 1·2⁻⁴ = **20.8125**",
+     "en": "Place values: each digit × the base to the power of its position (negative right of the point). 1·2⁴ + 1·2² + 1·2⁻¹ + 1·2⁻² + 1·2⁻⁴ = **20.8125**"
+    }
+   },
+   {
+    "kind": "num",
+    "q": {
+     "id": "**F3A5₁₆ = ?₁₀**",
+     "en": "**F3A5₁₆ = ?₁₀**"
+    },
+    "base": 10,
+    "answer": "62373",
+    "show": "62373₁₀",
+    "hint": {
+     "id": "Kali posisi: digit × basis^posisi, terus jumlahin. Posisi pertama di kiri titik = 0.",
+     "en": "Place values: digit × base^position, then add them up. The first place left of the point is 0."
+    },
+    "sol": {
+     "id": "Kali posisi: tiap digit × basis pangkat posisinya (kanan titik pangkatnya negatif). 15·16³ + 3·16² + 10·16¹ + 5·16⁰ = **62373**",
+     "en": "Place values: each digit × the base to the power of its position (negative right of the point). 15·16³ + 3·16² + 10·16¹ + 5·16⁰ = **62373**"
+    }
+   },
+   {
+    "kind": "num",
+    "q": {
+     "id": "**12010₃ = ?₁₀**",
+     "en": "**12010₃ = ?₁₀**"
+    },
+    "base": 10,
+    "answer": "138",
+    "show": "138₁₀",
+    "hint": {
+     "id": "Basis 3 sama aja: digit × 3^posisi. 3⁴ = 81, 3³ = 27, 3² = 9.",
+     "en": "Base 3 works the same: digit × 3^position. 3⁴ = 81, 3³ = 27, 3² = 9."
+    },
+    "sol": {
+     "id": "Kali posisi: tiap digit × basis pangkat posisinya (kanan titik pangkatnya negatif). 1·3⁴ + 2·3³ + 1·3¹ = **138**",
+     "en": "Place values: each digit × the base to the power of its position (negative right of the point). 1·3⁴ + 2·3³ + 1·3¹ = **138**"
+    }
+   },
+   {
+    "kind": "num",
+    "q": {
+     "id": "**15C.38₁₆ = ?₁₀**",
+     "en": "**15C.38₁₆ = ?₁₀**"
+    },
+    "base": 10,
+    "answer": "348.21875",
+    "show": "348.21875₁₀",
+    "hint": {
+     "id": "Kali posisi: digit × basis^posisi, terus jumlahin. Posisi pertama di kiri titik = 0.",
+     "en": "Place values: digit × base^position, then add them up. The first place left of the point is 0."
+    },
+    "sol": {
+     "id": "Kali posisi: tiap digit × basis pangkat posisinya (kanan titik pangkatnya negatif). 1·16² + 5·16¹ + 12·16⁰ + 3·16⁻¹ + 8·16⁻² = **348.21875**",
+     "en": "Place values: each digit × the base to the power of its position (negative right of the point). 1·16² + 5·16¹ + 12·16⁰ + 3·16⁻¹ + 8·16⁻² = **348.21875**"
+    }
+   },
+   {
+    "kind": "num",
+    "q": {
+     "id": "**7E₁₆ = ?₁₀**",
+     "en": "**7E₁₆ = ?₁₀**"
+    },
+    "base": 10,
+    "answer": "126",
+    "show": "126₁₀",
+    "hint": {
+     "id": "Kali posisi: digit × basis^posisi, terus jumlahin. Posisi pertama di kiri titik = 0.",
+     "en": "Place values: digit × base^position, then add them up. The first place left of the point is 0."
+    },
+    "sol": {
+     "id": "Kali posisi: tiap digit × basis pangkat posisinya (kanan titik pangkatnya negatif). 7·16¹ + 14·16⁰ = **126**",
+     "en": "Place values: each digit × the base to the power of its position (negative right of the point). 7·16¹ + 14·16⁰ = **126**"
+    },
+    "bonus": true
+   },
+   {
+    "kind": "num",
+    "q": {
+     "id": "**1A.C₁₆ = ?₁₀**",
+     "en": "**1A.C₁₆ = ?₁₀**"
+    },
+    "base": 10,
+    "answer": "26.75",
+    "show": "26.75₁₀",
+    "hint": {
+     "id": "Kali posisi: digit × basis^posisi, terus jumlahin. Posisi pertama di kiri titik = 0.",
+     "en": "Place values: digit × base^position, then add them up. The first place left of the point is 0."
+    },
+    "sol": {
+     "id": "Kali posisi: tiap digit × basis pangkat posisinya (kanan titik pangkatnya negatif). 1·16¹ + 10·16⁰ + 12·16⁻¹ = **26.75**",
+     "en": "Place values: each digit × the base to the power of its position (negative right of the point). 1·16¹ + 10·16⁰ + 12·16⁻¹ = **26.75**"
+    },
+    "bonus": true
+   },
+   {
+    "kind": "num",
+    "q": {
+     "id": "**250₁₀ = ?₁₆**",
+     "en": "**250₁₀ = ?₁₆**"
+    },
+    "base": 16,
+    "answer": "FA",
+    "show": "FA₁₆",
+    "hint": {
+     "id": "Bagi berulang sama basis tujuan, catat sisanya, baca dari bawah. Sisa 10–15 jadi A–F.",
+     "en": "Divide by the target base again and again, note the remainders, read them from the bottom. Remainders 10–15 are A–F."
+    },
+    "sol": {
+     "id": "Bagi terus sama 16: 250 ÷ 16 = 15 sisa 10 (A); 15 ÷ 16 = 0 sisa 15 (F). Baca sisanya **dari bawah**: **FA**.",
+     "en": "Keep dividing by 16: 250 ÷ 16 = 15 rem 10 (A); 15 ÷ 16 = 0 rem 15 (F). Read the remainders **from the bottom**: **FA**."
+    },
+    "bonus": true
+   },
+   {
+    "kind": "num",
+    "q": {
+     "id": "**1000₁₀ = ?₁₆**",
+     "en": "**1000₁₀ = ?₁₆**"
+    },
+    "base": 16,
+    "answer": "3E8",
+    "show": "3E8₁₆",
+    "hint": {
+     "id": "Bagi berulang sama basis tujuan, catat sisanya, baca dari bawah. Sisa 10–15 jadi A–F.",
+     "en": "Divide by the target base again and again, note the remainders, read them from the bottom. Remainders 10–15 are A–F."
+    },
+    "sol": {
+     "id": "Bagi terus sama 16: 1000 ÷ 16 = 62 sisa 8; 62 ÷ 16 = 3 sisa 14 (E); 3 ÷ 16 = 0 sisa 3. Baca sisanya **dari bawah**: **3E8**.",
+     "en": "Keep dividing by 16: 1000 ÷ 16 = 62 rem 8; 62 ÷ 16 = 3 rem 14 (E); 3 ÷ 16 = 0 rem 3. Read the remainders **from the bottom**: **3E8**."
+    },
+    "bonus": true
+   },
+   {
+    "kind": "num",
+    "q": {
+     "id": "**9C3₁₆ = ?₂**",
+     "en": "**9C3₁₆ = ?₂**"
+    },
+    "base": 2,
+    "answer": "100111000011",
+    "show": "100111000011₂",
+    "hint": {
+     "id": "Biner ↔ oktal/heksa: 1 digit oktal = 3 bit, 1 digit heksa = 4 bit. Potong **mulai dari titik**, jangan dari ujung kiri.",
+     "en": "Binary ↔ octal/hex: 1 octal digit = 3 bits, 1 hex digit = 4 bits. Cut **starting at the point**, not from the left end."
+    },
+    "sol": {
+     "id": "Tiap digit basis 16 = 4 bit: 1001 1100 0011. Buang nol di depan (dan nol di ujung koma): **100111000011**.",
+     "en": "Each base-16 digit = 4 bits: 1001 1100 0011. Drop the leading zeros (and the trailing zeros after the point): **100111000011**."
+    },
+    "bonus": true
+   },
+   {
+    "kind": "num",
+    "q": {
+     "id": "**1011011.101₂ = ?₁₆**",
+     "en": "**1011011.101₂ = ?₁₆**"
+    },
+    "base": 16,
+    "answer": "5B.A",
+    "show": "5B.A₁₆",
+    "hint": {
+     "id": "Biner ↔ oktal/heksa: 1 digit oktal = 3 bit, 1 digit heksa = 4 bit. Potong **mulai dari titik**, jangan dari ujung kiri.",
+     "en": "Binary ↔ octal/hex: 1 octal digit = 3 bits, 1 hex digit = 4 bits. Cut **starting at the point**, not from the left end."
+    },
+    "sol": {
+     "id": "Potong per 4 bit **dari titik** (tambah nol di kiri bagian bulat, di kanan bagian koma): 0101 1011 . 1010 → **5B.A**.",
+     "en": "Cut into groups of 4 **from the point** (pad zeros on the left of the whole part, on the right of the fraction): 0101 1011 . 1010 → **5B.A**."
+    },
+    "bonus": true
+   },
+   {
+    "kind": "num",
+    "q": {
+     "id": "**725₈ = ?₁₆**",
+     "en": "**725₈ = ?₁₆**"
+    },
+    "base": 16,
+    "answer": "1D5",
+    "show": "1D5₁₆",
+    "hint": {
+     "id": "Oktal ↔ heksa gak bisa langsung: ubah dulu ke biner, terus potong ulang dari titik.",
+     "en": "Octal ↔ hex has no direct route: go to binary first, then cut again from the point."
+    },
+    "sol": {
+     "id": "Ubah dulu ke biner: 111 010 101 = 111010101. Potong per 4 bit **dari titik** (tambah nol di kiri bagian bulat, di kanan bagian koma): 0001 1101 0101 → **1D5**.",
+     "en": "First to binary: 111 010 101 = 111010101. Cut into groups of 4 **from the point** (pad zeros on the left of the whole part, on the right of the fraction): 0001 1101 0101 → **1D5**."
+    },
+    "bonus": true
+   },
+   {
+    "kind": "num",
+    "q": {
+     "id": "**3F2₁₆ = ?₈**",
+     "en": "**3F2₁₆ = ?₈**"
+    },
+    "base": 8,
+    "answer": "1762",
+    "show": "1762₈",
+    "hint": {
+     "id": "Oktal ↔ heksa gak bisa langsung: ubah dulu ke biner, terus potong ulang dari titik.",
+     "en": "Octal ↔ hex has no direct route: go to binary first, then cut again from the point."
+    },
+    "sol": {
+     "id": "Ubah dulu ke biner: 0011 1111 0010 = 1111110010. Potong per 3 bit **dari titik** (tambah nol di kiri bagian bulat, di kanan bagian koma): 001 111 110 010 → **1762**.",
+     "en": "First to binary: 0011 1111 0010 = 1111110010. Cut into groups of 3 **from the point** (pad zeros on the left of the whole part, on the right of the fraction): 001 111 110 010 → **1762**."
+    },
+    "bonus": true
+   }
+  ]
+ },
+ {
+  "pr": 2,
+  "title": {
+   "id": "Aljabar switching",
+   "en": "Switching algebra"
+  },
+  "items": [
+   {
+    "kind": "paper",
+    "q": {
+     "id": "Buktiin pakai aljabar switching: **BC + D + D'(B'+C')(AD+B) = B + D**",
+     "en": "Prove with switching algebra: **BC + D + D'(B'+C')(AD+B) = B + D**"
+    },
+    "show": "B + D",
+    "sol": {
+     "id": "D'(AD + B) = AD'D + BD' = BD' (karena D'D = 0). Jadi suku terakhir = BD'(B' + C') = BB'D' + BC'D' = BC'D'. Ruas kiri = BC + D + BC'D'. Pakai X + X'Y = X + Y: D + D'(BC') = D + BC'. Terus BC + BC' + D = B(C + C') + D = **B + D**. ∎",
+     "en": "D'(AD + B) = AD'D + BD' = BD' (since D'D = 0). So the last term is BD'(B' + C') = BB'D' + BC'D' = BC'D'. The left side is BC + D + BC'D'. With X + X'Y = X + Y: D + D'(BC') = D + BC'. Then BC + BC' + D = B(C + C') + D = **B + D**. ∎"
+    },
+    "hint": {
+     "id": "Kaliin D' masuk dulu, matiin suku yang punya XX' = 0, terus pakai X + X'Y = X + Y.",
+     "en": "Multiply D' in first, kill the terms with XX' = 0, then use X + X'Y = X + Y."
+    }
+   },
+   {
+    "kind": "paper",
+    "q": {
+     "id": "Buktiin: **AB + A'C + (B'+C')D = AB + A'C + D**",
+     "en": "Prove: **AB + A'C + (B'+C')D = AB + A'C + D**"
+    },
+    "show": "AB + A'C + D",
+    "sol": {
+     "id": "DeMorgan: (B' + C') = (BC)'. Consensus: AB + A'C = AB + A'C + BC. Jadi ruas kiri = AB + A'C + BC + (BC)'D. X + X'D = X + D dengan X = BC: = AB + A'C + BC + D. Buang lagi consensus BC: = **AB + A'C + D**. ∎",
+     "en": "DeMorgan: (B' + C') = (BC)'. Consensus: AB + A'C = AB + A'C + BC. So the left side is AB + A'C + BC + (BC)'D. X + X'D = X + D with X = BC: = AB + A'C + BC + D. Remove the consensus term BC again: = **AB + A'C + D**. ∎"
+    },
+    "hint": {
+     "id": "Tambahin consensus BC biar muncul pola X + X'Y, abis itu buang lagi.",
+     "en": "Add the consensus term BC to make an X + X'Y pattern, then remove it again."
+    }
+   },
+   {
+    "kind": "expr",
+    "q": {
+     "id": "Sederhanain: **F = A + ABC + AB'C' + CB + C'B'**",
+     "en": "Simplify: **F = A + ABC + AB'C' + CB + C'B'**"
+    },
+    "vars": [
+     "A",
+     "B",
+     "C"
+    ],
+    "lhs": "F",
+    "on": [
+     0,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "dc": [],
+    "mode": "min",
+    "show": "F = A + BC + B'C'",
+    "hint": {
+     "id": "Covering: X + XY = X. Suku mana aja yang udah ditelen sama A?",
+     "en": "Covering: X + XY = X. Which terms does A already swallow?"
+    },
+    "sol": {
+     "id": "Covering: A + ABC + AB'C' = A. Sisanya **A + BC + B'C'** (BC + B'C' itu XNOR dari B dan C).",
+     "en": "Covering: A + ABC + AB'C' = A. What's left is **A + BC + B'C'** (BC + B'C' is the XNOR of B and C)."
+    },
+    "cost": [
+     3,
+     5
+    ]
+   },
+   {
+    "kind": "expr",
+    "q": {
+     "id": "Sederhanain: **F = (AB + A'B' + A'B + AB')'**",
+     "en": "Simplify: **F = (AB + A'B' + A'B + AB')'**"
+    },
+    "vars": [
+     "A",
+     "B"
+    ],
+    "lhs": "F",
+    "on": [],
+    "dc": [],
+    "mode": "min",
+    "show": "F = 0",
+    "hint": {
+     "id": "Isi kurungnya ada 4 suku: semua kombinasi A dan B. Kalau semuanya di-OR, hasilnya apa?",
+     "en": "The bracket has 4 terms: every combination of A and B. What do all of them ORed together give?"
+    },
+    "sol": {
+     "id": "AB + AB' = A dan A'B + A'B' = A', jadi isinya A + A' = 1, dan F = 1' = **0**.",
+     "en": "AB + AB' = A and A'B + A'B' = A', so the inside is A + A' = 1 and F = 1' = **0**."
+    },
+    "cost": [
+     0,
+     0
+    ]
+   },
+   {
+    "kind": "expr",
+    "q": {
+     "id": "Tulis canonical sum: **F(X,Y) = Σ(1, 2)**",
+     "en": "Write the canonical sum: **F(X,Y) = Σ(1, 2)**"
+    },
+    "vars": [
+     "X",
+     "Y"
+    ],
+    "lhs": "F",
+    "on": [
+     1,
+     2
+    ],
+    "dc": [],
+    "mode": "canon",
+    "show": "F = X'Y + XY'",
+    "hint": {
+     "id": "Tulis nomor minterm dalam biner (2 bit, X duluan). Bit 1 → variabel biasa, bit 0 → pakai '.",
+     "en": "Write each minterm number in binary (2 bits, X first). Bit 1 → plain variable, bit 0 → add '."
+    },
+    "sol": {
+     "id": "1 = 01 → X'Y, 2 = 10 → XY'. Jadi **F = X'Y + XY'** (= X ⊕ Y).",
+     "en": "1 = 01 → X'Y, 2 = 10 → XY'. So **F = X'Y + XY'** (= X ⊕ Y)."
+    }
+   },
+   {
+    "kind": "expr",
+    "q": {
+     "id": "Tulis canonical sum: **F(A,B,C) = Σ(1, 2, 4, 6)**",
+     "en": "Write the canonical sum: **F(A,B,C) = Σ(1, 2, 4, 6)**"
+    },
+    "vars": [
+     "A",
+     "B",
+     "C"
+    ],
+    "lhs": "F",
+    "on": [
+     1,
+     2,
+     4,
+     6
+    ],
+    "dc": [],
+    "mode": "canon",
+    "show": "F = A'B'C + A'BC' + AB'C' + ABC'",
+    "hint": {
+     "id": "Tiap minterm harus punya **semua** variabel (A, B, C). Tulis 1, 2, 4, 6 dalam 3 bit dulu.",
+     "en": "Every minterm must contain **all** the variables (A, B, C). Write 1, 2, 4, 6 in 3 bits first."
+    },
+    "sol": {
+     "id": "1 = 001 → A'B'C, 2 = 010 → A'BC', 4 = 100 → AB'C', 6 = 110 → ABC'. Jadi **F = A'B'C + A'BC' + AB'C' + ABC'**.",
+     "en": "1 = 001 → A'B'C, 2 = 010 → A'BC', 4 = 100 → AB'C', 6 = 110 → ABC'. So **F = A'B'C + A'BC' + AB'C' + ABC'**."
+    }
+   }
+  ]
+ },
+ {
+  "pr": 3,
+  "title": {
+   "id": "Karnaugh map",
+   "en": "Karnaugh maps"
+  },
+  "items": [
+   {
+    "kind": "expr",
+    "q": {
+     "id": "K-map, cari minimal sum of products: **F(x,y,z) = Σ(1, 3, 5, 6, 7)**",
+     "en": "K-map, find a minimal sum of products: **F(x,y,z) = Σ(1, 3, 5, 6, 7)**"
+    },
+    "vars": [
+     "x",
+     "y",
+     "z"
+    ],
+    "lhs": "F",
+    "on": [
+     1,
+     3,
+     5,
+     6,
+     7
+    ],
+    "dc": [],
+    "mode": "min",
+    "show": "F = z + xy",
+    "hint": {
+     "id": "Bikin grup sebesar mungkin (1, 2, 4, 8 sel) dan sesedikit mungkin. Grup boleh nyambung lewat pinggir peta.",
+     "en": "Make every group as big as possible (1, 2, 4, 8 cells) and use as few groups as possible. Groups may wrap around the edges."
+    },
+    "sol": {
+     "id": "Sel 1, 3, 5, 7 semuanya z = 1: satu grup isi 4 → **z**. Sel 6 (110) pasangan sama 7 (111) → **xy**. Jadi **F = z + xy**.",
+     "en": "Cells 1, 3, 5, 7 all have z = 1: one group of 4 → **z**. Cell 6 (110) pairs with 7 (111) → **xy**. So **F = z + xy**."
+    },
+    "cost": [
+     2,
+     3
+    ]
+   },
+   {
+    "kind": "expr",
+    "q": {
+     "id": "K-map: **F(w,x,y,z) = Σ(1, 4, 5, 6, 7, 9, 14, 15)**",
+     "en": "K-map: **F(w,x,y,z) = Σ(1, 4, 5, 6, 7, 9, 14, 15)**"
+    },
+    "vars": [
+     "w",
+     "x",
+     "y",
+     "z"
+    ],
+    "lhs": "F",
+    "on": [
+     1,
+     4,
+     5,
+     6,
+     7,
+     9,
+     14,
+     15
+    ],
+    "dc": [],
+    "mode": "min",
+    "show": "F = w'x + xy + x'y'z",
+    "hint": {
+     "id": "Cari grup isi 4 dulu, baru tutup sisanya pakai grup paling gede yang masih muat.",
+     "en": "Look for the groups of 4 first, then cover what's left with the biggest group that fits."
+    },
+    "sol": {
+     "id": "4, 5, 6, 7 (baris w'x) → **w'x**. 6, 7, 14, 15 → **xy**. 1 (0001) dan 9 (1001) cuma beda di w → **x'y'z**. Jadi **F = w'x + xy + x'y'z**.",
+     "en": "4, 5, 6, 7 (row w'x) → **w'x**. 6, 7, 14, 15 → **xy**. 1 (0001) and 9 (1001) differ only in w → **x'y'z**. So **F = w'x + xy + x'y'z**."
+    },
+    "cost": [
+     3,
+     7
+    ]
+   },
+   {
+    "kind": "expr",
+    "q": {
+     "id": "K-map dengan don't care: **F(w,x,y,z) = Σ(0, 1, 2, 8, 11) + d(3, 9, 15)**",
+     "en": "K-map with don't-cares: **F(w,x,y,z) = Σ(0, 1, 2, 8, 11) + d(3, 9, 15)**"
+    },
+    "vars": [
+     "w",
+     "x",
+     "y",
+     "z"
+    ],
+    "lhs": "F",
+    "on": [
+     0,
+     1,
+     2,
+     8,
+     11
+    ],
+    "dc": [
+     3,
+     9,
+     15
+    ],
+    "mode": "min",
+    "show": "F = x'y' + w'x' + x'z",
+    "hint": {
+     "id": "Don't care (d) boleh dianggap 1 kalau bikin grup jadi lebih gede. Jangan bikin grup yang isinya d doang.",
+     "en": "A don't-care (d) may count as 1 when it makes a group bigger. Never make a group of only d's."
+    },
+    "sol": {
+     "id": "0, 1, 8, d9 → **x'y'**. 0, 1, 2, d3 → **w'x'**. 1, d3, d9, 11 → **x'z** (satu-satunya cara masukin 11 ke grup isi 4). d15 gak kepake. Jadi **F = x'y' + w'x' + x'z**.",
+     "en": "0, 1, 8, d9 → **x'y'**. 0, 1, 2, d3 → **w'x'**. 1, d3, d9, 11 → **x'z** (the only way to put 11 in a group of 4). d15 isn't needed. So **F = x'y' + w'x' + x'z**."
+    },
+    "cost": [
+     3,
+     6
+    ]
+   },
+   {
+    "kind": "expr",
+    "q": {
+     "id": "K-map dengan don't care: **F(A,B,C,D) = Σ(1, 5, 12, 13, 14, 15) + d(7, 9)**",
+     "en": "K-map with don't-cares: **F(A,B,C,D) = Σ(1, 5, 12, 13, 14, 15) + d(7, 9)**"
+    },
+    "vars": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "lhs": "F",
+    "on": [
+     1,
+     5,
+     12,
+     13,
+     14,
+     15
+    ],
+    "dc": [
+     7,
+     9
+    ],
+    "mode": "min",
+    "show": "F = AB + C'D",
+    "hint": {
+     "id": "Don't care (d) boleh dianggap 1 kalau bikin grup jadi lebih gede. Jangan bikin grup yang isinya d doang.",
+     "en": "A don't-care (d) may count as 1 when it makes a group bigger. Never make a group of only d's."
+    },
+    "sol": {
+     "id": "12, 13, 14, 15 → **AB**. 1, 5, d9, 13 → **C'D** (pakai d9). d7 dibiarin 0. Jadi **F = AB + C'D**.",
+     "en": "12, 13, 14, 15 → **AB**. 1, 5, d9, 13 → **C'D** (using d9). d7 stays 0. So **F = AB + C'D**."
+    },
+    "cost": [
+     2,
+     4
+    ]
+   }
+  ]
+ },
+ {
+  "pr": 4,
+  "title": {
+   "id": "VHDL struktural: full adder",
+   "en": "Structural VHDL: full adder"
+  },
+  "items": [
+   {
+    "kind": "expr",
+    "q": {
+     "id": "Full adder (input X, Y, CIN). Output jumlahnya: **S = ?** Boleh pakai ⊕ atau ^ buat XOR.",
+     "en": "Full adder (inputs X, Y, CIN). The sum output: **S = ?** You may use ⊕ or ^ for XOR."
+    },
+    "vars": [
+     "X",
+     "Y",
+     "CIN"
+    ],
+    "lhs": "S",
+    "on": [
+     1,
+     2,
+     4,
+     7
+    ],
+    "dc": [],
+    "mode": "any",
+    "show": "S = X ⊕ Y ⊕ CIN",
+    "hint": {
+     "id": "S = 1 kalau jumlah input yang bernilai 1 itu **ganjil**.",
+     "en": "S = 1 when an **odd** number of the inputs are 1."
+    },
+    "sol": {
+     "id": "Di gambar: U1 = X ⊕ Y, terus U5 = (X ⊕ Y) ⊕ CIN. Jadi **S = X ⊕ Y ⊕ CIN** (SOP-nya X'Y'CIN + X'YCIN' + XY'CIN' + XYCIN).",
+     "en": "In the figure: U1 = X ⊕ Y, then U5 = (X ⊕ Y) ⊕ CIN. So **S = X ⊕ Y ⊕ CIN** (as a SOP: X'Y'CIN + X'YCIN' + XY'CIN' + XYCIN)."
+    }
+   },
+   {
+    "kind": "expr",
+    "q": {
+     "id": "Full adder: output carry-nya, dalam SOP minimal: **COUT = ?**",
+     "en": "Full adder: the carry output, as a minimal sum of products: **COUT = ?**"
+    },
+    "vars": [
+     "X",
+     "Y",
+     "CIN"
+    ],
+    "lhs": "COUT",
+    "on": [
+     3,
+     5,
+     6,
+     7
+    ],
+    "dc": [],
+    "mode": "min",
+    "show": "COUT = XY + XCIN + YCIN",
+    "hint": {
+     "id": "COUT = 1 kalau **paling sedikit dua** input bernilai 1.",
+     "en": "COUT = 1 when **at least two** inputs are 1."
+    },
+    "sol": {
+     "id": "Tiga gerbang AND (U2–U4) buat tiap pasangan, terus OR3 (U6): **COUT = XY + XCIN + YCIN**.",
+     "en": "Three AND gates (U2–U4), one per pair, then an OR3 (U6): **COUT = XY + XCIN + YCIN**."
+    },
+    "cost": [
+     3,
+     6
+    ]
+   },
+   {
+    "kind": "num",
+    "q": {
+     "id": "Rangkaian full adder di gambar PR punya berapa gerbang (= berapa component instance di architecture)?",
+     "en": "How many gates does the homework's full-adder figure have (= how many component instances in the architecture)?"
+    },
+    "base": 10,
+    "answer": "6",
+    "show": "6",
+    "hint": {
+     "id": "Hitung: berapa XOR, berapa AND, berapa OR yang dipakai buat S dan COUT?",
+     "en": "Count them: how many XORs, ANDs and ORs build S and COUT?"
+    },
+    "sol": {
+     "id": "2 XOR (U1, U5) + 3 AND (U2–U4) + 1 OR3 (U6) = **6**, jadi U1–U6.",
+     "en": "2 XORs (U1, U5) + 3 ANDs (U2–U4) + 1 OR3 (U6) = **6**, so U1–U6."
+    }
+   },
+   {
+    "kind": "paper",
+    "q": {
+     "id": "Tulis program **VHDL struktural** (entity + architecture) buat full adder itu.",
+     "en": "Write the **structural VHDL** program (entity + architecture) for that full adder."
+    },
+    "show": "entity full_adder (X, Y, CIN: in; S, COUT: out) + architecture with U1–U6",
+    "sol": {
+     "id": "```\nlibrary IEEE;\nuse IEEE.std_logic_1164.all;\n\nentity full_adder is\n  port ( X, Y, CIN : in  STD_LOGIC;\n         S, COUT   : out STD_LOGIC );\nend full_adder;\n\narchitecture full_adder_s of full_adder is\n  signal X_xor_Y, X_CIN, Y_CIN, X_Y : STD_LOGIC;\n  component XOR2 port (I0, I1: in STD_LOGIC; O: out STD_LOGIC); end component;\n  component AND2 port (I0, I1: in STD_LOGIC; O: out STD_LOGIC); end component;\n  component OR3  port (I0, I1, I2: in STD_LOGIC; O: out STD_LOGIC); end component;\nbegin\n  U1: XOR2 port map (X, Y, X_xor_Y);\n  U2: AND2 port map (X, CIN, X_CIN);\n  U3: AND2 port map (Y, CIN, Y_CIN);\n  U4: AND2 port map (X, Y, X_Y);\n  U5: XOR2 port map (X_xor_Y, CIN, S);\n  U6: OR3  port map (X_CIN, Y_CIN, X_Y, COUT);\nend full_adder_s;\n```\nCek punya lu: tiap gerbang = 1 baris port map, tiap kabel di dalam = 1 signal.",
+     "en": "```\nlibrary IEEE;\nuse IEEE.std_logic_1164.all;\n\nentity full_adder is\n  port ( X, Y, CIN : in  STD_LOGIC;\n         S, COUT   : out STD_LOGIC );\nend full_adder;\n\narchitecture full_adder_s of full_adder is\n  signal X_xor_Y, X_CIN, Y_CIN, X_Y : STD_LOGIC;\n  component XOR2 port (I0, I1: in STD_LOGIC; O: out STD_LOGIC); end component;\n  component AND2 port (I0, I1: in STD_LOGIC; O: out STD_LOGIC); end component;\n  component OR3  port (I0, I1, I2: in STD_LOGIC; O: out STD_LOGIC); end component;\nbegin\n  U1: XOR2 port map (X, Y, X_xor_Y);\n  U2: AND2 port map (X, CIN, X_CIN);\n  U3: AND2 port map (Y, CIN, Y_CIN);\n  U4: AND2 port map (X, Y, X_Y);\n  U5: XOR2 port map (X_xor_Y, CIN, S);\n  U6: OR3  port map (X_CIN, Y_CIN, X_Y, COUT);\nend full_adder_s;\n```\nCheck yours: one port map line per gate, one signal per internal wire."
+    },
+    "hint": {
+     "id": "Struktural = satu component instance per gerbang, satu signal per kabel di dalam.",
+     "en": "Structural = one component instance per gate, one signal per internal wire."
+    }
+   }
+  ]
+ },
+ {
+  "pr": 5,
+  "title": {
+   "id": "PLD dan decoder",
+   "en": "PLDs and decoders"
+  },
+  "items": [
+   {
+    "kind": "expr",
+    "q": {
+     "id": "Sederhanain: **F1 = A'BCD + AC'D' + B'CD**",
+     "en": "Simplify: **F1 = A'BCD + AC'D' + B'CD**"
+    },
+    "vars": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "lhs": "F",
+    "on": [
+     3,
+     7,
+     8,
+     11,
+     12
+    ],
+    "dc": [],
+    "mode": "min",
+    "show": "F = A'CD + B'CD + AC'D'",
+    "hint": {
+     "id": "Ubah ke minterm dulu, terus pakai K-map. Hati-hati: 15 gak ada di F1.",
+     "en": "Turn it into minterms first, then use a K-map. Careful: 15 is not in F1."
+    },
+    "sol": {
+     "id": "A'BCD = 7, AC'D' = 8, 12, B'CD = 3, 11 → F1 = Σ(3, 7, 8, 11, 12). 3+7 → A'CD, 3+11 → B'CD, 8+12 → AC'D'. Jadi **F1 = A'CD + B'CD + AC'D'**.",
+     "en": "A'BCD = 7, AC'D' = 8, 12, B'CD = 3, 11 → F1 = Σ(3, 7, 8, 11, 12). 3+7 → A'CD, 3+11 → B'CD, 8+12 → AC'D'. So **F1 = A'CD + B'CD + AC'D'**."
+    },
+    "cost": [
+     3,
+     9
+    ]
+   },
+   {
+    "kind": "expr",
+    "q": {
+     "id": "Sederhanain: **F2 = A'B + AB' + C'D + CD'**",
+     "en": "Simplify: **F2 = A'B + AB' + C'D + CD'**"
+    },
+    "vars": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "lhs": "F",
+    "on": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     13,
+     14
+    ],
+    "dc": [],
+    "mode": "min",
+    "show": "F = A'B + AB' + C'D + CD'",
+    "hint": {
+     "id": "Cek dulu di K-map: ada grup isi 4 gak? Kalau gak ada, mungkin udah minimal.",
+     "en": "Check the K-map first: is there any group of 4? If not, it may already be minimal."
+    },
+    "sol": {
+     "id": "Udah minimal: nol-nya cuma di 0, 3, 12, 15, jadi gak ada grup isi 4. Butuh 4 grup isi 2: **F2 = A'B + AB' + C'D + CD'** (= A ⊕ B + C ⊕ D).",
+     "en": "It's already minimal: the zeros are only at 0, 3, 12, 15, so there is no group of 4. It needs four groups of 2: **F2 = A'B + AB' + C'D + CD'** (= A ⊕ B + C ⊕ D)."
+    },
+    "cost": [
+     4,
+     8
+    ]
+   },
+   {
+    "kind": "expr",
+    "q": {
+     "id": "Sederhanain: **F3 = (A + B + CD)(A' + B + C' + D) + A'B'C'**",
+     "en": "Simplify: **F3 = (A + B + CD)(A' + B + C' + D) + A'B'C'**"
+    },
+    "vars": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "lhs": "F",
+    "on": [
+     0,
+     1,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "dc": [],
+    "mode": "min",
+    "show": "F = B + C' + D",
+    "hint": {
+     "id": "Gampangnya: cari kapan F3 = 0. Atau keluarin B dulu: (X + B)(Y + B) = B + XY.",
+     "en": "The easy way: find when F3 = 0. Or factor B out first: (X + B)(Y + B) = B + XY."
+    },
+    "sol": {
+     "id": "(X + B)(Y + B) = B + XY dengan X = A + CD, Y = A' + C' + D → F3 = B + AC' + AD + CD + A'B'C'. B + B'A'C' = B + A'C', terus AC' + A'C' = C', C' + CD = C' + D, D nelen AD. **F3 = B + C' + D**. Cek: F3 = 0 cuma kalau B = 0, C = 1, D = 0 (minterm 2 dan 10).",
+     "en": "(X + B)(Y + B) = B + XY with X = A + CD, Y = A' + C' + D → F3 = B + AC' + AD + CD + A'B'C'. B + B'A'C' = B + A'C', then AC' + A'C' = C', C' + CD = C' + D, and D covers AD. **F3 = B + C' + D**. Check: F3 = 0 only for B = 0, C = 1, D = 0 (minterms 2 and 10)."
+    },
+    "cost": [
+     3,
+     3
+    ]
+   },
+   {
+    "kind": "num",
+    "q": {
+     "id": "PLA buat F1, F2, F3 yang udah disederhanain: AND array-nya butuh berapa **product term**? (gak ada yang dipakai bareng)",
+     "en": "A PLA for the simplified F1, F2, F3: how many **product terms** does its AND array need? (none are shared)"
+    },
+    "base": 10,
+    "answer": "10",
+    "show": "10",
+    "hint": {
+     "id": "Hitung suku di tiap fungsi yang udah disederhanain, terus jumlahin.",
+     "en": "Count the terms of each simplified function, then add them up."
+    },
+    "sol": {
+     "id": "F1 punya 3 (A'CD, B'CD, AC'D'), F2 punya 4 (A'B, AB', C'D, CD'), F3 punya 3 (B, C', D): **10**. Jadi PLA-nya 4 input, 10 product term, 3 output.",
+     "en": "F1 has 3 (A'CD, B'CD, AC'D'), F2 has 4 (A'B, AB', C'D, CD'), F3 has 3 (B, C', D): **10**. So the PLA has 4 inputs, 10 product terms, 3 outputs."
+    }
+   },
+   {
+    "kind": "list",
+    "q": {
+     "id": "Decoder 4-ke-16 (output active-low) + NAND buat **F(A,B,C,D) = Σ(0, 4, 5, 8, 12, 13, 14)**. Output decoder **Y berapa aja** yang masuk ke NAND?",
+     "en": "A 4-to-16 decoder (active-low outputs) + a NAND for **F(A,B,C,D) = Σ(0, 4, 5, 8, 12, 13, 14)**. **Which outputs Y** go into the NAND?"
+    },
+    "lhs": "Y",
+    "answer": [
+     0,
+     4,
+     5,
+     8,
+     12,
+     13,
+     14
+    ],
+    "show": "Y0, Y4, Y5, Y8, Y12, Y13, Y14",
+    "hint": {
+     "id": "Decoder = generator minterm: output Yi aktif cuma buat minterm i. Ketik nomornya dipisah koma.",
+     "en": "A decoder generates minterms: output Yi is active only for minterm i. Type the numbers separated by commas."
+    },
+    "sol": {
+     "id": "Ambil output yang nomornya ada di Σ: **Y0, Y4, Y5, Y8, Y12, Y13, Y14**. Karena active-low, OR dari semuanya = NAND (DeMorgan): satu NAND 7 input.",
+     "en": "Take the outputs whose numbers are in Σ: **Y0, Y4, Y5, Y8, Y12, Y13, Y14**. They're active-low, so their OR is a NAND (DeMorgan): one 7-input NAND."
+    }
+   },
+   {
+    "kind": "list",
+    "q": {
+     "id": "Decoder 4-ke-16 + NAND buat **F(A,B,C,D) = A'BCD + AC'D' + B'CD**. Output Y berapa aja yang masuk ke NAND?",
+     "en": "A 4-to-16 decoder + a NAND for **F(A,B,C,D) = A'BCD + AC'D' + B'CD**. Which outputs Y go into the NAND?"
+    },
+    "lhs": "Y",
+    "answer": [
+     3,
+     7,
+     8,
+     11,
+     12
+    ],
+    "show": "Y3, Y7, Y8, Y11, Y12",
+    "hint": {
+     "id": "Decoder gak bisa pakai bentuk sederhana: ubah dulu tiap suku jadi minterm (suku yang kurang variabel = lebih dari 1 minterm).",
+     "en": "A decoder can't use a simplified form: expand every term to minterms first (a term missing a variable covers more than one minterm)."
+    },
+    "sol": {
+     "id": "A'BCD = 7, AC'D' → 8 dan 12, B'CD → 3 dan 11. Jadi F = Σ(3, 7, 8, 11, 12): **Y3, Y7, Y8, Y11, Y12** ke NAND 5 input.",
+     "en": "A'BCD = 7, AC'D' → 8 and 12, B'CD → 3 and 11. So F = Σ(3, 7, 8, 11, 12): **Y3, Y7, Y8, Y11, Y12** into a 5-input NAND."
+    }
+   }
+  ]
+ },
+ {
+  "pr": 6,
+  "title": {
+   "id": "Multiplexer",
+   "en": "Multiplexers"
+  },
+  "items": [
+   {
+    "kind": "cells",
+    "q": {
+     "id": "MUX 8-ke-1 buat **F(A,B,C,D) = Σ(0, 4, 5, 8, 12, 13, 14)**. Select = **BCD** (B = MSB), data = **A**. Isi D0–D7 (0, 1, A, atau A').",
+     "en": "An 8-to-1 MUX for **F(A,B,C,D) = Σ(0, 4, 5, 8, 12, 13, 14)**. Selects = **BCD** (B = MSB), data = **A**. Fill in D0–D7 (0, 1, A, or A')."
+    },
+    "cols": [
+     "D0",
+     "D1",
+     "D2",
+     "D3",
+     "D4",
+     "D5",
+     "D6",
+     "D7"
+    ],
+    "answer": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "A",
+      "0"
+     ]
+    ],
+    "show": "D0=1, D1=0, D2=0, D3=0, D4=1, D5=1, D6=A, D7=0",
+    "hint": {
+     "id": "Tiap nilai select punya 2 baris truth table (variabel data = 0 dan = 1). Liat F di dua baris itu: 0,0 → 0; 1,1 → 1; 0,1 → variabelnya; 1,0 → variabelnya pakai '.",
+     "en": "Each select value has 2 truth-table rows (the data variable = 0 and = 1). Look at F in those two rows: 0,0 → 0; 1,1 → 1; 0,1 → the variable; 1,0 → the variable with '."
+    },
+    "sol": {
+     "id": "Pasangan baris per select BCD: D0 = 1; D1 = 0; D2 = 0; D3 = 0; D4 = 1; D5 = 1; D6 = A; D7 = 0.",
+     "en": "Row pairs per select BCD: D0 = 1; D1 = 0; D2 = 0; D3 = 0; D4 = 1; D5 = 1; D6 = A; D7 = 0."
+    }
+   },
+   {
+    "kind": "cells",
+    "q": {
+     "id": "MUX 8-ke-1 buat **F(A,B,C,D) = Σ(0, 4, 5, 8, 12, 13, 14)**. Select = **ABC** (A = MSB), data = **D**. Isi D0–D7 (0, 1, D, atau D').",
+     "en": "An 8-to-1 MUX for **F(A,B,C,D) = Σ(0, 4, 5, 8, 12, 13, 14)**. Selects = **ABC** (A = MSB), data = **D**. Fill in D0–D7 (0, 1, D, or D')."
+    },
+    "cols": [
+     "D0",
+     "D1",
+     "D2",
+     "D3",
+     "D4",
+     "D5",
+     "D6",
+     "D7"
+    ],
+    "answer": [
+     [
+      "D'",
+      "0",
+      "1",
+      "0",
+      "D'",
+      "0",
+      "1",
+      "D'"
+     ]
+    ],
+    "show": "D0=D', D1=0, D2=1, D3=0, D4=D', D5=0, D6=1, D7=D'",
+    "hint": {
+     "id": "Tiap nilai select punya 2 baris truth table (variabel data = 0 dan = 1). Liat F di dua baris itu: 0,0 → 0; 1,1 → 1; 0,1 → variabelnya; 1,0 → variabelnya pakai '.",
+     "en": "Each select value has 2 truth-table rows (the data variable = 0 and = 1). Look at F in those two rows: 0,0 → 0; 1,1 → 1; 0,1 → the variable; 1,0 → the variable with '."
+    },
+    "sol": {
+     "id": "Pasangan baris per select ABC: D0 = D'; D1 = 0; D2 = 1; D3 = 0; D4 = D'; D5 = 0; D6 = 1; D7 = D'.",
+     "en": "Row pairs per select ABC: D0 = D'; D1 = 0; D2 = 1; D3 = 0; D4 = D'; D5 = 0; D6 = 1; D7 = D'."
+    }
+   }
+  ]
+ },
+ {
+  "pr": 7,
+  "title": {
+   "id": "Analisis state machine",
+   "en": "State machine analysis"
+  },
+  "items": [
+   {
+    "kind": "expr",
+    "q": {
+     "id": "Rangkaian PR: 2 D flip-flop (Q1, Q0), AND X·Y → D0, NOT X → D1, Z = OR dari Q1 dan (XY AND Q0). Excitation equation: **D0 = ?**",
+     "en": "The homework circuit: 2 D flip-flops (Q1, Q0), an AND X·Y → D0, a NOT X → D1, Z = the OR of Q1 and (XY AND Q0). Excitation equation: **D0 = ?**"
+    },
+    "vars": [
+     "Q1",
+     "Q0",
+     "X",
+     "Y"
+    ],
+    "lhs": "D0",
+    "on": [
+     3,
+     7,
+     11,
+     15
+    ],
+    "dc": [],
+    "mode": "any",
+    "show": "D0 = XY",
+    "hint": {
+     "id": "Liat kabel apa yang masuk ke input D flip-flop Q0.",
+     "en": "Look at what is wired into the D input of flip-flop Q0."
+    },
+    "sol": {
+     "id": "D0 dapet output AND dari X dan Y: **D0 = XY**.",
+     "en": "D0 gets the AND of X and Y: **D0 = XY**."
+    }
+   },
+   {
+    "kind": "expr",
+    "q": {
+     "id": "Rangkaian PR: 2 D flip-flop (Q1, Q0), AND X·Y → D0, NOT X → D1, Z = OR dari Q1 dan (XY AND Q0). **D1 = ?**",
+     "en": "The homework circuit: 2 D flip-flops (Q1, Q0), an AND X·Y → D0, a NOT X → D1, Z = the OR of Q1 and (XY AND Q0). **D1 = ?**"
+    },
+    "vars": [
+     "Q1",
+     "Q0",
+     "X",
+     "Y"
+    ],
+    "lhs": "D1",
+    "on": [
+     0,
+     1,
+     4,
+     5,
+     8,
+     9,
+     12,
+     13
+    ],
+    "dc": [],
+    "mode": "any",
+    "show": "D1 = X'",
+    "hint": {
+     "id": "Apa yang masuk ke D flip-flop Q1?",
+     "en": "What goes into the D input of flip-flop Q1?"
+    },
+    "sol": {
+     "id": "Inverter dari X: **D1 = X'**.",
+     "en": "An inverter on X: **D1 = X'**."
+    }
+   },
+   {
+    "kind": "expr",
+    "q": {
+     "id": "Rangkaian PR: 2 D flip-flop (Q1, Q0), AND X·Y → D0, NOT X → D1, Z = OR dari Q1 dan (XY AND Q0). Output equation: **Z = ?**",
+     "en": "The homework circuit: 2 D flip-flops (Q1, Q0), an AND X·Y → D0, a NOT X → D1, Z = the OR of Q1 and (XY AND Q0). Output equation: **Z = ?**"
+    },
+    "vars": [
+     "Q1",
+     "Q0",
+     "X",
+     "Y"
+    ],
+    "lhs": "Z",
+    "on": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "dc": [],
+    "mode": "any",
+    "show": "Z = XYQ0 + Q1",
+    "hint": {
+     "id": "Z = OR dari dua hal. Tulis dua-duanya.",
+     "en": "Z is an OR of two things. Write both."
+    },
+    "sol": {
+     "id": "**Z = XYQ0 + Q1**.",
+     "en": "**Z = XYQ0 + Q1**."
+    }
+   },
+   {
+    "kind": "cells",
+    "q": {
+     "id": "Isi transition table: Q1*Q0* (state berikutnya, 2 bit) buat tiap state Q1Q0 dan input XY. D flip-flop: Q* = D.",
+     "en": "Fill in the transition table: Q1*Q0* (the next state, 2 bits) for every state Q1Q0 and input XY. D flip-flops: Q* = D."
+    },
+    "rows": [
+     "Q1Q0 = 00",
+     "Q1Q0 = 01",
+     "Q1Q0 = 10",
+     "Q1Q0 = 11"
+    ],
+    "cols": [
+     "XY=00",
+     "XY=01",
+     "XY=11",
+     "XY=10"
+    ],
+    "answer": [
+     [
+      "10",
+      "10",
+      "01",
+      "00"
+     ],
+     [
+      "10",
+      "10",
+      "01",
+      "00"
+     ],
+     [
+      "10",
+      "10",
+      "01",
+      "00"
+     ],
+     [
+      "10",
+      "10",
+      "01",
+      "00"
+     ]
+    ],
+    "show": "00: 10 10 01 00; 01: 10 10 01 00; 10: 10 10 01 00; 11: 10 10 01 00",
+    "hint": {
+     "id": "Q1* = D1 = X', Q0* = D0 = XY. Perhatiin: state berikutnya cuma tergantung input, bukan state sekarang.",
+     "en": "Q1* = D1 = X', Q0* = D0 = XY. Notice: the next state depends only on the input, not on the current state."
+    },
+    "sol": {
+     "id": "Q1* = X', Q0* = XY, jadi tiap baris sama: XY=00 → 10, 01 → 10, 11 → 01, 10 → 00.",
+     "en": "Q1* = X', Q0* = XY, so every row is the same: XY=00 → 10, 01 → 10, 11 → 01, 10 → 00."
+    }
+   },
+   {
+    "kind": "cells",
+    "q": {
+     "id": "Isi output table: **Z** buat tiap state Q1Q0 dan input XY.",
+     "en": "Fill in the output table: **Z** for every state Q1Q0 and input XY."
+    },
+    "rows": [
+     "Q1Q0 = 00",
+     "Q1Q0 = 01",
+     "Q1Q0 = 10",
+     "Q1Q0 = 11"
+    ],
+    "cols": [
+     "XY=00",
+     "XY=01",
+     "XY=11",
+     "XY=10"
+    ],
+    "answer": [
+     [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "1",
+      "0"
+     ],
+     [
+      "1",
+      "1",
+      "1",
+      "1"
+     ],
+     [
+      "1",
+      "1",
+      "1",
+      "1"
+     ]
+    ],
+    "show": "00: 0 0 0 0; 01: 0 0 1 0; 10: 1 1 1 1; 11: 1 1 1 1",
+    "hint": {
+     "id": "Z = XYQ0 + Q1. Kalau Q1 = 1, Z langsung 1.",
+     "en": "Z = XYQ0 + Q1. When Q1 = 1, Z is 1 straight away."
+    },
+    "sol": {
+     "id": "State 10 dan 11 (Q1 = 1): Z = 1 semua. State 01: Z = 1 cuma di XY = 11. State 00: Z = 0 semua.",
+     "en": "States 10 and 11 (Q1 = 1): Z = 1 everywhere. State 01: Z = 1 only at XY = 11. State 00: Z = 0 everywhere."
+    }
+   },
+   {
+    "kind": "text",
+    "q": {
+     "id": "State Q1Q0 mana yang **gak pernah bisa dicapai** (gak ada panah masuk)?",
+     "en": "Which state Q1Q0 can **never be reached** (no arrow goes into it)?"
+    },
+    "lhs": "Q1Q0",
+    "answer": [
+     "11"
+    ],
+    "show": "11",
+    "hint": {
+     "id": "Liat transition table: next state apa aja yang pernah muncul?",
+     "en": "Look at the transition table: which next states ever appear?"
+    },
+    "sol": {
+     "id": "Next state-nya cuma 10, 01, atau 00 (Q1* = X' dan Q0* = XY gak bisa dua-duanya 1). Jadi **11** gak pernah dicapai.",
+     "en": "The next state is only ever 10, 01 or 00 (Q1* = X' and Q0* = XY can't both be 1). So **11** is never reached."
+    }
+   },
+   {
+    "kind": "text",
+    "q": {
+     "id": "Mesin ini **Mealy** atau **Moore**?",
+     "en": "Is this a **Mealy** or a **Moore** machine?"
+    },
+    "answer": [
+     "mealy"
+    ],
+    "show": "Mealy",
+    "hint": {
+     "id": "Output Z tergantung state aja, atau juga input X, Y?",
+     "en": "Does output Z depend only on the state, or on the inputs X, Y too?"
+    },
+    "sol": {
+     "id": "Z = XYQ0 + Q1 pakai input X dan Y, jadi **Mealy**.",
+     "en": "Z = XYQ0 + Q1 uses the inputs X and Y, so it's **Mealy**."
+    }
+   }
+  ]
+ },
+ {
+  "pr": 8,
+  "title": {
+   "id": "Counter modulo-N (74x163)",
+   "en": "Modulo-N counters (74x163)"
+  },
+  "items": [
+   {
+    "kind": "expr",
+    "q": {
+     "id": "Counter **modulo 9** pakai 74x163, hitung 0 → 1 → … → 8 → 0, pakai **LD_L** (active-low, load sinkron). **LD_L = ?** (variabel: QD QC QB QA, QD = MSB)",
+     "en": "A **modulo-9** counter with a 74x163, counting 0 → 1 → … → 8 → 0, using **LD_L** (active-low, synchronous load). **LD_L = ?** (variables: QD QC QB QA, QD = MSB)"
+    },
+    "vars": [
+     "QD",
+     "QC",
+     "QB",
+     "QA"
+    ],
+    "lhs": "LD_L",
+    "on": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "dc": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "mode": "any",
+    "show": "LD_L = QD'",
+    "hint": {
+     "id": "Load-nya **sinkron**: kejadian di clock berikutnya. Jadi decode state **terakhir** (8), bukan 9. Di antara 0–8, bit apa yang cuma 1 di angka 8?",
+     "en": "The load is **synchronous**: it happens on the next clock. So decode the **last** state (8), not 9. Among 0–8, which bit is 1 only at 8?"
+    },
+    "sol": {
+     "id": "LD_L harus 0 cuma di state 8 = 1000. Di 0–8 cuma 8 yang QD-nya 1, jadi **LD_L = QD'** (satu inverter). State 9–15 gak pernah muncul, jadi gak usah dipikirin.",
+     "en": "LD_L must be 0 only at state 8 = 1000. Among 0–8 only 8 has QD = 1, so **LD_L = QD'** (one inverter). States 9–15 never happen, so they don't matter."
+    }
+   },
+   {
+    "kind": "text",
+    "q": {
+     "id": "Waktu LD_L = 0, nilai apa yang di-load? Input **D C B A** = ? (4 bit)",
+     "en": "When LD_L = 0, what value is loaded? Inputs **D C B A** = ? (4 bits)"
+    },
+    "lhs": "DCBA",
+    "answer": [
+     "0000"
+    ],
+    "show": "0000",
+    "hint": {
+     "id": "Abis 8, counter harus balik ke state pertama.",
+     "en": "After 8 the counter must go back to its first state."
+    },
+    "sol": {
+     "id": "Abis 8 balik ke 0, jadi **DCBA = 0000** (semua ke ground).",
+     "en": "After 8 it goes back to 0, so **DCBA = 0000** (all tied to ground)."
+    }
+   },
+   {
+    "kind": "cells",
+    "q": {
+     "id": "Pin lain di-set ke berapa biar counter-nya jalan terus?",
+     "en": "What do the other pins get so the counter keeps counting?"
+    },
+    "cols": [
+     "CLR_L",
+     "ENP",
+     "ENT"
+    ],
+    "answer": [
+     [
+      "1",
+      "1",
+      "1"
+     ]
+    ],
+    "show": "CLR_L=1, ENP=1, ENT=1",
+    "hint": {
+     "id": "CLR_L itu active-low (0 = clear). ENP dan ENT harus dua-duanya aktif biar ngitung.",
+     "en": "CLR_L is active-low (0 = clear). ENP and ENT must both be on for it to count."
+    },
+    "sol": {
+     "id": "**CLR_L = 1** (gak pernah clear), **ENP = ENT = 1** (selalu ngitung).",
+     "en": "**CLR_L = 1** (never clear), **ENP = ENT = 1** (always count)."
+    }
+   },
+   {
+    "kind": "num",
+    "q": {
+     "id": "Jebakan: kalau LD_L di-decode di **9** (LD_L = (QD·QA)') dan load 0000, counternya muter lewat **berapa state**?",
+     "en": "The trap: if LD_L decodes **9** (LD_L = (QD·QA)') and loads 0000, how many **states** does the counter go through?"
+    },
+    "base": 10,
+    "answer": "10",
+    "show": "10",
+    "hint": {
+     "id": "Load sinkron: di state 9 LD_L = 0, tapi state 9 tetap ada selama 1 clock.",
+     "en": "Synchronous load: at state 9 LD_L = 0, but state 9 still lasts one clock."
+    },
+    "sol": {
+     "id": "0 → … → 9 → 0: **10 state**, jadi modulo 10, bukan 9. Makanya decode 8 = N − 1.",
+     "en": "0 → … → 9 → 0: **10 states**, so modulo 10, not 9. That's why you decode 8 = N − 1."
+    }
+   },
+   {
+    "kind": "text",
+    "q": {
+     "id": "Cara lain: LD_L = RCO' (load pas counter di 15). Biar tetap modulo 9, nilai yang di-load **DCBA** = ? (4 bit)",
+     "en": "Another way: LD_L = RCO' (load when the counter is at 15). To still get modulo 9, which value is loaded? **DCBA** = ? (4 bits)"
+    },
+    "lhs": "DCBA",
+    "answer": [
+     "0111"
+    ],
+    "show": "0111",
+    "hint": {
+     "id": "Hitung mundur dari 15: 9 state yang terakhir mulai dari berapa?",
+     "en": "Count back from 15: the last 9 states start where?"
+    },
+    "sol": {
+     "id": "7, 8, …, 15 = 9 state. Jadi load **7 = 0111**.",
+     "en": "7, 8, …, 15 = 9 states. So load **7 = 0111**."
+    }
+   }
+  ]
+ }
+]

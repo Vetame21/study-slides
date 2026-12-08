@@ -629,7 +629,7 @@ const SUBJECTS = [
     book: "Data Structures and Algorithm Analysis in C++, Third Edition, Clifford A. Shaffer" },
   { id: "statistics-probability", name: "Statistics and Probability", icon: ICON_BELL, color: "#2dd4bf",
     book: "Probability and Statistics for Engineering and the Sciences, International 9th ed. (2017), Jay L. Devore" },
-  { id: "digital-logic",          name: "Digital Logic",             icon: ICON_GATE, color: "#a78bfa", learn: true,
+  { id: "digital-logic",          name: "Digital Logic",             icon: ICON_GATE, color: "#a78bfa", learn: true, drill: true,
     book: "Digital Design: Principles and Practices, 4th ed., John F. Wakerly · lecture slides © Dr. HeWei Yu (hwyu@scut.edu.cn)" },
   { id: "college-physics-2",      name: "College Physics 2",         icon: ICON_ATOM, color: "#fb923c",
     book: "Fundamentals of Physics (Halliday, Resnick & Walker) · lecture slides © mxhuang@scut.edu.cn" },
@@ -639,6 +639,7 @@ const SUBJECTS = [
   // `code: true` means the folder has code.json (problems for the "Latihan coding" editor),
   // `projects: true` that it has projects.json (projects with hints and solution PDFs),
   // `learn: true` that it has learn.json (the tutor-style lecture decks, see learn.js)
+  // and `drill: true` that it has drill.json (homework questions answered by typing, see drill.js)
   { id: "java-programming",       name: "Java Programming",          icon: ICON_CUP, color: "#fbbf24", defaultLang: "id", app: "java/", code: true, projects: true, learn: true,
     book: "Introduction to Java Programming, Y. Daniel Liang" },
 ];
@@ -932,6 +933,7 @@ async function renderRail(subject, view) {
     const sub = el("div", { class: "sub" });
     if (s.app) sub.append(link(s.app, false, ui().app));
     if (s.learn) sub.append(link("#/" + s.id + "/learn", view === "learn", lx().title));
+    if (s.drill) sub.append(link("#/" + s.id + "/drill", view === "drill", dx().title));
     if (s.code) sub.append(link("#/" + s.id + "/code", view === "code", ui().coding));
     if (s.projects) sub.append(link("#/" + s.id + "/projects", view === "projects", ui().projects));
     if (quiz) sub.append(link("#/" + s.id + "/quiz", view === "quiz", ui().quizzes));
@@ -1001,6 +1003,8 @@ async function renderSubject(subject) {
   if (subject.app) rows.push(row(subject.app, ICON_LECTURE, ui().app, ui().appSub));
   const learn = subject.learn && await load(subject.id, "learn");
   if (learn) rows.push(row("#/" + subject.id + "/learn", ICON_LECTURE, lx().title, lx().sub(learn.length)));
+  const drill = subject.drill && await load(subject.id, "drill");
+  if (drill) rows.push(row("#/" + subject.id + "/drill", ICON_HW, dx().title, dx().sub(drill.length)));
   const code = subject.code && await load(subject.id, "code");
   if (code) rows.push(row("#/" + subject.id + "/code", ICON_CODE, ui().coding, ui().codingSub(code.length)));
   const pj = subject.projects && await load(subject.id, "projects");
@@ -1951,6 +1955,7 @@ function chapterDone(subject, slides, i) {
 //   #/<subject>/lectures        lecture chapter list
 //   #/<subject>/slides/<n>      slide n
 //   #/<subject>/learn[/<ch>/<n>] tutor-style decks (learn.js)
+//   #/<subject>/drill[/<pr>/<n>] homework questions answered by typing (drill.js)
 async function route() {
   document.onkeydown = null;
   const [, id, view, num, num2] = location.hash.split("/");
@@ -1962,6 +1967,7 @@ async function route() {
   renderRail(subject, view);
   if (!subject) return renderHome();
   if (view === "learn") { window.scrollTo(0, 0); return num ? renderLearn(subject, parseInt(num), parseInt(num2) || 1) : renderLearnList(subject); }
+  if (view === "drill") { window.scrollTo(0, 0); return num ? renderDrill(subject, parseInt(num), parseInt(num2) || 1) : renderDrillList(subject); }
   if (view === "quiz") return num ? renderQuiz(subject, parseInt(num) || 1) : renderQuizList(subject);
   if (view === "lectures") return renderLectureList(subject);
   if (view === "homework") return num ? renderHomework(subject, parseInt(num) || 1) : renderHomeworkList(subject, false);
@@ -1985,6 +1991,7 @@ async function route() {
 window.addEventListener("hashchange", route);
 </script>
 <script src="learn.js"></script>
+<script src="drill.js"></script>
 <script>route();</script>
 </body>
 </html>
