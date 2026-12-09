@@ -4,6 +4,7 @@
 // tools/digital-logic/make_learn.py (every number, Boolean step and K-map checked by logic.py first).
 // Routes:  #/<subject>/learn            the chapter list
 //          #/<subject>/learn/<ch>/<n>   slide n of chapter ch
+//          #/<subject>/lecture[/<ch>/<n>]  the same viewer for <subject>/lecture.json (lecture chapters written tutor-style)
 // Uses el, lessonText, lessonInline, codeText, traceBox, load, topbar, row, ui and lang from index.html.
 
 const LX = {
@@ -18,29 +19,35 @@ const LX = {
 };
 const lx = () => LX[lang] || LX.en;
 const lxCh = d => d.unit ? d.unit + " " + d.chapter : lx().chapter(d.chapter);  // a deck can say "PR 3" instead of "BAB 3"
-// The decks in the current language: <subject>/learn.en.json replaces the chapters it has, the rest stay as learn.json.
+let lxView = "learn";  // "learn" or "lecture": which deck file the viewer is showing, and the route it links to
+// The decks in the current language: <view>.en.json replaces the chapters it has, the rest stay as <view>.json.
 async function lxDecks(subject) {
-  const decks = await load(subject.id, "learn");
-  const en = decks && lang === "en" && await load(subject.id, "learn.en");
+  const decks = await load(subject.id, lxView);
+  const en = decks && lang === "en" && await load(subject.id, lxView + ".en");
   return en ? decks.map(d => en.find(e => e.chapter === d.chapter) || d) : decks;
 }
 let lxQuery = "";  // the search words, highlighted on the slide that was opened from a search result
 
-async function renderLearnList(subject) {
+async function renderLearnList(subject, view = "learn") {
+  lxView = view;
   const decks = await lxDecks(subject);
   if (!decks) return renderSubject(subject);
-  app.replaceChildren(topbar("#/" + subject.id, "← " + subject.name), el("h1", {}, lx().title),
+  // Lecture chapters not rewritten yet still open in the old slide viewer.
+  const old = view === "lecture" ? chaptersOf(await load(subject.id, "slides") || []).filter(c => !decks.some(d => d.chapter === parseInt(c.key))) : [];
+  app.replaceChildren(topbar("#/" + subject.id, "← " + subject.name), el("h1", {}, view === "lecture" ? ui().lectures : lx().title),
     el("p", { class: "muted" }, decks[0].unit ? lx().sub(decks.length).replace(/^\d+ \S+/, decks.length + " " + decks[0].unit) : lx().sub(decks.length)),
     el("div", { class: "rows" }, ...decks.map(d =>
-      row("#/" + subject.id + "/learn/" + d.chapter + "/1", ICON_LECTURE, lxCh(d) + " · " + d.title, d.sub + " · " + lx().slides(d.slides.length)))));
+      row("#/" + subject.id + "/" + view + "/" + d.chapter + "/1", ICON_LECTURE, lxCh(d) + " · " + d.title, d.sub + " · " + lx().slides(d.slides.length))),
+      ...old.map(c => row("#/" + subject.id + "/slides/" + (c.start + 1), ICON_LECTURE, c.name, ui().slides(c.count)))));
 }
 
-async function renderLearn(subject, ch, n) {
+async function renderLearn(subject, ch, n, view = "learn") {
+  lxView = view;
   const decks = await lxDecks(subject);
   const deck = decks && decks.find(d => d.chapter === ch);
-  if (!deck) return renderLearnList(subject);
+  if (!deck) return renderLearnList(subject, view);
   const i = Math.min(Math.max(n - 1, 0), deck.slides.length - 1), s = deck.slides[i];
-  const go = k => { location.hash = "#/" + subject.id + "/learn/" + ch + "/" + (k + 1); };
+  const go = k => { location.hash = "#/" + subject.id + "/" + lxView + "/" + ch + "/" + (k + 1); };
   const prev = deck.slides[i - 1], next = deck.slides[i + 1];
 
   const drawer = lxDrawer(subject, decks, deck, i);
@@ -59,12 +66,12 @@ async function renderLearn(subject, ch, n) {
       el("button", { class: "lx-icon", "aria-label": lx().menu, onclick: () => drawer.open() }, "☰"),
       el("b", { class: "lx-title" }, deck.title),
       el("span", { class: "lx-count" }, (i + 1) + " / " + deck.slides.length),
-      el("button", { class: "lx-icon", "aria-label": lx().close, onclick: () => { location.hash = "#/" + subject.id + "/learn"; } }, "✕")),
+      el("button", { class: "lx-icon", "aria-label": lx().close, onclick: () => { location.hash = "#/" + subject.id + "/" + lxView; } }, "✕")),
     el("div", { class: "lx-prog" }, el("i", { style: "width:" + (100 * (i + 1) / deck.slides.length) + "%" })),
     card,
     el("div", { class: "lx-nav" },
       prev ? navBtn(i - 1, "‹ " + prev.title, "back") : el("span"),
-      next ? navBtn(i + 1, next.title + " ›", "primary") : el("button", { class: "lx-go primary", onclick: () => { location.hash = "#/" + subject.id + "/learn"; } }, "✓ " + lx().close)),
+      next ? navBtn(i + 1, next.title + " ›", "primary") : el("button", { class: "lx-go primary", onclick: () => { location.hash = "#/" + subject.id + "/" + lxView; } }, "✓ " + lx().close)),
     drawer.node));
 
   if (lxQuery) lxMark(card, lxQuery);
@@ -338,7 +345,7 @@ function lxDrawer(subject, decks, deck, cur) {
     el("div", { class: "lx-dhead" }, input, el("button", { class: "lx-icon", "aria-label": lx().close, onclick: () => close() }, "✕")), list);
   const scrim = el("div", { class: "lx-scrim", onclick: () => close() });
   node.prepend(scrim);
-  const link = (d, k, title, snip) => el("a", { class: "lx-item" + (d === deck && k === cur ? " on" : ""), href: "#/" + subject.id + "/learn/" + d.chapter + "/" + (k + 1),
+  const link = (d, k, title, snip) => el("a", { class: "lx-item" + (d === deck && k === cur ? " on" : ""), href: "#/" + subject.id + "/" + lxView + "/" + d.chapter + "/" + (k + 1),
     onclick: () => { lxQuery = input.value.trim(); } },
     el("span", { class: "lx-no" }, (d === deck ? "" : d.chapter + "·") + (k + 1)),
     el("span", {}, el("span", { class: "lx-it" }, title), snip ? el("span", { class: "lx-snip" }, snip) : null));
@@ -424,7 +431,7 @@ document.head.append(el("style", {}, `
   .lx-cmp.bad .lx-label { color: var(--wrong); } .lx-cmp.good .lx-label { color: var(--right); }
   .lx-cmp.bad pre { border-left: 3px solid var(--wrong); } .lx-cmp.good pre { border-left: 3px solid var(--right); }
   .lx-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
-  .lx-c { background: var(--surface-2); border-radius: 12px; padding: 12px 14px; } .lx-c b { display: block; margin-bottom: 4px; }
+  .lx-c { background: var(--surface-2); border-radius: 12px; padding: 12px 14px; } .lx-c > b { display: block; margin-bottom: 4px; }
   .lx-flow { display: grid; gap: 8px; } .lx-step { display: flex; gap: 10px; align-items: flex-start; }
   .lx-step > span { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .85rem;
                     background: var(--lx-navy); color: #fff; }

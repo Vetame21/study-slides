@@ -629,7 +629,7 @@ const SUBJECTS = [
     book: "Data Structures and Algorithm Analysis in C++, Third Edition, Clifford A. Shaffer" },
   { id: "statistics-probability", name: "Statistics and Probability", icon: ICON_BELL, color: "#2dd4bf",
     book: "Probability and Statistics for Engineering and the Sciences, International 9th ed. (2017), Jay L. Devore" },
-  { id: "digital-logic",          name: "Digital Logic",             icon: ICON_GATE, color: "#a78bfa", learn: true, drill: true,
+  { id: "digital-logic",          name: "Digital Logic",             icon: ICON_GATE, color: "#a78bfa", learn: true, drill: true, lecture: true,
     book: "Digital Design: Principles and Practices, 4th ed., John F. Wakerly · lecture slides © Dr. HeWei Yu (hwyu@scut.edu.cn)" },
   { id: "college-physics-2",      name: "College Physics 2",         icon: ICON_ATOM, color: "#fb923c",
     book: "Fundamentals of Physics (Halliday, Resnick & Walker) · lecture slides © mxhuang@scut.edu.cn" },
@@ -639,7 +639,8 @@ const SUBJECTS = [
   // `code: true` means the folder has code.json (problems for the "Latihan coding" editor),
   // `projects: true` that it has projects.json (projects with hints and solution PDFs),
   // `learn: true` that it has learn.json (the tutor-style lecture decks, see learn.js)
-  // and `drill: true` that it has drill.json (homework questions answered by typing, see drill.js)
+  // `drill: true` that it has drill.json (homework questions answered by typing, see drill.js)
+  // and `lecture: true` that its Lectures open lecture.json in the tutor-deck viewer instead of the slide viewer
   { id: "java-programming",       name: "Java Programming",          icon: ICON_CUP, color: "#fbbf24", defaultLang: "id", app: "java/", code: true, projects: true, learn: true,
     book: "Introduction to Java Programming, Y. Daniel Liang" },
 ];
@@ -940,7 +941,7 @@ async function renderRail(subject, view) {
     if (quiz || slides) sub.append(link("#/" + s.id + "/mistakes", view === "mistakes", ui().mistakes),
                                    link("#/" + s.id + "/bookmarks", view === "bookmarks", ui().bookmarks),
                                    link("#/" + s.id + "/history", view === "history", ui().history));
-    if (slides) sub.append(link("#/" + s.id + "/lectures", view === "lectures" || view === "slides", ui().lectures));
+    if (slides) sub.append(link("#/" + s.id + (s.lecture ? "/lecture" : "/lectures"), view === "lectures" || view === "lecture" || view === "slides", ui().lectures));
     if (hw) sub.append(link("#/" + s.id + "/homework", view === "homework", ui().hwPractice),
                        link("#/" + s.id + "/solutions", view === "solutions", ui().hwSolutions));
     if (sub.children.length) items.push(sub);
@@ -1016,7 +1017,9 @@ async function renderSubject(subject) {
               row("#/" + subject.id + "/bookmarks", ICON_STAR, ui().bookmarks, ui().bookmarksSub(n("flags"))),
               row("#/" + subject.id + "/history", ICON_PDF, ui().history, ui().historySub(keep.get("history:" + subject.id, []).length)));
   }
-  if (slides) rows.push(row("#/" + subject.id + "/lectures", ICON_LECTURE, ui().lectures, ui().chaptersOf(chaptersOf(slides).length)));
+  const lecture = subject.lecture && await load(subject.id, "lecture");
+  if (lecture) rows.push(row("#/" + subject.id + "/lecture", ICON_LECTURE, ui().lectures, ui().chaptersOf(new Set([...lecture.map(d => d.chapter), ...chaptersOf(slides || []).map(c => parseInt(c.key))]).size)));
+  else if (slides) rows.push(row("#/" + subject.id + "/lectures", ICON_LECTURE, ui().lectures, ui().chaptersOf(chaptersOf(slides).length)));
   if (hw) {
     rows.push(row("#/" + subject.id + "/homework", ICON_HW, ui().hwPractice, ui().hwSets(hw.length)));
     rows.push(row("#/" + subject.id + "/solutions", ICON_PDF, ui().hwSolutions, ui().hwSolutionsSub));
@@ -1955,6 +1958,7 @@ function chapterDone(subject, slides, i) {
 //   #/<subject>/lectures        lecture chapter list
 //   #/<subject>/slides/<n>      slide n
 //   #/<subject>/learn[/<ch>/<n>] tutor-style decks (learn.js)
+//   #/<subject>/lecture[/<ch>/<n>] lecture chapters in the same viewer (learn.js)
 //   #/<subject>/drill[/<pr>/<n>] homework questions answered by typing (drill.js)
 async function route() {
   document.onkeydown = null;
@@ -1966,7 +1970,7 @@ async function route() {
   if (subject) app.style.setProperty("--subj", colorOf(subject)); else app.style.removeProperty("--subj");
   renderRail(subject, view);
   if (!subject) return renderHome();
-  if (view === "learn") { window.scrollTo(0, 0); return num ? renderLearn(subject, parseInt(num), parseInt(num2) || 1) : renderLearnList(subject); }
+  if (view === "learn" || view === "lecture") { window.scrollTo(0, 0); return num ? renderLearn(subject, parseInt(num), parseInt(num2) || 1, view) : renderLearnList(subject, view); }
   if (view === "drill") { window.scrollTo(0, 0); return num ? renderDrill(subject, parseInt(num), parseInt(num2) || 1) : renderDrillList(subject); }
   if (view === "quiz") return num ? renderQuiz(subject, parseInt(num) || 1) : renderQuizList(subject);
   if (view === "lectures") return renderLectureList(subject);
