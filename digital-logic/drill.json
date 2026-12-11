@@ -806,7 +806,8 @@
      "en": "Structural = one component instance per gate, one signal per internal wire."
     }
    }
-  ]
+  ],
+  "fig": "img/hw/hw4-full-adder.png"
  },
  {
   "pr": 5,
@@ -1350,7 +1351,8 @@
      "en": "Z = XYQ0 + Q1 uses the inputs X and Y, so it's **Mealy**."
     }
    }
-  ]
+  ],
+  "fig": "img/hw/hw7-state-machine.png"
  },
  {
   "pr": 8,
@@ -1488,6 +1490,7 @@
      "en": "7, 8, …, 15 = 9 states. So load **7 = 0111**."
     }
    }
-  ]
+  ],
+  "fig": "img/hw/hw8-74x163.png"
  }
 ]

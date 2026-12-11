@@ -83,7 +83,9 @@ async function renderDrill(subject, pr, n) {
   if (i === total) return dxScore(subject, sets, set, bar, prog);
 
   const it = set.items[i], card = el("article", { class: "lx-card dx" });
-  card.append(el("div", { class: "lx-kicker" }, dx().q(i + 1) + (it.bonus ? " · " + dx().bonus : "")), rich(dxT(it.q), "p"));
+  card.append(el("div", { class: "lx-kicker" }, dx().q(i + 1) + (it.bonus ? " · " + dx().bonus : "")),
+    set.fig ? el("a", { href: subject.id + "/" + set.fig, target: "_blank" }, el("img", { class: "hwfig", src: subject.id + "/" + set.fig, alt: "figure" })) : null,
+    rich(dxT(it.q), "p"));
   const msg = el("div", { class: "qc-msg" }), after = el("div", { class: "dx-after" });
   const nextBtn = el("button", { class: "primary", onclick: () => go(i + 1) }, i + 1 < total ? dx().next : dx().toScore);
   let done = false, tries = 0;

@@ -52,6 +52,7 @@ SLIDES = [
     section("Counter modulo-N", "PR 20 Nov. Counter 4 bit aslinya ngitung 0–15. Kita **potong** siklusnya biar cuma 9 state."),
 
     slide("Soal PR-nya",
+        figure("img/hw/hw8-74x163.png"),
         md("Bikin **counter modulo-9** pakai **74x163** dengan input **LD_L**. Gambar sambungannya dan gerbang yang perlu di diagram."),
         tutor("Modulo-9 = **9 state** terus muter lagi. Cara paling gampang: 0, 1, 2, …, 8, terus balik ke 0.")),
 

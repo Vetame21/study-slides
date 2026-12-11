@@ -52,6 +52,7 @@ SLIDES = [
     section("Modulo-N counters", "HW Nov 20. A 4-bit counter normally counts 0–15. We **cut** its cycle down to just 9 states."),
 
     slide("The homework",
+        figure("img/hw/hw8-74x163.png"),
         md("Design a **modulo-9 counter** using a **74x163** with the **LD_L** input. Draw the connections and the gates needed in the diagram."),
         tutor("Modulo-9 = **9 states**, then it repeats. The easiest way: 0, 1, 2, …, 8, then back to 0.")),
 

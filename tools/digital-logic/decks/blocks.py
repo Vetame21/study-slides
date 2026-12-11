@@ -8,6 +8,7 @@ Same block types as the Java decks (learn.js draws them), plus:
 Text is the lesson Markdown subset (**bold**, `code`, - lists, | tables |).
 The numbers and expressions on a slide are checked with logic.py inside the deck file itself.
 """
+import os
 from textwrap import dedent
 
 
@@ -24,6 +25,15 @@ def cards(*items): return {"t": "cards", "items": [{"title": a, "text": b} for a
 def flow(*items): return {"t": "flow", "items": list(items)}
 def code(src, label=None): return {"t": "code", "code": _t(src), **({"label": label} if label else {})}
 def demo(name): return {"t": "demo", "demo": name}
+
+
+SUBJECT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "digital-logic")
+
+
+def figure(src, caption=None):
+    """An image from the subject folder, e.g. figure("img/hw/hw7-state-machine.png"). The build stops if the file is missing."""
+    assert os.path.isfile(os.path.join(SUBJECT_DIR, src)), f"figure not found: digital-logic/{src}"
+    return {"t": "figure", "src": src, **({"caption": caption} if caption else {})}
 
 
 HEADS = {"label": ("▶ Step by step", "▶ Langkah demi langkah"), "vars": ("Values", "Nilai"), "out": ("Result so far", "Hasil sejauh ini")}

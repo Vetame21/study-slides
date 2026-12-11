@@ -4129,6 +4129,10 @@
     "title": "Soal PR-nya",
     "blocks": [
      {
+      "t": "figure",
+      "src": "img/hw/hw4-full-adder.png"
+     },
+     {
       "t": "md",
       "md": "Tulis program VHDL **struktural** (entity dan architecture) buat rangkaian full adder di gambar.\n\nIsi gambarnya (dibaca dari kiri ke kanan):\n\n| Gerbang | Jenis | Input | Output |\n|---|---|---|---|\n| U1 | XOR2 | X, Y | X_xor_Y |\n| U2 | AND2 | X, CIN | X_CIN |\n| U3 | AND2 | Y, CIN | Y_CIN |\n| U4 | AND2 | X, Y | X_Y |\n| U5 | XOR2 | X_xor_Y, CIN | **S** |\n| U6 | OR3 | X_CIN, Y_CIN, X_Y | **COUT** |"
      },
@@ -6528,6 +6532,10 @@
     "title": "Soal PR-nya",
     "blocks": [
      {
+      "t": "figure",
+      "src": "img/hw/hw7-state-machine.png"
+     },
+     {
       "t": "md",
       "md": "Analisis state machine ini. Tulis **state table** dan **state diagram**.\n\nIsi rangkaiannya:\n- Dua **D flip-flop** dengan clock yang sama, outputnya **Q0** dan **Q1**\n- Gerbang AND: X dan Y → masuk ke **D0**\n- Inverter: X → masuk ke **D1**\n- Output **Z** = OR dari Q1 dan (AND dari XY dengan Q0)"
      },
@@ -7155,6 +7163,10 @@
    {
     "title": "Soal PR-nya",
     "blocks": [
+     {
+      "t": "figure",
+      "src": "img/hw/hw8-74x163.png"
+     },
      {
       "t": "md",
       "md": "Bikin **counter modulo-9** pakai **74x163** dengan input **LD_L**. Gambar sambungannya dan gerbang yang perlu di diagram."

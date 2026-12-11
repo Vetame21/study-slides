@@ -55,6 +55,7 @@ SLIDES = [
     section("Analisis state machine", "PR 6 Nov. Dikasih **rangkaian** (flip-flop + gerbang), disuruh nyari **apa yang dia lakuin**: tabel state dan diagram state."),
 
     slide("Soal PR-nya",
+        figure("img/hw/hw7-state-machine.png"),
         md("""
         Analisis state machine ini. Tulis **state table** dan **state diagram**.
 

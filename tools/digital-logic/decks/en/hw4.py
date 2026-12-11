@@ -70,6 +70,7 @@ SLIDES = [
     section("Structural VHDL: full adder", "HW Oct 9. Turn a **circuit drawing** into a **VHDL program**: every gate in the drawing becomes one `port map` line."),
 
     slide("The homework",
+        figure("img/hw/hw4-full-adder.png"),
         md("""
         Write a **structural** VHDL program (entity and architecture) for the full adder circuit in the drawing.
 

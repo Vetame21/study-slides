@@ -58,7 +58,7 @@ async function renderLearn(subject, ch, n, view = "learn") {
       : [el("div", { class: "lx-kicker" }, lxCh(deck) + " · " + (i + 1) + " / " + deck.slides.length),
          el("h2", {}, s.title)])
   );
-  for (const b of s.blocks || []) card.append(lxBlock(b));
+  for (const b of s.blocks || []) card.append(lxBlock(b, subject));
 
   const navBtn = (k, label, cls) => el("button", { class: "lx-go " + cls, onclick: () => go(k) }, label);
   app.replaceChildren(el("div", { class: "lx" },
@@ -86,8 +86,11 @@ async function renderLearn(subject, ch, n, view = "learn") {
   };
 }
 
-function lxBlock(b) {
+function lxBlock(b, subject) {
   switch (b.t) {
+    case "figure": return el("figure", { class: "lx-fig" },
+      el("a", { href: subject.id + "/" + b.src, target: "_blank" }, el("img", { class: "hwfig", src: subject.id + "/" + b.src, alt: b.caption || "figure" })),
+      b.caption ? el("figcaption", {}, b.caption) : null);
     case "md": return el("div", { class: "lx-md" }, lessonText(b.md));
     case "tutor": return el("div", { class: "lx-tutor" }, el("span", { class: "lx-face", "aria-hidden": "true" }, "🧑‍🏫"),
                             el("div", {}, el("b", {}, lx().tutor), lessonText(b.md)));
@@ -416,6 +419,9 @@ document.head.append(el("style", {}, `
   .lx-sub { color: var(--muted); font-size: 1.08rem; max-width: 560px; margin: 0 auto; }
   .lx-card > div { margin: 14px 0; }
   .lx-md .lesson p:first-child { margin-top: 0; }
+  .lx-fig { margin: 14px 0; } .lx-fig .hwfig, .dx .hwfig { max-width: min(100%, 520px); max-height: 300px; width: auto; margin: 0 auto; box-sizing: border-box; }
+  .dx .hwfig { max-height: 220px; }
+  .lx-fig figcaption { text-align: center; font-size: .85rem; color: var(--muted); margin-top: 6px; }
   .lx-tutor { display: flex; gap: 12px; align-items: flex-start; background: var(--accent-soft); border-radius: 14px; padding: 12px 14px; }
   .lx-face { font-size: 1.7rem; line-height: 1; }
   .lx-tutor > div { min-width: 0; flex: 1; } .lx-tutor .lesson p { margin: 4px 0; }

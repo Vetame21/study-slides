@@ -4129,6 +4129,10 @@
     "title": "The homework",
     "blocks": [
      {
+      "t": "figure",
+      "src": "img/hw/hw4-full-adder.png"
+     },
+     {
       "t": "md",
       "md": "Write a **structural** VHDL program (entity and architecture) for the full adder circuit in the drawing.\n\nWhat's in the drawing (read left to right):\n\n| Gate | Type | Inputs | Output |\n|---|---|---|---|\n| U1 | XOR2 | X, Y | X_xor_Y |\n| U2 | AND2 | X, CIN | X_CIN |\n| U3 | AND2 | Y, CIN | Y_CIN |\n| U4 | AND2 | X, Y | X_Y |\n| U5 | XOR2 | X_xor_Y, CIN | **S** |\n| U6 | OR3 | X_CIN, Y_CIN, X_Y | **COUT** |"
      },
@@ -6528,6 +6532,10 @@
     "title": "The homework",
     "blocks": [
      {
+      "t": "figure",
+      "src": "img/hw/hw7-state-machine.png"
+     },
+     {
       "t": "md",
       "md": "Analyze this state machine. Write the **state table** and the **state diagram**.\n\nWhat's in the circuit:\n- Two **D flip-flops** on the same clock, with outputs **Q0** and **Q1**\n- An AND gate: X and Y → into **D0**\n- An inverter: X → into **D1**\n- Output **Z** = the OR of Q1 and (the AND of XY with Q0)"
      },
@@ -7155,6 +7163,10 @@
    {
     "title": "The homework",
     "blocks": [
+     {
+      "t": "figure",
+      "src": "img/hw/hw8-74x163.png"
+     },
      {
       "t": "md",
       "md": "Design a **modulo-9 counter** using a **74x163** with the **LD_L** input. Draw the connections and the gates needed in the diagram."

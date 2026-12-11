@@ -55,6 +55,7 @@ SLIDES = [
     section("State machine analysis", "HW Nov 6. You're given a **circuit** (flip-flops + gates) and asked to find **what it does**: the state table and state diagram."),
 
     slide("The homework",
+        figure("img/hw/hw7-state-machine.png"),
         md("""
         Analyze this state machine. Write the **state table** and the **state diagram**.
 

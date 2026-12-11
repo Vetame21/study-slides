@@ -467,7 +467,10 @@ SETS = [
     (7, T("Analisis state machine", "State machine analysis"), PR7),
     (8, T("Counter modulo-N (74x163)", "Modulo-N counters (74x163)"), PR8),
 ]
-out = [{"pr": n, "title": t, "items": items} for n, t, items in SETS]
+FIGS = {4: "img/hw/hw4-full-adder.png", 7: "img/hw/hw7-state-machine.png", 8: "img/hw/hw8-74x163.png"}  # the homework's own drawing, shown above every question
+out = [{"pr": n, "title": t, "items": items, **({"fig": FIGS[n]} if n in FIGS else {})} for n, t, items in SETS]
+for f in FIGS.values():
+    assert os.path.isfile(os.path.join(os.path.dirname(OUT), f)), "figure not found: " + f
 for s in out:
     for it in s["items"]:
         assert it["kind"] in ("num", "expr", "list", "cells", "text", "paper") and "id" in it["q"] and "en" in it["sol"], it

@@ -70,6 +70,7 @@ SLIDES = [
     section("VHDL struktural: full adder", "PR 9 Okt. Ubah **gambar rangkaian** jadi **program VHDL**: tiap gerbang di gambar jadi satu baris `port map`."),
 
     slide("Soal PR-nya",
+        figure("img/hw/hw4-full-adder.png"),
         md("""
         Tulis program VHDL **struktural** (entity dan architecture) buat rangkaian full adder di gambar.
 
