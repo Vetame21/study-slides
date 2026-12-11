@@ -364,6 +364,7 @@ SLIDES = [
             ("((AB' + A'C)')'", "T4", "Complement dua kali, gak ngubah apa-apa."),
             ("((AB')'(A'C)')'", "T13'", "Complement di dalam didorong masuk.")],
             "AND-OR → NAND-NAND"),
+        figure("img/lecture/ch4-nand-nand.svg"),
         tutor("Tiap (…)' dari perkalian = satu **NAND level pertama**. Complement paling luar = **NAND kedua**. NAND dan NOR lebih cepet dan kecil dari AND/OR di kebanyakan teknologi.")),
 
     slide("NAND-NAND: klik inputnya",

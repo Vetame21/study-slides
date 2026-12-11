@@ -207,6 +207,7 @@ SLIDES = [
              "Sisi berikutnya: N−1 → 0. Siklus 0 … N−1 = **N state**",
              "LD_L = ENP = ENT = 1, A–D bebas"),
         md("**Contoh slide**: modulo 11 → state terakhir 10 = **1010** → **CLR_L = (QD·QB)'**. Modulo 13 → 12 = 1100 → CLR_L = (QD·QC)'."),
+        figure("img/lecture/ch8-mod11-clr.svg"),
         WAVE11),
 
     slide("Cara B: LD_L (load nilai awal)",
@@ -232,6 +233,7 @@ SLIDES = [
              "**RCO → inverter → LD_L** (RCO active-high, LD_L active-low)",
              "CLR_L = ENP = ENT = 1 (ENT harus 1, kalau gak RCO gak pernah naik)"),
         md("**Contoh slide**: modulo 11 → S = 16 − 11 = **5 = 0101** (A = 1, B = 0, C = 1, D = 0). Siklus " + ", ".join(map(str, cycle(RCO11, 5))) + " = **11 state**."),
+        figure("img/lecture/ch8-mod11-rco.svg"),
         trap("Jangan campur: pakai RCO, siklus **berakhir di 15** dan mulai dari **16 − N**. Pakai gerbang decode di 0..N−1, mulai dari 0 dan berakhir di **N − 1**.")),
 
     slide("Jurus: modulo-N pakai 74x163",
@@ -261,6 +263,7 @@ SLIDES = [
 
         Hasilnya counter **sinkron mod 256**. RCO chip atas (RCO8) = carry out seluruh counter.
         """),
+        figure("img/lecture/ch8-cascade.svg"),
         trap("ENT chip atas disambung ke **Q** chip bawah, bukan ke **RCO**: salah. Dan ENT/ENP yang dibiarin gak disambung.")),
 
     slide("Modulus selain 2ᵏ",

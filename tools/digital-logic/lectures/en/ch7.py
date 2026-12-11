@@ -172,6 +172,7 @@ SLIDES = [
 
         Characteristic equation (S = R = 1 as don't care): **Q∗ = S + R'Q**. Q∗ = the **next** value of Q.
         """),
+        figure("img/lecture/ch7-sr-latch.svg"),
         tutor("A NOR with any input at 1 outputs 0. So R = 1 \"kills\" Q, S = 1 kills Q'. And S going back to 0 changes nothing: that's **memory**.")),
 
     slide("S'-R' latch (NAND) and latches with enable",
@@ -200,6 +201,8 @@ SLIDES = [
         | 1 | rising edge | 1 |
         | x | no edge | old Q |
         """),
+        figure("img/lecture/ch7-d-latch-timing.svg"),
+        figure("img/lecture/ch7-d-ff-timing.svg"),
         tutor("**Latch vs flip-flop on a timing diagram**: latch → look at the whole time enable = 1 (Q follows D, glitches pass too). Flip-flop → look **only at the clock edges**: read D just before the edge, Q changes after it and stays until the next edge."),
         md("**D flip-flop with enable**: a MUX in front of D: Din = EN·D + EN'·Q. EN = 0 → keeps its value.")),
 
@@ -241,6 +244,7 @@ SLIDES = [
         cards(("t_setup", "D must be **stable before** the active clock edge for at least t_setup"),
               ("t_hold", "D must **stay stable after** the edge for at least t_hold"),
               ("clock-to-Q", "the time from the clock edge until Q actually changes")),
+        figure("img/lecture/ch7-setup-hold.svg"),
         trap("D changing inside the window [edge − t_setup, edge + t_hold] → the flip-flop may go **metastable**: Q hangs between 0 and 1 for an unpredictable time, then falls to either value.")),
 
     slide("J-K timing diagram, one edge per step",
@@ -268,6 +272,7 @@ SLIDES = [
         | In the diagram | on the **arcs**: label X/Z | inside the state **circle** |
         | In the table | one output per (state, input) cell | one output per state |
         """),
+        figure("img/lecture/ch7-mealy-moore.svg"),
         tutor("How to decide: look at the **output equation**. An input variable (X, Y, …) in it? → **Mealy**. Only Q's? → **Moore**. Say it explicitly in your answer: it earns points.")),
 
     slide("Ways to describe a state machine",
@@ -301,6 +306,7 @@ SLIDES = [
 
     slide("State table, and run it",
         md("Names A = 00, B = 01, C = 10, D = 11:\n\n" + EX1_NAMED),
+        figure("img/lecture/ch7-example1-diagram.svg"),
         fsm([(n, q) for q, n in NAME2.items()], "x", ["0", "1"], EX1, "A", EX1_SEQ, "starting at A",
             notes=["Start in **A** (00)."] + [""] * len(EX1_SEQ)),
         tutor("The diagram: one circle per state, one arc per cell labelled **x/y**. Row B, for example: B → A labelled 0/1, B → D labelled 1/0. Arcs with the same source and destination may be merged.")),
@@ -327,6 +333,7 @@ SLIDES = [
         - Z = X·Q1 + Q2 → contains X → **Mealy**
         """),
         md(EX3_RAW),
+        figure("img/lecture/ch7-example3-diagram.svg"),
         tutor("A per-cell shortcut without algebra: evaluate J and K in that cell, then 00 = hold, 01 = reset, 10 = set, 11 = toggle (T: 1 = flip, 0 = hold).")),
 
     slide("Method: analysis with J-K or T",
@@ -349,6 +356,7 @@ SLIDES = [
 
         Flow: **state diagram → verification → assignment → transition table → transition equations → excitation/output equations → circuit**.
         """),
+        figure("img/lecture/ch7-tbird-diagram.svg"),
         cards(("8 states", "IDLE, L1, L2, L3, R1, R2, R3, LR3. Outputs depend on the state only → **Moore**"),
               ("Verification", "the arcs out of each state must be **mutually exclusive** and **complete**. The first version fails with LEFT and RIGHT together → give HAZ priority, treat LEFT·RIGHT as hazard"),
               ("Assignment", "8 states → **3 flip-flops** (2ˢ ≥ r). Q2Q1Q0: IDLE 000, L1 001, L2 011, L3 010, R1 101, R2 111, R3 110, LR3 100"))),
@@ -425,6 +433,7 @@ SLIDES = [
 
         K-maps with the don't care: **D1 = x, D2 = Q1·x, z = Q2·x'**.
         """),
+        figure("img/lecture/ch7-detector-110.svg"),
         fsm([(s, c) for s, c in DET.items()], "x", ["0", "1"], DET_T, "A", list(DET_IN), "input 1101100",
             notes=["Start in **A**."] + [""] * len(DET_IN)),
         tutor(f"Input 1101100 → output **{''.join(map(str, DET_OUT))}**. Notice C → 1 stays in C: \"111\" still waits for a 0. That's **overlap**.")),

@@ -207,6 +207,7 @@ SLIDES = [
              "At the next edge: N−1 → 0. Cycle 0 … N−1 = **N states**",
              "LD_L = ENP = ENT = 1, A–D don't matter"),
         md("**Slide example**: modulo 11 → last state 10 = **1010** → **CLR_L = (QD·QB)'**. Modulo 13 → 12 = 1100 → CLR_L = (QD·QC)'."),
+        figure("img/lecture/ch8-mod11-clr.svg"),
         WAVE11),
 
     slide("Method B: LD_L (load a start value)",
@@ -232,6 +233,7 @@ SLIDES = [
              "**RCO → inverter → LD_L** (RCO is active-high, LD_L active-low)",
              "CLR_L = ENP = ENT = 1 (ENT must be 1, or RCO never goes high)"),
         md("**Slide example**: modulo 11 → S = 16 − 11 = **5 = 0101** (A = 1, B = 0, C = 1, D = 0). Cycle " + ", ".join(map(str, cycle(RCO11, 5))) + " = **11 states**."),
+        figure("img/lecture/ch8-mod11-rco.svg"),
         trap("Don't mix the two views: with RCO the cycle **ends at 15** and starts at **16 − N**. With a decoding gate on 0..N−1, it starts at 0 and ends at **N − 1**.")),
 
     slide("Method: modulo-N with a 74x163",
@@ -261,6 +263,7 @@ SLIDES = [
 
         The result is a **synchronous mod-256** counter. The high chip's RCO (RCO8) is the carry out of the whole counter.
         """),
+        figure("img/lecture/ch8-cascade.svg"),
         trap("The high chip's ENT wired to the low chip's **Q** outputs instead of **RCO**: wrong. Likewise ENT/ENP left unconnected.")),
 
     slide("A modulus other than 2ᵏ",

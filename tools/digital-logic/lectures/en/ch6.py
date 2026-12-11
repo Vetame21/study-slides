@@ -125,6 +125,7 @@ SLIDES = [
              "**Draw**: input lines true + complement, one vertical line per term, an × on every literal (x → true line, x' → complement line, missing variable = no ×)",
              "**OR array**: one row per output, an × at every term that output uses",
              "**Check**: read each column back (right product?) and each output row. State n inputs, m outputs, p terms"),
+        figure("img/lecture/ch6-pla-compact.svg"),
         trap("""
         Don't forget to minimise first. A **4-variable odd-parity** function needs **8 terms** (no two minterms are neighbours), so it doesn't fit a 6-term PLA.
 
@@ -170,6 +171,7 @@ SLIDES = [
 
         N3 = 1 → U1 is off (G2A_L = 1), so only U2 can output a 0. Output number = 8·N3 + 4·N2 + 2·N1 + N0.
         """),
+        figure("img/lecture/ch6-decoder-4to16.svg"),
         tutor("**5-to-32**: four 74x138 for the low bits N2N1N0, plus **half a 74x139** (2-to-4) decoding N4 N3 to switch on exactly one chip. The general rule: **the upper bits drive a small decoder that drives the enables of the lower decoders**.")),
 
     slide("Method: cascading decoders",
@@ -210,6 +212,7 @@ SLIDES = [
 
         Several functions of the same variables can share **one decoder**: the full adder's S = Σ(1, 2, 4, 7) and COUT = Σ(3, 5, 6, 7) from one 74x138 + two NANDs.
         """),
+        figure("img/lecture/ch6-decoder-nand.svg"),
         trap("**Don't minimise first.** A decoder only gives minterms, not shorter terms. The gate size = the number of minterms of F.")),
 
     slide("Method: a function with a decoder and NAND",
@@ -301,6 +304,7 @@ SLIDES = [
 
         74x151: Y = S2'S1'S0'·D0 + S2'S1'S0·D1 + … + S2S1S0·D7 (when EN_L = 0). So **Y = Σ mi·Di**.
         """),
+        figure("img/lecture/ch6-mux-expand.svg"),
         cards(("Bigger MUXes", "8-to-1 = two 4-to-1 (shared S1 S0, one gets I0–I3, the other I4–I7) + one 2-to-1 controlled by S2"),
               ("Demultiplexers", "the opposite of a MUX: one data input sent to one of n outputs. Built from a decoder whose **enable is the data input**: Y0 = D·S1'S0', …"))),
 
@@ -325,6 +329,7 @@ SLIDES = [
 
     slide("Lecture example on a 74x153",
         md("F(X,Y,Z) = Σ(1, 2, 3, 4, 5, 6), selects X Y, data Z → **D0 = Z, D1 = 1, D2 = 1, D3 = Z'**, EN_L = 0."),
+        figure("img/lecture/ch6-mux-74x153.svg"),
         mux(XYZ, ["X", "Y"], MUX2_D, [1, 2, 3, 4, 5, 6], "74x153 (one half), selects X Y"),
         trap("""
         The select order: **S1 is the MSB**. Swap X and Y and every D swaps too.

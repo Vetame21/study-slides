@@ -130,6 +130,10 @@
     "title": "Tujuh gerbang",
     "blocks": [
      {
+      "t": "figure",
+      "src": "img/lecture/ch1-gates.svg"
+     },
+     {
       "t": "cards",
       "items": [
        {
@@ -2635,6 +2639,10 @@
       }
      },
      {
+      "t": "figure",
+      "src": "img/lecture/ch4-nand-nand.svg"
+     },
+     {
       "t": "tutor",
       "md": "Tiap (…)' dari perkalian = satu **NAND level pertama**. Complement paling luar = **NAND kedua**. NAND dan NOR lebih cepet dan kecil dari AND/OR di kebanyakan teknologi."
      }
@@ -4510,6 +4518,10 @@
       ]
      },
      {
+      "t": "figure",
+      "src": "img/lecture/ch6-pla-compact.svg"
+     },
+     {
       "t": "trap",
       "md": "Jangan lupa minimalin dulu. Fungsi **odd parity 4 variabel** butuh **8 suku** (gak ada minterm yang tetanggaan), jadi gak muat di PLA 6 suku.\n\nDi **PAL** OR array-nya tetap: gak ada sharing, cek tiap output punya suku sendiri yang cukup."
      }
@@ -4603,6 +4615,10 @@
       "md": "Input N3 N2 N1 N0 (N3 = MSB). **N2 N1 N0** masuk ke C B A **dua-duanya** (paralel). **N3** milih chip mana yang nyala lewat enable:\n\n| Chip | Output | G1 | G2A_L | G2B_L |\n|---|---|---|---|---|\n| U1 | 0–7 (N3 = 0) | 1 | **N3** | EN_L |\n| U2 | 8–15 (N3 = 1) | **N3** | EN_L | 0 |\n\nN3 = 1 → U1 mati (G2A_L = 1), cuma U2 yang bisa ngeluarin 0. Nomor output = 8·N3 + 4·N2 + 2·N1 + N0."
      },
      {
+      "t": "figure",
+      "src": "img/lecture/ch6-decoder-4to16.svg"
+     },
+     {
       "t": "tutor",
       "md": "**5-ke-32**: empat 74x138 buat bit bawah N2N1N0, plus **setengah 74x139** (2-ke-4) yang decode N4 N3 buat nyalain tepat satu chip. Aturan umumnya: **bit atas masuk decoder kecil yang ngatur enable decoder bawah**."
      }
@@ -4660,6 +4676,10 @@
      {
       "t": "md",
       "md": "**Contoh dosen**: F(A,B,C,D) = Σ(0, 1, 5, 7, 10) = (m0'·m1'·m5'·m7'·m10')' → output **Y0, Y1, Y5, Y7, Y10** dari 74x154 masuk **NAND 5 input**.\n\nBeberapa fungsi dengan variabel yang sama boleh **satu decoder**: full adder S = Σ(1, 2, 4, 7) dan COUT = Σ(3, 5, 6, 7) dari satu 74x138 + dua NAND."
+     },
+     {
+      "t": "figure",
+      "src": "img/lecture/ch6-decoder-nand.svg"
      },
      {
       "t": "trap",
@@ -4823,6 +4843,10 @@
      {
       "t": "md",
       "md": "**MUX**: s select milih satu dari n = 2ˢ data. **Y = D(nilai select)**.\n\n| Chip | Isi | Pin |\n|---|---|---|\n| **74x151** | MUX 8-ke-1 | D0..D7, select C B A = S2 S1 S0 (A = LSB), EN_L, output Y dan Y_L |\n| **74x153** | dua MUX 4-ke-1 | select S1 S0 bareng, enable 1G_L, 2G_L, data 1C0..1C3, 2C0..2C3 |\n\n74x151: Y = S2'S1'S0'·D0 + S2'S1'S0·D1 + … + S2S1S0·D7 (kalau EN_L = 0). Jadi **Y = Σ mi·Di**."
+     },
+     {
+      "t": "figure",
+      "src": "img/lecture/ch6-mux-expand.svg"
      },
      {
       "t": "cards",
@@ -5015,6 +5039,10 @@
      {
       "t": "md",
       "md": "F(X,Y,Z) = Σ(1, 2, 3, 4, 5, 6), select X Y, data Z → **D0 = Z, D1 = 1, D2 = 1, D3 = Z'**, EN_L = 0."
+     },
+     {
+      "t": "figure",
+      "src": "img/lecture/ch6-mux-74x153.svg"
      },
      {
       "t": "mux",
@@ -5523,6 +5551,10 @@
       "md": "Dua NOR yang saling silang. **S = Set** maksa Q = 1, **R = Reset** maksa Q = 0.\n\n| S | R | Q∗ | aksi |\n|---|---|---|---|\n| 0 | 0 | Q | **hold** (inget) |\n| 0 | 1 | 0 | reset |\n| 1 | 0 | 1 | set |\n| 1 | 1 | 0 (Q dan Q' dua-duanya 0) | **gak boleh** |\n\nPersamaan karakteristik (S = R = 1 jadi don't care): **Q∗ = S + R'Q**. Q∗ = nilai Q **berikutnya**."
      },
      {
+      "t": "figure",
+      "src": "img/lecture/ch7-sr-latch.svg"
+     },
+     {
       "t": "tutor",
       "md": "NOR dengan satu input 1 pasti ngeluarin 0. Jadi R = 1 \"ngebunuh\" Q, S = 1 ngebunuh Q'. Dan S balik ke 0 gak ngubah apa-apa: itu **ingatan**."
      }
@@ -5562,6 +5594,14 @@
      {
       "t": "md",
       "md": "Dua D latch berurutan (**master-slave**). Hasilnya: Q ngambil nilai D **pas sisi naik** CLK, terus ditahan satu siklus penuh. Kalau ada bulatan di input clock: aktif di **sisi turun**. **Q∗ = D**.\n\n| D | CLK | Q |\n|---|---|---|\n| 0 | sisi naik | 0 |\n| 1 | sisi naik | 1 |\n| x | gak ada sisi | Q lama |"
+     },
+     {
+      "t": "figure",
+      "src": "img/lecture/ch7-d-latch-timing.svg"
+     },
+     {
+      "t": "figure",
+      "src": "img/lecture/ch7-d-ff-timing.svg"
      },
      {
       "t": "tutor",
@@ -5641,6 +5681,10 @@
         "text": "waktu dari sisi clock sampai Q beneran berubah"
        }
       ]
+     },
+     {
+      "t": "figure",
+      "src": "img/lecture/ch7-setup-hold.svg"
      },
      {
       "t": "trap",
@@ -5744,6 +5788,10 @@
      {
       "t": "md",
       "md": "**Clocked synchronous state machine**: semua flip-flop pakai clock yang **sama**. Tiga blok: **next-state logic F**, **state memory** (flip-flop), **output logic G**. S∗ = F(S, input).\n\n| | Mealy | Moore |\n|---|---|---|\n| Output | Z = G(**state, input**) | Z = G(**state aja**) |\n| Di diagram | di **panah**: label X/Z | di dalam **lingkaran** state |\n| Di tabel | satu output per sel (state, input) | satu output per state |"
+     },
+     {
+      "t": "figure",
+      "src": "img/lecture/ch7-mealy-moore.svg"
      },
      {
       "t": "tutor",
@@ -5899,6 +5947,10 @@
       "md": "Nama A = 00, B = 01, C = 10, D = 11:\n\n| S | x = 0 | x = 1 |\n|---|---|---|\n| A (00) | A, 0 | B, 0 |\n| B (01) | A, 1 | D, 0 |\n| C (10) | A, 1 | C, 0 |\n| D (11) | A, 1 | C, 0 |"
      },
      {
+      "t": "figure",
+      "src": "img/lecture/ch7-example1-diagram.svg"
+     },
+     {
       "t": "fsm",
       "states": [
        [
@@ -6030,6 +6082,10 @@
       "md": "| Q1Q2 | XY = 00 | 01 | 11 | 10 |\n|---|---|---|---|---|\n| A (00) | 01, 0 | 01, 0 | 10, 0 | 10, 0 |\n| B (01) | 01, 1 | 01, 1 | 11, 1 | 11, 1 |\n| C (10) | 11, 0 | 11, 0 | 00, 1 | 10, 1 |\n| D (11) | 11, 1 | 11, 1 | 01, 1 | 11, 1 |"
      },
      {
+      "t": "figure",
+      "src": "img/lecture/ch7-example3-diagram.svg"
+     },
+     {
       "t": "tutor",
       "md": "Jalan pintas per sel tanpa aljabar: hitung J dan K di sel itu, terus 00 = hold, 01 = reset, 10 = set, 11 = toggle (T: 1 = balik, 0 = hold)."
      }
@@ -6065,6 +6121,10 @@
      {
       "t": "md",
       "md": "Tiga lampu tiap sisi. Input LEFT, RIGHT, HAZ. Kiri: nyalain 1, 2, 3 lampu berurutan terus balik ke IDLE. Kanan sama. HAZ: gantian IDLE dan semua 6 nyala (LR3).\n\nAlur: **state diagram → verifikasi → assignment → tabel transisi → persamaan transisi → persamaan eksitasi/output → rangkaian**."
+     },
+     {
+      "t": "figure",
+      "src": "img/lecture/ch7-tbird-diagram.svg"
      },
      {
       "t": "cards",
@@ -6178,6 +6238,10 @@
      {
       "t": "md",
       "md": "z = 1 kalau tiga input terakhir **1, 1, 0**. State: **A** = belum ada yang berguna, **B** = input terakhir 1, **C** = dua input terakhir 1 1.\nAssignment Q1Q2: A = 00, B = 10, C = 11 (01 gak dipakai = **don't care**).\n\n| S (Q1Q2) | x = 0 | x = 1 |\n|---|---|---|\n| A (00) | A, 0 | B, 0 |\n| B (10) | A, 0 | C, 0 |\n| C (11) | A, **1** | C, 0 |\n\nK-map dengan don't care: **D1 = x, D2 = Q1·x, z = Q2·x'**."
+     },
+     {
+      "t": "figure",
+      "src": "img/lecture/ch7-detector-110.svg"
      },
      {
       "t": "fsm",
@@ -6489,6 +6553,10 @@
       "md": "**Contoh slide**: modulo 11 → state terakhir 10 = **1010** → **CLR_L = (QD·QB)'**. Modulo 13 → 12 = 1100 → CLR_L = (QD·QC)'."
      },
      {
+      "t": "figure",
+      "src": "img/lecture/ch8-mod11-clr.svg"
+     },
+     {
       "t": "wave",
       "cols": [
        "t0",
@@ -6689,6 +6757,10 @@
       "md": "**Contoh slide**: modulo 11 → S = 16 − 11 = **5 = 0101** (A = 1, B = 0, C = 1, D = 0). Siklus 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 = **11 state**."
      },
      {
+      "t": "figure",
+      "src": "img/lecture/ch8-mod11-rco.svg"
+     },
+     {
       "t": "trap",
       "md": "Jangan campur: pakai RCO, siklus **berakhir di 15** dan mulai dari **16 − N**. Pakai gerbang decode di 0..N−1, mulai dari 0 dan berakhir di **N − 1**."
      }
@@ -6753,6 +6825,10 @@
      {
       "t": "md",
       "md": "Nibble atas cuma boleh maju waktu nibble bawah di **15** = waktu **RCO chip bawah = 1**.\n\n| Sambungan | Chip bawah | Chip atas |\n|---|---|---|\n| CLK | CLOCK | CLOCK (sama) |\n| CLR_L, LD_L | disambung bareng | disambung bareng |\n| ENP, ENT | CNTEN (atau 1) | **RCO chip bawah** |\n| Data / output | D0..D3, Q0..Q3 | D4..D7, Q4..Q7 |\n\nHasilnya counter **sinkron mod 256**. RCO chip atas (RCO8) = carry out seluruh counter."
+     },
+     {
+      "t": "figure",
+      "src": "img/lecture/ch8-cascade.svg"
      },
      {
       "t": "trap",

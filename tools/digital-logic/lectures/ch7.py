@@ -172,6 +172,7 @@ SLIDES = [
 
         Persamaan karakteristik (S = R = 1 jadi don't care): **Q∗ = S + R'Q**. Q∗ = nilai Q **berikutnya**.
         """),
+        figure("img/lecture/ch7-sr-latch.svg"),
         tutor("NOR dengan satu input 1 pasti ngeluarin 0. Jadi R = 1 \"ngebunuh\" Q, S = 1 ngebunuh Q'. Dan S balik ke 0 gak ngubah apa-apa: itu **ingatan**.")),
 
     slide("S'-R' latch (NAND) dan latch dengan enable",
@@ -200,6 +201,8 @@ SLIDES = [
         | 1 | sisi naik | 1 |
         | x | gak ada sisi | Q lama |
         """),
+        figure("img/lecture/ch7-d-latch-timing.svg"),
+        figure("img/lecture/ch7-d-ff-timing.svg"),
         tutor("**Latch vs flip-flop di timing diagram**: latch → liat seluruh waktu enable = 1 (Q ngikutin D, glitch juga lewat). Flip-flop → liat **cuma di sisi clock**: baca D tepat sebelum sisi, Q berubah setelahnya dan diem sampai sisi berikutnya."),
         md("**D flip-flop dengan enable**: MUX di depan D: Din = EN·D + EN'·Q. EN = 0 → nahan nilai.")),
 
@@ -241,6 +244,7 @@ SLIDES = [
         cards(("t_setup", "D harus **stabil sebelum** sisi clock aktif minimal selama t_setup"),
               ("t_hold", "D harus **tetap stabil setelah** sisi minimal selama t_hold"),
               ("clock-to-Q", "waktu dari sisi clock sampai Q beneran berubah")),
+        figure("img/lecture/ch7-setup-hold.svg"),
         trap("D berubah di jendela [sisi − t_setup, sisi + t_hold] → flip-flop bisa **metastabil**: Q gantung di antara 0 dan 1 untuk waktu yang gak bisa ditebak, terus jatuh ke nilai mana aja.")),
 
     slide("Timing diagram J-K, satu sisi per langkah",
@@ -268,6 +272,7 @@ SLIDES = [
         | Di diagram | di **panah**: label X/Z | di dalam **lingkaran** state |
         | Di tabel | satu output per sel (state, input) | satu output per state |
         """),
+        figure("img/lecture/ch7-mealy-moore.svg"),
         tutor("Cara nentuin: liat **persamaan output**. Ada variabel input (X, Y, …)? → **Mealy**. Cuma Q? → **Moore**. Tulis jelas di jawaban, ada nilainya.")),
 
     slide("Cara nulis state machine",
@@ -301,6 +306,7 @@ SLIDES = [
 
     slide("Tabel state dan jalanin",
         md("Nama A = 00, B = 01, C = 10, D = 11:\n\n" + EX1_NAMED),
+        figure("img/lecture/ch7-example1-diagram.svg"),
         fsm([(n, q) for q, n in NAME2.items()], "x", ["0", "1"], EX1, "A", EX1_SEQ, "mulai dari A",
             notes=["Mulai di **A** (00)."] + [""] * len(EX1_SEQ)),
         tutor("Diagram: satu lingkaran per state, satu panah per sel dengan label **x/y**. Contoh baris B: B → A label 0/1, B → D label 1/0. Panah yang asal dan tujuannya sama boleh digabung.")),
@@ -327,6 +333,7 @@ SLIDES = [
         - Z = X·Q1 + Q2 → ada X → **Mealy**
         """),
         md(EX3_RAW),
+        figure("img/lecture/ch7-example3-diagram.svg"),
         tutor("Jalan pintas per sel tanpa aljabar: hitung J dan K di sel itu, terus 00 = hold, 01 = reset, 10 = set, 11 = toggle (T: 1 = balik, 0 = hold).")),
 
     slide("Jurus: analisis dengan J-K atau T",
@@ -349,6 +356,7 @@ SLIDES = [
 
         Alur: **state diagram → verifikasi → assignment → tabel transisi → persamaan transisi → persamaan eksitasi/output → rangkaian**.
         """),
+        figure("img/lecture/ch7-tbird-diagram.svg"),
         cards(("8 state", "IDLE, L1, L2, L3, R1, R2, R3, LR3. Output cuma tergantung state → **Moore**"),
               ("Verifikasi", "panah dari tiap state harus **saling eksklusif** dan **lengkap**. Versi pertama gagal waktu LEFT dan RIGHT bareng → kasih HAZ prioritas, LEFT·RIGHT dianggap hazard"),
               ("Assignment", "8 state → **3 flip-flop** (2ˢ ≥ r). Q2Q1Q0: IDLE 000, L1 001, L2 011, L3 010, R1 101, R2 111, R3 110, LR3 100"))),
@@ -425,6 +433,7 @@ SLIDES = [
 
         K-map dengan don't care: **D1 = x, D2 = Q1·x, z = Q2·x'**.
         """),
+        figure("img/lecture/ch7-detector-110.svg"),
         fsm([(s, c) for s, c in DET.items()], "x", ["0", "1"], DET_T, "A", list(DET_IN), "input 1101100",
             notes=["Mulai di **A**."] + [""] * len(DET_IN)),
         tutor(f"Input 1101100 → output **{''.join(map(str, DET_OUT))}**. Perhatiin C → 1 tetap di C: \"111\" tetap nunggu 0. Itu **overlap**.")),

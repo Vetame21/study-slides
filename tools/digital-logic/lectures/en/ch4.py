@@ -364,6 +364,7 @@ SLIDES = [
             ("((AB' + A'C)')'", "T4", "Complement twice: changes nothing."),
             ("((AB')'(A'C)')'", "T13'", "Push the inner complement in.")],
             "AND-OR → NAND-NAND"),
+        figure("img/lecture/ch4-nand-nand.svg"),
         tutor("Each (…)' of a product = one **first-level NAND**. The outermost complement = the **second NAND**. NAND and NOR are faster and smaller than AND/OR in most technologies.")),
 
     slide("NAND-NAND: tap the inputs",

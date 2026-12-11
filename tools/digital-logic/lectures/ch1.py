@@ -82,6 +82,7 @@ SLIDES = [
     section("Gerbang dasar", "Semua yang ada di mata kuliah ini dibangun dari 7 gerbang ini. Hafalin aturan sama truth table-nya."),
 
     slide("Tujuh gerbang",
+        figure("img/lecture/ch1-gates.svg"),
         cards(("NOT", "output = **kebalikan** input: A'"),
               ("AND", "1 cuma kalau **semua** input 1"),
               ("OR", "1 kalau **minimal satu** input 1"),

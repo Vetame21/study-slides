@@ -125,6 +125,7 @@ SLIDES = [
              "**Gambar**: garis input biasa + komplemen, satu garis vertikal per suku, × di tiap literal (x → garis biasa, x' → garis komplemen, variabel gak ada = gak ada ×)",
              "**OR array**: satu baris per output, × di suku yang dipakai output itu",
              "**Cek**: baca tiap kolom (bener product-nya?) dan tiap baris output. Sebut n input, m output, p suku"),
+        figure("img/lecture/ch6-pla-compact.svg"),
         trap("""
         Jangan lupa minimalin dulu. Fungsi **odd parity 4 variabel** butuh **8 suku** (gak ada minterm yang tetanggaan), jadi gak muat di PLA 6 suku.
 
@@ -170,6 +171,7 @@ SLIDES = [
 
         N3 = 1 → U1 mati (G2A_L = 1), cuma U2 yang bisa ngeluarin 0. Nomor output = 8·N3 + 4·N2 + 2·N1 + N0.
         """),
+        figure("img/lecture/ch6-decoder-4to16.svg"),
         tutor("**5-ke-32**: empat 74x138 buat bit bawah N2N1N0, plus **setengah 74x139** (2-ke-4) yang decode N4 N3 buat nyalain tepat satu chip. Aturan umumnya: **bit atas masuk decoder kecil yang ngatur enable decoder bawah**.")),
 
     slide("Jurus: cascade decoder",
@@ -210,6 +212,7 @@ SLIDES = [
 
         Beberapa fungsi dengan variabel yang sama boleh **satu decoder**: full adder S = Σ(1, 2, 4, 7) dan COUT = Σ(3, 5, 6, 7) dari satu 74x138 + dua NAND.
         """),
+        figure("img/lecture/ch6-decoder-nand.svg"),
         trap("**Jangan diminimalin dulu.** Decoder cuma ngasih minterm, bukan suku pendek. Ukuran gerbangnya = jumlah minterm F.")),
 
     slide("Jurus: fungsi pakai decoder dan NAND",
@@ -301,6 +304,7 @@ SLIDES = [
 
         74x151: Y = S2'S1'S0'·D0 + S2'S1'S0·D1 + … + S2S1S0·D7 (kalau EN_L = 0). Jadi **Y = Σ mi·Di**.
         """),
+        figure("img/lecture/ch6-mux-expand.svg"),
         cards(("Gedein MUX", "8-ke-1 = dua 4-ke-1 (S1 S0 bareng, satu dapet I0–I3, satu I4–I7) + satu 2-ke-1 dikontrol S2"),
               ("Demultiplexer", "kebalikan MUX: satu data dikirim ke salah satu dari n output. Dibuat dari decoder yang **enable-nya jadi input data**: Y0 = D·S1'S0', …"))),
 
@@ -325,6 +329,7 @@ SLIDES = [
 
     slide("Contoh dosen di 74x153",
         md("F(X,Y,Z) = Σ(1, 2, 3, 4, 5, 6), select X Y, data Z → **D0 = Z, D1 = 1, D2 = 1, D3 = Z'**, EN_L = 0."),
+        figure("img/lecture/ch6-mux-74x153.svg"),
         mux(XYZ, ["X", "Y"], MUX2_D, [1, 2, 3, 4, 5, 6], "74x153 (setengah), select X Y"),
         trap("""
         Urutan pin select: **S1 itu MSB**. Kalau X dan Y ketuker, semua D-nya ikut ketuker.

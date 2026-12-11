@@ -81,6 +81,7 @@ SLIDES = [
     section("Basic gates", "Everything in this course is built from these 7 gates. Learn their rules and truth tables by heart."),
 
     slide("Seven gates",
+        figure("img/lecture/ch1-gates.svg"),
         cards(("NOT", "output = the **opposite** of the input: A'"),
               ("AND", "1 only if **all** inputs are 1"),
               ("OR", "1 if **at least one** input is 1"),

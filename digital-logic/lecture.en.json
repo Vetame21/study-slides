@@ -130,6 +130,10 @@
     "title": "Seven gates",
     "blocks": [
      {
+      "t": "figure",
+      "src": "img/lecture/ch1-gates.svg"
+     },
+     {
       "t": "cards",
       "items": [
        {
@@ -2635,6 +2639,10 @@
       }
      },
      {
+      "t": "figure",
+      "src": "img/lecture/ch4-nand-nand.svg"
+     },
+     {
       "t": "tutor",
       "md": "Each (…)' of a product = one **first-level NAND**. The outermost complement = the **second NAND**. NAND and NOR are faster and smaller than AND/OR in most technologies."
      }
@@ -4510,6 +4518,10 @@
       ]
      },
      {
+      "t": "figure",
+      "src": "img/lecture/ch6-pla-compact.svg"
+     },
+     {
       "t": "trap",
       "md": "Don't forget to minimise first. A **4-variable odd-parity** function needs **8 terms** (no two minterms are neighbours), so it doesn't fit a 6-term PLA.\n\nIn a **PAL** the OR array is fixed: no sharing, so check every output has enough terms of its own."
      }
@@ -4603,6 +4615,10 @@
       "md": "Inputs N3 N2 N1 N0 (N3 = MSB). **N2 N1 N0** go to C B A of **both** chips (in parallel). **N3** chooses which chip is on, through the enables:\n\n| Chip | Outputs | G1 | G2A_L | G2B_L |\n|---|---|---|---|---|\n| U1 | 0–7 (N3 = 0) | 1 | **N3** | EN_L |\n| U2 | 8–15 (N3 = 1) | **N3** | EN_L | 0 |\n\nN3 = 1 → U1 is off (G2A_L = 1), so only U2 can output a 0. Output number = 8·N3 + 4·N2 + 2·N1 + N0."
      },
      {
+      "t": "figure",
+      "src": "img/lecture/ch6-decoder-4to16.svg"
+     },
+     {
       "t": "tutor",
       "md": "**5-to-32**: four 74x138 for the low bits N2N1N0, plus **half a 74x139** (2-to-4) decoding N4 N3 to switch on exactly one chip. The general rule: **the upper bits drive a small decoder that drives the enables of the lower decoders**."
      }
@@ -4660,6 +4676,10 @@
      {
       "t": "md",
       "md": "**Lecture example**: F(A,B,C,D) = Σ(0, 1, 5, 7, 10) = (m0'·m1'·m5'·m7'·m10')' → outputs **Y0, Y1, Y5, Y7, Y10** of a 74x154 into a **5-input NAND**.\n\nSeveral functions of the same variables can share **one decoder**: the full adder's S = Σ(1, 2, 4, 7) and COUT = Σ(3, 5, 6, 7) from one 74x138 + two NANDs."
+     },
+     {
+      "t": "figure",
+      "src": "img/lecture/ch6-decoder-nand.svg"
      },
      {
       "t": "trap",
@@ -4823,6 +4843,10 @@
      {
       "t": "md",
       "md": "A **MUX**: s selects choose one of n = 2ˢ data inputs. **Y = D(select value)**.\n\n| Chip | Contents | Pins |\n|---|---|---|\n| **74x151** | 8-to-1 MUX | D0..D7, selects C B A = S2 S1 S0 (A = LSB), EN_L, outputs Y and Y_L |\n| **74x153** | two 4-to-1 MUXes | shared selects S1 S0, enables 1G_L, 2G_L, data 1C0..1C3, 2C0..2C3 |\n\n74x151: Y = S2'S1'S0'·D0 + S2'S1'S0·D1 + … + S2S1S0·D7 (when EN_L = 0). So **Y = Σ mi·Di**."
+     },
+     {
+      "t": "figure",
+      "src": "img/lecture/ch6-mux-expand.svg"
      },
      {
       "t": "cards",
@@ -5015,6 +5039,10 @@
      {
       "t": "md",
       "md": "F(X,Y,Z) = Σ(1, 2, 3, 4, 5, 6), selects X Y, data Z → **D0 = Z, D1 = 1, D2 = 1, D3 = Z'**, EN_L = 0."
+     },
+     {
+      "t": "figure",
+      "src": "img/lecture/ch6-mux-74x153.svg"
      },
      {
       "t": "mux",
@@ -5523,6 +5551,10 @@
       "md": "Two cross-coupled NORs. **S = Set** forces Q = 1, **R = Reset** forces Q = 0.\n\n| S | R | Q∗ | action |\n|---|---|---|---|\n| 0 | 0 | Q | **hold** (remember) |\n| 0 | 1 | 0 | reset |\n| 1 | 0 | 1 | set |\n| 1 | 1 | 0 (Q and Q' both 0) | **not allowed** |\n\nCharacteristic equation (S = R = 1 as don't care): **Q∗ = S + R'Q**. Q∗ = the **next** value of Q."
      },
      {
+      "t": "figure",
+      "src": "img/lecture/ch7-sr-latch.svg"
+     },
+     {
       "t": "tutor",
       "md": "A NOR with any input at 1 outputs 0. So R = 1 \"kills\" Q, S = 1 kills Q'. And S going back to 0 changes nothing: that's **memory**."
      }
@@ -5562,6 +5594,14 @@
      {
       "t": "md",
       "md": "Two D latches in series (**master-slave**). Result: Q takes the value of D **at the rising edge** of CLK and holds it for a whole cycle. A bubble on the clock input: active on the **falling edge**. **Q∗ = D**.\n\n| D | CLK | Q |\n|---|---|---|\n| 0 | rising edge | 0 |\n| 1 | rising edge | 1 |\n| x | no edge | old Q |"
+     },
+     {
+      "t": "figure",
+      "src": "img/lecture/ch7-d-latch-timing.svg"
+     },
+     {
+      "t": "figure",
+      "src": "img/lecture/ch7-d-ff-timing.svg"
      },
      {
       "t": "tutor",
@@ -5641,6 +5681,10 @@
         "text": "the time from the clock edge until Q actually changes"
        }
       ]
+     },
+     {
+      "t": "figure",
+      "src": "img/lecture/ch7-setup-hold.svg"
      },
      {
       "t": "trap",
@@ -5744,6 +5788,10 @@
      {
       "t": "md",
       "md": "**Clocked synchronous state machine**: every flip-flop uses the **same** clock. Three blocks: **next-state logic F**, **state memory** (flip-flops), **output logic G**. S∗ = F(S, inputs).\n\n| | Mealy | Moore |\n|---|---|---|\n| Output | Z = G(**state, inputs**) | Z = G(**state only**) |\n| In the diagram | on the **arcs**: label X/Z | inside the state **circle** |\n| In the table | one output per (state, input) cell | one output per state |"
+     },
+     {
+      "t": "figure",
+      "src": "img/lecture/ch7-mealy-moore.svg"
      },
      {
       "t": "tutor",
@@ -5899,6 +5947,10 @@
       "md": "Names A = 00, B = 01, C = 10, D = 11:\n\n| S | x = 0 | x = 1 |\n|---|---|---|\n| A (00) | A, 0 | B, 0 |\n| B (01) | A, 1 | D, 0 |\n| C (10) | A, 1 | C, 0 |\n| D (11) | A, 1 | C, 0 |"
      },
      {
+      "t": "figure",
+      "src": "img/lecture/ch7-example1-diagram.svg"
+     },
+     {
       "t": "fsm",
       "states": [
        [
@@ -6030,6 +6082,10 @@
       "md": "| Q1Q2 | XY = 00 | 01 | 11 | 10 |\n|---|---|---|---|---|\n| A (00) | 01, 0 | 01, 0 | 10, 0 | 10, 0 |\n| B (01) | 01, 1 | 01, 1 | 11, 1 | 11, 1 |\n| C (10) | 11, 0 | 11, 0 | 00, 1 | 10, 1 |\n| D (11) | 11, 1 | 11, 1 | 01, 1 | 11, 1 |"
      },
      {
+      "t": "figure",
+      "src": "img/lecture/ch7-example3-diagram.svg"
+     },
+     {
       "t": "tutor",
       "md": "A per-cell shortcut without algebra: evaluate J and K in that cell, then 00 = hold, 01 = reset, 10 = set, 11 = toggle (T: 1 = flip, 0 = hold)."
      }
@@ -6065,6 +6121,10 @@
      {
       "t": "md",
       "md": "Three lights per side. Inputs LEFT, RIGHT, HAZ. Left: light 1, 2, 3 lamps in sequence, then back to IDLE. Right likewise. HAZ: alternate IDLE and all 6 on (LR3).\n\nFlow: **state diagram → verification → assignment → transition table → transition equations → excitation/output equations → circuit**."
+     },
+     {
+      "t": "figure",
+      "src": "img/lecture/ch7-tbird-diagram.svg"
      },
      {
       "t": "cards",
@@ -6178,6 +6238,10 @@
      {
       "t": "md",
       "md": "z = 1 when the last three inputs are **1, 1, 0**. States: **A** = nothing useful yet, **B** = last input 1, **C** = last two inputs 1 1.\nAssignment Q1Q2: A = 00, B = 10, C = 11 (01 unused = **don't care**).\n\n| S (Q1Q2) | x = 0 | x = 1 |\n|---|---|---|\n| A (00) | A, 0 | B, 0 |\n| B (10) | A, 0 | C, 0 |\n| C (11) | A, **1** | C, 0 |\n\nK-maps with the don't care: **D1 = x, D2 = Q1·x, z = Q2·x'**."
+     },
+     {
+      "t": "figure",
+      "src": "img/lecture/ch7-detector-110.svg"
      },
      {
       "t": "fsm",
@@ -6489,6 +6553,10 @@
       "md": "**Slide example**: modulo 11 → last state 10 = **1010** → **CLR_L = (QD·QB)'**. Modulo 13 → 12 = 1100 → CLR_L = (QD·QC)'."
      },
      {
+      "t": "figure",
+      "src": "img/lecture/ch8-mod11-clr.svg"
+     },
+     {
       "t": "wave",
       "cols": [
        "t0",
@@ -6689,6 +6757,10 @@
       "md": "**Slide example**: modulo 11 → S = 16 − 11 = **5 = 0101** (A = 1, B = 0, C = 1, D = 0). Cycle 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 = **11 states**."
      },
      {
+      "t": "figure",
+      "src": "img/lecture/ch8-mod11-rco.svg"
+     },
+     {
       "t": "trap",
       "md": "Don't mix the two views: with RCO the cycle **ends at 15** and starts at **16 − N**. With a decoding gate on 0..N−1, it starts at 0 and ends at **N − 1**."
      }
@@ -6753,6 +6825,10 @@
      {
       "t": "md",
       "md": "The high nibble may only advance while the low nibble is at **15** = while the **low chip's RCO = 1**.\n\n| Connection | Low chip | High chip |\n|---|---|---|\n| CLK | CLOCK | CLOCK (the same) |\n| CLR_L, LD_L | tied together | tied together |\n| ENP, ENT | CNTEN (or 1) | **RCO of the low chip** |\n| Data / outputs | D0..D3, Q0..Q3 | D4..D7, Q4..Q7 |\n\nThe result is a **synchronous mod-256** counter. The high chip's RCO (RCO8) is the carry out of the whole counter."
+     },
+     {
+      "t": "figure",
+      "src": "img/lecture/ch8-cascade.svg"
      },
      {
       "t": "trap",
