@@ -54,7 +54,7 @@ SLIDES = [
     slide("Soal PR-nya",
         figure("img/hw/hw8-74x163.png"),
         md("Bikin **counter modulo-9** pakai **74x163** dengan input **LD_L**. Gambar sambungannya dan gerbang yang perlu di diagram."),
-        tutor("Modulo-9 = **9 state** terus muter lagi. Cara paling gampang: 0, 1, 2, …, 8, terus balik ke 0.")),
+        tutor("Modulo-9 = **9 state** terus muter lagi. Jawaban dosen: 7, 8, …, 15, terus balik ke 7. Bisa juga 0, 1, …, 8.")),
 
     slide("Target PR ini",
         goals("Kenal pin-pin **74x163** dan fungsinya",
@@ -85,9 +85,27 @@ SLIDES = [
               ("Akibatnya", "sinkron → decode state **terakhir** (N−1 = 8). Asinkron → decode state **N** (9), yang cuma muncul sekejap")),
         tutor("Ini inti PR-nya. Hampir semua yang salah di soal ini karena decode 9, padahal 74x163 itu **sinkron**.")),
 
-    section("Rancang modulo-9", "Empat langkah, ngikutin solusi guru."),
+    section("Rancang modulo-9", "Jawaban dosen dulu, terus satu cara lain yang juga bener."),
 
-    slide("Langkah-langkahnya",
+    slide("Jawaban dosen: RCO + preset 7",
+        md(f"""
+        Biarin counter ngitung sampai **15**. RCO = 1 cuma di 15, jadi **LD_L = RCO'** (RCO lewat **satu gerbang NOT**).
+        Pas di 15, clock berikutnya nge-load **DCBA = 16 − 9 = 7 = 0111** (A = B = C = 1, D = 0).
+
+        Urutannya: **{" → ".join(map(str, cycle(RCO, 7)))} → 7** = {len(cycle(RCO, 7))} state. ✓
+
+        | Pin 74x163 | Disambung ke |
+        |---|---|
+        | CLK | CLOCK |
+        | CLR_L, ENP, ENT | 1 (+5 V lewat resistor R) |
+        | A, B, C | 1 (+5 V lewat R) |
+        | D | 0 (GND) |
+        | LD_L | **RCO lewat NOT** |
+        """),
+        figure("homework/img/ps8-official.png", "Jawaban resmi dosen"),
+        tutor("Ini jawaban yang ada di file dosen. Cara lain di slide berikutnya juga bener, tapi kalau ragu, tulis yang ini.")),
+
+    slide("Cara lain: mulai dari 0 (decode 8)",
         flow("**Siklus**: 0 → 1 → … → 8 → 0. Nilai awal 0, jadi **A = B = C = D = 0** (ke GND)",
              "**Kapan load?** Selama counter di **8 (1000)** → LD_L = 0, biar clock berikutnya load 0000",
              "**Gerbangnya**: di antara 0–8, **cuma 8 yang QD = 1**. Jadi cukup **LD_L = QD'** → satu inverter",
@@ -96,7 +114,7 @@ SLIDES = [
         Decode lengkap 1000 itu LD_L = (QD·QC'·QB'·QA')'. Tapi karena state 9–15 **gak pernah kejadian**, QD aja udah cukup buat ngenalin 8.
         """)),
 
-    slide("Sambungannya",
+    slide("Sambungan cara lain",
         md("""
         | Pin 74x163 | Disambung ke |
         |---|---|
@@ -121,20 +139,12 @@ SLIDES = [
         """),
         trap("Decode **N** (9) itu buat clear/load **asinkron**. 74x163 itu **sinkron**, jadi decode **N−1** (8).")),
 
-    slide("Cara lain: preset 7 + RCO",
-        md(f"""
-        Ngitung sampai 15, terus load **16 − 9 = 7 = 0111** (A = B = C = 1, D = 0).
-        RCO = 1 cuma di 15, jadi **LD_L = RCO'** (satu inverter).
-
-        Urutannya: **{" → ".join(map(str, cycle(RCO, 7)))} → 7** = {len(cycle(RCO, 7))} state. ✓
-        """),
-        tutor("Dua-duanya diterima. Yang penting **tulis urutannya** dan **hitung state-nya** biar guru liat lu ngerti.")),
-
     slide("Ringkasan",
         cards(("74x163", "CLR_L dan LD_L **sinkron**, active-low; ENP = ENT = 1 buat ngitung"),
               ("Modulo-N (mulai 0)", "load 0000 pas state **N−1**"),
-              ("Modulo-9", "LD_L = **QD'**, A = B = C = D = 0, CLR_L = ENP = ENT = 1"),
-              ("Cek", "tulis urutan 0 → … → 8 → 0, hitung: 9 state"))),
+              ("Modulo-9 (dosen)", "LD_L = **RCO'**, DCBA = **0111**, CLR_L = ENP = ENT = 1 → 7…15"),
+              ("Modulo-9 (cara lain)", "LD_L = **QD'**, DCBA = 0000 → 0…8"),
+              ("Cek", "tulis urutannya dan hitung: harus 9 state"))),
 
     section("Latihan", "Modulus-nya diganti. Ingat: 74x163 sinkron."),
 
@@ -160,7 +170,7 @@ SLIDES = [
              "16 − 5 = **11 = 1011**. Urutannya 11 → 12 → 13 → 14 → 15 → 11 = 5 state.")),
 
     slide("Latihan 5 · pin",
-        quiz("Counter modulo-9 dari PR ini, tapi **ENT** gak sengaja disambung ke 0. Apa yang terjadi?",
+        quiz("Counter modulo-9 **cara lain** (LD_L = QD'), tapi **ENT** gak sengaja disambung ke 0. Apa yang terjadi?",
              ["Counter diem terus di 0", "Counter tetep modulo-9", "Counter jadi modulo-16", "Counter langsung load terus-terusan"], 0,
              "ENP **dan** ENT harus 1 biar ngitung. ENT = 0 → gak nambah. LD_L = QD' = 1 di state 0, jadi gak load juga → **diem di 0**.")),
 ]

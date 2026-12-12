@@ -1512,8 +1512,9 @@ async function renderHomework(subject, n) {
     const b = el("button", { onclick: () => { box.hidden = false; b.remove(); } }, label);
     return [b, box];
   };
+  const bigFig = src => el("a", { href: src, target: "_blank", rel: "noopener" }, el("img", { class: "hwfig", src, alt: "figure" }));   // tap opens it full size
   const fig = it => [
-    it.figure ? el("img", { class: "hwfig", src: subject.id + "/" + it.figure, alt: "figure" }) : null,
+    it.figure ? bigFig(subject.id + "/" + it.figure) : null,
     it.missing_figure ? el("div", { class: "warn-box" }, ui().missingFig) : null,
     it.note ? el("div", { class: "warn-box" }, rich(it.note)) : null].filter(Boolean);
   const cards = set.items.map(it => {
@@ -1524,7 +1525,7 @@ async function renderHomework(subject, n) {
         ...it.parts.map(p => el("div", { class: "hw-part" },
           el("div", {}, p.label ? el("b", {}, p.label + " ") : null, rich(p.q)),
           ...reveal(ui().show, [el("b", { class: "ok" }, ui().answerIs), rich(p.answer),
-            ...(p.figure ? [el("img", { class: "hwfig", src: subject.id + "/" + p.figure, alt: "figure" })] : []),
+            ...(p.figure ? [bigFig(subject.id + "/" + p.figure)] : []),
             ...(p.method ? [el("div", { class: "muted" }, ui().method, rich(p.method))] : [])]))));
     }
     const noOpts = it.options.every(o => o === "(see figure)");

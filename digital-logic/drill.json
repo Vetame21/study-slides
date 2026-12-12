@@ -1207,14 +1207,14 @@
    {
     "kind": "cells",
     "q": {
-     "id": "Isi transition table: Q1*Q0* (state berikutnya, 2 bit) buat tiap state Q1Q0 dan input XY. D flip-flop: Q* = D.",
-     "en": "Fill in the transition table: Q1*Q0* (the next state, 2 bits) for every state Q1Q0 and input XY. D flip-flops: Q* = D."
+     "id": "Isi transition table: Q0*Q1* (state berikutnya, 2 bit, urutan bit kayak dosen: **Q0 dulu**) buat tiap state Q0Q1 dan input XY. D flip-flop: Q* = D.",
+     "en": "Fill in the transition table: Q0*Q1* (the next state, 2 bits, in the lecturer's bit order: **Q0 first**) for every state Q0Q1 and input XY. D flip-flops: Q* = D."
     },
     "rows": [
-     "Q1Q0 = 00",
-     "Q1Q0 = 01",
-     "Q1Q0 = 10",
-     "Q1Q0 = 11"
+     "Q0Q1 = 00",
+     "Q0Q1 = 01",
+     "Q0Q1 = 10",
+     "Q0Q1 = 11"
     ],
     "cols": [
      "XY=00",
@@ -1224,51 +1224,51 @@
     ],
     "answer": [
      [
-      "10",
-      "10",
       "01",
+      "01",
+      "10",
       "00"
      ],
      [
-      "10",
-      "10",
       "01",
+      "01",
+      "10",
       "00"
      ],
      [
-      "10",
-      "10",
       "01",
+      "01",
+      "10",
       "00"
      ],
      [
-      "10",
-      "10",
       "01",
+      "01",
+      "10",
       "00"
      ]
     ],
-    "show": "00: 10 10 01 00; 01: 10 10 01 00; 10: 10 10 01 00; 11: 10 10 01 00",
+    "show": "00: 01 01 10 00; 01: 01 01 10 00; 10: 01 01 10 00; 11: 01 01 10 00",
     "hint": {
      "id": "Q1* = D1 = X', Q0* = D0 = XY. Perhatiin: state berikutnya cuma tergantung input, bukan state sekarang.",
      "en": "Q1* = D1 = X', Q0* = D0 = XY. Notice: the next state depends only on the input, not on the current state."
     },
     "sol": {
-     "id": "Q1* = X', Q0* = XY, jadi tiap baris sama: XY=00 → 10, 01 → 10, 11 → 01, 10 → 00.",
-     "en": "Q1* = X', Q0* = XY, so every row is the same: XY=00 → 10, 01 → 10, 11 → 01, 10 → 00."
+     "id": "Q0* = XY, Q1* = X', jadi tiap baris sama: XY=00 → 01, 01 → 01, 11 → 10, 10 → 00. Sama kayak tabel dosen.",
+     "en": "Q0* = XY, Q1* = X', so every row is the same: XY=00 → 01, 01 → 01, 11 → 10, 10 → 00. Same as the lecturer's table."
     }
    },
    {
     "kind": "cells",
     "q": {
-     "id": "Isi output table: **Z** buat tiap state Q1Q0 dan input XY.",
-     "en": "Fill in the output table: **Z** for every state Q1Q0 and input XY."
+     "id": "Isi output table: **Z** buat tiap state Q0Q1 dan input XY.",
+     "en": "Fill in the output table: **Z** for every state Q0Q1 and input XY."
     },
     "rows": [
-     "Q1Q0 = 00",
-     "Q1Q0 = 01",
-     "Q1Q0 = 10",
-     "Q1Q0 = 11"
+     "Q0Q1 = 00",
+     "Q0Q1 = 01",
+     "Q0Q1 = 10",
+     "Q0Q1 = 11"
     ],
     "cols": [
      "XY=00",
@@ -1284,6 +1284,12 @@
       "0"
      ],
      [
+      "1",
+      "1",
+      "1",
+      "1"
+     ],
+     [
       "0",
       "0",
       "1",
@@ -1294,42 +1300,37 @@
       "1",
       "1",
       "1"
-     ],
-     [
-      "1",
-      "1",
-      "1",
-      "1"
      ]
     ],
-    "show": "00: 0 0 0 0; 01: 0 0 1 0; 10: 1 1 1 1; 11: 1 1 1 1",
+    "show": "00: 0 0 0 0; 01: 1 1 1 1; 10: 0 0 1 0; 11: 1 1 1 1",
     "hint": {
      "id": "Z = XYQ0 + Q1. Kalau Q1 = 1, Z langsung 1.",
      "en": "Z = XYQ0 + Q1. When Q1 = 1, Z is 1 straight away."
     },
     "sol": {
-     "id": "State 10 dan 11 (Q1 = 1): Z = 1 semua. State 01: Z = 1 cuma di XY = 11. State 00: Z = 0 semua.",
-     "en": "States 10 and 11 (Q1 = 1): Z = 1 everywhere. State 01: Z = 1 only at XY = 11. State 00: Z = 0 everywhere."
+     "id": "State 01 dan 11 (Q1 = 1): Z = 1 semua. State 10 (Q0 = 1): Z = 1 cuma di XY = 11. State 00: Z = 0 semua.",
+     "en": "States 01 and 11 (Q1 = 1): Z = 1 everywhere. State 10 (Q0 = 1): Z = 1 only at XY = 11. State 00: Z = 0 everywhere."
     }
    },
    {
     "kind": "text",
     "q": {
-     "id": "State Q1Q0 mana yang **gak pernah bisa dicapai** (gak ada panah masuk)?",
-     "en": "Which state Q1Q0 can **never be reached** (no arrow goes into it)?"
+     "id": "Dosen namain state-nya A = 00, B = 01, C = 10, D = 11 (Q0Q1). State mana yang **gak pernah bisa dicapai** (gak ada panah masuk)?",
+     "en": "The lecturer names the states A = 00, B = 01, C = 10, D = 11 (Q0Q1). Which state can **never be reached** (no arrow goes into it)?"
     },
-    "lhs": "Q1Q0",
+    "lhs": "state",
     "answer": [
-     "11"
+     "11",
+     "d"
     ],
-    "show": "11",
+    "show": "D (11)",
     "hint": {
      "id": "Liat transition table: next state apa aja yang pernah muncul?",
      "en": "Look at the transition table: which next states ever appear?"
     },
     "sol": {
-     "id": "Next state-nya cuma 10, 01, atau 00 (Q1* = X' dan Q0* = XY gak bisa dua-duanya 1). Jadi **11** gak pernah dicapai.",
-     "en": "The next state is only ever 10, 01 or 00 (Q1* = X' and Q0* = XY can't both be 1). So **11** is never reached."
+     "id": "Next state-nya cuma 01, 10, atau 00 (Q0* = XY dan Q1* = X' gak bisa dua-duanya 1). Jadi **D = 11** gak pernah dicapai.",
+     "en": "The next state is only ever 01, 10 or 00 (Q0* = XY and Q1* = X' can't both be 1). So **D = 11** is never reached."
     }
    },
    {
@@ -1362,10 +1363,81 @@
   },
   "items": [
    {
+    "kind": "text",
+    "q": {
+     "id": "PR: counter **modulo 9** pakai 74x163 dengan input **LD_L**. Di jawaban dosen, LD_L dicolok ke apa? (tulis pakai RCO)",
+     "en": "Homework: a **modulo-9** counter with a 74x163 using the **LD_L** input. In the lecturer's answer, what drives LD_L? (write it with RCO)"
+    },
+    "lhs": "LD_L",
+    "answer": [
+     "rco'",
+     "rco’",
+     "(rco)'",
+     "notrco"
+    ],
+    "show": "RCO'",
+    "hint": {
+     "id": "RCO = 1 cuma pas counter di 15. LD_L itu active-low.",
+     "en": "RCO = 1 only when the counter is at 15. LD_L is active-low."
+    },
+    "sol": {
+     "id": "**LD_L = RCO'**: RCO lewat satu gerbang NOT. Di 15, RCO = 1 → LD_L = 0 → clock berikutnya load DCBA.",
+     "en": "**LD_L = RCO'**: RCO through one NOT gate. At 15, RCO = 1 → LD_L = 0 → the next clock loads DCBA."
+    }
+   },
+   {
+    "kind": "text",
+    "q": {
+     "id": "Cara dosen: LD_L = RCO' (RCO lewat NOT, jadi load pas counter di 15). Biar modulo 9, nilai yang di-load **DCBA** = ? (4 bit)",
+     "en": "The lecturer's way: LD_L = RCO' (RCO through a NOT gate, so it loads when the counter is at 15). For modulo 9, which value is loaded? **DCBA** = ? (4 bits)"
+    },
+    "lhs": "DCBA",
+    "answer": [
+     "0111"
+    ],
+    "show": "0111",
+    "hint": {
+     "id": "Hitung mundur dari 15: 9 state yang terakhir mulai dari berapa?",
+     "en": "Count back from 15: the last 9 states start where?"
+    },
+    "sol": {
+     "id": "7, 8, …, 15 = 9 state. Jadi load **7 = 0111**.",
+     "en": "7, 8, …, 15 = 9 states. So load **7 = 0111**."
+    }
+   },
+   {
+    "kind": "cells",
+    "q": {
+     "id": "Pin lain di-set ke berapa biar counter-nya jalan terus?",
+     "en": "What do the other pins get so the counter keeps counting?"
+    },
+    "cols": [
+     "CLR_L",
+     "ENP",
+     "ENT"
+    ],
+    "answer": [
+     [
+      "1",
+      "1",
+      "1"
+     ]
+    ],
+    "show": "CLR_L=1, ENP=1, ENT=1",
+    "hint": {
+     "id": "CLR_L itu active-low (0 = clear). ENP dan ENT harus dua-duanya aktif biar ngitung.",
+     "en": "CLR_L is active-low (0 = clear). ENP and ENT must both be on for it to count."
+    },
+    "sol": {
+     "id": "**CLR_L = 1** (gak pernah clear), **ENP = ENT = 1** (selalu ngitung).",
+     "en": "**CLR_L = 1** (never clear), **ENP = ENT = 1** (always count)."
+    }
+   },
+   {
     "kind": "expr",
     "q": {
-     "id": "Counter **modulo 9** pakai 74x163, hitung 0 → 1 → … → 8 → 0, pakai **LD_L** (active-low, load sinkron). **LD_L = ?** (variabel: QD QC QB QA, QD = MSB)",
-     "en": "A **modulo-9** counter with a 74x163, counting 0 → 1 → … → 8 → 0, using **LD_L** (active-low, synchronous load). **LD_L = ?** (variables: QD QC QB QA, QD = MSB)"
+     "id": "Cara lain (bukan jawaban dosen, tapi juga bener): counter **modulo 9** pakai 74x163, hitung 0 → 1 → … → 8 → 0, pakai **LD_L** (active-low, load sinkron). **LD_L = ?** (variabel: QD QC QB QA, QD = MSB)",
+     "en": "Another way (not the lecturer's answer, but also correct): a **modulo-9** counter with a 74x163, counting 0 → 1 → … → 8 → 0, using **LD_L** (active-low, synchronous load). **LD_L = ?** (variables: QD QC QB QA, QD = MSB)"
     },
     "vars": [
      "QD",
@@ -1407,8 +1479,8 @@
    {
     "kind": "text",
     "q": {
-     "id": "Waktu LD_L = 0, nilai apa yang di-load? Input **D C B A** = ? (4 bit)",
-     "en": "When LD_L = 0, what value is loaded? Inputs **D C B A** = ? (4 bits)"
+     "id": "Cara lain itu (LD_L = QD'): waktu LD_L = 0, nilai apa yang di-load? Input **D C B A** = ? (4 bit)",
+     "en": "In that other way (LD_L = QD'): when LD_L = 0, what value is loaded? Inputs **D C B A** = ? (4 bits)"
     },
     "lhs": "DCBA",
     "answer": [
@@ -1422,34 +1494,6 @@
     "sol": {
      "id": "Abis 8 balik ke 0, jadi **DCBA = 0000** (semua ke ground).",
      "en": "After 8 it goes back to 0, so **DCBA = 0000** (all tied to ground)."
-    }
-   },
-   {
-    "kind": "cells",
-    "q": {
-     "id": "Pin lain di-set ke berapa biar counter-nya jalan terus?",
-     "en": "What do the other pins get so the counter keeps counting?"
-    },
-    "cols": [
-     "CLR_L",
-     "ENP",
-     "ENT"
-    ],
-    "answer": [
-     [
-      "1",
-      "1",
-      "1"
-     ]
-    ],
-    "show": "CLR_L=1, ENP=1, ENT=1",
-    "hint": {
-     "id": "CLR_L itu active-low (0 = clear). ENP dan ENT harus dua-duanya aktif biar ngitung.",
-     "en": "CLR_L is active-low (0 = clear). ENP and ENT must both be on for it to count."
-    },
-    "sol": {
-     "id": "**CLR_L = 1** (gak pernah clear), **ENP = ENT = 1** (selalu ngitung).",
-     "en": "**CLR_L = 1** (never clear), **ENP = ENT = 1** (always count)."
     }
    },
    {
@@ -1468,26 +1512,6 @@
     "sol": {
      "id": "0 → … → 9 → 0: **10 state**, jadi modulo 10, bukan 9. Makanya decode 8 = N − 1.",
      "en": "0 → … → 9 → 0: **10 states**, so modulo 10, not 9. That's why you decode 8 = N − 1."
-    }
-   },
-   {
-    "kind": "text",
-    "q": {
-     "id": "Cara lain: LD_L = RCO' (load pas counter di 15). Biar tetap modulo 9, nilai yang di-load **DCBA** = ? (4 bit)",
-     "en": "Another way: LD_L = RCO' (load when the counter is at 15). To still get modulo 9, which value is loaded? **DCBA** = ? (4 bits)"
-    },
-    "lhs": "DCBA",
-    "answer": [
-     "0111"
-    ],
-    "show": "0111",
-    "hint": {
-     "id": "Hitung mundur dari 15: 9 state yang terakhir mulai dari berapa?",
-     "en": "Count back from 15: the last 9 states start where?"
-    },
-    "sol": {
-     "id": "7, 8, …, 15 = 9 state. Jadi load **7 = 0111**.",
-     "en": "7, 8, …, 15 = 9 states. So load **7 = 0111**."
     }
    }
   ],

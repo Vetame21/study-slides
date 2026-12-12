@@ -3,7 +3,7 @@
   "id": "ps1",
   "title": "PS1 · Number system conversions (Ch 2)",
   "source": "Digital Logic homework for Sep. 4",
-  "intro": "[ADDED] The original problem sets have no solutions. These worked solutions were written for this site; every conversion and every Boolean result was checked in code (truth tables and an exact K-map minimizer), and the VHDL was compiled. Compare them with your lecturer's model answers when those are released.",
+  "intro": "The questions and final answers match the lecturer's official solutions (Digital Logic Homework.pdf). Pictures marked “official” are cut from that file, and lines starting with “Lecturer's solution” copy its steps. The other step-by-step explanations were added for this site; every result was checked in code (truth tables, an exact K-map minimizer, simulation).",
   "items": [
    {
     "n": 1,
@@ -110,7 +110,7 @@
   "id": "ps2",
   "title": "PS2 · Switching algebra and canonical sums (Ch 4)",
   "source": "Digital Logic homework for Sep. 11",
-  "intro": "[ADDED] The original problem sets have no solutions. These worked solutions were written for this site; every conversion and every Boolean result was checked in code (truth tables and an exact K-map minimizer), and the VHDL was compiled. Compare them with your lecturer's model answers when those are released.",
+  "intro": "The questions and final answers match the lecturer's official solutions (Digital Logic Homework.pdf). Pictures marked “official” are cut from that file, and lines starting with “Lecturer's solution” copy its steps. The other step-by-step explanations were added for this site; every result was checked in code (truth tables, an exact K-map minimizer, simulation).",
   "items": [
    {
     "n": 1,
@@ -121,14 +121,14 @@
       "label": "(a)",
       "q": "$BC + D + D'(B' + C')(AD + B) = B + D$",
       "answer": "Proved: both sides equal $B + D$.",
-      "solution": "First, $D'(AD + B) = AD'D + BD' = BD'$ (since $D'D = 0$). The last term becomes $BD'(B' + C') = BB'D' + BC'D' = BC'D'$. So the left side is $BC + D + BC'D'$. Now $D + D'(BC') = D + BC'$ (theorem $X + X'Y = X + Y$). Then $BC + BC' + D = B(C + C') + D = B + D$. ∎",
+      "solution": "First, $D'(AD + B) = AD'D + BD' = BD'$ (since $D'D = 0$). The last term becomes $BD'(B' + C') = BB'D' + BC'D' = BC'D'$. So the left side is $BC + D + BC'D'$. Now $D + D'(BC') = D + BC'$ (theorem $X + X'Y = X + Y$). Then $BC + BC' + D = B(C + C') + D = B + D$. ∎ **Lecturer's solution:** $BC + D + (B' + C')BD' = BC + D + BC'D' = B(C + C'D') + D = B(C + D') + D = BC + BD' + D = BC + B + D = B + D$.",
       "method": "Expand the product, kill terms with $XX' = 0$, then combine with $X + X'Y = X + Y$ and $XY + XY' = X$."
      },
      {
       "label": "(b)",
       "q": "$AB + A'C + (B' + C')D = AB + A'C + D$",
       "answer": "Proved.",
-      "solution": "By DeMorgan, $(B' + C') = (BC)'$. By consensus, $AB + A'C = AB + A'C + BC$, so the left side is $AB + A'C + BC + (BC)'D$. Since $X + X'D = X + D$ with $X = BC$: $= AB + A'C + BC + D$. Remove the consensus term $BC$ again: $= AB + A'C + D$. ∎",
+      "solution": "By DeMorgan, $(B' + C') = (BC)'$. By consensus, $AB + A'C = AB + A'C + BC$, so the left side is $AB + A'C + BC + (BC)'D$. Since $X + X'D = X + D$ with $X = BC$: $= AB + A'C + BC + D$. Remove the consensus term $BC$ again: $= AB + A'C + D$. ∎ **Lecturer's solution:** $= AB + A'C + BC + B'D + C'D = AB + A'C + BC + B'D + CD + C'D = AB + A'C + BC + B'D + D = AB + A'C + D$ (add consensus terms $BC$ and $CD$, then $CD + C'D = D$ swallows $B'D$, and $BC$ is the consensus of $AB, A'C$).",
       "method": "Add a consensus term to create an $X + X'Y$ pattern, then remove it again."
      }
     ]
@@ -142,7 +142,7 @@
       "label": "(a)",
       "q": "$F = A + ABC + AB'C' + CB + C'B'$",
       "answer": "$F = A + BC + B'C'$  (that is, $A + (B \\oplus C)'$)",
-      "solution": "Covering ($X + XY = X$): $A + ABC + AB'C' = A$. What's left is $A + BC + B'C'$, and $BC + B'C'$ is the XNOR of $B$ and $C$.",
+      "solution": "Covering ($X + XY = X$): $A + ABC + AB'C' = A$. What's left is $A + BC + B'C'$, and $BC + B'C'$ is the XNOR of $B$ and $C$. **Lecturer's solution:** $F = A(1 + BC + B'C') + CB + C'B' = A + BC + B'C'$.",
       "method": "Covering removes every term that already contains $A$."
      },
      {
@@ -182,7 +182,7 @@
   "id": "ps3",
   "title": "PS3 · Karnaugh maps (Ch 4)",
   "source": "Digital Logic homework for Sep. 18",
-  "intro": "[ADDED] The original problem sets have no solutions. These worked solutions were written for this site; every conversion and every Boolean result was checked in code (truth tables and an exact K-map minimizer), and the VHDL was compiled. Compare them with your lecturer's model answers when those are released.",
+  "intro": "The questions and final answers match the lecturer's official solutions (Digital Logic Homework.pdf). Pictures marked “official” are cut from that file, and lines starting with “Lecturer's solution” copy its steps. The other step-by-step explanations were added for this site; every result was checked in code (truth tables, an exact K-map minimizer, simulation).",
   "items": [
    {
     "n": 1,
@@ -194,14 +194,16 @@
       "q": "$F = \\Sigma_{x,y,z}(1, 3, 5, 6, 7)$",
       "answer": "$F = z + xy$",
       "solution": "Cells 1, 3, 5, 7 all have $z = 1$: one group of 4 → $z$. Cell 6 (110) pairs with 7 (111) → $xy$. Two groups cover every 1.",
-      "method": "Make each group as large as possible (a power of 2), and use as few groups as possible."
+      "method": "Make each group as large as possible (a power of 2), and use as few groups as possible.",
+      "figure": "homework/img/ps3-1a-official.png"
      },
      {
       "label": "(b)",
       "q": "$F = \\Sigma_{w,x,y,z}(1, 4, 5, 6, 7, 9, 14, 15)$",
       "answer": "$F = w'x + xy + x'y'z$",
       "solution": "4, 5, 6, 7 (row $w'x$) → $w'x$. 6, 7, 14, 15 (column $xy$) → $xy$. 1 (0001) and 9 (1001) differ only in $w$ → $x'y'z$. The exact minimizer confirms this is the only minimal sum (3 terms, 7 literals).",
-      "method": "Look for the groups of 4 first; then cover the leftovers with the largest group that contains them."
+      "method": "Look for the groups of 4 first; then cover the leftovers with the largest group that contains them.",
+      "figure": "homework/img/ps3-1b-official.png"
      }
     ]
    },
@@ -215,14 +217,16 @@
       "q": "$F = \\Sigma_{w,x,y,z}(0, 1, 2, 8, 11) + d(3, 9, 15)$",
       "answer": "$F = x'y' + w'x' + x'z$",
       "solution": "$0, 1, 8, 9_d \\to x'y'$ (group of 4 using $d$9). $0, 1, 2, 3_d \\to w'x'$. $1, 3_d, 9_d, 11 \\to x'z$ (the only way to put 11 in a group of 4). $d$15 is not needed.",
-      "method": "Use a don't-care only when it makes a group bigger; never cover a group of only d's."
+      "method": "Use a don't-care only when it makes a group bigger; never cover a group of only d's.",
+      "figure": "homework/img/ps3-2a-official.png"
      },
      {
       "label": "(b)",
       "q": "$F = \\Sigma_{A,B,C,D}(1, 5, 12, 13, 14, 15) + d(7, 9)$",
       "answer": "$F = AB + C'D$",
       "solution": "12, 13, 14, 15 → $AB$. $1, 5, 9_d, 13 \\to C'D$ (using $d$9). $d$7 is left as 0.",
-      "method": "Don't-cares let two groups of 4 replace smaller ones."
+      "method": "Don't-cares let two groups of 4 replace smaller ones.",
+      "figure": "homework/img/ps3-2b-official.png"
      }
     ]
    }
@@ -233,7 +237,7 @@
   "id": "ps4",
   "title": "PS4 · Structural VHDL (Ch 5)",
   "source": "Digital Logic homework for Oct. 9",
-  "intro": "[ADDED] The original problem sets have no solutions. These worked solutions were written for this site; every conversion and every Boolean result was checked in code (truth tables and an exact K-map minimizer), and the VHDL was compiled. Compare them with your lecturer's model answers when those are released.",
+  "intro": "The questions and final answers match the lecturer's official solutions (Digital Logic Homework.pdf). Pictures marked “official” are cut from that file, and lines starting with “Lecturer's solution” copy its steps. The other step-by-step explanations were added for this site; every result was checked in code (truth tables, an exact K-map minimizer, simulation).",
   "items": [
    {
     "n": 1,
@@ -257,7 +261,7 @@
   "id": "ps5",
   "title": "PS5 · PLDs and decoders (Ch 6)",
   "source": "Digital Logic homework for Oct. 23",
-  "intro": "[ADDED] The original problem sets have no solutions. These worked solutions were written for this site; every conversion and every Boolean result was checked in code (truth tables and an exact K-map minimizer), and the VHDL was compiled. Compare them with your lecturer's model answers when those are released.",
+  "intro": "The questions and final answers match the lecturer's official solutions (Digital Logic Homework.pdf). Pictures marked “official” are cut from that file, and lines starting with “Lecturer's solution” copy its steps. The other step-by-step explanations were added for this site; every result was checked in code (truth tables, an exact K-map minimizer, simulation).",
   "items": [
    {
     "n": 1,
@@ -268,7 +272,7 @@
       "label": "(a)",
       "q": "Simplify $F_1$.",
       "answer": "$F_1 = A'CD + B'CD + AC'D'$",
-      "solution": "Minterms: $A'BCD = 7$, $AC'D' = 8, 12$, $B'CD = 3, 11$, so $F_1 = \\Sigma(3, 7, 8, 11, 12)$. On the K-map, 3 and 7 pair → $A'CD$; 3 and 11 pair → $B'CD$; 8 and 12 pair → $AC'D'$. (Algebraically: $A'BCD + B'CD = CD(A'B + B') = CD(A' + B')$, which expands to $A'CD + B'CD$.)",
+      "solution": "Minterms: $A'BCD = 7$, $AC'D' = 8, 12$, $B'CD = 3, 11$, so $F_1 = \\Sigma(3, 7, 8, 11, 12)$. On the K-map, 3 and 7 pair → $A'CD$; 3 and 11 pair → $B'CD$; 8 and 12 pair → $AC'D'$. (Algebraically: $A'BCD + B'CD = CD(A'B + B') = CD(A' + B')$, which expands to $A'CD + B'CD$.) **Lecturer's solution:** $F_1 = (A'B + B')CD + AC'D' = (A'B + AB' + A'B')CD + AC'D' = (A' + B')CD + AC'D' = A'CD + AC'D' + B'CD$.",
       "method": "K-map on the minterm list; 15 is not in $F_1$, so $CD$ alone can't be used."
      },
      {
@@ -282,16 +286,16 @@
       "label": "(c)",
       "q": "Simplify $F_3$.",
       "answer": "$F_3 = B + C' + D$",
-      "solution": "Use $(X + B)(Y + B) = B + XY$ with $X = A + CD$, $Y = A' + C' + D$: $XY = AC' + AD + A'CD + CD = AC' + AD + CD$. So $F_3 = B + AC' + AD + CD + A'B'C'$. Since $B + B'(A'C') = B + A'C'$: $F_3 = B + AC' + A'C' + AD + CD = B + C' + AD + CD$. Then $C' + CD = C' + D$, and $D$ covers $AD$: $F_3 = B + C' + D$. Check: $F_3 = 0$ only for $B = 0, C = 1, D = 0$ (minterms 2 and 10).",
+      "solution": "Use $(X + B)(Y + B) = B + XY$ with $X = A + CD$, $Y = A' + C' + D$: $XY = AC' + AD + A'CD + CD = AC' + AD + CD$. So $F_3 = B + AC' + AD + CD + A'B'C'$. Since $B + B'(A'C') = B + A'C'$: $F_3 = B + AC' + A'C' + AD + CD = B + C' + AD + CD$. Then $C' + CD = C' + D$, and $D$ covers $AD$: $F_3 = B + C' + D$. Check: $F_3 = 0$ only for $B = 0, C = 1, D = 0$ (minterms 2 and 10). **Lecturer's solution:** multiplying out gives $F_3 = AC' + B + CD + A'B'C'$; then the K-map gives $F_3 = B + C' + D$.",
       "method": "Factor the common $B$ out of the product of sums first, then use $X + X'Y = X + Y$ twice."
      },
      {
       "label": "(d)",
       "q": "Draw the PLA in compact representation.",
-      "answer": "4 inputs, 10 product terms, 3 outputs (figure).",
-      "solution": "Each row of the AND array is one product term; a dot means 'this literal is connected'. Each column of the OR array is one output; a dot means 'this term is ORed in'. $F_1$ uses $A'CD, B'CD, AC'D'$; $F_2$ uses $A'B, AB', C'D, CD'$; $F_3$ uses the one-literal terms $B, C', D$. No term is shared here, so a PAL would work just as well.",
+      "answer": "4 inputs, 10 product terms, 3 outputs (official figure).",
+      "solution": "In the official drawing each vertical line feeding an AND gate is one product term, and a dot on an input line means 'this literal is connected'. Each horizontal line feeding an OR gate is one output, and a dot means 'this term is ORed in'. $F_1$ uses $A'CD, B'CD, AC'D'$; $F_2$ uses $A'B, AB', C'D, CD'$; $F_3$ uses the one-literal terms $B, C', D$. No term is shared here, so a PAL would work just as well.",
       "method": "Compact (dot) notation from Ch 6: draw only the connections you keep.",
-      "figure": "homework/img/ps5-pla.svg"
+      "figure": "homework/img/ps5-pla-official.png"
      }
     ]
    },
@@ -305,18 +309,139 @@
       "q": "$F(A,B,C,D) = \\Sigma(0, 4, 5, 8, 12, 13, 14)$",
       "answer": "One 7-input NAND of $\\overline{Y_0}, \\overline{Y_4}, \\overline{Y_5}, \\overline{Y_8}, \\overline{Y_{12}}, \\overline{Y_{13}}, \\overline{Y_{14}}$",
       "solution": "Inputs $A, B, C, D$ drive the decoder's select inputs ($A$ = MSB). Each active-low output $\\overline{Y_i}$ is 0 exactly for minterm $i$. $F = Y_0 + Y_4 + \\cdots + Y_{14} = (\\overline{Y_0}\\cdot\\overline{Y_4}\\cdots\\overline{Y_{14}})'$ by DeMorgan, which is a NAND of those outputs.",
-      "method": "Decoder = minterm generator; OR of active-low lines = NAND."
+      "method": "Decoder = minterm generator; OR of active-low lines = NAND.",
+      "figure": "homework/img/ps5-dec1-official.png"
      },
      {
       "label": "(2)",
       "q": "$F(A,B,C,D) = A'BCD + AC'D' + B'CD$",
       "answer": "$F = \\Sigma(3, 7, 8, 11, 12)$: a 5-input NAND of $\\overline{Y_3}, \\overline{Y_7}, \\overline{Y_8}, \\overline{Y_{11}}, \\overline{Y_{12}}$",
       "solution": "First expand to a canonical sum: $A'BCD = 7$; $AC'D' \\to 8, 12$; $B'CD \\to 3, 11$. Then NAND the matching decoder outputs, exactly as in (1).",
-      "method": "Always convert to minterms first; the decoder can't use a simplified form."
+      "method": "Always convert to minterms first; the decoder can't use a simplified form.",
+      "figure": "homework/img/ps5-dec2-official.png"
      }
     ]
    }
   ],
   "pdf": "homework/ps5-solutions.pdf"
+ },
+ {
+  "id": "ps6",
+  "title": "PS6 · Multiplexers (Ch 6)",
+  "source": "Digital Logic homework for Oct. 30",
+  "intro": "The questions and final answers match the lecturer's official solutions (Digital Logic Homework.pdf). Pictures marked “official” are cut from that file, and lines starting with “Lecturer's solution” copy its steps. The other step-by-step explanations were added for this site; every result was checked in code (truth tables, an exact K-map minimizer, simulation).",
+  "items": [
+   {
+    "n": 1,
+    "kind": "problem",
+    "q": "Implement the logic function using an 8-1 multiplexer: $F(A,B,C,D) = \\Sigma(0, 4, 5, 8, 12, 13, 14)$.",
+    "parts": [
+     {
+      "label": "(1)",
+      "q": "Use $B, C, D$ as the address (select) inputs: $A_2A_1A_0 = BCD$.",
+      "answer": "$D_0 = D_4 = D_5 = 1$, $D_6 = A$, $D_1 = D_2 = D_3 = D_7 = 0$",
+      "solution": "An 8-1 mux gives $Y = \\sum_{i=0}^{7} m_i D_i = A_2'A_1'A_0'D_0 + A_2'A_1'A_0D_1 + \\cdots + A_2A_1A_0D_7$, where $m_i$ is a minterm of the select inputs. With $BCD$ as the address, address $i$ covers two minterms of $F$: $i$ (with $A = 0$) and $i + 8$ (with $A = 1$). Address 0: $m_0, m_8$ both in $F$ → $D_0 = 1$. Address 4: $m_4, m_{12}$ → $1$. Address 5: $m_5, m_{13}$ → $1$. Address 6: only $m_{14}$ ($A = 1$) → $D_6 = A$. Addresses 1, 2, 3, 7: neither minterm in $F$ → $0$. **Lecturer's solution:** $F = B'C'D' + BC'D' + BC'D + ABCD' = B'C'D'\\cdot1 + B'C'D\\cdot0 + B'CD'\\cdot0 + B'CD\\cdot0 + BC'D'\\cdot1 + BC'D\\cdot1 + BCD'\\cdot A + BCD\\cdot0$; comparing with $Y$ gives the inputs above.",
+      "method": "Pick 3 variables as the address. For each address, look at the leftover variable: both minterms in F → 1, neither → 0, only one → that variable or its complement.",
+      "figure": "homework/img/ps6-bcd-official.png"
+     },
+     {
+      "label": "(2)",
+      "q": "(Lecturer's note) Use $A, B, C$ as the address inputs instead.",
+      "answer": "$D_0 = D_4 = D_7 = D'$, $D_1 = D_3 = D_5 = 0$, $D_2 = D_6 = 1$",
+      "solution": "Now $D$ is the leftover variable, and address $i$ covers minterms $2i$ ($D = 0$) and $2i + 1$ ($D = 1$). Address 0: only $m_0$ → $D'$. Address 2: $m_4, m_5$ → $1$. Address 4: only $m_8$ → $D'$. Address 6: $m_{12}, m_{13}$ → $1$. Address 7: only $m_{14}$ → $D'$. The rest → $0$. **Lecturer's solution:** $F = A'B'C'\\cdot D' + A'B'C\\cdot0 + A'BC'\\cdot1 + A'BC\\cdot0 + AB'C'\\cdot D' + AB'C\\cdot0 + ABC'\\cdot1 + ABC\\cdot D'$. Both connections are correct: the address choice changes the wiring, not the function.",
+      "method": "Same rule; the leftover variable is now D, so the inputs become 0, 1, D or D'.",
+      "figure": "homework/img/ps6-abc-official.png"
+     }
+    ]
+   }
+  ],
+  "pdf": "homework/ps6-solutions.pdf"
+ },
+ {
+  "id": "ps7",
+  "title": "PS7 · State-machine analysis (Ch 7)",
+  "source": "Digital Logic homework for Nov. 6",
+  "intro": "The questions and final answers match the lecturer's official solutions (Digital Logic Homework.pdf). Pictures marked “official” are cut from that file, and lines starting with “Lecturer's solution” copy its steps. The other step-by-step explanations were added for this site; every result was checked in code (truth tables, an exact K-map minimizer, simulation).",
+  "items": [
+   {
+    "n": 1,
+    "kind": "problem",
+    "q": "Analyze the state machine. Please write the state table and state diagram.",
+    "parts": [
+     {
+      "label": "(1)",
+      "q": "Excitation equations (what drives each D input).",
+      "answer": "$D_0 = X \\cdot Y$, $D_1 = X'$",
+      "solution": "Follow the wires in the figure: the AND gate of $X$ and $Y$ feeds $D_0$; the inverter on $X$ feeds $D_1$.",
+      "method": "Analysis always starts by reading the logic in front of each flip-flop."
+     },
+     {
+      "label": "(2)",
+      "q": "Transition equations.",
+      "answer": "$Q_0^* = X \\cdot Y$, $Q_1^* = X'$",
+      "solution": "A D flip-flop's characteristic equation is $Q^* = D$, so $Q_0^* = D_0$ and $Q_1^* = D_1$. Substitute the excitation equations.",
+      "method": "Excitation + characteristic equation → transition equation."
+     },
+     {
+      "label": "(3)",
+      "q": "Output equation.",
+      "answer": "$Z = X \\cdot Y \\cdot Q_0 + Q_1$",
+      "solution": "The second AND gate takes $Q_0$ and the $X \\cdot Y$ line; the OR gate adds $Q_1$. $Z$ depends on the inputs $X, Y$ as well as the state, so this is a **Mealy** machine (outputs go on the arrows).",
+      "method": "Output depends on inputs → Mealy; only on state → Moore."
+     },
+     {
+      "label": "(4)",
+      "q": "Transition/output table.",
+      "answer": "Rows $Q_0Q_1$ = 00, 01, 10, 11; columns $XY$ = 00, 01, 11, 10; each cell is $Q_0^*Q_1^*, Z$ (official table).",
+      "solution": "$Q_0^* = XY$ is 1 only in column 11. $Q_1^* = X'$ is 1 in columns 00 and 01. So every row reads 01, 01, 10, 00. $Z$: rows with $Q_1 = 1$ (01 and 11) give $Z = 1$ everywhere; row 10 ($Q_0 = 1$) gives $Z = 1$ only in column 11; row 00 gives $Z = 0$ everywhere.",
+      "method": "Fill the next-state part one bit at a time, column by column; then fill Z.",
+      "figure": "homework/img/ps7-transition-official.png"
+     },
+     {
+      "label": "(5)",
+      "q": "State/output table.",
+      "answer": "Name the states $A = 00$, $B = 01$, $C = 10$, $D = 11$ (bits $Q_0Q_1$) and replace each code with its name (official table).",
+      "solution": "Row A: B,0  B,0  C,0  A,0. Row B: B,1  B,1  C,1  A,1. Row C: B,0  B,0  C,1  A,0. Row D: B,1  B,1  C,1  A,1. Note: no cell ever goes to $D$ (that needs $Q_0^* = Q_1^* = 1$, i.e. $XY = 1$ and $X' = 1$ at once), so $D$ is only reachable at power-up. The lecturer writes the bits in the order $Q_0Q_1$; if you use $Q_1Q_0$, the names B and C swap, so say which order you use.",
+      "method": "Same table, codes replaced by state names.",
+      "figure": "homework/img/ps7-table-official.png"
+     },
+     {
+      "label": "(6)",
+      "q": "State diagram.",
+      "answer": "One circle per state, one arrow per table cell, labelled inputs XY / output Z (official diagram).",
+      "solution": "From each state draw an arrow to the next state for each input column, and write $XY$ over $Z$ on it. Columns that go to the same place share one arrow (for example 00,01 from A to B with $Z = 0$).",
+      "method": "Arc format: inputs on top, Mealy output underneath.",
+      "figure": "homework/img/ps7-diagram-official.png"
+     }
+    ],
+    "figure": "img/hw/hw7-state-machine.png"
+   }
+  ],
+  "pdf": "homework/ps7-solutions.pdf"
+ },
+ {
+  "id": "ps8",
+  "title": "PS8 · Counter design with the 74x163 (Ch 8)",
+  "source": "Digital Logic homework for Nov. 20",
+  "intro": "The questions and final answers match the lecturer's official solutions (Digital Logic Homework.pdf). Pictures marked “official” are cut from that file, and lines starting with “Lecturer's solution” copy its steps. The other step-by-step explanations were added for this site; every result was checked in code (truth tables, an exact K-map minimizer, simulation).",
+  "items": [
+   {
+    "n": 1,
+    "kind": "problem",
+    "q": "Please make a modulo-9 counter using 74x163 with LD_L input, draw the connection line and appropriate gate on the following diagram.",
+    "parts": [
+     {
+      "label": "",
+      "q": "Connect the 74x163 so it has 9 states.",
+      "answer": "RCO → NOT gate → LD_L; data inputs $DCBA = 0111$ ($A = B = C = 1$, $D = 0$); CLR_L, ENP, ENT = 1. It counts 7, 8, …, 15, then loads 7 again: 9 states.",
+      "solution": "The 74x163 counts up by 1 each clock. RCO is 1 only at state 15 (with ENT = 1). Through the NOT gate it makes $\\overline{LD} = 0$ at 15, so on the next clock the chip **loads** $DCBA$ instead of rolling over to 0. To have 9 states that end at 15, start at $16 - 9 = 7 = 0111_2$. LD and CLR on the 74x163 are **synchronous** (they act on the clock edge), so 15 is a full state and the count really is 7…15. In the official drawing, CLR_L, ENP, ENT, A, B and C are tied to +5 V through a resistor R, and D goes to ground. **Also correct (added, not the official answer):** count 0…8 with preset $DCBA = 0000$ and $\\overline{LD} = Q_D'$ (a NOT gate on QD): at 8 = 1000 the next clock loads 0. Both were simulated for every start state.",
+      "method": "With LD: count from a preset to the end, then load again. Using RCO means the end is always 15, so the preset is 16 − N.",
+      "figure": "homework/img/ps8-official.png"
+     }
+    ],
+    "figure": "img/hw/hw8-74x163.png"
+   }
+  ],
+  "pdf": "homework/ps8-solutions.pdf"
  }
 ]

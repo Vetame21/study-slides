@@ -362,15 +362,15 @@ assert PR6[0]["answer"] == [["1", "0", "0", "0", "1", "1", "A", "0"]] and PR6[1]
 
 # ================= PR 7 · state machine analysis =================
 COLS = ["00", "01", "11", "10"]
-QS = ["00", "01", "10", "11"]
+QS = ["00", "01", "10", "11"]   # state codes written Q0Q1, the lecturer's order (A = 00, B = 01, C = 10, D = 11)
 FSM = ["Q1", "Q0", "X", "Y"]
 
 
 def nxt(q1, q0, x, y): return 1 - x, x & y, (x & y & q0) | q1   # D1 = X', D0 = XY, Z = XYQ0 + Q1
 
 
-NEXT = [[f"{nxt(int(q[0]), int(q[1]), int(c[0]), int(c[1]))[0]}{nxt(int(q[0]), int(q[1]), int(c[0]), int(c[1]))[1]}" for c in COLS] for q in QS]
-ZOUT = [[str(nxt(int(q[0]), int(q[1]), int(c[0]), int(c[1]))[2]) for c in COLS] for q in QS]
+NEXT = [[f"{nxt(int(q[1]), int(q[0]), int(c[0]), int(c[1]))[1]}{nxt(int(q[1]), int(q[0]), int(c[0]), int(c[1]))[0]}" for c in COLS] for q in QS]   # Q0*Q1*
+ZOUT = [[str(nxt(int(q[1]), int(q[0]), int(c[0]), int(c[1]))[2]) for c in COLS] for q in QS]
 CIRCUIT = T("Rangkaian PR: 2 D flip-flop (Q1, Q0), AND X·Y → D0, NOT X → D1, Z = OR dari Q1 dan (XY AND Q0).",
             "The homework circuit: 2 D flip-flops (Q1, Q0), an AND X·Y → D0, a NOT X → D1, Z = the OR of Q1 and (XY AND Q0).")
 fsm_on = lambda f: [m for m in range(16) if f(*(m >> (3 - k) & 1 for k in range(4)))]
@@ -387,31 +387,33 @@ PR7 = [
          FSM, fsm_on(lambda q1, q0, x, y: (x & y & q0) | q1), [], "any", "XYQ0 + Q1",
          T("Z = OR dari dua hal. Tulis dua-duanya.", "Z is an OR of two things. Write both."),
          T("**Z = XYQ0 + Q1**.", "**Z = XYQ0 + Q1**."), lhs="Z"),
-    {"kind": "cells", "q": T("Isi transition table: Q1*Q0* (state berikutnya, 2 bit) buat tiap state Q1Q0 dan input XY. D flip-flop: Q* = D.",
-                             "Fill in the transition table: Q1*Q0* (the next state, 2 bits) for every state Q1Q0 and input XY. D flip-flops: Q* = D."),
-     "rows": ["Q1Q0 = " + q for q in QS], "cols": ["XY=" + c for c in COLS], "answer": NEXT,
+    {"kind": "cells", "q": T("Isi transition table: Q0*Q1* (state berikutnya, 2 bit, urutan bit kayak dosen: **Q0 dulu**) buat tiap state Q0Q1 dan input XY. D flip-flop: Q* = D.",
+                             "Fill in the transition table: Q0*Q1* (the next state, 2 bits, in the lecturer's bit order: **Q0 first**) for every state Q0Q1 and input XY. D flip-flops: Q* = D."),
+     "rows": ["Q0Q1 = " + q for q in QS], "cols": ["XY=" + c for c in COLS], "answer": NEXT,
      "show": "; ".join(f"{q}: " + " ".join(r) for q, r in zip(QS, NEXT)),
      "hint": T("Q1* = D1 = X', Q0* = D0 = XY. Perhatiin: state berikutnya cuma tergantung input, bukan state sekarang.",
                "Q1* = D1 = X', Q0* = D0 = XY. Notice: the next state depends only on the input, not on the current state."),
-     "sol": T("Q1* = X', Q0* = XY, jadi tiap baris sama: XY=00 → 10, 01 → 10, 11 → 01, 10 → 00.",
-              "Q1* = X', Q0* = XY, so every row is the same: XY=00 → 10, 01 → 10, 11 → 01, 10 → 00.")},
-    {"kind": "cells", "q": T("Isi output table: **Z** buat tiap state Q1Q0 dan input XY.", "Fill in the output table: **Z** for every state Q1Q0 and input XY."),
-     "rows": ["Q1Q0 = " + q for q in QS], "cols": ["XY=" + c for c in COLS], "answer": ZOUT,
+     "sol": T("Q0* = XY, Q1* = X', jadi tiap baris sama: XY=00 → 01, 01 → 01, 11 → 10, 10 → 00. Sama kayak tabel dosen.",
+              "Q0* = XY, Q1* = X', so every row is the same: XY=00 → 01, 01 → 01, 11 → 10, 10 → 00. Same as the lecturer's table.")},
+    {"kind": "cells", "q": T("Isi output table: **Z** buat tiap state Q0Q1 dan input XY.", "Fill in the output table: **Z** for every state Q0Q1 and input XY."),
+     "rows": ["Q0Q1 = " + q for q in QS], "cols": ["XY=" + c for c in COLS], "answer": ZOUT,
      "show": "; ".join(f"{q}: " + " ".join(r) for q, r in zip(QS, ZOUT)),
      "hint": T("Z = XYQ0 + Q1. Kalau Q1 = 1, Z langsung 1.", "Z = XYQ0 + Q1. When Q1 = 1, Z is 1 straight away."),
-     "sol": T("State 10 dan 11 (Q1 = 1): Z = 1 semua. State 01: Z = 1 cuma di XY = 11. State 00: Z = 0 semua.",
-              "States 10 and 11 (Q1 = 1): Z = 1 everywhere. State 01: Z = 1 only at XY = 11. State 00: Z = 0 everywhere.")},
-    {"kind": "text", "q": T("State Q1Q0 mana yang **gak pernah bisa dicapai** (gak ada panah masuk)?", "Which state Q1Q0 can **never be reached** (no arrow goes into it)?"),
-     "lhs": "Q1Q0", "answer": ["11"], "show": "11",
+     "sol": T("State 01 dan 11 (Q1 = 1): Z = 1 semua. State 10 (Q0 = 1): Z = 1 cuma di XY = 11. State 00: Z = 0 semua.",
+              "States 01 and 11 (Q1 = 1): Z = 1 everywhere. State 10 (Q0 = 1): Z = 1 only at XY = 11. State 00: Z = 0 everywhere.")},
+    {"kind": "text", "q": T("Dosen namain state-nya A = 00, B = 01, C = 10, D = 11 (Q0Q1). State mana yang **gak pernah bisa dicapai** (gak ada panah masuk)?",
+                            "The lecturer names the states A = 00, B = 01, C = 10, D = 11 (Q0Q1). Which state can **never be reached** (no arrow goes into it)?"),
+     "lhs": "state", "answer": ["11", "d"], "show": "D (11)",
      "hint": T("Liat transition table: next state apa aja yang pernah muncul?", "Look at the transition table: which next states ever appear?"),
-     "sol": T("Next state-nya cuma 10, 01, atau 00 (Q1* = X' dan Q0* = XY gak bisa dua-duanya 1). Jadi **11** gak pernah dicapai.",
-              "The next state is only ever 10, 01 or 00 (Q1* = X' and Q0* = XY can't both be 1). So **11** is never reached.")},
+     "sol": T("Next state-nya cuma 01, 10, atau 00 (Q0* = XY dan Q1* = X' gak bisa dua-duanya 1). Jadi **D = 11** gak pernah dicapai.",
+              "The next state is only ever 01, 10 or 00 (Q0* = XY and Q1* = X' can't both be 1). So **D = 11** is never reached.")},
     {"kind": "text", "q": T("Mesin ini **Mealy** atau **Moore**?", "Is this a **Mealy** or a **Moore** machine?"),
      "answer": ["mealy"], "show": "Mealy",
      "hint": T("Output Z tergantung state aja, atau juga input X, Y?", "Does output Z depend only on the state, or on the inputs X, Y too?"),
      "sol": T("Z = XYQ0 + Q1 pakai input X dan Y, jadi **Mealy**.", "Z = XYQ0 + Q1 uses the inputs X and Y, so it's **Mealy**.")},
 ]
-assert not any("11" in r for r in NEXT) and all(z == "1" for r in ZOUT[2:] for z in r)
+assert NEXT == [["01", "01", "10", "00"]] * 4   # the lecturer's transition table
+assert ZOUT == [list("0000"), list("1111"), list("0010"), list("1111")]
 
 # ================= PR 8 · modulo-9 counter with a 74x163 =================
 QN = ["QD", "QC", "QB", "QA"]
@@ -429,32 +431,38 @@ assert cycle(lambda q: {"CLR_L": 1, "LD_L": 1 - bit(q, 3), "ENP": 1, "ENT": 1, "
 assert len(cycle(lambda q: {"CLR_L": 1, "LD_L": 0 if bit(q, 3) and bit(q, 0) else 1, "ENP": 1, "ENT": 1, "D": 0})) == 10
 assert cycle(lambda q: {"CLR_L": 1, "LD_L": 0 if q == 15 else 1, "ENP": 1, "ENT": 1, "D": 7}, 7) == list(range(7, 16))
 PR8 = [
-    expr(T("Counter **modulo 9** pakai 74x163, hitung 0 → 1 → … → 8 → 0, pakai **LD_L** (active-low, load sinkron). **LD_L = ?** (variabel: QD QC QB QA, QD = MSB)",
-           "A **modulo-9** counter with a 74x163, counting 0 → 1 → … → 8 → 0, using **LD_L** (active-low, synchronous load). **LD_L = ?** (variables: QD QC QB QA, QD = MSB)"),
+    {"kind": "text", "q": T("PR: counter **modulo 9** pakai 74x163 dengan input **LD_L**. Di jawaban dosen, LD_L dicolok ke apa? (tulis pakai RCO)",
+                            "Homework: a **modulo-9** counter with a 74x163 using the **LD_L** input. In the lecturer's answer, what drives LD_L? (write it with RCO)"),
+     "lhs": "LD_L", "answer": ["rco'", "rco’", "(rco)'", "notrco"], "show": "RCO'",
+     "hint": T("RCO = 1 cuma pas counter di 15. LD_L itu active-low.", "RCO = 1 only when the counter is at 15. LD_L is active-low."),
+     "sol": T("**LD_L = RCO'**: RCO lewat satu gerbang NOT. Di 15, RCO = 1 → LD_L = 0 → clock berikutnya load DCBA.",
+              "**LD_L = RCO'**: RCO through one NOT gate. At 15, RCO = 1 → LD_L = 0 → the next clock loads DCBA.")},
+    {"kind": "text", "q": T("Cara dosen: LD_L = RCO' (RCO lewat NOT, jadi load pas counter di 15). Biar modulo 9, nilai yang di-load **DCBA** = ? (4 bit)",
+                            "The lecturer's way: LD_L = RCO' (RCO through a NOT gate, so it loads when the counter is at 15). For modulo 9, which value is loaded? **DCBA** = ? (4 bits)"),
+     "lhs": "DCBA", "answer": ["0111"], "show": "0111",
+     "hint": T("Hitung mundur dari 15: 9 state yang terakhir mulai dari berapa?", "Count back from 15: the last 9 states start where?"),
+     "sol": T("7, 8, …, 15 = 9 state. Jadi load **7 = 0111**.", "7, 8, …, 15 = 9 states. So load **7 = 0111**.")},    {"kind": "cells", "q": T("Pin lain di-set ke berapa biar counter-nya jalan terus?", "What do the other pins get so the counter keeps counting?"),
+     "cols": ["CLR_L", "ENP", "ENT"], "answer": [["1", "1", "1"]], "show": "CLR_L=1, ENP=1, ENT=1",
+     "hint": T("CLR_L itu active-low (0 = clear). ENP dan ENT harus dua-duanya aktif biar ngitung.", "CLR_L is active-low (0 = clear). ENP and ENT must both be on for it to count."),
+     "sol": T("**CLR_L = 1** (gak pernah clear), **ENP = ENT = 1** (selalu ngitung).", "**CLR_L = 1** (never clear), **ENP = ENT = 1** (always count).")},
+    expr(T("Cara lain (bukan jawaban dosen, tapi juga bener): counter **modulo 9** pakai 74x163, hitung 0 → 1 → … → 8 → 0, pakai **LD_L** (active-low, load sinkron). **LD_L = ?** (variabel: QD QC QB QA, QD = MSB)",
+           "Another way (not the lecturer's answer, but also correct): a **modulo-9** counter with a 74x163, counting 0 → 1 → … → 8 → 0, using **LD_L** (active-low, synchronous load). **LD_L = ?** (variables: QD QC QB QA, QD = MSB)"),
          QN, list(range(8)), list(range(9, 16)), "any", "QD'",
          T("Load-nya **sinkron**: kejadian di clock berikutnya. Jadi decode state **terakhir** (8), bukan 9. Di antara 0–8, bit apa yang cuma 1 di angka 8?",
            "The load is **synchronous**: it happens on the next clock. So decode the **last** state (8), not 9. Among 0–8, which bit is 1 only at 8?"),
          T("LD_L harus 0 cuma di state 8 = 1000. Di 0–8 cuma 8 yang QD-nya 1, jadi **LD_L = QD'** (satu inverter). State 9–15 gak pernah muncul, jadi gak usah dipikirin.",
            "LD_L must be 0 only at state 8 = 1000. Among 0–8 only 8 has QD = 1, so **LD_L = QD'** (one inverter). States 9–15 never happen, so they don't matter."),
          lhs="LD_L"),
-    {"kind": "text", "q": T("Waktu LD_L = 0, nilai apa yang di-load? Input **D C B A** = ? (4 bit)", "When LD_L = 0, what value is loaded? Inputs **D C B A** = ? (4 bits)"),
+    {"kind": "text", "q": T("Cara lain itu (LD_L = QD'): waktu LD_L = 0, nilai apa yang di-load? Input **D C B A** = ? (4 bit)", "In that other way (LD_L = QD'): when LD_L = 0, what value is loaded? Inputs **D C B A** = ? (4 bits)"),
      "lhs": "DCBA", "answer": ["0000"], "show": "0000",
      "hint": T("Abis 8, counter harus balik ke state pertama.", "After 8 the counter must go back to its first state."),
      "sol": T("Abis 8 balik ke 0, jadi **DCBA = 0000** (semua ke ground).", "After 8 it goes back to 0, so **DCBA = 0000** (all tied to ground).")},
-    {"kind": "cells", "q": T("Pin lain di-set ke berapa biar counter-nya jalan terus?", "What do the other pins get so the counter keeps counting?"),
-     "cols": ["CLR_L", "ENP", "ENT"], "answer": [["1", "1", "1"]], "show": "CLR_L=1, ENP=1, ENT=1",
-     "hint": T("CLR_L itu active-low (0 = clear). ENP dan ENT harus dua-duanya aktif biar ngitung.", "CLR_L is active-low (0 = clear). ENP and ENT must both be on for it to count."),
-     "sol": T("**CLR_L = 1** (gak pernah clear), **ENP = ENT = 1** (selalu ngitung).", "**CLR_L = 1** (never clear), **ENP = ENT = 1** (always count).")},
     {"kind": "num", "q": T("Jebakan: kalau LD_L di-decode di **9** (LD_L = (QD·QA)') dan load 0000, counternya muter lewat **berapa state**?",
                            "The trap: if LD_L decodes **9** (LD_L = (QD·QA)') and loads 0000, how many **states** does the counter go through?"),
      "base": 10, "answer": "10", "show": "10",
      "hint": T("Load sinkron: di state 9 LD_L = 0, tapi state 9 tetap ada selama 1 clock.", "Synchronous load: at state 9 LD_L = 0, but state 9 still lasts one clock."),
      "sol": T("0 → … → 9 → 0: **10 state**, jadi modulo 10, bukan 9. Makanya decode 8 = N − 1.", "0 → … → 9 → 0: **10 states**, so modulo 10, not 9. That's why you decode 8 = N − 1.")},
-    {"kind": "text", "q": T("Cara lain: LD_L = RCO' (load pas counter di 15). Biar tetap modulo 9, nilai yang di-load **DCBA** = ? (4 bit)",
-                            "Another way: LD_L = RCO' (load when the counter is at 15). To still get modulo 9, which value is loaded? **DCBA** = ? (4 bits)"),
-     "lhs": "DCBA", "answer": ["0111"], "show": "0111",
-     "hint": T("Hitung mundur dari 15: 9 state yang terakhir mulai dari berapa?", "Count back from 15: the last 9 states start where?"),
-     "sol": T("7, 8, …, 15 = 9 state. Jadi load **7 = 0111**.", "7, 8, …, 15 = 9 states. So load **7 = 0111**.")},
+
 ]
 
 SETS = [

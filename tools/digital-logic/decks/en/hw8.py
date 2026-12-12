@@ -54,7 +54,7 @@ SLIDES = [
     slide("The homework",
         figure("img/hw/hw8-74x163.png"),
         md("Design a **modulo-9 counter** using a **74x163** with the **LD_L** input. Draw the connections and the gates needed in the diagram."),
-        tutor("Modulo-9 = **9 states**, then it repeats. The easiest way: 0, 1, 2, …, 8, then back to 0.")),
+        tutor("Modulo-9 = **9 states**, then it repeats. The lecturer's answer: 7, 8, …, 15, then back to 7. 0, 1, …, 8 works too.")),
 
     slide("Goals for this homework",
         goals("Know the **74x163**'s pins and what they do",
@@ -85,9 +85,27 @@ SLIDES = [
               ("The consequence", "synchronous → decode the **last** state (N−1 = 8). Asynchronous → decode state **N** (9), which only flashes by")),
         tutor("This is the heart of the homework. Almost every wrong answer to this problem decodes 9, when the 74x163 is **synchronous**.")),
 
-    section("Designing modulo-9", "Four steps, following the teacher's solution."),
+    section("Designing modulo-9", "The lecturer's answer first, then another way that is also correct."),
 
-    slide("The steps",
+    slide("The lecturer's answer: RCO + preset 7",
+        md(f"""
+        Let the counter run up to **15**. RCO = 1 only at 15, so **LD_L = RCO'** (RCO through **one NOT gate**).
+        At 15 the next clock loads **DCBA = 16 − 9 = 7 = 0111** (A = B = C = 1, D = 0).
+
+        The sequence: **{" → ".join(map(str, cycle(RCO, 7)))} → 7** = {len(cycle(RCO, 7))} states. ✓
+
+        | 74x163 pin | Connected to |
+        |---|---|
+        | CLK | CLOCK |
+        | CLR_L, ENP, ENT | 1 (+5 V through resistor R) |
+        | A, B, C | 1 (+5 V through R) |
+        | D | 0 (GND) |
+        | LD_L | **RCO through a NOT gate** |
+        """),
+        figure("homework/img/ps8-official.png", "The lecturer's official answer"),
+        tutor("This is the answer in the lecturer's file. The other way on the next slides is also correct, but if in doubt, write this one.")),
+
+    slide("Another way: start at 0 (decode 8)",
         flow("**The cycle**: 0 → 1 → … → 8 → 0. The start value is 0, so **A = B = C = D = 0** (to GND)",
              "**When to load?** While the counter is at **8 (1000)** → LD_L = 0, so the next clock loads 0000",
              "**The gate**: among 0–8, **only 8 has QD = 1**. So **LD_L = QD'** is enough → one inverter",
@@ -96,7 +114,7 @@ SLIDES = [
         Fully decoding 1000 would be LD_L = (QD·QC'·QB'·QA')'. But since states 9–15 **never happen**, QD alone is enough to recognize 8.
         """)),
 
-    slide("The connections",
+    slide("Connections for the other way",
         md("""
         | 74x163 pin | Connected to |
         |---|---|
@@ -121,20 +139,12 @@ SLIDES = [
         """),
         trap("Decoding **N** (9) is for an **asynchronous** clear/load. The 74x163 is **synchronous**, so decode **N−1** (8).")),
 
-    slide("Another way: preset 7 + RCO",
-        md(f"""
-        Count up to 15, then load **16 − 9 = 7 = 0111** (A = B = C = 1, D = 0).
-        RCO = 1 only at 15, so **LD_L = RCO'** (one inverter).
-
-        The sequence: **{" → ".join(map(str, cycle(RCO, 7)))} → 7** = {len(cycle(RCO, 7))} states. ✓
-        """),
-        tutor("Both are accepted. What matters is that you **write the sequence** and **count the states** so the teacher sees you understand.")),
-
     slide("Summary",
         cards(("74x163", "CLR_L and LD_L are **synchronous**, active-low; ENP = ENT = 1 to count"),
               ("Modulo-N (starting at 0)", "load 0000 at state **N−1**"),
-              ("Modulo-9", "LD_L = **QD'**, A = B = C = D = 0, CLR_L = ENP = ENT = 1"),
-              ("Check", "write the sequence 0 → … → 8 → 0, count: 9 states"))),
+              ("Modulo-9 (lecturer)", "LD_L = **RCO'**, DCBA = **0111**, CLR_L = ENP = ENT = 1 → 7…15"),
+              ("Modulo-9 (other way)", "LD_L = **QD'**, DCBA = 0000 → 0…8"),
+              ("Check", "write the sequence and count: it must be 9 states"))),
 
     section("Practice", "The modulus changes. Remember: the 74x163 is synchronous."),
 
@@ -160,7 +170,7 @@ SLIDES = [
              "16 − 5 = **11 = 1011**. The sequence 11 → 12 → 13 → 14 → 15 → 11 = 5 states.")),
 
     slide("Practice 5 · pins",
-        quiz("The modulo-9 counter from this homework, but **ENT** is accidentally tied to 0. What happens?",
+        quiz("The modulo-9 counter done **the other way** (LD_L = QD'), but **ENT** is accidentally tied to 0. What happens?",
              ["The counter stays at 0 forever", "It's still modulo-9", "It becomes modulo-16", "It loads over and over"], 0,
              "ENP **and** ENT must be 1 for it to count. ENT = 0 → no counting. LD_L = QD' = 1 at state 0, so no load either → **stuck at 0**.")),
 ]

@@ -6572,7 +6572,7 @@
       "t": "flow",
       "items": [
        "**Persamaan eksitasi**: apa yang masuk ke tiap input flip-flop (D0 = …, D1 = …)",
-       "**Persamaan karakteristik**: D flip-flop → **Q* = D** (state berikutnya = D waktu clock)",
+       "**Persamaan karakteristik**: D flip-flop → **Q∗ = D** (state berikutnya = D waktu clock)",
        "**Persamaan transisi**: gabungin dua di atas → Q0* = …, Q1* = …",
        "**Persamaan output**: Z = … , terus isi **tabel** dan gambar **diagram**"
       ]
@@ -6713,7 +6713,7 @@
    {
     "title": "Langkah 2: tabel",
     "kind": "section",
-    "sub": "Baris = state sekarang (Q1Q0), kolom = input XY. Isi: state berikutnya, output.",
+    "sub": "Baris = state sekarang (Q0Q1, urutan bit kayak dosen), kolom = input XY. Isi: state berikutnya, output.",
     "blocks": []
    },
    {
@@ -6722,7 +6722,7 @@
      {
       "t": "trace",
       "trace": {
-       "code": "XY=00: Q1* = X' = 1, Q0* = XY = 0, Z = XYQ0 + Q1 = 0\nXY=01: Q1* = X' = 1, Q0* = XY = 0, Z = XYQ0 + Q1 = 0\nXY=11: Q1* = X' = 0, Q0* = XY = 1, Z = XYQ0 + Q1 = 1\nXY=10: Q1* = X' = 0, Q0* = XY = 0, Z = XYQ0 + Q1 = 0",
+       "code": "XY=00: Q0* = XY = 0, Q1* = X' = 1, Z = XYQ0 + Q1 = 0\nXY=01: Q0* = XY = 0, Q1* = X' = 1, Z = XYQ0 + Q1 = 0\nXY=11: Q0* = XY = 1, Q1* = X' = 0, Z = XYQ0 + Q1 = 1\nXY=10: Q0* = XY = 0, Q1* = X' = 0, Z = XYQ0 + Q1 = 0",
        "steps": [
         {
          "line": 1,
@@ -6736,18 +6736,18 @@
            "0"
           ],
           [
-           "Q1*Q0*",
-           "10"
+           "Q0*Q1*",
+           "01"
           ],
           [
            "Z",
            "0"
           ]
          ],
-         "out": "baris 01: 10, 0",
+         "out": "baris 10: 01, 0",
          "note": {
-          "en": "Ambil satu baris: state **01** (Q1 = 0, Q0 = 1). Isi tiap kolom XY pakai persamaan.",
-          "id": "Ambil satu baris: state **01** (Q1 = 0, Q0 = 1). Isi tiap kolom XY pakai persamaan."
+          "en": "Ambil satu baris: state **C = 10** (Q0 = 1, Q1 = 0; urutan bit kayak dosen, **Q0 dulu**). Isi tiap kolom XY pakai persamaan.",
+          "id": "Ambil satu baris: state **C = 10** (Q0 = 1, Q1 = 0; urutan bit kayak dosen, **Q0 dulu**). Isi tiap kolom XY pakai persamaan."
          }
         },
         {
@@ -6762,15 +6762,15 @@
            "1"
           ],
           [
-           "Q1*Q0*",
-           "10"
+           "Q0*Q1*",
+           "01"
           ],
           [
            "Z",
            "0"
           ]
          ],
-         "out": "baris 01: 10, 0 | 10, 0",
+         "out": "baris 10: 01, 0 | 01, 0",
          "note": {
           "en": "",
           "id": ""
@@ -6788,18 +6788,18 @@
            "1"
           ],
           [
-           "Q1*Q0*",
-           "01"
+           "Q0*Q1*",
+           "10"
           ],
           [
            "Z",
            "1"
           ]
          ],
-         "out": "baris 01: 10, 0 | 10, 0 | 01, 1",
+         "out": "baris 10: 01, 0 | 01, 0 | 10, 1",
          "note": {
-          "en": "Cuma di sini **Z = 1** buat state 01: X = Y = 1 **dan** Q0 = 1.",
-          "id": "Cuma di sini **Z = 1** buat state 01: X = Y = 1 **dan** Q0 = 1."
+          "en": "Cuma di sini **Z = 1** buat state 10: X = Y = 1 **dan** Q0 = 1.",
+          "id": "Cuma di sini **Z = 1** buat state 10: X = Y = 1 **dan** Q0 = 1."
          }
         },
         {
@@ -6814,7 +6814,7 @@
            "0"
           ],
           [
-           "Q1*Q0*",
+           "Q0*Q1*",
            "00"
           ],
           [
@@ -6822,7 +6822,7 @@
            "0"
           ]
          ],
-         "out": "baris 01: 10, 0 | 10, 0 | 01, 1 | 00, 0",
+         "out": "baris 10: 01, 0 | 01, 0 | 10, 1 | 00, 0",
          "note": {
           "en": "",
           "id": ""
@@ -6844,14 +6844,14 @@
         }
        },
        "title": {
-        "en": "isi baris state 01",
-        "id": "isi baris state 01"
+        "en": "isi baris state 10",
+        "id": "isi baris state 10"
        }
       }
      },
      {
       "t": "tutor",
-      "md": "Tiap sel = **Q1*Q0*, Z**. Q1* tinggal liat X, Q0* tinggal liat XY, Z liat Q1 dulu: kalau Q1 = 1 langsung Z = 1."
+      "md": "Tiap sel = **Q0∗Q1∗, Z** (Q0 ditulis duluan, kayak tabel dosen). Q0∗ tinggal liat XY, Q1∗ tinggal liat X, Z liat Q1 dulu: kalau Q1 = 1 langsung Z = 1."
      }
     ]
    },
@@ -6860,11 +6860,16 @@
     "blocks": [
      {
       "t": "md",
-      "md": "| Q1Q0 | XY=00 | XY=01 | XY=11 | XY=10 |\n|---|---|---|---|---|\n| 00 | 10, 0 | 10, 0 | 01, 0 | 00, 0 |\n| 01 | 10, 0 | 10, 0 | 01, 1 | 00, 0 |\n| 10 | 10, 1 | 10, 1 | 01, 1 | 00, 1 |\n| 11 | 10, 1 | 10, 1 | 01, 1 | 00, 1 |"
+      "md": "| Q0Q1 | XY=00 | XY=01 | XY=11 | XY=10 |\n|---|---|---|---|---|\n| 00 | 01, 0 | 01, 0 | 10, 0 | 00, 0 |\n| 01 | 01, 1 | 01, 1 | 10, 1 | 00, 1 |\n| 10 | 01, 0 | 01, 0 | 10, 1 | 00, 0 |\n| 11 | 01, 1 | 01, 1 | 10, 1 | 00, 1 |"
      },
      {
       "t": "md",
-      "md": "Polanya: kolom XY = 00 dan 01 → selalu **10**; XY = 11 → **01**; XY = 10 → **00**. Z = 1 di semua baris Q1 = 1, plus satu sel (01, XY = 11)."
+      "md": "Polanya: kolom XY = 00 dan 01 → selalu **01**; XY = 11 → **10**; XY = 10 → **00**. Z = 1 di semua baris Q1 = 1 (01 dan 11), plus satu sel (10, XY = 11)."
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps7-transition-official.png",
+      "caption": "Tabel transisi/output dari jawaban dosen"
      }
     ]
    },
@@ -6873,11 +6878,16 @@
     "blocks": [
      {
       "t": "md",
-      "md": "A = 00, B = 01, C = 10, D = 11:\n\n| State | XY=00 | XY=01 | XY=11 | XY=10 |\n|---|---|---|---|---|\n| A (00) | C, 0 | C, 0 | B, 0 | A, 0 |\n| B (01) | C, 0 | C, 0 | B, 1 | A, 0 |\n| C (10) | C, 1 | C, 1 | B, 1 | A, 1 |\n| D (11) | C, 1 | C, 1 | B, 1 | A, 1 |"
+      "md": "A = 00, B = 01, C = 10, D = 11 (bit Q0Q1):\n\n| State | XY=00 | XY=01 | XY=11 | XY=10 |\n|---|---|---|---|---|\n| A (00) | B, 0 | B, 0 | C, 0 | A, 0 |\n| B (01) | B, 1 | B, 1 | C, 1 | A, 1 |\n| C (10) | B, 0 | B, 0 | C, 1 | A, 0 |\n| D (11) | B, 1 | B, 1 | C, 1 | A, 1 |"
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps7-table-official.png",
+      "caption": "State/output table dari jawaban dosen"
      },
      {
       "t": "trap",
-      "md": "Urutan kolom ngikutin guru: **00, 01, 11, 10** (Gray, kayak K-map). Kalau lu nulis 00, 01, 10, 11, isinya tetep bener asal kolomnya diberi label jelas."
+      "md": "Ikutin dosen: bit ditulis **Q0Q1** dan kolom **00, 01, 11, 10** (Gray, kayak K-map). Kalau lu pakai Q1Q0, isi B dan C ketuker, jadi tulis jelas urutan yang lu pakai."
      }
     ]
    },
@@ -6920,15 +6930,15 @@
       "table": {
        "A": {
         "00": [
-         "C",
+         "B",
          0
         ],
         "01": [
-         "C",
+         "B",
          0
         ],
         "11": [
-         "B",
+         "C",
          0
         ],
         "10": [
@@ -6938,51 +6948,51 @@
        },
        "B": {
         "00": [
-         "C",
-         0
+         "B",
+         1
         ],
         "01": [
-         "C",
-         0
+         "B",
+         1
         ],
         "11": [
-         "B",
+         "C",
          1
         ],
         "10": [
          "A",
-         0
+         1
         ]
        },
        "C": {
         "00": [
-         "C",
-         1
+         "B",
+         0
         ],
         "01": [
-         "C",
-         1
+         "B",
+         0
         ],
         "11": [
-         "B",
+         "C",
          1
         ],
         "10": [
          "A",
-         1
+         0
         ]
        },
        "D": {
         "00": [
-         "C",
+         "B",
          1
         ],
         "01": [
-         "C",
+         "B",
          1
         ],
         "11": [
-         "B",
+         "C",
          1
         ],
         "10": [
@@ -7021,7 +7031,12 @@
     "blocks": [
      {
       "t": "md",
-      "md": "Tiap state jadi lingkaran, tiap sel tabel jadi **panah** dengan label **XY / Z**:\n\n| Dari | XY = 00, 01 | XY = 11 | XY = 10 |\n|---|---|---|---|\n| A (00) | → C, Z = 0 | → B, Z = 0 | → A, Z = 0 |\n| B (01) | → C, Z = 0 | → B, Z = **1** | → A, Z = 0 |\n| C (10) | → C, Z = 1 | → B, Z = 1 | → A, Z = 1 |\n| D (11) | → C, Z = 1 | → B, Z = 1 | → A, Z = 1 |\n\nJadi dari state mana pun: **X' (00, 01) → C**, **11 → B**, **10 → A**. Gambarnya 4 lingkaran, masing-masing 3 panah keluar. Panah 00 dan 01 boleh digabung jadi satu label \"00, 01 / Z\"."
+      "md": "        Tiap state jadi lingkaran, tiap sel tabel jadi **panah** dengan label **XY / Z**:\n\n| Dari | XY = 00, 01 | XY = 11 | XY = 10 |\n        |---|---|---|---|\n        | A (00) | → B, Z = 0 | → C, Z = 0 | → A, Z = 0 |\n        | B (01) | → B, Z = 1 | → C, Z = 1 | → A, Z = 1 |\n        | C (10) | → B, Z = 0 | → C, Z = **1** | → A, Z = 0 |\n        | D (11) | → B, Z = 1 | → C, Z = 1 | → A, Z = 1 |\n\n        Jadi dari state mana pun: **X' (00, 01) → B**, **11 → C**, **10 → A**. Gambarnya 4 lingkaran, masing-masing 3 panah keluar. Panah 00 dan 01 boleh digabung jadi satu label \"00, 01 / Z\"."
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps7-diagram-official.png",
+      "caption": "Diagram state dari jawaban dosen (label panah: XY di atas, Z di bawah)"
      },
      {
       "t": "tutor",
@@ -7049,7 +7064,7 @@
        },
        {
         "title": "Tabel",
-        "text": "4 state × 4 input, isi Q1*Q0*, Z; nama A–D; D gak bisa didatengin"
+        "text": "4 state × 4 input, isi Q0*Q1*, Z (Q0 dulu); nama A–D; D gak bisa didatengin"
        }
       ]
      }
@@ -7066,15 +7081,15 @@
     "blocks": [
      {
       "t": "quiz",
-      "q": "Mesin PR ini di state **B (01)**, input **XY = 11**. Output dan state berikutnya?",
+      "q": "Mesin PR ini di state **C (Q0Q1 = 10)**, input **XY = 11**. Output dan state berikutnya?",
       "options": [
-       "Z = 1, ke B",
-       "Z = 0, ke B",
        "Z = 1, ke C",
+       "Z = 0, ke C",
+       "Z = 1, ke B",
        "Z = 0, ke A"
       ],
       "answer": 0,
-      "why": "Z = XYQ0 + Q1 = 1·1·1 + 0 = **1**. Q1* = X' = 0, Q0* = XY = 1 → 01 = **B** lagi."
+      "why": "Z = XYQ0 + Q1 = 1·1·1 + 0 = **1**. Q0* = XY = 1, Q1* = X' = 0 → 10 = **C** lagi."
      }
     ]
    },
@@ -7108,7 +7123,7 @@
        "1, 1, 0"
       ],
       "answer": 0,
-      "why": "A --11/0→ B --11/1→ B --00/0→ C. Z = **0, 1, 0**. (Output Mealy diambil **sebelum** clock, dari state sekarang.)"
+      "why": "A --11/0→ C --11/1→ C --00/0→ B. Z = **0, 1, 0**. (Output Mealy diambil **sebelum** clock, dari state sekarang.)"
      }
     ]
    },
@@ -7125,7 +7140,7 @@
        "Q* = X'Q"
       ],
       "answer": 0,
-      "why": "D flip-flop: **Q* = D**. Jadi Q* tinggal ganti D sama rumusnya: Q* = X + Q."
+      "why": "D flip-flop: **Q∗ = D**. Jadi Q∗ tinggal ganti D sama rumusnya: Q∗ = X + Q."
      }
     ]
    },
@@ -7136,7 +7151,7 @@
       "t": "quiz",
       "q": "Kenapa state D di mesin PR ini tetep ditulis di tabel?",
       "options": [
-       "Karena itu salah satu dari 4 kombinasi Q1Q0, bisa muncul pas power-up",
+       "Karena itu salah satu dari 4 kombinasi Q0Q1, bisa muncul pas power-up",
        "Karena ada panah yang masuk ke D",
        "Karena Z selalu 1 di D",
        "Gak perlu ditulis"
@@ -7173,7 +7188,7 @@
      },
      {
       "t": "tutor",
-      "md": "Modulo-9 = **9 state** terus muter lagi. Cara paling gampang: 0, 1, 2, …, 8, terus balik ke 0."
+      "md": "Modulo-9 = **9 state** terus muter lagi. Jawaban dosen: 7, 8, …, 15, terus balik ke 7. Bisa juga 0, 1, …, 8."
      }
     ]
    },
@@ -7243,11 +7258,29 @@
    {
     "title": "Rancang modulo-9",
     "kind": "section",
-    "sub": "Empat langkah, ngikutin solusi guru.",
+    "sub": "Jawaban dosen dulu, terus satu cara lain yang juga bener.",
     "blocks": []
    },
    {
-    "title": "Langkah-langkahnya",
+    "title": "Jawaban dosen: RCO + preset 7",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Biarin counter ngitung sampai **15**. RCO = 1 cuma di 15, jadi **LD_L = RCO'** (RCO lewat **satu gerbang NOT**).\nPas di 15, clock berikutnya nge-load **DCBA = 16 − 9 = 7 = 0111** (A = B = C = 1, D = 0).\n\nUrutannya: **7 → 8 → 9 → 10 → 11 → 12 → 13 → 14 → 15 → 7** = 9 state. ✓\n\n| Pin 74x163 | Disambung ke |\n|---|---|\n| CLK | CLOCK |\n| CLR_L, ENP, ENT | 1 (+5 V lewat resistor R) |\n| A, B, C | 1 (+5 V lewat R) |\n| D | 0 (GND) |\n| LD_L | **RCO lewat NOT** |"
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps8-official.png",
+      "caption": "Jawaban resmi dosen"
+     },
+     {
+      "t": "tutor",
+      "md": "Ini jawaban yang ada di file dosen. Cara lain di slide berikutnya juga bener, tapi kalau ragu, tulis yang ini."
+     }
+    ]
+   },
+   {
+    "title": "Cara lain: mulai dari 0 (decode 8)",
     "blocks": [
      {
       "t": "flow",
@@ -7265,7 +7298,7 @@
     ]
    },
    {
-    "title": "Sambungannya",
+    "title": "Sambungan cara lain",
     "blocks": [
      {
       "t": "md",
@@ -7428,19 +7461,6 @@
     ]
    },
    {
-    "title": "Cara lain: preset 7 + RCO",
-    "blocks": [
-     {
-      "t": "md",
-      "md": "Ngitung sampai 15, terus load **16 − 9 = 7 = 0111** (A = B = C = 1, D = 0).\nRCO = 1 cuma di 15, jadi **LD_L = RCO'** (satu inverter).\n\nUrutannya: **7 → 8 → 9 → 10 → 11 → 12 → 13 → 14 → 15 → 7** = 9 state. ✓"
-     },
-     {
-      "t": "tutor",
-      "md": "Dua-duanya diterima. Yang penting **tulis urutannya** dan **hitung state-nya** biar guru liat lu ngerti."
-     }
-    ]
-   },
-   {
     "title": "Ringkasan",
     "blocks": [
      {
@@ -7455,12 +7475,16 @@
         "text": "load 0000 pas state **N−1**"
        },
        {
-        "title": "Modulo-9",
-        "text": "LD_L = **QD'**, A = B = C = D = 0, CLR_L = ENP = ENT = 1"
+        "title": "Modulo-9 (dosen)",
+        "text": "LD_L = **RCO'**, DCBA = **0111**, CLR_L = ENP = ENT = 1 → 7…15"
+       },
+       {
+        "title": "Modulo-9 (cara lain)",
+        "text": "LD_L = **QD'**, DCBA = 0000 → 0…8"
        },
        {
         "title": "Cek",
-        "text": "tulis urutan 0 → … → 8 → 0, hitung: 9 state"
+        "text": "tulis urutannya dan hitung: harus 9 state"
        }
       ]
      }
@@ -7545,7 +7569,7 @@
     "blocks": [
      {
       "t": "quiz",
-      "q": "Counter modulo-9 dari PR ini, tapi **ENT** gak sengaja disambung ke 0. Apa yang terjadi?",
+      "q": "Counter modulo-9 **cara lain** (LD_L = QD'), tapi **ENT** gak sengaja disambung ke 0. Apa yang terjadi?",
       "options": [
        "Counter diem terus di 0",
        "Counter tetep modulo-9",

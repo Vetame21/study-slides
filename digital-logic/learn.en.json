@@ -6572,7 +6572,7 @@
       "t": "flow",
       "items": [
        "**Excitation equations**: what goes into each flip-flop input (D0 = …, D1 = …)",
-       "**Characteristic equation**: D flip-flop → **Q* = D** (the next state = D at the clock)",
+       "**Characteristic equation**: D flip-flop → **Q∗ = D** (the next state = D at the clock)",
        "**Transition equations**: combine the two above → Q0* = …, Q1* = …",
        "**Output equation**: Z = … , then fill in the **table** and draw the **diagram**"
       ]
@@ -6713,7 +6713,7 @@
    {
     "title": "Step 2: the table",
     "kind": "section",
-    "sub": "Rows = the current state (Q1Q0), columns = the input XY. Each cell: next state, output.",
+    "sub": "Rows = the current state (Q0Q1, the lecturer's bit order), columns = the input XY. Each cell: next state, output.",
     "blocks": []
    },
    {
@@ -6722,7 +6722,7 @@
      {
       "t": "trace",
       "trace": {
-       "code": "XY=00: Q1* = X' = 1, Q0* = XY = 0, Z = XYQ0 + Q1 = 0\nXY=01: Q1* = X' = 1, Q0* = XY = 0, Z = XYQ0 + Q1 = 0\nXY=11: Q1* = X' = 0, Q0* = XY = 1, Z = XYQ0 + Q1 = 1\nXY=10: Q1* = X' = 0, Q0* = XY = 0, Z = XYQ0 + Q1 = 0",
+       "code": "XY=00: Q0* = XY = 0, Q1* = X' = 1, Z = XYQ0 + Q1 = 0\nXY=01: Q0* = XY = 0, Q1* = X' = 1, Z = XYQ0 + Q1 = 0\nXY=11: Q0* = XY = 1, Q1* = X' = 0, Z = XYQ0 + Q1 = 1\nXY=10: Q0* = XY = 0, Q1* = X' = 0, Z = XYQ0 + Q1 = 0",
        "steps": [
         {
          "line": 1,
@@ -6736,18 +6736,18 @@
            "0"
           ],
           [
-           "Q1*Q0*",
-           "10"
+           "Q0*Q1*",
+           "01"
           ],
           [
            "Z",
            "0"
           ]
          ],
-         "out": "row 01: 10, 0",
+         "out": "row 10: 01, 0",
          "note": {
-          "en": "Take one row: state **01** (Q1 = 0, Q0 = 1). Fill each XY column using the equations.",
-          "id": "Take one row: state **01** (Q1 = 0, Q0 = 1). Fill each XY column using the equations."
+          "en": "Take one row: state **C = 10** (Q0 = 1, Q1 = 0; the lecturer's bit order, **Q0 first**). Fill each XY column using the equations.",
+          "id": "Take one row: state **C = 10** (Q0 = 1, Q1 = 0; the lecturer's bit order, **Q0 first**). Fill each XY column using the equations."
          }
         },
         {
@@ -6762,15 +6762,15 @@
            "1"
           ],
           [
-           "Q1*Q0*",
-           "10"
+           "Q0*Q1*",
+           "01"
           ],
           [
            "Z",
            "0"
           ]
          ],
-         "out": "row 01: 10, 0 | 10, 0",
+         "out": "row 10: 01, 0 | 01, 0",
          "note": {
           "en": "",
           "id": ""
@@ -6788,18 +6788,18 @@
            "1"
           ],
           [
-           "Q1*Q0*",
-           "01"
+           "Q0*Q1*",
+           "10"
           ],
           [
            "Z",
            "1"
           ]
          ],
-         "out": "row 01: 10, 0 | 10, 0 | 01, 1",
+         "out": "row 10: 01, 0 | 01, 0 | 10, 1",
          "note": {
-          "en": "Only here is **Z = 1** for state 01: X = Y = 1 **and** Q0 = 1.",
-          "id": "Only here is **Z = 1** for state 01: X = Y = 1 **and** Q0 = 1."
+          "en": "Only here is **Z = 1** for state 10: X = Y = 1 **and** Q0 = 1.",
+          "id": "Only here is **Z = 1** for state 10: X = Y = 1 **and** Q0 = 1."
          }
         },
         {
@@ -6814,7 +6814,7 @@
            "0"
           ],
           [
-           "Q1*Q0*",
+           "Q0*Q1*",
            "00"
           ],
           [
@@ -6822,7 +6822,7 @@
            "0"
           ]
          ],
-         "out": "row 01: 10, 0 | 10, 0 | 01, 1 | 00, 0",
+         "out": "row 10: 01, 0 | 01, 0 | 10, 1 | 00, 0",
          "note": {
           "en": "",
           "id": ""
@@ -6844,14 +6844,14 @@
         }
        },
        "title": {
-        "en": "fill in the row for state 01",
-        "id": "fill in the row for state 01"
+        "en": "fill in the row for state 10",
+        "id": "fill in the row for state 10"
        }
       }
      },
      {
       "t": "tutor",
-      "md": "Each cell = **Q1*Q0*, Z**. For Q1* just look at X, for Q0* look at XY, and for Z look at Q1 first: if Q1 = 1, then Z = 1 right away."
+      "md": "Each cell = **Q0∗Q1∗, Z** (Q0 written first, like the lecturer's table). For Q0∗ just look at XY, for Q1∗ look at X, and for Z look at Q1 first: if Q1 = 1, then Z = 1 right away."
      }
     ]
    },
@@ -6860,11 +6860,16 @@
     "blocks": [
      {
       "t": "md",
-      "md": "| Q1Q0 | XY=00 | XY=01 | XY=11 | XY=10 |\n|---|---|---|---|---|\n| 00 | 10, 0 | 10, 0 | 01, 0 | 00, 0 |\n| 01 | 10, 0 | 10, 0 | 01, 1 | 00, 0 |\n| 10 | 10, 1 | 10, 1 | 01, 1 | 00, 1 |\n| 11 | 10, 1 | 10, 1 | 01, 1 | 00, 1 |"
+      "md": "| Q0Q1 | XY=00 | XY=01 | XY=11 | XY=10 |\n|---|---|---|---|---|\n| 00 | 01, 0 | 01, 0 | 10, 0 | 00, 0 |\n| 01 | 01, 1 | 01, 1 | 10, 1 | 00, 1 |\n| 10 | 01, 0 | 01, 0 | 10, 1 | 00, 0 |\n| 11 | 01, 1 | 01, 1 | 10, 1 | 00, 1 |"
      },
      {
       "t": "md",
-      "md": "The pattern: columns XY = 00 and 01 → always **10**; XY = 11 → **01**; XY = 10 → **00**. Z = 1 in every row with Q1 = 1, plus one cell (01, XY = 11)."
+      "md": "The pattern: columns XY = 00 and 01 → always **01**; XY = 11 → **10**; XY = 10 → **00**. Z = 1 in every row with Q1 = 1 (01 and 11), plus one cell (10, XY = 11)."
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps7-transition-official.png",
+      "caption": "The transition/output table from the lecturer's solution"
      }
     ]
    },
@@ -6873,11 +6878,16 @@
     "blocks": [
      {
       "t": "md",
-      "md": "A = 00, B = 01, C = 10, D = 11:\n\n| State | XY=00 | XY=01 | XY=11 | XY=10 |\n|---|---|---|---|---|\n| A (00) | C, 0 | C, 0 | B, 0 | A, 0 |\n| B (01) | C, 0 | C, 0 | B, 1 | A, 0 |\n| C (10) | C, 1 | C, 1 | B, 1 | A, 1 |\n| D (11) | C, 1 | C, 1 | B, 1 | A, 1 |"
+      "md": "A = 00, B = 01, C = 10, D = 11 (bits Q0Q1):\n\n| State | XY=00 | XY=01 | XY=11 | XY=10 |\n|---|---|---|---|---|\n| A (00) | B, 0 | B, 0 | C, 0 | A, 0 |\n| B (01) | B, 1 | B, 1 | C, 1 | A, 1 |\n| C (10) | B, 0 | B, 0 | C, 1 | A, 0 |\n| D (11) | B, 1 | B, 1 | C, 1 | A, 1 |"
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps7-table-official.png",
+      "caption": "The state/output table from the lecturer's solution"
      },
      {
       "t": "trap",
-      "md": "The column order follows the teacher: **00, 01, 11, 10** (Gray, like a K-map). If you write 00, 01, 10, 11, the contents are still right as long as the columns are clearly labeled."
+      "md": "Follow the lecturer: bits written **Q0Q1** and columns **00, 01, 11, 10** (Gray, like a K-map). If you use Q1Q0, B and C swap, so say clearly which order you use."
      }
     ]
    },
@@ -6920,15 +6930,15 @@
       "table": {
        "A": {
         "00": [
-         "C",
+         "B",
          0
         ],
         "01": [
-         "C",
+         "B",
          0
         ],
         "11": [
-         "B",
+         "C",
          0
         ],
         "10": [
@@ -6938,51 +6948,51 @@
        },
        "B": {
         "00": [
-         "C",
-         0
+         "B",
+         1
         ],
         "01": [
-         "C",
-         0
+         "B",
+         1
         ],
         "11": [
-         "B",
+         "C",
          1
         ],
         "10": [
          "A",
-         0
+         1
         ]
        },
        "C": {
         "00": [
-         "C",
-         1
+         "B",
+         0
         ],
         "01": [
-         "C",
-         1
+         "B",
+         0
         ],
         "11": [
-         "B",
+         "C",
          1
         ],
         "10": [
          "A",
-         1
+         0
         ]
        },
        "D": {
         "00": [
-         "C",
+         "B",
          1
         ],
         "01": [
-         "C",
+         "B",
          1
         ],
         "11": [
-         "B",
+         "C",
          1
         ],
         "10": [
@@ -7021,7 +7031,12 @@
     "blocks": [
      {
       "t": "md",
-      "md": "Each state becomes a circle, each table cell becomes an **arrow** labeled **XY / Z**:\n\n| From | XY = 00, 01 | XY = 11 | XY = 10 |\n|---|---|---|---|\n| A (00) | → C, Z = 0 | → B, Z = 0 | → A, Z = 0 |\n| B (01) | → C, Z = 0 | → B, Z = **1** | → A, Z = 0 |\n| C (10) | → C, Z = 1 | → B, Z = 1 | → A, Z = 1 |\n| D (11) | → C, Z = 1 | → B, Z = 1 | → A, Z = 1 |\n\nSo from any state: **X' (00, 01) → C**, **11 → B**, **10 → A**. The drawing has 4 circles, each with 3 arrows going out. The 00 and 01 arrows may share one label \"00, 01 / Z\"."
+      "md": "        Each state becomes a circle, each table cell becomes an **arrow** labeled **XY / Z**:\n\n| From | XY = 00, 01 | XY = 11 | XY = 10 |\n        |---|---|---|---|\n        | A (00) | → B, Z = 0 | → C, Z = 0 | → A, Z = 0 |\n        | B (01) | → B, Z = 1 | → C, Z = 1 | → A, Z = 1 |\n        | C (10) | → B, Z = 0 | → C, Z = **1** | → A, Z = 0 |\n        | D (11) | → B, Z = 1 | → C, Z = 1 | → A, Z = 1 |\n\n        So from any state: **X' (00, 01) → B**, **11 → C**, **10 → A**. The drawing has 4 circles, each with 3 arrows going out. The 00 and 01 arrows may share one label \"00, 01 / Z\"."
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps7-diagram-official.png",
+      "caption": "The state diagram from the lecturer's solution (arrow labels: XY on top, Z below)"
      },
      {
       "t": "tutor",
@@ -7049,7 +7064,7 @@
        },
        {
         "title": "Table",
-        "text": "4 states × 4 inputs, each cell Q1*Q0*, Z; named A–D; D can't be reached"
+        "text": "4 states × 4 inputs, each cell Q0*Q1*, Z (Q0 first); named A–D; D can't be reached"
        }
       ]
      }
@@ -7066,15 +7081,15 @@
     "blocks": [
      {
       "t": "quiz",
-      "q": "This homework's machine is in state **B (01)**, input **XY = 11**. The output and the next state?",
+      "q": "This homework's machine is in state **C (Q0Q1 = 10)**, input **XY = 11**. The output and the next state?",
       "options": [
-       "Z = 1, to B",
-       "Z = 0, to B",
        "Z = 1, to C",
+       "Z = 0, to C",
+       "Z = 1, to B",
        "Z = 0, to A"
       ],
       "answer": 0,
-      "why": "Z = XYQ0 + Q1 = 1·1·1 + 0 = **1**. Q1* = X' = 0, Q0* = XY = 1 → 01 = **B** again."
+      "why": "Z = XYQ0 + Q1 = 1·1·1 + 0 = **1**. Q0* = XY = 1, Q1* = X' = 0 → 10 = **C** again."
      }
     ]
    },
@@ -7108,7 +7123,7 @@
        "1, 1, 0"
       ],
       "answer": 0,
-      "why": "A --11/0→ B --11/1→ B --00/0→ C. Z = **0, 1, 0**. (A Mealy output is taken **before** the clock, from the current state.)"
+      "why": "A --11/0→ C --11/1→ C --00/0→ B. Z = **0, 1, 0**. (A Mealy output is taken **before** the clock, from the current state.)"
      }
     ]
    },
@@ -7125,7 +7140,7 @@
        "Q* = X'Q"
       ],
       "answer": 0,
-      "why": "D flip-flop: **Q* = D**. So Q* just takes D's formula: Q* = X + Q."
+      "why": "D flip-flop: **Q∗ = D**. So Q∗ just takes D's formula: Q∗ = X + Q."
      }
     ]
    },
@@ -7136,7 +7151,7 @@
       "t": "quiz",
       "q": "Why is state D still written in this homework's table?",
       "options": [
-       "Because it's one of the 4 Q1Q0 combinations and can appear at power-up",
+       "Because it's one of the 4 Q0Q1 combinations and can appear at power-up",
        "Because an arrow goes into D",
        "Because Z is always 1 in D",
        "It doesn't need to be written"
@@ -7173,7 +7188,7 @@
      },
      {
       "t": "tutor",
-      "md": "Modulo-9 = **9 states**, then it repeats. The easiest way: 0, 1, 2, …, 8, then back to 0."
+      "md": "Modulo-9 = **9 states**, then it repeats. The lecturer's answer: 7, 8, …, 15, then back to 7. 0, 1, …, 8 works too."
      }
     ]
    },
@@ -7243,11 +7258,29 @@
    {
     "title": "Designing modulo-9",
     "kind": "section",
-    "sub": "Four steps, following the teacher's solution.",
+    "sub": "The lecturer's answer first, then another way that is also correct.",
     "blocks": []
    },
    {
-    "title": "The steps",
+    "title": "The lecturer's answer: RCO + preset 7",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "Let the counter run up to **15**. RCO = 1 only at 15, so **LD_L = RCO'** (RCO through **one NOT gate**).\nAt 15 the next clock loads **DCBA = 16 − 9 = 7 = 0111** (A = B = C = 1, D = 0).\n\nThe sequence: **7 → 8 → 9 → 10 → 11 → 12 → 13 → 14 → 15 → 7** = 9 states. ✓\n\n| 74x163 pin | Connected to |\n|---|---|\n| CLK | CLOCK |\n| CLR_L, ENP, ENT | 1 (+5 V through resistor R) |\n| A, B, C | 1 (+5 V through R) |\n| D | 0 (GND) |\n| LD_L | **RCO through a NOT gate** |"
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps8-official.png",
+      "caption": "The lecturer's official answer"
+     },
+     {
+      "t": "tutor",
+      "md": "This is the answer in the lecturer's file. The other way on the next slides is also correct, but if in doubt, write this one."
+     }
+    ]
+   },
+   {
+    "title": "Another way: start at 0 (decode 8)",
     "blocks": [
      {
       "t": "flow",
@@ -7265,7 +7298,7 @@
     ]
    },
    {
-    "title": "The connections",
+    "title": "Connections for the other way",
     "blocks": [
      {
       "t": "md",
@@ -7428,19 +7461,6 @@
     ]
    },
    {
-    "title": "Another way: preset 7 + RCO",
-    "blocks": [
-     {
-      "t": "md",
-      "md": "Count up to 15, then load **16 − 9 = 7 = 0111** (A = B = C = 1, D = 0).\nRCO = 1 only at 15, so **LD_L = RCO'** (one inverter).\n\nThe sequence: **7 → 8 → 9 → 10 → 11 → 12 → 13 → 14 → 15 → 7** = 9 states. ✓"
-     },
-     {
-      "t": "tutor",
-      "md": "Both are accepted. What matters is that you **write the sequence** and **count the states** so the teacher sees you understand."
-     }
-    ]
-   },
-   {
     "title": "Summary",
     "blocks": [
      {
@@ -7455,12 +7475,16 @@
         "text": "load 0000 at state **N−1**"
        },
        {
-        "title": "Modulo-9",
-        "text": "LD_L = **QD'**, A = B = C = D = 0, CLR_L = ENP = ENT = 1"
+        "title": "Modulo-9 (lecturer)",
+        "text": "LD_L = **RCO'**, DCBA = **0111**, CLR_L = ENP = ENT = 1 → 7…15"
+       },
+       {
+        "title": "Modulo-9 (other way)",
+        "text": "LD_L = **QD'**, DCBA = 0000 → 0…8"
        },
        {
         "title": "Check",
-        "text": "write the sequence 0 → … → 8 → 0, count: 9 states"
+        "text": "write the sequence and count: it must be 9 states"
        }
       ]
      }
@@ -7545,7 +7569,7 @@
     "blocks": [
      {
       "t": "quiz",
-      "q": "The modulo-9 counter from this homework, but **ENT** is accidentally tied to 0. What happens?",
+      "q": "The modulo-9 counter done **the other way** (LD_L = QD'), but **ENT** is accidentally tied to 0. What happens?",
       "options": [
        "The counter stays at 0 forever",
        "It's still modulo-9",
