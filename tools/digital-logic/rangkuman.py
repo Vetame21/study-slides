@@ -45,11 +45,17 @@ K3 = [(list("xyz"), {1, 3, 5, 6, 7}, set(), ["z", "xy"]),
 for names, on, dc, want in K3:
     assert any(sorted(s) == sorted(want) for s in minimal_sums(names, on, dc)), (want, minimal_sums(names, on, dc))
 
+CHAINS = [  # every line of the HW2 proofs and the HW5 F3 simplification, as printed on the slides
+    ["BC + D + D'(B' + C')(AD + B)", "BC + D + (B' + C')BD'", "BC + D + BC'D'", "B(C + C'D') + D", "B(C + D') + D", "BC + BD' + D", "BC + B + D", "B + D"],
+    ["AB + A'C + (B' + C')D", "AB + A'C + BC + B'D + CD + C'D", "AB + A'C + BC + B'D + D", "AB + A'C + BC + D", "AB + A'C + D"],
+    ["(A + B + CD)(A' + B + C' + D) + A'B'C'", "AB + AC' + AD + A'B + B + BC' + BD + A'CD + BCD + CD + A'B'C'",
+     "B + AC' + AD + CD + A'B'C'", "B + C'(A + A'B') + AD + CD", "B + AC' + B'C' + AD + CD", "B + C' + D + AD", "B + C' + D"]]
+for chain in CHAINS: assert all(ones(x, V4) == ones(chain[0], V4) for x in chain), chain
 F1 = ones("A'BCD + AC'D' + B'CD", V4)
 assert F1 == {3, 7, 8, 11, 12} and F1 == ones("A'CD + AC'D' + B'CD", V4)
 assert ones("A'B + AB' + C'D + CD'", V4) == set(range(16)) - {0, 3, 12, 15}
 assert ones("(A + B + CD)(A' + B + C' + D) + A'B'C'", V4) == ones("B + C' + D", V4)
-assert ones("C'D' + BC' + ABD'", V4) == {0, 4, 5, 8, 12, 13, 14}
+assert ones("C'D' + BC' + ABD'", V4) == ones("C'D' + BC'D + ABD'", V4) == {0, 4, 5, 8, 12, 13, 14}
 
 HW6 = {0, 4, 5, 8, 12, 13, 14}
 MUX_ABC = ["D'", "0", "1", "0", "D'", "0", "1", "D'"]
@@ -78,10 +84,10 @@ ZOUT = {(q0, q1): [(x & y & q0) | q1 for x, y in COLS] for q0 in (0, 1) for q1 i
 assert all(v == [(0, 1), (0, 1), (1, 0), (0, 0)] for v in NEXT.values())
 assert [ZOUT[k] for k in [(0, 0), (0, 1), (1, 0), (1, 1)]] == [[0, 0, 0, 0], [1, 1, 1, 1], [0, 0, 1, 0], [1, 1, 1, 1]]
 HW7_TRANS = "| Q0Q1 \\ XY | 00 | 01 | 11 | 10 |\n|---|---|---|---|---|\n" + "\n".join(
-    f"| {q0}{q1} | " + " | ".join(f"{a}{b}, {z}" for (a, b), z in zip(NEXT[(q0, q1)], ZOUT[(q0, q1)])) + " |"
+    f"| {q0}{q1} | " + " | ".join(f"{a}{b} {z}" for (a, b), z in zip(NEXT[(q0, q1)], ZOUT[(q0, q1)])) + " |"
     for q0, q1 in [(0, 0), (0, 1), (1, 0), (1, 1)])
-HW7_STATE = "| S \\ XY | 00 | 01 | 11 | 10 |\n|---|---|---|---|---|\n" + "\n".join(
-    f"| {NAME[(q0, q1)]} ({q0}{q1}) | " + " | ".join(f"{NAME[n]}, {z}" for n, z in zip(NEXT[(q0, q1)], ZOUT[(q0, q1)])) + " |"
+HW7_STATE = "| State \\ XY | 00 | 01 | 11 | 10 |\n|---|---|---|---|---|\n" + "\n".join(
+    f"| {NAME[(q0, q1)]} ({q0}{q1}) | " + " | ".join(f"{NAME[n]} {z}" for n, z in zip(NEXT[(q0, q1)], ZOUT[(q0, q1)])) + " |"
     for q0, q1 in [(0, 0), (0, 1), (1, 0), (1, 1)])
 assert all(n != (1, 1) for v in NEXT.values() for n in v)   # D is never entered
 
@@ -542,7 +548,7 @@ def deck(lang):
     S.append(slide("HW5 · " + L("Simplify for a PLD (Oct 23)", "Sederhanakan buat PLD (23 Okt)"),
         q("1. Simplify and implement with a PLD; draw the circuit in compact representation. F1 = A'BCD + AC'D' + B'CD, F2 = A'B + AB' + C'D + CD', F3 = (A + B + CD)(A' + B + C' + D) + A'B'C'"),
         md("""
-        **F1** = (A'B + B')CD + AC'D' = (A' + B')CD + AC'D' → **F1 = A'CD + AC'D' + B'CD** (minterms 3, 7, 8, 11, 12)
+        **F1**: A'BCD = 0111 = 7 · AC'D' = 1B00 → 8, 12 · B'CD = A011 → 3, 11 → K-map: 3, 7 → A'CD · 8, 12 → AC'D' · 3, 11 → B'CD → **F1 = A'CD + AC'D' + B'CD**
         **F2** = **A'B + AB' + C'D + CD'** (already minimal: zeros only at 0, 3, 12, 15)
         **F3** = AB + AC' + AD + A'B + B + BC' + BD + A'CD + BCD + CD + A'B'C'
         = B + AC' + AD + CD + A'B'C'
@@ -580,7 +586,7 @@ def deck(lang):
         | P9 | C' | F3 |
         | P10 | D | F3 |
         """)),
-        figure("homework/img/ps5-pla-official.png", L("compact PLA, official", "PLA compact, resmi"))))
+        figure("img/hw/mine/hw5-simplify.jpg", L("your answer sheet", "kertas jawaban lu"))))
     S.append(slide("HW5 · " + L("Decoder + NAND", "Decoder + NAND"),
         q("2. Implement each function using a 4-to-16 decoder (active-low outputs) and NAND gates. (1) F(A,B,C,D) = Σ(0, 4, 5, 8, 12, 13, 14) (2) F(A,B,C,D) = A'BCD + AC'D' + B'CD"),
         md(L("""
@@ -596,8 +602,8 @@ def deck(lang):
         """)),
         trap(L("A ' means that bit is **0** (D' → D = 0). Number of NAND inputs = number of minterms.",
                "Tanda ' artinya bit itu **0** (D' → D = 0). Jumlah input NAND = jumlah minterm.")),
-        figure("homework/img/ps5-dec1-official.png", L("(1), official", "(1), resmi")),
-        figure("homework/img/ps5-dec2-official.png", L("(2), official", "(2), resmi"))))
+        figure("img/hw/mine/hw5-decoder1.jpg", L("(1), your answer sheet", "(1), kertas jawaban lu")),
+        figure("homework/img/ps5-dec2-official.png", L("(2), official: NAND of Y3, Y7, Y8, Y11, Y12", "(2), resmi: NAND dari Y3, Y7, Y8, Y11, Y12"))))
 
     def mux_table(sel):
         rest = [v for v in V4 if v not in sel][0]
@@ -611,9 +617,9 @@ def deck(lang):
              "**Selects: S2 = A, S1 = B, S0 = C → D variabel data.** Iᵢ nyakup m(2i), m(2i+1).")),
         mux_table("ABC"),
         md("**Connection:** I0 = D', I1 = 0, I2 = 1, I3 = 0, I4 = D', I5 = 0, I6 = 1, I7 = D'"),
-        md(L("Check (optional): F = C'D' + BC' + ABD' → minterms {0, 4, 5, 8, 12, 13, 14} ✓",
-             "Cek (opsional): F = C'D' + BC' + ABD' → minterm {0, 4, 5, 8, 12, 13, 14} ✓")),
-        figure("homework/img/ps6-abc-official.png", L("ABC as select, official", "select ABC, resmi"))))
+        md(L("Check: F = C'D' + BC'D + ABD' → minterms {0, 4, 5, 8, 12, 13, 14} ✓ (BC' instead of BC'D is shorter, same check)",
+             "Check: F = C'D' + BC'D + ABD' → minterm {0, 4, 5, 8, 12, 13, 14} ✓ (BC' ganti BC'D lebih pendek, cek-nya sama)")),
+        figure("img/hw/mine/hw6-mux.jpg", L("your answer sheet", "kertas jawaban lu"))))
     S.append(slide("HW6 · " + L("Same function, selects BCD (the lecturer's main answer)", "Fungsi sama, select BCD (jawaban utama dosen)"),
         md(L("**Selects: S2 = B, S1 = C, S0 = D → A is the data variable.** Iᵢ covers m(i), m(i+8).",
              "**Selects: S2 = B, S1 = C, S0 = D → A variabel data.** Iᵢ nyakup m(i), m(i+8).")),
@@ -631,7 +637,8 @@ def deck(lang):
         Q0∗ = XY  Q1∗ = X'
         Z = XY·Q0 + Q1  → **Mealy** (Z uses the inputs)
         """),
-        md(HW7_TRANS + "\n\n" + L("Cells: Q0∗Q1∗, Z", "Isi sel: Q0∗Q1∗, Z"))))
+        md(HW7_TRANS + "\n\n" + L("Cells: Q0∗Q1∗ Z", "Isi sel: Q0∗Q1∗ Z")),
+        figure("img/hw/mine/hw7-tables.jpg", L("your answer sheet", "kertas jawaban lu"))))
     S.append(slide("HW7 · " + L("State table and diagram", "State table dan diagram"),
         md(L("A = 00, B = 01, C = 10, D = 11 (bits Q0Q1, like the lecturer)", "A = 00, B = 01, C = 10, D = 11 (bit Q0Q1, kayak dosen)")),
         md(HW7_STATE),
@@ -644,7 +651,7 @@ def deck(lang):
         """)),
         trap(L("C's self-loop is **11/1** (row C, column 11 = C,1). Check each state has arrows for 00, 01, 11 and 10.",
                "Self-loop C itu **11/1** (baris C, kolom 11 = C,1). Cek tiap state punya panah buat 00, 01, 11, dan 10.")),
-        figure("homework/img/ps7-diagram-official.png", L("state diagram, official (arc = XY over Z)", "diagram state, resmi (panah = XY di atas Z)"))))
+        figure("homework/img/ps7-diagram-official.png", L("state diagram, official (arc = XY over Z); on your sheet C's self-loop said 10/1, it is 11/1", "diagram state, resmi (panah = XY di atas Z); di kertas lu self-loop C ditulis 10/1, yang bener 11/1"))))
 
     S.append(slide("HW8 · " + L("Mod-9 counter with the 74x163 (Nov 20)", "Counter mod-9 pakai 74x163 (20 Nov)"),
         q("Please make a modulo-9 counter using 74x163 with LD_L input, draw the connection line and appropriate gate on the following diagram."),
@@ -654,22 +661,22 @@ def deck(lang):
         | Pin | Connect to |
         |---|---|
         | CLK | clock |
-        | CLR_L, ENP, ENT | +5V (1), through R |
+        | CLR_L, ENP, ENT | +5V (1) |
         | A, B, C | +5V (1) |
         | D | GND (0) |
         | LD_L | **RCO → NOT (74x04) → LD_L** |
-        | QA … QD | outputs, QA = LSB, QD = MSB |
+        | QA, QB, QC, QD | Q0 (LSB), Q1, Q2, Q3 (MSB) |
         """, """
         Berhenti di 15, 9 state → mulai dari 15 − 9 + 1 = **7 = 0111**.
 
         | Pin | Dicolok ke |
         |---|---|
         | CLK | clock |
-        | CLR_L, ENP, ENT | +5V (1), lewat R |
+        | CLR_L, ENP, ENT | +5V (1) |
         | A, B, C | +5V (1) |
         | D | GND (0) |
         | LD_L | **RCO → NOT (74x04) → LD_L** |
-        | QA … QD | output, QA = LSB, QD = MSB |
+        | QA, QB, QC, QD | Q0 (LSB), Q1, Q2, Q3 (MSB) |
         """)),
         md(L("""
         | Count | RCO | LD_L | Next clock |
@@ -684,7 +691,7 @@ def deck(lang):
         """)),
         md(L("Also correct (not the official answer): count 0 … 8 with preset 0000 and LD_L = QD'.",
              "Juga bener (bukan jawaban dosen): hitung 0 … 8 pakai preset 0000 dan LD_L = QD'.")),
-        figure("homework/img/ps8-official.png", L("official", "resmi"))))
+        figure("img/hw/mine/hw8-74x163.jpg", L("your answer sheet", "kertas jawaban lu"))))
 
     S.append(slide(L("Last check before the exam", "Cek terakhir sebelum ujian"),
         md(L("""

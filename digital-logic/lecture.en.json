@@ -592,7 +592,7 @@
      },
      {
       "t": "md",
-      "md": "**F1** = (A'B + B')CD + AC'D' = (A' + B')CD + AC'D' → **F1 = A'CD + AC'D' + B'CD** (minterms 3, 7, 8, 11, 12)\n**F2** = **A'B + AB' + C'D + CD'** (already minimal: zeros only at 0, 3, 12, 15)\n**F3** = AB + AC' + AD + A'B + B + BC' + BD + A'CD + BCD + CD + A'B'C'\n= B + AC' + AD + CD + A'B'C'\n= B + C'(A + A'B') + AD + CD = B + AC' + B'C' + AD + CD\n= B + C' + D + AD → **F3 = B + C' + D**"
+      "md": "**F1**: A'BCD = 0111 = 7 · AC'D' = 1B00 → 8, 12 · B'CD = A011 → 3, 11 → K-map: 3, 7 → A'CD · 8, 12 → AC'D' · 3, 11 → B'CD → **F1 = A'CD + AC'D' + B'CD**\n**F2** = **A'B + AB' + C'D + CD'** (already minimal: zeros only at 0, 3, 12, 15)\n**F3** = AB + AC' + AD + A'B + B + BC' + BD + A'CD + BCD + CD + A'B'C'\n= B + AC' + AD + CD + A'B'C'\n= B + C'(A + A'B') + AD + CD = B + AC' + B'C' + AD + CD\n= B + C' + D + AD → **F3 = B + C' + D**"
      },
      {
       "t": "md",
@@ -600,8 +600,8 @@
      },
      {
       "t": "figure",
-      "src": "homework/img/ps5-pla-official.png",
-      "caption": "compact PLA, official"
+      "src": "img/hw/mine/hw5-simplify.jpg",
+      "caption": "your answer sheet"
      }
     ]
    },
@@ -622,13 +622,13 @@
      },
      {
       "t": "figure",
-      "src": "homework/img/ps5-dec1-official.png",
-      "caption": "(1), official"
+      "src": "img/hw/mine/hw5-decoder1.jpg",
+      "caption": "(1), your answer sheet"
      },
      {
       "t": "figure",
       "src": "homework/img/ps5-dec2-official.png",
-      "caption": "(2), official"
+      "caption": "(2), official: NAND of Y3, Y7, Y8, Y11, Y12"
      }
     ]
    },
@@ -653,12 +653,12 @@
      },
      {
       "t": "md",
-      "md": "Check (optional): F = C'D' + BC' + ABD' → minterms {0, 4, 5, 8, 12, 13, 14} ✓"
+      "md": "Check: F = C'D' + BC'D + ABD' → minterms {0, 4, 5, 8, 12, 13, 14} ✓ (BC' instead of BC'D is shorter, same check)"
      },
      {
       "t": "figure",
-      "src": "homework/img/ps6-abc-official.png",
-      "caption": "ABC as select, official"
+      "src": "img/hw/mine/hw6-mux.jpg",
+      "caption": "your answer sheet"
      }
     ]
    },
@@ -705,7 +705,12 @@
      },
      {
       "t": "md",
-      "md": "| Q0Q1 \\ XY | 00 | 01 | 11 | 10 |\n|---|---|---|---|---|\n| 00 | 01, 0 | 01, 0 | 10, 0 | 00, 0 |\n| 01 | 01, 1 | 01, 1 | 10, 1 | 00, 1 |\n| 10 | 01, 0 | 01, 0 | 10, 1 | 00, 0 |\n| 11 | 01, 1 | 01, 1 | 10, 1 | 00, 1 |\n\nCells: Q0∗Q1∗, Z"
+      "md": "| Q0Q1 \\ XY | 00 | 01 | 11 | 10 |\n|---|---|---|---|---|\n| 00 | 01 0 | 01 0 | 10 0 | 00 0 |\n| 01 | 01 1 | 01 1 | 10 1 | 00 1 |\n| 10 | 01 0 | 01 0 | 10 1 | 00 0 |\n| 11 | 01 1 | 01 1 | 10 1 | 00 1 |\n\nCells: Q0∗Q1∗ Z"
+     },
+     {
+      "t": "figure",
+      "src": "img/hw/mine/hw7-tables.jpg",
+      "caption": "your answer sheet"
      }
     ]
    },
@@ -718,7 +723,7 @@
      },
      {
       "t": "md",
-      "md": "| S \\ XY | 00 | 01 | 11 | 10 |\n|---|---|---|---|---|\n| A (00) | B, 0 | B, 0 | C, 0 | A, 0 |\n| B (01) | B, 1 | B, 1 | C, 1 | A, 1 |\n| C (10) | B, 0 | B, 0 | C, 1 | A, 0 |\n| D (11) | B, 1 | B, 1 | C, 1 | A, 1 |"
+      "md": "| State \\ XY | 00 | 01 | 11 | 10 |\n|---|---|---|---|---|\n| A (00) | B 0 | B 0 | C 0 | A 0 |\n| B (01) | B 1 | B 1 | C 1 | A 1 |\n| C (10) | B 0 | B 0 | C 1 | A 0 |\n| D (11) | B 1 | B 1 | C 1 | A 1 |"
      },
      {
       "t": "md",
@@ -731,7 +736,7 @@
      {
       "t": "figure",
       "src": "homework/img/ps7-diagram-official.png",
-      "caption": "state diagram, official (arc = XY over Z)"
+      "caption": "state diagram, official (arc = XY over Z); on your sheet C's self-loop said 10/1, it is 11/1"
      }
     ]
    },
@@ -744,7 +749,7 @@
      },
      {
       "t": "md",
-      "md": "End at 15, 9 states → start at 15 − 9 + 1 = **7 = 0111**.\n\n| Pin | Connect to |\n|---|---|\n| CLK | clock |\n| CLR_L, ENP, ENT | +5V (1), through R |\n| A, B, C | +5V (1) |\n| D | GND (0) |\n| LD_L | **RCO → NOT (74x04) → LD_L** |\n| QA … QD | outputs, QA = LSB, QD = MSB |"
+      "md": "End at 15, 9 states → start at 15 − 9 + 1 = **7 = 0111**.\n\n| Pin | Connect to |\n|---|---|\n| CLK | clock |\n| CLR_L, ENP, ENT | +5V (1) |\n| A, B, C | +5V (1) |\n| D | GND (0) |\n| LD_L | **RCO → NOT (74x04) → LD_L** |\n| QA, QB, QC, QD | Q0 (LSB), Q1, Q2, Q3 (MSB) |"
      },
      {
       "t": "md",
@@ -756,8 +761,8 @@
      },
      {
       "t": "figure",
-      "src": "homework/img/ps8-official.png",
-      "caption": "official"
+      "src": "img/hw/mine/hw8-74x163.jpg",
+      "caption": "your answer sheet"
      }
     ]
    },
