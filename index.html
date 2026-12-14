@@ -629,7 +629,7 @@ const SUBJECTS = [
     book: "Data Structures and Algorithm Analysis in C++, Third Edition, Clifford A. Shaffer" },
   { id: "statistics-probability", name: "Statistics and Probability", icon: ICON_BELL, color: "#2dd4bf",
     book: "Probability and Statistics for Engineering and the Sciences, International 9th ed. (2017), Jay L. Devore" },
-  { id: "digital-logic",          name: "Digital Logic",             icon: ICON_GATE, color: "#a78bfa", learn: true, drill: true, lecture: true,
+  { id: "digital-logic",          name: "Digital Logic",             icon: ICON_GATE, color: "#a78bfa", learn: true, drill: true, lecture: true, cram: "homework/rangkuman-kilat.pdf",
     book: "Digital Design: Principles and Practices, 4th ed., John F. Wakerly · lecture slides © Dr. HeWei Yu (hwyu@scut.edu.cn)" },
   { id: "college-physics-2",      name: "College Physics 2",         icon: ICON_ATOM, color: "#fb923c",
     book: "Fundamentals of Physics (Halliday, Resnick & Walker) · lecture slides © mxhuang@scut.edu.cn" },
@@ -641,6 +641,7 @@ const SUBJECTS = [
   // `learn: true` that it has learn.json (the tutor-style lecture decks, see learn.js)
   // `drill: true` that it has drill.json (homework questions answered by typing, see drill.js)
   // and `lecture: true` that its Lectures open lecture.json in the tutor-deck viewer instead of the slide viewer
+  // `cram` is a printable cram-sheet PDF in the subject folder, listed first under Homework solutions
   { id: "java-programming",       name: "Java Programming",          icon: ICON_CUP, color: "#fbbf24", defaultLang: "id", app: "java/", code: true, projects: true, learn: true,
     book: "Introduction to Java Programming, Y. Daniel Liang" },
 ];
@@ -1491,12 +1492,15 @@ async function renderHomeworkList(subject, pdfs) {
   const hw = await load(subject.id, "homework");
   if (!hw) return renderSubject(subject);
   app.replaceChildren(topbar("#/" + subject.id, "← " + subject.name), el("h1", {}, pdfs ? ui().hwSolutions : ui().hwPractice),
-    el("div", { class: "rows" }, ...hw.map((s, i) => {
+    el("div", { class: "rows" }, ...(pdfs && subject.cram ? [pdfRow(subject.id + "/" + subject.cram, "⚡ Rangkuman kilat / Exam cram sheet")] : []), ...hw.map((s, i) => {
       if (!pdfs) return row("#/" + subject.id + "/homework/" + (i + 1), ICON_HW, s.title, ui().questions(s.items.length));
-      const r = row(subject.id + "/" + s.pdf, ICON_PDF, s.title, "PDF");
-      r.setAttribute("target", "_blank"); r.setAttribute("rel", "noopener");
-      return r;
+      return pdfRow(subject.id + "/" + s.pdf, s.title);
     })));
+}
+function pdfRow(href, title) {   // opens the PDF in a new tab
+  const r = row(href, ICON_PDF, title, "PDF");
+  r.setAttribute("target", "_blank"); r.setAttribute("rel", "noopener");
+  return r;
 }
 
 // One homework set: multiple-choice items are graded like a quiz; problems reveal their answers.

@@ -1,5 +1,782 @@
 [
  {
+  "chapter": 0,
+  "unit": "Ch",
+  "title": "⚡ Exam cram sheet",
+  "sub": "Every exam topic on one screen + the 8 homeworks, exact questions, answers step by step",
+  "slides": [
+   {
+    "title": "⚡ Exam cram sheet",
+    "kind": "section",
+    "sub": "Part 1: every exam topic on one screen each (rule, example, trap). Part 2: the 8 homeworks, exact questions, answers step by step.",
+    "blocks": []
+   },
+   {
+    "title": "How to use this",
+    "blocks": [
+     {
+      "t": "goals",
+      "items": [
+       "Night before: read Part 1 once, do every quick check without looking",
+       "Then cover the answers in Part 2 and redo one part of each homework",
+       "Morning of the exam: only the ⚠️ traps, nothing new"
+      ]
+     },
+     {
+      "t": "md",
+      "md": "PDF version (English, printable): **digital-logic/homework/rangkuman-kilat.pdf** (Homework solutions on the site)."
+     },
+     {
+      "t": "tutor",
+      "md": "The lecturer: knowing all the homework is enough to pass, not for 100. The extra points are class theory, which is what Part 1 covers."
+     }
+    ]
+   },
+   {
+    "title": "Part 1 · Theory",
+    "kind": "section",
+    "sub": "Ch 1, 2, 4, 5, 6, 7, 8 in exam order",
+    "blocks": []
+   },
+   {
+    "title": "Gates (Ch 1)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| A | B | AND | OR | NAND | NOR | XOR | XNOR |\n|---|---|---|---|---|---|---|---|\n| 0 | 0 | 0 | 0 | 1 | 1 | 0 | 1 |\n| 0 | 1 | 0 | 1 | 1 | 0 | 1 | 0 |\n| 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 |\n| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |"
+     },
+     {
+      "t": "md",
+      "md": "Remember only 4: **AND** has one 1 (at 11), **OR** has one 0 (at 00), **XOR** = 1 when inputs **differ**. An **N** in front = **flip the whole column**."
+     },
+     {
+      "t": "trap",
+      "md": "**NOR** is 1 only at 00; **XNOR** is 1 at 00 **and** 11 (inputs equal)."
+     },
+     {
+      "t": "quiz",
+      "q": "Which gate outputs 0 **only** when A = B = 1?",
+      "options": [
+       "XOR",
+       "NAND",
+       "NOR",
+       "XNOR"
+      ],
+      "answer": 1,
+      "why": "AND is 1 only at 11; flipped → 0 only at 11 = **NAND**."
+     }
+    ]
+   },
+   {
+    "title": "Circuit types and notation (Ch 1)",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Combinational",
+        "text": "Same input → **same output**, always. No memory."
+       },
+       {
+        "title": "Sequential",
+        "text": "Output also depends on **previous inputs (state)**. Has memory: flip-flops."
+       }
+      ]
+     },
+     {
+      "t": "md",
+      "md": "| Notation | Meaning |\n|---|---|\n| A' | NOT A |\n| A + B | A OR B (so **1 + 1 = 1**) |\n| name**_L** | **active-low**: does its job when it is **0** |\n| bubble ○ on a pin | inverted / active-low |"
+     },
+     {
+      "t": "trap",
+      "md": "CLR_L = **0** clears; CLR_L = 1 does nothing. LD_L = **1** means **no load**, the counter just counts up."
+     },
+     {
+      "t": "quiz",
+      "q": "On a 74x163, LD_L = 1 and CLR_L = 1. What happens at the clock edge?",
+      "options": [
+       "loads DCBA",
+       "counts up by 1",
+       "clears to 0000"
+      ],
+      "answer": 1,
+      "why": "Both _L pins are 1 = inactive, so it just counts (ENP = ENT = 1)."
+     }
+    ]
+   },
+   {
+    "title": "Number conversions (Ch 2)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| From → to | Method |\n|---|---|\n| any base → decimal | digit × weight, add (weights rⁱ; after the point r⁻¹, r⁻² …) |\n| decimal → base r (whole) | divide by r again and again, read remainders **bottom → top** |\n| decimal → base r (fraction) | multiply by r, the whole part is the next digit, read **top → bottom** |\n| binary → octal / hex | groups of **3 / 4** bits **starting at the point** |\n| octal / hex → binary | each digit → exactly 3 / 4 bits |"
+     },
+     {
+      "t": "md",
+      "md": "Weights to know: 2: 1 2 4 8 16 32 64 128 256 · 8: 1 8 64 512 4096 · 16: 1 16 256 4096. Hex A–F = 10–15."
+     },
+     {
+      "t": "trap",
+      "md": "After the point, pad zeros on the **right**: .1₂ → .100 → 4₈ (not 1)."
+     },
+     {
+      "t": "quiz",
+      "q": "1011.1₂ = ?₈",
+      "options": [
+       "13.1",
+       "13.4",
+       "B.8",
+       "51.4"
+      ],
+      "answer": 1,
+      "why": "001 011 . 100 → **13.4₈**."
+     }
+    ]
+   },
+   {
+    "title": "Decimal codes: BCD, excess-3, 2421 (Ch 2)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Code | Rule | Example |\n|---|---|---|\n| **BCD (8421)** | each decimal digit → 4 bits | 93 → 1001 0011 |\n| **Excess-3** | digit **+ 3**, then 4 bits | 6 → 9 → 1001 |\n| **2421** | weights 2 4 2 1; digits 5–9 start with 1 | 8 → 1110 (2+4+2) |"
+     },
+     {
+      "t": "md",
+      "md": "Excess-3 and 2421 are **self-complementing**: flip all bits of d → code of 9 − d."
+     },
+     {
+      "t": "trap",
+      "md": "BCD ≠ binary: 47 in BCD = 0100 0111, in binary = 101111. A BCD group 1010–1111 is **invalid**."
+     },
+     {
+      "t": "quiz",
+      "q": "Is 0110 1100 valid BCD?",
+      "options": [
+       "yes, it is 6C",
+       "no, 1100 = 12 > 9",
+       "yes, it is 108"
+      ],
+      "answer": 1,
+      "why": "Each 4-bit group must be 0–9."
+     }
+    ]
+   },
+   {
+    "title": "Switching algebra (Ch 4)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Theorem | Rule |\n|---|---|\n| Covering | X + XY = X |\n| Combining | XY + XY' = X |\n| Simplification | X + X'Y = X + Y |\n| Consensus | XY + X'Z + **YZ** = XY + X'Z |\n| DeMorgan | (X + Y)' = X'·Y' and (XY)' = X' + Y' |\n| Duality | swap + ↔ · and 0 ↔ 1: a true theorem stays true |"
+     },
+     {
+      "t": "trap",
+      "md": "DeMorgan: **break the bar, change the sign**. (A + B)' = A'**·**B', not A' + B'."
+     },
+     {
+      "t": "quiz",
+      "q": "(A·B·C)' = ?",
+      "options": [
+       "A'B'C'",
+       "A' + B' + C'",
+       "A + B + C"
+      ],
+      "answer": 1,
+      "why": "Each variable gets a ', and every · becomes +."
+     }
+    ]
+   },
+   {
+    "title": "Minterms, maxterms, Σ and Π (Ch 4)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "- **Minterm** = a row where F = **1**, written as a product with every variable: 6 = 110 → ABC'\n- **Maxterm** = a row where F = **0**, written as a sum: 1 = 001 → (A + B + C')\n- Σm lists the 1-rows, ΠM lists **the other rows**. Together they cover all 2ⁿ rows once."
+     },
+     {
+      "t": "md",
+      "md": "F(A,B,C) = Σm(0, 2, 5, 7) = **ΠM(1, 3, 4, 6)**"
+     },
+     {
+      "t": "trap",
+      "md": "Count the rows: 3 variables = 0…7. Take exactly the **missing** numbers."
+     },
+     {
+      "t": "quiz",
+      "q": "F(A,B,C) = Σm(1, 2, 3) = ΠM(?)",
+      "options": [
+       "(1, 3, 4, 6)",
+       "(0, 4, 5, 6, 7)",
+       "(4, 5, 6)"
+      ],
+      "answer": 1,
+      "why": "0…7 without 1, 2, 3."
+     }
+    ]
+   },
+   {
+    "title": "K-maps (Ch 4)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "1. Put the 1s (and d's) in the map; columns/rows in Gray order 00, 01, 11, 10\n2. Groups: rectangles of 1, 2, 4, 8 cells; edges **wrap around** (top ↔ bottom, left ↔ right, 4 corners)\n3. Each group as **big** as possible, as **few** groups as possible\n4. Read a group: keep only the variables that **don't change** inside it"
+     },
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Prime implicant",
+        "text": "A group that can't get any bigger."
+       },
+       {
+        "title": "Essential prime implicant",
+        "text": "The **only** group covering some 1: it must be in the answer."
+       },
+       {
+        "title": "Don't care (d)",
+        "text": "Use it only if it makes a group bigger; never required."
+       }
+      ]
+     },
+     {
+      "t": "trap",
+      "md": "A group of 4 in a 4-variable map has **2** letters, a group of 2 has **3**. Count before you write."
+     }
+    ]
+   },
+   {
+    "title": "VHDL (Ch 5)",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "entity",
+        "text": "The **outside**: name and **ports** (in / out), like the chip's pins."
+       },
+       {
+        "title": "architecture",
+        "text": "The **inside**: how the outputs are made. One entity can have several."
+       }
+      ]
+     },
+     {
+      "t": "code",
+      "code": "library IEEE; use IEEE.std_logic_1164.all;\nentity myand is\n  port (A, B : in STD_LOGIC; F : out STD_LOGIC);\nend myand;\narchitecture rtl of myand is\nbegin\n  F <= A and B;        -- <= : signal assignment\nend rtl;"
+     },
+     {
+      "t": "md",
+      "md": "**Structural** = components + `port map` (HW4). **Dataflow** = `<=` with expressions. **Behavioral** = `process` with `if`/`case`."
+     },
+     {
+      "t": "trap",
+      "md": "`<=` assigns a signal; inside an `if` condition the same symbol means less-or-equal."
+     }
+    ]
+   },
+   {
+    "title": "PLD and decoders (Ch 6)",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "PLA",
+        "text": "AND array **and** OR array programmable → product terms can be **shared** by outputs."
+       },
+       {
+        "title": "PAL",
+        "text": "Only the **AND** array programmable, OR fixed → no sharing."
+       }
+      ]
+     },
+     {
+      "t": "md",
+      "md": "**n-to-2ⁿ decoder**: reads the input as a number and activates **exactly one** output.\n- Active-low outputs (74x138, 74x154): the chosen output = **0**, all others = 1\n- Disabled (74x138 needs G1 = 1, G2A_L = 0, G2B_L = 0): **all outputs 1**\n- Any function: F = OR of its minterm outputs = **NAND of the active-low outputs** (HW5)"
+     },
+     {
+      "t": "quiz",
+      "q": "74x138, CBA = 101, enabled. Which output is 0?",
+      "options": [
+       "all of them",
+       "Y5_L",
+       "Y2_L"
+      ],
+      "answer": 1,
+      "why": "101 = 5 → only Y5_L = 0."
+     }
+    ]
+   },
+   {
+    "title": "Multiplexers (Ch 6)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**8-to-1 mux**: Y = the data input whose number is on the select lines S2 S1 S0. Y = Σ mᵢ·Dᵢ.\n- **3-variable F**: variables on the selects, Dᵢ = F at row i (0 or 1)\n- **4-variable F**: 3 variables on the selects, the **leftover** one goes into the data inputs"
+     },
+     {
+      "t": "md",
+      "md": "| F with leftover = 0 | F with leftover = 1 | wire |\n|---|---|---|\n| 0 | 0 | 0 |\n| 1 | 1 | 1 |\n| 0 | 1 | leftover |\n| 1 | 0 | leftover' |"
+     },
+     {
+      "t": "md",
+      "md": "Selects ABC → Dᵢ covers minterms **2i, 2i+1**. Selects BCD → Dᵢ covers **i, i+8**. Any other choice: write the bits, put the leftover in its place, fill 0 then 1."
+     },
+     {
+      "t": "trap",
+      "md": "Always write the select line first: **S2 = A, S1 = B, S0 = C → D is the data variable**. Read pairs in the order (leftover = 0, leftover = 1)."
+     }
+    ]
+   },
+   {
+    "title": "Latches and flip-flops (Ch 7)",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Latch",
+        "text": "**Level**-sensitive: while C = 1, Q **follows** D (open door)."
+       },
+       {
+        "title": "Flip-flop",
+        "text": "**Edge**-triggered: Q changes **only at the rising edge** (camera snap)."
+       }
+      ]
+     },
+     {
+      "t": "md",
+      "md": "| Type | Next state | Note |\n|---|---|---|\n| D | Q∗ = D | |\n| T | Q∗ = T ⊕ Q | T = 1 toggles |\n| JK | Q∗ = JQ' + K'Q | 00 hold, 01 reset, 10 set, **11 toggle** |\n| SR latch | S sets, R resets | **S = R = 1 not allowed** |"
+     },
+     {
+      "t": "quiz",
+      "q": "C stays at 1 while D goes 0 → 1 → 0. What does Q do?",
+      "options": [
+       "latch: follows D · flip-flop: holds",
+       "latch: holds · flip-flop: follows D",
+       "both hold"
+      ],
+      "answer": 0,
+      "why": "No edge happened, so the flip-flop never snaps."
+     }
+    ]
+   },
+   {
+    "title": "State-machine analysis (Ch 7)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "1. **Excitation equations**: read what drives each flip-flop input (D0 = …, D1 = …)\n2. **Transition equations**: D flip-flop → Q∗ = D\n3. **Transition/output table**: rows = current state, columns = inputs (Gray order), cell = Q∗, output\n4. **State table**: name the states (A = 00, B = 01, …) and replace the codes\n5. **State diagram**: one circle per state, one arrow per cell, label input/output"
+     },
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Moore",
+        "text": "Output depends on the **state only** → written inside the circle."
+       },
+       {
+        "title": "Mealy",
+        "text": "Output depends on **state + input** → written on the arrow (XY/Z)."
+       }
+      ]
+     },
+     {
+      "t": "trap",
+      "md": "Read the row of the state you are **in now**; the cell tells you where you go. Each state needs an arrow for **every** input combination."
+     }
+    ]
+   },
+   {
+    "title": "Counters: the 74x163 (Ch 8)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Pin | Job |\n|---|---|\n| CLR_L | 0 → clear to 0000 at the next clock (**synchronous**) |\n| LD_L | 0 → load D C B A at the next clock (synchronous) |\n| ENP, ENT | both 1 → count |\n| RCO | 1 when the count is **15** (and ENT = 1) |\n| QD QC QB QA | the count, QA = LSB |"
+     },
+     {
+      "t": "md",
+      "md": "**Mod-N, two ways:**\n- **CLR_L**: count 0 … N−1, decode the **last** number **N − 1** (mod-6 → decode 5)\n- **LD_L = RCO'**: count (16 − N) … 15, preset D C B A = **16 − N** (mod-9 → preset 7 = 0111, HW8)"
+     },
+     {
+      "t": "trap",
+      "md": "74x163 clear is **synchronous** (waits for the clock) → decode N − 1. The 74x161 clear is **asynchronous** (instant) → it would decode N."
+     },
+     {
+      "t": "quiz",
+      "q": "74x163 with CLR_L, mod-10. Which number do you decode?",
+      "options": [
+       "10",
+       "9",
+       "0"
+      ],
+      "answer": 1,
+      "why": "Count 0…9; the last one, 9 = 1001."
+     }
+    ]
+   },
+   {
+    "title": "Shift registers (Ch 8)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Shift right, one clock**: the serial input enters on the **left**, every bit moves one place right, the rightmost bit **drops out**. The register keeps its size.\n\n| Before | Serial in | After |\n|---|---|---|\n| 1011 | 0 | 0101 |\n| 0101 | 1 | 1010 |\n| 0011 | 1 | 1001 |"
+     },
+     {
+      "t": "trap",
+      "md": "Cross out the last bit **first**, then put the new bit in front. 4 bits in, 4 bits out."
+     },
+     {
+      "t": "quiz",
+      "q": "Shift right 1100 once with serial input 1.",
+      "options": [
+       "11100",
+       "1110",
+       "0110"
+      ],
+      "answer": 1,
+      "why": "Drop the last 0 → 110, add 1 in front → **1110**."
+     }
+    ]
+   },
+   {
+    "title": "Part 2 · The 8 homeworks",
+    "kind": "section",
+    "sub": "The lecturer's exact questions, then the answer step by step. Cover the answer and try first.",
+    "blocks": []
+   },
+   {
+    "title": "HW1 · Number conversions (Sep 4)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Question:** 1. Perform the following number system conversions. (a) 1101011₂ = ?₁₆ (b) 174003₈ = ?₂ (c) 10100.1101₂ = ?₁₆ (d) F3A5₁₆ = ?₂ (e) 101111.0111₂ = ?₈ (f) 15C.38₁₆ = ?₂"
+     },
+     {
+      "t": "md",
+      "md": "| | Work | Answer |\n|---|---|---|\n| (a) | 0110 1011 | **6B₁₆** |\n| (b) | 001 111 100 000 000 011 | **1111100000000011₂** |\n| (c) | 0001 0100 . 1101 | **14.D₁₆** |\n| (d) | 1111 0011 1010 0101 | **1111001110100101₂** |\n| (e) | 101 111 . 011 100 | **57.34₈** |\n| (f) | 0001 0101 1100 . 0011 1000 | **101011100.00111₂** |"
+     }
+    ]
+   },
+   {
+    "title": "HW1 · Convert to decimal",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Question:** 2. Convert the following numbers into decimal. (a) 1101011₂ (b) 174003₈ (c) 10100.1101₂ (d) F3A5₁₆ (e) 12010₃ (f) 15C.38₁₆"
+     },
+     {
+      "t": "md",
+      "md": "| | Work | Answer |\n|---|---|---|\n| (a) | 64 + 32 + 8 + 2 + 1 | **107** |\n| (b) | 1·8⁵ + 7·8⁴ + 4·8³ + 3 = 32768 + 28672 + 2048 + 3 | **63491** |\n| (c) | 16 + 4 + 0.5 + 0.25 + 0.0625 | **20.8125** |\n| (d) | 15·4096 + 3·256 + 10·16 + 5 | **62373** |\n| (e) | 1·81 + 2·27 + 0·9 + 1·3 + 0 | **138** |\n| (f) | 256 + 5·16 + 12 + 3/16 + 8/256 | **348.21875** |"
+     },
+     {
+      "t": "tutor",
+      "md": "Calculator allowed: use it to check (b), (d), (f), but write the weights so the steps get points."
+     }
+    ]
+   },
+   {
+    "title": "HW2 · Proofs (Sep 11)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Question:** 1. Prove the following equations using switching algebra. (a) BC + D + D'(B' + C')(AD + B) = B + D (b) AB + A'C + (B' + C')D = AB + A'C + D"
+     },
+     {
+      "t": "md",
+      "md": "**(a)** D'(AD + B) = AD'D + BD' = BD'\n→ BC + D + (B' + C')BD' = BC + D + BC'D'\n= B(C + C'D') + D = B(C + D') + D\n= BC + BD' + D = BC + B + D = **B + D** ∎\n\n**(b)** (B' + C')D = B'D + C'D; add the consensus terms BC (of AB, A'C) and CD (of BC, C'D)\n= AB + A'C + BC + B'D + CD + C'D\n= AB + A'C + BC + B'D + D   (CD + C'D = D)\n= AB + A'C + BC + D   (D covers B'D)\n= **AB + A'C + D** ∎   (BC is the consensus of AB, A'C)"
+     },
+     {
+      "t": "trap",
+      "md": "Write the theorem name on each line (covering, consensus, X + X'Y = X + Y): proofs are graded per step."
+     }
+    ]
+   },
+   {
+    "title": "HW2 · Simplify and canonical sums",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Question:** 2. Use switching-algebra theorems to simplify each function. (a) F = A + ABC + AB'C' + CB + C'B' (b) F = (AB + A'B' + A'B + AB')'"
+     },
+     {
+      "t": "md",
+      "md": "**(a)** A + ABC + AB'C' = A (covering) → **F = A + BC + B'C'**\n**(b)** AB + AB' = A, A'B + A'B' = A' → A + A' = 1 → **F = 1' = 0**"
+     },
+     {
+      "t": "md",
+      "md": "**Question:** 3. Write the canonical sum. (1) F = Σ_X,Y(1, 2) (2) F = Σ_A,B,C(1, 2, 4, 6)"
+     },
+     {
+      "t": "md",
+      "md": "**(1)** 01 → X'Y, 10 → XY' → **F = X'Y + XY'**\n**(2)** 001 → A'B'C, 010 → A'BC', 100 → AB'C', 110 → ABC' → **F = A'B'C + A'BC' + AB'C' + ABC'**"
+     },
+     {
+      "t": "trap",
+      "md": "Canonical = every variable in every term. A 0 bit gets a ' ."
+     }
+    ]
+   },
+   {
+    "title": "HW3 · K-maps (Sep 18)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Question:** 1. Use Karnaugh maps to find a minimal sum of products. (a) F = Σ_x,y,z(1, 3, 5, 6, 7) (b) F = Σ_w,x,y,z(1, 4, 5, 6, 7, 9, 14, 15)"
+     },
+     {
+      "t": "md",
+      "md": "**(a)** 1, 3, 5, 7 (z = 1) → **z** · 6, 7 → **xy** → **F = z + xy**\n**(b)** 4, 5, 6, 7 → **w'x** · 6, 7, 14, 15 → **xy** · 1, 9 → **x'y'z** → **F = w'x + xy + x'y'z**"
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps3-1a-official.png",
+      "caption": "(a), official"
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps3-1b-official.png",
+      "caption": "(b), official"
+     }
+    ]
+   },
+   {
+    "title": "HW3 · K-maps with don't-cares",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Question:** 2. Use Karnaugh maps to find a minimal sum of products; d(…) are don't-cares. (a) F = Σ_w,x,y,z(0, 1, 2, 8, 11) + d(3, 9, 15) (b) F = Σ_A,B,C,D(1, 5, 12, 13, 14, 15) + d(7, 9)"
+     },
+     {
+      "t": "md",
+      "md": "**(a)** 0, 1, 8, 9d → **x'y'** · 0, 1, 2, 3d → **w'x'** · 1, 3d, 9d, 11 → **x'z** → **F = x'y' + w'x' + x'z**\n**(b)** 12, 13, 14, 15 → **AB** · 1, 5, 9d, 13 → **C'D** → **F = AB + C'D**"
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps3-2a-official.png",
+      "caption": "(a), official"
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps3-2b-official.png",
+      "caption": "(b), official"
+     }
+    ]
+   },
+   {
+    "title": "HW4 · Structural VHDL (Oct 9)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Question:** 1. Write a structural VHDL program (entity and architecture) for the full-adder circuit in the figure."
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps4-p1.png"
+     },
+     {
+      "t": "code",
+      "code": "library IEEE;\nuse IEEE.std_logic_1164.all;\nentity full_adder is\n  port ( X, Y, CIN: in STD_LOGIC;\n         S, COUT:   out STD_LOGIC );\nend full_adder;\narchitecture full_adder_s of full_adder is\n  signal X_xor_Y, X_CIN, Y_CIN, X_Y: STD_LOGIC;\n  component XOR2 port (I0, I1: in STD_LOGIC; O: out STD_LOGIC); end component;\n  component AND2 port (I0, I1: in STD_LOGIC; O: out STD_LOGIC); end component;\n  component OR3  port (I0, I1, I2: in STD_LOGIC; O: out STD_LOGIC); end component;\nbegin\n  U1: XOR2 port map (X, Y, X_xor_Y);\n  U2: AND2 port map (X, CIN, X_CIN);\n  U3: AND2 port map (Y, CIN, Y_CIN);\n  U4: AND2 port map (X, Y, X_Y);\n  U5: XOR2 port map (X_xor_Y, CIN, S);\n  U6: OR3  port map (X_CIN, Y_CIN, X_Y, COUT);\nend full_adder_s;"
+     },
+     {
+      "t": "tutor",
+      "md": "Recipe: each **wire inside** → a `signal`, each **gate** → a component instance with `port map` (inputs first, output last)."
+     }
+    ]
+   },
+   {
+    "title": "HW5 · Simplify for a PLD (Oct 23)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Question:** 1. Simplify and implement with a PLD; draw the circuit in compact representation. F1 = A'BCD + AC'D' + B'CD, F2 = A'B + AB' + C'D + CD', F3 = (A + B + CD)(A' + B + C' + D) + A'B'C'"
+     },
+     {
+      "t": "md",
+      "md": "**F1** = (A'B + B')CD + AC'D' = (A' + B')CD + AC'D' → **F1 = A'CD + AC'D' + B'CD** (minterms 3, 7, 8, 11, 12)\n**F2** = **A'B + AB' + C'D + CD'** (already minimal: zeros only at 0, 3, 12, 15)\n**F3** = AB + AC' + AD + A'B + B + BC' + BD + A'CD + BCD + CD + A'B'C'\n= B + AC' + AD + CD + A'B'C'\n= B + C'(A + A'B') + AD + CD = B + AC' + B'C' + AD + CD\n= B + C' + D + AD → **F3 = B + C' + D**"
+     },
+     {
+      "t": "md",
+      "md": "**PLA table (10 product terms):**\n\n| Term | Product | Output |\n|---|---|---|\n| P1 | A'CD | F1 |\n| P2 | AC'D' | F1 |\n| P3 | B'CD | F1 |\n| P4 | A'B | F2 |\n| P5 | AB' | F2 |\n| P6 | C'D | F2 |\n| P7 | CD' | F2 |\n| P8 | B | F3 |\n| P9 | C' | F3 |\n| P10 | D | F3 |"
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps5-pla-official.png",
+      "caption": "compact PLA, official"
+     }
+    ]
+   },
+   {
+    "title": "HW5 · Decoder + NAND",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Question:** 2. Implement each function using a 4-to-16 decoder (active-low outputs) and NAND gates. (1) F(A,B,C,D) = Σ(0, 4, 5, 8, 12, 13, 14) (2) F(A,B,C,D) = A'BCD + AC'D' + B'CD"
+     },
+     {
+      "t": "md",
+      "md": "A → A3, B → A2, C → A1, D → A0 (A = MSB).\n**(1)** One **7-input NAND** of Y0', Y4', Y5', Y8', Y12', Y13', Y14' → F\n**(2)** First minterms: A'BCD = 0111 = 7 · AC'D' = 1**B**00 → 1000 = 8, 1100 = 12 · B'CD = **A**011 → 3, 11\n→ F = Σ(3, 7, 8, 11, 12) → one **5-input NAND** of Y3', Y7', Y8', Y11', Y12'"
+     },
+     {
+      "t": "trap",
+      "md": "A ' means that bit is **0** (D' → D = 0). Number of NAND inputs = number of minterms."
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps5-dec1-official.png",
+      "caption": "(1), official"
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps5-dec2-official.png",
+      "caption": "(2), official"
+     }
+    ]
+   },
+   {
+    "title": "HW6 · 8-1 multiplexer (Oct 30)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Question:** Implement the logic function using 8-1 multiplexer: F(A,B,C,D) = Σ(0, 4, 5, 8, 12, 13, 14)"
+     },
+     {
+      "t": "md",
+      "md": "**Selects: S2 = A, S1 = B, S0 = C → D is the data variable.** Iᵢ covers m(2i), m(2i+1)."
+     },
+     {
+      "t": "md",
+      "md": "| ABC | Input | m (D=0), m (D=1) | F | Value |\n|---|---|---|---|---|\n| 000 | I0 | m0, m1 | 1 0 | **D'** |\n| 001 | I1 | m2, m3 | 0 0 | **0** |\n| 010 | I2 | m4, m5 | 1 1 | **1** |\n| 011 | I3 | m6, m7 | 0 0 | **0** |\n| 100 | I4 | m8, m9 | 1 0 | **D'** |\n| 101 | I5 | m10, m11 | 0 0 | **0** |\n| 110 | I6 | m12, m13 | 1 1 | **1** |\n| 111 | I7 | m14, m15 | 1 0 | **D'** |"
+     },
+     {
+      "t": "md",
+      "md": "**Connection:** I0 = D', I1 = 0, I2 = 1, I3 = 0, I4 = D', I5 = 0, I6 = 1, I7 = D'"
+     },
+     {
+      "t": "md",
+      "md": "Check (optional): F = C'D' + BC' + ABD' → minterms {0, 4, 5, 8, 12, 13, 14} ✓"
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps6-abc-official.png",
+      "caption": "ABC as select, official"
+     }
+    ]
+   },
+   {
+    "title": "HW6 · Same function, selects BCD (the lecturer's main answer)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Selects: S2 = B, S1 = C, S0 = D → A is the data variable.** Iᵢ covers m(i), m(i+8)."
+     },
+     {
+      "t": "md",
+      "md": "| BCD | Input | m (A=0), m (A=1) | F | Value |\n|---|---|---|---|---|\n| 000 | I0 | m0, m8 | 1 1 | **1** |\n| 001 | I1 | m1, m9 | 0 0 | **0** |\n| 010 | I2 | m2, m10 | 0 0 | **0** |\n| 011 | I3 | m3, m11 | 0 0 | **0** |\n| 100 | I4 | m4, m12 | 1 1 | **1** |\n| 101 | I5 | m5, m13 | 1 1 | **1** |\n| 110 | I6 | m6, m14 | 0 1 | **A** |\n| 111 | I7 | m7, m15 | 0 0 | **0** |"
+     },
+     {
+      "t": "md",
+      "md": "**Connection:** I0 = I4 = I5 = 1, I6 = A, I1 = I2 = I3 = I7 = 0"
+     },
+     {
+      "t": "tutor",
+      "md": "Same F, different wiring. If the question doesn't name the selects, either one is correct: just write which you used."
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps6-bcd-official.png",
+      "caption": "BCD as select, official"
+     }
+    ]
+   },
+   {
+    "title": "HW7 · State-machine analysis (Nov 6)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Question:** Analyze the state machine. Please write the state table and state diagram."
+     },
+     {
+      "t": "figure",
+      "src": "img/hw/hw7-state-machine.png"
+     },
+     {
+      "t": "md",
+      "md": "D0 = XY  D1 = X'\nQ0∗ = XY  Q1∗ = X'\nZ = XY·Q0 + Q1  → **Mealy** (Z uses the inputs)"
+     },
+     {
+      "t": "md",
+      "md": "| Q0Q1 \\ XY | 00 | 01 | 11 | 10 |\n|---|---|---|---|---|\n| 00 | 01, 0 | 01, 0 | 10, 0 | 00, 0 |\n| 01 | 01, 1 | 01, 1 | 10, 1 | 00, 1 |\n| 10 | 01, 0 | 01, 0 | 10, 1 | 00, 0 |\n| 11 | 01, 1 | 01, 1 | 10, 1 | 00, 1 |\n\nCells: Q0∗Q1∗, Z"
+     }
+    ]
+   },
+   {
+    "title": "HW7 · State table and diagram",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "A = 00, B = 01, C = 10, D = 11 (bits Q0Q1, like the lecturer)"
+     },
+     {
+      "t": "md",
+      "md": "| S \\ XY | 00 | 01 | 11 | 10 |\n|---|---|---|---|---|\n| A (00) | B, 0 | B, 0 | C, 0 | A, 0 |\n| B (01) | B, 1 | B, 1 | C, 1 | A, 1 |\n| C (10) | B, 0 | B, 0 | C, 1 | A, 0 |\n| D (11) | B, 1 | B, 1 | C, 1 | A, 1 |"
+     },
+     {
+      "t": "md",
+      "md": "- Every row goes: XY = 00, 01 → **B** · 11 → **C** · 10 → **A**\n- **D is unreachable**: it needs Q0∗ = XY = 1 (X = 1) and Q1∗ = X' = 1 (X = 0) at once"
+     },
+     {
+      "t": "trap",
+      "md": "C's self-loop is **11/1** (row C, column 11 = C,1). Check each state has arrows for 00, 01, 11 and 10."
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps7-diagram-official.png",
+      "caption": "state diagram, official (arc = XY over Z)"
+     }
+    ]
+   },
+   {
+    "title": "HW8 · Mod-9 counter with the 74x163 (Nov 20)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Question:** Please make a modulo-9 counter using 74x163 with LD_L input, draw the connection line and appropriate gate on the following diagram."
+     },
+     {
+      "t": "md",
+      "md": "End at 15, 9 states → start at 15 − 9 + 1 = **7 = 0111**.\n\n| Pin | Connect to |\n|---|---|\n| CLK | clock |\n| CLR_L, ENP, ENT | +5V (1), through R |\n| A, B, C | +5V (1) |\n| D | GND (0) |\n| LD_L | **RCO → NOT (74x04) → LD_L** |\n| QA … QD | outputs, QA = LSB, QD = MSB |"
+     },
+     {
+      "t": "md",
+      "md": "| Count | RCO | LD_L | Next clock |\n|---|---|---|---|\n| 7 … 14 | 0 | 1 | count up |\n| **15** | **1** | **0** | **load 7** |"
+     },
+     {
+      "t": "md",
+      "md": "Also correct (not the official answer): count 0 … 8 with preset 0000 and LD_L = QD'."
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps8-official.png",
+      "caption": "official"
+     }
+    ]
+   },
+   {
+    "title": "Last check before the exam",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "- Number conversion: group from the **point**; fractions pad on the **right**\n- ' = 0 when turning a term into minterms\n- DeMorgan: break the bar, **change the sign**\n- Mux: write the select line, read pairs (leftover = 0, leftover = 1)\n- Decoder: NAND of the active-low outputs, one input per minterm\n- State machine: Q0Q1 order, read the **current** row, 4 arrows per state\n- 74x163: _L = active at 0, RCO = 1 at 15, CLR decodes N − 1\n- Shift register: drop the last bit, then add the new one"
+     },
+     {
+      "t": "tutor",
+      "md": "You need about 44 on the final to pass. Write every step: partial credit is real."
+     }
+    ]
+   }
+  ]
+ },
+ {
   "chapter": 1,
   "unit": "Ch",
   "title": "Introduction to digital logic",

@@ -1,5 +1,782 @@
 [
  {
+  "chapter": 0,
+  "unit": "Bab",
+  "title": "⚡ Rangkuman kilat",
+  "sub": "Semua topik ujian satu layar per topik + 8 HW soal persis dosen dengan jawaban step by step",
+  "slides": [
+   {
+    "title": "⚡ Rangkuman kilat",
+    "kind": "section",
+    "sub": "Bagian 1: tiap topik ujian satu layar (aturan, contoh, jebakan). Bagian 2: 8 HW, soal persis dosen, jawaban step by step.",
+    "blocks": []
+   },
+   {
+    "title": "Cara pakainya",
+    "blocks": [
+     {
+      "t": "goals",
+      "items": [
+       "Malam sebelum ujian: baca Bagian 1 sekali, kerjain tiap cek tanpa ngintip",
+       "Terus tutup jawaban di Bagian 2, kerjain ulang satu soal tiap HW",
+       "Pagi ujian: baca ⚠️ jebakannya aja, jangan belajar yang baru"
+      ]
+     },
+     {
+      "t": "md",
+      "md": "Versi PDF (bahasa Inggris, bisa di-print): **digital-logic/homework/rangkuman-kilat.pdf** (di Homework solutions)."
+     },
+     {
+      "t": "tutor",
+      "md": "Kata dosen: paham semua HW cukup buat lulus, bukan buat 100. Poin tambahannya dari teori di kelas, itu isi Bagian 1."
+     }
+    ]
+   },
+   {
+    "title": "Bagian 1 · Teori",
+    "kind": "section",
+    "sub": "Bab 1, 2, 4, 5, 6, 7, 8",
+    "blocks": []
+   },
+   {
+    "title": "Gerbang (Bab 1)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| A | B | AND | OR | NAND | NOR | XOR | XNOR |\n|---|---|---|---|---|---|---|---|\n| 0 | 0 | 0 | 0 | 1 | 1 | 0 | 1 |\n| 0 | 1 | 0 | 1 | 1 | 0 | 1 | 0 |\n| 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 |\n| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |"
+     },
+     {
+      "t": "md",
+      "md": "Cukup inget 4: **AND** cuma satu 1 (di 11), **OR** cuma satu 0 (di 00), **XOR** = 1 kalau input **beda**. Ada **N** di depan = **balik satu kolom**."
+     },
+     {
+      "t": "trap",
+      "md": "**NOR** cuma 1 di 00; **XNOR** 1 di 00 **dan** 11 (input sama)."
+     },
+     {
+      "t": "quiz",
+      "q": "Gerbang mana yang outputnya 0 **cuma** pas A = B = 1?",
+      "options": [
+       "XOR",
+       "NAND",
+       "NOR",
+       "XNOR"
+      ],
+      "answer": 1,
+      "why": "AND cuma 1 di 11; dibalik → 0 cuma di 11 = **NAND**."
+     }
+    ]
+   },
+   {
+    "title": "Jenis rangkaian dan notasi (Bab 1)",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Kombinasional",
+        "text": "Input sama → output **selalu sama**. Gak punya memori."
+       },
+       {
+        "title": "Sekuensial",
+        "text": "Output juga tergantung **input sebelumnya (state)**. Punya memori: flip-flop."
+       }
+      ]
+     },
+     {
+      "t": "md",
+      "md": "| Notasi | Artinya |\n|---|---|\n| A' | NOT A |\n| A + B | A OR B (jadi **1 + 1 = 1**) |\n| nama**_L** | **active-low**: kerja pas nilainya **0** |\n| bulatan ○ di pin | dibalik / active-low |"
+     },
+     {
+      "t": "trap",
+      "md": "CLR_L = **0** baru nge-clear; CLR_L = 1 gak ngapa-ngapain. LD_L = **1** artinya **gak load**, counter naik biasa."
+     },
+     {
+      "t": "quiz",
+      "q": "Di 74x163, LD_L = 1 dan CLR_L = 1. Apa yang terjadi pas clock naik?",
+      "options": [
+       "load DCBA",
+       "naik 1",
+       "clear ke 0000"
+      ],
+      "answer": 1,
+      "why": "Dua pin _L-nya 1 = gak aktif, jadi cuma ngitung (ENP = ENT = 1)."
+     }
+    ]
+   },
+   {
+    "title": "Konversi bilangan (Bab 2)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Dari → ke | Cara |\n|---|---|\n| basis apa pun → desimal | digit × bobot, jumlahin (bobot rⁱ; setelah titik r⁻¹, r⁻² …) |\n| desimal → basis r (bulat) | bagi r berulang, sisa dibaca **bawah → atas** |\n| desimal → basis r (pecahan) | kali r, bagian bulatnya = digit berikutnya, dibaca **atas → bawah** |\n| biner → oktal / heksa | grup **3 / 4** bit **mulai dari titik** |\n| oktal / heksa → biner | tiap digit → tepat 3 / 4 bit |"
+     },
+     {
+      "t": "md",
+      "md": "Bobot yang wajib hafal: 2: 1 2 4 8 16 32 64 128 256 · 8: 1 8 64 512 4096 · 16: 1 16 256 4096. Heksa A–F = 10–15."
+     },
+     {
+      "t": "trap",
+      "md": "Setelah titik, nol ditambah di **kanan**: .1₂ → .100 → 4₈ (bukan 1)."
+     },
+     {
+      "t": "quiz",
+      "q": "1011.1₂ = ?₈",
+      "options": [
+       "13.1",
+       "13.4",
+       "B.8",
+       "51.4"
+      ],
+      "answer": 1,
+      "why": "001 011 . 100 → **13.4₈**."
+     }
+    ]
+   },
+   {
+    "title": "Kode desimal: BCD, excess-3, 2421 (Bab 2)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Kode | Aturan | Contoh |\n|---|---|---|\n| **BCD (8421)** | tiap digit desimal → 4 bit | 93 → 1001 0011 |\n| **Excess-3** | digit **+ 3**, baru 4 bit | 6 → 9 → 1001 |\n| **2421** | bobot 2 4 2 1; digit 5–9 diawali 1 | 8 → 1110 (2+4+2) |"
+     },
+     {
+      "t": "md",
+      "md": "Excess-3 dan 2421 itu **self-complementing**: balik semua bit d → kode 9 − d."
+     },
+     {
+      "t": "trap",
+      "md": "BCD ≠ biner: 47 di BCD = 0100 0111, di biner = 101111. Grup BCD 1010–1111 itu **invalid**."
+     },
+     {
+      "t": "quiz",
+      "q": "0110 1100 itu BCD yang valid?",
+      "options": [
+       "iya, 6C",
+       "gak, 1100 = 12 > 9",
+       "iya, 108"
+      ],
+      "answer": 1,
+      "why": "Tiap grup 4 bit harus 0–9."
+     }
+    ]
+   },
+   {
+    "title": "Aljabar switching (Bab 4)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Teorema | Aturan |\n|---|---|\n| Covering | X + XY = X |\n| Combining | XY + XY' = X |\n| Simplification | X + X'Y = X + Y |\n| Consensus | XY + X'Z + **YZ** = XY + X'Z |\n| DeMorgan | (X + Y)' = X'·Y' dan (XY)' = X' + Y' |\n| Dualitas | tukar + ↔ · dan 0 ↔ 1: teorema yang bener tetep bener |"
+     },
+     {
+      "t": "trap",
+      "md": "DeMorgan: **putus garisnya, ganti tandanya**. (A + B)' = A'**·**B', bukan A' + B'."
+     },
+     {
+      "t": "quiz",
+      "q": "(A·B·C)' = ?",
+      "options": [
+       "A'B'C'",
+       "A' + B' + C'",
+       "A + B + C"
+      ],
+      "answer": 1,
+      "why": "Tiap variabel dapet ', terus semua · jadi +."
+     }
+    ]
+   },
+   {
+    "title": "Minterm, maxterm, Σ dan Π (Bab 4)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "- **Minterm** = baris yang F = **1**, ditulis perkalian semua variabel: 6 = 110 → ABC'\n- **Maxterm** = baris yang F = **0**, ditulis penjumlahan: 1 = 001 → (A + B + C')\n- Σm isinya baris 1, ΠM isinya **baris sisanya**. Dua-duanya bareng nutup semua 2ⁿ baris tepat sekali."
+     },
+     {
+      "t": "md",
+      "md": "F(A,B,C) = Σm(0, 2, 5, 7) = **ΠM(1, 3, 4, 6)**"
+     },
+     {
+      "t": "trap",
+      "md": "Itung barisnya: 3 variabel = 0…7. Ambil persis angka yang **gak ada**."
+     },
+     {
+      "t": "quiz",
+      "q": "F(A,B,C) = Σm(1, 2, 3) = ΠM(?)",
+      "options": [
+       "(1, 3, 4, 6)",
+       "(0, 4, 5, 6, 7)",
+       "(4, 5, 6)"
+      ],
+      "answer": 1,
+      "why": "0…7 tanpa 1, 2, 3."
+     }
+    ]
+   },
+   {
+    "title": "K-map (Bab 4)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "1. Masukin 1 (dan d) ke peta; baris/kolom urut Gray 00, 01, 11, 10\n2. Grup: persegi 1, 2, 4, 8 sel; pinggir **nyambung** (atas ↔ bawah, kiri ↔ kanan, 4 pojok)\n3. Tiap grup **sebesar** mungkin, jumlah grup **sesedikit** mungkin\n4. Baca grup: ambil cuma variabel yang **gak berubah** di dalamnya"
+     },
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Prime implicant",
+        "text": "Grup yang gak bisa digedein lagi."
+       },
+       {
+        "title": "Essential prime implicant",
+        "text": "Grup **satu-satunya** yang nutup suatu 1: wajib masuk jawaban."
+       },
+       {
+        "title": "Don't care (d)",
+        "text": "Dipakai cuma kalau bikin grup lebih gede; gak wajib ditutup."
+       }
+      ]
+     },
+     {
+      "t": "trap",
+      "md": "Grup 4 di peta 4 variabel = **2** huruf, grup 2 = **3** huruf. Itung dulu sebelum nulis."
+     }
+    ]
+   },
+   {
+    "title": "VHDL (Bab 5)",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "entity",
+        "text": "Bagian **luar**: nama dan **port** (in / out), kayak pin chip."
+       },
+       {
+        "title": "architecture",
+        "text": "Bagian **dalam**: gimana output dibikin. Satu entity bisa punya beberapa."
+       }
+      ]
+     },
+     {
+      "t": "code",
+      "code": "library IEEE; use IEEE.std_logic_1164.all;\nentity myand is\n  port (A, B : in STD_LOGIC; F : out STD_LOGIC);\nend myand;\narchitecture rtl of myand is\nbegin\n  F <= A and B;        -- <= : signal assignment\nend rtl;"
+     },
+     {
+      "t": "md",
+      "md": "**Structural** = komponen + `port map` (HW4). **Dataflow** = `<=` pakai ekspresi. **Behavioral** = `process` pakai `if`/`case`."
+     },
+     {
+      "t": "trap",
+      "md": "`<=` itu ngisi sinyal; di dalam kondisi `if` simbol yang sama artinya kurang-dari-sama-dengan."
+     }
+    ]
+   },
+   {
+    "title": "PLD dan decoder (Bab 6)",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "PLA",
+        "text": "AND array **dan** OR array bisa diprogram → product term bisa **dipakai bareng** beberapa output."
+       },
+       {
+        "title": "PAL",
+        "text": "Cuma **AND** array yang bisa diprogram, OR tetap → gak bisa dipakai bareng."
+       }
+      ]
+     },
+     {
+      "t": "md",
+      "md": "**Decoder n-ke-2ⁿ**: baca input sebagai angka, nyalain **tepat satu** output.\n- Output active-low (74x138, 74x154): output yang kepilih = **0**, sisanya = 1\n- Disabled (74x138 butuh G1 = 1, G2A_L = 0, G2B_L = 0): **semua output 1**\n- Fungsi apa pun: F = OR dari output minterm-nya = **NAND dari output active-low** (HW5)"
+     },
+     {
+      "t": "quiz",
+      "q": "74x138, CBA = 101, enabled. Output mana yang 0?",
+      "options": [
+       "semuanya",
+       "Y5_L",
+       "Y2_L"
+      ],
+      "answer": 1,
+      "why": "101 = 5 → cuma Y5_L = 0."
+     }
+    ]
+   },
+   {
+    "title": "Multiplexer (Bab 6)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Mux 8-ke-1**: Y = input data yang nomornya ada di select S2 S1 S0. Y = Σ mᵢ·Dᵢ.\n- **F 3 variabel**: variabel ke select, Dᵢ = F di baris i (0 atau 1)\n- **F 4 variabel**: 3 variabel ke select, variabel **sisa** masuk ke input data"
+     },
+     {
+      "t": "md",
+      "md": "| F pas sisa = 0 | F pas sisa = 1 | colok |\n|---|---|---|\n| 0 | 0 | 0 |\n| 1 | 1 | 1 |\n| 0 | 1 | sisa |\n| 1 | 0 | sisa' |"
+     },
+     {
+      "t": "md",
+      "md": "Select ABC → Dᵢ nyakup minterm **2i, 2i+1**. Select BCD → Dᵢ nyakup **i, i+8**. Select lain: tulis bitnya, taruh variabel sisa di posisinya, isi 0 lalu 1."
+     },
+     {
+      "t": "trap",
+      "md": "Selalu tulis baris select dulu: **S2 = A, S1 = B, S0 = C → D variabel data**. Baca pasangan urut (sisa = 0, sisa = 1)."
+     }
+    ]
+   },
+   {
+    "title": "Latch dan flip-flop (Bab 7)",
+    "blocks": [
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Latch",
+        "text": "Peka **level**: selama C = 1, Q **ngikutin** D (pintu kebuka)."
+       },
+       {
+        "title": "Flip-flop",
+        "text": "Dipicu **edge**: Q berubah **cuma pas clock naik** (kamera jepret)."
+       }
+      ]
+     },
+     {
+      "t": "md",
+      "md": "| Jenis | Next state | Catatan |\n|---|---|---|\n| D | Q∗ = D | |\n| T | Q∗ = T ⊕ Q | T = 1 → toggle |\n| JK | Q∗ = JQ' + K'Q | 00 tahan, 01 reset, 10 set, **11 toggle** |\n| SR latch | S set, R reset | **S = R = 1 gak boleh** |"
+     },
+     {
+      "t": "quiz",
+      "q": "C tetep 1 sementara D 0 → 1 → 0. Q ngapain?",
+      "options": [
+       "latch: ngikutin D · flip-flop: tahan",
+       "latch: tahan · flip-flop: ngikutin D",
+       "dua-duanya tahan"
+      ],
+      "answer": 0,
+      "why": "Gak ada edge, jadi flip-flop gak pernah jepret."
+     }
+    ]
+   },
+   {
+    "title": "Analisis state machine (Bab 7)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "1. **Persamaan eksitasi**: baca apa yang masuk ke tiap flip-flop (D0 = …, D1 = …)\n2. **Persamaan transisi**: flip-flop D → Q∗ = D\n3. **Tabel transisi/output**: baris = state sekarang, kolom = input (urut Gray), sel = Q∗, output\n4. **State table**: kasih nama state (A = 00, B = 01, …) terus ganti kodenya\n5. **Diagram state**: satu lingkaran per state, satu panah per sel, label input/output"
+     },
+     {
+      "t": "cards",
+      "items": [
+       {
+        "title": "Moore",
+        "text": "Output cuma tergantung **state** → ditulis di dalam lingkaran."
+       },
+       {
+        "title": "Mealy",
+        "text": "Output tergantung **state + input** → ditulis di panah (XY/Z)."
+       }
+      ]
+     },
+     {
+      "t": "trap",
+      "md": "Baca baris state **tempat lu sekarang**; isi selnya = tujuan. Tiap state harus punya panah buat **semua** kombinasi input."
+     }
+    ]
+   },
+   {
+    "title": "Counter: 74x163 (Bab 8)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "| Pin | Tugas |\n|---|---|\n| CLR_L | 0 → clear ke 0000 di clock berikutnya (**sinkron**) |\n| LD_L | 0 → load D C B A di clock berikutnya (sinkron) |\n| ENP, ENT | dua-duanya 1 → ngitung |\n| RCO | 1 pas hitungan **15** (dan ENT = 1) |\n| QD QC QB QA | hasil hitungan, QA = LSB |"
+     },
+     {
+      "t": "md",
+      "md": "**Mod-N, dua cara:**\n- **CLR_L**: hitung 0 … N−1, decode angka **terakhir N − 1** (mod-6 → decode 5)\n- **LD_L = RCO'**: hitung (16 − N) … 15, preset D C B A = **16 − N** (mod-9 → preset 7 = 0111, HW8)"
+     },
+     {
+      "t": "trap",
+      "md": "Clear 74x163 itu **sinkron** (nunggu clock) → decode N − 1. Clear 74x161 itu **asinkron** (langsung) → decode N."
+     },
+     {
+      "t": "quiz",
+      "q": "74x163 pakai CLR_L, mod-10. Decode angka berapa?",
+      "options": [
+       "10",
+       "9",
+       "0"
+      ],
+      "answer": 1,
+      "why": "Hitung 0…9; yang terakhir, 9 = 1001."
+     }
+    ]
+   },
+   {
+    "title": "Shift register (Bab 8)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Shift right, satu clock**: input serial masuk dari **kiri**, tiap bit geser satu ke kanan, bit paling kanan **keluar**. Ukurannya tetep.\n\n| Sebelum | Serial in | Sesudah |\n|---|---|---|\n| 1011 | 0 | 0101 |\n| 0101 | 1 | 1010 |\n| 0011 | 1 | 1001 |"
+     },
+     {
+      "t": "trap",
+      "md": "Coret bit terakhir **dulu**, baru taruh bit baru di depan. Masuk 4 bit, keluar 4 bit."
+     },
+     {
+      "t": "quiz",
+      "q": "Shift right 1100 sekali, serial input 1.",
+      "options": [
+       "11100",
+       "1110",
+       "0110"
+      ],
+      "answer": 1,
+      "why": "Buang 0 terakhir → 110, tambah 1 di depan → **1110**."
+     }
+    ]
+   },
+   {
+    "title": "Bagian 2 · 8 homework",
+    "kind": "section",
+    "sub": "Soal persis dosen, terus jawaban step by step. Tutup jawabannya, coba dulu.",
+    "blocks": []
+   },
+   {
+    "title": "HW1 · Konversi bilangan (4 Sep)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Soal:** 1. Perform the following number system conversions. (a) 1101011₂ = ?₁₆ (b) 174003₈ = ?₂ (c) 10100.1101₂ = ?₁₆ (d) F3A5₁₆ = ?₂ (e) 101111.0111₂ = ?₈ (f) 15C.38₁₆ = ?₂"
+     },
+     {
+      "t": "md",
+      "md": "| | Cara | Jawaban |\n|---|---|---|\n| (a) | 0110 1011 | **6B₁₆** |\n| (b) | 001 111 100 000 000 011 | **1111100000000011₂** |\n| (c) | 0001 0100 . 1101 | **14.D₁₆** |\n| (d) | 1111 0011 1010 0101 | **1111001110100101₂** |\n| (e) | 101 111 . 011 100 | **57.34₈** |\n| (f) | 0001 0101 1100 . 0011 1000 | **101011100.00111₂** |"
+     }
+    ]
+   },
+   {
+    "title": "HW1 · Ubah ke desimal",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Soal:** 2. Convert the following numbers into decimal. (a) 1101011₂ (b) 174003₈ (c) 10100.1101₂ (d) F3A5₁₆ (e) 12010₃ (f) 15C.38₁₆"
+     },
+     {
+      "t": "md",
+      "md": "| | Cara | Jawaban |\n|---|---|---|\n| (a) | 64 + 32 + 8 + 2 + 1 | **107** |\n| (b) | 1·8⁵ + 7·8⁴ + 4·8³ + 3 = 32768 + 28672 + 2048 + 3 | **63491** |\n| (c) | 16 + 4 + 0.5 + 0.25 + 0.0625 | **20.8125** |\n| (d) | 15·4096 + 3·256 + 10·16 + 5 | **62373** |\n| (e) | 1·81 + 2·27 + 0·9 + 1·3 + 0 | **138** |\n| (f) | 256 + 5·16 + 12 + 3/16 + 8/256 | **348.21875** |"
+     },
+     {
+      "t": "tutor",
+      "md": "Boleh kalkulator: pakai buat ngecek (b), (d), (f), tapi tulis bobotnya biar langkahnya dapet nilai."
+     }
+    ]
+   },
+   {
+    "title": "HW2 · Pembuktian (11 Sep)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Soal:** 1. Prove the following equations using switching algebra. (a) BC + D + D'(B' + C')(AD + B) = B + D (b) AB + A'C + (B' + C')D = AB + A'C + D"
+     },
+     {
+      "t": "md",
+      "md": "**(a)** D'(AD + B) = AD'D + BD' = BD'\n→ BC + D + (B' + C')BD' = BC + D + BC'D'\n= B(C + C'D') + D = B(C + D') + D\n= BC + BD' + D = BC + B + D = **B + D** ∎\n\n**(b)** (B' + C')D = B'D + C'D; add the consensus terms BC (of AB, A'C) and CD (of BC, C'D)\n= AB + A'C + BC + B'D + CD + C'D\n= AB + A'C + BC + B'D + D   (CD + C'D = D)\n= AB + A'C + BC + D   (D covers B'D)\n= **AB + A'C + D** ∎   (BC is the consensus of AB, A'C)"
+     },
+     {
+      "t": "trap",
+      "md": "Tulis nama teorema tiap baris (covering, consensus, X + X'Y = X + Y): pembuktian dinilai per langkah."
+     }
+    ]
+   },
+   {
+    "title": "HW2 · Sederhanakan dan canonical sum",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Soal:** 2. Use switching-algebra theorems to simplify each function. (a) F = A + ABC + AB'C' + CB + C'B' (b) F = (AB + A'B' + A'B + AB')'"
+     },
+     {
+      "t": "md",
+      "md": "**(a)** A + ABC + AB'C' = A (covering) → **F = A + BC + B'C'**\n**(b)** AB + AB' = A, A'B + A'B' = A' → A + A' = 1 → **F = 1' = 0**"
+     },
+     {
+      "t": "md",
+      "md": "**Soal:** 3. Write the canonical sum. (1) F = Σ_X,Y(1, 2) (2) F = Σ_A,B,C(1, 2, 4, 6)"
+     },
+     {
+      "t": "md",
+      "md": "**(1)** 01 → X'Y, 10 → XY' → **F = X'Y + XY'**\n**(2)** 001 → A'B'C, 010 → A'BC', 100 → AB'C', 110 → ABC' → **F = A'B'C + A'BC' + AB'C' + ABC'**"
+     },
+     {
+      "t": "trap",
+      "md": "Canonical = semua variabel ada di tiap suku. Bit 0 dapet ' ."
+     }
+    ]
+   },
+   {
+    "title": "HW3 · K-map (18 Sep)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Soal:** 1. Use Karnaugh maps to find a minimal sum of products. (a) F = Σ_x,y,z(1, 3, 5, 6, 7) (b) F = Σ_w,x,y,z(1, 4, 5, 6, 7, 9, 14, 15)"
+     },
+     {
+      "t": "md",
+      "md": "**(a)** 1, 3, 5, 7 (z = 1) → **z** · 6, 7 → **xy** → **F = z + xy**\n**(b)** 4, 5, 6, 7 → **w'x** · 6, 7, 14, 15 → **xy** · 1, 9 → **x'y'z** → **F = w'x + xy + x'y'z**"
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps3-1a-official.png",
+      "caption": "(a), resmi"
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps3-1b-official.png",
+      "caption": "(b), resmi"
+     }
+    ]
+   },
+   {
+    "title": "HW3 · K-map pakai don't-care",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Soal:** 2. Use Karnaugh maps to find a minimal sum of products; d(…) are don't-cares. (a) F = Σ_w,x,y,z(0, 1, 2, 8, 11) + d(3, 9, 15) (b) F = Σ_A,B,C,D(1, 5, 12, 13, 14, 15) + d(7, 9)"
+     },
+     {
+      "t": "md",
+      "md": "**(a)** 0, 1, 8, 9d → **x'y'** · 0, 1, 2, 3d → **w'x'** · 1, 3d, 9d, 11 → **x'z** → **F = x'y' + w'x' + x'z**\n**(b)** 12, 13, 14, 15 → **AB** · 1, 5, 9d, 13 → **C'D** → **F = AB + C'D**"
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps3-2a-official.png",
+      "caption": "(a), resmi"
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps3-2b-official.png",
+      "caption": "(b), resmi"
+     }
+    ]
+   },
+   {
+    "title": "HW4 · VHDL structural (9 Okt)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Soal:** 1. Write a structural VHDL program (entity and architecture) for the full-adder circuit in the figure."
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps4-p1.png"
+     },
+     {
+      "t": "code",
+      "code": "library IEEE;\nuse IEEE.std_logic_1164.all;\nentity full_adder is\n  port ( X, Y, CIN: in STD_LOGIC;\n         S, COUT:   out STD_LOGIC );\nend full_adder;\narchitecture full_adder_s of full_adder is\n  signal X_xor_Y, X_CIN, Y_CIN, X_Y: STD_LOGIC;\n  component XOR2 port (I0, I1: in STD_LOGIC; O: out STD_LOGIC); end component;\n  component AND2 port (I0, I1: in STD_LOGIC; O: out STD_LOGIC); end component;\n  component OR3  port (I0, I1, I2: in STD_LOGIC; O: out STD_LOGIC); end component;\nbegin\n  U1: XOR2 port map (X, Y, X_xor_Y);\n  U2: AND2 port map (X, CIN, X_CIN);\n  U3: AND2 port map (Y, CIN, Y_CIN);\n  U4: AND2 port map (X, Y, X_Y);\n  U5: XOR2 port map (X_xor_Y, CIN, S);\n  U6: OR3  port map (X_CIN, Y_CIN, X_Y, COUT);\nend full_adder_s;"
+     },
+     {
+      "t": "tutor",
+      "md": "Resepnya: tiap **kabel di dalam** → `signal`, tiap **gerbang** → instance komponen pakai `port map` (input dulu, output terakhir)."
+     }
+    ]
+   },
+   {
+    "title": "HW5 · Sederhanakan buat PLD (23 Okt)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Soal:** 1. Simplify and implement with a PLD; draw the circuit in compact representation. F1 = A'BCD + AC'D' + B'CD, F2 = A'B + AB' + C'D + CD', F3 = (A + B + CD)(A' + B + C' + D) + A'B'C'"
+     },
+     {
+      "t": "md",
+      "md": "**F1** = (A'B + B')CD + AC'D' = (A' + B')CD + AC'D' → **F1 = A'CD + AC'D' + B'CD** (minterms 3, 7, 8, 11, 12)\n**F2** = **A'B + AB' + C'D + CD'** (already minimal: zeros only at 0, 3, 12, 15)\n**F3** = AB + AC' + AD + A'B + B + BC' + BD + A'CD + BCD + CD + A'B'C'\n= B + AC' + AD + CD + A'B'C'\n= B + C'(A + A'B') + AD + CD = B + AC' + B'C' + AD + CD\n= B + C' + D + AD → **F3 = B + C' + D**"
+     },
+     {
+      "t": "md",
+      "md": "**Tabel PLA (10 product term):**\n\n| Term | Product | Output |\n|---|---|---|\n| P1 | A'CD | F1 |\n| P2 | AC'D' | F1 |\n| P3 | B'CD | F1 |\n| P4 | A'B | F2 |\n| P5 | AB' | F2 |\n| P6 | C'D | F2 |\n| P7 | CD' | F2 |\n| P8 | B | F3 |\n| P9 | C' | F3 |\n| P10 | D | F3 |"
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps5-pla-official.png",
+      "caption": "PLA compact, resmi"
+     }
+    ]
+   },
+   {
+    "title": "HW5 · Decoder + NAND",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Soal:** 2. Implement each function using a 4-to-16 decoder (active-low outputs) and NAND gates. (1) F(A,B,C,D) = Σ(0, 4, 5, 8, 12, 13, 14) (2) F(A,B,C,D) = A'BCD + AC'D' + B'CD"
+     },
+     {
+      "t": "md",
+      "md": "A → A3, B → A2, C → A1, D → A0 (A = MSB).\n**(1)** Satu **NAND 7-input** dari Y0', Y4', Y5', Y8', Y12', Y13', Y14' → F\n**(2)** Ubah ke minterm dulu: A'BCD = 0111 = 7 · AC'D' = 1**B**00 → 1000 = 8, 1100 = 12 · B'CD = **A**011 → 3, 11\n→ F = Σ(3, 7, 8, 11, 12) → satu **NAND 5-input** dari Y3', Y7', Y8', Y11', Y12'"
+     },
+     {
+      "t": "trap",
+      "md": "Tanda ' artinya bit itu **0** (D' → D = 0). Jumlah input NAND = jumlah minterm."
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps5-dec1-official.png",
+      "caption": "(1), resmi"
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps5-dec2-official.png",
+      "caption": "(2), resmi"
+     }
+    ]
+   },
+   {
+    "title": "HW6 · Multiplexer 8-1 (30 Okt)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Soal:** Implement the logic function using 8-1 multiplexer: F(A,B,C,D) = Σ(0, 4, 5, 8, 12, 13, 14)"
+     },
+     {
+      "t": "md",
+      "md": "**Selects: S2 = A, S1 = B, S0 = C → D variabel data.** Iᵢ nyakup m(2i), m(2i+1)."
+     },
+     {
+      "t": "md",
+      "md": "| ABC | Input | m (D=0), m (D=1) | F | Nilai |\n|---|---|---|---|---|\n| 000 | I0 | m0, m1 | 1 0 | **D'** |\n| 001 | I1 | m2, m3 | 0 0 | **0** |\n| 010 | I2 | m4, m5 | 1 1 | **1** |\n| 011 | I3 | m6, m7 | 0 0 | **0** |\n| 100 | I4 | m8, m9 | 1 0 | **D'** |\n| 101 | I5 | m10, m11 | 0 0 | **0** |\n| 110 | I6 | m12, m13 | 1 1 | **1** |\n| 111 | I7 | m14, m15 | 1 0 | **D'** |"
+     },
+     {
+      "t": "md",
+      "md": "**Connection:** I0 = D', I1 = 0, I2 = 1, I3 = 0, I4 = D', I5 = 0, I6 = 1, I7 = D'"
+     },
+     {
+      "t": "md",
+      "md": "Cek (opsional): F = C'D' + BC' + ABD' → minterm {0, 4, 5, 8, 12, 13, 14} ✓"
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps6-abc-official.png",
+      "caption": "select ABC, resmi"
+     }
+    ]
+   },
+   {
+    "title": "HW6 · Fungsi sama, select BCD (jawaban utama dosen)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Selects: S2 = B, S1 = C, S0 = D → A variabel data.** Iᵢ nyakup m(i), m(i+8)."
+     },
+     {
+      "t": "md",
+      "md": "| BCD | Input | m (A=0), m (A=1) | F | Nilai |\n|---|---|---|---|---|\n| 000 | I0 | m0, m8 | 1 1 | **1** |\n| 001 | I1 | m1, m9 | 0 0 | **0** |\n| 010 | I2 | m2, m10 | 0 0 | **0** |\n| 011 | I3 | m3, m11 | 0 0 | **0** |\n| 100 | I4 | m4, m12 | 1 1 | **1** |\n| 101 | I5 | m5, m13 | 1 1 | **1** |\n| 110 | I6 | m6, m14 | 0 1 | **A** |\n| 111 | I7 | m7, m15 | 0 0 | **0** |"
+     },
+     {
+      "t": "md",
+      "md": "**Connection:** I0 = I4 = I5 = 1, I6 = A, I1 = I2 = I3 = I7 = 0"
+     },
+     {
+      "t": "tutor",
+      "md": "F-nya sama, sambungannya beda. Kalau soal gak nentuin select, dua-duanya bener: tulis aja lu pakai yang mana."
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps6-bcd-official.png",
+      "caption": "select BCD, resmi"
+     }
+    ]
+   },
+   {
+    "title": "HW7 · Analisis state machine (6 Nov)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Soal:** Analyze the state machine. Please write the state table and state diagram."
+     },
+     {
+      "t": "figure",
+      "src": "img/hw/hw7-state-machine.png"
+     },
+     {
+      "t": "md",
+      "md": "D0 = XY  D1 = X'\nQ0∗ = XY  Q1∗ = X'\nZ = XY·Q0 + Q1  → **Mealy** (Z uses the inputs)"
+     },
+     {
+      "t": "md",
+      "md": "| Q0Q1 \\ XY | 00 | 01 | 11 | 10 |\n|---|---|---|---|---|\n| 00 | 01, 0 | 01, 0 | 10, 0 | 00, 0 |\n| 01 | 01, 1 | 01, 1 | 10, 1 | 00, 1 |\n| 10 | 01, 0 | 01, 0 | 10, 1 | 00, 0 |\n| 11 | 01, 1 | 01, 1 | 10, 1 | 00, 1 |\n\nIsi sel: Q0∗Q1∗, Z"
+     }
+    ]
+   },
+   {
+    "title": "HW7 · State table dan diagram",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "A = 00, B = 01, C = 10, D = 11 (bit Q0Q1, kayak dosen)"
+     },
+     {
+      "t": "md",
+      "md": "| S \\ XY | 00 | 01 | 11 | 10 |\n|---|---|---|---|---|\n| A (00) | B, 0 | B, 0 | C, 0 | A, 0 |\n| B (01) | B, 1 | B, 1 | C, 1 | A, 1 |\n| C (10) | B, 0 | B, 0 | C, 1 | A, 0 |\n| D (11) | B, 1 | B, 1 | C, 1 | A, 1 |"
+     },
+     {
+      "t": "md",
+      "md": "- Tiap baris: XY = 00, 01 → **B** · 11 → **C** · 10 → **A**\n- **D gak kecapai**: butuh Q0∗ = XY = 1 (X = 1) dan Q1∗ = X' = 1 (X = 0) barengan"
+     },
+     {
+      "t": "trap",
+      "md": "Self-loop C itu **11/1** (baris C, kolom 11 = C,1). Cek tiap state punya panah buat 00, 01, 11, dan 10."
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps7-diagram-official.png",
+      "caption": "diagram state, resmi (panah = XY di atas Z)"
+     }
+    ]
+   },
+   {
+    "title": "HW8 · Counter mod-9 pakai 74x163 (20 Nov)",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "**Soal:** Please make a modulo-9 counter using 74x163 with LD_L input, draw the connection line and appropriate gate on the following diagram."
+     },
+     {
+      "t": "md",
+      "md": "Berhenti di 15, 9 state → mulai dari 15 − 9 + 1 = **7 = 0111**.\n\n| Pin | Dicolok ke |\n|---|---|\n| CLK | clock |\n| CLR_L, ENP, ENT | +5V (1), lewat R |\n| A, B, C | +5V (1) |\n| D | GND (0) |\n| LD_L | **RCO → NOT (74x04) → LD_L** |\n| QA … QD | output, QA = LSB, QD = MSB |"
+     },
+     {
+      "t": "md",
+      "md": "| Angka | RCO | LD_L | Clock berikutnya |\n|---|---|---|---|\n| 7 … 14 | 0 | 1 | naik |\n| **15** | **1** | **0** | **load 7** |"
+     },
+     {
+      "t": "md",
+      "md": "Juga bener (bukan jawaban dosen): hitung 0 … 8 pakai preset 0000 dan LD_L = QD'."
+     },
+     {
+      "t": "figure",
+      "src": "homework/img/ps8-official.png",
+      "caption": "resmi"
+     }
+    ]
+   },
+   {
+    "title": "Cek terakhir sebelum ujian",
+    "blocks": [
+     {
+      "t": "md",
+      "md": "- Konversi: grup dari **titik**; pecahan nol di **kanan**\n- ' = 0 pas ngubah suku ke minterm\n- DeMorgan: putus garis, **ganti tanda**\n- Mux: tulis baris select, baca pasangan (sisa = 0, sisa = 1)\n- Decoder: NAND dari output active-low, satu input per minterm\n- State machine: urutan Q0Q1, baca baris **sekarang**, 4 panah per state\n- 74x163: _L = aktif di 0, RCO = 1 di 15, CLR decode N − 1\n- Shift register: buang bit terakhir, baru tambah yang baru"
+     },
+     {
+      "t": "tutor",
+      "md": "Lu cuma butuh sekitar 44 di ujian buat lulus. Tulis semua langkah: nilai sebagian itu ada."
+     }
+    ]
+   }
+  ]
+ },
+ {
   "chapter": 1,
   "unit": "Bab",
   "title": "Pengantar logika digital",
