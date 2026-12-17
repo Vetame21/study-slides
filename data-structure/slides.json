@@ -1042,5 +1042,1731 @@
         "a": "Mergesort (algoritma terbaik yang diketahui), menghasilkan O(n log n)."
       }
     }
+  },
+  {
+    "chapter": "4. Lists, Stacks and Queues",
+    "title": "[NOTE] Where chapters 4–7 and 11 come from",
+    "tag": "WHAT",
+    "body": "There is no teacher PPT for this chapter on the site yet. It is written from a classmate's study guide, which follows the course slides and the textbook (Shaffer, Data Structures and Algorithm Analysis in C++). Chapters 9 and 10 follow the teacher's PPT directly. If your PPT says something different, the PPT wins.\n\nHow to read a slide: the text on top is the core idea. The Explain box below goes deeper: an analogy, a small example worked step by step, and why it works.",
+    "quick_check": {
+      "q": "Which book does the course follow?",
+      "a": "Shaffer, Data Structures and Algorithm Analysis in C++."
+    },
+    "id": {
+      "chapter": "4. List, Stack, dan Queue",
+      "title": "[NOTE] Sumber bab 4–7 dan 11",
+      "body": "Belum ada PPT dosen untuk bab ini di situs. Isinya ditulis dari panduan belajar teman sekelas, yang mengikuti slide kuliah dan buku teks (Shaffer, Data Structures and Algorithm Analysis in C++). Bab 9 dan 10 langsung mengikuti PPT dosen. Kalau PPT kamu bilang lain, ikuti PPT.\n\nCara membaca slide: teks di atas adalah inti idenya. Kotak Penjelasan di bawah membahas lebih dalam: analogi, contoh kecil langkah demi langkah, dan kenapa cara itu berhasil.",
+      "quick_check": {
+        "q": "Mata kuliah ini mengikuti buku apa?",
+        "a": "Shaffer, Data Structures and Algorithm Analysis in C++."
+      }
+    }
+  },
+  {
+    "chapter": "4. Lists, Stacks and Queues",
+    "title": "Lists and the Fence",
+    "tag": "WHAT",
+    "body": "A list is an ordered row of elements. The fence marks the current position: insert() and remove() always work right after it.",
+    "quick_check": {
+      "q": "Where does insert() put the new element?",
+      "a": "Right after the fence (first element of the right part)."
+    },
+    "explain": "Analogy: The text cursor in an editor. Typing inserts at the cursor; Delete removes the character to its right.\n\nExample: List (A, B | C, D) with the fence after B. insert(X) → (A, B | X, C, D). remove() → back to (A, B | C, D).\n\nWhy: With one fixed working spot, the operations need no position argument, and a linked list can do them by changing a couple of pointers.",
+    "id": {
+      "chapter": "4. List, Stack, dan Queue",
+      "title": "List dan Fence (Pagar)",
+      "body": "List adalah deretan elemen yang berurutan. Fence menandai posisi saat ini: insert() dan remove() selalu bekerja tepat setelahnya.",
+      "quick_check": {
+        "q": "Di mana insert() menaruh elemen baru?",
+        "a": "Tepat setelah fence (elemen pertama bagian kanan)."
+      },
+      "explain": "Analogi: Kursor teks di editor. Mengetik menyisipkan di kursor; Delete menghapus karakter di kanannya.\n\nContoh: List (A, B | C, D) dengan fence setelah B. insert(X) → (A, B | X, C, D). remove() → kembali ke (A, B | C, D).\n\nKenapa: Dengan satu titik kerja yang tetap, operasi tidak butuh argumen posisi, dan linked list bisa melakukannya hanya dengan mengubah beberapa pointer."
+    }
+  },
+  {
+    "chapter": "4. Lists, Stacks and Queues",
+    "title": "Array-Based List (AList)",
+    "tag": "HOW",
+    "body": "Elements sit side by side in one array. Reading position i is Θ(1); inserting or removing in the middle is Θ(n).",
+    "quick_check": {
+      "q": "Why is insert in an array list Θ(n)?",
+      "a": "All elements after the position must shift one place right."
+    },
+    "code": "bool insert(const Elem& item) {\n  if (rightcnt + leftcnt == maxSize) return false;  // list is full\n  for (int i = leftcnt + rightcnt; i > leftcnt; i--)\n    listArray[i] = listArray[i-1];  // shift right part\n  listArray[leftcnt] = item;\n  rightcnt++;\n  return true;\n}",
+    "explain": "Analogy: A full row in a cinema. When someone arrives for a middle seat, everyone to their right shifts one seat.\n\nExample: [10, 20, 30, 40], insert 15 at position 1: 40, 30 and 20 each move one place right → [10, 15, 20, 30, 40]. That is 3 moves.\n\nWhy: Inserting at position i moves n − i elements. Averaged over all positions that is about n/2 moves, so Θ(n). Appending at the end moves nothing: Θ(1). The array also has a fixed maximum size.",
+    "id": {
+      "chapter": "4. List, Stack, dan Queue",
+      "title": "List Berbasis Array (AList)",
+      "body": "Elemen disimpan berdampingan dalam satu array. Membaca posisi i bernilai Θ(1); menyisipkan atau menghapus di tengah bernilai Θ(n).",
+      "quick_check": {
+        "q": "Kenapa insert di array list Θ(n)?",
+        "a": "Semua elemen setelah posisi itu harus digeser satu tempat ke kanan."
+      },
+      "explain": "Analogi: Satu baris penuh di bioskop. Kalau ada yang datang ke kursi tengah, semua orang di kanannya geser satu kursi.\n\nContoh: [10, 20, 30, 40], sisipkan 15 di posisi 1: 40, 30, dan 20 masing-masing geser satu tempat ke kanan → [10, 15, 20, 30, 40]. Itu 3 kali geser.\n\nKenapa: Menyisipkan di posisi i menggeser n − i elemen. Dirata-rata untuk semua posisi, sekitar n/2 geser, jadi Θ(n). Menambah di akhir tidak menggeser apa pun: Θ(1). Array juga punya ukuran maksimum yang tetap."
+    }
+  },
+  {
+    "chapter": "4. Lists, Stacks and Queues",
+    "title": "Linked List with a Header Node",
+    "tag": "HOW",
+    "body": "Each node points to the next one. An empty header node at the front means the empty list and the front of the list need no special case.",
+    "quick_check": {
+      "q": "What does the header node save us from?",
+      "a": "Special cases for the empty list and for inserting at the front."
+    },
+    "code": "bool insert(const Elem& item) {   // insert after fence\n  fence->next = new Link<Elem>(item, fence->next);\n  if (tail == fence) tail = fence->next;  // new tail\n  rightcnt++;\n  return true;\n}",
+    "explain": "Analogy: A train that always has a locomotive. There is always a car to hook the next one onto, even when no passenger car is attached yet.\n\nExample: Empty list: head → [header] → NULL, and fence = header. insert(7) just sets header->next = new node(7). No \"if the list is empty\" check is needed.\n\nWhy: The fence points to the node before the current position, so insert/remove there change one or two pointers: Θ(1). But reaching position i means walking i nodes from the head: Θ(n). prev() also walks from the head, because nodes only point forward.",
+    "id": {
+      "chapter": "4. List, Stack, dan Queue",
+      "title": "Linked List dengan Header Node",
+      "body": "Setiap node menunjuk ke node berikutnya. Header node kosong di depan membuat list kosong dan bagian depan list tidak butuh kasus khusus.",
+      "quick_check": {
+        "q": "Header node menghindarkan kita dari apa?",
+        "a": "Kasus khusus untuk list kosong dan sisip di depan."
+      },
+      "explain": "Analogi: Kereta yang selalu punya lokomotif. Selalu ada gerbong untuk menyambung gerbong berikutnya, bahkan saat belum ada gerbong penumpang.\n\nContoh: List kosong: head → [header] → NULL, dan fence = header. insert(7) cukup mengatur header->next = node baru(7). Tidak perlu cek \"kalau list kosong\".\n\nKenapa: Fence menunjuk node sebelum posisi saat ini, jadi insert/remove di sana hanya mengubah satu atau dua pointer: Θ(1). Tapi mencapai posisi i berarti berjalan i node dari head: Θ(n). prev() juga berjalan dari head, karena node hanya menunjuk ke depan."
+    }
+  },
+  {
+    "chapter": "4. Lists, Stacks and Queues",
+    "title": "Array List vs Linked List",
+    "tag": "WHY",
+    "body": "Array: fast access by position, slow insert, fixed size. Linked: fast insert at the fence, slow access by position, one extra pointer per element.",
+    "quick_check": {
+      "q": "Which list gives Θ(1) access to the i-th element?",
+      "a": "The array-based list."
+    },
+    "formula": [
+      "n > \\frac{DE}{P + E}"
+    ],
+    "explain": "Analogy: Numbered lockers vs a treasure hunt. With lockers you walk straight to number 57. In a treasure hunt each clue only tells you where the next one is.\n\nExample: Element size E = 4 bytes, pointer size P = 4 bytes, array of D = 100 slots. Break-even n = DE / (P + E) = 400 / 8 = 50. Below 50 elements the linked list uses less space; above 50 the array does.\n\nWhy: The array always pays for all D slots, DE bytes, even the empty ones. The linked list pays only for what it holds, but each element costs P + E. It wins while n(P + E) < DE.",
+    "id": {
+      "chapter": "4. List, Stack, dan Queue",
+      "title": "Array List vs Linked List",
+      "body": "Array: akses posisi cepat, insert lambat, ukuran tetap. Linked: insert di fence cepat, akses posisi lambat, satu pointer tambahan per elemen.",
+      "quick_check": {
+        "q": "List mana yang memberi akses Θ(1) ke elemen ke-i?",
+        "a": "List berbasis array."
+      },
+      "explain": "Analogi: Loker bernomor vs perburuan harta karun. Dengan loker kamu langsung ke nomor 57. Di perburuan harta karun, setiap petunjuk hanya memberi tahu di mana petunjuk berikutnya.\n\nContoh: Ukuran elemen E = 4 byte, ukuran pointer P = 4 byte, array D = 100 slot. Titik impas n = DE / (P + E) = 400 / 8 = 50. Di bawah 50 elemen linked list lebih hemat; di atas 50 array yang lebih hemat.\n\nKenapa: Array selalu membayar semua D slot, DE byte, termasuk yang kosong. Linked list hanya membayar yang diisi, tapi setiap elemen berbiaya P + E. Linked list menang selama n(P + E) < DE."
+    }
+  },
+  {
+    "chapter": "4. Lists, Stacks and Queues",
+    "title": "Freelists",
+    "tag": "HOW",
+    "body": "Keep removed nodes in a spare list and reuse them, instead of calling new and delete every time.",
+    "quick_check": {
+      "q": "What does a freelist reuse?",
+      "a": "Nodes that were removed earlier."
+    },
+    "explain": "Analogy: A restaurant washes and reuses its plates instead of buying new ones for every customer.\n\nExample: remove() three nodes → the freelist holds 3. The next three insert() calls take nodes from the freelist; only the 4th insert calls new.\n\nWhy: new and delete ask the system for memory, which is slow. Taking a node from the freelist is just moving one pointer: Θ(1). Shaffer overloads operator new/delete in the Link class to do this automatically.",
+    "id": {
+      "chapter": "4. List, Stack, dan Queue",
+      "title": "Freelist",
+      "body": "Simpan node yang dihapus di list cadangan dan pakai lagi, daripada memanggil new dan delete setiap kali.",
+      "quick_check": {
+        "q": "Apa yang dipakai ulang oleh freelist?",
+        "a": "Node yang sebelumnya sudah dihapus."
+      },
+      "explain": "Analogi: Restoran mencuci dan memakai ulang piringnya, bukan membeli piring baru untuk setiap pelanggan.\n\nContoh: remove() tiga node → freelist berisi 3. Tiga panggilan insert() berikutnya mengambil node dari freelist; baru insert ke-4 yang memanggil new.\n\nKenapa: new dan delete meminta memori ke sistem, dan itu lambat. Mengambil node dari freelist cukup memindahkan satu pointer: Θ(1). Shaffer meng-overload operator new/delete di kelas Link agar ini terjadi otomatis."
+    }
+  },
+  {
+    "chapter": "4. Lists, Stacks and Queues",
+    "title": "Doubly Linked List",
+    "tag": "HOW",
+    "body": "Each node has prev and next pointers. To insert after node A, set four links and change A->next last.",
+    "quick_check": {
+      "q": "Which link must be overwritten last?",
+      "a": "A->next, because it is the only way to reach B."
+    },
+    "code": "A->next->prev = newNode;   // B->prev\nnewNode->next = A->next;   // = B\nnewNode->prev = A;\nA->next = newNode;         // last!",
+    "explain": "Analogy: People holding hands in a line. If A lets go of B before the newcomer holds B's hand, nobody knows where B is any more.\n\nExample: A ⇄ B, insert N: B->prev = N; N->next = B; N->prev = A; A->next = N → A ⇄ N ⇄ B.\n\nWhy: A->next is the only way we can still reach B. Overwrite it first and B is lost. The 2024 Paper B exam had exactly this trap.",
+    "wrong_right": {
+      "wrong": "newNode->prev = A;\nnewNode->next = A->next;\nA->next = newNode;\nA->next->prev = newNode;  // = newNode->prev!",
+      "right": "A->next->prev = newNode;\nnewNode->next = A->next;\nnewNode->prev = A;\nA->next = newNode;",
+      "reason": "After A->next = newNode, the expression A->next->prev means newNode->prev, so B->prev is never fixed. This was option (D) in the 2024 Paper B exam; (C) is correct."
+    },
+    "id": {
+      "chapter": "4. List, Stack, dan Queue",
+      "title": "Doubly Linked List",
+      "body": "Setiap node punya pointer prev dan next. Untuk menyisipkan setelah node A, atur empat link dan ubah A->next paling akhir.",
+      "quick_check": {
+        "q": "Link mana yang harus ditimpa paling akhir?",
+        "a": "A->next, karena itu satu-satunya jalan ke B."
+      },
+      "explain": "Analogi: Orang bergandengan tangan dalam satu baris. Kalau A melepas tangan B sebelum orang baru memegang tangan B, tidak ada lagi yang tahu di mana B.\n\nContoh: A ⇄ B, sisipkan N: B->prev = N; N->next = B; N->prev = A; A->next = N → A ⇄ N ⇄ B.\n\nKenapa: A->next satu-satunya jalan yang masih bisa mencapai B. Kalau ditimpa duluan, B hilang. Ujian 2024 Paper B punya jebakan persis seperti ini.",
+      "wrong_right_reason": "Setelah A->next = newNode, ekspresi A->next->prev berarti newNode->prev, jadi B->prev tidak pernah diperbaiki. Ini opsi (D) di ujian 2024 Paper B; yang benar (C)."
+    }
+  },
+  {
+    "chapter": "4. Lists, Stacks and Queues",
+    "title": "Stack (LIFO)",
+    "tag": "WHAT",
+    "body": "A stack only adds and removes at the top: last in, first out. push, pop and topValue are all Θ(1).",
+    "quick_check": {
+      "q": "push(1), push(2), pop(), push(3): what is on top?",
+      "a": "3 (the stack holds 1, 3)."
+    },
+    "explain": "Analogy: A stack of plates: you put a plate on top and take the top one off.\n\nExample: push 1, push 2, pop → returns 2, push 3: the stack is [1, 3] and the top is 3.\n\nWhy: Only the top is touched, so nothing has to shift. In an array the top is an index; in a linked list it is the first node. Either way each operation is a constant amount of work.",
+    "id": {
+      "chapter": "4. List, Stack, dan Queue",
+      "title": "Stack (LIFO)",
+      "body": "Stack hanya menambah dan menghapus di atas (top): last in, first out. push, pop, dan topValue semuanya Θ(1).",
+      "quick_check": {
+        "q": "push(1), push(2), pop(), push(3): apa yang di top?",
+        "a": "3 (stack berisi 1, 3)."
+      },
+      "explain": "Analogi: Tumpukan piring: kamu menaruh piring di atas dan mengambil yang paling atas.\n\nContoh: push 1, push 2, pop → mengembalikan 2, push 3: stack berisi [1, 3] dan top-nya 3.\n\nKenapa: Hanya top yang disentuh, jadi tidak ada yang perlu digeser. Di array, top adalah indeks; di linked list, top adalah node pertama. Dua-duanya membuat setiap operasi butuh kerja yang konstan."
+    }
+  },
+  {
+    "chapter": "4. Lists, Stacks and Queues",
+    "title": "Stack Applications",
+    "tag": "WHY",
+    "body": "Use a stack whenever the last thing opened must be closed first: brackets, recursion, postfix expressions.",
+    "quick_check": {
+      "q": "For \"( [ ) ]\", where does the check fail?",
+      "a": "At ')': the popped bracket is '[', which does not match."
+    },
+    "explain": "Analogy: Boxes inside boxes: you must close the innermost box before the one around it.\n\nExample: Brackets \"( [ ] )\": ( push, [ push, ] pops [ ✓, ) pops ( ✓, stack empty → balanced. Postfix 3 4 + 2 *: push 3, push 4, + → 7, push 2, * → 14.\n\nWhy: Brackets close in the reverse order of opening, which is exactly LIFO. A recursive call also waits for its inner call to finish first, so the computer keeps calls on a stack (activation records with parameters, local variables and the return address). That is why any recursion can be rewritten as a loop with your own stack.",
+    "id": {
+      "chapter": "4. List, Stack, dan Queue",
+      "title": "Kegunaan Stack",
+      "body": "Pakai stack setiap kali hal yang terakhir dibuka harus ditutup duluan: kurung, rekursi, ekspresi postfix.",
+      "quick_check": {
+        "q": "Untuk \"( [ ) ]\", di mana pengecekan gagal?",
+        "a": "Di ')': yang di-pop adalah '[', tidak cocok."
+      },
+      "explain": "Analogi: Kotak di dalam kotak: kamu harus menutup kotak paling dalam sebelum kotak yang membungkusnya.\n\nContoh: Kurung \"( [ ] )\": ( push, [ push, ] pop [ ✓, ) pop ( ✓, stack kosong → seimbang. Postfix 3 4 + 2 *: push 3, push 4, + → 7, push 2, * → 14.\n\nKenapa: Kurung ditutup dalam urutan terbalik dari pembukaannya, persis LIFO. Pemanggilan rekursif juga menunggu pemanggilan di dalamnya selesai dulu, jadi komputer menyimpan pemanggilan di stack (activation record berisi parameter, variabel lokal, dan alamat kembali). Itu sebabnya rekursi apa pun bisa ditulis ulang sebagai loop dengan stack sendiri."
+    }
+  },
+  {
+    "chapter": "4. Lists, Stacks and Queues",
+    "title": "Queue (FIFO) and the Circular Queue",
+    "tag": "WHAT",
+    "body": "A queue adds at the rear and removes at the front: first in, first out. In an array both ends move forward and wrap around with % size. Slide convention: front = first element, rear = last element.",
+    "quick_check": {
+      "q": "size = 6, rear = 5: where does the next enqueue go?",
+      "a": "Index (5+1) % 6 = 0."
+    },
+    "code": "void enqueue(const Elem& it) { rear = (rear+1) % size; listArray[rear] = it; }\nElem dequeue() { Elem it = listArray[front]; front = (front+1) % size; return it; }",
+    "explain": "Analogy: The canteen queue. The circular version is a round table: after the last seat you continue at the first.\n\nExample: size 6, front 2, rear 4. enqueue → rear 5; enqueue → rear (5 + 1) % 6 = 0; dequeue → front 3. (This is 2024 Paper A, I(1).)\n\nWhy: Shifting all elements left on every dequeue would cost Θ(n). Moving the front index instead costs Θ(1), and % size lets the rear reuse the slots freed at the start of the array.",
+    "id": {
+      "chapter": "4. List, Stack, dan Queue",
+      "title": "Queue (FIFO) dan Circular Queue",
+      "body": "Queue menambah di belakang (rear) dan menghapus di depan (front): first in, first out. Di array, kedua ujung maju dan berputar dengan % size. Konvensi slide: front = elemen pertama, rear = elemen terakhir.",
+      "quick_check": {
+        "q": "size = 6, rear = 5: enqueue berikutnya ke mana?",
+        "a": "Indeks (5+1) % 6 = 0."
+      },
+      "explain": "Analogi: Antrean kantin. Versi melingkar seperti meja bundar: setelah kursi terakhir kamu lanjut ke kursi pertama.\n\nContoh: size 6, front 2, rear 4. enqueue → rear 5; enqueue → rear (5 + 1) % 6 = 0; dequeue → front 3. (Ini 2024 Paper A, I(1).)\n\nKenapa: Menggeser semua elemen ke kiri setiap dequeue akan berbiaya Θ(n). Memindahkan indeks front cukup Θ(1), dan % size membuat rear bisa memakai lagi slot yang sudah kosong di awal array."
+    }
+  },
+  {
+    "chapter": "4. Lists, Stacks and Queues",
+    "title": "Full and Empty Circular Queue",
+    "tag": "REMEMBER",
+    "body": "Empty: front == (rear + 1) % size. Full: front == (rear + 2) % size. So the array holds at most size − 1 elements.",
+    "quick_check": {
+      "q": "size = 6, front = 2: which rear means full?",
+      "a": "rear = 0, since (0 + 2) % 6 = 2."
+    },
+    "explain": "Analogy: A clock with only 6 hours: from the hand positions alone you cannot tell \"0 hours passed\" from \"6 hours passed\".\n\nExample: size 4, front 0. Empty: rear 3, since (3 + 1) % 4 = 0. Add three elements → rear 0, 1, 2. Now (2 + 2) % 4 = 0 = front → full. A fourth element would make rear 3 again, which looks exactly like empty.\n\nWhy: front and rear can only form size different gaps, but a queue can hold 0 … size elements: size + 1 cases. One slot is sacrificed so full and empty look different. Length = (rear + size − front + 1) % size. Other books let rear point to the first free slot: then empty is front == rear and full is (rear + 1) % size == front. In the exam, say which convention you use.",
+    "id": {
+      "chapter": "4. List, Stack, dan Queue",
+      "title": "Circular Queue Penuh dan Kosong",
+      "body": "Kosong: front == (rear + 1) % size. Penuh: front == (rear + 2) % size. Jadi array menampung paling banyak size − 1 elemen.",
+      "quick_check": {
+        "q": "size = 6, front = 2: rear berapa artinya penuh?",
+        "a": "rear = 0, karena (0 + 2) % 6 = 2."
+      },
+      "explain": "Analogi: Jam yang hanya punya 6 jam: dari posisi jarum saja kamu tidak bisa membedakan \"0 jam berlalu\" dari \"6 jam berlalu\".\n\nContoh: size 4, front 0. Kosong: rear 3, karena (3 + 1) % 4 = 0. Tambah tiga elemen → rear 0, 1, 2. Sekarang (2 + 2) % 4 = 0 = front → penuh. Elemen keempat akan membuat rear 3 lagi, persis terlihat seperti kosong.\n\nKenapa: front dan rear hanya bisa membentuk size jarak berbeda, padahal queue bisa berisi 0 … size elemen: size + 1 kasus. Satu slot dikorbankan supaya penuh dan kosong terlihat beda. Panjang = (rear + size − front + 1) % size. Buku lain membuat rear menunjuk slot kosong pertama: maka kosong adalah front == rear dan penuh (rear + 1) % size == front. Di ujian, sebutkan konvensi yang kamu pakai."
+    }
+  },
+  {
+    "chapter": "4. Lists, Stacks and Queues",
+    "title": "Chapter 4 Cheat Sheet",
+    "tag": "REMEMBER",
+    "body": "Array list: access Θ(1), insert/remove Θ(n).\nLinked list: insert/remove at fence Θ(1), access Θ(n), search in a sorted linked list still Θ(n) (no binary search without random access).\nDoubly linked: overwrite A->next last.\nStack: LIFO, all ops Θ(1).\nQueue: FIFO, circular array, full = (rear+2)%size == front.\nReversing the first m nodes of a list: Θ(m).",
+    "quick_check": {
+      "q": "Search in a sorted linked list costs?",
+      "a": "Θ(n)."
+    },
+    "id": {
+      "chapter": "4. List, Stack, dan Queue",
+      "title": "Ringkasan Bab 4",
+      "body": "Array list: akses Θ(1), insert/remove Θ(n).\nLinked list: insert/remove di fence Θ(1), akses Θ(n), mencari di linked list terurut tetap Θ(n) (tanpa akses acak tidak bisa binary search).\nDoubly linked: timpa A->next paling akhir.\nStack: LIFO, semua operasi Θ(1).\nQueue: FIFO, array melingkar, penuh = (rear+2)%size == front.\nMembalik m node pertama list: Θ(m).",
+      "quick_check": {
+        "q": "Mencari di linked list terurut butuh?",
+        "a": "Θ(n)."
+      }
+    }
+  },
+  {
+    "chapter": "5. Binary Trees",
+    "title": "Binary Tree Terms",
+    "tag": "WHAT",
+    "body": "Every node has at most a left and a right child. Height = number of levels (the course convention).",
+    "quick_check": {
+      "q": "A tree has levels 0, 1, 2. What is its height?",
+      "a": "3 (height = number of levels)."
+    },
+    "explain": "Analogy: A family tree where every parent has at most two children.\n\nExample: Root A, children B and C, B has a child D. Levels 0, 1, 2 → height 3. Depth of D = 2 (edges from the root). Leaves: C and D. Internal nodes: A and B.\n\nWhy: Level d holds at most 2^d nodes, because each level can at most double the one above. That doubling is where every log n in tree costs comes from: n nodes fit in about log₂ n levels.",
+    "id": {
+      "chapter": "5. Pohon Biner",
+      "title": "Istilah Pohon Biner",
+      "body": "Setiap node punya paling banyak anak kiri dan anak kanan. Height = jumlah level (konvensi kuliah).",
+      "quick_check": {
+        "q": "Pohon punya level 0, 1, 2. Berapa height-nya?",
+        "a": "3 (height = jumlah level)."
+      },
+      "explain": "Analogi: Silsilah keluarga di mana setiap orang tua punya paling banyak dua anak.\n\nContoh: Root A, anak B dan C, B punya anak D. Level 0, 1, 2 → height 3. Depth D = 2 (jumlah edge dari root). Leaf: C dan D. Internal node: A dan B.\n\nKenapa: Level d berisi paling banyak 2^d node, karena setiap level paling banyak dua kali level di atasnya. Penggandaan itulah asal semua log n di biaya pohon: n node muat dalam sekitar log₂ n level."
+    }
+  },
+  {
+    "chapter": "5. Binary Trees",
+    "title": "Full and Complete Binary Trees",
+    "tag": "WHAT",
+    "body": "Full: every node has 0 or 2 children. Complete: filled level by level, left to right, with no gaps.",
+    "quick_check": {
+      "q": "How many nodes can a complete tree of height 3 have?",
+      "a": "From 4 to 7."
+    },
+    "formula": [
+      "2^{h-1} \\le n \\le 2^h - 1"
+    ],
+    "explain": "Analogy: Complete is a cinema filled seat by seat, row by row, starting front left. Full is a family where every parent has either no children or exactly two.\n\nExample: Complete tree of height 3: at least 4 nodes (levels 0 and 1 full = 3, plus 1 on level 2), at most 7 (all three levels full).\n\nWhy: The first h − 1 levels are full: 2^(h−1) − 1 nodes. The last level adds 1 to 2^(h−1). So 2^(h−1) ≤ n ≤ 2^h − 1. Complete is the most compact shape, which is why heaps use it. Careful: in Chinese books 满二叉树 often means 'perfect' (all levels full), which is also full.",
+    "id": {
+      "chapter": "5. Pohon Biner",
+      "title": "Full dan Complete Binary Tree",
+      "body": "Full: setiap node punya 0 atau 2 anak. Complete: diisi level demi level, kiri ke kanan, tanpa celah.",
+      "quick_check": {
+        "q": "Berapa node yang bisa dimiliki complete tree dengan height 3?",
+        "a": "Dari 4 sampai 7."
+      },
+      "explain": "Analogi: Complete seperti bioskop yang diisi kursi demi kursi, baris demi baris, mulai dari depan kiri. Full seperti keluarga di mana setiap orang tua punya nol anak atau tepat dua.\n\nContoh: Complete tree dengan height 3: minimal 4 node (level 0 dan 1 penuh = 3, ditambah 1 di level 2), maksimal 7 (ketiga level penuh).\n\nKenapa: h − 1 level pertama penuh: 2^(h−1) − 1 node. Level terakhir menambah 1 sampai 2^(h−1). Jadi 2^(h−1) ≤ n ≤ 2^h − 1. Complete adalah bentuk paling padat, karena itu heap memakainya. Hati-hati: di buku Mandarin 满二叉树 sering berarti 'perfect' (semua level penuh), yang juga full."
+    }
+  },
+  {
+    "chapter": "5. Binary Trees",
+    "title": "n0 = n2 + 1",
+    "tag": "REMEMBER",
+    "body": "In every non-empty binary tree: leaves = (nodes with two children) + 1. A full tree with L leaves has 2L − 1 nodes.",
+    "quick_check": {
+      "q": "A full binary tree has 32 leaves. How many nodes?",
+      "a": "2·32 − 1 = 63."
+    },
+    "explain": "Analogy: A knockout tournament. Every match (a node with two children) knocks out one player, and one champion is left, so L players need L − 1 matches.\n\nExample: Root with two children, and the left child has two children: n2 = 2, leaves = 3 ✓. Full tree with 32 leaves: 31 internal nodes, 63 in total (2024 Paper B).\n\nWhy: Count the edges in two ways. Every node except the root has one edge from its parent: n0 + n1 + n2 − 1. Every node sends one edge per child: n1 + 2·n2. Set them equal and n1 cancels: n0 = n2 + 1.",
+    "id": {
+      "chapter": "5. Pohon Biner",
+      "title": "n0 = n2 + 1",
+      "body": "Di setiap pohon biner tidak kosong: jumlah leaf = (node dengan dua anak) + 1. Full tree dengan L leaf punya 2L − 1 node.",
+      "quick_check": {
+        "q": "Full binary tree punya 32 leaf. Berapa total node?",
+        "a": "2·32 − 1 = 63."
+      },
+      "explain": "Analogi: Turnamen sistem gugur. Setiap pertandingan (node dengan dua anak) menyingkirkan satu pemain, dan tersisa satu juara, jadi L pemain butuh L − 1 pertandingan.\n\nContoh: Root dengan dua anak, dan anak kiri punya dua anak: n2 = 2, leaf = 3 ✓. Full tree dengan 32 leaf: 31 internal node, total 63 (2024 Paper B).\n\nKenapa: Hitung edge dengan dua cara. Setiap node kecuali root punya satu edge dari parent-nya: n0 + n1 + n2 − 1. Setiap node mengirim satu edge per anak: n1 + 2·n2. Samakan, dan n1 hilang: n0 = n2 + 1."
+    }
+  },
+  {
+    "chapter": "5. Binary Trees",
+    "title": "Storing a Complete Tree in an Array",
+    "tag": "HOW",
+    "body": "Number the nodes level by level from 0. Then the children of i are 2i + 1 and 2i + 2, and its parent is (i − 1) / 2. No pointers needed.",
+    "quick_check": {
+      "q": "In the array, what are the children of index 3?",
+      "a": "7 and 8."
+    },
+    "explain": "Analogy: House numbers on a street: you can work out where the neighbours live from your own number.\n\nExample: Array [A, B, C, D, E, F]. B is index 1 → children 3 and 4 = D and E. F is index 5 → parent (5 − 1) / 2 = 2 = C.\n\nWhy: A complete tree has no gaps, so numbering it level by level leaves no holes in the array and the formulas always land on the right node. This is how heaps are stored. Other trees use BinNode objects with left and right pointers, and about half of those pointers are NULL.",
+    "id": {
+      "chapter": "5. Pohon Biner",
+      "title": "Menyimpan Complete Tree di Array",
+      "body": "Beri nomor node level demi level mulai dari 0. Maka anak dari i adalah 2i + 1 dan 2i + 2, dan parent-nya (i − 1) / 2. Tidak perlu pointer.",
+      "quick_check": {
+        "q": "Di array, anak dari indeks 3 adalah?",
+        "a": "7 dan 8."
+      },
+      "explain": "Analogi: Nomor rumah di satu jalan: kamu bisa menghitung di mana tetangga tinggal dari nomormu sendiri.\n\nContoh: Array [A, B, C, D, E, F]. B di indeks 1 → anak 3 dan 4 = D dan E. F di indeks 5 → parent (5 − 1) / 2 = 2 = C.\n\nKenapa: Complete tree tidak punya celah, jadi penomoran level demi level tidak meninggalkan lubang di array dan rumusnya selalu tepat ke node yang benar. Begitulah heap disimpan. Pohon lain memakai objek BinNode dengan pointer left dan right, dan sekitar separuh pointer itu bernilai NULL."
+    }
+  },
+  {
+    "chapter": "5. Binary Trees",
+    "title": "Traversals",
+    "tag": "HOW",
+    "body": "Preorder: root, left, right. Inorder: left, root, right. Postorder: left, right, root. Level order: row by row with a queue.",
+    "quick_check": {
+      "q": "Which traversal visits the root last?",
+      "a": "Postorder."
+    },
+    "code": "void preorder(BinNode<Elem>* rt) {\n  if (rt == NULL) return;\n  visit(rt);\n  preorder(rt->left());\n  preorder(rt->right());\n}",
+    "explain": "Analogy: Introducing a family. Pre: say your own name, then introduce your children. Post: introduce the children first, then yourself.\n\nExample: Tree A(B(D, E), C): pre A B D E C; in D B E A C; post D E B C A; level A B C D E.\n\nWhy: The name tells where the root goes: PRE before the children, IN between, POST after. Each node is visited once, so all four are Θ(n). In a BST, inorder gives the keys sorted, because everything on the left is smaller.",
+    "id": {
+      "chapter": "5. Pohon Biner",
+      "title": "Traversal",
+      "body": "Preorder: root, kiri, kanan. Inorder: kiri, root, kanan. Postorder: kiri, kanan, root. Level order: baris demi baris dengan queue.",
+      "quick_check": {
+        "q": "Traversal mana yang mengunjungi root paling akhir?",
+        "a": "Postorder."
+      },
+      "explain": "Analogi: Memperkenalkan keluarga. Pre: sebut namamu dulu, lalu kenalkan anak-anakmu. Post: kenalkan anak-anak dulu, baru dirimu.\n\nContoh: Pohon A(B(D, E), C): pre A B D E C; in D B E A C; post D E B C A; level A B C D E.\n\nKenapa: Namanya memberi tahu posisi root: PRE sebelum anak, IN di tengah, POST sesudah. Setiap node dikunjungi sekali, jadi keempatnya Θ(n). Di BST, inorder menghasilkan key terurut, karena semua yang di kiri lebih kecil."
+    }
+  },
+  {
+    "chapter": "5. Binary Trees",
+    "title": "Rebuilding a Tree from Two Traversals",
+    "tag": "HOW",
+    "body": "Preorder or postorder tells you the root. The inorder then splits the rest into the left and the right subtree. Repeat on each part.",
+    "quick_check": {
+      "q": "Postorder ends with A. What is A?",
+      "a": "The root."
+    },
+    "explain": "Analogy: Finding the middle candle on a cake first, then cutting the cake into a left and a right half.\n\nExample: Post DECBFA, in DBCEAF. Root A (last in post). Inorder: DBCE | A | F. Left part's post DECB → root B → inorder D | B | CE. Part CE: post EC → root C, E is its right child. So pre = A B D C E F (2024 Paper B).\n\nWhy: Inorder alone cannot tell which node is the root. Pre or post alone cannot tell left from right. Together they can. Pre + post is not enough: for A with one child B, pre AB and post BA are the same whether B is on the left or the right.",
+    "id": {
+      "chapter": "5. Pohon Biner",
+      "title": "Membangun Ulang Pohon dari Dua Traversal",
+      "body": "Preorder atau postorder memberi tahu root-nya. Inorder lalu membagi sisanya menjadi subtree kiri dan kanan. Ulangi untuk setiap bagian.",
+      "quick_check": {
+        "q": "Postorder berakhir dengan A. A itu apa?",
+        "a": "Root."
+      },
+      "explain": "Analogi: Mencari lilin di tengah kue dulu, lalu memotong kue menjadi bagian kiri dan kanan.\n\nContoh: Post DECBFA, in DBCEAF. Root A (terakhir di post). Inorder: DBCE | A | F. Post bagian kiri DECB → root B → inorder D | B | CE. Bagian CE: post EC → root C, E anak kanannya. Jadi pre = A B D C E F (2024 Paper B).\n\nKenapa: Inorder saja tidak bisa memberi tahu mana root-nya. Pre atau post saja tidak bisa membedakan kiri dan kanan. Berdua baru bisa. Pre + post tidak cukup: untuk A dengan satu anak B, pre AB dan post BA sama saja entah B di kiri atau di kanan."
+    }
+  },
+  {
+    "chapter": "5. Binary Trees",
+    "title": "Binary Search Tree (BST)",
+    "tag": "WHAT",
+    "body": "Left subtree smaller, right subtree greater or equal (equal goes right, slide convention). Search and insert follow one path from the root.",
+    "quick_check": {
+      "q": "Insert 50, 30, 70 into an empty BST. Where is 70?",
+      "a": "Right child of 50."
+    },
+    "explain": "Analogy: The 'higher or lower?' number guessing game: every answer throws away a whole range.\n\nExample: Insert 50, 30, 70, 20: 30 < 50 → left; 70 ≥ 50 → right; 20 < 50 → left, 20 < 30 → left. Search 20: 50 → 30 → 20, three comparisons.\n\nWhy: Each step throws away one whole subtree, so the cost is the height. Balanced: Θ(log n). But inserting sorted keys 1, 2, 3, 4, 5 makes a chain of height 5, and then it is Θ(n) like a list.",
+    "images": [
+      {
+        "src": "img/bst-exam-b.svg",
+        "caption": {
+          "en": "BST after inserting 50, 30, 20, 40, 70, 60, 80, 90, 10, 15 (2024 Paper B).",
+          "id": "BST setelah menyisipkan 50, 30, 20, 40, 70, 60, 80, 90, 10, 15 (2024 Paper B)."
+        }
+      }
+    ],
+    "id": {
+      "chapter": "5. Pohon Biner",
+      "title": "Binary Search Tree (BST)",
+      "body": "Subtree kiri lebih kecil, subtree kanan lebih besar atau sama (yang sama ke kanan, konvensi slide). Search dan insert mengikuti satu jalur dari root.",
+      "quick_check": {
+        "q": "Sisipkan 50, 30, 70 ke BST kosong. 70 di mana?",
+        "a": "Anak kanan 50."
+      },
+      "explain": "Analogi: Permainan tebak angka 'lebih besar atau lebih kecil?': setiap jawaban membuang satu rentang sekaligus.\n\nContoh: Sisipkan 50, 30, 70, 20: 30 < 50 → kiri; 70 ≥ 50 → kanan; 20 < 50 → kiri, 20 < 30 → kiri. Cari 20: 50 → 30 → 20, tiga perbandingan.\n\nKenapa: Setiap langkah membuang satu subtree utuh, jadi biayanya = height. Seimbang: Θ(log n). Tapi menyisipkan key terurut 1, 2, 3, 4, 5 membuat rantai setinggi 5, dan jadinya Θ(n) seperti list."
+    }
+  },
+  {
+    "chapter": "5. Binary Trees",
+    "title": "Removing from a BST",
+    "tag": "HOW",
+    "body": "Leaf: just delete it. One child: the child takes its place. Two children: copy in the smallest key of the right subtree, then delete that node.",
+    "quick_check": {
+      "q": "Delete a node with two children: what replaces it?",
+      "a": "The minimum of its right subtree."
+    },
+    "explain": "Analogy: A manager leaves. No team: the desk is just removed. One employee: that person moves up. Two teams: the most junior person of the right team takes over, because they fit between both teams.\n\nExample: In the tree shown, delete 30 (children 20 and 40). The smallest key in its right subtree is 40 → copy 40 into 30's node and delete the old 40 leaf. Preorder after: 50 40 20 10 15 70 60 80 90.\n\nWhy: The minimum of the right subtree is bigger than everything on the left and smaller than everything else on the right, so the BST order stays correct. It never has a left child, so removing it is always one of the easy cases.",
+    "images": [
+      {
+        "src": "img/bst-exam-b.svg",
+        "caption": {
+          "en": "Same BST: 40 is a leaf, 30 has two children.",
+          "id": "BST yang sama: 40 adalah leaf, 30 punya dua anak."
+        }
+      }
+    ],
+    "id": {
+      "chapter": "5. Pohon Biner",
+      "title": "Menghapus dari BST",
+      "body": "Leaf: langsung hapus. Satu anak: anaknya menggantikan posisinya. Dua anak: salin key terkecil dari subtree kanan ke dalamnya, lalu hapus node itu.",
+      "quick_check": {
+        "q": "Menghapus node dengan dua anak: diganti dengan apa?",
+        "a": "Nilai minimum dari subtree kanannya."
+      },
+      "explain": "Analogi: Seorang manajer keluar. Tanpa tim: mejanya langsung dihapus. Satu karyawan: orang itu naik. Dua tim: orang paling junior dari tim kanan yang menggantikan, karena dia pas di antara kedua tim.\n\nContoh: Di pohon contoh, hapus 30 (anak 20 dan 40). Key terkecil di subtree kanannya adalah 40 → salin 40 ke node 30 dan hapus leaf 40 yang lama. Preorder sesudahnya: 50 40 20 10 15 70 60 80 90.\n\nKenapa: Minimum subtree kanan lebih besar dari semua yang di kiri dan lebih kecil dari semua yang lain di kanan, jadi urutan BST tetap benar. Node itu tidak pernah punya anak kiri, jadi menghapusnya selalu termasuk kasus mudah."
+    }
+  },
+  {
+    "chapter": "5. Binary Trees",
+    "title": "Heaps",
+    "tag": "WHAT",
+    "body": "A max-heap is a complete tree where every parent is ≥ its children, so the maximum is at the root. It is stored in an array.",
+    "quick_check": {
+      "q": "Where is the largest value in a max-heap?",
+      "a": "At the root, index 0."
+    },
+    "explain": "Analogy: A company where every boss earns more than their own staff. The CEO earns the most, but two people in different teams can be in any order.\n\nExample: Insert 60 into [50, 30, 40]: put it at index 3. Parent index 1 (30) < 60 → swap → [50, 60, 40, 30]. Parent index 0 (50) < 60 → swap → [60, 50, 40, 30].\n\nWhy: insert sifts the new value up and removemax sifts the last value down from the root. Each fixes only one root-to-leaf path, and a complete tree has height log n, so both are Θ(log n). That makes a heap a good priority queue.",
+    "id": {
+      "chapter": "5. Pohon Biner",
+      "title": "Heap",
+      "body": "Max-heap adalah complete tree di mana setiap parent ≥ anak-anaknya, jadi nilai maksimum ada di root. Disimpan di array.",
+      "quick_check": {
+        "q": "Di mana nilai terbesar di max-heap?",
+        "a": "Di root, indeks 0."
+      },
+      "explain": "Analogi: Perusahaan di mana setiap atasan bergaji lebih besar dari stafnya sendiri. CEO bergaji paling besar, tapi dua orang di tim berbeda bisa urutan apa saja.\n\nContoh: Sisipkan 60 ke [50, 30, 40]: taruh di indeks 3. Parent indeks 1 (30) < 60 → tukar → [50, 60, 40, 30]. Parent indeks 0 (50) < 60 → tukar → [60, 50, 40, 30].\n\nKenapa: insert menaikkan nilai baru (sift up) dan removemax menurunkan nilai terakhir dari root (sift down). Masing-masing hanya memperbaiki satu jalur root ke leaf, dan complete tree tingginya log n, jadi keduanya Θ(log n). Itu membuat heap cocok jadi priority queue."
+    }
+  },
+  {
+    "chapter": "5. Binary Trees",
+    "title": "buildHeap is Θ(n)",
+    "tag": "HOW",
+    "body": "To turn an array into a heap, fix the nodes from the bottom up with siftdown, for i = n/2 − 1 down to 0. The cost is Θ(n).",
+    "quick_check": {
+      "q": "For n = 15, which index does buildHeap start at?",
+      "a": "15/2 − 1 = 6."
+    },
+    "explain": "Analogy: A human pyramid. The people at the bottom barely move; only the one at the top may have to climb all the way down.\n\nExample: [3, 9, 5, 7], n = 4, start at i = 4/2 − 1 = 1: 9 vs its child 7 → no change. i = 0: 3 vs children 9 and 5 → swap with 9 → [9, 3, 5, 7]; 3 vs child 7 → swap → [9, 7, 5, 3]. Only 2 swaps.\n\nWhy: Half of the nodes are leaves and do not move at all. A quarter can sink at most 1 level, an eighth at most 2, and so on. Adding it up: n/4·1 + n/8·2 + n/16·3 + … ≈ n. Only a few nodes near the top can sink far, so it is Θ(n), not Θ(n log n).",
+    "images": [
+      {
+        "src": "img/heap-exam-a.svg",
+        "caption": {
+          "en": "Max-heap built from [15,9,25,7,30,12,35,5,40,3,45,1,50,2,55] (2024 Paper A).",
+          "id": "Max-heap dari [15,9,25,7,30,12,35,5,40,3,45,1,50,2,55] (2024 Paper A)."
+        }
+      }
+    ],
+    "id": {
+      "chapter": "5. Pohon Biner",
+      "title": "buildHeap adalah Θ(n)",
+      "body": "Untuk mengubah array jadi heap, perbaiki node dari bawah ke atas dengan siftdown, untuk i = n/2 − 1 turun ke 0. Biayanya Θ(n).",
+      "quick_check": {
+        "q": "Untuk n = 15, buildHeap mulai dari indeks berapa?",
+        "a": "15/2 − 1 = 6."
+      },
+      "explain": "Analogi: Piramida manusia. Orang di bawah hampir tidak bergerak; hanya yang di puncak yang mungkin harus turun jauh.\n\nContoh: [3, 9, 5, 7], n = 4, mulai di i = 4/2 − 1 = 1: 9 vs anaknya 7 → tidak berubah. i = 0: 3 vs anak 9 dan 5 → tukar dengan 9 → [9, 3, 5, 7]; 3 vs anak 7 → tukar → [9, 7, 5, 3]. Hanya 2 tukar.\n\nKenapa: Separuh node adalah leaf dan tidak bergerak sama sekali. Seperempat paling banyak turun 1 level, seperdelapan paling banyak 2, dan seterusnya. Dijumlah: n/4·1 + n/8·2 + n/16·3 + … ≈ n. Hanya sedikit node di dekat puncak yang bisa turun jauh, jadi Θ(n), bukan Θ(n log n)."
+    }
+  },
+  {
+    "chapter": "5. Binary Trees",
+    "title": "Huffman Coding",
+    "tag": "HOW",
+    "body": "Repeatedly join the two lightest trees under a new node (lighter on the left). Left edge = 0, right = 1. Frequent letters end up near the root and get short codes.",
+    "quick_check": {
+      "q": "Which two trees are joined first?",
+      "a": "The two with the smallest weights."
+    },
+    "explain": "Analogy: Morse code: the most common letter E is just one dot, while a rare letter like Q is long.\n\nExample: a5 b7 c10 d15. Join a + b = 12. Now c10, 12, d15 → join c + 12 = 22. Now d15, 22 → join = 37. Codes: d 0, c 10, a 110, b 111. Bits = 15·1 + 10·2 + 5·3 + 7·3 = 71 = 12 + 22 + 37 (the internal weights).\n\nWhy: Each extra level of depth costs one bit for every occurrence of the letter. Joining the rarest first puts them deepest, where the extra bits cost the least: this greedy choice gives the minimum total. Letters are only in leaves, so no code is a prefix of another and a message decodes without separators.",
+    "images": [
+      {
+        "src": "img/huffman-exam-a.svg",
+        "caption": {
+          "en": "Huffman tree for a10 b15 c20 d30 e35 f40 g50 h60: WPL = 740 (2024 Paper A).",
+          "id": "Pohon Huffman untuk a10 b15 c20 d30 e35 f40 g50 h60: WPL = 740 (2024 Paper A)."
+        }
+      }
+    ],
+    "id": {
+      "chapter": "5. Pohon Biner",
+      "title": "Huffman Coding",
+      "body": "Gabungkan berulang kali dua pohon teringan di bawah node baru (yang lebih ringan di kiri). Edge kiri = 0, kanan = 1. Huruf yang sering muncul berakhir dekat root dan dapat kode pendek.",
+      "quick_check": {
+        "q": "Dua pohon mana yang digabung pertama?",
+        "a": "Dua pohon dengan bobot terkecil."
+      },
+      "explain": "Analogi: Kode Morse: huruf paling sering, E, cuma satu titik, sedangkan huruf jarang seperti Q panjang.\n\nContoh: a5 b7 c10 d15. Gabung a + b = 12. Sekarang c10, 12, d15 → gabung c + 12 = 22. Sekarang d15, 22 → gabung = 37. Kode: d 0, c 10, a 110, b 111. Bit = 15·1 + 10·2 + 5·3 + 7·3 = 71 = 12 + 22 + 37 (bobot internal).\n\nKenapa: Setiap level kedalaman tambahan berbiaya satu bit untuk setiap kemunculan huruf itu. Menggabungkan yang paling jarang duluan menaruh mereka paling dalam, di mana bit tambahan paling murah: pilihan greedy ini memberi total minimum. Huruf hanya ada di leaf, jadi tidak ada kode yang jadi awalan kode lain dan pesan bisa dibaca tanpa pemisah."
+    }
+  },
+  {
+    "chapter": "5. Binary Trees",
+    "title": "Chapter 5 Cheat Sheet",
+    "tag": "REMEMBER",
+    "body": "n0 = n2 + 1; full tree with L leaves has 2L − 1 nodes.\nComplete tree, height h: 2^(h−1) … 2^h − 1 nodes.\nArray: children 2i+1, 2i+2; parent (i−1)/2.\nInorder of a BST is sorted.\nBST delete with two children: min of the right subtree.\nbuildHeap Θ(n); insert/removemax Θ(log n).\nHuffman: join the two lightest.",
+    "quick_check": {
+      "q": "Cost of buildHeap?",
+      "a": "Θ(n)."
+    },
+    "id": {
+      "chapter": "5. Pohon Biner",
+      "title": "Ringkasan Bab 5",
+      "body": "n0 = n2 + 1; full tree dengan L leaf punya 2L − 1 node.\nComplete tree, height h: 2^(h−1) … 2^h − 1 node.\nArray: anak 2i+1, 2i+2; parent (i−1)/2.\nInorder BST pasti terurut.\nHapus BST dengan dua anak: min subtree kanan.\nbuildHeap Θ(n); insert/removemax Θ(log n).\nHuffman: gabungkan dua yang teringan.",
+      "quick_check": {
+        "q": "Biaya buildHeap?",
+        "a": "Θ(n)."
+      }
+    }
+  },
+  {
+    "chapter": "6. General Trees",
+    "title": "General Trees",
+    "tag": "WHAT",
+    "body": "In a general tree a node can have any number of children, ordered from left to right.",
+    "quick_check": {
+      "q": "Do the children of a general-tree node have a fixed maximum?",
+      "a": "No, any number of children."
+    },
+    "explain": "Analogy: The folders on your laptop: a folder can hold 0, 3 or 50 subfolders.\n\nExample: A has children B, C, F; B has children D, E, G, H, I. A has 3 children, B has 5, the rest are leaves.\n\nWhy: We cannot give every node a fixed number of child pointers. Shaffer's GTNode only offers leftmostChild() and rightSibling(), and those two are enough to reach every node. A set of trees is called a forest.",
+    "id": {
+      "chapter": "6. Pohon Umum (General Tree)",
+      "title": "Pohon Umum",
+      "body": "Di general tree satu node boleh punya berapa pun anak, berurutan dari kiri ke kanan.",
+      "quick_check": {
+        "q": "Apakah anak node general tree punya batas maksimum?",
+        "a": "Tidak, boleh berapa pun."
+      },
+      "explain": "Analogi: Folder di laptopmu: satu folder bisa berisi 0, 3, atau 50 subfolder.\n\nContoh: A punya anak B, C, F; B punya anak D, E, G, H, I. A punya 3 anak, B punya 5, sisanya leaf.\n\nKenapa: Kita tidak bisa memberi setiap node jumlah pointer anak yang tetap. GTNode versi Shaffer hanya menyediakan leftmostChild() dan rightSibling(), dan dua itu cukup untuk mencapai semua node. Kumpulan pohon disebut forest."
+    }
+  },
+  {
+    "chapter": "6. General Trees",
+    "title": "Traversing a General Tree",
+    "tag": "HOW",
+    "body": "Preorder: the node, then its children's subtrees from left to right. Postorder: the children's subtrees first, then the node. There is no inorder.",
+    "quick_check": {
+      "q": "Why does a general tree have no inorder?",
+      "a": "A node can have more than two children, so there is no single middle."
+    },
+    "explain": "Analogy: Preorder is how a folder listing prints: the folder name, then its contents. Postorder is how you delete a folder: empty its contents first, then the folder itself.\n\nExample: The tree shown: preorder A B D E G H I C F; postorder D E G H I B C F A.\n\nWhy: Inorder means 'root between left and right'. With 3 or 5 children there is no single middle, so it is not defined for general trees.",
+    "images": [
+      {
+        "src": "img/gtree-exam-b.svg",
+        "caption": {
+          "en": "Post-order: D E G H I B C F A. Pre-order: A B D E G H I C F.",
+          "id": "Post-order: D E G H I B C F A. Pre-order: A B D E G H I C F."
+        }
+      }
+    ],
+    "id": {
+      "chapter": "6. Pohon Umum (General Tree)",
+      "title": "Traversal General Tree",
+      "body": "Preorder: node-nya, lalu subtree anak-anaknya dari kiri ke kanan. Postorder: subtree anak-anak dulu, baru node-nya. Tidak ada inorder.",
+      "quick_check": {
+        "q": "Kenapa general tree tidak punya inorder?",
+        "a": "Node bisa punya lebih dari dua anak, jadi tidak ada satu tengah."
+      },
+      "explain": "Analogi: Preorder seperti cara daftar folder dicetak: nama folder, lalu isinya. Postorder seperti cara menghapus folder: kosongkan isinya dulu, baru foldernya.\n\nContoh: Pohon di gambar: preorder A B D E G H I C F; postorder D E G H I B C F A.\n\nKenapa: Inorder berarti 'root di antara kiri dan kanan'. Dengan 3 atau 5 anak tidak ada satu tengah, jadi inorder tidak didefinisikan untuk general tree."
+    }
+  },
+  {
+    "chapter": "6. General Trees",
+    "title": "Parent Pointer Representation",
+    "tag": "HOW",
+    "body": "Each node only stores the index of its parent; a root stores −1.",
+    "quick_check": {
+      "q": "What does a root store in the parent array?",
+      "a": "−1 (no parent)."
+    },
+    "explain": "Analogy: Every employee only knows who their own boss is.\n\nExample: parent = [−1, 0, 0, 1]: node 0 is the root, 1 and 2 are its children, 3 is a child of 1. Are 3 and 2 in the same tree? Walk up: 3 → 1 → 0 and 2 → 0. Same root → yes.\n\nWhy: It is compact and perfect for 'are these in the same group?'. It is bad at 'list my children': you would have to scan the whole array. So it is used for disjoint sets (UNION/FIND), not for traversals.",
+    "id": {
+      "chapter": "6. Pohon Umum (General Tree)",
+      "title": "Representasi Parent Pointer",
+      "body": "Setiap node hanya menyimpan indeks parent-nya; root menyimpan −1.",
+      "quick_check": {
+        "q": "Root menyimpan apa di array parent?",
+        "a": "−1 (tidak punya parent)."
+      },
+      "explain": "Analogi: Setiap karyawan hanya tahu siapa atasannya sendiri.\n\nContoh: parent = [−1, 0, 0, 1]: node 0 adalah root, 1 dan 2 anaknya, 3 anak dari 1. Apakah 3 dan 2 di pohon yang sama? Naik ke atas: 3 → 1 → 0 dan 2 → 0. Root-nya sama → ya.\n\nKenapa: Ringkas dan pas untuk 'apakah ini satu kelompok?'. Tapi buruk untuk 'sebutkan anak-anakku': harus scan seluruh array. Jadi dipakai untuk disjoint set (UNION/FIND), bukan traversal."
+    }
+  },
+  {
+    "chapter": "6. General Trees",
+    "title": "UNION/FIND",
+    "tag": "HOW",
+    "body": "FIND walks up to the root of a node's tree. UNION hangs one root under the other. Weighted union and path compression keep the trees flat.",
+    "quick_check": {
+      "q": "In weighted union, which tree goes under which?",
+      "a": "The smaller tree goes under the root of the larger one."
+    },
+    "code": "int FIND(int curr) {\n  while (array[curr] != ROOT) curr = array[curr];\n  return curr;\n}\nint FIND_PC(int curr) {            // with path compression\n  if (array[curr] == ROOT) return curr;\n  return array[curr] = FIND_PC(array[curr]);\n}",
+    "explain": "Analogy: Two companies merge: the small company goes under the big company's CEO. Path compression is everyone saving the CEO's number directly, so next time they skip the middle managers.\n\nExample: Sets {0, 1, 2} with root 0 and {3, 4} with root 3, where parent[4] = 3. UNION: the smaller set goes under 0 → parent[3] = 0. FIND(4): 4 → 3 → 0. With path compression it then sets parent[4] = 0, so the next FIND(4) takes one step.\n\nWhy: FIND costs the depth of the node. With weighted union a node only gets one level deeper when its group at least doubles in size, so the depth stays ≤ log n. Path compression flattens even more, making each operation almost Θ(1). Kruskal's MST algorithm uses this.",
+    "id": {
+      "chapter": "6. Pohon Umum (General Tree)",
+      "title": "UNION/FIND",
+      "body": "FIND naik ke root pohon suatu node. UNION menggantung satu root di bawah root lainnya. Weighted union dan path compression menjaga pohon tetap pendek.",
+      "quick_check": {
+        "q": "Di weighted union, pohon mana yang digantung di bawah?",
+        "a": "Pohon yang lebih kecil di bawah root pohon yang lebih besar."
+      },
+      "explain": "Analogi: Dua perusahaan merger: perusahaan kecil masuk di bawah CEO perusahaan besar. Path compression berarti semua orang menyimpan nomor CEO langsung, jadi lain kali tidak perlu lewat manajer di tengah.\n\nContoh: Set {0, 1, 2} dengan root 0 dan {3, 4} dengan root 3, di mana parent[4] = 3. UNION: set yang lebih kecil masuk di bawah 0 → parent[3] = 0. FIND(4): 4 → 3 → 0. Dengan path compression, lalu parent[4] = 0, jadi FIND(4) berikutnya cukup satu langkah.\n\nKenapa: Biaya FIND = depth node. Dengan weighted union, node hanya bertambah satu level saat kelompoknya minimal jadi dua kali lipat, jadi depth tetap ≤ log n. Path compression meratakan lebih jauh lagi, sehingga setiap operasi hampir Θ(1). Algoritma MST Kruskal memakai ini."
+    }
+  },
+  {
+    "chapter": "6. General Trees",
+    "title": "Left-Child / Right-Sibling",
+    "tag": "HOW",
+    "body": "Any general tree becomes a binary tree: the left pointer = first child, the right pointer = next sibling.",
+    "quick_check": {
+      "q": "In LC/RS, what does the right pointer mean?",
+      "a": "The next sibling."
+    },
+    "explain": "Analogy: Each person holds two hands: one down to their eldest child, one sideways to their next brother or sister.\n\nExample: A's first child is B → A.left = B. B's next sibling is C → B.right = C, then C.right = F. B's first child is D → B.left = D, then D.right = E, E.right = G, G.right = H, H.right = I.\n\nWhy: Every node needs exactly two pointers, however many children it has. The root has no sibling, so its right pointer is empty. Bonus: the binary tree's preorder equals the general tree's preorder, and its inorder equals the general tree's postorder.",
+    "images": [
+      {
+        "src": "img/lcrs-exam-b.svg",
+        "caption": {
+          "en": "The tree above as LC/RS: B's children D, E, G, H, I become a chain of right pointers.",
+          "id": "Pohon di atas dalam LC/RS: anak B (D, E, G, H, I) menjadi rantai pointer kanan."
+        }
+      }
+    ],
+    "id": {
+      "chapter": "6. Pohon Umum (General Tree)",
+      "title": "Left-Child / Right-Sibling",
+      "body": "General tree apa pun bisa jadi binary tree: pointer kiri = anak pertama, pointer kanan = sibling berikutnya.",
+      "quick_check": {
+        "q": "Di LC/RS, pointer kanan artinya apa?",
+        "a": "Sibling berikutnya."
+      },
+      "explain": "Analogi: Setiap orang memegang dua tangan: satu ke bawah ke anak sulungnya, satu ke samping ke adik berikutnya.\n\nContoh: Anak pertama A adalah B → A.left = B. Sibling berikutnya B adalah C → B.right = C, lalu C.right = F. Anak pertama B adalah D → B.left = D, lalu D.right = E, E.right = G, G.right = H, H.right = I.\n\nKenapa: Setiap node butuh tepat dua pointer, berapa pun anaknya. Root tidak punya sibling, jadi pointer kanannya kosong. Bonus: preorder binary tree-nya sama dengan preorder general tree, dan inorder-nya sama dengan postorder general tree."
+    }
+  },
+  {
+    "chapter": "6. General Trees",
+    "title": "Sequential Representation",
+    "tag": "HOW",
+    "body": "Write the nodes in preorder as a string; ')' closes a node's list of children.",
+    "quick_check": {
+      "q": "How many ')' does a valid string for 6 nodes have?",
+      "a": "6."
+    },
+    "explain": "Analogy: Nested brackets in maths, or opening and closing tags in HTML.\n\nExample: RAC)D)E))BF))) (from the slides): R, A, C) → C has no children; D) and E) the same; ) closes A; B, F) → F is a leaf; ) closes B; ) closes R. So R(A(C, D, E), B(F)).\n\nWhy: No pointers are stored, so it is compact, which is good for saving a tree to disk. But to find a node you must read from the start. Every node is closed exactly once, so a valid string has as many ')' as letters. 2024 Paper B gave AB)D)E)G)H)I))C)F)) with 9 letters and 10 ')' — one too many; the natural reading is the tree drawn earlier.",
+    "id": {
+      "chapter": "6. Pohon Umum (General Tree)",
+      "title": "Representasi Sekuensial",
+      "body": "Tulis node dalam preorder sebagai string; ')' menutup daftar anak suatu node.",
+      "quick_check": {
+        "q": "String yang valid untuk 6 node punya berapa ')'?",
+        "a": "6."
+      },
+      "explain": "Analogi: Kurung bersarang di matematika, atau tag buka dan tutup di HTML.\n\nContoh: RAC)D)E))BF))) (dari slide): R, A, C) → C tanpa anak; D) dan E) sama; ) menutup A; B, F) → F leaf; ) menutup B; ) menutup R. Jadi R(A(C, D, E), B(F)).\n\nKenapa: Tidak ada pointer yang disimpan, jadi ringkas, cocok untuk menyimpan pohon ke disk. Tapi untuk mencari node harus membaca dari awal. Setiap node ditutup tepat sekali, jadi string yang valid punya jumlah ')' sama dengan jumlah huruf. 2024 Paper B memberi AB)D)E)G)H)I))C)F)) dengan 9 huruf dan 10 ')' — kelebihan satu; bacaan yang wajar adalah pohon yang digambar sebelumnya."
+    }
+  },
+  {
+    "chapter": "6. General Trees",
+    "title": "Chapter 6 Cheat Sheet",
+    "tag": "REMEMBER",
+    "body": "General tree: any number of children; preorder and postorder, no inorder.\nParent pointers → UNION/FIND; weighted union + path compression.\nLC/RS: left = first child, right = next sibling; LC/RS inorder = general postorder.\nSequential: preorder with ')' after each node's children.",
+    "quick_check": {
+      "q": "LC/RS inorder equals which general-tree traversal?",
+      "a": "Postorder."
+    },
+    "id": {
+      "chapter": "6. Pohon Umum (General Tree)",
+      "title": "Ringkasan Bab 6",
+      "body": "General tree: anak berapa pun; preorder dan postorder, tanpa inorder.\nParent pointer → UNION/FIND; weighted union + path compression.\nLC/RS: kiri = anak pertama, kanan = sibling berikutnya; inorder LC/RS = postorder general tree.\nSekuensial: preorder dengan ')' setelah anak-anak tiap node.",
+      "quick_check": {
+        "q": "Inorder LC/RS sama dengan traversal general tree yang mana?",
+        "a": "Postorder."
+      }
+    }
+  },
+  {
+    "chapter": "7. Internal Sorting",
+    "title": "Sorting: Terms",
+    "tag": "WHAT",
+    "body": "Internal sort: all data in memory. Stable: equal keys keep their original order. In place: only O(1) extra memory.",
+    "quick_check": {
+      "q": "What does 'stable' mean?",
+      "a": "Equal keys keep their original order."
+    },
+    "explain": "Analogy: Sorting a class by grade, where students with the same grade stay in alphabetical order. That is stable.\n\nExample: [(B, 2), (A, 1), (C, 2)] sorted by number. Stable → (A, 1), (B, 2), (C, 2). An unstable sort may give (A, 1), (C, 2), (B, 2).\n\nWhy: Stability matters when you sort by several keys one after another, as radix sort does. We measure a sort by its comparisons and its swaps.",
+    "id": {
+      "chapter": "7. Pengurutan Internal (Internal Sorting)",
+      "title": "Sorting: Istilah",
+      "body": "Internal sort: semua data di memori. Stabil: key yang sama tetap dalam urutan aslinya. In place: hanya butuh memori tambahan O(1).",
+      "quick_check": {
+        "q": "Apa arti 'stabil'?",
+        "a": "Key yang sama tetap dalam urutan aslinya."
+      },
+      "explain": "Analogi: Mengurutkan kelas berdasarkan nilai, di mana siswa dengan nilai sama tetap urut abjad. Itu stabil.\n\nContoh: [(B, 2), (A, 1), (C, 2)] diurutkan menurut angka. Stabil → (A, 1), (B, 2), (C, 2). Sort tidak stabil bisa menghasilkan (A, 1), (C, 2), (B, 2).\n\nKenapa: Stabil itu penting saat mengurutkan dengan beberapa key berturut-turut, seperti radix sort. Kita mengukur sort dari jumlah perbandingan dan pertukarannya (swap)."
+    }
+  },
+  {
+    "chapter": "7. Internal Sorting",
+    "title": "Insertion Sort",
+    "tag": "HOW",
+    "body": "Take the next element and slide it left into the sorted part. Iteration i ends when A[0..i] is sorted.",
+    "quick_check": {
+      "q": "[5,3,4,6,2]: the state after iteration 2?",
+      "a": "[3,4,5,6,2]."
+    },
+    "code": "for (int i = 1; i < n; i++)\n  for (int j = i; (j > 0) && (A[j] < A[j-1]); j--)\n    swap(A, j, j-1);",
+    "explain": "Analogy: Sorting the playing cards in your hand: pick up the next card and slide it into the right spot.\n\nExample: [5, 3, 4, 6, 2]: i = 1 → [3, 5, 4, 6, 2]; i = 2 → [3, 4, 5, 6, 2]; i = 3 → 6 stays; i = 4 → 2 slides to the front → [2, 3, 4, 5, 6].\n\nWhy: Each element slides past every bigger element before it. Sorted input: one comparison each → n − 1, Θ(n). Reverse input: element i slides i places → n(n−1)/2, Θ(n²). Average Θ(n²). It is stable and in place.",
+    "id": {
+      "chapter": "7. Pengurutan Internal (Internal Sorting)",
+      "title": "Insertion Sort",
+      "body": "Ambil elemen berikutnya dan geser ke kiri masuk ke bagian yang sudah terurut. Iterasi i selesai saat A[0..i] terurut.",
+      "quick_check": {
+        "q": "[5,3,4,6,2]: keadaan setelah iterasi 2?",
+        "a": "[3,4,5,6,2]."
+      },
+      "explain": "Analogi: Menyusun kartu di tanganmu: ambil kartu berikutnya dan selipkan ke tempat yang pas.\n\nContoh: [5, 3, 4, 6, 2]: i = 1 → [3, 5, 4, 6, 2]; i = 2 → [3, 4, 5, 6, 2]; i = 3 → 6 diam; i = 4 → 2 bergeser ke depan → [2, 3, 4, 5, 6].\n\nKenapa: Setiap elemen bergeser melewati semua elemen yang lebih besar di depannya. Input terurut: satu perbandingan masing-masing → n − 1, Θ(n). Input terbalik: elemen i bergeser i tempat → n(n−1)/2, Θ(n²). Rata-rata Θ(n²). Stabil dan in place."
+    }
+  },
+  {
+    "chapter": "7. Internal Sorting",
+    "title": "Bubble Sort and Selection Sort",
+    "tag": "HOW",
+    "body": "Bubble: swap neighbours that are out of order, pass after pass. Selection: find the minimum of the rest and swap it into place once.",
+    "quick_check": {
+      "q": "Which simple sort does the fewest swaps?",
+      "a": "Selection sort (n − 1)."
+    },
+    "explain": "Analogy: Bubble is bubbles rising one step at a time. Selection is picking the shortest remaining person each time to stand at the front of the line.\n\nExample: Selection on [3, 1, 2]: pass 0 finds min 1 → swap with 3 → [1, 3, 2]; pass 1 finds min 2 → swap → [1, 2, 3]. 3 comparisons, 2 swaps.\n\nWhy: Both always scan the rest of the array: (n−1) + (n−2) + … + 1 = n(n−1)/2 comparisons, Θ(n²), even on sorted input. Selection does only n − 1 swaps, useful when moving a record is expensive, but it is not stable.",
+    "id": {
+      "chapter": "7. Pengurutan Internal (Internal Sorting)",
+      "title": "Bubble Sort dan Selection Sort",
+      "body": "Bubble: tukar tetangga yang salah urut, pass demi pass. Selection: cari minimum dari sisanya lalu tukar ke tempatnya sekali.",
+      "quick_check": {
+        "q": "Sort sederhana mana yang paling sedikit swap?",
+        "a": "Selection sort (n − 1)."
+      },
+      "explain": "Analogi: Bubble seperti gelembung yang naik satu langkah demi satu langkah. Selection seperti memilih orang terpendek yang tersisa setiap kali untuk berdiri di depan barisan.\n\nContoh: Selection pada [3, 1, 2]: pass 0 menemukan min 1 → tukar dengan 3 → [1, 3, 2]; pass 1 menemukan min 2 → tukar → [1, 2, 3]. 3 perbandingan, 2 swap.\n\nKenapa: Keduanya selalu memindai sisa array: (n−1) + (n−2) + … + 1 = n(n−1)/2 perbandingan, Θ(n²), bahkan untuk input terurut. Selection hanya melakukan n − 1 swap, berguna kalau memindahkan record mahal, tapi tidak stabil."
+    }
+  },
+  {
+    "chapter": "7. Internal Sorting",
+    "title": "Why the Simple Sorts Are Θ(n²)",
+    "tag": "WHY",
+    "body": "An inversion is a pair in the wrong order. Swapping two neighbours fixes exactly one inversion.",
+    "quick_check": {
+      "q": "How many inversions does [3,1,2] have?",
+      "a": "2: (3,1) and (3,2)."
+    },
+    "explain": "Analogy: Untangling knots in a rope one by one: each small move undoes only one knot.\n\nExample: [3, 1, 2]: the pairs (3, 1) and (3, 2) are wrong → 2 inversions. Insertion sort does exactly 2 swaps on it.\n\nWhy: A random array has about n(n−1)/4 inversions (half of all pairs). If one swap fixes one inversion, that is Θ(n²) swaps. To be faster, a sort must move elements far in one step, like Shellsort, quicksort and mergesort do.",
+    "id": {
+      "chapter": "7. Pengurutan Internal (Internal Sorting)",
+      "title": "Kenapa Sort Sederhana Θ(n²)",
+      "body": "Inversi adalah pasangan yang salah urut. Menukar dua tetangga memperbaiki tepat satu inversi.",
+      "quick_check": {
+        "q": "Berapa inversi [3,1,2]?",
+        "a": "2: (3,1) dan (3,2)."
+      },
+      "explain": "Analogi: Mengurai simpul tali satu per satu: setiap gerakan kecil hanya membuka satu simpul.\n\nContoh: [3, 1, 2]: pasangan (3, 1) dan (3, 2) salah → 2 inversi. Insertion sort melakukan tepat 2 swap.\n\nKenapa: Array acak punya sekitar n(n−1)/4 inversi (separuh dari semua pasangan). Kalau satu swap memperbaiki satu inversi, berarti Θ(n²) swap. Agar lebih cepat, sort harus memindahkan elemen jauh dalam satu langkah, seperti Shellsort, quicksort, dan mergesort."
+    }
+  },
+  {
+    "chapter": "7. Internal Sorting",
+    "title": "Shellsort",
+    "tag": "HOW",
+    "body": "Insertion-sort elements that are far apart first, then closer and closer, ending with an ordinary insertion sort.",
+    "quick_check": {
+      "q": "What is the last increment in Shellsort?",
+      "a": "1 (a plain insertion sort)."
+    },
+    "explain": "Analogy: Tidying a room: first move the big things roughly into place, then fix the small details.\n\nExample: n = 8, increments 4, 2, 1 (Shaffer halves). With 4: sort the pairs (0, 4), (1, 5), (2, 6), (3, 7). With 2: sort positions 0, 2, 4, 6 and 1, 3, 5, 7. With 1: a normal insertion sort.\n\nWhy: A long jump removes many inversions at once. By the last pass the array is almost sorted, and insertion sort is fast on almost sorted data. Average about Θ(n^1.5). Not stable.",
+    "id": {
+      "chapter": "7. Pengurutan Internal (Internal Sorting)",
+      "title": "Shellsort",
+      "body": "Lakukan insertion sort pada elemen yang berjauhan dulu, lalu makin dekat, diakhiri insertion sort biasa.",
+      "quick_check": {
+        "q": "Increment terakhir di Shellsort berapa?",
+        "a": "1 (insertion sort biasa)."
+      },
+      "explain": "Analogi: Merapikan kamar: pindahkan barang besar kira-kira ke tempatnya dulu, baru rapikan detail kecil.\n\nContoh: n = 8, increment 4, 2, 1 (Shaffer membagi dua). Dengan 4: urutkan pasangan (0, 4), (1, 5), (2, 6), (3, 7). Dengan 2: urutkan posisi 0, 2, 4, 6 dan 1, 3, 5, 7. Dengan 1: insertion sort biasa.\n\nKenapa: Lompatan jauh menghilangkan banyak inversi sekaligus. Saat pass terakhir, array sudah hampir terurut, dan insertion sort cepat untuk data hampir terurut. Rata-rata sekitar Θ(n^1.5). Tidak stabil."
+    }
+  },
+  {
+    "chapter": "7. Internal Sorting",
+    "title": "Mergesort",
+    "tag": "HOW",
+    "body": "Split the list in half, sort each half, then merge the two sorted halves.",
+    "quick_check": {
+      "q": "Mergesort's worst case?",
+      "a": "Θ(n log n)."
+    },
+    "explain": "Analogy: Merging two sorted piles of exam papers: always take the smaller of the two top papers.\n\nExample: [38, 27, 43, 3] → [38, 27] and [43, 3] → [27, 38] and [3, 43] → merge: 3, 27, 38, 43.\n\nWhy: Halving gives log n levels, and each level merges n elements in total, so n log n, whatever the input. It is stable. The array version needs an extra array of size n; on a linked list it needs no extra array (find the middle with slow/fast pointers).",
+    "id": {
+      "chapter": "7. Pengurutan Internal (Internal Sorting)",
+      "title": "Mergesort",
+      "body": "Bagi list jadi dua, urutkan tiap bagian, lalu gabungkan (merge) dua bagian yang sudah terurut.",
+      "quick_check": {
+        "q": "Kasus terburuk mergesort?",
+        "a": "Θ(n log n)."
+      },
+      "explain": "Analogi: Menggabungkan dua tumpukan kertas ujian yang sudah urut: selalu ambil kertas teratas yang lebih kecil.\n\nContoh: [38, 27, 43, 3] → [38, 27] dan [43, 3] → [27, 38] dan [3, 43] → merge: 3, 27, 38, 43.\n\nKenapa: Pembagian dua menghasilkan log n level, dan setiap level menggabungkan total n elemen, jadi n log n, apa pun inputnya. Stabil. Versi array butuh array tambahan berukuran n; di linked list tidak butuh array tambahan (cari tengah dengan pointer slow/fast)."
+    }
+  },
+  {
+    "chapter": "7. Internal Sorting",
+    "title": "Quicksort",
+    "tag": "HOW",
+    "body": "Pick a pivot (slides: A[(i+j)/2]), put smaller keys left and bigger keys right, then sort both sides.",
+    "quick_check": {
+      "q": "When is quicksort Θ(n²)?",
+      "a": "When every pivot splits the array into 0 and m − 1 elements."
+    },
+    "explain": "Analogy: A teacher says: 'Everyone shorter than Budi to the left, everyone taller to the right.' Then does the same in each group.\n\nExample: [5, 2, 8, 4, 9, 3, 7]: pivot A[(0+6)/2] = A[3] = 4 → left {2, 3}, right {5, 8, 9, 7}. Then sort each side the same way.\n\nWhy: Good pivots halve the work: log n levels × n = Θ(n log n) on average. If the pivot is always the smallest or largest, the sizes go n, n − 1, …, 1 → Θ(n²). Taking the middle element avoids that for already sorted input. Not stable, but usually the fastest in practice.",
+    "id": {
+      "chapter": "7. Pengurutan Internal (Internal Sorting)",
+      "title": "Quicksort",
+      "body": "Pilih pivot (slide: A[(i+j)/2]), taruh key lebih kecil di kiri dan lebih besar di kanan, lalu urutkan kedua sisi.",
+      "quick_check": {
+        "q": "Kapan quicksort Θ(n²)?",
+        "a": "Kalau setiap pivot membagi array menjadi 0 dan m − 1 elemen."
+      },
+      "explain": "Analogi: Guru bilang: 'Semua yang lebih pendek dari Budi ke kiri, yang lebih tinggi ke kanan.' Lalu melakukan hal sama di setiap kelompok.\n\nContoh: [5, 2, 8, 4, 9, 3, 7]: pivot A[(0+6)/2] = A[3] = 4 → kiri {2, 3}, kanan {5, 8, 9, 7}. Lalu urutkan tiap sisi dengan cara sama.\n\nKenapa: Pivot yang bagus membagi kerja jadi dua: log n level × n = Θ(n log n) rata-rata. Kalau pivot selalu yang terkecil atau terbesar, ukurannya n, n − 1, …, 1 → Θ(n²). Mengambil elemen tengah menghindari itu untuk input yang sudah terurut. Tidak stabil, tapi biasanya paling cepat dalam praktik."
+    }
+  },
+  {
+    "chapter": "7. Internal Sorting",
+    "title": "Heapsort",
+    "tag": "HOW",
+    "body": "Build a max-heap, then repeatedly swap the root (the maximum) to the end and fix the heap.",
+    "quick_check": {
+      "q": "Where does the first removed maximum go?",
+      "a": "To the last position of the array."
+    },
+    "explain": "Analogy: Picking the tallest person from a crowd each time and sending them to the back of the line.\n\nExample: [4, 10, 3, 5, 1] → buildHeap [10, 5, 3, 4, 1]. Swap 10 to the end: [1, 5, 3, 4 | 10], siftdown → [5, 4, 3, 1 | 10]. Swap 5: [1, 4, 3 | 5, 10] → [4, 1, 3 | 5, 10]. Continue → [1, 3, 4, 5, 10].\n\nWhy: buildHeap is Θ(n), then n removals at Θ(log n) each: Θ(n log n) in every case, with no extra array. Swapping with the end jumps over equal keys, so it is not stable.",
+    "id": {
+      "chapter": "7. Pengurutan Internal (Internal Sorting)",
+      "title": "Heapsort",
+      "body": "Bangun max-heap, lalu berulang kali tukar root (maksimum) ke akhir dan perbaiki heap-nya.",
+      "quick_check": {
+        "q": "Maksimum pertama yang diambil ditaruh di mana?",
+        "a": "Di posisi terakhir array."
+      },
+      "explain": "Analogi: Memilih orang tertinggi dari kerumunan setiap kali dan menyuruhnya ke ujung belakang barisan.\n\nContoh: [4, 10, 3, 5, 1] → buildHeap [10, 5, 3, 4, 1]. Tukar 10 ke akhir: [1, 5, 3, 4 | 10], siftdown → [5, 4, 3, 1 | 10]. Tukar 5: [1, 4, 3 | 5, 10] → [4, 1, 3 | 5, 10]. Lanjutkan → [1, 3, 4, 5, 10].\n\nKenapa: buildHeap Θ(n), lalu n kali pengambilan masing-masing Θ(log n): Θ(n log n) di semua kasus, tanpa array tambahan. Menukar dengan ujung melompati key yang sama, jadi tidak stabil."
+    }
+  },
+  {
+    "chapter": "7. Internal Sorting",
+    "title": "Binsort and Radix Sort",
+    "tag": "HOW",
+    "body": "No comparisons: drop each key into a bin by its value, or by one digit at a time from the right.",
+    "quick_check": {
+      "q": "Which digit does radix sort start with?",
+      "a": "The least significant (rightmost) digit."
+    },
+    "explain": "Analogy: Sorting letters at the post office by postal code, one digit at a time.\n\nExample: [27, 15, 22, 13]. By the last digit: 22 | 13 | 15 | 27. Then by the first digit, keeping that order inside each bin: 13, 15 | 22, 27 → [13, 15, 22, 27].\n\nWhy: Each pass is Θ(n + r) for base r, so d digits cost Θ(d(n + r)). Each pass must be stable, or the order from the earlier digit is lost. Binsort alone (bin[key]) only works for a small range of integers. No comparisons, so the n log n limit does not apply.",
+    "id": {
+      "chapter": "7. Pengurutan Internal (Internal Sorting)",
+      "title": "Binsort dan Radix Sort",
+      "body": "Tanpa perbandingan: masukkan setiap key ke bin menurut nilainya, atau satu digit demi satu digit dari kanan.",
+      "quick_check": {
+        "q": "Radix sort mulai dari digit mana?",
+        "a": "Digit paling tidak signifikan (paling kanan)."
+      },
+      "explain": "Analogi: Memilah surat di kantor pos menurut kode pos, satu digit demi satu digit.\n\nContoh: [27, 15, 22, 13]. Menurut digit terakhir: 22 | 13 | 15 | 27. Lalu menurut digit pertama, dengan urutan tadi dipertahankan di tiap bin: 13, 15 | 22, 27 → [13, 15, 22, 27].\n\nKenapa: Setiap pass Θ(n + r) untuk basis r, jadi d digit berbiaya Θ(d(n + r)). Setiap pass harus stabil, kalau tidak urutan dari digit sebelumnya hilang. Binsort saja (bin[key]) hanya bisa untuk rentang integer kecil. Tanpa perbandingan, jadi batas n log n tidak berlaku."
+    }
+  },
+  {
+    "chapter": "7. Internal Sorting",
+    "title": "Lower Bound for Comparison Sorting",
+    "tag": "REMEMBER",
+    "body": "A sort that only compares keys needs about n log n comparisons in the worst case. No comparison sort can do better.",
+    "quick_check": {
+      "q": "How many leaves does the decision tree for n keys have?",
+      "a": "n!"
+    },
+    "formula": [
+      "\\log_2(n!) = \\Theta(n \\log n)"
+    ],
+    "explain": "Analogy: The game of 20 questions: each yes/no answer can at best cut the remaining possibilities in half.\n\nExample: n = 3 keys → 3! = 6 possible orders. Each comparison has 2 outcomes, so we need at least log₂ 6 ≈ 2.6, i.e. 3 comparisons in the worst case.\n\nWhy: A comparison sort is a decision tree with n! leaves, one per possible order. A binary tree with n! leaves has height ≥ log₂(n!) = Θ(n log n). Mergesort and heapsort reach this, so they are optimal.",
+    "id": {
+      "chapter": "7. Pengurutan Internal (Internal Sorting)",
+      "title": "Batas Bawah Sorting Berbasis Perbandingan",
+      "body": "Sort yang hanya membandingkan key butuh sekitar n log n perbandingan di kasus terburuk. Tidak ada comparison sort yang bisa lebih baik.",
+      "quick_check": {
+        "q": "Decision tree untuk n key punya berapa leaf?",
+        "a": "n!"
+      },
+      "explain": "Analogi: Permainan 20 pertanyaan: setiap jawaban ya/tidak paling bagus memotong kemungkinan yang tersisa jadi separuh.\n\nContoh: n = 3 key → 3! = 6 kemungkinan urutan. Setiap perbandingan punya 2 hasil, jadi butuh minimal log₂ 6 ≈ 2,6, yaitu 3 perbandingan di kasus terburuk.\n\nKenapa: Comparison sort adalah decision tree dengan n! leaf, satu per kemungkinan urutan. Pohon biner dengan n! leaf tingginya ≥ log₂(n!) = Θ(n log n). Mergesort dan heapsort mencapai batas ini, jadi keduanya optimal."
+    }
+  },
+  {
+    "chapter": "7. Internal Sorting",
+    "title": "Chapter 7 Cheat Sheet",
+    "tag": "REMEMBER",
+    "body": "Insertion: best Θ(n) (n−1 comparisons), else Θ(n²), stable.\nBubble/selection: Θ(n²); selection n−1 swaps.\nShellsort ≈ Θ(n^1.5).\nMergesort: Θ(n log n) always, stable, Θ(n) extra.\nQuicksort: avg Θ(n log n), worst Θ(n²).\nHeapsort: Θ(n log n) always, in place.\nRadix: Θ(d(n + r)), no comparisons.\nComparison sorts: Ω(n log n).",
+    "quick_check": {
+      "q": "Which sort is Θ(n log n) in the worst case and in place?",
+      "a": "Heapsort."
+    },
+    "id": {
+      "chapter": "7. Pengurutan Internal (Internal Sorting)",
+      "title": "Ringkasan Bab 7",
+      "body": "Insertion: terbaik Θ(n) (n−1 perbandingan), selain itu Θ(n²), stabil.\nBubble/selection: Θ(n²); selection n−1 swap.\nShellsort ≈ Θ(n^1.5).\nMergesort: selalu Θ(n log n), stabil, tambahan Θ(n).\nQuicksort: rata-rata Θ(n log n), terburuk Θ(n²).\nHeapsort: selalu Θ(n log n), in place.\nRadix: Θ(d(n + r)), tanpa perbandingan.\nComparison sort: Ω(n log n).",
+      "quick_check": {
+        "q": "Sort mana yang Θ(n log n) di kasus terburuk dan in place?",
+        "a": "Heapsort."
+      }
+    }
+  },
+  {
+    "chapter": "9. Searching and Hashing",
+    "title": "The Search Problem",
+    "tag": "WHAT",
+    "body": "Given a key K, find the record whose key is K. Found = successful search; doesn't exist = unsuccessful. (pp. 2–4)",
+    "quick_check": {
+      "q": "What is an unsuccessful search?",
+      "a": "No record with key K is found, and none exists."
+    },
+    "explain": "Analogy: Searching a name in your phone contacts.\n\nExample: Records (2024001, Alice), (2024002, Bob). Search 2024002 → Bob: successful. Search 2024009 → nothing: unsuccessful.\n\nWhy: An unsuccessful search is often the expensive one: you must check everything, or everything up to where the key would be, before you can say it is not there. This chapter searches lists (sorted arrays, self-organizing lists, sets, hashing); chapter 10 uses tree indexes.",
+    "id": {
+      "chapter": "9. Pencarian dan Hashing",
+      "title": "Masalah Pencarian",
+      "body": "Diberi key K, cari record dengan key K. Ketemu = pencarian berhasil; tidak ada = pencarian gagal. (hlm. 2–4)",
+      "quick_check": {
+        "q": "Apa itu pencarian yang gagal?",
+        "a": "Tidak ada record dengan key K yang ditemukan, dan memang tidak ada."
+      },
+      "explain": "Analogi: Mencari nama di kontak HP-mu.\n\nContoh: Record (2024001, Alice), (2024002, Bob). Cari 2024002 → Bob: berhasil. Cari 2024009 → tidak ada: gagal.\n\nKenapa: Pencarian gagal sering justru yang mahal: kamu harus memeriksa semua, atau semua sampai tempat key itu seharusnya berada, sebelum bisa bilang tidak ada. Bab ini mencari di list (array terurut, self-organizing list, set, hashing); bab 10 memakai index pohon."
+    }
+  },
+  {
+    "chapter": "9. Searching and Hashing",
+    "title": "Binary Search and Dictionary Search",
+    "tag": "HOW",
+    "body": "In a sorted array, check the middle and throw away the half that cannot contain K: Θ(log n). (pp. 6–8)",
+    "quick_check": {
+      "q": "What does the slide's binary() return when K is missing?",
+      "a": "n."
+    },
+    "code": "int binary(int array[], int n, int K) {\n  int l = -1, r = n;          // l, r are beyond array bounds\n  while (l+1 != r) {          // stop when l, r meet\n    int i = (l+r)/2;          // check middle\n    if (K < array[i]) r = i;  // left half\n    if (K == array[i]) return i;\n    if (K > array[i]) l = i;  // right half\n  }\n  return n;                   // not in array\n}",
+    "explain": "Analogy: The 'guess my number from 1 to 100' game: always guess the middle.\n\nExample: [10, 20, 30, 40, 50, 60, 70], search 60 with the slide code: l = −1, r = 7 → i = 3 (40), 60 > 40 → l = 3; i = 5 (60) → found after 2 checks.\n\nWhy: Each check halves the range, n → n/2 → … → 1, which takes log₂ n steps: about 20 checks for a million elements. Sequential search needs Θ(n). Dictionary search guesses even smarter from the key distribution, like opening a dictionary near the end for 'S'.",
+    "id": {
+      "chapter": "9. Pencarian dan Hashing",
+      "title": "Binary Search dan Dictionary Search",
+      "body": "Di array terurut, periksa bagian tengah dan buang separuh yang tidak mungkin berisi K: Θ(log n). (hlm. 6–8)",
+      "quick_check": {
+        "q": "binary() di slide mengembalikan apa kalau K tidak ada?",
+        "a": "n."
+      },
+      "explain": "Analogi: Permainan 'tebak angka 1 sampai 100': selalu tebak angka tengah.\n\nContoh: [10, 20, 30, 40, 50, 60, 70], cari 60 dengan kode slide: l = −1, r = 7 → i = 3 (40), 60 > 40 → l = 3; i = 5 (60) → ketemu setelah 2 pemeriksaan.\n\nKenapa: Setiap pemeriksaan membagi dua rentang, n → n/2 → … → 1, butuh log₂ n langkah: sekitar 20 pemeriksaan untuk sejuta elemen. Sequential search butuh Θ(n). Dictionary search menebak lebih pintar dari distribusi key, seperti membuka kamus dekat akhir untuk 'S'."
+    }
+  },
+  {
+    "chapter": "9. Searching and Hashing",
+    "title": "Self-Organizing Lists",
+    "tag": "WHAT",
+    "body": "Keep the most used records at the front, so a sequential search usually stops early. (pp. 10–12)",
+    "quick_check": {
+      "q": "Where should frequently accessed records be?",
+      "a": "At the front of the list."
+    },
+    "formula": [
+      "C_n = 1p_1 + 2p_2 + \\cdots + np_n"
+    ],
+    "explain": "Analogy: The apps you use most are on your phone's first home screen.\n\nExample: Access probabilities A 0.5, B 0.3, C 0.2. Order A, B, C: cost 1·0.5 + 2·0.3 + 3·0.2 = 1.7 comparisons. Order C, B, A: 3·0.5 + 2·0.3 + 1·0.2 = 2.3.\n\nWhy: The expected cost weights each position by how often that record is used. We do not know the probabilities in advance, so the list learns them as it goes, using a heuristic after every access.",
+    "id": {
+      "chapter": "9. Pencarian dan Hashing",
+      "title": "Self-Organizing List",
+      "body": "Taruh record yang paling sering dipakai di depan, supaya sequential search biasanya berhenti lebih awal. (hlm. 10–12)",
+      "quick_check": {
+        "q": "Record yang sering diakses sebaiknya di mana?",
+        "a": "Di depan list."
+      },
+      "explain": "Analogi: Aplikasi yang paling sering kamu pakai ada di layar utama pertama HP-mu.\n\nContoh: Peluang akses A 0,5, B 0,3, C 0,2. Urutan A, B, C: biaya 1·0,5 + 2·0,3 + 3·0,2 = 1,7 perbandingan. Urutan C, B, A: 3·0,5 + 2·0,3 + 1·0,2 = 2,3.\n\nKenapa: Biaya yang diharapkan memberi bobot setiap posisi menurut seberapa sering record itu dipakai. Kita tidak tahu peluangnya sebelumnya, jadi list mempelajarinya sambil jalan, dengan heuristik setelah setiap akses."
+    }
+  },
+  {
+    "chapter": "9. Searching and Hashing",
+    "title": "Count, Move-to-Front, Transpose",
+    "tag": "HOW",
+    "body": "Count: order by access count. Move-to-front: the found record jumps to the front. Transpose: it swaps one place forward. (pp. 13–17)",
+    "quick_check": {
+      "q": "ABCDEFGH, access F with move-to-front. New list?",
+      "a": "FABCDEGH."
+    },
+    "explain": "Analogy: Move-to-front is the 'recently used' list in an app. Transpose is a football league table where a winning team climbs one place.\n\nExample: ABCDEFGH, access F, then D. Move-to-front: FABCDEGH → DFABCEGH. Transpose: ABCDFEGH → ABDCFEGH. For the slide's 12 accesses FDFGEGFADFGE the end results are Count FGDEABCH, MTF EGFDABCH, Transpose ABFDGECH.\n\nWhy: Move-to-front adapts fast, but one rare access jumps all the way to the front. Transpose adapts slowly but is steady. Count is the most accurate but needs a counter per record. Comparisons for one access = the record's position before the change (the first F costs 6).",
+    "id": {
+      "chapter": "9. Pencarian dan Hashing",
+      "title": "Count, Move-to-Front, Transpose",
+      "body": "Count: urutkan menurut jumlah akses. Move-to-front: record yang ditemukan lompat ke depan. Transpose: maju satu tempat. (hlm. 13–17)",
+      "quick_check": {
+        "q": "ABCDEFGH, akses F dengan move-to-front. List barunya?",
+        "a": "FABCDEGH."
+      },
+      "explain": "Analogi: Move-to-front seperti daftar 'baru dipakai' di aplikasi. Transpose seperti klasemen liga di mana tim yang menang naik satu peringkat.\n\nContoh: ABCDEFGH, akses F, lalu D. Move-to-front: FABCDEGH → DFABCEGH. Transpose: ABCDFEGH → ABDCFEGH. Untuk 12 akses slide FDFGEGFADFGE, hasil akhirnya Count FGDEABCH, MTF EGFDABCH, Transpose ABFDGECH.\n\nKenapa: Move-to-front cepat beradaptasi, tapi satu akses langka langsung lompat ke paling depan. Transpose lambat beradaptasi tapi stabil. Count paling akurat tapi butuh penghitung per record. Perbandingan untuk satu akses = posisi record sebelum diubah (F pertama butuh 6)."
+    }
+  },
+  {
+    "chapter": "9. Searching and Hashing",
+    "title": "Sets as Bit Vectors",
+    "tag": "HOW",
+    "body": "For keys in a small range, store a set as a row of bits: bit i = 1 means i is in the set. (pp. 19–20)",
+    "quick_check": {
+      "q": "Which bitwise operation gives the intersection?",
+      "a": "AND."
+    },
+    "explain": "Analogy: An attendance checklist: one box per student, ticked or not.\n\nExample: Numbers 0–15. Primes: 0011010100010100. Odd: 0101010101010101. AND: 0001010100010100 = {3, 5, 7, 11, 13}, the odd primes.\n\nWhy: Checking membership is reading one bit: O(1). The CPU does AND / OR on 32 or 64 bits at once, so union (OR) and intersection (AND) are extremely fast.",
+    "id": {
+      "chapter": "9. Pencarian dan Hashing",
+      "title": "Set sebagai Bit Vector",
+      "body": "Untuk key dalam rentang kecil, simpan set sebagai deretan bit: bit i = 1 berarti i ada di set. (hlm. 19–20)",
+      "quick_check": {
+        "q": "Operasi bitwise mana yang memberi irisan?",
+        "a": "AND."
+      },
+      "explain": "Analogi: Daftar hadir: satu kotak per siswa, dicentang atau tidak.\n\nContoh: Angka 0–15. Prima: 0011010100010100. Ganjil: 0101010101010101. AND: 0001010100010100 = {3, 5, 7, 11, 13}, bilangan prima ganjil.\n\nKenapa: Cek keanggotaan cukup membaca satu bit: O(1). CPU melakukan AND / OR pada 32 atau 64 bit sekaligus, jadi union (OR) dan irisan (AND) sangat cepat."
+    }
+  },
+  {
+    "chapter": "9. Searching and Hashing",
+    "title": "Hashing and Hash Functions",
+    "tag": "WHAT",
+    "body": "A hash function turns a key straight into a table slot, Addr = h(K), so there is no searching. (pp. 22–26)",
+    "quick_check": {
+      "q": "What must a hash function always do?",
+      "a": "Return a slot inside the table, 0…M−1."
+    },
+    "explain": "Analogy: A coat check: your ticket number tells the attendant exactly which hook your coat is on.\n\nExample: About 100 students with IDs 0–16383. h(K) = K would need 16384 slots. h(K) = K % 128 needs only 128: ID 2024 → slot 2024 % 128 = 104.\n\nWhy: Two rules. It MUST return a slot in 0 … M − 1. It SHOULD spread the keys evenly; if they pile up in a few slots, we are back to slow searching.",
+    "id": {
+      "chapter": "9. Pencarian dan Hashing",
+      "title": "Hashing dan Fungsi Hash",
+      "body": "Fungsi hash mengubah key langsung menjadi slot tabel, Addr = h(K), jadi tidak perlu mencari. (hlm. 22–26)",
+      "quick_check": {
+        "q": "Apa yang harus selalu dilakukan fungsi hash?",
+        "a": "Mengembalikan slot di dalam tabel, 0…M−1."
+      },
+      "explain": "Analogi: Penitipan jaket: nomor tiketmu memberi tahu petugas tepatnya di gantungan mana jaketmu.\n\nContoh: Sekitar 100 siswa dengan ID 0–16383. h(K) = K butuh 16384 slot. h(K) = K % 128 hanya butuh 128: ID 2024 → slot 2024 % 128 = 104.\n\nKenapa: Dua aturan. HARUS mengembalikan slot di 0 … M − 1. SEBAIKNYA menyebar key secara merata; kalau menumpuk di beberapa slot, kita kembali ke pencarian yang lambat."
+    }
+  },
+  {
+    "chapter": "9. Searching and Hashing",
+    "title": "Hash Functions for Integers and Strings",
+    "tag": "HOW",
+    "body": "Modulo, mid-square, string sum and sfold all turn a key into a slot. A good one uses all of the key. (pp. 27–33)",
+    "quick_check": {
+      "q": "With h(K) = K % 16, do 3 and 19 collide?",
+      "a": "Yes, both give 3."
+    },
+    "explain": "Analogy: Grouping people only by the last digit of their phone number: millions of people share each group.\n\nExample: M = 16: 3 = 0000 0011 and 19 = 0001 0011 → both slot 3, because only the last 4 bits count. Mid-square: 3² = 9 and 19² = 361, whose middle bits differ. sfold, M = 101: h(\"aaaabbbb\") = 3,284,386,755 % 101 = 75.\n\nWhy: If a hash ignores part of the key, keys that differ only in that part always collide. Summing the letters of ten capitals only gives 650–900, so a 1000-slot table uses a quarter of its slots. sfold adds 4 characters at a time as one big number, so the sums are huge and spread over all slots.",
+    "id": {
+      "chapter": "9. Pencarian dan Hashing",
+      "title": "Fungsi Hash untuk Integer dan String",
+      "body": "Modulo, mid-square, jumlah string, dan sfold semuanya mengubah key jadi slot. Yang bagus memakai seluruh bagian key. (hlm. 27–33)",
+      "quick_check": {
+        "q": "Dengan h(K) = K % 16, apakah 3 dan 19 bertabrakan?",
+        "a": "Ya, keduanya 3."
+      },
+      "explain": "Analogi: Mengelompokkan orang hanya dari digit terakhir nomor HP: jutaan orang berbagi satu kelompok.\n\nContoh: M = 16: 3 = 0000 0011 dan 19 = 0001 0011 → keduanya slot 3, karena hanya 4 bit terakhir yang dihitung. Mid-square: 3² = 9 dan 19² = 361, bit tengahnya beda. sfold, M = 101: h(\"aaaabbbb\") = 3.284.386.755 % 101 = 75.\n\nKenapa: Kalau fungsi hash mengabaikan sebagian key, key yang hanya beda di bagian itu selalu bertabrakan. Menjumlah huruf sepuluh huruf kapital hanya menghasilkan 650–900, jadi tabel 1000 slot cuma memakai seperempatnya. sfold menjumlahkan 4 karakter sekaligus sebagai satu angka besar, jadi jumlahnya besar dan tersebar ke semua slot."
+    }
+  },
+  {
+    "chapter": "9. Searching and Hashing",
+    "title": "Collisions: Open vs Closed Hashing",
+    "tag": "WHAT",
+    "body": "A collision is two keys with the same slot. Open hashing keeps a list per slot; closed hashing finds another slot inside the table. (pp. 35–42)",
+    "quick_check": {
+      "q": "Where does open hashing keep colliding records?",
+      "a": "In a list attached to the slot."
+    },
+    "explain": "Analogy: Open hashing: several cars queue at the same parking spot. Closed hashing: your spot is taken, so you look for another free spot.\n\nExample: h(K) = K % 10, keys 12 and 22 → both slot 2. Open: slot 2 → [12, 22]. Closed: 22 has to go to another slot, for example slot 3.\n\nWhy: There are many more possible keys than slots, so collisions cannot be avoided, only handled. Bucket hashing is in between: slots are grouped into buckets, and a full bucket sends the record to an overflow bucket.",
+    "id": {
+      "chapter": "9. Pencarian dan Hashing",
+      "title": "Tabrakan: Open vs Closed Hashing",
+      "body": "Tabrakan adalah dua key dengan slot yang sama. Open hashing menyimpan list per slot; closed hashing mencari slot lain di dalam tabel. (hlm. 35–42)",
+      "quick_check": {
+        "q": "Open hashing menyimpan record yang bertabrakan di mana?",
+        "a": "Di list yang menempel pada slot itu."
+      },
+      "explain": "Analogi: Open hashing: beberapa mobil antre di satu tempat parkir yang sama. Closed hashing: tempatmu sudah terisi, jadi kamu mencari tempat lain yang kosong.\n\nContoh: h(K) = K % 10, key 12 dan 22 → keduanya slot 2. Open: slot 2 → [12, 22]. Closed: 22 harus ke slot lain, misalnya slot 3.\n\nKenapa: Kemungkinan key jauh lebih banyak dari slot, jadi tabrakan tidak bisa dihindari, hanya bisa ditangani. Bucket hashing ada di tengah: slot dikelompokkan jadi bucket, dan bucket yang penuh mengirim record ke bucket overflow."
+    }
+  },
+  {
+    "chapter": "9. Searching and Hashing",
+    "title": "Probing and Linear Probing",
+    "tag": "HOW",
+    "body": "Closed hashing tries Pos(i) = (h(K) + p(K, i)) % M; the home slot counts as probe 1. Linear probing: p = i, the next slot, then the next. (pp. 44–47)",
+    "quick_check": {
+      "q": "M = 10, h = 9, slot 9 is full. Next slot with linear probing?",
+      "a": "0 (wrap around)."
+    },
+    "formula": [
+      "\\text{Pos}(i) = (h(K) + p(K, i)) \\bmod M"
+    ],
+    "explain": "Analogy: Your parking spot is taken, so you try the next spot, then the next.\n\nExample: M = 10, h(39) = 9 but slot 9 is full: try (9 + 1) % 10 = 0, then 1, until a slot is free.\n\nWhy: Primary clustering: full slots form runs. Any key landing anywhere in a run ends up at its end and makes it longer, so long runs grow faster and faster.",
+    "id": {
+      "chapter": "9. Pencarian dan Hashing",
+      "title": "Probing dan Linear Probing",
+      "body": "Closed hashing mencoba Pos(i) = (h(K) + p(K, i)) % M; home slot dihitung sebagai probe ke-1. Linear probing: p = i, slot berikutnya, lalu berikutnya lagi. (hlm. 44–47)",
+      "quick_check": {
+        "q": "M = 10, h = 9, slot 9 penuh. Slot berikutnya dengan linear probing?",
+        "a": "0 (berputar)."
+      },
+      "explain": "Analogi: Tempat parkirmu terisi, jadi kamu coba tempat berikutnya, lalu berikutnya lagi.\n\nContoh: M = 10, h(39) = 9 tapi slot 9 penuh: coba (9 + 1) % 10 = 0, lalu 1, sampai ada slot kosong.\n\nKenapa: Primary clustering: slot yang penuh membentuk deretan. Key yang mendarat di mana pun dalam deretan itu berakhir di ujungnya dan membuatnya makin panjang, jadi deretan panjang tumbuh makin cepat."
+    }
+  },
+  {
+    "chapter": "9. Searching and Hashing",
+    "title": "Better Probe Functions",
+    "tag": "HOW",
+    "body": "Jump differently: i·c, i², a pseudo-random sequence, or double hashing i·h2(K). (pp. 48–54)",
+    "quick_check": {
+      "q": "M = 101, h = 30, h2 = 2. First four probes with double hashing?",
+      "a": "30, 32, 34, 36."
+    },
+    "explain": "Analogy: Instead of every driver checking the next spot, each driver has their own jumping pattern, so they don't all crowd into the same row.\n\nExample: M = 101, h = 30. Linear: 30, 31, 32, 33. Quadratic: 30, 31, 34, 39. Double hashing with h2 = 2: 30, 32, 34, 36; another key with h = 30 but h2 = 5: 30, 35, 40, 45.\n\nWhy: i·c still links sequences together. i² and pseudo-random break up the runs (primary clustering), but two keys with the same home slot still follow the same path: secondary clustering. Double hashing gives each key its own step h2(K), which fixes both. A random sequence must be fixed in advance, or searching could not repeat it.",
+    "id": {
+      "chapter": "9. Pencarian dan Hashing",
+      "title": "Fungsi Probe yang Lebih Baik",
+      "body": "Lompat dengan cara lain: i·c, i², urutan pseudo-random, atau double hashing i·h2(K). (hlm. 48–54)",
+      "quick_check": {
+        "q": "M = 101, h = 30, h2 = 2. Empat probe pertama dengan double hashing?",
+        "a": "30, 32, 34, 36."
+      },
+      "explain": "Analogi: Daripada semua pengemudi mengecek tempat sebelahnya, setiap pengemudi punya pola lompatnya sendiri, jadi tidak semua berdesakan di baris yang sama.\n\nContoh: M = 101, h = 30. Linear: 30, 31, 32, 33. Quadratic: 30, 31, 34, 39. Double hashing dengan h2 = 2: 30, 32, 34, 36; key lain dengan h = 30 tapi h2 = 5: 30, 35, 40, 45.\n\nKenapa: i·c masih membuat urutan saling menyambung. i² dan pseudo-random memecah deretan (primary clustering), tapi dua key dengan home slot sama tetap mengikuti jalur yang sama: secondary clustering. Double hashing memberi setiap key langkahnya sendiri, h2(K), yang mengatasi keduanya. Urutan acak harus ditetapkan di awal, kalau tidak pencarian tidak bisa mengulanginya."
+    }
+  },
+  {
+    "chapter": "9. Searching and Hashing",
+    "title": "Insert and Search Exercise",
+    "tag": "HOW",
+    "body": "M = 10, h(K) = K % 10, linear probing: insert 12, 20, 18, 28, 39, 21, 8, then search them. (pp. 56–59)",
+    "quick_check": {
+      "q": "How many probes does searching 8 take?",
+      "a": "7 (slots 8, 9, 0, 1, 2, 3, 4)."
+    },
+    "explain": "Example: 12 → 2; 20 → 0; 18 → 8; 28: 8 full → 9; 39: 9 full → 0 full → 1; 21: 1 full → 2 full → 3; 8: tries 8, 9, 0, 1, 2, 3 and lands in 4. Probes per key: 1, 1, 1, 2, 3, 3, 7 → average 18/7 ≈ 2.57.\n\nWhy: A search follows the same probe sequence as the insert and stops at the key or at an empty slot. 8 alone needs 7 probes because it landed behind a long run: primary clustering in action.",
+    "images": [
+      {
+        "src": "img/hash-ppt-56.svg",
+        "caption": {
+          "en": "The table after the 7 insertions (PPT p. 56).",
+          "id": "Tabel setelah 7 penyisipan (PPT hlm. 56)."
+        }
+      }
+    ],
+    "id": {
+      "chapter": "9. Pencarian dan Hashing",
+      "title": "Latihan Insert dan Search",
+      "body": "M = 10, h(K) = K % 10, linear probing: sisipkan 12, 20, 18, 28, 39, 21, 8, lalu cari semuanya. (hlm. 56–59)",
+      "quick_check": {
+        "q": "Mencari 8 butuh berapa probe?",
+        "a": "7 (slot 8, 9, 0, 1, 2, 3, 4)."
+      },
+      "explain": "Contoh: 12 → 2; 20 → 0; 18 → 8; 28: 8 penuh → 9; 39: 9 penuh → 0 penuh → 1; 21: 1 penuh → 2 penuh → 3; 8: mencoba 8, 9, 0, 1, 2, 3 lalu masuk ke 4. Probe per key: 1, 1, 1, 2, 3, 3, 7 → rata-rata 18/7 ≈ 2,57.\n\nKenapa: Pencarian mengikuti urutan probe yang sama dengan insert dan berhenti di key itu atau di slot kosong. 8 sendiri butuh 7 probe karena mendarat di belakang deretan panjang: primary clustering secara nyata."
+    }
+  },
+  {
+    "chapter": "9. Searching and Hashing",
+    "title": "Deletion and Tombstones",
+    "tag": "HOW",
+    "body": "Deleting leaves a tombstone: searches pass over it, but new inserts may reuse the slot. (pp. 60–65)",
+    "quick_check": {
+      "q": "Does a tombstone stop a search?",
+      "a": "No, the search goes past it."
+    },
+    "explain": "Analogy: A sign on a seat saying 'someone sat here before, now free'. People looking for a friend keep walking; a newcomer may sit down.\n\nExample: Delete 20 from slot 0 in the table above. Search 8 (home 8): 8 holds 18, 9 holds 28, 0 is a tombstone → keep going, 1, 2, 3, then 4 → found. If slot 0 were simply empty, the search would stop there and wrongly say 8 is missing.\n\nWhy: Tombstones make search paths longer, so tables are reorganized or rehashed now and then. The load factor α = N/M measures how full the table is; once α passes about 0.5, the expected number of probes rises sharply.",
+    "images": [
+      {
+        "src": "img/hash-ppt-62.svg",
+        "caption": {
+          "en": "Slot 0 holds a tombstone T after deleting 20 (PPT p. 62).",
+          "id": "Slot 0 berisi tombstone T setelah 20 dihapus (PPT hlm. 62)."
+        }
+      }
+    ],
+    "id": {
+      "chapter": "9. Pencarian dan Hashing",
+      "title": "Penghapusan dan Tombstone",
+      "body": "Menghapus meninggalkan tombstone: pencarian melewatinya, tapi insert baru boleh memakai slot itu. (hlm. 60–65)",
+      "quick_check": {
+        "q": "Apakah tombstone menghentikan pencarian?",
+        "a": "Tidak, pencarian melewatinya."
+      },
+      "explain": "Analogi: Tanda di kursi bertuliskan 'tadi ada yang duduk, sekarang kosong'. Orang yang mencari temannya terus berjalan; orang baru boleh duduk.\n\nContoh: Hapus 20 dari slot 0 di tabel tadi. Cari 8 (home 8): slot 8 berisi 18, 9 berisi 28, 0 tombstone → lanjut, 1, 2, 3, lalu 4 → ketemu. Kalau slot 0 cuma dikosongkan, pencarian berhenti di sana dan salah bilang 8 tidak ada.\n\nKenapa: Tombstone memperpanjang jalur pencarian, jadi tabel sesekali ditata ulang atau di-rehash. Load factor α = N/M mengukur seberapa penuh tabel; begitu α melewati sekitar 0,5, jumlah probe yang diharapkan naik tajam."
+    }
+  },
+  {
+    "chapter": "9. Searching and Hashing",
+    "title": "Chapter 9 Cheat Sheet",
+    "tag": "REMEMBER",
+    "body": "Binary search Θ(log n) on sorted arrays.\nSelf-organizing: count, move-to-front, transpose.\nSets: bit vector, OR = union, AND = intersection.\nPos(i) = (h(K) + p(K,i)) % M; home slot = probe 1.\nLinear i → primary clustering; i², random → secondary clustering; double hashing i·h2(K).\nDelete with tombstones. α = N/M.",
+    "quick_check": {
+      "q": "Which probing removes secondary clustering?",
+      "a": "Double hashing."
+    },
+    "id": {
+      "chapter": "9. Pencarian dan Hashing",
+      "title": "Ringkasan Bab 9",
+      "body": "Binary search Θ(log n) di array terurut.\nSelf-organizing: count, move-to-front, transpose.\nSet: bit vector, OR = union, AND = irisan.\nPos(i) = (h(K) + p(K,i)) % M; home slot = probe 1.\nLinear i → primary clustering; i², acak → secondary clustering; double hashing i·h2(K).\nHapus dengan tombstone. α = N/M.",
+      "quick_check": {
+        "q": "Probing mana yang menghilangkan secondary clustering?",
+        "a": "Double hashing."
+      }
+    }
+  },
+  {
+    "chapter": "10. Indexing",
+    "title": "Why Indexing?",
+    "tag": "WHAT",
+    "body": "An index maps key values to record addresses, so we don't have to scan the whole disk. (pp. 2–4)",
+    "quick_check": {
+      "q": "Can one table have several indexes?",
+      "a": "Yes, one per search key (e.g. ID, name, major)."
+    },
+    "explain": "Analogy: The index at the back of a textbook: look up a word, get the page number.\n\nExample: Student ID index: 2024002 → R2. Major index: Computer Science → R1, R3. Same records, two indexes for two search keys.\n\nWhy: Records live on disk, and one disk read is about a million times slower than a memory access. An index lets you read a few blocks instead of all of them, and it should also support fast insert, delete and range queries.",
+    "id": {
+      "chapter": "10. Indexing",
+      "title": "Kenapa Indexing?",
+      "body": "Index memetakan nilai key ke alamat record, jadi kita tidak perlu memindai seluruh disk. (hlm. 2–4)",
+      "quick_check": {
+        "q": "Apakah satu tabel bisa punya beberapa index?",
+        "a": "Ya, satu per key pencarian (misalnya ID, nama, jurusan)."
+      },
+      "explain": "Analogi: Indeks di belakang buku teks: cari satu kata, dapat nomor halamannya.\n\nContoh: Index Student ID: 2024002 → R2. Index jurusan: Computer Science → R1, R3. Record yang sama, dua index untuk dua key pencarian.\n\nKenapa: Record disimpan di disk, dan satu kali baca disk sekitar sejuta kali lebih lambat dari akses memori. Index membuatmu cukup membaca beberapa blok, bukan semuanya, dan harus mendukung insert, delete, dan range query yang cepat."
+    }
+  },
+  {
+    "chapter": "10. Indexing",
+    "title": "Linear Index",
+    "tag": "HOW",
+    "body": "A linear index is a sorted list of (key, pointer) pairs, searched with binary search. (pp. 6–8)",
+    "quick_check": {
+      "q": "Why is insertion into a linear index expensive?",
+      "a": "The sorted file may have to shift, Θ(n)."
+    },
+    "explain": "Analogy: The index pages of a textbook, sorted alphabetically.\n\nExample: Index 10 → R7, 20 → R2, 35 → R9. Search 35: binary search → R9. Insert key 15: the entries 20 and 35 must shift one place to keep the order.\n\nWhy: Searching is fast, but every insert or delete may shift the whole file: Θ(n). If the index is too big for memory, a second-level index stores the first key of each disk block of the index.",
+    "id": {
+      "chapter": "10. Indexing",
+      "title": "Linear Index",
+      "body": "Linear index adalah daftar pasangan (key, pointer) yang terurut, dicari dengan binary search. (hlm. 6–8)",
+      "quick_check": {
+        "q": "Kenapa insert ke linear index mahal?",
+        "a": "File terurut mungkin harus digeser, Θ(n)."
+      },
+      "explain": "Analogi: Halaman indeks buku teks, urut abjad.\n\nContoh: Index 10 → R7, 20 → R2, 35 → R9. Cari 35: binary search → R9. Sisipkan key 15: entri 20 dan 35 harus digeser satu tempat agar tetap urut.\n\nKenapa: Pencarian cepat, tapi setiap insert atau delete bisa menggeser seluruh file: Θ(n). Kalau index terlalu besar untuk memori, second-level index menyimpan key pertama dari setiap blok disk index itu."
+    }
+  },
+  {
+    "chapter": "10. Indexing",
+    "title": "Why Not a BST?",
+    "tag": "WHY",
+    "body": "A balanced BST gives Θ(log n), but keeping it balanced after every insert costs too much. (pp. 10–11)",
+    "quick_check": {
+      "q": "What is the problem with BSTs as indexes?",
+      "a": "Keeping them balanced is expensive."
+    },
+    "explain": "Analogy: Rearranging the whole class seating plan every time one new student joins.\n\nExample: Insert the sorted keys 1, 2, 3, 4, 5 into a BST: you get a chain of height 5 instead of 3. Forcing it back into a complete shape after each insert would move many nodes.\n\nWhy: We want a tree that stays balanced with only small, local fixes. That is exactly what the 2-3 tree and the B-tree do.",
+    "id": {
+      "chapter": "10. Indexing",
+      "title": "Kenapa Bukan BST?",
+      "body": "BST yang seimbang memberi Θ(log n), tapi menjaganya tetap seimbang setelah setiap insert terlalu mahal. (hlm. 10–11)",
+      "quick_check": {
+        "q": "Apa masalah BST sebagai index?",
+        "a": "Menjaganya tetap seimbang itu mahal."
+      },
+      "explain": "Analogi: Mengatur ulang seluruh denah tempat duduk kelas setiap kali ada satu siswa baru.\n\nContoh: Sisipkan key terurut 1, 2, 3, 4, 5 ke BST: hasilnya rantai setinggi 5, bukan 3. Memaksanya kembali ke bentuk complete setiap selesai insert akan memindahkan banyak node.\n\nKenapa: Kita ingin pohon yang tetap seimbang hanya dengan perbaikan kecil dan lokal. Itulah yang dilakukan 2-3 tree dan B-tree."
+    }
+  },
+  {
+    "chapter": "10. Indexing",
+    "title": "2-3 Tree Properties",
+    "tag": "WHAT",
+    "body": "A node holds 1 or 2 keys and has 2 or 3 children. All leaves are on the same level. (pp. 13–15, 22)",
+    "quick_check": {
+      "q": "A node has keys 23 and 30. Where do you look for 25?",
+      "a": "In the center child."
+    },
+    "code": "template <class Elem>\nclass TTNode {          // 2-3 tree node\npublic:\n  Elem lkey, rkey;\n  TTNode *left, *center, *right;\n  bool isLeaf() { return left == NULL; }\n};",
+    "explain": "Analogy: A bookshelf where every shelf is filled to exactly the same depth.\n\nExample: Node [23 30]: K < 23 → left child; 23 < K < 30 → center child; K > 30 → right child. Search 25 → center.\n\nWhy: All leaves on one level means the tree is always perfectly height balanced, so its height is at most log₂ n and search is Θ(log n), like a BST but without the bad chain case.",
+    "id": {
+      "chapter": "10. Indexing",
+      "title": "Sifat 2-3 Tree",
+      "body": "Satu node berisi 1 atau 2 key dan punya 2 atau 3 anak. Semua leaf ada di level yang sama. (hlm. 13–15, 22)",
+      "quick_check": {
+        "q": "Node punya key 23 dan 30. Di mana mencari 25?",
+        "a": "Di anak center."
+      },
+      "explain": "Analogi: Rak buku di mana setiap rak terisi sampai kedalaman yang persis sama.\n\nContoh: Node [23 30]: K < 23 → anak kiri; 23 < K < 30 → anak tengah; K > 30 → anak kanan. Cari 25 → tengah.\n\nKenapa: Semua leaf di satu level berarti pohon selalu seimbang sempurna tingginya, jadi tingginya paling banyak log₂ n dan search Θ(log n), seperti BST tapi tanpa kasus rantai yang buruk."
+    }
+  },
+  {
+    "chapter": "10. Indexing",
+    "title": "2-3 Tree Insertion",
+    "tag": "HOW",
+    "body": "Insert into the right leaf. If it now has 3 keys, split it and send the middle key up. The tree only grows at the root. (pp. 16–20)",
+    "quick_check": {
+      "q": "Leaf [20 21] receives 19. Which key goes up?",
+      "a": "20, the middle of 19, 20, 21."
+    },
+    "explain": "Analogy: A two-seat car gets a third passenger: it splits into two cars, and the person in the middle goes up to report to the boss.\n\nExample: Insert 10, 20 → leaf [10 20]. Insert 30 → [10 20 30] is too full → split into [10] and [30], 20 goes up as the new root. Insert 40 → [30 40]. Insert 50 → [30 40 50] splits → 40 goes up → root [20 40], leaves [10] [30] [50].\n\nWhy: A split only pushes a key upward. If the parent is full too, it splits the same way (continuous split). A new level appears only when the root splits, so all leaves stay on the same level forever: balance comes for free. Θ(log n).",
+    "images": [
+      {
+        "src": "img/tt-exam-b.svg",
+        "caption": {
+          "en": "After inserting 10, 20, …, 120 in order (2024 Paper B). Searching 120 visits 3 nodes.",
+          "id": "Setelah menyisipkan 10, 20, …, 120 berurutan (2024 Paper B). Mencari 120 mengunjungi 3 node."
+        }
+      }
+    ],
+    "id": {
+      "chapter": "10. Indexing",
+      "title": "Penyisipan 2-3 Tree",
+      "body": "Sisipkan ke leaf yang tepat. Kalau sekarang berisi 3 key, pecah (split) dan kirim key tengah ke atas. Pohon hanya tumbuh di root. (hlm. 16–20)",
+      "quick_check": {
+        "q": "Leaf [20 21] menerima 19. Key mana yang naik?",
+        "a": "20, tengah dari 19, 20, 21."
+      },
+      "explain": "Analogi: Mobil dua kursi kedatangan penumpang ketiga: mobilnya pecah jadi dua, dan orang yang di tengah naik melapor ke atasan.\n\nContoh: Sisipkan 10, 20 → leaf [10 20]. Sisipkan 30 → [10 20 30] terlalu penuh → pecah jadi [10] dan [30], 20 naik jadi root baru. Sisipkan 40 → [30 40]. Sisipkan 50 → [30 40 50] pecah → 40 naik → root [20 40], leaf [10] [30] [50].\n\nKenapa: Split hanya mendorong key ke atas. Kalau parent juga penuh, ia pecah dengan cara sama (continuous split). Level baru hanya muncul saat root pecah, jadi semua leaf selalu tetap di level yang sama: seimbang dengan sendirinya. Θ(log n)."
+    }
+  },
+  {
+    "chapter": "10. Indexing",
+    "title": "B-Trees",
+    "tag": "WHAT",
+    "body": "A B-tree is a 2-3 tree with big nodes: in a B-tree of order m a node has up to m children. (pp. 49–54)",
+    "quick_check": {
+      "q": "A 2-3 tree is a B-tree of which order?",
+      "a": "3."
+    },
+    "explain": "Analogy: A phone book with 100 tabs per step instead of 2: you reach any name in very few steps.\n\nExample: Order 100: three levels can hold about 100³ = 1,000,000 keys, so any search reads only 3 disk blocks.\n\nWhy: One node = one disk block, and every level costs one disk read. Wide nodes make the tree very short. Rules: the root is a leaf or has ≥ 2 children, other internal nodes have ⌈m/2⌉ … m children, all leaves on one level. A 2-3 tree is a B-tree of order 3.",
+    "id": {
+      "chapter": "10. Indexing",
+      "title": "B-Tree",
+      "body": "B-tree adalah 2-3 tree dengan node besar: di B-tree orde m, satu node punya sampai m anak. (hlm. 49–54)",
+      "quick_check": {
+        "q": "2-3 tree adalah B-tree orde berapa?",
+        "a": "3."
+      },
+      "explain": "Analogi: Buku telepon dengan 100 tab per langkah, bukan 2: kamu sampai ke nama mana pun dalam sangat sedikit langkah.\n\nContoh: Orde 100: tiga level bisa menampung sekitar 100³ = 1.000.000 key, jadi pencarian apa pun hanya membaca 3 blok disk.\n\nKenapa: Satu node = satu blok disk, dan setiap level berbiaya satu kali baca disk. Node yang lebar membuat pohon sangat pendek. Aturannya: root adalah leaf atau punya ≥ 2 anak, internal node lain punya ⌈m/2⌉ … m anak, semua leaf di satu level. 2-3 tree adalah B-tree orde 3."
+    }
+  },
+  {
+    "chapter": "10. Indexing",
+    "title": "B+-Trees",
+    "tag": "WHAT",
+    "body": "In a B+-tree the records sit only in the leaves, internal nodes only guide the search, and the leaves are linked. (pp. 55–56)",
+    "quick_check": {
+      "q": "Order 4, leaves hold at most 5 records. Minimum records per leaf?",
+      "a": "3."
+    },
+    "explain": "Analogy: Internal nodes are the signposts in a library; the leaves are the shelves, and the shelves are connected by one corridor.\n\nExample: Range query [30, 50]: go down the tree once to find 30, then walk right along the linked leaves until a key is > 50.\n\nWhy: In a plain B-tree the keys of a range are scattered over different levels, so you would jump up and down. Fill rules for order m: internal nodes ⌈m/2⌉ … m children and ⌈m/2⌉ − 1 … m − 1 keys; a leaf that can hold n records keeps at least ⌈n/2⌉ (order 4, leaves ≤ 5 → at least 3).",
+    "id": {
+      "chapter": "10. Indexing",
+      "title": "B+-Tree",
+      "body": "Di B+-tree, record hanya ada di leaf, internal node hanya memandu pencarian, dan leaf-leaf-nya saling terhubung. (hlm. 55–56)",
+      "quick_check": {
+        "q": "Orde 4, leaf menampung maksimal 5 record. Minimal record per leaf?",
+        "a": "3."
+      },
+      "explain": "Analogi: Internal node seperti papan petunjuk di perpustakaan; leaf adalah raknya, dan rak-rak itu terhubung oleh satu lorong.\n\nContoh: Range query [30, 50]: turun di pohon sekali untuk menemukan 30, lalu berjalan ke kanan di sepanjang leaf yang terhubung sampai ada key > 50.\n\nKenapa: Di B-tree biasa, key dalam satu rentang tersebar di level berbeda, jadi harus naik-turun. Aturan isi untuk orde m: internal node ⌈m/2⌉ … m anak dan ⌈m/2⌉ − 1 … m − 1 key; leaf yang bisa menampung n record berisi minimal ⌈n/2⌉ (orde 4, leaf ≤ 5 → minimal 3)."
+    }
+  },
+  {
+    "chapter": "10. Indexing",
+    "title": "B+-Tree Insertion",
+    "tag": "HOW",
+    "body": "Room in the leaf → insert. Leaf overflows → split it and copy the first key of the new right leaf into the parent. Parent overflows → split it too. (pp. 57–61)",
+    "quick_check": {
+      "q": "After a leaf split, which key goes into the parent?",
+      "a": "A copy of the first key of the new right leaf."
+    },
+    "explain": "Analogy: A shelf gets too full, so it is split into two shelves and a new signpost is put up for the second one.\n\nExample: Order 4, leaves ≤ 5. Leaf [18 20 21 24 30] receives 26 → six records → split into [18 20 21] and [24 26 30]; 24 is copied into the parent: [18 33] → [18 24 33].\n\nWhy: A leaf split COPIES the key up, because the record itself must stay in a leaf. An internal split MOVES its middle key up. Like the 2-3 tree, a new level appears only when the root splits, so it stays balanced. Θ(log n).",
+    "images": [
+      {
+        "src": "img/bplus-ppt-59.svg",
+        "caption": {
+          "en": "Order 4, leaves ≤ 5 records: after inserting 26 (PPT p. 59).",
+          "id": "Orde 4, leaf ≤ 5 record: setelah menyisipkan 26 (PPT hlm. 59)."
+        }
+      }
+    ],
+    "id": {
+      "chapter": "10. Indexing",
+      "title": "Penyisipan B+-Tree",
+      "body": "Leaf masih muat → sisipkan. Leaf meluap → pecah dan salin key pertama leaf kanan yang baru ke parent. Parent meluap → pecah juga. (hlm. 57–61)",
+      "quick_check": {
+        "q": "Setelah leaf pecah, key mana yang masuk ke parent?",
+        "a": "Salinan key pertama dari leaf kanan yang baru."
+      },
+      "explain": "Analogi: Satu rak terlalu penuh, jadi dipecah jadi dua rak dan dipasang papan petunjuk baru untuk rak kedua.\n\nContoh: Orde 4, leaf ≤ 5. Leaf [18 20 21 24 30] menerima 26 → enam record → pecah jadi [18 20 21] dan [24 26 30]; 24 disalin ke parent: [18 33] → [18 24 33].\n\nKenapa: Split di leaf MENYALIN key ke atas, karena record-nya harus tetap di leaf. Split di internal node MEMINDAHKAN key tengahnya ke atas. Seperti 2-3 tree, level baru hanya muncul saat root pecah, jadi tetap seimbang. Θ(log n)."
+    }
+  },
+  {
+    "chapter": "10. Indexing",
+    "title": "B+-Tree Deletion",
+    "tag": "HOW",
+    "body": "Remove from the leaf. Too few records left → borrow from a 'rich brother', or merge with a 'poor brother'. (pp. 62–68)",
+    "quick_check": {
+      "q": "A leaf underflows and its sibling is at the minimum. What happens?",
+      "a": "The two leaves merge and the parent loses a key."
+    },
+    "explain": "Analogy: A team falls below the minimum size: it borrows a member from a bigger neighbouring team, or merges with a neighbouring team that is also small.\n\nExample: Order 4, leaves ≤ 5, so at least 3. Leaf [10 12 15] deletes 12 → [10 15], too few. Its sibling [18 19 20 21] has 4, one to spare → borrow 18 → [10 15 18] and [19 20 21], and the parent's key becomes 19.\n\nWhy: If no sibling has a spare record, two leaves merge and the parent loses a key. That can make the parent too small, so the fix may repeat upward; if the root ends up with a single child, the tree loses a level (it collapses). Still Θ(log n).",
+    "id": {
+      "chapter": "10. Indexing",
+      "title": "Penghapusan B+-Tree",
+      "body": "Hapus dari leaf. Kalau record tersisa terlalu sedikit → pinjam dari 'rich brother', atau gabung dengan 'poor brother'. (hlm. 62–68)",
+      "quick_check": {
+        "q": "Leaf underflow dan sibling-nya di batas minimum. Apa yang terjadi?",
+        "a": "Dua leaf digabung dan parent kehilangan satu key."
+      },
+      "explain": "Analogi: Satu tim jatuh di bawah ukuran minimum: meminjam anggota dari tim tetangga yang lebih besar, atau bergabung dengan tim tetangga yang juga kecil.\n\nContoh: Orde 4, leaf ≤ 5, jadi minimal 3. Leaf [10 12 15] menghapus 12 → [10 15], terlalu sedikit. Sibling-nya [18 19 20 21] berisi 4, lebih satu → pinjam 18 → [10 15 18] dan [19 20 21], dan key di parent jadi 19.\n\nKenapa: Kalau tidak ada sibling yang punya record lebih, dua leaf digabung dan parent kehilangan satu key. Itu bisa membuat parent terlalu kecil, jadi perbaikan bisa berulang ke atas; kalau root tinggal punya satu anak, pohon kehilangan satu level (menyusut). Tetap Θ(log n)."
+    }
+  },
+  {
+    "chapter": "10. Indexing",
+    "title": "B+-Tree Capacity",
+    "tag": "HOW",
+    "body": "How many records fit in k levels depends on the order and the leaf size; the cost is Θ(log_r n) for branching factor r. (pp. 69–71)",
+    "quick_check": {
+      "q": "Order 100, leaves ≤ 100: max records in 3 levels?",
+      "a": "100³ = 1,000,000."
+    },
+    "explain": "Example: Order 40, leaves ≤ 100. Max: every node full → 40^(k−1) × 100: 2 levels 4,000; 3 levels 160,000; 4 levels 6,400,000. Min: root 2 children, other internal nodes 20, leaves 50 → 3 levels 2 × 20 × 50 = 2,000; 4 levels 2 × 20 × 20 × 50 = 40,000.\n\nWhy: Each extra level multiplies the capacity by the branching factor, so even millions of records need only 3–4 levels, i.e. 3–4 disk reads per search. For the minimum, use the smallest allowed fill: the root may have only 2 children, everything else must be at least half full.",
+    "id": {
+      "chapter": "10. Indexing",
+      "title": "Kapasitas B+-Tree",
+      "body": "Berapa record yang muat di k level tergantung orde dan ukuran leaf; biayanya Θ(log_r n) untuk branching factor r. (hlm. 69–71)",
+      "quick_check": {
+        "q": "Orde 100, leaf ≤ 100: maksimum record di 3 level?",
+        "a": "100³ = 1.000.000."
+      },
+      "explain": "Contoh: Orde 40, leaf ≤ 100. Maks: semua node penuh → 40^(k−1) × 100: 2 level 4.000; 3 level 160.000; 4 level 6.400.000. Min: root 2 anak, internal node lain 20, leaf 50 → 3 level 2 × 20 × 50 = 2.000; 4 level 2 × 20 × 20 × 50 = 40.000.\n\nKenapa: Setiap level tambahan mengalikan kapasitas dengan branching factor, jadi jutaan record pun cukup 3–4 level, yaitu 3–4 kali baca disk per pencarian. Untuk minimum, pakai isi terkecil yang diizinkan: root boleh hanya 2 anak, sisanya minimal setengah penuh."
+    }
+  },
+  {
+    "chapter": "10. Indexing",
+    "title": "Chapter 10 Cheat Sheet",
+    "tag": "REMEMBER",
+    "body": "Linear index: sorted (key, pointer); update Θ(n).\n2-3 tree: 1–2 keys, 2–3 children, leaves level; split promotes the middle key; grows at the root.\nB-tree order m: ⌈m/2⌉…m children.\nB+-tree: records only in linked leaves → range queries; leaf split copies the first right key up; delete: borrow from a rich brother or merge with a poor one.\nAll Θ(log n).",
+    "quick_check": {
+      "q": "Where does a 2-3 tree grow a new level?",
+      "a": "At the root."
+    },
+    "id": {
+      "chapter": "10. Indexing",
+      "title": "Ringkasan Bab 10",
+      "body": "Linear index: (key, pointer) terurut; update Θ(n).\n2-3 tree: 1–2 key, 2–3 anak, leaf sejajar; split menaikkan key tengah; tumbuh di root.\nB-tree orde m: ⌈m/2⌉…m anak.\nB+-tree: record hanya di leaf yang terhubung → range query; leaf yang pecah menyalin key pertama kanan ke atas; delete: pinjam dari rich brother atau gabung dengan poor brother.\nSemuanya Θ(log n).",
+      "quick_check": {
+        "q": "2-3 tree menambah level baru di mana?",
+        "a": "Di root."
+      }
+    }
+  },
+  {
+    "chapter": "11. Graphs",
+    "title": "Graph Terms",
+    "tag": "WHAT",
+    "body": "A graph is vertices plus edges. Edges can have a direction (arrows) and a weight (a cost).",
+    "quick_check": {
+      "q": "What is a DAG?",
+      "a": "A directed graph with no cycles."
+    },
+    "explain": "Analogy: Cities and roads: a one-way street is a directed edge, and the distance is the weight.\n\nExample: V = {A, B, C}, E = {(A, B), (B, C)}: A-B-C is a path. Add (C, A) and A-B-C-A is a cycle. Directed with no cycle = a DAG.\n\nWhy: Graphs model anything with connections: maps, social networks, prerequisites. A DAG describes things that have an order, like courses and their prerequisites. Sparse graph: few edges compared to |V|²; dense: close to |V|².",
+    "id": {
+      "chapter": "11. Graf",
+      "title": "Istilah Graf",
+      "body": "Graf adalah kumpulan vertex dan edge. Edge bisa punya arah (panah) dan bobot (biaya).",
+      "quick_check": {
+        "q": "Apa itu DAG?",
+        "a": "Graf berarah tanpa cycle."
+      },
+      "explain": "Analogi: Kota dan jalan: jalan satu arah adalah edge berarah, dan jaraknya adalah bobot.\n\nContoh: V = {A, B, C}, E = {(A, B), (B, C)}: A-B-C adalah path. Tambah (C, A) dan A-B-C-A jadi cycle. Berarah tanpa cycle = DAG.\n\nKenapa: Graf memodelkan apa pun yang punya hubungan: peta, jaringan sosial, prasyarat. DAG menggambarkan hal yang punya urutan, seperti mata kuliah dan prasyaratnya. Graf sparse: edge sedikit dibanding |V|²; dense: mendekati |V|²."
+    }
+  },
+  {
+    "chapter": "11. Graphs",
+    "title": "Degrees and the Handshake Lemma",
+    "tag": "REMEMBER",
+    "body": "The degree of a vertex is the number of edges at it. Sum of all degrees = 2 × number of edges.",
+    "quick_check": {
+      "q": "Degrees sum to 4044. How many edges?",
+      "a": "2022."
+    },
+    "formula": [
+      "\\sum_{v \\in V} \\deg(v) = 2|E|"
+    ],
+    "explain": "Analogy: Handshakes at a party: every handshake uses two hands, so the hands counted add up to twice the handshakes.\n\nExample: Triangle A-B-C: every degree is 2, the sum 6 = 2 · 3 edges ✓. If every degree is ≥ 3: 2|E| ≥ 3n, so |E| ≥ 3n/2 (2024 Paper A). K4 has n = 4 and exactly 6 edges.\n\nWhy: Each edge adds 1 to the degree of both of its ends. Related: a tree with k vertices has k − 1 edges, so a graph of 2024 vertices made of two trees has 2024 − 2 = 2022 edges (2024 Paper B). A simple undirected graph has at most n(n−1)/2 edges.",
+    "id": {
+      "chapter": "11. Graf",
+      "title": "Derajat dan Handshake Lemma",
+      "body": "Derajat vertex = jumlah edge yang menempel padanya. Jumlah semua derajat = 2 × jumlah edge.",
+      "quick_check": {
+        "q": "Jumlah derajat 4044. Berapa edge-nya?",
+        "a": "2022."
+      },
+      "explain": "Analogi: Jabat tangan di pesta: setiap jabat tangan memakai dua tangan, jadi jumlah tangan yang dihitung = dua kali jumlah jabat tangan.\n\nContoh: Segitiga A-B-C: setiap derajat 2, jumlahnya 6 = 2 · 3 edge ✓. Kalau setiap derajat ≥ 3: 2|E| ≥ 3n, jadi |E| ≥ 3n/2 (2024 Paper A). K4 punya n = 4 dan tepat 6 edge.\n\nKenapa: Setiap edge menambah 1 ke derajat kedua ujungnya. Terkait: pohon dengan k vertex punya k − 1 edge, jadi graf 2024 vertex yang terdiri dari dua pohon punya 2024 − 2 = 2022 edge (2024 Paper B). Graf sederhana tak berarah punya paling banyak n(n−1)/2 edge."
+    }
+  },
+  {
+    "chapter": "11. Graphs",
+    "title": "Adjacency Matrix vs Adjacency List",
+    "tag": "HOW",
+    "body": "Matrix: a |V| × |V| table, Θ(|V|²) space. List: each vertex keeps a list of its neighbours, Θ(|V| + |E|) space.",
+    "quick_check": {
+      "q": "Which representation suits a sparse graph?",
+      "a": "The adjacency list."
+    },
+    "explain": "Analogy: The matrix is a full distance table between every pair of cities. The list is each city's own list of direct roads.\n\nExample: 4 vertices with edges A-B and A-C. Matrix: 16 cells, only 4 of them used. List: A: [B, C], B: [A], C: [A], D: [].\n\nWhy: Most real graphs are sparse, so lists save space, and visiting every neighbour of every vertex costs Θ(|V| + |E|) instead of Θ(|V|²). A matrix answers 'is there an edge from i to j?' in Θ(1). Shaffer calls them Graphm and Graphl.",
+    "id": {
+      "chapter": "11. Graf",
+      "title": "Adjacency Matrix vs Adjacency List",
+      "body": "Matrix: tabel |V| × |V|, ruang Θ(|V|²). List: setiap vertex menyimpan daftar tetangganya, ruang Θ(|V| + |E|).",
+      "quick_check": {
+        "q": "Representasi mana yang cocok untuk graf sparse?",
+        "a": "Adjacency list."
+      },
+      "explain": "Analogi: Matrix seperti tabel jarak lengkap antar semua pasangan kota. List seperti daftar jalan langsung milik setiap kota.\n\nContoh: 4 vertex dengan edge A-B dan A-C. Matrix: 16 sel, hanya 4 yang terpakai. List: A: [B, C], B: [A], C: [A], D: [].\n\nKenapa: Kebanyakan graf nyata itu sparse, jadi list hemat ruang, dan mengunjungi semua tetangga setiap vertex butuh Θ(|V| + |E|), bukan Θ(|V|²). Matrix menjawab 'ada edge dari i ke j?' dalam Θ(1). Shaffer menamainya Graphm dan Graphl."
+    }
+  },
+  {
+    "chapter": "11. Graphs",
+    "title": "Depth-First Search",
+    "tag": "HOW",
+    "body": "Go as deep as you can along unvisited neighbours, then back up and try the next one. It uses recursion, i.e. a stack.",
+    "quick_check": {
+      "q": "Which structure does DFS use?",
+      "a": "A stack (the recursion)."
+    },
+    "code": "void DFS(Graph* G, int v) {\n  G->setMark(v, VISITED);\n  for (int w = G->first(v); w < G->n(); w = G->next(v, w))\n    if (G->getMark(w) == UNVISITED) DFS(G, w);\n}",
+    "explain": "Analogy: Exploring a maze: follow one corridor to its end, then walk back to the last junction and try another.\n\nExample: Paper B graph from v1, neighbours in increasing order: v1 → v2 → v4 → v8 → v6 (via 8-6) → v3 → v7, then back up to v6 → v5. Order: 1, 2, 4, 8, 6, 3, 7, 5.\n\nWhy: Marking stops it from going in circles. Every vertex is marked once and every edge is looked at once (twice if undirected), so Θ(|V| + |E|) with lists.",
+    "id": {
+      "chapter": "11. Graf",
+      "title": "Depth-First Search (DFS)",
+      "body": "Masuk sedalam mungkin lewat tetangga yang belum dikunjungi, lalu mundur dan coba yang berikutnya. Memakai rekursi, yaitu stack.",
+      "quick_check": {
+        "q": "DFS memakai struktur apa?",
+        "a": "Stack (rekursi)."
+      },
+      "explain": "Analogi: Menjelajah labirin: ikuti satu lorong sampai ujung, lalu kembali ke persimpangan terakhir dan coba lorong lain.\n\nContoh: Graf Paper B dari v1, tetangga urutan naik: v1 → v2 → v4 → v8 → v6 (lewat 8-6) → v3 → v7, lalu mundur ke v6 → v5. Urutan: 1, 2, 4, 8, 6, 3, 7, 5.\n\nKenapa: Penandaan mencegahnya berputar-putar. Setiap vertex ditandai sekali dan setiap edge diperiksa sekali (dua kali kalau tak berarah), jadi Θ(|V| + |E|) dengan list."
+    }
+  },
+  {
+    "chapter": "11. Graphs",
+    "title": "Breadth-First Search",
+    "tag": "HOW",
+    "body": "Visit all neighbours first, then their neighbours, and so on. It uses a queue.",
+    "quick_check": {
+      "q": "Which structure does BFS use?",
+      "a": "A queue."
+    },
+    "explain": "Analogy: A ripple in water spreading out ring by ring.\n\nExample: Paper B graph from v1: distance 1: v2, v3; distance 2: v4, v5, v6, v7; distance 3: v8. Order 1, 2, 3, 4, 5, 6, 7, 8.\n\nWhy: The queue keeps vertices in order of distance, so the first time BFS reaches a vertex it is along a path with the fewest edges. Save parent[w] = v when w is discovered, then follow the parents back to get the path (2024 Paper B, IV.1). Θ(|V| + |E|).",
+    "id": {
+      "chapter": "11. Graf",
+      "title": "Breadth-First Search (BFS)",
+      "body": "Kunjungi semua tetangga dulu, lalu tetangga mereka, dan seterusnya. Memakai queue.",
+      "quick_check": {
+        "q": "BFS memakai struktur apa?",
+        "a": "Queue."
+      },
+      "explain": "Analogi: Riak air yang menyebar lingkaran demi lingkaran.\n\nContoh: Graf Paper B dari v1: jarak 1: v2, v3; jarak 2: v4, v5, v6, v7; jarak 3: v8. Urutan 1, 2, 3, 4, 5, 6, 7, 8.\n\nKenapa: Queue menjaga vertex terurut menurut jarak, jadi saat BFS pertama kali mencapai suatu vertex, jalurnya punya edge paling sedikit. Simpan parent[w] = v saat w ditemukan, lalu ikuti parent ke belakang untuk mendapat jalurnya (2024 Paper B, IV.1). Θ(|V| + |E|)."
+    }
+  },
+  {
+    "chapter": "11. Graphs",
+    "title": "Topological Sort",
+    "tag": "HOW",
+    "body": "Order the vertices of a DAG so every arrow points forward: repeatedly take a vertex whose in-degree is 0.",
+    "quick_check": {
+      "q": "How does topological sort detect a cycle?",
+      "a": "Fewer than |V| vertices are output."
+    },
+    "explain": "Analogy: Planning courses: take Calculus before Physics, and Physics before Electronics.\n\nExample: a→b, a→c, b→d, c→d. In-degrees a 0, b 1, c 1, d 2. Output a → b and c drop to 0 → output b → d drops to 1 → output c → d drops to 0 → output d. Order: a, b, c, d.\n\nWhy: A vertex on a cycle always has an incoming edge from another vertex of that cycle, so none of them ever reaches 0. If fewer than |V| vertices come out, the graph has a cycle (2024 Paper A). Θ(|V| + |E|).",
+    "id": {
+      "chapter": "11. Graf",
+      "title": "Topological Sort",
+      "body": "Urutkan vertex DAG sehingga setiap panah menunjuk ke depan: berulang kali ambil vertex yang in-degree-nya 0.",
+      "quick_check": {
+        "q": "Bagaimana topological sort mendeteksi cycle?",
+        "a": "Vertex yang keluar kurang dari |V|."
+      },
+      "explain": "Analogi: Merencanakan mata kuliah: ambil Kalkulus sebelum Fisika, dan Fisika sebelum Elektronika.\n\nContoh: a→b, a→c, b→d, c→d. In-degree a 0, b 1, c 1, d 2. Keluarkan a → b dan c turun ke 0 → keluarkan b → d turun ke 1 → keluarkan c → d turun ke 0 → keluarkan d. Urutan: a, b, c, d.\n\nKenapa: Vertex di dalam cycle selalu punya edge masuk dari vertex lain di cycle itu, jadi tidak ada yang pernah mencapai 0. Kalau yang keluar kurang dari |V| vertex, graf punya cycle (2024 Paper A). Θ(|V| + |E|)."
+    }
+  },
+  {
+    "chapter": "11. Graphs",
+    "title": "Dijkstra's Shortest Paths",
+    "tag": "HOW",
+    "body": "From one source: always finalize the closest unvisited vertex, then update its neighbours. Weights must not be negative.",
+    "quick_check": {
+      "q": "Does Dijkstra work with negative edges?",
+      "a": "No."
+    },
+    "explain": "Analogy: Water spreading from a spring reaches the nearest places first.\n\nExample: Paper B graph (v1,v2,3) (v1,v3,5) (v2,v4,7) (v2,v5,4) (v3,v6,6) (v3,v7,9) (v4,v8,2) (v5,v6,1) (v6,v7,2) (v6,v8,3). Visit v1: v2 = 3, v3 = 5. Visit v2: v4 = 10, v5 = 7. Visit v3: v6 = 11, v7 = 14. Visit v5: v6 = min(11, 7 + 1) = 8. Visit v6: v7 = 10, v8 = 11. Final: v2 3, v3 5, v5 7, v6 8, v4 10, v7 10, v8 11.\n\nWhy: Any other route to the closest unvisited vertex passes through something farther, and with non-negative weights it cannot get shorter later. A negative edge breaks that argument. Array scan Θ(|V|²), best for dense graphs; with a heap Θ((|V| + |E|) log |V|), best for sparse graphs.",
+    "id": {
+      "chapter": "11. Graf",
+      "title": "Jalur Terpendek Dijkstra",
+      "body": "Dari satu sumber: selalu kunci vertex terdekat yang belum dikunjungi, lalu perbarui tetangganya. Bobot tidak boleh negatif.",
+      "quick_check": {
+        "q": "Apakah Dijkstra bekerja dengan edge negatif?",
+        "a": "Tidak."
+      },
+      "explain": "Analogi: Air yang mengalir dari mata air mencapai tempat terdekat lebih dulu.\n\nContoh: Graf Paper B (v1,v2,3) (v1,v3,5) (v2,v4,7) (v2,v5,4) (v3,v6,6) (v3,v7,9) (v4,v8,2) (v5,v6,1) (v6,v7,2) (v6,v8,3). Kunjungi v1: v2 = 3, v3 = 5. Kunjungi v2: v4 = 10, v5 = 7. Kunjungi v3: v6 = 11, v7 = 14. Kunjungi v5: v6 = min(11, 7 + 1) = 8. Kunjungi v6: v7 = 10, v8 = 11. Akhir: v2 3, v3 5, v5 7, v6 8, v4 10, v7 10, v8 11.\n\nKenapa: Rute lain ke vertex terdekat yang belum dikunjungi pasti lewat sesuatu yang lebih jauh, dan dengan bobot tidak negatif rute itu tidak bisa jadi lebih pendek. Edge negatif mematahkan alasan ini. Scan array Θ(|V|²), terbaik untuk graf dense; dengan heap Θ((|V| + |E|) log |V|), terbaik untuk graf sparse."
+    }
+  },
+  {
+    "chapter": "11. Graphs",
+    "title": "Floyd's All-Pairs Shortest Paths",
+    "tag": "HOW",
+    "body": "For every pair (i, j) and every possible stop k, ask: is going through k shorter? D[i][j] = min(D[i][j], D[i][k] + D[k][j]).",
+    "quick_check": {
+      "q": "Cost of Floyd's algorithm?",
+      "a": "Θ(|V|³)."
+    },
+    "code": "for (int k = 0; k < n; k++)\n  for (int i = 0; i < n; i++)\n    for (int j = 0; j < n; j++)\n      if (D[i][k] + D[k][j] < D[i][j]) D[i][j] = D[i][k] + D[k][j];",
+    "explain": "Analogy: Checking whether a flight with a layover in another city is cheaper than the direct flight.\n\nExample: 3 cities: 0→1 = 4, 0→2 = 11, 1→0 = 6, 1→2 = 2, 2→0 = 3. Via k = 1: 0→2 = min(11, 4 + 2) = 6. Via k = 2: 1→0 = min(6, 2 + 3) = 5, and 2→1 = 3 + 4 = 7 (via k = 0).\n\nWhy: After round k, D[i][j] is the shortest path that only stops at vertices 0 … k. After the last round it is the true shortest path. Three nested loops of n: Θ(|V|³). Negative edges are fine as long as there is no negative cycle.",
+    "id": {
+      "chapter": "11. Graf",
+      "title": "Floyd: Jalur Terpendek Semua Pasangan",
+      "body": "Untuk setiap pasangan (i, j) dan setiap kemungkinan persinggahan k, tanya: apakah lewat k lebih pendek? D[i][j] = min(D[i][j], D[i][k] + D[k][j]).",
+      "quick_check": {
+        "q": "Biaya algoritma Floyd?",
+        "a": "Θ(|V|³)."
+      },
+      "explain": "Analogi: Mengecek apakah penerbangan dengan transit di kota lain lebih murah dari penerbangan langsung.\n\nContoh: 3 kota: 0→1 = 4, 0→2 = 11, 1→0 = 6, 1→2 = 2, 2→0 = 3. Lewat k = 1: 0→2 = min(11, 4 + 2) = 6. Lewat k = 2: 1→0 = min(6, 2 + 3) = 5, dan 2→1 = 3 + 4 = 7 (lewat k = 0).\n\nKenapa: Setelah putaran k, D[i][j] adalah jalur terpendek yang hanya singgah di vertex 0 … k. Setelah putaran terakhir, itu jalur terpendek sebenarnya. Tiga loop bersarang sebanyak n: Θ(|V|³). Edge negatif tidak masalah selama tidak ada cycle negatif."
+    }
+  },
+  {
+    "chapter": "11. Graphs",
+    "title": "Minimum Spanning Tree: Prim",
+    "tag": "HOW",
+    "body": "An MST connects all vertices with |V| − 1 edges of minimum total weight. Prim grows one tree, always adding the cheapest edge that leaves it.",
+    "quick_check": {
+      "q": "How many edges does an MST of 8 vertices have?",
+      "a": "7."
+    },
+    "explain": "Analogy: A town building roads outward, always building the cheapest road that reaches a new village.\n\nExample: Paper B graph from v1: v2 (3), v5 (4), v6 (1), v7 (2), v8 (3), v4 (2), v3 (5) → 7 edges, total 20.\n\nWhy: The cheapest edge between the tree and the rest of the graph is always safe to take (the cut property). The code is like Dijkstra, but D[w] is the weight of one edge from the tree to w, not a path length. Θ(|V|²) with an array.",
+    "id": {
+      "chapter": "11. Graf",
+      "title": "Minimum Spanning Tree: Prim",
+      "body": "MST menghubungkan semua vertex dengan |V| − 1 edge berbobot total minimum. Prim menumbuhkan satu pohon, selalu menambah edge termurah yang keluar dari pohon itu.",
+      "quick_check": {
+        "q": "MST dengan 8 vertex punya berapa edge?",
+        "a": "7."
+      },
+      "explain": "Analogi: Sebuah kota membangun jalan ke luar, selalu membangun jalan termurah yang mencapai desa baru.\n\nContoh: Graf Paper B dari v1: v2 (3), v5 (4), v6 (1), v7 (2), v8 (3), v4 (2), v3 (5) → 7 edge, total 20.\n\nKenapa: Edge termurah antara pohon dan sisa graf selalu aman untuk diambil (cut property). Kodenya mirip Dijkstra, tapi D[w] adalah bobot satu edge dari pohon ke w, bukan panjang jalur. Θ(|V|²) dengan array."
+    }
+  },
+  {
+    "chapter": "11. Graphs",
+    "title": "Minimum Spanning Tree: Kruskal",
+    "tag": "HOW",
+    "body": "Sort all edges by weight and take the cheapest one that does not create a cycle, until you have |V| − 1 edges.",
+    "quick_check": {
+      "q": "Why is an edge skipped in Kruskal?",
+      "a": "Its two ends are already connected, so it would make a cycle."
+    },
+    "explain": "Analogy: Building the cheapest roads in the whole country first, but skipping a road if its two towns are already connected.\n\nExample: (A,B,3), (A,C,4), (B,C,2), (B,D,5), (C,D,6): (B,C,2) ✓, (A,B,3) ✓, (A,C,4) ✗ A and C are already connected via B, (B,D,5) ✓ → done with 3 edges (2024 Paper B). On the Paper B graph the MST is (v5,v6,1), (v4,v8,2), (v6,v7,2), (v1,v2,3), (v6,v8,3), (v2,v5,4), (v1,v3,5) = 20.\n\nWhy: UNION/FIND answers 'are these two already connected?' almost in Θ(1). Sorting the edges dominates: Θ(|E| log |E|). Prim and Kruskal always reach the same total weight.",
+    "id": {
+      "chapter": "11. Graf",
+      "title": "Minimum Spanning Tree: Kruskal",
+      "body": "Urutkan semua edge menurut bobot dan ambil yang termurah yang tidak membuat cycle, sampai punya |V| − 1 edge.",
+      "quick_check": {
+        "q": "Kenapa edge dilewati di Kruskal?",
+        "a": "Kedua ujungnya sudah terhubung, jadi akan membuat cycle."
+      },
+      "explain": "Analogi: Membangun jalan termurah di seluruh negeri lebih dulu, tapi melewati jalan yang dua kotanya sudah terhubung.\n\nContoh: (A,B,3), (A,C,4), (B,C,2), (B,D,5), (C,D,6): (B,C,2) ✓, (A,B,3) ✓, (A,C,4) ✗ A dan C sudah terhubung lewat B, (B,D,5) ✓ → selesai dengan 3 edge (2024 Paper B). Pada graf Paper B, MST-nya (v5,v6,1), (v4,v8,2), (v6,v7,2), (v1,v2,3), (v6,v8,3), (v2,v5,4), (v1,v3,5) = 20.\n\nKenapa: UNION/FIND menjawab 'apakah dua ini sudah terhubung?' hampir dalam Θ(1). Yang dominan adalah mengurutkan edge: Θ(|E| log |E|). Prim dan Kruskal selalu mendapat total bobot yang sama."
+    }
+  },
+  {
+    "chapter": "11. Graphs",
+    "title": "Chapter 11 Cheat Sheet",
+    "tag": "REMEMBER",
+    "body": "Σ deg = 2|E|.\nMatrix Θ(|V|²) space; list Θ(|V|+|E|).\nDFS stack, BFS queue, both Θ(|V|+|E|).\nTopological sort: in-degree 0 queue; < |V| output → cycle.\nDijkstra Θ(|V|²) / Θ((|V|+|E|) log|V|), no negative edges.\nFloyd Θ(|V|³).\nPrim: closest vertex; Kruskal: cheapest edge + UNION/FIND.",
+    "quick_check": {
+      "q": "Which MST algorithm uses UNION/FIND?",
+      "a": "Kruskal."
+    },
+    "id": {
+      "chapter": "11. Graf",
+      "title": "Ringkasan Bab 11",
+      "body": "Σ deg = 2|E|.\nMatrix ruang Θ(|V|²); list Θ(|V|+|E|).\nDFS stack, BFS queue, keduanya Θ(|V|+|E|).\nTopological sort: queue in-degree 0; keluar < |V| → ada cycle.\nDijkstra Θ(|V|²) / Θ((|V|+|E|) log|V|), tanpa edge negatif.\nFloyd Θ(|V|³).\nPrim: vertex terdekat; Kruskal: edge termurah + UNION/FIND.",
+      "quick_check": {
+        "q": "Algoritma MST mana yang memakai UNION/FIND?",
+        "a": "Kruskal."
+      }
+    }
   }
 ]

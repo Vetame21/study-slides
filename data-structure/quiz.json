@@ -1,403 +1,3359 @@
 [
   {
-    "chapter": { "en": "Chapter 1. Data Structures and Algorithms", "id": "Bab 1. Struktur Data dan Algoritma" },
+    "chapter": {
+      "en": "Chapter 1. Data Structures and Algorithms",
+      "id": "Bab 1. Struktur Data dan Algoritma"
+    },
     "questions": [
       {
         "source": "p. 8",
-        "q": { "en": "Why is having the necessary information not enough?", "id": "Mengapa memiliki informasi yang diperlukan saja tidak cukup?" },
+        "q": {
+          "en": "Why is having the necessary information not enough?",
+          "id": "Mengapa memiliki informasi yang diperlukan saja tidak cukup?"
+        },
         "options": [
-          { "en": "It must be encrypted first", "id": "Informasi harus dienkripsi dulu" },
-          { "en": "It must be organized so answers can be found in time", "id": "Informasi harus diorganisasi agar jawaban dapat ditemukan tepat waktu" },
-          { "en": "It must be stored in a database", "id": "Informasi harus disimpan di basis data" },
-          { "en": "It must be written in C++", "id": "Informasi harus ditulis dalam C++" }
+          {
+            "en": "It must be encrypted first",
+            "id": "Informasi harus dienkripsi dulu"
+          },
+          {
+            "en": "It must be organized so answers can be found in time",
+            "id": "Informasi harus diorganisasi agar jawaban dapat ditemukan tepat waktu"
+          },
+          {
+            "en": "It must be stored in a database",
+            "id": "Informasi harus disimpan di basis data"
+          },
+          {
+            "en": "It must be written in C++",
+            "id": "Informasi harus ditulis dalam C++"
+          }
         ],
         "answer": 1,
-        "why": { "en": "The slide says we must organize information so that answers can be found in time to satisfy our needs.", "id": "Slide menyatakan informasi harus diorganisasi agar jawaban dapat ditemukan tepat waktu sesuai kebutuhan." }
+        "why": {
+          "en": "The slide says we must organize information so that answers can be found in time to satisfy our needs.",
+          "id": "Slide menyatakan informasi harus diorganisasi agar jawaban dapat ditemukan tepat waktu sesuai kebutuhan."
+        }
       },
       {
         "source": "p. 11",
-        "q": { "en": "Which is the definition of a data structure?", "id": "Manakah definisi struktur data?" },
+        "q": {
+          "en": "Which is the definition of a data structure?",
+          "id": "Manakah definisi struktur data?"
+        },
         "options": [
-          { "en": "A method or process followed to solve a problem", "id": "Metode atau proses yang diikuti untuk menyelesaikan masalah" },
-          { "en": "A language-independent model made of values and operations", "id": "Model yang tidak bergantung bahasa, terdiri dari nilai dan operasi" },
-          { "en": "A particular way of storing and organizing data so it can be used efficiently", "id": "Cara tertentu untuk menyimpan dan mengorganisasi data agar dapat digunakan secara efisien" },
-          { "en": "A program that runs within its resource constraints", "id": "Program yang berjalan dalam batasan sumber dayanya" }
+          {
+            "en": "A method or process followed to solve a problem",
+            "id": "Metode atau proses yang diikuti untuk menyelesaikan masalah"
+          },
+          {
+            "en": "A language-independent model made of values and operations",
+            "id": "Model yang tidak bergantung bahasa, terdiri dari nilai dan operasi"
+          },
+          {
+            "en": "A particular way of storing and organizing data so it can be used efficiently",
+            "id": "Cara tertentu untuk menyimpan dan mengorganisasi data agar dapat digunakan secara efisien"
+          },
+          {
+            "en": "A program that runs within its resource constraints",
+            "id": "Program yang berjalan dalam batasan sumber dayanya"
+          }
         ],
         "answer": 2,
-        "why": { "en": "Option 1 is the definition of an algorithm (p. 22) and option 2 is an ADT (p. 17).", "id": "Pilihan 1 adalah definisi algoritma (hlm. 22) dan pilihan 2 adalah ADT (hlm. 17)." }
+        "why": {
+          "en": "Option 1 is the definition of an algorithm (p. 22) and option 2 is an ADT (p. 17).",
+          "id": "Pilihan 1 adalah definisi algoritma (hlm. 22) dan pilihan 2 adalah ADT (hlm. 17)."
+        }
       },
       {
         "source": "p. 13",
-        "q": { "en": "Which data structure does the deck use for games like Gobang, Chess and Tic-Tac-Toe?", "id": "Struktur data apa yang digunakan deck untuk permainan seperti Gobang, Catur, dan Tic-Tac-Toe?" },
+        "q": {
+          "en": "Which data structure does the deck use for games like Gobang, Chess and Tic-Tac-Toe?",
+          "id": "Struktur data apa yang digunakan deck untuk permainan seperti Gobang, Catur, dan Tic-Tac-Toe?"
+        },
         "options": [
-          { "en": "List", "id": "List" },
-          { "en": "Tree", "id": "Tree" },
-          { "en": "Graph", "id": "Graph" }
+          {
+            "en": "List",
+            "id": "List"
+          },
+          {
+            "en": "Tree",
+            "id": "Tree"
+          },
+          {
+            "en": "Graph",
+            "id": "Graph"
+          }
         ],
         "answer": 1,
-        "why": { "en": "Page 13 pairs games with a Tree. The library catalogue is the List example (p. 12) and the social network is the Graph example (p. 14).", "id": "Halaman 13 memasangkan permainan dengan Tree. Katalog perpustakaan adalah contoh List (hlm. 12) dan jejaring sosial adalah contoh Graph (hlm. 14)." }
+        "why": {
+          "en": "Page 13 pairs games with a Tree. The library catalogue is the List example (p. 12) and the social network is the Graph example (p. 14).",
+          "id": "Halaman 13 memasangkan permainan dengan Tree. Katalog perpustakaan adalah contoh List (hlm. 12) dan jejaring sosial adalah contoh Graph (hlm. 14)."
+        }
       },
       {
         "source": "p. 14",
-        "q": { "en": "A social network is modelled with which data structure?", "id": "Jejaring sosial dimodelkan dengan struktur data apa?" },
+        "q": {
+          "en": "A social network is modelled with which data structure?",
+          "id": "Jejaring sosial dimodelkan dengan struktur data apa?"
+        },
         "options": [
-          { "en": "Graph", "id": "Graph" },
-          { "en": "List", "id": "List" },
-          { "en": "Tree", "id": "Tree" }
+          {
+            "en": "Graph",
+            "id": "Graph"
+          },
+          {
+            "en": "List",
+            "id": "List"
+          },
+          {
+            "en": "Tree",
+            "id": "Tree"
+          }
         ],
         "answer": 0,
-        "why": { "en": "Page 14: Social network → Graph.", "id": "Halaman 14: Jejaring sosial → Graph." }
+        "why": {
+          "en": "Page 14: Social network → Graph.",
+          "id": "Halaman 14: Jejaring sosial → Graph."
+        }
       },
       {
         "source": "p. 17",
-        "q": { "en": "An Abstract Data Type (ADT) is defined in terms of…", "id": "Abstract Data Type (ADT) didefinisikan berdasarkan…" },
+        "q": {
+          "en": "An Abstract Data Type (ADT) is defined in terms of…",
+          "id": "Abstract Data Type (ADT) didefinisikan berdasarkan…"
+        },
         "options": [
-          { "en": "Source code and a compiler", "id": "Kode sumber dan kompiler" },
-          { "en": "An array and a pointer", "id": "Sebuah array dan pointer" },
-          { "en": "Input files and output files", "id": "File input dan file output" },
-          { "en": "A set of values and a set of operations on the data", "id": "Sekumpulan nilai dan sekumpulan operasi pada data" }
+          {
+            "en": "Source code and a compiler",
+            "id": "Kode sumber dan kompiler"
+          },
+          {
+            "en": "An array and a pointer",
+            "id": "Sebuah array dan pointer"
+          },
+          {
+            "en": "Input files and output files",
+            "id": "File input dan file output"
+          },
+          {
+            "en": "A set of values and a set of operations on the data",
+            "id": "Sekumpulan nilai dan sekumpulan operasi pada data"
+          }
         ],
         "answer": 3,
-        "why": { "en": "Page 17 defines an ADT by its values and operations, independent of any language.", "id": "Halaman 17 mendefinisikan ADT dari nilai dan operasinya, tanpa bergantung pada bahasa apa pun." }
+        "why": {
+          "en": "Page 17 defines an ADT by its values and operations, independent of any language.",
+          "id": "Halaman 17 mendefinisikan ADT dari nilai dan operasinya, tanpa bergantung pada bahasa apa pun."
+        }
       },
       {
         "source": "p. 18",
-        "q": { "en": "What does this List ADT NOT tell you?", "id": "Apa yang TIDAK diberitahukan oleh ADT List ini?" },
+        "q": {
+          "en": "What does this List ADT NOT tell you?",
+          "id": "Apa yang TIDAK diberitahukan oleh ADT List ini?"
+        },
         "code": "template <class Elem>\nclass List {\npublic:\n  virtual void clear() = 0;\n  virtual bool insert(const Elem&) = 0;\n  virtual bool append(const Elem&) = 0;\n  // ...\n};",
         "options": [
-          { "en": "Which operations a list supports", "id": "Operasi apa saja yang didukung list" },
-          { "en": "How the elements are stored (e.g. in an array)", "id": "Bagaimana elemen disimpan (mis. dalam array)" },
-          { "en": "What type insert() returns", "id": "Tipe data yang dikembalikan insert()" },
-          { "en": "What parameter append() takes", "id": "Parameter apa yang diterima append()" }
+          {
+            "en": "Which operations a list supports",
+            "id": "Operasi apa saja yang didukung list"
+          },
+          {
+            "en": "How the elements are stored (e.g. in an array)",
+            "id": "Bagaimana elemen disimpan (mis. dalam array)"
+          },
+          {
+            "en": "What type insert() returns",
+            "id": "Tipe data yang dikembalikan insert()"
+          },
+          {
+            "en": "What parameter append() takes",
+            "id": "Parameter apa yang diterima append()"
+          }
         ],
         "answer": 1,
-        "why": { "en": "The slide says an ADT is 'only about input and output', with no detail about implementation.", "id": "Slide menyatakan ADT 'hanya tentang input dan output', tanpa detail implementasi." }
+        "why": {
+          "en": "The slide says an ADT is 'only about input and output', with no detail about implementation.",
+          "id": "Slide menyatakan ADT 'hanya tentang input dan output', tanpa detail implementasi."
+        }
       },
       {
         "source": "p. 19",
-        "q": { "en": "Implementing a data structure means deciding two things. Which two?", "id": "Mengimplementasikan struktur data berarti memutuskan dua hal. Apa saja?" },
+        "q": {
+          "en": "Implementing a data structure means deciding two things. Which two?",
+          "id": "Mengimplementasikan struktur data berarti memutuskan dua hal. Apa saja?"
+        },
         "options": [
-          { "en": "How to store/organize the data, and how to implement the operations", "id": "Cara menyimpan/mengorganisasi data, dan cara mengimplementasikan operasi" },
-          { "en": "Which language to use, and which compiler to use", "id": "Bahasa yang dipakai, dan kompiler yang dipakai" },
-          { "en": "The best case, and the worst case", "id": "Kasus terbaik, dan kasus terburuk" },
-          { "en": "The upper bound, and the lower bound", "id": "Batas atas, dan batas bawah" }
+          {
+            "en": "How to store/organize the data, and how to implement the operations",
+            "id": "Cara menyimpan/mengorganisasi data, dan cara mengimplementasikan operasi"
+          },
+          {
+            "en": "Which language to use, and which compiler to use",
+            "id": "Bahasa yang dipakai, dan kompiler yang dipakai"
+          },
+          {
+            "en": "The best case, and the worst case",
+            "id": "Kasus terbaik, dan kasus terburuk"
+          },
+          {
+            "en": "The upper bound, and the lower bound",
+            "id": "Batas atas, dan batas bawah"
+          }
         ],
         "answer": 0,
-        "why": { "en": "Page 19: decide how to store and organize the data, and how to implement the operations (each as one or more subroutines).", "id": "Halaman 19: tentukan cara menyimpan dan mengorganisasi data, serta cara mengimplementasikan operasi (masing-masing sebagai satu atau lebih subrutin)." }
+        "why": {
+          "en": "Page 19: decide how to store and organize the data, and how to implement the operations (each as one or more subroutines).",
+          "id": "Halaman 19: tentukan cara menyimpan dan mengorganisasi data, serta cara mengimplementasikan operasi (masing-masing sebagai satu atau lebih subrutin)."
+        }
       },
       {
         "source": "p. 23",
-        "q": { "en": "Which of these is NOT one of the algorithm properties on the slide?", "id": "Manakah yang BUKAN salah satu sifat algoritma di slide?" },
+        "q": {
+          "en": "Which of these is NOT one of the algorithm properties on the slide?",
+          "id": "Manakah yang BUKAN salah satu sifat algoritma di slide?"
+        },
         "options": [
-          { "en": "It must terminate", "id": "Harus berhenti" },
-          { "en": "It must be composed of a finite number of steps", "id": "Harus terdiri dari jumlah langkah yang berhingga" },
-          { "en": "It must run in O(n) time", "id": "Harus berjalan dalam waktu O(n)" },
-          { "en": "There can be no ambiguity about which step is next", "id": "Tidak boleh ada ambiguitas tentang langkah berikutnya" }
+          {
+            "en": "It must terminate",
+            "id": "Harus berhenti"
+          },
+          {
+            "en": "It must be composed of a finite number of steps",
+            "id": "Harus terdiri dari jumlah langkah yang berhingga"
+          },
+          {
+            "en": "It must run in O(n) time",
+            "id": "Harus berjalan dalam waktu O(n)"
+          },
+          {
+            "en": "There can be no ambiguity about which step is next",
+            "id": "Tidak boleh ada ambiguitas tentang langkah berikutnya"
+          }
         ],
         "answer": 2,
-        "why": { "en": "The five properties are: correct, concrete steps, no ambiguity, finite steps, terminates. Nothing about speed.", "id": "Lima sifatnya: benar, langkah konkret, tidak ambigu, langkah berhingga, berhenti. Tidak ada syarat kecepatan." }
+        "why": {
+          "en": "The five properties are: correct, concrete steps, no ambiguity, finite steps, terminates. Nothing about speed.",
+          "id": "Lima sifatnya: benar, langkah konkret, tidak ambigu, langkah berhingga, berhenti. Tidak ada syarat kecepatan."
+        }
       },
       {
         "source": "p. 25",
-        "q": { "en": "Which statement matches the slide 'Data structure vs Algorithm'?", "id": "Pernyataan mana yang sesuai dengan slide 'Struktur Data vs Algoritma'?" },
+        "q": {
+          "en": "Which statement matches the slide 'Data structure vs Algorithm'?",
+          "id": "Pernyataan mana yang sesuai dengan slide 'Struktur Data vs Algoritma'?"
+        },
         "options": [
-          { "en": "Data structures process data; algorithms store it", "id": "Struktur data memproses data; algoritma menyimpannya" },
-          { "en": "Data structures and algorithms are unrelated", "id": "Struktur data dan algoritma tidak saling berkaitan" },
-          { "en": "A program needs only a good algorithm", "id": "Program hanya butuh algoritma yang bagus" },
-          { "en": "Data structures store and organize data; algorithms process it", "id": "Struktur data menyimpan dan mengorganisasi data; algoritma memprosesnya" }
+          {
+            "en": "Data structures process data; algorithms store it",
+            "id": "Struktur data memproses data; algoritma menyimpannya"
+          },
+          {
+            "en": "Data structures and algorithms are unrelated",
+            "id": "Struktur data dan algoritma tidak saling berkaitan"
+          },
+          {
+            "en": "A program needs only a good algorithm",
+            "id": "Program hanya butuh algoritma yang bagus"
+          },
+          {
+            "en": "Data structures store and organize data; algorithms process it",
+            "id": "Struktur data menyimpan dan mengorganisasi data; algoritma memprosesnya"
+          }
         ],
         "answer": 3,
-        "why": { "en": "Data structures + algorithms = programs, and the two are strongly correlated.", "id": "Struktur data + algoritma = program, dan keduanya saling berkaitan erat." }
+        "why": {
+          "en": "Data structures + algorithms = programs, and the two are strongly correlated.",
+          "id": "Struktur data + algoritma = program, dan keduanya saling berkaitan erat."
+        }
       },
       {
         "source": "p. 27",
-        "q": { "en": "When is an algorithm called efficient?", "id": "Kapan sebuah algoritma disebut efisien?" },
+        "q": {
+          "en": "When is an algorithm called efficient?",
+          "id": "Kapan sebuah algoritma disebut efisien?"
+        },
         "options": [
-          { "en": "When it is the shortest code", "id": "Saat kodenya paling pendek" },
-          { "en": "When it solves the problem within its resource constraints (space, time)", "id": "Saat menyelesaikan masalah dalam batasan sumber dayanya (ruang, waktu)" },
-          { "en": "When it uses no memory", "id": "Saat tidak menggunakan memori" },
-          { "en": "When it is easy to debug", "id": "Saat mudah di-debug" }
+          {
+            "en": "When it is the shortest code",
+            "id": "Saat kodenya paling pendek"
+          },
+          {
+            "en": "When it solves the problem within its resource constraints (space, time)",
+            "id": "Saat menyelesaikan masalah dalam batasan sumber dayanya (ruang, waktu)"
+          },
+          {
+            "en": "When it uses no memory",
+            "id": "Saat tidak menggunakan memori"
+          },
+          {
+            "en": "When it is easy to debug",
+            "id": "Saat mudah di-debug"
+          }
         ],
         "answer": 1,
-        "why": { "en": "Page 27 defines efficiency by resource constraints: space and time.", "id": "Halaman 27 mendefinisikan efisiensi berdasarkan batasan sumber daya: ruang dan waktu." }
+        "why": {
+          "en": "Page 27 defines efficiency by resource constraints: space and time.",
+          "id": "Halaman 27 mendefinisikan efisiensi berdasarkan batasan sumber daya: ruang dan waktu."
+        }
       },
       {
         "source": "p. 28",
-        "q": { "en": "What is the FIRST step when selecting a data structure?", "id": "Apa langkah PERTAMA saat memilih struktur data?" },
+        "q": {
+          "en": "What is the FIRST step when selecting a data structure?",
+          "id": "Apa langkah PERTAMA saat memilih struktur data?"
+        },
         "options": [
-          { "en": "Pick the data structure you know best", "id": "Pilih struktur data yang paling kamu kuasai" },
-          { "en": "Write the code and measure it", "id": "Tulis kodenya lalu ukur" },
-          { "en": "Analyze the problem to determine the resource constraints", "id": "Analisis masalah untuk menentukan batasan sumber daya" },
-          { "en": "Choose the fastest sorting algorithm", "id": "Pilih algoritma pengurutan tercepat" }
+          {
+            "en": "Pick the data structure you know best",
+            "id": "Pilih struktur data yang paling kamu kuasai"
+          },
+          {
+            "en": "Write the code and measure it",
+            "id": "Tulis kodenya lalu ukur"
+          },
+          {
+            "en": "Analyze the problem to determine the resource constraints",
+            "id": "Analisis masalah untuk menentukan batasan sumber daya"
+          },
+          {
+            "en": "Choose the fastest sorting algorithm",
+            "id": "Pilih algoritma pengurutan tercepat"
+          }
         ],
         "answer": 2,
-        "why": { "en": "Order: 1) analyze constraints, 2) determine and quantify basic operations, 3) select the structure that best meets them.", "id": "Urutannya: 1) analisis batasan, 2) tentukan dan kuantifikasi operasi dasar, 3) pilih struktur yang paling memenuhi." }
+        "why": {
+          "en": "Order: 1) analyze constraints, 2) determine and quantify basic operations, 3) select the structure that best meets them.",
+          "id": "Urutannya: 1) analisis batasan, 2) tentukan dan kuantifikasi operasi dasar, 3) pilih struktur yang paling memenuhi."
+        }
       },
       {
         "source": "p. 29",
-        "q": { "en": "Which is one of the questions the slide says to ask when selecting a data structure?", "id": "Manakah salah satu pertanyaan yang disarankan slide saat memilih struktur data?" },
+        "q": {
+          "en": "Which is one of the questions the slide says to ask when selecting a data structure?",
+          "id": "Manakah salah satu pertanyaan yang disarankan slide saat memilih struktur data?"
+        },
         "options": [
-          { "en": "Can data be deleted?", "id": "Apakah data bisa dihapus?" },
-          { "en": "Which IDE will be used?", "id": "IDE apa yang akan dipakai?" },
-          { "en": "How many programmers are on the team?", "id": "Berapa programmer di tim?" },
-          { "en": "Is the code open source?", "id": "Apakah kodenya open source?" }
+          {
+            "en": "Can data be deleted?",
+            "id": "Apakah data bisa dihapus?"
+          },
+          {
+            "en": "Which IDE will be used?",
+            "id": "IDE apa yang akan dipakai?"
+          },
+          {
+            "en": "How many programmers are on the team?",
+            "id": "Berapa programmer di tim?"
+          },
+          {
+            "en": "Is the code open source?",
+            "id": "Apakah kodenya open source?"
+          }
         ],
         "answer": 0,
-        "why": { "en": "The three questions: when insertions happen, whether data can be deleted, and ordered vs random access.", "id": "Tiga pertanyaannya: kapan penyisipan terjadi, apakah data bisa dihapus, dan akses berurutan vs acak." }
+        "why": {
+          "en": "The three questions: when insertions happen, whether data can be deleted, and ordered vs random access.",
+          "id": "Tiga pertanyaannya: kapan penyisipan terjadi, apakah data bisa dihapus, dan akses berurutan vs acak."
+        }
       }
     ]
   },
   {
-    "chapter": { "en": "Chapter 2. Mathematical Preliminaries", "id": "Bab 2. Dasar-Dasar Matematika" },
-    "note": { "en": "[NOTE] The source only lists Chapter 2's topics. Questions 2–6 are [ADDED]: they test maths that the Chapter 3 slides rely on. Check them against the textbook (Shaffer, Ch. 2).", "id": "[NOTE] Sumber hanya mencantumkan topik Bab 2. Soal 2–6 adalah [ADDED]: menguji matematika yang dipakai di slide Bab 3. Cocokkan dengan buku teks (Shaffer, Bab 2)." },
+    "chapter": {
+      "en": "Chapter 2. Mathematical Preliminaries",
+      "id": "Bab 2. Dasar-Dasar Matematika"
+    },
+    "note": {
+      "en": "[NOTE] The source only lists Chapter 2's topics. Questions 2–6 are [ADDED]: they test maths that the Chapter 3 slides rely on. Check them against the textbook (Shaffer, Ch. 2).",
+      "id": "[NOTE] Sumber hanya mencantumkan topik Bab 2. Soal 2–6 adalah [ADDED]: menguji matematika yang dipakai di slide Bab 3. Cocokkan dengan buku teks (Shaffer, Bab 2)."
+    },
     "questions": [
       {
         "source": "p. 31",
-        "q": { "en": "Which of these is NOT a Chapter 2 topic?", "id": "Manakah yang BUKAN topik Bab 2?" },
+        "q": {
+          "en": "Which of these is NOT a Chapter 2 topic?",
+          "id": "Manakah yang BUKAN topik Bab 2?"
+        },
         "options": [
-          { "en": "Recursion", "id": "Rekursi" },
-          { "en": "Logarithms", "id": "Logaritma" },
-          { "en": "Big-Oh notation", "id": "Notasi Big-Oh" },
-          { "en": "Summations", "id": "Sumasi (penjumlahan)" }
+          {
+            "en": "Recursion",
+            "id": "Rekursi"
+          },
+          {
+            "en": "Logarithms",
+            "id": "Logaritma"
+          },
+          {
+            "en": "Big-Oh notation",
+            "id": "Notasi Big-Oh"
+          },
+          {
+            "en": "Summations",
+            "id": "Sumasi (penjumlahan)"
+          }
         ],
         "answer": 2,
-        "why": { "en": "Chapter 2 covers sets, recursion, induction proofs, logarithms and summations. Big-Oh belongs to Chapter 3.", "id": "Bab 2 membahas himpunan, rekursi, pembuktian induksi, logaritma, dan sumasi. Big-Oh termasuk Bab 3." }
+        "why": {
+          "en": "Chapter 2 covers sets, recursion, induction proofs, logarithms and summations. Big-Oh belongs to Chapter 3.",
+          "id": "Bab 2 membahas himpunan, rekursi, pembuktian induksi, logaritma, dan sumasi. Big-Oh termasuk Bab 3."
+        }
       },
       {
         "source": "[ADDED] used on p. 60",
-        "q": { "en": "1 + 2 + 3 + … + n equals…", "id": "1 + 2 + 3 + … + n sama dengan…" },
+        "q": {
+          "en": "1 + 2 + 3 + … + n equals…",
+          "id": "1 + 2 + 3 + … + n sama dengan…"
+        },
         "options": [
-          { "en": "n²", "id": "n²" },
-          { "en": "n(n+1)/2", "id": "n(n+1)/2" },
-          { "en": "2n", "id": "2n" },
-          { "en": "n(n−1)", "id": "n(n−1)" }
+          {
+            "en": "n²",
+            "id": "n²"
+          },
+          {
+            "en": "n(n+1)/2",
+            "id": "n(n+1)/2"
+          },
+          {
+            "en": "2n",
+            "id": "2n"
+          },
+          {
+            "en": "n(n−1)",
+            "id": "n(n−1)"
+          }
         ],
         "answer": 1,
-        "why": { "en": "This is the formula shown on p. 60 for the triangle-shaped double loop. Check: n = 4 gives 1+2+3+4 = 10 = 4·5/2.", "id": "Ini rumus yang ditampilkan di hlm. 60 untuk loop ganda berbentuk segitiga. Cek: n = 4 menghasilkan 1+2+3+4 = 10 = 4·5/2." }
+        "why": {
+          "en": "This is the formula shown on p. 60 for the triangle-shaped double loop. Check: n = 4 gives 1+2+3+4 = 10 = 4·5/2.",
+          "id": "Ini rumus yang ditampilkan di hlm. 60 untuk loop ganda berbentuk segitiga. Cek: n = 4 menghasilkan 1+2+3+4 = 10 = 4·5/2."
+        }
       },
       {
         "source": "[ADDED] used on p. 64",
-        "q": { "en": "What is log₂ 1024?", "id": "Berapa log₂ 1024?" },
+        "q": {
+          "en": "What is log₂ 1024?",
+          "id": "Berapa log₂ 1024?"
+        },
         "options": [
-          { "en": "10", "id": "10" },
-          { "en": "512", "id": "512" },
-          { "en": "32", "id": "32" },
-          { "en": "2", "id": "2" }
+          {
+            "en": "10",
+            "id": "10"
+          },
+          {
+            "en": "512",
+            "id": "512"
+          },
+          {
+            "en": "32",
+            "id": "32"
+          },
+          {
+            "en": "2",
+            "id": "2"
+          }
         ],
         "answer": 0,
-        "why": { "en": "2¹⁰ = 1024. log₂ n asks 'how many times can I halve n until I reach 1?', which is why binary search is Θ(log n).", "id": "2¹⁰ = 1024. log₂ n bertanya 'berapa kali n bisa dibagi dua sampai mencapai 1?', itulah sebabnya binary search Θ(log n)." }
+        "why": {
+          "en": "2¹⁰ = 1024. log₂ n asks 'how many times can I halve n until I reach 1?', which is why binary search is Θ(log n).",
+          "id": "2¹⁰ = 1024. log₂ n bertanya 'berapa kali n bisa dibagi dua sampai mencapai 1?', itulah sebabnya binary search Θ(log n)."
+        }
       },
       {
         "source": "[ADDED] Equation 2.8, used on p. 61",
-        "q": { "en": "If n is a power of 2, what is 1 + 2 + 4 + … + n?", "id": "Jika n adalah pangkat 2, berapa 1 + 2 + 4 + … + n?" },
+        "q": {
+          "en": "If n is a power of 2, what is 1 + 2 + 4 + … + n?",
+          "id": "Jika n adalah pangkat 2, berapa 1 + 2 + 4 + … + n?"
+        },
         "options": [
-          { "en": "n log n", "id": "n log n" },
-          { "en": "n²", "id": "n²" },
-          { "en": "log n", "id": "log n" },
-          { "en": "2n − 1", "id": "2n − 1" }
+          {
+            "en": "n log n",
+            "id": "n log n"
+          },
+          {
+            "en": "n²",
+            "id": "n²"
+          },
+          {
+            "en": "log n",
+            "id": "log n"
+          },
+          {
+            "en": "2n − 1",
+            "id": "2n − 1"
+          }
         ],
         "answer": 3,
-        "why": { "en": "Each power of 2 is one more than the sum of all smaller ones. Check: n = 16 gives 1+2+4+8+16 = 31 = 2·16 − 1. That is why the second loop on p. 61 is Θ(n).", "id": "Setiap pangkat 2 lebih satu dari jumlah semua pangkat yang lebih kecil. Cek: n = 16 menghasilkan 1+2+4+8+16 = 31 = 2·16 − 1. Itulah sebabnya loop kedua di hlm. 61 adalah Θ(n)." }
+        "why": {
+          "en": "Each power of 2 is one more than the sum of all smaller ones. Check: n = 16 gives 1+2+4+8+16 = 31 = 2·16 − 1. That is why the second loop on p. 61 is Θ(n).",
+          "id": "Setiap pangkat 2 lebih satu dari jumlah semua pangkat yang lebih kecil. Cek: n = 16 menghasilkan 1+2+4+8+16 = 31 = 2·16 − 1. Itulah sebabnya loop kedua di hlm. 61 adalah Θ(n)."
+        }
       },
       {
         "source": "[ADDED] used on p. 64",
-        "q": { "en": "T(1) = c, T(n) = T(n/2) + c defines T in terms of itself on a smaller input. Which Chapter 2 topic is this?", "id": "T(1) = c, T(n) = T(n/2) + c mendefinisikan T dengan dirinya sendiri pada input yang lebih kecil. Ini topik Bab 2 yang mana?" },
+        "q": {
+          "en": "T(1) = c, T(n) = T(n/2) + c defines T in terms of itself on a smaller input. Which Chapter 2 topic is this?",
+          "id": "T(1) = c, T(n) = T(n/2) + c mendefinisikan T dengan dirinya sendiri pada input yang lebih kecil. Ini topik Bab 2 yang mana?"
+        },
         "options": [
-          { "en": "Set notation", "id": "Notasi himpunan" },
-          { "en": "Logarithms", "id": "Logaritma" },
-          { "en": "Recursion", "id": "Rekursi" },
-          { "en": "Summations", "id": "Sumasi" }
+          {
+            "en": "Set notation",
+            "id": "Notasi himpunan"
+          },
+          {
+            "en": "Logarithms",
+            "id": "Logaritma"
+          },
+          {
+            "en": "Recursion",
+            "id": "Rekursi"
+          },
+          {
+            "en": "Summations",
+            "id": "Sumasi"
+          }
         ],
         "answer": 2,
-        "why": { "en": "A definition that refers to itself on a smaller case, with a base case T(1), is recursive. (Solving it gives a logarithm, but the definition itself is recursion.)", "id": "Definisi yang merujuk ke dirinya sendiri pada kasus lebih kecil, dengan kasus dasar T(1), bersifat rekursif. (Penyelesaiannya menghasilkan logaritma, tetapi definisinya sendiri adalah rekursi.)" }
+        "why": {
+          "en": "A definition that refers to itself on a smaller case, with a base case T(1), is recursive. (Solving it gives a logarithm, but the definition itself is recursion.)",
+          "id": "Definisi yang merujuk ke dirinya sendiri pada kasus lebih kecil, dengan kasus dasar T(1), bersifat rekursif. (Penyelesaiannya menghasilkan logaritma, tetapi definisinya sendiri adalah rekursi.)"
+        }
       },
       {
         "source": "[ADDED]",
-        "q": { "en": "To prove a statement for all n ≥ 1 by induction, you prove the base case and then…", "id": "Untuk membuktikan pernyataan untuk semua n ≥ 1 dengan induksi, kamu membuktikan kasus dasar lalu…" },
+        "q": {
+          "en": "To prove a statement for all n ≥ 1 by induction, you prove the base case and then…",
+          "id": "Untuk membuktikan pernyataan untuk semua n ≥ 1 dengan induksi, kamu membuktikan kasus dasar lalu…"
+        },
         "options": [
-          { "en": "Check it for n = 2 and n = 3", "id": "Mengecek untuk n = 2 dan n = 3" },
-          { "en": "Show that if it holds for n − 1, it also holds for n", "id": "Menunjukkan bahwa jika berlaku untuk n − 1, maka berlaku juga untuk n" },
-          { "en": "Show it fails for some large n", "id": "Menunjukkan bahwa pernyataan gagal untuk n besar" },
-          { "en": "Run the program for every n", "id": "Menjalankan program untuk setiap n" }
+          {
+            "en": "Check it for n = 2 and n = 3",
+            "id": "Mengecek untuk n = 2 dan n = 3"
+          },
+          {
+            "en": "Show that if it holds for n − 1, it also holds for n",
+            "id": "Menunjukkan bahwa jika berlaku untuk n − 1, maka berlaku juga untuk n"
+          },
+          {
+            "en": "Show it fails for some large n",
+            "id": "Menunjukkan bahwa pernyataan gagal untuk n besar"
+          },
+          {
+            "en": "Run the program for every n",
+            "id": "Menjalankan program untuk setiap n"
+          }
         ],
         "answer": 1,
-        "why": { "en": "Base case + induction step: like dominoes, the first one falls, and each one knocks over the next. Checking a few values is not a proof.", "id": "Kasus dasar + langkah induksi: seperti domino, yang pertama jatuh, dan setiap domino menjatuhkan yang berikutnya. Mengecek beberapa nilai bukan pembuktian." }
+        "why": {
+          "en": "Base case + induction step: like dominoes, the first one falls, and each one knocks over the next. Checking a few values is not a proof.",
+          "id": "Kasus dasar + langkah induksi: seperti domino, yang pertama jatuh, dan setiap domino menjatuhkan yang berikutnya. Mengecek beberapa nilai bukan pembuktian."
+        }
       }
     ]
   },
   {
-    "chapter": { "en": "Chapter 3. Algorithm Analysis", "id": "Bab 3. Analisis Algoritma" },
+    "chapter": {
+      "en": "Chapter 3. Algorithm Analysis",
+      "id": "Bab 3. Analisis Algoritma"
+    },
     "questions": [
       {
         "source": "p. 37",
-        "q": { "en": "What does T(n) mean?", "id": "Apa arti T(n)?" },
+        "q": {
+          "en": "What does T(n) mean?",
+          "id": "Apa arti T(n)?"
+        },
         "options": [
-          { "en": "The number of test cases", "id": "Jumlah kasus uji" },
-          { "en": "The space used, as a function of input size n", "id": "Ruang yang dipakai, sebagai fungsi ukuran input n" },
-          { "en": "The running time, as a function of input size n", "id": "Waktu eksekusi, sebagai fungsi ukuran input n" },
-          { "en": "The time to compile the program", "id": "Waktu untuk mengompilasi program" }
+          {
+            "en": "The number of test cases",
+            "id": "Jumlah kasus uji"
+          },
+          {
+            "en": "The space used, as a function of input size n",
+            "id": "Ruang yang dipakai, sebagai fungsi ukuran input n"
+          },
+          {
+            "en": "The running time, as a function of input size n",
+            "id": "Waktu eksekusi, sebagai fungsi ukuran input n"
+          },
+          {
+            "en": "The time to compile the program",
+            "id": "Waktu untuk mengompilasi program"
+          }
         ],
         "answer": 2,
-        "why": { "en": "T(n) is running time; S(n) is space. Both are functions of the input size n.", "id": "T(n) adalah waktu eksekusi; S(n) adalah ruang. Keduanya fungsi dari ukuran input n." }
+        "why": {
+          "en": "T(n) is running time; S(n) is space. Both are functions of the input size n.",
+          "id": "T(n) adalah waktu eksekusi; S(n) adalah ruang. Keduanya fungsi dari ukuran input n."
+        }
       },
       {
         "source": "p. 38",
-        "q": { "en": "The slide's code for an array of size n. What happens on the last loop pass?", "id": "Kode di slide untuk array berukuran n. Apa yang terjadi pada putaran loop terakhir?" },
+        "q": {
+          "en": "The slide's code for an array of size n. What happens on the last loop pass?",
+          "id": "Kode di slide untuk array berukuran n. Apa yang terjadi pada putaran loop terakhir?"
+        },
         "code": "int largest(int array[], int n) {\n  int currlarge = 0;\n  for (int i=1; i<=n; i++)\n    if (array[currlarge] < array[i])\n      currlarge = i;\n  return currlarge;\n}",
         "options": [
-          { "en": "Nothing special; it compares the last element", "id": "Tidak ada yang khusus; membandingkan elemen terakhir" },
-          { "en": "It reads array[n], one past the end of the array", "id": "Membaca array[n], satu posisi melewati akhir array" },
-          { "en": "It does not compile", "id": "Tidak bisa dikompilasi" },
-          { "en": "It skips the first element", "id": "Melewatkan elemen pertama" }
+          {
+            "en": "Nothing special; it compares the last element",
+            "id": "Tidak ada yang khusus; membandingkan elemen terakhir"
+          },
+          {
+            "en": "It reads array[n], one past the end of the array",
+            "id": "Membaca array[n], satu posisi melewati akhir array"
+          },
+          {
+            "en": "It does not compile",
+            "id": "Tidak bisa dikompilasi"
+          },
+          {
+            "en": "It skips the first element",
+            "id": "Melewatkan elemen pertama"
+          }
         ],
         "answer": 1,
-        "why": { "en": "Valid indices are 0..n−1, so i <= n reads array[n]. Fix: i < n. (It compiles, but it is an out-of-bounds read; it does start at 1 because currlarge already holds index 0.)", "id": "Indeks valid adalah 0..n−1, jadi i <= n membaca array[n]. Perbaikan: i < n. (Kode ini bisa dikompilasi, tetapi membaca di luar batas; mulai dari 1 karena currlarge sudah memegang indeks 0.)" }
+        "why": {
+          "en": "Valid indices are 0..n−1, so i <= n reads array[n]. Fix: i < n. (It compiles, but it is an out-of-bounds read; it does start at 1 because currlarge already holds index 0.)",
+          "id": "Indeks valid adalah 0..n−1, jadi i <= n membaca array[n]. Perbaikan: i < n. (Kode ini bisa dikompilasi, tetapi membaca di luar batas; mulai dari 1 karena currlarge sudah memegang indeks 0.)"
+        }
       },
       {
         "source": "p. 41",
-        "q": { "en": "Sequential search in n integers, each position equally likely. Average number of compares?", "id": "Pencarian sekuensial pada n bilangan, setiap posisi berpeluang sama. Rata-rata jumlah perbandingan?" },
+        "q": {
+          "en": "Sequential search in n integers, each position equally likely. Average number of compares?",
+          "id": "Pencarian sekuensial pada n bilangan, setiap posisi berpeluang sama. Rata-rata jumlah perbandingan?"
+        },
         "options": [
-          { "en": "1", "id": "1" },
-          { "en": "n", "id": "n" },
-          { "en": "log n", "id": "log n" },
-          { "en": "(n+1)/2", "id": "(n+1)/2" }
+          {
+            "en": "1",
+            "id": "1"
+          },
+          {
+            "en": "n",
+            "id": "n"
+          },
+          {
+            "en": "log n",
+            "id": "log n"
+          },
+          {
+            "en": "(n+1)/2",
+            "id": "(n+1)/2"
+          }
         ],
         "answer": 3,
-        "why": { "en": "Best case 1, worst case n, average (n+1)/2.", "id": "Kasus terbaik 1, terburuk n, rata-rata (n+1)/2." }
+        "why": {
+          "en": "Best case 1, worst case n, average (n+1)/2.",
+          "id": "Kasus terbaik 1, terburuk n, rata-rata (n+1)/2."
+        }
       },
       {
         "source": "p. 45",
-        "q": { "en": "T(n) is in O(f(n)) if there exist positive constants c and n₀ such that…", "id": "T(n) termasuk O(f(n)) jika ada konstanta positif c dan n₀ sehingga…" },
+        "q": {
+          "en": "T(n) is in O(f(n)) if there exist positive constants c and n₀ such that…",
+          "id": "T(n) termasuk O(f(n)) jika ada konstanta positif c dan n₀ sehingga…"
+        },
         "options": [
-          { "en": "T(n) ≤ c·f(n) for all n > n₀", "id": "T(n) ≤ c·f(n) untuk semua n > n₀" },
-          { "en": "T(n) ≥ c·f(n) for all n > n₀", "id": "T(n) ≥ c·f(n) untuk semua n > n₀" },
-          { "en": "T(n) = c·f(n) for all n", "id": "T(n) = c·f(n) untuk semua n" },
-          { "en": "T(n) ≤ c·f(n) for some n", "id": "T(n) ≤ c·f(n) untuk beberapa n" }
+          {
+            "en": "T(n) ≤ c·f(n) for all n > n₀",
+            "id": "T(n) ≤ c·f(n) untuk semua n > n₀"
+          },
+          {
+            "en": "T(n) ≥ c·f(n) for all n > n₀",
+            "id": "T(n) ≥ c·f(n) untuk semua n > n₀"
+          },
+          {
+            "en": "T(n) = c·f(n) for all n",
+            "id": "T(n) = c·f(n) untuk semua n"
+          },
+          {
+            "en": "T(n) ≤ c·f(n) for some n",
+            "id": "T(n) ≤ c·f(n) untuk beberapa n"
+          }
         ],
         "answer": 0,
-        "why": { "en": "≤ makes it an upper bound, and it must hold for ALL n beyond n₀. Option 2 (≥) is the Big-Omega definition.", "id": "≤ menjadikannya batas atas, dan harus berlaku untuk SEMUA n setelah n₀. Pilihan 2 (≥) adalah definisi Big-Omega." }
+        "why": {
+          "en": "≤ makes it an upper bound, and it must hold for ALL n beyond n₀. Option 2 (≥) is the Big-Omega definition.",
+          "id": "≤ menjadikannya batas atas, dan harus berlaku untuk SEMUA n setelah n₀. Pilihan 2 (≥) adalah definisi Big-Omega."
+        }
       },
       {
         "source": "p. 47",
-        "q": { "en": "T(n) = 3n². Which bound should you report?", "id": "T(n) = 3n². Batas mana yang sebaiknya dilaporkan?" },
+        "q": {
+          "en": "T(n) = 3n². Which bound should you report?",
+          "id": "T(n) = 3n². Batas mana yang sebaiknya dilaporkan?"
+        },
         "options": [
-          { "en": "O(n³), because it is also true", "id": "O(n³), karena itu juga benar" },
-          { "en": "O(3n²), keeping the constant", "id": "O(3n²), mempertahankan konstanta" },
-          { "en": "O(n²), the tightest upper bound", "id": "O(n²), batas atas paling ketat" },
-          { "en": "O(n)", "id": "O(n)" }
+          {
+            "en": "O(n³), because it is also true",
+            "id": "O(n³), karena itu juga benar"
+          },
+          {
+            "en": "O(3n²), keeping the constant",
+            "id": "O(3n²), mempertahankan konstanta"
+          },
+          {
+            "en": "O(n²), the tightest upper bound",
+            "id": "O(n²), batas atas paling ketat"
+          },
+          {
+            "en": "O(n)",
+            "id": "O(n)"
+          }
         ],
         "answer": 2,
-        "why": { "en": "O(n³) is true but loose; the tightest bound is preferred. O(n) is false: 3n² eventually exceeds any c·n.", "id": "O(n³) benar tetapi longgar; batas paling ketat lebih disukai. O(n) salah: 3n² pada akhirnya melebihi c·n berapa pun." }
+        "why": {
+          "en": "O(n³) is true but loose; the tightest bound is preferred. O(n) is false: 3n² eventually exceeds any c·n.",
+          "id": "O(n³) benar tetapi longgar; batas paling ketat lebih disukai. O(n) salah: 3n² pada akhirnya melebihi c·n berapa pun."
+        }
       },
       {
         "source": "p. 53",
-        "q": { "en": "To show c1n² + c2n is Ω(n²), which c works (with n₀ = 1)?", "id": "Untuk menunjukkan c1n² + c2n adalah Ω(n²), c mana yang berhasil (dengan n₀ = 1)?" },
+        "q": {
+          "en": "To show c1n² + c2n is Ω(n²), which c works (with n₀ = 1)?",
+          "id": "Untuk menunjukkan c1n² + c2n adalah Ω(n²), c mana yang berhasil (dengan n₀ = 1)?"
+        },
         "options": [
-          { "en": "c = c1", "id": "c = c1" },
-          { "en": "c = c1 + c2", "id": "c = c1 + c2" },
-          { "en": "c = c2", "id": "c = c2" },
-          { "en": "No c works", "id": "Tidak ada c yang berhasil" }
+          {
+            "en": "c = c1",
+            "id": "c = c1"
+          },
+          {
+            "en": "c = c1 + c2",
+            "id": "c = c1 + c2"
+          },
+          {
+            "en": "c = c2",
+            "id": "c = c2"
+          },
+          {
+            "en": "No c works",
+            "id": "Tidak ada c yang berhasil"
+          }
         ],
         "answer": 0,
-        "why": { "en": "c1n² + c2n ≥ c1n² because c2n ≥ 0. (c1 + c2 is the constant used for the Big-Oh proof on p. 49.)", "id": "c1n² + c2n ≥ c1n² karena c2n ≥ 0. (c1 + c2 adalah konstanta untuk bukti Big-Oh di hlm. 49.)" }
+        "why": {
+          "en": "c1n² + c2n ≥ c1n² because c2n ≥ 0. (c1 + c2 is the constant used for the Big-Oh proof on p. 49.)",
+          "id": "c1n² + c2n ≥ c1n² karena c2n ≥ 0. (c1 + c2 adalah konstanta untuk bukti Big-Oh di hlm. 49.)"
+        }
       },
       {
         "source": "p. 55",
-        "q": { "en": "When is T(n) = Θ(h(n))?", "id": "Kapan T(n) = Θ(h(n))?" },
+        "q": {
+          "en": "When is T(n) = Θ(h(n))?",
+          "id": "Kapan T(n) = Θ(h(n))?"
+        },
         "options": [
-          { "en": "When T(n) = O(h(n)) only", "id": "Saat T(n) = O(h(n)) saja" },
-          { "en": "When T(n) = Ω(h(n)) only", "id": "Saat T(n) = Ω(h(n)) saja" },
-          { "en": "When T(n) = h(n) exactly", "id": "Saat T(n) = h(n) persis" },
-          { "en": "When T(n) = O(h(n)) and T(n) = Ω(h(n))", "id": "Saat T(n) = O(h(n)) dan T(n) = Ω(h(n))" }
+          {
+            "en": "When T(n) = O(h(n)) only",
+            "id": "Saat T(n) = O(h(n)) saja"
+          },
+          {
+            "en": "When T(n) = Ω(h(n)) only",
+            "id": "Saat T(n) = Ω(h(n)) saja"
+          },
+          {
+            "en": "When T(n) = h(n) exactly",
+            "id": "Saat T(n) = h(n) persis"
+          },
+          {
+            "en": "When T(n) = O(h(n)) and T(n) = Ω(h(n))",
+            "id": "Saat T(n) = O(h(n)) dan T(n) = Ω(h(n))"
+          }
         ],
         "answer": 3,
-        "why": { "en": "Theta needs both: an upper bound and a lower bound with the same h(n).", "id": "Theta membutuhkan keduanya: batas atas dan batas bawah dengan h(n) yang sama." }
+        "why": {
+          "en": "Theta needs both: an upper bound and a lower bound with the same h(n).",
+          "id": "Theta membutuhkan keduanya: batas atas dan batas bawah dengan h(n) yang sama."
+        }
       },
       {
         "source": "p. 58",
-        "q": { "en": "Simplify 3n² + 2n + 4.", "id": "Sederhanakan 3n² + 2n + 4." },
+        "q": {
+          "en": "Simplify 3n² + 2n + 4.",
+          "id": "Sederhanakan 3n² + 2n + 4."
+        },
         "options": [
-          { "en": "O(n)", "id": "O(n)" },
-          { "en": "O(n²)", "id": "O(n²)" },
-          { "en": "O(n³)", "id": "O(n³)" },
-          { "en": "O(3n² + 2n)", "id": "O(3n² + 2n)" }
+          {
+            "en": "O(n)",
+            "id": "O(n)"
+          },
+          {
+            "en": "O(n²)",
+            "id": "O(n²)"
+          },
+          {
+            "en": "O(n³)",
+            "id": "O(n³)"
+          },
+          {
+            "en": "O(3n² + 2n)",
+            "id": "O(3n² + 2n)"
+          }
         ],
         "answer": 1,
-        "why": { "en": "Add Rule keeps the largest term (3n²), then the Constant Rule drops the 3.", "id": "Aturan Penjumlahan mempertahankan suku terbesar (3n²), lalu Aturan Konstanta membuang angka 3." }
+        "why": {
+          "en": "Add Rule keeps the largest term (3n²), then the Constant Rule drops the 3.",
+          "id": "Aturan Penjumlahan mempertahankan suku terbesar (3n²), lalu Aturan Konstanta membuang angka 3."
+        }
       },
       {
         "source": "p. 60",
-        "q": { "en": "What is the running time of this code?", "id": "Berapa waktu eksekusi kode ini?" },
+        "q": {
+          "en": "What is the running time of this code?",
+          "id": "Berapa waktu eksekusi kode ini?"
+        },
         "code": "sum = 0;\nfor (i=1; i<=n; i++)\n  for (j=1; j<=i; j++)\n    sum++;\nfor (k=0; k<n; k++)\n  A[k] = k;",
         "options": [
-          { "en": "Θ(n)", "id": "Θ(n)" },
-          { "en": "Θ(n log n)", "id": "Θ(n log n)" },
-          { "en": "Θ(n²)", "id": "Θ(n²)" },
-          { "en": "Θ(n³)", "id": "Θ(n³)" }
+          {
+            "en": "Θ(n)",
+            "id": "Θ(n)"
+          },
+          {
+            "en": "Θ(n log n)",
+            "id": "Θ(n log n)"
+          },
+          {
+            "en": "Θ(n²)",
+            "id": "Θ(n²)"
+          },
+          {
+            "en": "Θ(n³)",
+            "id": "Θ(n³)"
+          }
         ],
         "answer": 2,
-        "why": { "en": "The double loop runs 1 + 2 + … + n = n(n+1)/2 times: Θ(n²). The second loop is Θ(n), which the Add Rule drops.", "id": "Loop ganda berjalan 1 + 2 + … + n = n(n+1)/2 kali: Θ(n²). Loop kedua Θ(n), yang dibuang oleh Aturan Penjumlahan." }
+        "why": {
+          "en": "The double loop runs 1 + 2 + … + n = n(n+1)/2 times: Θ(n²). The second loop is Θ(n), which the Add Rule drops.",
+          "id": "Loop ganda berjalan 1 + 2 + … + n = n(n+1)/2 kali: Θ(n²). Loop kedua Θ(n), yang dibuang oleh Aturan Penjumlahan."
+        }
       },
       {
         "source": "p. 61",
-        "q": { "en": "What is the running time of this code? (Watch the inner loop's limit.)", "id": "Berapa waktu eksekusi kode ini? (Perhatikan batas loop dalam.)" },
+        "q": {
+          "en": "What is the running time of this code? (Watch the inner loop's limit.)",
+          "id": "Berapa waktu eksekusi kode ini? (Perhatikan batas loop dalam.)"
+        },
         "code": "sum2 = 0;\nfor (k=1; k<=n; k*=2)\n  for (j=1; j<=k; j++)\n    sum2++;",
         "options": [
-          { "en": "Θ(n log n)", "id": "Θ(n log n)" },
-          { "en": "Θ(n)", "id": "Θ(n)" },
-          { "en": "Θ(log n)", "id": "Θ(log n)" },
-          { "en": "Θ(n²)", "id": "Θ(n²)" }
+          {
+            "en": "Θ(n log n)",
+            "id": "Θ(n log n)"
+          },
+          {
+            "en": "Θ(n)",
+            "id": "Θ(n)"
+          },
+          {
+            "en": "Θ(log n)",
+            "id": "Θ(log n)"
+          },
+          {
+            "en": "Θ(n²)",
+            "id": "Θ(n²)"
+          }
         ],
         "answer": 1,
-        "why": { "en": "The inner loop runs k times, and k goes 1, 2, 4, …, n. The total 1 + 2 + 4 + … + n is about 2n, so Θ(n). With j <= n instead, it would be Θ(n log n).", "id": "Loop dalam berjalan k kali, dan k bernilai 1, 2, 4, …, n. Totalnya 1 + 2 + 4 + … + n sekitar 2n, jadi Θ(n). Jika j <= n, hasilnya Θ(n log n)." }
+        "why": {
+          "en": "The inner loop runs k times, and k goes 1, 2, 4, …, n. The total 1 + 2 + 4 + … + n is about 2n, so Θ(n). With j <= n instead, it would be Θ(n log n).",
+          "id": "Loop dalam berjalan k kali, dan k bernilai 1, 2, 4, …, n. Totalnya 1 + 2 + 4 + … + n sekitar 2n, jadi Θ(n). Jika j <= n, hasilnya Θ(n log n)."
+        }
       },
       {
         "source": "p. 63–64",
-        "q": { "en": "Binary search: what does it require, and what is its worst-case cost?", "id": "Binary search: apa syaratnya, dan berapa biaya kasus terburuknya?" },
+        "q": {
+          "en": "Binary search: what does it require, and what is its worst-case cost?",
+          "id": "Binary search: apa syaratnya, dan berapa biaya kasus terburuknya?"
+        },
         "options": [
-          { "en": "Any array; Θ(n)", "id": "Array apa saja; Θ(n)" },
-          { "en": "A sorted array; Θ(n)", "id": "Array terurut; Θ(n)" },
-          { "en": "Any array; Θ(log n)", "id": "Array apa saja; Θ(log n)" },
-          { "en": "A sorted array; Θ(log n)", "id": "Array terurut; Θ(log n)" }
+          {
+            "en": "Any array; Θ(n)",
+            "id": "Array apa saja; Θ(n)"
+          },
+          {
+            "en": "A sorted array; Θ(n)",
+            "id": "Array terurut; Θ(n)"
+          },
+          {
+            "en": "Any array; Θ(log n)",
+            "id": "Array apa saja; Θ(log n)"
+          },
+          {
+            "en": "A sorted array; Θ(log n)",
+            "id": "Array terurut; Θ(log n)"
+          }
         ],
         "answer": 3,
-        "why": { "en": "It halves the search range each step, which is only safe if the array is sorted. T(n) = T(n/2) + c gives c(log n + 1) = Θ(log n).", "id": "Binary search membagi dua rentang pencarian setiap langkah, yang hanya aman jika array terurut. T(n) = T(n/2) + c menghasilkan c(log n + 1) = Θ(log n)." }
+        "why": {
+          "en": "It halves the search range each step, which is only safe if the array is sorted. T(n) = T(n/2) + c gives c(log n + 1) = Θ(log n).",
+          "id": "Binary search membagi dua rentang pencarian setiap langkah, yang hanya aman jika array terurut. T(n) = T(n/2) + c menghasilkan c(log n + 1) = Θ(log n)."
+        }
       },
       {
         "source": "p. 65",
-        "q": { "en": "f1(n) = O(n) and f2(n) = O(log n). By the multiplication rule, f1(n)·f2(n) is…", "id": "f1(n) = O(n) dan f2(n) = O(log n). Menurut aturan perkalian, f1(n)·f2(n) adalah…" },
+        "q": {
+          "en": "f1(n) = O(n) and f2(n) = O(log n). By the multiplication rule, f1(n)·f2(n) is…",
+          "id": "f1(n) = O(n) dan f2(n) = O(log n). Menurut aturan perkalian, f1(n)·f2(n) adalah…"
+        },
         "options": [
-          { "en": "O(n + log n)", "id": "O(n + log n)" },
-          { "en": "O(n)", "id": "O(n)" },
-          { "en": "O(n log n)", "id": "O(n log n)" },
-          { "en": "O(log n)", "id": "O(log n)" }
+          {
+            "en": "O(n + log n)",
+            "id": "O(n + log n)"
+          },
+          {
+            "en": "O(n)",
+            "id": "O(n)"
+          },
+          {
+            "en": "O(n log n)",
+            "id": "O(n log n)"
+          },
+          {
+            "en": "O(log n)",
+            "id": "O(log n)"
+          }
         ],
         "answer": 2,
-        "why": { "en": "Multiply the bounds: O(g1·g2) = O(n·log n).", "id": "Kalikan batasnya: O(g1·g2) = O(n·log n)." }
+        "why": {
+          "en": "Multiply the bounds: O(g1·g2) = O(n·log n).",
+          "id": "Kalikan batasnya: O(g1·g2) = O(n·log n)."
+        }
       },
       {
         "source": "p. 67",
-        "q": { "en": "The LOWER bound of a problem is…", "id": "Batas BAWAH suatu masalah adalah…" },
+        "q": {
+          "en": "The LOWER bound of a problem is…",
+          "id": "Batas BAWAH suatu masalah adalah…"
+        },
         "options": [
-          { "en": "The lower bound of the best known algorithm", "id": "Batas bawah algoritma terbaik yang diketahui" },
-          { "en": "A bound for every possible algorithm, even ones not yet thought of", "id": "Batas untuk setiap algoritma yang mungkin, bahkan yang belum terpikirkan" },
-          { "en": "The best-case running time", "id": "Waktu eksekusi kasus terbaik" },
-          { "en": "The upper bound of the slowest algorithm", "id": "Batas atas algoritma paling lambat" }
+          {
+            "en": "The lower bound of the best known algorithm",
+            "id": "Batas bawah algoritma terbaik yang diketahui"
+          },
+          {
+            "en": "A bound for every possible algorithm, even ones not yet thought of",
+            "id": "Batas untuk setiap algoritma yang mungkin, bahkan yang belum terpikirkan"
+          },
+          {
+            "en": "The best-case running time",
+            "id": "Waktu eksekusi kasus terbaik"
+          },
+          {
+            "en": "The upper bound of the slowest algorithm",
+            "id": "Batas atas algoritma paling lambat"
+          }
         ],
         "answer": 1,
-        "why": { "en": "Upper bound of a problem = best known algorithm. Lower bound = no algorithm at all can beat it.", "id": "Batas atas masalah = algoritma terbaik yang diketahui. Batas bawah = tidak ada algoritma apa pun yang bisa mengalahkannya." }
+        "why": {
+          "en": "Upper bound of a problem = best known algorithm. Lower bound = no algorithm at all can beat it.",
+          "id": "Batas atas masalah = algoritma terbaik yang diketahui. Batas bawah = tidak ada algoritma apa pun yang bisa mengalahkannya."
+        }
       },
       {
         "source": "p. 68",
-        "q": { "en": "Why is the sorting problem O(n log n) and not O(n²)?", "id": "Mengapa masalah pengurutan O(n log n) dan bukan O(n²)?" },
+        "q": {
+          "en": "Why is the sorting problem O(n log n) and not O(n²)?",
+          "id": "Mengapa masalah pengurutan O(n log n) dan bukan O(n²)?"
+        },
         "options": [
-          { "en": "Because bubble sort is O(n log n)", "id": "Karena bubble sort O(n log n)" },
-          { "en": "Because every sort is O(n log n)", "id": "Karena semua pengurutan O(n log n)" },
-          { "en": "Because the best known sorts (Quicksort, Mergesort, Heapsort) are O(n log n)", "id": "Karena pengurutan terbaik yang diketahui (Quicksort, Mergesort, Heapsort) O(n log n)" },
-          { "en": "Because sorting is Ω(n²)", "id": "Karena pengurutan Ω(n²)" }
+          {
+            "en": "Because bubble sort is O(n log n)",
+            "id": "Karena bubble sort O(n log n)"
+          },
+          {
+            "en": "Because every sort is O(n log n)",
+            "id": "Karena semua pengurutan O(n log n)"
+          },
+          {
+            "en": "Because the best known sorts (Quicksort, Mergesort, Heapsort) are O(n log n)",
+            "id": "Karena pengurutan terbaik yang diketahui (Quicksort, Mergesort, Heapsort) O(n log n)"
+          },
+          {
+            "en": "Because sorting is Ω(n²)",
+            "id": "Karena pengurutan Ω(n²)"
+          }
         ],
         "answer": 2,
-        "why": { "en": "A problem's upper bound comes from its best known algorithm. Bubble and insertion sort are O(n²).", "id": "Batas atas masalah berasal dari algoritma terbaik yang diketahui. Bubble sort dan insertion sort O(n²)." }
+        "why": {
+          "en": "A problem's upper bound comes from its best known algorithm. Bubble and insertion sort are O(n²).",
+          "id": "Batas atas masalah berasal dari algoritma terbaik yang diketahui. Bubble sort dan insertion sort O(n²)."
+        }
+      }
+    ]
+  },
+  {
+    "chapter": {
+      "en": "Chapter 4. Lists, Stacks and Queues",
+      "id": "Bab 4. List, Stack, dan Queue"
+    },
+    "questions": [
+      {
+        "source": "Guide L4",
+        "q": {
+          "en": "Operations on an empty stack: push(1), push(2), pop(), push(3), push(4), pop(), pop(). What is on top?",
+          "id": "Operasi pada stack kosong: push(1), push(2), pop(), push(3), push(4), pop(), pop(). Apa yang di top?"
+        },
+        "options": [
+          {
+            "en": "1",
+            "id": "1"
+          },
+          {
+            "en": "3",
+            "id": "3"
+          },
+          {
+            "en": "The stack is empty",
+            "id": "Stack kosong"
+          },
+          {
+            "en": "4",
+            "id": "4"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "[1] → [1,2] → [1] → [1,3] → [1,3,4] → [1,3] → [1]. Only 1 is left (2024 Paper A).",
+          "id": "[1] → [1,2] → [1] → [1,3] → [1,3,4] → [1,3] → [1]. Tinggal 1 (2024 Paper A)."
+        }
+      },
+      {
+        "source": "Guide L4",
+        "q": {
+          "en": "Circular queue, size 6, front = 2, rear = 4 (0-based). Enqueue twice, then dequeue once. Where are front and rear?",
+          "id": "Circular queue, size 6, front = 2, rear = 4 (mulai 0). Enqueue dua kali, lalu dequeue sekali. Di mana front dan rear?"
+        },
+        "options": [
+          {
+            "en": "front 3, rear 6",
+            "id": "front 3, rear 6"
+          },
+          {
+            "en": "front 3, rear 0",
+            "id": "front 3, rear 0"
+          },
+          {
+            "en": "front 1, rear 5",
+            "id": "front 1, rear 5"
+          },
+          {
+            "en": "front 0, rear 4",
+            "id": "front 0, rear 4"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "rear: 4 → 5 → (5+1)%6 = 0. front: 2 → 3. Index 6 does not exist in an array of size 6.",
+          "id": "rear: 4 → 5 → (5+1)%6 = 0. front: 2 → 3. Indeks 6 tidak ada di array berukuran 6."
+        }
+      },
+      {
+        "source": "Guide L4",
+        "q": {
+          "en": "Circular queue, slide convention (rear = last element). The queue is FULL when front == ____ (write the expression).",
+          "id": "Circular queue, konvensi slide (rear = elemen terakhir). Queue PENUH jika front == ____ (tulis ekspresinya)."
+        },
+        "accept": [
+          "(rear+2)%size",
+          "(rear + 2) % size"
+        ],
+        "why": {
+          "en": "One slot always stays free, so a full queue has rear two places behind front. Empty is front == (rear+1)%size.",
+          "id": "Satu slot selalu kosong, jadi saat penuh rear dua tempat di belakang front. Kosong: front == (rear+1)%size."
+        }
+      },
+      {
+        "source": "Guide L4",
+        "q": {
+          "en": "Insert newNode after nodeA in a doubly linked list. Which order is correct?",
+          "id": "Sisipkan newNode setelah nodeA di doubly linked list. Urutan mana yang benar?"
+        },
+        "options": [
+          {
+            "en": "newNode->prev = nodeA; newNode->next = nodeA->next; nodeA->next = newNode; nodeA->next->prev = newNode;",
+            "id": "newNode->prev = nodeA; newNode->next = nodeA->next; nodeA->next = newNode; nodeA->next->prev = newNode;"
+          },
+          {
+            "en": "nodeA->next->prev = newNode; newNode->next = nodeA->next; newNode->prev = nodeA; nodeA->next = newNode;",
+            "id": "nodeA->next->prev = newNode; newNode->next = nodeA->next; newNode->prev = nodeA; nodeA->next = newNode;"
+          },
+          {
+            "en": "nodeA->next = newNode; newNode->prev = nodeA; newNode->next = nodeA->next; nodeA->next->prev = newNode;",
+            "id": "nodeA->next = newNode; newNode->prev = nodeA; newNode->next = nodeA->next; nodeA->next->prev = newNode;"
+          },
+          {
+            "en": "newNode->next = nodeA; newNode->prev = nodeA->next; nodeA->prev = newNode; nodeA->next->next = newNode;",
+            "id": "newNode->next = nodeA; newNode->prev = nodeA->next; nodeA->prev = newNode; nodeA->next->next = newNode;"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "nodeA->next must be overwritten last. In the first option the last line sets newNode->prev = newNode.",
+          "id": "nodeA->next harus ditimpa paling akhir. Di opsi pertama, baris terakhir membuat newNode->prev = newNode."
+        }
+      },
+      {
+        "source": "Guide L4",
+        "q": {
+          "en": "Searching for an element in a SORTED singly linked list of n nodes costs Θ(____).",
+          "id": "Mencari elemen di singly linked list TERURUT berisi n node butuh Θ(____)."
+        },
+        "accept": [
+          "n"
+        ],
+        "why": {
+          "en": "No random access, so no binary search: we still walk node by node.",
+          "id": "Tidak ada akses acak, jadi tidak bisa binary search: tetap jalan node demi node."
+        }
+      },
+      {
+        "source": "Guide L4",
+        "q": {
+          "en": "Reversing the first m nodes of a linked list with n nodes (m ≤ n) costs Θ(____).",
+          "id": "Membalik m node pertama dari linked list berisi n node (m ≤ n) butuh Θ(____)."
+        },
+        "accept": [
+          "m"
+        ],
+        "why": {
+          "en": "Each of the m nodes has its next pointer turned around once; the other n − m nodes are not touched (2024 Paper B).",
+          "id": "Setiap m node dibalik pointer next-nya sekali; n − m node lainnya tidak disentuh (2024 Paper B)."
+        }
+      },
+      {
+        "source": "Guide L4",
+        "q": {
+          "en": "Which operation is Θ(n) in an array-based list but Θ(1) in a linked list (at the fence)?",
+          "id": "Operasi mana yang Θ(n) di array list tapi Θ(1) di linked list (di fence)?"
+        },
+        "options": [
+          {
+            "en": "Access to position i",
+            "id": "Akses ke posisi i"
+          },
+          {
+            "en": "insert",
+            "id": "insert"
+          },
+          {
+            "en": "append to the end",
+            "id": "append di akhir"
+          },
+          {
+            "en": "length()",
+            "id": "length()"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "Insert in an array shifts the right part; in a linked list only two pointers change.",
+          "id": "Insert di array menggeser bagian kanan; di linked list hanya dua pointer yang berubah."
+        }
+      },
+      {
+        "source": "Guide L4",
+        "q": {
+          "en": "What is the main purpose of the header node in Shaffer's LList?",
+          "id": "Apa tujuan utama header node di LList versi Shaffer?"
+        },
+        "options": [
+          {
+            "en": "It stores the length",
+            "id": "Menyimpan panjang list"
+          },
+          {
+            "en": "It removes special cases for the empty list and the front",
+            "id": "Menghilangkan kasus khusus untuk list kosong dan bagian depan"
+          },
+          {
+            "en": "It makes search Θ(log n)",
+            "id": "Membuat search Θ(log n)"
+          },
+          {
+            "en": "It saves memory",
+            "id": "Menghemat memori"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "With a header the fence always has a node before it, even in an empty list.",
+          "id": "Dengan header, fence selalu punya node sebelumnya, bahkan di list kosong."
+        }
+      },
+      {
+        "source": "Guide L4",
+        "q": {
+          "en": "Check the brackets \"{ ( [ ] ) ( }\" with a stack. Show the stack after each symbol and say where it fails.",
+          "id": "Cek kurung \"{ ( [ ] ) ( }\" dengan stack. Tunjukkan isi stack setelah tiap simbol dan di mana gagal."
+        },
+        "model": {
+          "en": "{ → [{]; ( → [{(]; [ → [{([]; ] pops [ ✓ → [{(]; ) pops ( ✓ → [{]; ( → [{(]; } pops ( ✗ — '(' does not match '}', so the string is not balanced.",
+          "id": "{ → [{]; ( → [{(]; [ → [{([]; ] pop [ ✓ → [{(]; ) pop ( ✓ → [{]; ( → [{(]; } pop ( ✗ — '(' tidak cocok dengan '}', jadi tidak seimbang."
+        }
+      },
+      {
+        "source": "Guide L4",
+        "q": {
+          "en": "A circular queue array has size 10. How many elements can it hold at most (slide convention)?",
+          "id": "Array circular queue berukuran 10. Berapa elemen maksimum yang bisa ditampung (konvensi slide)?"
+        },
+        "options": [
+          {
+            "en": "8",
+            "id": "8"
+          },
+          {
+            "en": "9",
+            "id": "9"
+          },
+          {
+            "en": "10",
+            "id": "10"
+          },
+          {
+            "en": "11",
+            "id": "11"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "One slot stays free so that full and empty look different: size − 1 = 9.",
+          "id": "Satu slot dibiarkan kosong supaya penuh dan kosong terlihat beda: size − 1 = 9."
+        }
+      }
+    ]
+  },
+  {
+    "chapter": {
+      "en": "Chapter 5. Binary Trees",
+      "id": "Bab 5. Pohon Biner"
+    },
+    "questions": [
+      {
+        "source": "Guide L5",
+        "q": {
+          "en": "In a full binary tree with 32 leaves, how many nodes are there?",
+          "id": "Full binary tree dengan 32 leaf punya berapa node?"
+        },
+        "options": [
+          {
+            "en": "61",
+            "id": "61"
+          },
+          {
+            "en": "62",
+            "id": "62"
+          },
+          {
+            "en": "63",
+            "id": "63"
+          },
+          {
+            "en": "64",
+            "id": "64"
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "Leaves = internal + 1, so 31 internal nodes: 31 + 32 = 63. A full tree always has an odd number of nodes.",
+          "id": "Leaf = internal + 1, jadi 31 internal node: 31 + 32 = 63. Full tree selalu punya jumlah node ganjil."
+        }
+      },
+      {
+        "source": "Guide L5",
+        "q": {
+          "en": "n0 = leaves, n1 = nodes with one child, n2 = nodes with two children. Which always holds?",
+          "id": "n0 = leaf, n1 = node dengan satu anak, n2 = node dengan dua anak. Mana yang selalu benar?"
+        },
+        "options": [
+          {
+            "en": "n0 = n2 + 1",
+            "id": "n0 = n2 + 1"
+          },
+          {
+            "en": "n1 = n2 + 1",
+            "id": "n1 = n2 + 1"
+          },
+          {
+            "en": "n0 = n1 + 1",
+            "id": "n0 = n1 + 1"
+          },
+          {
+            "en": "n0 = n1 = n2",
+            "id": "n0 = n1 = n2"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "Edges = n − 1 = n1 + 2·n2, so n0 + n1 + n2 − 1 = n1 + 2n2 → n0 = n2 + 1 (2024 Paper A).",
+          "id": "Edge = n − 1 = n1 + 2·n2, jadi n0 + n1 + n2 − 1 = n1 + 2n2 → n0 = n2 + 1 (2024 Paper A)."
+        }
+      },
+      {
+        "source": "Guide L5",
+        "q": {
+          "en": "Insert 5, 3, 7, 2, 4, 6, 8 into a BST. What is the inorder traversal?",
+          "id": "Sisipkan 5, 3, 7, 2, 4, 6, 8 ke BST. Apa hasil inorder-nya?"
+        },
+        "options": [
+          {
+            "en": "5, 3, 2, 4, 7, 6, 8",
+            "id": "5, 3, 2, 4, 7, 6, 8"
+          },
+          {
+            "en": "2, 3, 4, 5, 6, 7, 8",
+            "id": "2, 3, 4, 5, 6, 7, 8"
+          },
+          {
+            "en": "8, 7, 6, 5, 4, 3, 2",
+            "id": "8, 7, 6, 5, 4, 3, 2"
+          },
+          {
+            "en": "3, 2, 4, 5, 7, 6, 8",
+            "id": "3, 2, 4, 5, 7, 6, 8"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "Inorder of any BST is sorted. 5, 3, 2, 4, 7, 6, 8 is the preorder (2024 Paper B).",
+          "id": "Inorder BST apa pun pasti terurut. 5, 3, 2, 4, 7, 6, 8 adalah preorder-nya (2024 Paper B)."
+        }
+      },
+      {
+        "source": "Guide L5",
+        "q": {
+          "en": "Postorder DECBFA, inorder DBCEAF. Write the preorder.",
+          "id": "Postorder DECBFA, inorder DBCEAF. Tulis preorder-nya."
+        },
+        "accept": [
+          "ABDCEF"
+        ],
+        "why": {
+          "en": "Root A; left {D,B,C,E} with root B (left D, right C with right child E); right F → A B D C E F.",
+          "id": "Root A; kiri {D,B,C,E} dengan root B (kiri D, kanan C yang punya anak kanan E); kanan F → A B D C E F."
+        }
+      },
+      {
+        "source": "Guide L5",
+        "q": {
+          "en": "A full binary tree has n leaves. How many nodes does it have? (write in terms of n)",
+          "id": "Full binary tree punya n leaf. Berapa total node? (tulis dalam n)"
+        },
+        "accept": [
+          "2n-1",
+          "2n−1",
+          "2*n-1"
+        ],
+        "why": {
+          "en": "Internal = n − 1, total = n + (n − 1) = 2n − 1.",
+          "id": "Internal = n − 1, total = n + (n − 1) = 2n − 1."
+        }
+      },
+      {
+        "source": "Guide L5",
+        "q": {
+          "en": "What is the cost of building a heap from an array of n elements with buildHeap?",
+          "id": "Berapa biaya membangun heap dari array n elemen dengan buildHeap?"
+        },
+        "options": [
+          {
+            "en": "O(n)",
+            "id": "O(n)"
+          },
+          {
+            "en": "O(n log n)",
+            "id": "O(n log n)"
+          },
+          {
+            "en": "O(log n)",
+            "id": "O(log n)"
+          },
+          {
+            "en": "O(n²)",
+            "id": "O(n²)"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "Most nodes sit near the bottom and sink only a little: Σ k·n/2^(k+1) = Θ(n). n log n is the cost of n inserts or of all of heapsort.",
+          "id": "Kebanyakan node di bawah dan hanya turun sedikit: Σ k·n/2^(k+1) = Θ(n). n log n adalah biaya n kali insert atau seluruh heapsort."
+        }
+      },
+      {
+        "source": "Guide L5",
+        "q": {
+          "en": "In the array form of a complete tree, what is the index of the LEFT child of node 4?",
+          "id": "Di bentuk array complete tree, berapa indeks anak KIRI dari node 4?"
+        },
+        "accept": [
+          "9"
+        ],
+        "why": {
+          "en": "Left child = 2i + 1 = 9; right child = 10.",
+          "id": "Anak kiri = 2i + 1 = 9; anak kanan = 10."
+        }
+      },
+      {
+        "source": "Guide L5",
+        "q": {
+          "en": "BST from 50, 30, 20, 40, 70, 60, 80, 90, 10, 15. Delete 40 and then 30. Describe each step.",
+          "id": "BST dari 50, 30, 20, 40, 70, 60, 80, 90, 10, 15. Hapus 40 lalu 30. Jelaskan tiap langkah."
+        },
+        "model": {
+          "en": "40 is a leaf: 30->right = NULL. Now 30 has only the left child 20, so deleting 30 links 50->left to 20. Preorder after both: 50 20 10 15 70 60 80 90.",
+          "id": "40 adalah leaf: 30->right = NULL. Sekarang 30 hanya punya anak kiri 20, jadi menghapus 30 menghubungkan 50->left ke 20. Preorder setelah keduanya: 50 20 10 15 70 60 80 90."
+        }
+      },
+      {
+        "source": "Guide L5",
+        "q": {
+          "en": "Frequencies a10 b15 c20 d30 e35 f40 g50 h60. What is the Huffman code length of 'a'?",
+          "id": "Frekuensi a10 b15 c20 d30 e35 f40 g50 h60. Panjang kode Huffman untuk 'a' berapa?"
+        },
+        "options": [
+          {
+            "en": "3",
+            "id": "3"
+          },
+          {
+            "en": "4",
+            "id": "4"
+          },
+          {
+            "en": "5",
+            "id": "5"
+          },
+          {
+            "en": "6",
+            "id": "6"
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "a and b are joined first (25), then with c (45), then with f (85), then with d+e (150) under the root: a = 11110.",
+          "id": "a dan b digabung pertama (25), lalu dengan c (45), lalu dengan f (85), lalu dengan d+e (150) di bawah root: a = 11110."
+        }
+      },
+      {
+        "source": "Guide L5",
+        "q": {
+          "en": "Same frequencies (total 260). What is the total number of bits (WPL) of the Huffman code?",
+          "id": "Frekuensi yang sama (total 260). Berapa total bit (WPL) dari kode Huffman?"
+        },
+        "accept": [
+          "740"
+        ],
+        "why": {
+          "en": "Sum of internal weights 25+45+65+85+110+150+260 = 740. A fixed 3-bit code needs 780.",
+          "id": "Jumlah bobot internal 25+45+65+85+110+150+260 = 740. Kode tetap 3 bit butuh 780."
+        }
+      },
+      {
+        "source": "Guide L5",
+        "q": {
+          "en": "Write a recursive function countLeaves(BinNode<Elem>* root) that returns the number of leaves.",
+          "id": "Tulis fungsi rekursif countLeaves(BinNode<Elem>* root) yang mengembalikan jumlah leaf."
+        },
+        "model": {
+          "en": "if (root == NULL) return 0;\nif (root->isLeaf()) return 1;\nreturn countLeaves(root->left()) + countLeaves(root->right());\nΘ(n) time, Θ(height) stack (2024 Paper A, IV.1).",
+          "id": "if (root == NULL) return 0;\nif (root->isLeaf()) return 1;\nreturn countLeaves(root->left()) + countLeaves(root->right());\nWaktu Θ(n), stack Θ(height) (2024 Paper A, IV.1)."
+        }
+      }
+    ]
+  },
+  {
+    "chapter": {
+      "en": "Chapter 6. General Trees",
+      "id": "Bab 6. Pohon Umum (General Tree)"
+    },
+    "questions": [
+      {
+        "source": "Guide L6",
+        "q": {
+          "en": "A has children B, C, F; B has children D, E, G, H, I. Write the postorder.",
+          "id": "A punya anak B, C, F; B punya anak D, E, G, H, I. Tulis postorder-nya."
+        },
+        "accept": [
+          "DEGHIBCFA"
+        ],
+        "why": {
+          "en": "Children's subtrees first, left to right, then the root: D E G H I B, C, F, A (2024 Paper B).",
+          "id": "Subtree anak dulu, kiri ke kanan, lalu root: D E G H I B, C, F, A (2024 Paper B)."
+        }
+      },
+      {
+        "source": "Guide L6",
+        "q": {
+          "en": "In the left-child/right-sibling binary tree of the same tree, what is the right child of D?",
+          "id": "Di binary tree left-child/right-sibling dari pohon yang sama, apa anak kanan D?"
+        },
+        "options": [
+          {
+            "en": "B",
+            "id": "B"
+          },
+          {
+            "en": "E",
+            "id": "E"
+          },
+          {
+            "en": "I",
+            "id": "I"
+          },
+          {
+            "en": "None",
+            "id": "Tidak ada"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "Right = next sibling; D's next sibling is E.",
+          "id": "Kanan = sibling berikutnya; sibling berikutnya D adalah E."
+        }
+      },
+      {
+        "source": "Guide L6",
+        "q": {
+          "en": "In the LC/RS tree, what is the right child of the root A?",
+          "id": "Di pohon LC/RS, apa anak kanan root A?"
+        },
+        "options": [
+          {
+            "en": "B",
+            "id": "B"
+          },
+          {
+            "en": "C",
+            "id": "C"
+          },
+          {
+            "en": "F",
+            "id": "F"
+          },
+          {
+            "en": "None",
+            "id": "Tidak ada"
+          }
+        ],
+        "answer": 3,
+        "why": {
+          "en": "The root has no sibling, so its right pointer is NULL.",
+          "id": "Root tidak punya sibling, jadi pointer kanannya NULL."
+        }
+      },
+      {
+        "source": "Guide L6",
+        "q": {
+          "en": "Which representation is best for UNION/FIND?",
+          "id": "Representasi mana yang paling cocok untuk UNION/FIND?"
+        },
+        "options": [
+          {
+            "en": "Parent pointers",
+            "id": "Parent pointer"
+          },
+          {
+            "en": "List of children",
+            "id": "Daftar anak"
+          },
+          {
+            "en": "Left-child/right-sibling",
+            "id": "Left-child/right-sibling"
+          },
+          {
+            "en": "Sequential string",
+            "id": "String sekuensial"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "FIND only needs to walk up to the root, and UNION only changes one parent entry.",
+          "id": "FIND hanya perlu naik ke root, dan UNION hanya mengubah satu entri parent."
+        }
+      },
+      {
+        "source": "Guide L6",
+        "q": {
+          "en": "What does path compression do?",
+          "id": "Apa yang dilakukan path compression?"
+        },
+        "options": [
+          {
+            "en": "Joins the smaller tree under the larger",
+            "id": "Menggabungkan pohon kecil di bawah yang besar"
+          },
+          {
+            "en": "Makes every node on the FIND path point straight to the root",
+            "id": "Membuat setiap node di jalur FIND langsung menunjuk root"
+          },
+          {
+            "en": "Deletes empty sets",
+            "id": "Menghapus set kosong"
+          },
+          {
+            "en": "Sorts the parent array",
+            "id": "Mengurutkan array parent"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "Later FINDs on those nodes take one step. Joining by size is weighted union.",
+          "id": "FIND berikutnya pada node itu cukup satu langkah. Menggabungkan menurut ukuran adalah weighted union."
+        }
+      },
+      {
+        "source": "Guide L6",
+        "q": {
+          "en": "Draw the tree for the sequential string RAC)D)E))BF))) and give its postorder.",
+          "id": "Gambar pohon dari string sekuensial RAC)D)E))BF))) dan berikan postorder-nya."
+        },
+        "model": {
+          "en": "R has children A and B; A has children C, D, E; B has child F. Postorder: C D E A F B R.",
+          "id": "R punya anak A dan B; A punya anak C, D, E; B punya anak F. Postorder: C D E A F B R."
+        }
+      },
+      {
+        "source": "Guide L6",
+        "q": {
+          "en": "The inorder of an LC/RS binary tree equals which traversal of the original general tree?",
+          "id": "Inorder binary tree LC/RS sama dengan traversal mana dari general tree aslinya?"
+        },
+        "options": [
+          {
+            "en": "Preorder",
+            "id": "Preorder"
+          },
+          {
+            "en": "Postorder",
+            "id": "Postorder"
+          },
+          {
+            "en": "Level order",
+            "id": "Level order"
+          },
+          {
+            "en": "None of them",
+            "id": "Tidak satu pun"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "Left (first child, then its siblings chain) is visited before the node: exactly 'children first, then parent'.",
+          "id": "Kiri (anak pertama, lalu rantai sibling-nya) dikunjungi sebelum node: persis 'anak dulu, lalu parent'."
+        }
+      }
+    ]
+  },
+  {
+    "chapter": {
+      "en": "Chapter 7. Internal Sorting",
+      "id": "Bab 7. Pengurutan Internal"
+    },
+    "questions": [
+      {
+        "source": "Guide L7",
+        "q": {
+          "en": "Insertion sort on [5,3,4,6,2]. What is the array after the third iteration?",
+          "id": "Insertion sort pada [5,3,4,6,2]. Bagaimana array setelah iterasi ketiga?"
+        },
+        "options": [
+          {
+            "en": "[3,5,4,6,2]",
+            "id": "[3,5,4,6,2]"
+          },
+          {
+            "en": "[3,4,5,6,2]",
+            "id": "[3,4,5,6,2]"
+          },
+          {
+            "en": "[2,3,4,5,6]",
+            "id": "[2,3,4,5,6]"
+          },
+          {
+            "en": "[3,4,5,2,6]",
+            "id": "[3,4,5,2,6]"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "i=1 → [3,5,4,6,2]; i=2 → [3,4,5,6,2]; i=3 (6 stays) → [3,4,5,6,2] (2024 Paper B).",
+          "id": "i=1 → [3,5,4,6,2]; i=2 → [3,4,5,6,2]; i=3 (6 tetap) → [3,4,5,6,2] (2024 Paper B)."
+        }
+      },
+      {
+        "source": "Guide L7",
+        "q": {
+          "en": "Insertion sort on n elements: how many comparisons in the best case?",
+          "id": "Insertion sort pada n elemen: berapa perbandingan di kasus terbaik?"
+        },
+        "accept": [
+          "n-1",
+          "n−1"
+        ],
+        "why": {
+          "en": "Sorted input: each A[i] is compared once with A[i−1] and stays.",
+          "id": "Input terurut: setiap A[i] dibandingkan sekali dengan A[i−1] lalu diam."
+        }
+      },
+      {
+        "source": "Guide L7",
+        "q": {
+          "en": "Which sort is Θ(n log n) in its worst case?",
+          "id": "Sort mana yang Θ(n log n) di kasus terburuknya?"
+        },
+        "options": [
+          {
+            "en": "Quicksort",
+            "id": "Quicksort"
+          },
+          {
+            "en": "Insertion sort",
+            "id": "Insertion sort"
+          },
+          {
+            "en": "Mergesort",
+            "id": "Mergesort"
+          },
+          {
+            "en": "Shellsort",
+            "id": "Shellsort"
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "Mergesort always splits in half. Quicksort's worst case is Θ(n²).",
+          "id": "Mergesort selalu membagi dua. Kasus terburuk quicksort Θ(n²)."
+        }
+      },
+      {
+        "source": "Guide L7",
+        "q": {
+          "en": "Quicksort on n elements: the worst-case time is Θ(____).",
+          "id": "Quicksort pada n elemen: waktu kasus terburuk Θ(____)."
+        },
+        "accept": [
+          "n^2",
+          "n²",
+          "n2"
+        ],
+        "why": {
+          "en": "Partitions of size n, n−1, …, 1 cost Σ m = Θ(n²) (2024 Paper A).",
+          "id": "Partisi berukuran n, n−1, …, 1 berbiaya Σ m = Θ(n²) (2024 Paper A)."
+        }
+      },
+      {
+        "source": "Guide L7",
+        "q": {
+          "en": "Which of these sorts is NOT stable?",
+          "id": "Sort mana yang TIDAK stabil?"
+        },
+        "options": [
+          {
+            "en": "Insertion sort",
+            "id": "Insertion sort"
+          },
+          {
+            "en": "Mergesort",
+            "id": "Mergesort"
+          },
+          {
+            "en": "Bubble sort",
+            "id": "Bubble sort"
+          },
+          {
+            "en": "Heapsort",
+            "id": "Heapsort"
+          }
+        ],
+        "answer": 3,
+        "why": {
+          "en": "Heapsort swaps the root with the end of the heap, jumping over equal keys.",
+          "id": "Heapsort menukar root dengan ujung heap, melompati key yang sama."
+        }
+      },
+      {
+        "source": "Guide L7",
+        "q": {
+          "en": "Heapsort on [15,9,25,7,30,12,35,5,40,3,45,1,50,2,55]. What is A[0] after buildHeap?",
+          "id": "Heapsort pada [15,9,25,7,30,12,35,5,40,3,45,1,50,2,55]. Berapa A[0] setelah buildHeap?"
+        },
+        "options": [
+          {
+            "en": "15",
+            "id": "15"
+          },
+          {
+            "en": "50",
+            "id": "50"
+          },
+          {
+            "en": "55",
+            "id": "55"
+          },
+          {
+            "en": "45",
+            "id": "45"
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "buildHeap makes a max-heap, so the maximum 55 is at the root (2024 Paper A).",
+          "id": "buildHeap membuat max-heap, jadi maksimum 55 di root (2024 Paper A)."
+        }
+      },
+      {
+        "source": "Guide L7",
+        "q": {
+          "en": "Same array: write the max-heap array after buildHeap (siftdown for i = 6 … 0).",
+          "id": "Array yang sama: tulis array max-heap setelah buildHeap (siftdown untuk i = 6 … 0)."
+        },
+        "model": {
+          "en": "[55, 45, 50, 40, 30, 15, 35, 5, 7, 3, 9, 1, 12, 2, 25] — 10 swaps in total, fewer than n = 15.",
+          "id": "[55, 45, 50, 40, 30, 15, 35, 5, 7, 3, 9, 1, 12, 2, 25] — total 10 swap, kurang dari n = 15."
+        }
+      },
+      {
+        "source": "Guide L7",
+        "q": {
+          "en": "Any comparison-based sort needs Ω(____) comparisons in the worst case.",
+          "id": "Sort berbasis perbandingan apa pun butuh Ω(____) perbandingan di kasus terburuk."
+        },
+        "accept": [
+          "n log n",
+          "nlogn",
+          "n log2 n"
+        ],
+        "why": {
+          "en": "A decision tree with n! leaves has height ≥ log₂ n! = Θ(n log n).",
+          "id": "Decision tree dengan n! leaf punya tinggi ≥ log₂ n! = Θ(n log n)."
+        }
+      },
+      {
+        "source": "Guide L7",
+        "q": {
+          "en": "Selection sort on n elements performs how many swaps?",
+          "id": "Selection sort pada n elemen melakukan berapa swap?"
+        },
+        "options": [
+          {
+            "en": "n − 1",
+            "id": "n − 1"
+          },
+          {
+            "en": "n log n",
+            "id": "n log n"
+          },
+          {
+            "en": "n(n−1)/2",
+            "id": "n(n−1)/2"
+          },
+          {
+            "en": "n²",
+            "id": "n²"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "One swap per pass puts the minimum into place.",
+          "id": "Satu swap per pass menaruh minimum ke tempatnya."
+        }
+      },
+      {
+        "source": "Guide L7",
+        "q": {
+          "en": "Write mergesort for a singly linked list (split with slow/fast pointers, then merge).",
+          "id": "Tulis mergesort untuk singly linked list (bagi dengan pointer slow/fast, lalu merge)."
+        },
+        "model": {
+          "en": "If the list has 0 or 1 node, return it. slow = head, fast = head->next; while fast && fast->next: slow = slow->next, fast = fast->next->next. second = slow->next; slow->next = NULL. Sort both halves recursively, then merge: a dummy node, attach the smaller front node each time, then the leftover. Θ(n log n), O(log n) stack (2024 Paper B, IV.2).",
+          "id": "Kalau list berisi 0 atau 1 node, kembalikan. slow = head, fast = head->next; selama fast && fast->next: slow = slow->next, fast = fast->next->next. second = slow->next; slow->next = NULL. Urutkan kedua bagian secara rekursif, lalu merge: node dummy, sambungkan node depan yang lebih kecil setiap kali, lalu sisanya. Θ(n log n), stack O(log n) (2024 Paper B, IV.2)."
+        }
+      }
+    ]
+  },
+  {
+    "chapter": {
+      "en": "Chapter 9. Searching and Hashing",
+      "id": "Bab 9. Pencarian dan Hashing"
+    },
+    "questions": [
+      {
+        "source": "p. 14",
+        "q": {
+          "en": "Start ABCDEFGH, accesses FDFGEGFADFGE, move-to-front heuristic. What is the final list?",
+          "id": "Awal ABCDEFGH, akses FDFGEGFADFGE, heuristik move-to-front. Bagaimana list akhirnya?"
+        },
+        "options": [
+          {
+            "en": "FGDEABCH",
+            "id": "FGDEABCH"
+          },
+          {
+            "en": "EGFDABCH",
+            "id": "EGFDABCH"
+          },
+          {
+            "en": "ABFDGECH",
+            "id": "ABFDGECH"
+          },
+          {
+            "en": "GFEDABCH",
+            "id": "GFEDABCH"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "FGDEABCH is the count result and ABFDGECH the transpose result.",
+          "id": "FGDEABCH adalah hasil count dan ABFDGECH hasil transpose."
+        }
+      },
+      {
+        "source": "p. 17",
+        "q": {
+          "en": "ABCDEFGH with the transpose heuristic: access F once. Write the new list.",
+          "id": "ABCDEFGH dengan heuristik transpose: akses F sekali. Tulis list barunya."
+        },
+        "accept": [
+          "ABCDFEGH"
+        ],
+        "why": {
+          "en": "F swaps with the record before it, E.",
+          "id": "F ditukar dengan record sebelumnya, E."
+        }
+      },
+      {
+        "source": "p. 20",
+        "q": {
+          "en": "Sets of 0–15 as bit vectors. How do you compute 'prime AND odd'?",
+          "id": "Set 0–15 sebagai bit vector. Bagaimana menghitung 'prima DAN ganjil'?"
+        },
+        "options": [
+          {
+            "en": "Bitwise OR",
+            "id": "OR bitwise"
+          },
+          {
+            "en": "Bitwise AND",
+            "id": "AND bitwise"
+          },
+          {
+            "en": "Bitwise XOR",
+            "id": "XOR bitwise"
+          },
+          {
+            "en": "Add them",
+            "id": "Dijumlahkan"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "Intersection = AND; union = OR.",
+          "id": "Irisan = AND; union = OR."
+        }
+      },
+      {
+        "source": "p. 27",
+        "q": {
+          "en": "h(K) = K % 16. Why is this a weak hash function?",
+          "id": "h(K) = K % 16. Kenapa fungsi hash ini lemah?"
+        },
+        "options": [
+          {
+            "en": "It can return 16",
+            "id": "Bisa mengembalikan 16"
+          },
+          {
+            "en": "It only depends on the lowest 4 bits of the key",
+            "id": "Hanya bergantung pada 4 bit terbawah key"
+          },
+          {
+            "en": "It is too slow",
+            "id": "Terlalu lambat"
+          },
+          {
+            "en": "It needs a string key",
+            "id": "Butuh key string"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "Keys that differ only in higher bits (3 and 19) always collide.",
+          "id": "Key yang hanya beda di bit atas (3 dan 19) selalu bertabrakan."
+        }
+      },
+      {
+        "source": "p. 56",
+        "q": {
+          "en": "M = 10, h(K) = K % 10, linear probing. Insert 12, 20, 18, 28, 39, 21, 8. In which slot is 8?",
+          "id": "M = 10, h(K) = K % 10, linear probing. Sisipkan 12, 20, 18, 28, 39, 21, 8. 8 ada di slot berapa?"
+        },
+        "accept": [
+          "4"
+        ],
+        "why": {
+          "en": "8 tries 8 (18), 9 (28), 0 (20), 1 (39), 2 (12), 3 (21), then 4 is empty.",
+          "id": "8 mencoba 8 (18), 9 (28), 0 (20), 1 (39), 2 (12), 3 (21), lalu 4 kosong."
+        }
+      },
+      {
+        "source": "p. 58",
+        "q": {
+          "en": "Same table. What is the average number of comparisons for a successful search? (write a fraction)",
+          "id": "Tabel yang sama. Berapa rata-rata perbandingan untuk pencarian yang berhasil? (tulis pecahan)"
+        },
+        "accept": [
+          "18/7"
+        ],
+        "why": {
+          "en": "12:1, 20:1, 18:1, 28:2, 39:3, 21:3, 8:7 → 18 comparisons for 7 keys.",
+          "id": "12:1, 20:1, 18:1, 28:2, 39:3, 21:3, 8:7 → 18 perbandingan untuk 7 key."
+        }
+      },
+      {
+        "source": "p. 49",
+        "q": {
+          "en": "M = 101, quadratic probing p(K,i) = i², h(K) = 29. What are the first four slots tried?",
+          "id": "M = 101, quadratic probing p(K,i) = i², h(K) = 29. Empat slot pertama yang dicoba?"
+        },
+        "options": [
+          {
+            "en": "29, 30, 31, 32",
+            "id": "29, 30, 31, 32"
+          },
+          {
+            "en": "29, 30, 33, 38",
+            "id": "29, 30, 33, 38"
+          },
+          {
+            "en": "29, 31, 35, 41",
+            "id": "29, 31, 35, 41"
+          },
+          {
+            "en": "29, 30, 34, 39",
+            "id": "29, 30, 34, 39"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "29 + 0, 1, 4, 9.",
+          "id": "29 + 0, 1, 4, 9."
+        }
+      },
+      {
+        "source": "p. 53",
+        "q": {
+          "en": "Two keys with the same home slot follow the same probe sequence. What is this called?",
+          "id": "Dua key dengan home slot sama mengikuti urutan probe yang sama. Disebut apa?"
+        },
+        "options": [
+          {
+            "en": "Primary clustering",
+            "id": "Primary clustering"
+          },
+          {
+            "en": "Secondary clustering",
+            "id": "Secondary clustering"
+          },
+          {
+            "en": "A tombstone",
+            "id": "Tombstone"
+          },
+          {
+            "en": "Overflow",
+            "id": "Overflow"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "Double hashing p = i·h2(K) avoids it, because h2 differs between the keys.",
+          "id": "Double hashing p = i·h2(K) menghindarinya, karena h2 berbeda antar key."
+        }
+      },
+      {
+        "source": "p. 54",
+        "q": {
+          "en": "M = 101, double hashing, h(k) = 28, h2(k) = 5. Which probe sequence?",
+          "id": "M = 101, double hashing, h(k) = 28, h2(k) = 5. Urutan probe-nya?"
+        },
+        "options": [
+          {
+            "en": "28, 29, 30, 31",
+            "id": "28, 29, 30, 31"
+          },
+          {
+            "en": "28, 33, 38, 43",
+            "id": "28, 33, 38, 43"
+          },
+          {
+            "en": "28, 30, 32, 34",
+            "id": "28, 30, 32, 34"
+          },
+          {
+            "en": "28, 29, 32, 37",
+            "id": "28, 29, 32, 37"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "Pos(i) = 28 + 5i.",
+          "id": "Pos(i) = 28 + 5i."
+        }
+      },
+      {
+        "source": "p. 62",
+        "q": {
+          "en": "Why is a deleted slot marked with a tombstone instead of being emptied?",
+          "id": "Kenapa slot yang dihapus diberi tombstone, bukan dikosongkan?"
+        },
+        "options": [
+          {
+            "en": "To save memory",
+            "id": "Menghemat memori"
+          },
+          {
+            "en": "So later searches do not stop early at that slot",
+            "id": "Agar pencarian berikutnya tidak berhenti terlalu cepat di slot itu"
+          },
+          {
+            "en": "So the slot can never be reused",
+            "id": "Agar slot tidak bisa dipakai lagi"
+          },
+          {
+            "en": "To make insert faster",
+            "id": "Agar insert lebih cepat"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "An empty slot ends a search; a tombstone does not. Insertions may still reuse it.",
+          "id": "Slot kosong menghentikan pencarian; tombstone tidak. Penyisipan tetap boleh memakainya."
+        }
+      },
+      {
+        "source": "p. 65",
+        "q": {
+          "en": "Define the load factor α and say what happens to closed hashing as α approaches 1.",
+          "id": "Definisikan load factor α dan jelaskan apa yang terjadi pada closed hashing saat α mendekati 1."
+        },
+        "model": {
+          "en": "α = N/M (records in the table / number of slots). As α → 1, probe sequences get long and the expected number of accesses grows sharply, so keep α around 0.5 or below.",
+          "id": "α = N/M (record di tabel / jumlah slot). Saat α → 1, urutan probe makin panjang dan jumlah akses yang diharapkan naik tajam, jadi jaga α sekitar 0,5 atau kurang."
+        }
+      }
+    ]
+  },
+  {
+    "chapter": {
+      "en": "Chapter 10. Indexing",
+      "id": "Bab 10. Indexing"
+    },
+    "questions": [
+      {
+        "source": "p. 14",
+        "q": {
+          "en": "Which is NOT a property of a 2-3 tree?",
+          "id": "Mana yang BUKAN sifat 2-3 tree?"
+        },
+        "options": [
+          {
+            "en": "A node holds one or two keys",
+            "id": "Node berisi satu atau dua key"
+          },
+          {
+            "en": "All leaves are on the same level",
+            "id": "Semua leaf di level yang sama"
+          },
+          {
+            "en": "An internal node with two keys has three children",
+            "id": "Internal node dengan dua key punya tiga anak"
+          },
+          {
+            "en": "Every node has exactly two children",
+            "id": "Setiap node punya tepat dua anak"
+          }
+        ],
+        "answer": 3,
+        "why": {
+          "en": "Internal nodes have two or three children, and leaves have none.",
+          "id": "Internal node punya dua atau tiga anak, dan leaf tidak punya."
+        }
+      },
+      {
+        "source": "p. 17",
+        "q": {
+          "en": "A full leaf [20 21] receives 19. After the split, which key moves to the parent?",
+          "id": "Leaf penuh [20 21] menerima 19. Setelah split, key mana yang naik ke parent?"
+        },
+        "options": [
+          {
+            "en": "19",
+            "id": "19"
+          },
+          {
+            "en": "20",
+            "id": "20"
+          },
+          {
+            "en": "21",
+            "id": "21"
+          },
+          {
+            "en": "None",
+            "id": "Tidak ada"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "Sorted 19 20 21: the middle key 20 is promoted.",
+          "id": "Terurut 19 20 21: key tengah 20 dinaikkan."
+        }
+      },
+      {
+        "source": "Paper B",
+        "q": {
+          "en": "Insert 10, 20, 30, …, 120 in order into an empty 2-3 tree. What are the keys of the root? (e.g. 40 80)",
+          "id": "Sisipkan 10, 20, 30, …, 120 berurutan ke 2-3 tree kosong. Apa key di root? (misalnya 40 80)"
+        },
+        "accept": [
+          "40 80",
+          "40,80",
+          "40, 80"
+        ],
+        "why": {
+          "en": "Final tree: root [40 80], children [20] [60] [100], leaves [10][30] [50][70] [90][110 120].",
+          "id": "Pohon akhir: root [40 80], anak [20] [60] [100], leaf [10][30] [50][70] [90][110 120]."
+        }
+      },
+      {
+        "source": "Paper B",
+        "q": {
+          "en": "In that final 2-3 tree, how many nodes does a search for 120 visit?",
+          "id": "Di 2-3 tree akhir itu, berapa node yang dikunjungi saat mencari 120?"
+        },
+        "accept": [
+          "3"
+        ],
+        "why": {
+          "en": "Root [40 80] → right child [100] → leaf [110 120].",
+          "id": "Root [40 80] → anak kanan [100] → leaf [110 120]."
+        }
+      },
+      {
+        "source": "p. 55",
+        "q": {
+          "en": "Why is a B+-tree better than a B-tree for range queries like [30, 50]?",
+          "id": "Kenapa B+-tree lebih baik dari B-tree untuk range query seperti [30, 50]?"
+        },
+        "options": [
+          {
+            "en": "It has fewer levels",
+            "id": "Levelnya lebih sedikit"
+          },
+          {
+            "en": "All records are in leaves that are linked together",
+            "id": "Semua record ada di leaf yang saling terhubung"
+          },
+          {
+            "en": "It never splits",
+            "id": "Tidak pernah split"
+          },
+          {
+            "en": "It stores no keys in internal nodes",
+            "id": "Tidak menyimpan key di internal node"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "Find 30 once, then walk along the linked leaves until 50.",
+          "id": "Cari 30 sekali, lalu jalan di sepanjang leaf yang terhubung sampai 50."
+        }
+      },
+      {
+        "source": "p. 56",
+        "q": {
+          "en": "B+-tree of order 4. How many children can an internal (non-root) node have? (write min-max, e.g. 1-3)",
+          "id": "B+-tree orde 4. Internal node (bukan root) boleh punya berapa anak? (tulis min-max, misalnya 1-3)"
+        },
+        "accept": [
+          "2-4",
+          "2–4"
+        ],
+        "why": {
+          "en": "⌈4/2⌉ = 2 up to 4.",
+          "id": "⌈4/2⌉ = 2 sampai 4."
+        }
+      },
+      {
+        "source": "p. 58",
+        "q": {
+          "en": "Order 4, leaves ≤ 5 records. Leaf 18 20 21 24 30 receives 26. What is the result?",
+          "id": "Orde 4, leaf ≤ 5 record. Leaf 18 20 21 24 30 menerima 26. Hasilnya?"
+        },
+        "options": [
+          {
+            "en": "Leaves 18 20 21 | 24 26 30, and 24 is copied into the parent",
+            "id": "Leaf 18 20 21 | 24 26 30, dan 24 disalin ke parent"
+          },
+          {
+            "en": "Leaves 18 20 | 21 24 26 30, and 21 moves up",
+            "id": "Leaf 18 20 | 21 24 26 30, dan 21 naik"
+          },
+          {
+            "en": "26 is rejected",
+            "id": "26 ditolak"
+          },
+          {
+            "en": "The tree gets a new root at once",
+            "id": "Pohon langsung dapat root baru"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "Six records split 3 + 3, and the first key of the right leaf is copied up.",
+          "id": "Enam record dibagi 3 + 3, dan key pertama leaf kanan disalin ke atas."
+        }
+      },
+      {
+        "source": "p. 64",
+        "q": {
+          "en": "During B+-tree deletion a leaf underflows and its sibling has only the minimum. What is done?",
+          "id": "Saat delete di B+-tree, leaf underflow dan sibling-nya hanya punya jumlah minimum. Apa yang dilakukan?"
+        },
+        "options": [
+          {
+            "en": "Borrow from the sibling",
+            "id": "Pinjam dari sibling"
+          },
+          {
+            "en": "Merge with the sibling and delete a key from the parent",
+            "id": "Gabung dengan sibling dan hapus satu key di parent"
+          },
+          {
+            "en": "Leave it under-full",
+            "id": "Dibiarkan kurang"
+          },
+          {
+            "en": "Rebuild the whole tree",
+            "id": "Bangun ulang seluruh pohon"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "Borrowing is only possible from a 'rich brother'; with a 'poor brother' the two leaves merge.",
+          "id": "Meminjam hanya bisa dari 'rich brother'; dengan 'poor brother' dua leaf digabung."
+        }
+      },
+      {
+        "source": "p. 71",
+        "q": {
+          "en": "B+-tree of order 40, leaves hold at most 100 records. Maximum records in a 3-level tree?",
+          "id": "B+-tree orde 40, leaf menampung maksimal 100 record. Maksimum record di pohon 3 level?"
+        },
+        "accept": [
+          "160000",
+          "160,000",
+          "160.000"
+        ],
+        "why": {
+          "en": "40 × 40 leaves × 100 records = 160,000.",
+          "id": "40 × 40 leaf × 100 record = 160.000."
+        }
+      },
+      {
+        "source": "p. 71",
+        "q": {
+          "en": "Same tree. Minimum records in a 3-level tree?",
+          "id": "Pohon yang sama. Minimum record di pohon 3 level?"
+        },
+        "accept": [
+          "2000",
+          "2,000",
+          "2.000"
+        ],
+        "why": {
+          "en": "Root 2 children × 20 children × 50 records = 2,000.",
+          "id": "Root 2 anak × 20 anak × 50 record = 2.000."
+        }
+      },
+      {
+        "source": "p. 8",
+        "q": {
+          "en": "Why do databases use B+-trees instead of a sorted linear index?",
+          "id": "Kenapa database memakai B+-tree, bukan linear index terurut?"
+        },
+        "model": {
+          "en": "A linear index needs Θ(n) shifting on insert/delete. A B+-tree stays balanced with local splits/merges in Θ(log n), its nodes match disk blocks so the height (and disk reads) is tiny, and linked leaves support range queries.",
+          "id": "Linear index butuh pergeseran Θ(n) saat insert/delete. B+-tree tetap seimbang dengan split/merge lokal dalam Θ(log n), node-nya seukuran blok disk sehingga tinggi (dan jumlah baca disk) sangat kecil, dan leaf yang terhubung mendukung range query."
+        }
+      }
+    ]
+  },
+  {
+    "chapter": {
+      "en": "Chapter 11. Graphs",
+      "id": "Bab 11. Graf"
+    },
+    "questions": [
+      {
+        "source": "Guide L11",
+        "q": {
+          "en": "An undirected graph's vertex degrees add up to 4044. How many edges does it have?",
+          "id": "Jumlah derajat semua vertex graf tak berarah adalah 4044. Berapa edge-nya?"
+        },
+        "accept": [
+          "2022"
+        ],
+        "why": {
+          "en": "Σ deg = 2|E| → |E| = 4044 / 2.",
+          "id": "Σ deg = 2|E| → |E| = 4044 / 2."
+        }
+      },
+      {
+        "source": "Guide L11",
+        "q": {
+          "en": "An undirected graph has 2024 vertices and two connected components, each a tree. How many edges?",
+          "id": "Graf tak berarah punya 2024 vertex dan dua komponen terhubung, masing-masing pohon. Berapa edge-nya?"
+        },
+        "accept": [
+          "2022"
+        ],
+        "why": {
+          "en": "A tree with k vertices has k − 1 edges, so (a − 1) + (b − 1) = 2024 − 2 (2024 Paper B).",
+          "id": "Pohon dengan k vertex punya k − 1 edge, jadi (a − 1) + (b − 1) = 2024 − 2 (2024 Paper B)."
+        }
+      },
+      {
+        "source": "Guide L11",
+        "q": {
+          "en": "A simple graph with n vertices has every degree ≥ 3. What is a lower bound for |E|?",
+          "id": "Graf sederhana dengan n vertex, setiap derajat ≥ 3. Batas bawah |E|?"
+        },
+        "options": [
+          {
+            "en": "n − 3",
+            "id": "n − 3"
+          },
+          {
+            "en": "n/3",
+            "id": "n/3"
+          },
+          {
+            "en": "3n",
+            "id": "3n"
+          },
+          {
+            "en": "3n/2",
+            "id": "3n/2"
+          }
+        ],
+        "answer": 3,
+        "why": {
+          "en": "2|E| = Σ deg ≥ 3n (2024 Paper A). 3n forgets that each edge is counted twice.",
+          "id": "2|E| = Σ deg ≥ 3n (2024 Paper A). 3n lupa bahwa setiap edge dihitung dua kali."
+        }
+      },
+      {
+        "source": "Guide L11",
+        "q": {
+          "en": "Which algorithm can check whether a directed graph has a cycle?",
+          "id": "Algoritma mana yang bisa mengecek apakah graf berarah punya cycle?"
+        },
+        "options": [
+          {
+            "en": "Topological sort",
+            "id": "Topological sort"
+          },
+          {
+            "en": "Prim",
+            "id": "Prim"
+          },
+          {
+            "en": "Kruskal",
+            "id": "Kruskal"
+          },
+          {
+            "en": "Binary search",
+            "id": "Binary search"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "If fewer than |V| vertices come out, a cycle blocks the rest (2024 Paper A). DFS with back edges also works.",
+          "id": "Kalau vertex yang keluar kurang dari |V|, ada cycle yang menghalangi sisanya (2024 Paper A). DFS dengan back edge juga bisa."
+        }
+      },
+      {
+        "source": "Guide L11",
+        "q": {
+          "en": "Paper B graph: (v1,v2,3) (v1,v3,5) (v2,v4,7) (v2,v5,4) (v3,v6,6) (v3,v7,9) (v4,v8,2) (v5,v6,1) (v6,v7,2) (v6,v8,3). Kruskal: which edge is accepted THIRD?",
+          "id": "Graf Paper B: (v1,v2,3) (v1,v3,5) (v2,v4,7) (v2,v5,4) (v3,v6,6) (v3,v7,9) (v4,v8,2) (v5,v6,1) (v6,v7,2) (v6,v8,3). Kruskal: edge mana yang diterima KETIGA?"
+        },
+        "options": [
+          {
+            "en": "(v5,v6,1)",
+            "id": "(v5,v6,1)"
+          },
+          {
+            "en": "(v4,v8,2)",
+            "id": "(v4,v8,2)"
+          },
+          {
+            "en": "(v6,v7,2)",
+            "id": "(v6,v7,2)"
+          },
+          {
+            "en": "(v1,v2,3)",
+            "id": "(v1,v2,3)"
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "Sorted: (v5,v6,1), (v4,v8,2), (v6,v7,2), … Ties keep the listed order, so (v6,v7,2) is third.",
+          "id": "Terurut: (v5,v6,1), (v4,v8,2), (v6,v7,2), … Yang seri mengikuti urutan daftar, jadi (v6,v7,2) ketiga."
+        }
+      },
+      {
+        "source": "Guide L11",
+        "q": {
+          "en": "Same graph. Dijkstra from v1: what is the shortest distance to v8?",
+          "id": "Graf yang sama. Dijkstra dari v1: jarak terpendek ke v8?"
+        },
+        "accept": [
+          "11"
+        ],
+        "why": {
+          "en": "v1 → v2 (3) → v5 (7) → v6 (8) → v8 (11).",
+          "id": "v1 → v2 (3) → v5 (7) → v6 (8) → v8 (11)."
+        }
+      },
+      {
+        "source": "Guide L11",
+        "q": {
+          "en": "Same graph. What is the total weight of the minimum spanning tree?",
+          "id": "Graf yang sama. Berapa total bobot minimum spanning tree?"
+        },
+        "accept": [
+          "20"
+        ],
+        "why": {
+          "en": "1 + 2 + 2 + 3 + 3 + 4 + 5 = 20, with 7 edges for 8 vertices.",
+          "id": "1 + 2 + 2 + 3 + 3 + 4 + 5 = 20, dengan 7 edge untuk 8 vertex."
+        }
+      },
+      {
+        "source": "Guide L11",
+        "q": {
+          "en": "Directed graph v1→v2, v1→v3, v2→v4, v2→v5, v3→v6, v3→v7, v4→v8, v5→v9, v6→v10, v7→v10, v8→v9, v9→v10. BFS from v1 (neighbours in increasing order): which vertex is the parent of v10 in the BFS tree?",
+          "id": "Graf berarah v1→v2, v1→v3, v2→v4, v2→v5, v3→v6, v3→v7, v4→v8, v5→v9, v6→v10, v7→v10, v8→v9, v9→v10. BFS dari v1 (tetangga urutan naik): vertex mana parent v10 di pohon BFS?"
+        },
+        "accept": [
+          "v6",
+          "6"
+        ],
+        "why": {
+          "en": "v6 is dequeued before v7 and v9, so it discovers v10 first (2024 Paper A).",
+          "id": "v6 di-dequeue sebelum v7 dan v9, jadi v6 yang pertama menemukan v10 (2024 Paper A)."
+        }
+      },
+      {
+        "source": "Guide L11",
+        "q": {
+          "en": "For a dense graph, which Dijkstra version is better?",
+          "id": "Untuk graf dense, versi Dijkstra mana yang lebih baik?"
+        },
+        "options": [
+          {
+            "en": "Array scan, Θ(|V|²)",
+            "id": "Scan array, Θ(|V|²)"
+          },
+          {
+            "en": "Heap, Θ((|V|+|E|) log |V|)",
+            "id": "Heap, Θ((|V|+|E|) log |V|)"
+          },
+          {
+            "en": "Both the same",
+            "id": "Keduanya sama"
+          },
+          {
+            "en": "Neither works",
+            "id": "Tidak ada yang bisa"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "With |E| ≈ |V|², the heap version is Θ(|V|² log |V|), worse than the plain scan.",
+          "id": "Dengan |E| ≈ |V|², versi heap jadi Θ(|V|² log |V|), lebih buruk dari scan biasa."
+        }
+      },
+      {
+        "source": "Guide L11",
+        "q": {
+          "en": "Space used by an adjacency matrix?",
+          "id": "Ruang yang dipakai adjacency matrix?"
+        },
+        "options": [
+          {
+            "en": "Θ(|V|)",
+            "id": "Θ(|V|)"
+          },
+          {
+            "en": "Θ(|E|)",
+            "id": "Θ(|E|)"
+          },
+          {
+            "en": "Θ(|V| + |E|)",
+            "id": "Θ(|V| + |E|)"
+          },
+          {
+            "en": "Θ(|V|²)",
+            "id": "Θ(|V|²)"
+          }
+        ],
+        "answer": 3,
+        "why": {
+          "en": "One entry for every pair of vertices.",
+          "id": "Satu entri untuk setiap pasangan vertex."
+        }
+      },
+      {
+        "source": "Guide L11",
+        "q": {
+          "en": "Write findShortestPath(G, s, t) for an unweighted graph that returns the path from s to t.",
+          "id": "Tulis findShortestPath(G, s, t) untuk graf tanpa bobot yang mengembalikan jalur dari s ke t."
+        },
+        "model": {
+          "en": "BFS from s with a parent array (−1 = undiscovered, parent[s] = s). When w is first seen from v, set parent[w] = v and enqueue it; stop when t is dequeued. If parent[t] == −1 there is no path. Otherwise follow parent from t back to s and reverse. Θ(|V| + |E|) (2024 Paper B, IV.1).",
+          "id": "BFS dari s dengan array parent (−1 = belum ditemukan, parent[s] = s). Saat w pertama kali terlihat dari v, set parent[w] = v dan enqueue; berhenti saat t di-dequeue. Kalau parent[t] == −1, tidak ada jalur. Kalau ada, ikuti parent dari t ke s lalu balik urutannya. Θ(|V| + |E|) (2024 Paper B, IV.1)."
+        }
+      }
+    ]
+  },
+  {
+    "chapter": {
+      "en": "Exam Review: 2024 Paper A (sample)",
+      "id": "Review Ujian: 2024 Paper A (contoh)"
+    },
+    "note": {
+      "en": "Paper A is the sample exam handed out mid-course: 100 points, 120 minutes, closed book. I: 5 MC (10), II: 5 blanks (10), III: 6 problems × 10, IV: 2 C++ functions × 10. Solve on paper first. Answers were rechecked with Python.",
+      "id": "Paper A adalah contoh ujian yang dibagikan di tengah semester: 100 poin, 120 menit, closed book. I: 5 PG (10), II: 5 isian (10), III: 6 soal × 10, IV: 2 fungsi C++ × 10. Kerjakan di kertas dulu. Jawaban sudah dicek ulang dengan Python."
+    },
+    "questions": [
+      {
+        "source": "I(1)",
+        "q": {
+          "en": "Circular queue, array size 6, front at the 2nd position, rear at the 4th (indexing from 0). Enqueue two elements, then dequeue one. Where are front and rear?",
+          "id": "Circular queue, array berukuran 6, front di posisi ke-2, rear di posisi ke-4 (indeks mulai 0). Enqueue dua elemen, lalu dequeue satu. Di mana front dan rear?"
+        },
+        "options": [
+          {
+            "en": "Front 3rd, Rear 6th",
+            "id": "Front 3rd, Rear 6th"
+          },
+          {
+            "en": "Front 3rd, Rear 0th",
+            "id": "Front 3rd, Rear 0th"
+          },
+          {
+            "en": "Front 1st, Rear 5th",
+            "id": "Front 1st, Rear 5th"
+          },
+          {
+            "en": "Front 0th, Rear 4th",
+            "id": "Front 0th, Rear 4th"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "[NOTE] The wording is loose; read the positions as indexes 2 and 4. rear 4 → 5 → (5+1) % 6 = 0, front 2 → 3. '6th' forgets the % size. After the two enqueues the queue is full: (0 + 2) % 6 = 2 = front.",
+          "id": "[NOTE] Kalimatnya kurang jelas; baca posisi sebagai indeks 2 dan 4. rear 4 → 5 → (5+1) % 6 = 0, front 2 → 3. '6th' lupa % size. Setelah dua enqueue queue penuh: (0 + 2) % 6 = 2 = front."
+        }
+      },
+      {
+        "source": "I(2)",
+        "q": {
+          "en": "push(1), push(2), pop(), push(3), push(4), pop(), pop(). What is on top?",
+          "id": "push(1), push(2), pop(), push(3), push(4), pop(), pop(). Apa yang di top?"
+        },
+        "options": [
+          {
+            "en": "1",
+            "id": "1"
+          },
+          {
+            "en": "3",
+            "id": "3"
+          },
+          {
+            "en": "None (empty)",
+            "id": "Tidak ada (kosong)"
+          },
+          {
+            "en": "4",
+            "id": "4"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "[1] → [1,2] → [1] → [1,3] → [1,3,4] → [1,3] → [1]. 4 pushes, 3 pops: one element is left.",
+          "id": "[1] → [1,2] → [1] → [1,3] → [1,3,4] → [1,3] → [1]. 4 push, 3 pop: tersisa satu elemen."
+        }
+      },
+      {
+        "source": "I(3)",
+        "q": {
+          "en": "n2 = nodes with 2 children, n1 = with 1 child, n0 = leaves. Which always holds for a binary tree?",
+          "id": "n2 = node dengan 2 anak, n1 = dengan 1 anak, n0 = leaf. Mana yang selalu benar untuk pohon biner?"
+        },
+        "options": [
+          {
+            "en": "n0 = n2 + 1",
+            "id": "n0 = n2 + 1"
+          },
+          {
+            "en": "n1 = n2 + 1",
+            "id": "n1 = n2 + 1"
+          },
+          {
+            "en": "n0 = n1 + 1",
+            "id": "n0 = n1 + 1"
+          },
+          {
+            "en": "n0 = n1 = n2",
+            "id": "n0 = n1 = n2"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "Count edges twice: n0 + n1 + n2 − 1 = n1 + 2n2, so n0 = n2 + 1. A single node breaks B; root + two leaves breaks C and D.",
+          "id": "Hitung edge dua kali: n0 + n1 + n2 − 1 = n1 + 2n2, jadi n0 = n2 + 1. Satu node mematahkan B; root + dua leaf mematahkan C dan D."
+        }
+      },
+      {
+        "source": "I(4)",
+        "q": {
+          "en": "A simple graph has every vertex degree ≥ 3 and |V| = n. A lower bound for |E|?",
+          "id": "Graf sederhana, setiap derajat vertex ≥ 3 dan |V| = n. Batas bawah |E|?"
+        },
+        "options": [
+          {
+            "en": "n − 3",
+            "id": "n − 3"
+          },
+          {
+            "en": "n/3",
+            "id": "n/3"
+          },
+          {
+            "en": "3n",
+            "id": "3n"
+          },
+          {
+            "en": "3n/2",
+            "id": "3n/2"
+          }
+        ],
+        "answer": 3,
+        "why": {
+          "en": "Σ deg = 2|E| ≥ 3n → |E| ≥ 3n/2 (reached by K4: 4 vertices, 6 edges). 3n is not a lower bound: K4 has 6 < 12.",
+          "id": "Σ deg = 2|E| ≥ 3n → |E| ≥ 3n/2 (dicapai K4: 4 vertex, 6 edge). 3n bukan batas bawah: K4 punya 6 < 12."
+        }
+      },
+      {
+        "source": "I(5)",
+        "q": {
+          "en": "Heap sort on n elements: the time to build the initial heap is?",
+          "id": "Heap sort pada n elemen: waktu membangun heap awal?"
+        },
+        "options": [
+          {
+            "en": "O(n)",
+            "id": "O(n)"
+          },
+          {
+            "en": "O(n log n)",
+            "id": "O(n log n)"
+          },
+          {
+            "en": "O(log n)",
+            "id": "O(log n)"
+          },
+          {
+            "en": "O(n²)",
+            "id": "O(n²)"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "buildHeap siftdowns from n/2 − 1 to 0; Σ k·n/2^(k+1) = Θ(n). n log n is n inserts or the whole heapsort.",
+          "id": "buildHeap melakukan siftdown dari n/2 − 1 ke 0; Σ k·n/2^(k+1) = Θ(n). n log n adalah n kali insert atau seluruh heapsort."
+        }
+      },
+      {
+        "source": "II(1)",
+        "q": {
+          "en": "Searching for an element in a sorted linked list takes ____ time (big-O).",
+          "id": "Mencari elemen di linked list terurut butuh waktu ____ (big-O)."
+        },
+        "accept": [
+          "O(n)",
+          "Θ(n)",
+          "n"
+        ],
+        "why": {
+          "en": "No random access → no binary search; sortedness only lets you stop early.",
+          "id": "Tanpa akses acak → tidak bisa binary search; keterurutan hanya membuat bisa berhenti lebih awal."
+        }
+      },
+      {
+        "source": "II(2)",
+        "q": {
+          "en": "A full binary tree with n leaves has ____ nodes.",
+          "id": "Full binary tree dengan n leaf punya ____ node."
+        },
+        "accept": [
+          "2n-1",
+          "2n−1"
+        ],
+        "why": {
+          "en": "n1 = 0 and n0 = n2 + 1 → n2 = n − 1 → total 2n − 1.",
+          "id": "n1 = 0 dan n0 = n2 + 1 → n2 = n − 1 → total 2n − 1."
+        }
+      },
+      {
+        "source": "II(3)",
+        "q": {
+          "en": "Give the conditions for a full and an empty circular queue (front = start, rear = end, size = array size).",
+          "id": "Tulis kondisi circular queue penuh dan kosong (front = awal, rear = akhir, size = ukuran array)."
+        },
+        "model": {
+          "en": "Slide convention (rear = last element): full front == (rear + 2) % size; empty front == (rear + 1) % size. If rear points one past the last element: full (rear + 1) % size == front; empty front == rear. Say which one you use.",
+          "id": "Konvensi slide (rear = elemen terakhir): penuh front == (rear + 2) % size; kosong front == (rear + 1) % size. Kalau rear menunjuk satu setelah elemen terakhir: penuh (rear + 1) % size == front; kosong front == rear. Sebutkan yang kamu pakai."
+        }
+      },
+      {
+        "source": "II(4)",
+        "q": {
+          "en": "Quick sort on n elements: the number of swaps in the worst case is Θ(____).",
+          "id": "Quick sort pada n elemen: jumlah swap di kasus terburuk Θ(____)."
+        },
+        "accept": [
+          "n^2",
+          "n²",
+          "n2"
+        ],
+        "why": {
+          "en": "[NOTE] Expected answer n² (quicksort's worst case). Counted literally, the slide partition does fewer swaps; if there is room, add one sentence about that.",
+          "id": "[NOTE] Jawaban yang diharapkan n² (kasus terburuk quicksort). Kalau dihitung harfiah, partisi di slide melakukan lebih sedikit swap; kalau ada tempat, tambahkan satu kalimat soal itu."
+        }
+      },
+      {
+        "source": "II(5)",
+        "q": {
+          "en": "To check whether a directed graph has cycles we can use the ____ algorithm.",
+          "id": "Untuk mengecek apakah graf berarah punya cycle, kita bisa memakai algoritma ____."
+        },
+        "accept": [
+          "topological sort",
+          "topological",
+          "toposort",
+          "DFS"
+        ],
+        "why": {
+          "en": "Topological sort outputs fewer than |V| vertices if there is a cycle. DFS with a back edge also works.",
+          "id": "Topological sort mengeluarkan kurang dari |V| vertex kalau ada cycle. DFS dengan back edge juga bisa."
+        }
+      },
+      {
+        "source": "III.1",
+        "q": {
+          "en": "III.1 (a) Determine Θ of this code fragment (average case). Θ(____)",
+          "id": "III.1 (a) Tentukan Θ dari fragmen kode ini (kasus rata-rata). Θ(____)"
+        },
+        "accept": [
+          "n log n",
+          "nlogn"
+        ],
+        "why": {
+          "en": "j = 1, 4, 16, … < n²: log₄(n²) = log₂ n iterations, times n. Count check: n = 100 → 700.",
+          "id": "j = 1, 4, 16, … < n²: log₄(n²) = log₂ n iterasi, dikali n. Cek hitungan: n = 100 → 700."
+        },
+        "code": "for (int i = 0; i < n; i++)\n  for (int j = 1; j < n * n; j *= 4)\n    sum++;"
+      },
+      {
+        "source": "III.1",
+        "q": {
+          "en": "III.1 (b) Determine Θ of this code fragment (average case). Θ(____)",
+          "id": "III.1 (b) Tentukan Θ dari fragmen kode ini (kasus rata-rata). Θ(____)"
+        },
+        "accept": [
+          "n^4",
+          "n⁴",
+          "n4"
+        ],
+        "why": {
+          "en": "Every 5th i runs i times: Σ ≈ n⁴/10. The other i run n times: ≈ 4n³/5. n⁴ wins. n = 100 → 10,795,000.",
+          "id": "Setiap i ke-5 berjalan i kali: Σ ≈ n⁴/10. i lainnya n kali: ≈ 4n³/5. n⁴ menang. n = 100 → 10.795.000."
+        },
+        "code": "for (int i = 0; i < n * n; i++) {\n  if (i % 5 == 0) {\n    for (int j = 0; j < i; j++) sum++;\n  } else {\n    for (int k = 0; k < n; k++) sum += n;\n  }\n}"
+      },
+      {
+        "source": "III.1",
+        "q": {
+          "en": "III.1 (c) Determine Θ of this code fragment (average case). Θ(____)",
+          "id": "III.1 (c) Tentukan Θ dari fragmen kode ini (kasus rata-rata). Θ(____)"
+        },
+        "accept": [
+          "n^4",
+          "n⁴",
+          "n4"
+        ],
+        "why": {
+          "en": "Σ i · n² for i < n = n² · n(n−1)/2 = Θ(n⁴). n = 10 → 4500.",
+          "id": "Σ i · n² untuk i < n = n² · n(n−1)/2 = Θ(n⁴). n = 10 → 4500."
+        },
+        "code": "for (int i = 0; i < n; i++)\n  for (int j = 0; j < i; j++)\n    for (int k = 0; k < n * n; k++)\n      sum++;"
+      },
+      {
+        "source": "III.2",
+        "q": {
+          "en": "Frequencies a10 b15 c20 d30 e35 f40 g50 h60. Build the Huffman tree, give the codes, and compare the bits with a fixed-length code.",
+          "id": "Frekuensi a10 b15 c20 d30 e35 f40 g50 h60. Bangun pohon Huffman, tulis kodenya, dan bandingkan jumlah bit dengan kode panjang tetap."
+        },
+        "model": {
+          "en": "Merges: a+b=25, c+25=45, d+e=65, f+45=85, g+h=110, 65+85=150, 110+150=260. Codes (left 0): g 00, h 01, d 100, e 101, f 110, c 1110, a 11110, b 11111. WPL = 740 bits per 260 characters (≈ 2.85 per char) vs 3 bits fixed = 780: 40 bits or ≈ 5.1 % fewer.",
+          "id": "Penggabungan: a+b=25, c+25=45, d+e=65, f+45=85, g+h=110, 65+85=150, 110+150=260. Kode (kiri 0): g 00, h 01, d 100, e 101, f 110, c 1110, a 11110, b 11111. WPL = 740 bit per 260 karakter (≈ 2,85 per karakter) vs 3 bit tetap = 780: 40 bit atau ≈ 5,1 % lebih sedikit."
+        }
+      },
+      {
+        "source": "III.3",
+        "q": {
+          "en": "Table size 10, h(x) = (3x + 5) % 10, linear probing. Insert 12, 25, 37, 49, 52, 64, 76, 88, 91, 103. Show the table, then search 91.",
+          "id": "Tabel ukuran 10, h(x) = (3x + 5) % 10, linear probing. Sisipkan 12, 25, 37, 49, 52, 64, 76, 88, 91, 103. Tunjukkan tabelnya, lalu cari 91."
+        },
+        "model": {
+          "en": "Slots 0–9: 25, 12, 49, 52, 76, 103, 37, 64, 91, 88. Collisions: 52 (h=1 → 2 → 3), 76 (h=3 → 4), 103 (h=4 → 5); 14 probes in total. Search 91: h = 278 % 10 = 8, slot 8 holds 91 → found in 1 probe.",
+          "id": "Slot 0–9: 25, 12, 49, 52, 76, 103, 37, 64, 91, 88. Tabrakan: 52 (h=1 → 2 → 3), 76 (h=3 → 4), 103 (h=4 → 5); total 14 probe. Cari 91: h = 278 % 10 = 8, slot 8 berisi 91 → ketemu dalam 1 probe."
+        }
+      },
+      {
+        "source": "III.4",
+        "q": {
+          "en": "Preorder ABDECFGHIJKLMNO, inorder DBEAFCGHIKJLNMO. Write the level-order traversal.",
+          "id": "Preorder ABDECFGHIJKLMNO, inorder DBEAFCGHIKJLNMO. Tulis traversal level-order."
+        },
+        "accept": [
+          "ABCDEFGHIJKLMNO"
+        ],
+        "why": {
+          "en": "Tree: A(B(D,E), C(F, G)); G → right H → right I → right J(K, L); L → right M(N, O). Level by level it is alphabetical. Postorder: DEBFKNOMLJIHGCA.",
+          "id": "Pohon: A(B(D,E), C(F, G)); G → kanan H → kanan I → kanan J(K, L); L → kanan M(N, O). Level demi level hasilnya urut abjad. Postorder: DEBFKNOMLJIHGCA."
+        }
+      },
+      {
+        "source": "III.5",
+        "q": {
+          "en": "Directed graph v1→v2, v1→v3, v2→v4, v2→v5, v3→v6, v3→v7, v4→v8, v5→v9, v6→v10, v7→v10, v8→v9, v9→v10. Give the BFS tree from v1 and one topological order.",
+          "id": "Graf berarah v1→v2, v1→v3, v2→v4, v2→v5, v3→v6, v3→v7, v4→v8, v5→v9, v6→v10, v7→v10, v8→v9, v9→v10. Tulis pohon BFS dari v1 dan satu urutan topologis."
+        },
+        "model": {
+          "en": "BFS order v1 … v10; tree edges (v1,v2) (v1,v3) (v2,v4) (v2,v5) (v3,v6) (v3,v7) (v4,v8) (v5,v9) (v6,v10). Non-tree: (v7,v10) (v8,v9) (v9,v10). Topological (queue method): v1, v2, v3, v4, v5, v6, v7, v8, v9, v10.",
+          "id": "Urutan BFS v1 … v10; edge pohon (v1,v2) (v1,v3) (v2,v4) (v2,v5) (v3,v6) (v3,v7) (v4,v8) (v5,v9) (v6,v10). Bukan pohon: (v7,v10) (v8,v9) (v9,v10). Topologis (metode queue): v1, v2, v3, v4, v5, v6, v7, v8, v9, v10."
+        }
+      },
+      {
+        "source": "III.6",
+        "q": {
+          "en": "Heap sort [15, 9, 25, 7, 30, 12, 35, 5, 40, 3, 45, 1, 50, 2, 55]. Show buildHeap and the first removals.",
+          "id": "Heap sort [15, 9, 25, 7, 30, 12, 35, 5, 40, 3, 45, 1, 50, 2, 55]. Tunjukkan buildHeap dan pengambilan pertama."
+        },
+        "model": {
+          "en": "buildHeap (siftdown i = 6 … 0, 10 swaps): [55, 45, 50, 40, 30, 15, 35, 5, 7, 3, 9, 1, 12, 2, 25]. Remove 55 → heap [50, 45, 35, 40, 30, 15, 25, 5, 7, 3, 9, 1, 12, 2] | 55. Remove 50 → [45, 40, 35, 7, 30, 15, 25, 5, 2, 3, 9, 1, 12] | 50 55. Remove 45 → [40, 30, 35, 7, 12, 15, 25, 5, 2, 3, 9, 1] | 45 50 55. Continue until sorted: 1 2 3 5 7 9 12 15 25 30 35 40 45 50 55.",
+          "id": "buildHeap (siftdown i = 6 … 0, 10 swap): [55, 45, 50, 40, 30, 15, 35, 5, 7, 3, 9, 1, 12, 2, 25]. Ambil 55 → heap [50, 45, 35, 40, 30, 15, 25, 5, 7, 3, 9, 1, 12, 2] | 55. Ambil 50 → [45, 40, 35, 7, 30, 15, 25, 5, 2, 3, 9, 1, 12] | 50 55. Ambil 45 → [40, 30, 35, 7, 12, 15, 25, 5, 2, 3, 9, 1] | 45 50 55. Lanjutkan sampai terurut: 1 2 3 5 7 9 12 15 25 30 35 40 45 50 55."
+        }
+      },
+      {
+        "source": "IV.1",
+        "q": {
+          "en": "Write countLeaves(BinNode<Elem>* root), recursive.",
+          "id": "Tulis countLeaves(BinNode<Elem>* root), rekursif."
+        },
+        "model": {
+          "en": "if (root == NULL) return 0; if (root->isLeaf()) return 1; return countLeaves(root->left()) + countLeaves(root->right()); — Θ(n). For the III.4 tree it returns 6.",
+          "id": "if (root == NULL) return 0; if (root->isLeaf()) return 1; return countLeaves(root->left()) + countLeaves(root->right()); — Θ(n). Untuk pohon III.4 hasilnya 6."
+        }
+      },
+      {
+        "source": "IV.2",
+        "q": {
+          "en": "Write insertionSortLinkedList(ListNode<Elem>* head) that sorts a singly linked list in place.",
+          "id": "Tulis insertionSortLinkedList(ListNode<Elem>* head) yang mengurutkan singly linked list secara in place."
+        },
+        "model": {
+          "en": "head is passed by value, so move values, not nodes. Keep 'last' = end of the sorted part. For cur = last->next: if cur->data ≥ last->data, last = cur. Else find the first p from head with p->data > key, shift the values p…last one node right (carry the value along), write key into p, and set last = cur. Θ(n²) worst, Θ(n) on sorted input, O(1) space, stable.",
+          "id": "head dikirim by value, jadi pindahkan nilai, bukan node. Simpan 'last' = akhir bagian terurut. Untuk cur = last->next: kalau cur->data ≥ last->data, last = cur. Kalau tidak, cari p pertama dari head dengan p->data > key, geser nilai p…last satu node ke kanan (bawa nilainya), tulis key ke p, lalu last = cur. Θ(n²) terburuk, Θ(n) untuk input terurut, ruang O(1), stabil."
+        }
+      }
+    ]
+  },
+  {
+    "chapter": {
+      "en": "Exam Review: 2024 Paper B",
+      "id": "Review Ujian: 2024 Paper B"
+    },
+    "note": {
+      "en": "2024–2025-1 Paper B, same format as Paper A (100 points, 120 minutes). It covers the whole course, including 2-3 trees, Dijkstra and Kruskal. Answers were rechecked with Python.",
+      "id": "2024–2025-1 Paper B, format sama dengan Paper A (100 poin, 120 menit). Mencakup seluruh materi, termasuk 2-3 tree, Dijkstra, dan Kruskal. Jawaban sudah dicek ulang dengan Python."
+    },
+    "questions": [
+      {
+        "source": "I(1)",
+        "q": {
+          "en": "Doubly linked list: insert newNode after nodeA. Which sequence is correct?",
+          "id": "Doubly linked list: sisipkan newNode setelah nodeA. Urutan mana yang benar?"
+        },
+        "options": [
+          {
+            "en": "newNode->next = nodeA; newNode->prev = nodeA->next; nodeA->prev = newNode; nodeA->next->next = newNode;",
+            "id": "newNode->next = nodeA; newNode->prev = nodeA->next; nodeA->prev = newNode; nodeA->next->next = newNode;"
+          },
+          {
+            "en": "nodeA->next = newNode; newNode->prev = nodeA; newNode->next = nodeA->next; nodeA->next->prev = newNode;",
+            "id": "nodeA->next = newNode; newNode->prev = nodeA; newNode->next = nodeA->next; nodeA->next->prev = newNode;"
+          },
+          {
+            "en": "nodeA->next->prev = newNode; newNode->next = nodeA->next; newNode->prev = nodeA; nodeA->next = newNode;",
+            "id": "nodeA->next->prev = newNode; newNode->next = nodeA->next; newNode->prev = nodeA; nodeA->next = newNode;"
+          },
+          {
+            "en": "newNode->prev = nodeA; newNode->next = nodeA->next; nodeA->next = newNode; nodeA->next->prev = newNode;",
+            "id": "newNode->prev = nodeA; newNode->next = nodeA->next; nodeA->next = newNode; nodeA->next->prev = newNode;"
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "(C) uses nodeA->next (= B) twice before overwriting it. (D) is the trap: its last line sets newNode->prev = newNode. (B) loses B at once.",
+          "id": "(C) memakai nodeA->next (= B) dua kali sebelum menimpanya. (D) jebakan: baris terakhirnya membuat newNode->prev = newNode. (B) langsung kehilangan B."
+        }
+      },
+      {
+        "source": "I(2)",
+        "q": {
+          "en": "BST insert order 5, 3, 7, 2, 4, 6, 8. In-order traversal?",
+          "id": "Urutan sisip BST 5, 3, 7, 2, 4, 6, 8. Traversal in-order?"
+        },
+        "options": [
+          {
+            "en": "5, 3, 2, 4, 7, 6, 8",
+            "id": "5, 3, 2, 4, 7, 6, 8"
+          },
+          {
+            "en": "2, 3, 4, 5, 6, 7, 8",
+            "id": "2, 3, 4, 5, 6, 7, 8"
+          },
+          {
+            "en": "8, 7, 6, 5, 4, 3, 2",
+            "id": "8, 7, 6, 5, 4, 3, 2"
+          },
+          {
+            "en": "3, 2, 4, 5, 7, 6, 8",
+            "id": "3, 2, 4, 5, 7, 6, 8"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "In-order of a BST is always sorted. (A) is the pre-order.",
+          "id": "In-order BST selalu terurut. (A) adalah pre-order."
+        }
+      },
+      {
+        "source": "I(3)",
+        "q": {
+          "en": "A full binary tree has 32 leaves. Total nodes?",
+          "id": "Full binary tree punya 32 leaf. Total node?"
+        },
+        "options": [
+          {
+            "en": "61",
+            "id": "61"
+          },
+          {
+            "en": "62",
+            "id": "62"
+          },
+          {
+            "en": "63",
+            "id": "63"
+          },
+          {
+            "en": "64",
+            "id": "64"
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "I = L − 1 = 31, n = 63. Full trees have an odd node count.",
+          "id": "I = L − 1 = 31, n = 63. Full tree punya jumlah node ganjil."
+        }
+      },
+      {
+        "source": "I(4)",
+        "q": {
+          "en": "Kruskal on (A,B,3), (A,C,4), (B,C,2), (B,D,5), (C,D,6). Which edge is the THIRD one added?",
+          "id": "Kruskal pada (A,B,3), (A,C,4), (B,C,2), (B,D,5), (C,D,6). Edge mana yang ditambahkan KETIGA?"
+        },
+        "options": [
+          {
+            "en": "(A, B, 3)",
+            "id": "(A, B, 3)"
+          },
+          {
+            "en": "(A, C, 4)",
+            "id": "(A, C, 4)"
+          },
+          {
+            "en": "(B, D, 5)",
+            "id": "(B, D, 5)"
+          },
+          {
+            "en": "(C, D, 6)",
+            "id": "(C, D, 6)"
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "(B,C,2) ✓, (A,B,3) ✓, (A,C,4) ✗ cycle A-B-C, (B,D,5) ✓ third. (A,C,4) is the third edge considered, but rejected.",
+          "id": "(B,C,2) ✓, (A,B,3) ✓, (A,C,4) ✗ cycle A-B-C, (B,D,5) ✓ ketiga. (A,C,4) edge ketiga yang dicek, tapi ditolak."
+        }
+      },
+      {
+        "source": "I(5)",
+        "q": {
+          "en": "Insertion sort on A = [5,3,4,6,2]. The array after the third iteration?",
+          "id": "Insertion sort pada A = [5,3,4,6,2]. Array setelah iterasi ketiga?"
+        },
+        "options": [
+          {
+            "en": "[3, 4, 5, 2, 6]",
+            "id": "[3, 4, 5, 2, 6]"
+          },
+          {
+            "en": "[3, 4, 5, 6, 2]",
+            "id": "[3, 4, 5, 6, 2]"
+          },
+          {
+            "en": "[3, 5, 4, 6, 2]",
+            "id": "[3, 5, 4, 6, 2]"
+          },
+          {
+            "en": "[2, 3, 4, 5, 6]",
+            "id": "[2, 3, 4, 5, 6]"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "[NOTE] The original drops which element is inserted; iteration i = after inserting A[i]. i=1 [3,5,4,6,2], i=2 [3,4,5,6,2], i=3 (6 stays) [3,4,5,6,2]. (A) is halfway through iteration 4.",
+          "id": "[NOTE] Soal aslinya tidak menyebut elemen yang disisipkan; iterasi i = setelah menyisipkan A[i]. i=1 [3,5,4,6,2], i=2 [3,4,5,6,2], i=3 (6 tetap) [3,4,5,6,2]. (A) adalah keadaan di tengah iterasi 4."
+        }
+      },
+      {
+        "source": "II(1)",
+        "q": {
+          "en": "A complete binary tree of height h has how many nodes?",
+          "id": "Complete binary tree dengan height h punya berapa node?"
+        },
+        "model": {
+          "en": "2^(h−1) ≤ n ≤ 2^h − 1 (height = number of levels): the last level has 1 to 2^(h−1) nodes.",
+          "id": "2^(h−1) ≤ n ≤ 2^h − 1 (height = jumlah level): level terakhir berisi 1 sampai 2^(h−1) node."
+        }
+      },
+      {
+        "source": "II(2)",
+        "q": {
+          "en": "Reversing the first m nodes of a linked list of n nodes (m ≤ n): Θ(____).",
+          "id": "Membalik m node pertama linked list berisi n node (m ≤ n): Θ(____)."
+        },
+        "accept": [
+          "m"
+        ],
+        "why": {
+          "en": "m pointer reversals, O(1) each; the rest is reattached once.",
+          "id": "m kali membalik pointer, masing-masing O(1); sisanya disambung sekali."
+        }
+      },
+      {
+        "source": "II(3)",
+        "q": {
+          "en": "Post-order DECBFA, in-order DBCEAF. Pre-order?",
+          "id": "Post-order DECBFA, in-order DBCEAF. Pre-order?"
+        },
+        "accept": [
+          "ABDCEF"
+        ],
+        "why": {
+          "en": "Root A; left: root B, left D, right C with right child E; right F.",
+          "id": "Root A; kiri: root B, kiri D, kanan C dengan anak kanan E; kanan F."
+        }
+      },
+      {
+        "source": "II(4)",
+        "q": {
+          "en": "Insertion sort, n elements: number of comparisons in the best case?",
+          "id": "Insertion sort, n elemen: jumlah perbandingan di kasus terbaik?"
+        },
+        "accept": [
+          "n-1",
+          "n−1"
+        ],
+        "why": {
+          "en": "Sorted input: one comparison per i = 1 … n−1.",
+          "id": "Input terurut: satu perbandingan per i = 1 … n−1."
+        }
+      },
+      {
+        "source": "II(5)",
+        "q": {
+          "en": "Undirected G with 2024 nodes, two connected components, each a tree. Number of edges?",
+          "id": "G tak berarah dengan 2024 node, dua komponen terhubung, masing-masing pohon. Jumlah edge?"
+        },
+        "accept": [
+          "2022"
+        ],
+        "why": {
+          "en": "Each tree has (its nodes − 1) edges: 2024 − 2.",
+          "id": "Setiap pohon punya (jumlah node − 1) edge: 2024 − 2."
+        }
+      },
+      {
+        "source": "III.1",
+        "q": {
+          "en": "III.1 (a) Determine Θ of this code fragment (average case). Θ(____)",
+          "id": "III.1 (a) Tentukan Θ dari fragmen kode ini (kasus rata-rata). Θ(____)"
+        },
+        "accept": [
+          "n^4",
+          "n⁴",
+          "n4"
+        ],
+        "why": {
+          "en": "Σ i·j = (n(n+1)/2)² = Θ(n⁴). n = 10 → 3025.",
+          "id": "Σ i·j = (n(n+1)/2)² = Θ(n⁴). n = 10 → 3025."
+        },
+        "code": "for (int i = 1; i <= n; i++)\n  for (int j = 1; j <= n; j++)\n    for (int k = 1; k <= i * j; k++)\n      sum++;"
+      },
+      {
+        "source": "III.1",
+        "q": {
+          "en": "III.1 (b) Determine Θ of this code fragment (average case). Θ(____)",
+          "id": "III.1 (b) Tentukan Θ dari fragmen kode ini (kasus rata-rata). Θ(____)"
+        },
+        "accept": [
+          "n^5",
+          "n⁵",
+          "n5"
+        ],
+        "why": {
+          "en": "Σ_{j<n²} j = n²(n²−1)/2 per i, times n → Θ(n⁵). n = 10 → 49,500.",
+          "id": "Σ_{j<n²} j = n²(n²−1)/2 per i, dikali n → Θ(n⁵). n = 10 → 49.500."
+        },
+        "code": "for (int i = 0; i < n; i++)\n  for (int j = 0; j < n * n; j++)\n    for (int k = 0; k < j; k++)\n      sum++;"
+      },
+      {
+        "source": "III.1",
+        "q": {
+          "en": "III.1 (c) Determine Θ of this code fragment (average case). Θ(____)",
+          "id": "III.1 (c) Tentukan Θ dari fragmen kode ini (kasus rata-rata). Θ(____)"
+        },
+        "accept": [
+          "n log^2 n",
+          "nlog^2n",
+          "n log² n",
+          "n log n log n",
+          "n (log n)^2"
+        ],
+        "why": {
+          "en": "i doubles (log₂ n), j triples (log₃ n), k runs n: Θ(n log² n) — the two logs multiply.",
+          "id": "i dikali 2 (log₂ n), j dikali 3 (log₃ n), k jalan n: Θ(n log² n) — dua log-nya dikalikan."
+        },
+        "code": "for (int i = 1; i <= n; i *= 2)\n  for (int j = 1; j <= n; j *= 3)\n    for (int k = 1; k <= n; k++)\n      sum++;"
+      },
+      {
+        "source": "III.2",
+        "q": {
+          "en": "BST from 50, 30, 20, 40, 70, 60, 80, 90, 10, 15: draw it, give the pre-order, then delete 40.",
+          "id": "BST dari 50, 30, 20, 40, 70, 60, 80, 90, 10, 15: gambar, tulis pre-order, lalu hapus 40."
+        },
+        "model": {
+          "en": "50(30(20(10(—,15), —), 40), 70(60, 80(—, 90))). Pre-order 50 30 20 10 15 40 70 60 80 90. 40 is a leaf: set 30->right = NULL.",
+          "id": "50(30(20(10(—,15), —), 40), 70(60, 80(—, 90))). Pre-order 50 30 20 10 15 40 70 60 80 90. 40 adalah leaf: set 30->right = NULL."
+        }
+      },
+      {
+        "source": "III.3",
+        "q": {
+          "en": "Table size 15, h(x) = (5x + 3) % 10, quadratic probing p(k,i) = i². Insert 23, 31, 42, 57, 68, 73, 85, 94, 106, 112. Show the table, then search 94.",
+          "id": "Tabel ukuran 15, h(x) = (5x + 3) % 10, quadratic probing p(k,i) = i². Sisipkan 23, 31, 42, 57, 68, 73, 85, 94, 106, 112. Tunjukkan tabelnya, lalu cari 94."
+        },
+        "model": {
+          "en": "[NOTE] Flawed question: h uses % 10 but M = 15, and h only gives 3 or 8. Table: 2:73, 3:42, 4:68, 7:94, 8:23, 9:31, 12:57, 13:106, 14:85. 112 cannot be inserted: i² % 15 ∈ {0,1,4,6,9,10}, so from 3 it only reaches 3, 4, 7, 9, 12, 13, all full. Search 94: h = 3 (42) → 4 (68) → 7 = 94: 3 probes. Write this note in the exam.",
+          "id": "[NOTE] Soal cacat: h memakai % 10 tapi M = 15, dan h hanya menghasilkan 3 atau 8. Tabel: 2:73, 3:42, 4:68, 7:94, 8:23, 9:31, 12:57, 13:106, 14:85. 112 tidak bisa disisipkan: i² % 15 ∈ {0,1,4,6,9,10}, jadi dari 3 hanya bisa ke 3, 4, 7, 9, 12, 13, semuanya penuh. Cari 94: h = 3 (42) → 4 (68) → 7 = 94: 3 probe. Tulis catatan ini di ujian."
+        }
+      },
+      {
+        "source": "III.4",
+        "q": {
+          "en": "Graph E = (v1,v2,3) (v1,v3,5) (v2,v4,7) (v2,v5,4) (v3,v6,6) (v3,v7,9) (v4,v8,2) (v5,v6,1) (v6,v7,2) (v6,v8,3). Dijkstra from v1 and Kruskal's MST.",
+          "id": "Graf E = (v1,v2,3) (v1,v3,5) (v2,v4,7) (v2,v5,4) (v3,v6,6) (v3,v7,9) (v4,v8,2) (v5,v6,1) (v6,v7,2) (v6,v8,3). Dijkstra dari v1 dan MST Kruskal."
+        },
+        "model": {
+          "en": "Dijkstra visits v1, v2, v3, v5, v6, v4, v7, v8; distances v2 3, v3 5, v4 10, v5 7, v6 8, v7 10, v8 11. Kruskal: (v5,v6,1) (v4,v8,2) (v6,v7,2) (v1,v2,3) (v6,v8,3) (v2,v5,4) (v1,v3,5); total 20.",
+          "id": "Dijkstra mengunjungi v1, v2, v3, v5, v6, v4, v7, v8; jarak v2 3, v3 5, v4 10, v5 7, v6 8, v7 10, v8 11. Kruskal: (v5,v6,1) (v4,v8,2) (v6,v7,2) (v1,v2,3) (v6,v8,3) (v2,v5,4) (v1,v3,5); total 20."
+        }
+      },
+      {
+        "source": "III.5",
+        "q": {
+          "en": "Insert 10, 20, …, 120 into an empty 2-3 tree. Draw the final tree and search 120.",
+          "id": "Sisipkan 10, 20, …, 120 ke 2-3 tree kosong. Gambar pohon akhirnya dan cari 120."
+        },
+        "model": {
+          "en": "Splits at 30 (root 20), 50 (root 20 40), 70 (root splits → 40 with children 20 and 60), 90, 110. Final: root [40 80]; children [20] [60] [100]; leaves [10] [30] [50] [70] [90] [110 120]. Search 120: root → right [100] → leaf: 3 nodes.",
+          "id": "Split di 30 (root 20), 50 (root 20 40), 70 (root pecah → 40 dengan anak 20 dan 60), 90, 110. Akhir: root [40 80]; anak [20] [60] [100]; leaf [10] [30] [50] [70] [90] [110 120]. Cari 120: root → kanan [100] → leaf: 3 node."
+        }
+      },
+      {
+        "source": "III.6",
+        "q": {
+          "en": "General tree AB)D)E)G)H)I))C)F)): draw it, give the post-order, and convert it to a binary tree (LC/RS).",
+          "id": "General tree AB)D)E)G)H)I))C)F)): gambar, tulis post-order, dan ubah ke binary tree (LC/RS)."
+        },
+        "model": {
+          "en": "[NOTE] The string has one ')' too many (9 letters, 10 marks). Reading: A has children B, C, F; B has D, E, G, H, I. Post-order D E G H I B C F A. LC/RS: A.left = B; B.left = D, B.right = C; D → E → G → H → I by right pointers; C.right = F.",
+          "id": "[NOTE] String-nya kelebihan satu ')' (9 huruf, 10 tanda). Bacaan: A punya anak B, C, F; B punya D, E, G, H, I. Post-order D E G H I B C F A. LC/RS: A.left = B; B.left = D, B.right = C; D → E → G → H → I lewat pointer kanan; C.right = F."
+        }
+      },
+      {
+        "source": "IV.1",
+        "q": {
+          "en": "Write findShortestPath(graph, numVertices, source, destination) returning the path as an array ending with −1.",
+          "id": "Tulis findShortestPath(graph, numVertices, source, destination) yang mengembalikan jalur sebagai array berakhir −1."
+        },
+        "model": {
+          "en": "BFS from source with visited[] and parent[] (all −1). On discovering w from v: parent[w] = v. If destination is never reached, return {−1}. Else count the path length by following parent from destination, fill the array backwards, and end it with −1. Θ(V²) with an adjacency matrix.",
+          "id": "BFS dari source dengan visited[] dan parent[] (semua −1). Saat menemukan w dari v: parent[w] = v. Kalau destination tidak tercapai, kembalikan {−1}. Kalau tercapai, hitung panjang jalur dengan mengikuti parent dari destination, isi array dari belakang, dan akhiri dengan −1. Θ(V²) dengan adjacency matrix."
+        }
+      },
+      {
+        "source": "IV.2",
+        "q": {
+          "en": "Write mergeSortLinkedList(head) for a singly linked list.",
+          "id": "Tulis mergeSortLinkedList(head) untuk singly linked list."
+        },
+        "model": {
+          "en": "Base: 0 or 1 node. Split with slow/fast pointers (slow = head, fast = head->next), cut after slow, sort both halves recursively, and merge iteratively with a dummy head, taking the smaller (≤ keeps it stable). Θ(n log n), O(log n) stack.",
+          "id": "Basis: 0 atau 1 node. Bagi dengan pointer slow/fast (slow = head, fast = head->next), potong setelah slow, urutkan kedua bagian secara rekursif, lalu merge secara iteratif dengan dummy head, ambil yang lebih kecil (≤ menjaga stabil). Θ(n log n), stack O(log n)."
+        }
       }
     ]
   }
