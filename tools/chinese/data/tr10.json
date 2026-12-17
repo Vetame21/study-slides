@@ -1,0 +1,782 @@
+{
+ "Slušao sam klavirski koncert „Žuta reka“": [
+  "I have heard the piano concerto \"The Yellow River\"",
+  "Saya pernah mendengar konserto piano \"Sungai Kuning\""
+ ],
+ "glagol + 过": [
+  "verb + 过",
+  "kata kerja + 过"
+ ],
+ "iskustvo: nekad u životu": [
+  "experience: at some point in your life",
+  "pengalaman: pernah dalam hidup"
+ ],
+ "S + glagol + {过} + objekat": [
+  "S + verb + {过} + object",
+  "S + kata kerja + {过} + objek"
+ ],
+ "S + {没(有)} + glagol + {过} + objekat": [
+  "S + {没(有)} + verb + {过} + object",
+  "S + {没(有)} + kata kerja + {过} + objek"
+ ],
+ "S + glagol + {过} + objekat + {没有}？": [
+  "S + verb + {过} + object + {没有}？",
+  "S + kata kerja + {过} + objek + {没有}？"
+ ],
+ "过 (čita se lagano, guo) govori da si nešto bar jednom iskusio i da je to završeno. Često ide uz 以前 (ranije) i 曾经 (nekada).\nU odričnom obliku 过 ostaje: 没去过. Za pitanje dodaj 吗 ili 没有 na kraj.\nNe može uz ono što radiš redovno (每天, 常常).": [
+  "过 (read lightly, guo) says you have experienced something at least once and it is over. It often goes with 以前 (before) and 曾经 (once, formerly).\nIn the negative 过 stays: 没去过. For a question add 吗 or 没有 at the end.\nIt can't be used for things you do regularly (每天, 常常).",
+  "过 (dibaca ringan, guo) menyatakan kamu pernah mengalami sesuatu minimal sekali dan sudah selesai. Sering dipakai dengan 以前 (dulu) dan 曾经 (pernah).\nDalam bentuk negatif 过 tetap ada: 没去过. Untuk pertanyaan tambahkan 吗 atau 没有 di akhir.\nTidak bisa untuk hal yang rutin (每天, 常常)."
+ ],
+ "Već sam ranije dolazio u Kinu.": [
+  "I have been to China before.",
+  "Dulu saya pernah datang ke Tiongkok."
+ ],
+ "Jesi li jeo pekinšku patku?": [
+  "Have you ever eaten Peking duck?",
+  "Kamu pernah makan bebek panggang Beijing?"
+ ],
+ "Nisam nikad išao na akupunkturu.": [
+  "I have never had acupuncture.",
+  "Saya belum pernah ditusuk jarum (akupunktur)."
+ ],
+ "U Kanadi sam svojim ušima slušao njegovo izvođenje.": [
+  "In Canada I heard him perform with my own ears.",
+  "Di Kanada saya pernah mendengar sendiri permainannya."
+ ],
+ "Bio sam u Pekingu, Šangaju i Sijanu.": [
+  "I've been to Beijing, Shanghai and Xi'an.",
+  "Saya pernah ke Beijing, Shanghai dan Xi'an."
+ ],
+ "Redovna radnja ne ide sa 过.": [
+  "A regular action doesn't take 过.",
+  "Tindakan rutin tidak memakai 过."
+ ],
+ "过 ide odmah iza glagola.": [
+  "过 goes right after the verb.",
+  "过 ditaruh langsung sesudah kata kerja."
+ ],
+ "见面 je glagol + objekat, pa 过 ulazi u sredinu.": [
+  "见面 is verb + object, so 过 goes in the middle.",
+  "见面 adalah kata kerja + objek, jadi 过 masuk di tengah."
+ ],
+ "过 ili 了?": [
+  "过 or 了?",
+  "过 atau 了?"
+ ],
+ "najčešće pitanje na ispitu": [
+  "the most common exam question",
+  "soal ujian yang paling sering"
+ ],
+ "{过} → nekad se desilo, sad više ne traje": [
+  "{过} → it happened once, it's no longer going on",
+  "{过} → pernah terjadi, sekarang tidak berlangsung lagi"
+ ],
+ "{了} → konkretna radnja, desila se": [
+  "{了} → a specific action that happened",
+  "{了} → tindakan tertentu yang sudah terjadi"
+ ],
+ "没 + glagol + {过} (过 ostaje)": [
+  "没 + verb + {过} (过 stays)",
+  "没 + kata kerja + {过} (过 tetap)"
+ ],
+ "没 + glagol (了 otpada)": [
+  "没 + verb (了 drops)",
+  "没 + kata kerja (了 hilang)"
+ ],
+ "Uporedi parove:\n• 他去了中国。Otišao je u Kinu, i dalje je tamo.\n• 他去过中国。Bio je u Kini, više nije tamo.\n• 我学了一年汉语了。Učim već godinu dana, i dalje učim.\n• 我学过一年汉语。Učio sam godinu dana, više ne učim.": [
+  "Compare the pairs:\n• 他去了中国。He went to China and is still there.\n• 他去过中国。He has been to China; he's not there now.\n• 我学了一年汉语了。I've been learning for a year and still am.\n• 我学过一年汉语。I studied for a year; I don't any more.",
+  "Bandingkan pasangan ini:\n• 他去了中国。Dia pergi ke Tiongkok dan masih di sana.\n• 他去过中国。Dia pernah ke Tiongkok; sekarang tidak di sana.\n• 我学了一年汉语了。Saya sudah belajar setahun dan masih belajar.\n• 我学过一年汉语。Saya pernah belajar setahun; sekarang tidak lagi."
+ ],
+ "Jesi li gledao sinoćni film? Nisam.": [
+  "Did you watch last night's film? No, I didn't.",
+  "Film tadi malam kamu nonton? Tidak."
+ ],
+ "Jesi li ikad gledao ovaj film? Nisam.": [
+  "Have you ever seen this film? No, never.",
+  "Kamu pernah nonton film ini? Belum pernah."
+ ],
+ "Prošle godine je bio u Kini sa tatom. (vratio se)": [
+  "Last year he went to China with his dad. (he came back)",
+  "Tahun lalu dia pernah ke Tiongkok dengan ayahnya. (sudah pulang)"
+ ],
+ "Sa 没 ne ide 了.": [
+  "了 doesn't go with 没.",
+  "没 tidak dipakai bersama 了."
+ ],
+ "Još uvek učiš, pa 过 ne može.": [
+  "You're still studying, so 过 is wrong.",
+  "Masih belajar, jadi 过 tidak bisa."
+ ],
+ "koliko puta": [
+  "how many times",
+  "berapa kali"
+ ],
+ "glagol + {了/过} + broj + {次/遍/趟} + stvar": [
+  "verb + {了/过} + number + {次/遍/趟} + thing",
+  "kata kerja + {了/过} + angka + {次/遍/趟} + benda"
+ ],
+ "glagol + {过} + 他/你/我 + broj + {次}": [
+  "verb + {过} + 他/你/我 + number + {次}",
+  "kata kerja + {过} + 他/你/我 + angka + {次}"
+ ],
+ "glagol + {过} + broj + {次} + mesto  ili  mesto + broj + {次}": [
+  "verb + {过} + number + {次} + place  or  place + number + {次}",
+  "kata kerja + {过} + angka + {次} + tempat  atau  tempat + angka + {次}"
+ ],
+ "Broj puta ide posle glagola. Mesto objekta zavisi od toga šta je:\n• stvar → iza: 听过一遍录音\n• zamenica (你, 他) → ispred: 找过你一次\n• mesto ili ime → može oba: 来过一次中国 / 来过中国一次\n次 = puta. 遍 = od početka do kraja. 趟 = odlazak i povratak.": [
+  "The number of times goes after the verb. Where the object goes depends on what it is:\n• a thing → after: 听过一遍录音\n• a pronoun (你, 他) → before: 找过你一次\n• a place or name → either: 来过一次中国 / 来过中国一次\n次 = times. 遍 = from start to finish. 趟 = a trip there and back.",
+  "Jumlah kali ditaruh sesudah kata kerja. Posisi objek tergantung jenisnya:\n• benda → sesudah: 听过一遍录音\n• kata ganti (你, 他) → sebelum: 找过你一次\n• tempat atau nama → boleh dua-duanya: 来过一次中国 / 来过中国一次\n次 = kali. 遍 = dari awal sampai akhir. 趟 = pergi-pulang."
+ ],
+ "Dva puta je dolazio u Kinu.": [
+  "He has been to China twice.",
+  "Dia pernah datang ke Tiongkok dua kali."
+ ],
+ "Jednom te je tražio.": [
+  "He came looking for you once.",
+  "Dia pernah mencarimu sekali."
+ ],
+ "Ovu knjigu sam već dvaput pročitao.": [
+  "I've already read this book twice.",
+  "Buku ini sudah saya baca dua kali."
+ ],
+ "Triput sam gledao ovaj film, a nijednom do kraja.": [
+  "I've watched this film three times and never got to the end.",
+  "Film ini saya tonton tiga kali, tapi tidak sekali pun sampai habis."
+ ],
+ "Jednom je ležala u bolnici.": [
+  "She has been in hospital once.",
+  "Dia pernah dirawat di rumah sakit sekali."
+ ],
+ "Kucnuo je na vrata.": [
+  "He knocked on the door.",
+  "Dia mengetuk pintu sekali."
+ ],
+ "Zamenica ide ispred 一次.": [
+  "The pronoun goes before 一次.",
+  "Kata ganti ditaruh sebelum 一次."
+ ],
+ "Broj puta ide posle glagola.": [
+  "The number of times goes after the verb.",
+  "Jumlah kali ditaruh sesudah kata kerja."
+ ],
+ "nijednom, ni jedan jedini": [
+  "not once, not a single one",
+  "tidak sekali pun, tidak satu pun"
+ ],
+ "S + {一} + klasifikator + (N) + {也/都} + {没} + glagol + (过)": [
+  "S + {一} + measure word + (N) + {也/都} + {没} + verb + (过)",
+  "S + {一} + kata satuan + (N) + {也/都} + {没} + kata kerja + (过)"
+ ],
+ "S + {一点儿} + {也/都} + {不} + pridev": [
+  "S + {一点儿} + {也/都} + {不} + adj.",
+  "S + {一点儿} + {也/都} + {不} + adj."
+ ],
+ "Ovako se kaže „nijedan“, „nijednom“, „nimalo“. Ceo deo sa 一 ide ispred glagola.": [
+  "This is how you say \"not one\", \"not once\", \"not at all\". The whole 一 part goes before the verb.",
+  "Begini cara bilang \"tidak satu pun\", \"tidak sekali pun\", \"sama sekali tidak\". Seluruh bagian dengan 一 ditaruh sebelum kata kerja."
+ ],
+ "Nijednom nisam bio.": [
+  "I haven't been there even once.",
+  "Saya tidak pernah ke sana sekali pun."
+ ],
+ "Nije bio ni na jednom danu nastave.": [
+  "He didn't attend a single day of class.",
+  "Dia tidak masuk kelas satu hari pun."
+ ],
+ "Ovaj lek nije nimalo gorak.": [
+  "This medicine isn't bitter at all.",
+  "Obat ini sama sekali tidak pahit."
+ ],
+ "Nisam pročitao nijednu kinesku knjigu.": [
+  "I haven't read a single Chinese book.",
+  "Saya belum pernah membaca satu pun buku berbahasa Mandarin."
+ ],
+ "一次也 ide ispred 没.": [
+  "一次也 goes before 没.",
+  "一次也 ditaruh sebelum 没."
+ ],
+ "male, a korisne": [
+  "small but useful",
+  "kecil tapi berguna"
+ ],
+ "{第} + broj (+ klasifikator) → 第一次, 第二天": [
+  "{第} + number (+ measure word) → 第一次, 第二天",
+  "{第} + angka (+ kata satuan) → 第一次, 第二天"
+ ],
+ "pridev + {极了} → strašno, prejako": [
+  "adj. + {极了} → extremely",
+  "adj. + {极了} → … sekali"
+ ],
+ "rečenica + {嘛} → pa naravno": [
+  "sentence + {嘛} → well, obviously",
+  "kalimat + {嘛} → ya jelas dong"
+ ],
+ "A、B {什么的} → i tako to": [
+  "A、B {什么的} → and so on",
+  "A、B {什么的} → dan sebagainya"
+ ],
+ "第 pravi redni broj. Bez 第 idu meseci, spratovi i kapije: 一月, 三楼, 四门. 极了 ne trpi 很 ispred. 嘛 dodaje „pa to je jasno“.": [
+  "第 makes an ordinal number. Months, floors and gates go without 第: 一月, 三楼, 四门. 极了 can't have 很 before it. 嘛 adds \"well, that's obvious\".",
+  "第 membentuk bilangan urutan. Bulan, lantai dan gerbang tanpa 第: 一月, 三楼, 四门. 极了 tidak boleh didahului 很. 嘛 menambahkan nuansa \"ya jelas dong\"."
+ ],
+ "Ovo mi je prvi put u Kini.": [
+  "This is my first time in China.",
+  "Ini pertama kalinya saya ke Tiongkok."
+ ],
+ "Ova melodija je predivna!": [
+  "This tune sounds wonderful!",
+  "Lagu ini enak sekali didengar!"
+ ],
+ "Pa pitaj ako imaš pitanje.": [
+  "Well, just ask if you have a question.",
+  "Kalau ada pertanyaan, tanya saja dong."
+ ],
+ "Volim pečeni batat, tanghulu i tako to.": [
+  "I love roast sweet potatoes, tanghulu and things like that.",
+  "Saya suka ubi panggang, tanghulu dan sebagainya."
+ ],
+ "čestica za iskustvo": [
+  "experience particle",
+  "partikel pengalaman"
+ ],
+ "Slušao sam ovu pesmu.": [
+  "I've heard this song.",
+  "Saya pernah mendengar lagu ini."
+ ],
+ "ležati u bolnici": [
+  "to be in hospital",
+  "dirawat di rumah sakit"
+ ],
+ "Jednom je ležao u bolnici.": [
+  "He has been in hospital once.",
+  "Dia pernah dirawat di rumah sakit sekali."
+ ],
+ "kineska medicina; lekar te medicine": [
+  "Chinese medicine; a doctor of Chinese medicine",
+  "pengobatan Tiongkok; dokter pengobatan Tiongkok"
+ ],
+ "Jesi li išao kod kineskog lekara?": [
+  "Have you ever seen a Chinese medicine doctor?",
+  "Kamu pernah berobat ke dokter pengobatan Tiongkok?"
+ ],
+ "gorak": [
+  "bitter",
+  "pahit"
+ ],
+ "Kineski lek je gorak.": [
+  "Chinese medicine is bitter.",
+  "Obat Tiongkok itu pahit."
+ ],
+ "gotov kineski lek": [
+  "ready-made Chinese medicine",
+  "obat Tiongkok jadi (siap minum)"
+ ],
+ "Ja pijem gotov kineski lek.": [
+  "What I take is ready-made Chinese medicine.",
+  "Yang saya minum obat Tiongkok jadi."
+ ],
+ "sladak": [
+  "sweet",
+  "manis"
+ ],
+ "Ova jabuka je slatka.": [
+  "This apple is sweet.",
+  "Apel ini manis."
+ ],
+ "opipati, dodirnuti": [
+  "to touch, to feel",
+  "meraba, menyentuh"
+ ],
+ "Ne diraj!": [
+  "Don't touch!",
+  "Jangan dipegang!"
+ ],
+ "puls": [
+  "pulse",
+  "nadi"
+ ],
+ "Lekar mi je opipao puls.": [
+  "The doctor felt my pulse.",
+  "Dokter meraba nadi saya."
+ ],
+ "recept": [
+  "prescription",
+  "resep"
+ ],
+ "Lekar je napisao recept.": [
+  "The doctor wrote a prescription.",
+  "Dokter menulis resep."
+ ],
+ "masirati, masaža": [
+  "to massage; massage",
+  "memijat; pijat"
+ ],
+ "Išao sam na masažu.": [
+  "I've had a massage.",
+  "Saya pernah dipijat."
+ ],
+ "akupunktura": [
+  "acupuncture and moxibustion",
+  "akupunktur"
+ ],
+ "Jesi li išao na akupunkturu?": [
+  "Have you ever had acupuncture?",
+  "Kamu pernah akupunktur?"
+ ],
+ "metod, način": [
+  "method, way",
+  "metode, cara"
+ ],
+ "Ovaj način učenja je dobar.": [
+  "This way of studying is good.",
+  "Cara belajar ini bagus."
+ ],
+ "lečiti": [
+  "to treat, to cure",
+  "mengobati"
+ ],
+ "Kineska medicina može da izleči ovu bolest.": [
+  "Chinese medicine can cure this illness.",
+  "Pengobatan Tiongkok bisa menyembuhkan penyakit ini."
+ ],
+ "igla": [
+  "needle",
+  "jarum"
+ ],
+ "Ova igla je tanka.": [
+  "This kind of needle is thin.",
+  "Jarum ini tipis."
+ ],
+ "bosti igle (akupunktura)": [
+  "to have needles put in (acupuncture)",
+  "ditusuk jarum (akupunktur)"
+ ],
+ "tanak": [
+  "thin, fine",
+  "tipis, halus"
+ ],
+ "Ovo je veoma tanka igla.": [
+  "This is a very thin needle.",
+  "Ini jarum yang sangat tipis."
+ ],
+ "nekada, svojevremeno": [
+  "once, formerly",
+  "pernah, dahulu"
+ ],
+ "Nekada sam dolazio ovde.": [
+  "I once came here.",
+  "Saya pernah datang ke sini."
+ ],
+ "redni broj": [
+  "ordinal prefix",
+  "awalan bilangan urutan"
+ ],
+ "Učimo desetu lekciju.": [
+  "We're studying lesson ten.",
+  "Kita belajar pelajaran kesepuluh."
+ ],
+ "kineska hrana": [
+  "Chinese food",
+  "masakan Tiongkok"
+ ],
+ "Navikao sam na kinesku hranu.": [
+  "I've got used to Chinese food.",
+  "Saya sudah terbiasa makan masakan Tiongkok."
+ ],
+ "pečena patka": [
+  "roast duck",
+  "bebek panggang"
+ ],
+ "Pekinška patka je poznata.": [
+  "Peking roast duck is famous.",
+  "Bebek panggang Beijing terkenal."
+ ],
+ "peći": [
+  "to roast, to bake",
+  "memanggang"
+ ],
+ "Hajde da jedemo pečenu patku.": [
+  "Let's eat roast duck.",
+  "Ayo kita makan bebek panggang."
+ ],
+ "batat": [
+  "sweet potato",
+  "ubi jalar"
+ ],
+ "Pečeni batat je sladak i vreo.": [
+  "Roast sweet potatoes are sweet and hot.",
+  "Ubi panggang manis dan hangat."
+ ],
+ "ušećereno voće na štapiću": [
+  "candied fruit on a stick (tanghulu)",
+  "buah berlapis gula di tusukan (tanghulu)"
+ ],
+ "Jesi li jeo tanghulu?": [
+  "Have you ever eaten tanghulu?",
+  "Kamu pernah makan tanghulu?"
+ ],
+ "šećer, bombona": [
+  "sugar; candy",
+  "gula; permen"
+ ],
+ "Hoćeš šećer u kafu?": [
+  "Do you want sugar in your coffee?",
+  "Kopinya mau pakai gula?"
+ ],
+ "i tako to": [
+  "and so on",
+  "dan sebagainya"
+ ],
+ "Kupio sam jabuke, mandarine i tako to.": [
+  "I bought apples, oranges and so on.",
+  "Saya membeli apel, jeruk dan sebagainya."
+ ],
+ "svojim ušima": [
+  "with one's own ears",
+  "dengan telinga sendiri"
+ ],
+ "Čuo sam svojim ušima.": [
+  "I heard it with my own ears.",
+  "Saya mendengarnya sendiri."
+ ],
+ "klavir": [
+  "piano",
+  "piano"
+ ],
+ "Dobro svira klavir.": [
+  "She plays the piano well.",
+  "Dia main piano dengan bagus."
+ ],
+ "stručnjak (pijanista, pisac…)": [
+  "expert, -ist (pianist, writer …)",
+  "ahli, -wan (pianis, penulis …)"
+ ],
+ "On je poznat pijanista.": [
+  "He is a famous pianist.",
+  "Dia pianis terkenal."
+ ],
+ "izvoditi, svirati": [
+  "to perform (music)",
+  "memainkan (musik)"
+ ],
+ "Svirao je fenomenalno.": [
+  "He played wonderfully.",
+  "Permainannya bagus sekali."
+ ],
+ "strašno, izuzetno": [
+  "extremely",
+  "sangat, … sekali"
+ ],
+ "Danas je strašno vruće.": [
+  "It's extremely hot today.",
+  "Hari ini panas sekali."
+ ],
+ "violina": [
+  "violin",
+  "biola"
+ ],
+ "Umeš li da sviraš violinu?": [
+  "Can you play the violin?",
+  "Kamu bisa main biola?"
+ ],
+ "koncert (kompozicija)": [
+  "concerto",
+  "konserto"
+ ],
+ "Volim da slušam koncerte.": [
+  "I love listening to concertos.",
+  "Saya suka mendengarkan konserto."
+ ],
+ "lep za slušanje": [
+  "nice to listen to",
+  "enak didengar"
+ ],
+ "Ova pesma je lepa.": [
+  "This song is nice.",
+  "Lagu ini enak didengar."
+ ],
+ "vratiti (pozajmljeno)": [
+  "to return (something borrowed)",
+  "mengembalikan (pinjaman)"
+ ],
+ "Vrati mi čim odslušaš.": [
+  "Give it back to me as soon as you've listened to it.",
+  "Kembalikan begitu selesai didengar."
+ ],
+ "pa (očigledno)": [
+  "well, obviously",
+  "ya jelas, kan"
+ ],
+ "Pa on je dete!": [
+  "Well, he's a child!",
+  "Dia kan masih anak-anak!"
+ ],
+ "međusobno": [
+  "mutually, each other",
+  "saling"
+ ],
+ "zabavljati se (veza)": [
+  "to be dating",
+  "pacaran"
+ ],
+ "lagati": [
+  "to lie",
+  "berbohong"
+ ],
+ "iskren, pošten": [
+  "honest",
+  "jujur"
+ ],
+ "raskinuti": [
+  "to break up",
+  "putus"
+ ],
+ "glasno": [
+  "loudly",
+  "dengan keras"
+ ],
+ "roman": [
+  "novel",
+  "novel"
+ ],
+ "Evropa": [
+  "Europe",
+  "Eropa"
+ ],
+ "ko uredno vraća, lako opet pozajmi": [
+  "return what you borrow and you can easily borrow again",
+  "kalau pinjam dikembalikan dengan baik, mudah pinjam lagi"
+ ],
+ "Otkad je u Kini, Jamamoto je već triput bila prehlađena, a jednom je ležala i u bolnici.": [
+  "Since coming to China, Yamamoto has already had a cold three times, and has been in hospital once.",
+  "Sejak di Tiongkok, Yamamoto sudah tiga kali pilek, dan pernah sekali dirawat di rumah sakit."
+ ],
+ "Edvard je dobrog zdravlja, nijednom se nije razboleo.": [
+  "Edward is in good health; he hasn't been ill even once.",
+  "Edward sehat; tidak pernah sakit sekali pun."
+ ],
+ "Jamamoto je išla kod kineskog lekara i pila kineske lekove.": [
+  "Yamamoto has seen a Chinese medicine doctor and taken Chinese medicine.",
+  "Yamamoto pernah berobat ke dokter pengobatan Tiongkok dan minum obat Tiongkok."
+ ],
+ "Neki kineski lekovi su gorki, ali onaj koji je ona pila bio je sladak, nimalo gorak.": [
+  "Some Chinese medicines are bitter, but the one she took was sweet, not bitter at all.",
+  "Ada obat Tiongkok yang pahit, tapi yang dia minum manis, sama sekali tidak pahit."
+ ],
+ "Kineski lekar ne traži analize, samo opipa puls i napiše recept.": [
+  "A Chinese medicine doctor doesn't do lab tests; they just feel your pulse and write a prescription.",
+  "Dokter pengobatan Tiongkok tidak tes laboratorium, cuma meraba nadi lalu menulis resep."
+ ],
+ "Kineska medicina leči i masažom, akupunkturom i drugim metodama.": [
+  "Chinese medicine also treats illness with massage, acupuncture and other methods.",
+  "Pengobatan Tiongkok juga mengobati dengan pijat, akupunktur dan metode lain."
+ ],
+ "Jamamoto je išla na masažu, na akupunkturu nije, ali je videla one sasvim tanke igle.": [
+  "Yamamoto has had a massage but not acupuncture, though she has seen those very thin needles.",
+  "Yamamoto pernah dipijat, belum pernah akupunktur, tapi pernah melihat jarum yang sangat tipis itu."
+ ],
+ "Jamamoto je već jednom bila u Kini, a Rolanda nije, ovo joj je prvi put.": [
+  "Yamamoto has been to China once before, but Roland hasn't; this is her first time.",
+  "Yamamoto pernah sekali ke Tiongkok, Roland belum; ini pertama kalinya dia datang."
+ ],
+ "Jamamoto je bila na mnogo mesta: Harbin, Hajnan, Tajšan, Sijan i Dunhuang.": [
+  "Yamamoto has been to many places: Harbin, Hainan Island, Mount Tai, Xi'an and Dunhuang.",
+  "Yamamoto pernah ke banyak tempat: Harbin, Pulau Hainan, Gunung Tai, Xi'an dan Dunhuang."
+ ],
+ "Rolanda je bila samo u Letnjoj palati, Zabranjenom gradu i na Kineskom zidu.": [
+  "Roland has only been to the Summer Palace, the Forbidden City and the Great Wall.",
+  "Roland baru pernah ke Istana Musim Panas, Kota Terlarang dan Tembok Besar."
+ ],
+ "Rolanda se odavno navikla na kinesku hranu, najviše voli pekinšku patku.": [
+  "Roland got used to Chinese food long ago; she likes Peking duck best.",
+  "Roland sudah lama terbiasa makan masakan Tiongkok; paling suka bebek panggang Beijing."
+ ],
+ "Pekinšku operu nisu gledale, a Jamamoto bi mnogo volela.": [
+  "Neither of them has seen Peking opera, and Yamamoto would really like to.",
+  "Mereka berdua belum pernah menonton opera Beijing, dan Yamamoto ingin sekali menontonnya."
+ ],
+ "Edvard obožava muziku, svojim ušima je čuo kako kineski pijanista svira „Žutu reku“.": [
+  "Edward is a music fan; he has heard a Chinese pianist play \"The Yellow River\" with his own ears.",
+  "Edward penggemar musik; dia pernah mendengar sendiri seorang pianis Tiongkok memainkan \"Sungai Kuning\"."
+ ],
+ "Nije slušao „Leptire ljubavnike“, pa je od Tijen Fang pozajmio USB, vratiće čim odsluša.": [
+  "He hasn't heard \"The Butterfly Lovers\", so he borrowed a USB stick from Tian Fang and will return it as soon as he's listened.",
+  "Dia belum pernah mendengar \"Sepasang Kupu-Kupu\", jadi dia meminjam USB dari Tian Fang dan akan mengembalikannya setelah selesai."
+ ],
+ "Marko ranije nije bio u Kini, ovo mu je prvi put.": [
+  "Marko hadn't been to China before; this is his first time.",
+  "Marko belum pernah ke Tiongkok; ini pertama kalinya."
+ ],
+ "Pre dolaska u Kinu, u Beogradu je učio kineski pola godine.": [
+  "Before coming to China he studied Chinese in Belgrade for half a year.",
+  "Sebelum ke Tiongkok, dia pernah belajar bahasa Mandarin setengah tahun di Beograd."
+ ],
+ "Otkad je došao, dvaput je bio u Šendženu i jednom u Hongkongu, ali u Pekingu nijednom.": [
+  "Since arriving he has been to Shenzhen twice and Hong Kong once, but not once to Beijing.",
+  "Sejak datang, dia pernah ke Shenzhen dua kali dan Hong Kong sekali, tapi Beijing tidak sekali pun."
+ ],
+ "Probao je mnogo kantonskih jela i misli da su fantastična.": [
+  "He has tried lots of Cantonese dishes and thinks they're delicious.",
+  "Dia pernah makan banyak masakan Kanton dan merasa enak sekali."
+ ],
+ "Prošlog meseca se prehladio, pa ga je drug odveo kod kineskog lekara.": [
+  "Last month he caught a cold, so a friend took him to a Chinese medicine doctor.",
+  "Bulan lalu dia pilek, jadi temannya membawanya ke dokter pengobatan Tiongkok."
+ ],
+ "Ranije nije pio kineske lekove, prvi put mu je bilo strašno gorko.": [
+  "He'd never taken Chinese medicine before; the first time it tasted extremely bitter.",
+  "Dia belum pernah minum obat Tiongkok; pertama kali minum terasa pahit sekali."
+ ],
+ "Ali posle tri dana je ozdravio.": [
+  "But after three days he was better.",
+  "Tapi setelah tiga hari dia sembuh."
+ ],
+ "Sada svaki dan jednom presluša snimak teksta, a ako ima pitanja, pita drugove.": [
+  "Now he listens to the text recording once a day, and asks friends if he has questions.",
+  "Sekarang setiap hari dia mendengarkan rekaman teks sekali, kalau ada pertanyaan dia tanya teman."
+ ],
+ "Iskustvo + 没 → 过 ostaje.": [
+  "Experience + 没 → 过 stays.",
+  "Pengalaman + 没 → 过 tetap."
+ ],
+ "I dalje je tamo → 了.": [
+  "He's still there → 了.",
+  "Masih di sana → 了."
+ ],
+ "Završeno iskustvo → 过.": [
+  "A finished experience → 过.",
+  "Pengalaman yang sudah selesai → 过."
+ ],
+ "Kad se prva radnja završi → 了.": [
+  "When the first action is finished → 了.",
+  "Setelah tindakan pertama selesai → 了."
+ ],
+ "Od početka do kraja → 遍.": [
+  "From start to finish → 遍.",
+  "Dari awal sampai akhir → 遍."
+ ],
+ "Koliko puta si bio → 次.": [
+  "How many times you've been → 次.",
+  "Berapa kali pernah ke sana → 次."
+ ],
+ "Ceo tekst → 遍.": [
+  "The whole text → 遍.",
+  "Seluruh teks → 遍."
+ ],
+ "一点儿也不 = nimalo.": [
+  "一点儿也不 = not at all.",
+  "一点儿也不 = sama sekali tidak."
+ ],
+ "极了 stoji posle prideva.": [
+  "极了 goes after the adjective.",
+  "极了 ditaruh sesudah kata sifat."
+ ],
+ "Redni broj → 第一次.": [
+  "Ordinal number → 第一次.",
+  "Bilangan urutan → 第一次."
+ ],
+ "什么的 = i tako to.": [
+  "什么的 = and so on.",
+  "什么的 = dan sebagainya."
+ ],
+ "曾经 + glagol + 过.": [
+  "曾经 + verb + 过.",
+  "曾经 + kata kerja + 过."
+ ],
+ "Moj drug te je juče jednom tražio.": [
+  "My friend came looking for you once yesterday.",
+  "Teman saya kemarin sekali mencarimu."
+ ],
+ "Ovo mi je prvi put da jedem pečenu patku.": [
+  "This is my first time eating roast duck.",
+  "Ini pertama kalinya saya makan bebek panggang."
+ ],
+ "Jesi li ranije učio kineski?": [
+  "Have you studied Chinese before?",
+  "Dulu kamu pernah belajar bahasa Mandarin?"
+ ],
+ "Uz 每天 ne ide 过, a za ceo tekst ide 遍.": [
+  "每天 doesn't take 过, and for the whole text use 遍.",
+  "每天 tidak memakai 过, dan untuk seluruh teks pakai 遍."
+ ],
+ "过 odmah posle glagola.": [
+  "过 right after the verb.",
+  "过 langsung sesudah kata kerja."
+ ],
+ "Zamenica ispred 一次.": [
+  "Pronoun before 一次.",
+  "Kata ganti sebelum 一次."
+ ],
+ "Još traje → bez 过.": [
+  "Still going on → no 过.",
+  "Masih berlangsung → tanpa 过."
+ ],
+ "没 i 了 ne idu zajedno.": [
+  "没 and 了 don't go together.",
+  "没 dan 了 tidak dipakai bersama."
+ ],
+ "Jesi li ikad bio na Kineskom zidu?": [
+  "Have you ever been to the Great Wall?",
+  "Kamu pernah ke Tembok Besar?"
+ ],
+ "遍 = ceo": [
+  "遍 = the whole thing",
+  "遍 = seluruhnya"
+ ],
+ "Dvaput sam gledao ovaj film.": [
+  "I've seen this film twice.",
+  "Film ini sudah saya tonton dua kali."
+ ],
+ "Ranije nisam učio kineski.": [
+  "I hadn't studied Chinese before.",
+  "Dulu saya belum pernah belajar bahasa Mandarin."
+ ],
+ "Fantastično!": [
+  "Fantastic!",
+  "Bagus sekali!"
+ ],
+ "Jesi li ranije dolazio u Kinu? Koliko puta?": [
+  "Have you been to China before? How many times?",
+  "Dulu kamu pernah ke Tiongkok? Berapa kali?"
+ ],
+ "Nisam, ovo je prvi put.": [
+  "No, this is my first time.",
+  "Belum pernah, ini pertama kalinya."
+ ],
+ "Jesi li učio kineski pre dolaska u Kinu?": [
+  "Did you study Chinese before coming to China?",
+  "Sebelum ke Tiongkok kamu pernah belajar bahasa Mandarin?"
+ ],
+ "Jesam. Učio sam pola godine.": [
+  "Yes. I studied for half a year.",
+  "Pernah. Saya belajar setengah tahun."
+ ],
+ "Gde si sve bio u Kini?": [
+  "Where in China have you been?",
+  "Kamu pernah ke mana saja di Tiongkok?"
+ ],
+ "Bio sam u Guangdžou, Šendženu i Hongkongu, u Pekingu nijednom.": [
+  "I've been to Guangzhou, Shenzhen and Hong Kong, but never to Beijing.",
+  "Saya pernah ke Guangzhou, Shenzhen dan Hong Kong, Beijing belum sekali pun."
+ ],
+ "Koja kineska jela si probao i kako su ti se svidela?": [
+  "Which Chinese dishes have you tried, and what did you think?",
+  "Masakan Tiongkok apa saja yang pernah kamu makan? Bagaimana rasanya?"
+ ],
+ "Jeo sam patku, pelmene i tako to, izuzetno je ukusno.": [
+  "I've had roast duck, dumplings and so on; they're delicious.",
+  "Saya pernah makan bebek panggang, jiaozi dan sebagainya, enak sekali."
+ ],
+ "Jesi li bio bolestan otkad si u Kini?": [
+  "Have you been ill since coming to China?",
+  "Sejak di Tiongkok kamu pernah sakit?"
+ ],
+ "Jednom sam bio prehlađen, u bolnici nisam ležao.": [
+  "I had a cold once, but I've never been in hospital.",
+  "Pernah sekali pilek, belum pernah dirawat di rumah sakit."
+ ],
+ "4 (tvoj odgovor) 说过。小时候我没做作业，跟老师说忘带了。": [
+  "4 (your own answer) 说过。小时候我没做作业，跟老师说忘带了。",
+  "4 (jawabanmu sendiri) 说过。小时候我没做作业，跟老师说忘带了。"
+ ]
+}

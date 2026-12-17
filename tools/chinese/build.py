@@ -6,13 +6,16 @@ python3 tools/chinese/build.py     (from anywhere)
 
 To change a slide: edit lessonN.py, then re-run this script.
 Quiz questions about a 课文 or 阅读 get that story attached, taken from the lesson's own slides.
+Lessons 7–11 come from a classmate's study guide instead of the PPT (see guide.py); they bring their own stories.
 """
 import json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import lesson1, lesson2, lesson3, lesson4, lesson5, lesson6, review, mock
+import lesson7, lesson8, lesson9, lesson10, lesson11, review7_11
 
 LESSONS = [lesson1, lesson2, lesson3, lesson4, lesson5, lesson6]
+GUIDE_LESSONS = [lesson7, lesson8, lesson9, lesson10, lesson11]  # built by guide.py, stories included
 EXTRA_QUIZZES = [review, mock]  # quiz only, no slides
 MOCK_STORY = (lesson6, "阅读")  # the mock exam's reading is lesson 6's 逛公园
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "comprehensive-chinese-a")
@@ -92,14 +95,14 @@ def add_banks(lesson, questions):
 
 
 slides = []
-for lesson in LESSONS:
+for lesson in LESSONS + GUIDE_LESSONS + [review7_11]:
     for s in lesson.SLIDES:
         chapter = lesson.CHAPTER
         slides.append({"chapter": chapter["en"], **s, "id": {"chapter": chapter["id"], **s["id"]}})
 write("slides.json", slides)
 
 chapters = []
-for l in LESSONS + EXTRA_QUIZZES:
+for l in LESSONS + EXTRA_QUIZZES + GUIDE_LESSONS:
     qs = [dict(q) for q in l.QUIZ]
     add_banks(l, qs)
     if l is mock:
@@ -107,6 +110,8 @@ for l in LESSONS + EXTRA_QUIZZES:
         used = attach(qs, found, fixed="阅读")
     elif l in LESSONS:
         used = attach(qs, stories(l))
+    elif l in GUIDE_LESSONS:
+        used = l.STORIES
     else:
         used = {}
     chapters.append({"chapter": l.CHAPTER, "note": l.QUIZ_NOTE, **({"stories": used} if used else {}), "questions": qs})

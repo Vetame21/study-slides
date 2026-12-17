@@ -1,0 +1,826 @@
+{
+ "Zima samo što nije stigla": [
+  "Winter is almost here",
+  "Musim dingin sudah hampir tiba"
+ ],
+ "……了 (promena)": [
+  "……了 (a change)",
+  "……了 (perubahan)"
+ ],
+ "sada je drugačije nego pre": [
+  "now it's different from before",
+  "sekarang berbeda dari sebelumnya"
+ ],
+ "…… {了}。 → nastala je promena": [
+  "…… {了}。 → something has changed",
+  "…… {了}。 → terjadi perubahan"
+ ],
+ "S {不} + glagol + {了} → više ne…": [
+  "S {不} + verb + {了} → no longer …",
+  "S {不} + kata kerja + {了} → tidak … lagi"
+ ],
+ "Ovo 了 stoji na kraju rečenice i ne znači prošlo vreme. Govori da je stanje novo: ranije nije bilo tako, sada jeste. Zato ide i uz prideve (红了 = pocrvenelo je) i uz 不 (不去了 = ipak ne idem, predomislio sam se).": [
+  "This 了 stands at the end of the sentence and does not mean past time. It says the situation is new: it wasn't like this before, now it is. That's why it also goes with adjectives (红了 = has turned red) and with 不 (不去了 = I'm not going after all, I changed my mind).",
+  "了 ini ada di akhir kalimat dan bukan menunjukkan masa lalu. Artinya keadaannya baru: dulu tidak begitu, sekarang begitu. Karena itu 了 juga dipakai dengan kata sifat (红了 = sudah jadi merah) dan dengan 不 (不去了 = akhirnya tidak jadi pergi, berubah pikiran)."
+ ],
+ "Lišće je pocrvenelo. (ranije je bilo zeleno)": [
+  "The leaves have all turned red. (they were green before)",
+  "Daun-daun sudah jadi merah. (sebelumnya hijau)"
+ ],
+ "Ova odeća je postala mala.": [
+  "This piece of clothing has become too small.",
+  "Baju ini sudah jadi kekecilan."
+ ],
+ "Danas više nemam temperaturu.": [
+  "I no longer have a fever today.",
+  "Hari ini saya sudah tidak demam."
+ ],
+ "Posle udaje više ne radi.": [
+  "Since getting married she no longer works.",
+  "Setelah menikah dia tidak bekerja lagi."
+ ],
+ "Ipak se ne vraćam u zemlju. (planirao sam)": [
+  "I'm not going back to my country after all. (I had planned to)",
+  "Saya tidak jadi pulang ke negara saya. (tadinya berencana)"
+ ],
+ "Sada ume da govori kineski.": [
+  "He can speak Chinese now.",
+  "Sekarang dia sudah bisa bahasa Mandarin."
+ ],
+ "Za prošlost ide 没, bez 了. 不…了 znači „više ne“ ili „ipak ne“.": [
+  "For the past use 没, without 了. 不…了 means \"no longer\" or \"not … after all\".",
+  "Untuk masa lalu pakai 没, tanpa 了. 不…了 artinya \"tidak … lagi\" atau \"tidak jadi\"."
+ ],
+ "samo što nije, uskoro će": [
+  "about to, soon",
+  "sebentar lagi, hampir"
+ ],
+ "{要} / {快要} / {快} / {就要} + glagol + {了}": [
+  "{要} / {快要} / {快} / {就要} + verb + {了}",
+  "{要} / {快要} / {快} / {就要} + kata kerja + {了}"
+ ],
+ "vreme + {就要} + glagol + {了}": [
+  "time + {就要} + verb + {了}",
+  "waktu + {就要} + kata kerja + {了}"
+ ],
+ "{快} + broj / doba + {了} → 快八点了": [
+  "{快} + number / time + {了} → 快八点了",
+  "{快} + angka / waktu + {了} → 快八点了"
+ ],
+ "Sve četiri varijante znače da će se nešto desiti uskoro. Na kraju obavezno ide 了.\nNajvažnije za ispit: ako u rečenici postoji tačno vreme (明天, 八点, 下个月), stavi 就要…了. 快要…了 i 快…了 tada su greška.": [
+  "All four forms mean something will happen soon. 了 must go at the end.\nMost important for the exam: if the sentence has an exact time (明天, 八点, 下个月), use 就要…了. 快要…了 and 快…了 are then wrong.",
+  "Keempat bentuk artinya sesuatu akan segera terjadi. Di akhir wajib ada 了.\nPaling penting untuk ujian: kalau kalimatnya punya waktu pasti (明天, 八点, 下个月), pakai 就要…了. Kalau begitu, 快要…了 dan 快…了 salah."
+ ],
+ "Zima samo što nije stigla.": [
+  "Winter is almost here.",
+  "Musim dingin sudah hampir tiba."
+ ],
+ "Požuri, počinje čas.": [
+  "Hurry up, class is about to start.",
+  "Cepat, kelas mau mulai."
+ ],
+ "Moja sestra se već sledećeg meseca udaje.": [
+  "My older sister is getting married next month.",
+  "Kakak perempuan saya bulan depan sudah akan menikah."
+ ],
+ "Skoro je osam, vreme je za ustajanje.": [
+  "It's almost eight, time to get up.",
+  "Sudah hampir jam delapan, waktunya bangun."
+ ],
+ "Još nedelju dana i počinje zimski raspust.": [
+  "One more week and the winter holiday starts.",
+  "Seminggu lagi libur musim dingin mulai."
+ ],
+ "Postoji tačno vreme (下个月) → 就要.": [
+  "There's an exact time (下个月) → 就要.",
+  "Ada waktu pasti (下个月) → 就要."
+ ],
+ "八点 je tačno vreme.": [
+  "八点 is an exact time.",
+  "八点 adalah waktu pasti."
+ ],
+ "要 ide ispred glagola ili prideva, ne ispred subjekta.": [
+  "要 goes before the verb or adjective, not before the subject.",
+  "要 ditaruh sebelum kata kerja atau kata sifat, bukan sebelum subjek."
+ ],
+ "地 — kako radiš nešto": [
+  "地 — how you do something",
+  "地 — cara melakukan sesuatu"
+ ],
+ "prilog ispred glagola": [
+  "an adverb before the verb",
+  "keterangan sebelum kata kerja"
+ ],
+ "pridev + {地} + glagol": [
+  "adj. + {地} + verb",
+  "adj. + {地} + kata kerja"
+ ],
+ "AABB + {地} + glagol": [
+  "AABB + {地} + verb",
+  "AABB + {地} + kata kerja"
+ ],
+ "地 (čita se de) pretvara pridev u prilog i stoji ispred glagola. Tri čestice „de“:\n• 的 + imenica: 漂亮的衣服\n• 地 + glagol: 高兴地说\n• glagol + 得 + ocena: 说得很好": [
+  "地 (read de) turns an adjective into an adverb and stands before the verb. The three \"de\" particles:\n• 的 + noun: 漂亮的衣服\n• 地 + verb: 高兴地说\n• verb + 得 + how well: 说得很好",
+  "地 (dibaca de) mengubah kata sifat jadi keterangan dan ditaruh sebelum kata kerja. Tiga partikel \"de\":\n• 的 + kata benda: 漂亮的衣服\n• 地 + kata kerja: 高兴地说\n• kata kerja + 得 + penilaian: 说得很好"
+ ],
+ "Radosno je rekla da se sestra udaje.": [
+  "She said happily that her sister is getting married.",
+  "Dia berkata dengan senang bahwa kakaknya akan menikah."
+ ],
+ "Svi učenici vredno uče.": [
+  "The students are all studying hard.",
+  "Semua siswa belajar dengan giat."
+ ],
+ "Zabrinuto mi je rekao: „Hajde, požuri!“": [
+  "He said to me anxiously: \"Come on, hurry up!\"",
+  "Dia berkata kepada saya dengan cemas: \"Ayo, cepat!\""
+ ],
+ "Ispred glagola ide 地.": [
+  "Before a verb use 地.",
+  "Sebelum kata kerja pakai 地."
+ ],
+ "Ocena iza glagola → 得.": [
+  "A judgement after the verb → 得.",
+  "Penilaian sesudah kata kerja → 得."
+ ],
+ "Rečenice bez subjekta": [
+  "Sentences without a subject",
+  "Kalimat tanpa subjek"
+ ],
+ "vreme i čestitke": [
+  "weather and wishes",
+  "cuaca dan ucapan selamat"
+ ],
+ "{祝你} + želja": [
+  "{祝你} + a wish",
+  "{祝你} + harapan"
+ ],
+ "Za vremenske prilike i želje subjekat nije potreban.": [
+  "Weather and wishes don't need a subject.",
+  "Untuk cuaca dan ucapan selamat, subjek tidak perlu."
+ ],
+ "Pada kiša, jesi li poneo kišobran?": [
+  "It's raining, did you bring an umbrella?",
+  "Hujan, kamu bawa payung?"
+ ],
+ "Srećan rođendan!": [
+  "Happy birthday!",
+  "Selamat ulang tahun!"
+ ],
+ "Srećno na ispitu!": [
+  "Good luck with your exam!",
+  "Semoga ujianmu lancar!"
+ ],
+ "male, a česte fraze": [
+  "small but common phrases",
+  "frasa kecil yang sering dipakai"
+ ],
+ "{该} + glagol + {了} → vreme je da…": [
+  "{该} + verb + {了} → it's time to …",
+  "{该} + kata kerja + {了} → sudah waktunya …"
+ ],
+ "{都} + vreme/broj + {了} → već je (čak)…": [
+  "{都} + time/number + {了} → it's already …",
+  "{都} + waktu/angka + {了} → sudah … (bahkan)"
+ ],
+ "pridev + {着呢} → baš je…": [
+  "adj. + {着呢} → really …",
+  "adj. + {着呢} → … sekali"
+ ],
+ "glagol + {什么}？ → šta ima da…": [
+  "verb + {什么}？ → what's there to … (= don't)",
+  "kata kerja + {什么}？ → buat apa … (= jangan)"
+ ],
+ "{要是} …，{就} … → ako …, onda …": [
+  "{要是} …，{就} … → if …, then …",
+  "{要是} …，{就} … → kalau …, maka …"
+ ],
+ "都 ovde ne znači „svi“ nego „već“, i izgovara se nenaglašeno. 着呢 se čita zhene i isto je što i 很, samo u govoru. 什么 u 着什么急 nije pravo pitanje, nego neslaganje. 啦 = 了 + 啊.": [
+  "Here 都 doesn't mean \"all\" but \"already\", and it's unstressed. 着呢 is read zhene and means the same as 很, only in speech. 什么 in 着什么急 isn't a real question but disagreement. 啦 = 了 + 啊.",
+  "Di sini 都 bukan \"semua\" tetapi \"sudah\", dan diucapkan tanpa tekanan. 着呢 dibaca zhene dan artinya sama dengan 很, hanya dalam percakapan. 什么 dalam 着什么急 bukan pertanyaan sungguhan, tetapi tanda tidak setuju. 啦 = 了 + 啊."
+ ],
+ "Sat mi je stao, vreme je da se promeni baterija.": [
+  "My watch has stopped; it's time to change the battery.",
+  "Jam tangan saya mati, sudah waktunya ganti baterai."
+ ],
+ "Već je deset do osam, hajdemo!": [
+  "It's already ten to eight, let's go!",
+  "Sudah jam delapan kurang sepuluh, ayo cepat!"
+ ],
+ "Šta se nerviraš? Ima još vremena.": [
+  "What are you worried about? It's still early.",
+  "Buat apa buru-buru? Masih pagi."
+ ],
+ "Šta se smeješ?": [
+  "What are you laughing at?",
+  "Kamu ketawa kenapa?"
+ ],
+ "Ako mi ne daju da radim, neću se udati.": [
+  "If they won't let me work, I won't get married.",
+  "Kalau saya tidak boleh bekerja, saya tidak mau menikah."
+ ],
+ "真 ne može u opis ispred imenice, tu ide 很.": [
+  "真 can't describe a noun (before 的 + noun); use 很 there.",
+  "真 tidak bisa menerangkan kata benda (sebelum 的 + kata benda); pakai 很."
+ ],
+ "结婚 nema objekat, kaže se 跟…结婚, kao naše „udati se za“.": [
+  "结婚 takes no object; say 跟…结婚 (\"marry with someone\").",
+  "结婚 tidak bisa diikuti objek; pakai 跟…结婚 (\"menikah dengan …\")."
+ ],
+ "voleti": [
+  "to love",
+  "suka, cinta"
+ ],
+ "Volim klizanje, a i skijanje.": [
+  "I love ice skating, and skiing too.",
+  "Saya suka seluncur es, juga suka ski."
+ ],
+ "klizati (se)": [
+  "to ice-skate",
+  "main seluncur es"
+ ],
+ "Umeš li da klizaš?": [
+  "Can you ice-skate?",
+  "Kamu bisa seluncur es?"
+ ],
+ "skijati": [
+  "to ski",
+  "main ski"
+ ],
+ "Zimi idemo na skijanje.": [
+  "In winter we go skiing.",
+  "Musim dingin kami pergi main ski."
+ ],
+ "zavičaj": [
+  "home town",
+  "kampung halaman"
+ ],
+ "Moj zavičaj je lep.": [
+  "My home town is beautiful.",
+  "Kampung halaman saya indah."
+ ],
+ "voda": [
+  "water",
+  "air"
+ ],
+ "Kod nas ima i planina i vode.": [
+  "Where we live there are mountains and rivers.",
+  "Di tempat kami ada gunung dan sungai."
+ ],
+ "poznat": [
+  "famous",
+  "terkenal"
+ ],
+ "Ovo je poznato izletište.": [
+  "This is a famous scenic area.",
+  "Ini kawasan wisata yang terkenal."
+ ],
+ "pejzaž": [
+  "scenery",
+  "pemandangan"
+ ],
+ "Pejzaž na planini je prelep.": [
+  "The scenery on the mountain is really beautiful.",
+  "Pemandangan di gunung indah sekali."
+ ],
+ "oblast, zona": [
+  "area, district",
+  "kawasan, daerah"
+ ],
+ "Ovo je turistička zona.": [
+  "This is a scenic area.",
+  "Ini kawasan wisata."
+ ],
+ "putovati turistički": [
+  "to travel, to tour",
+  "berwisata"
+ ],
+ "Dolazi mnogo turista.": [
+  "Lots of people come to travel here.",
+  "Banyak orang yang datang berwisata."
+ ],
+ "naročito": [
+  "especially",
+  "terutama"
+ ],
+ "Volim sport, naročito fudbal.": [
+  "I love sport, especially football.",
+  "Saya suka olahraga, terutama sepak bola."
+ ],
+ "prijatno sveže": [
+  "pleasantly cool",
+  "sejuk"
+ ],
+ "U planini je prijatno sveže.": [
+  "It's nice and cool in the mountains.",
+  "Di gunung sejuk."
+ ],
+ "skloniti se od vrućine": [
+  "to escape the summer heat",
+  "menghindari panas musim panas"
+ ],
+ "Leti se ide u planinu, da se pobegne od vrućine.": [
+  "In summer people go to the mountains to escape the heat.",
+  "Musim panas orang pergi ke gunung untuk menghindari panas."
+ ],
+ "domaćinstvo, porodica": [
+  "household, family",
+  "keluarga, rumah tangga"
+ ],
+ "Tamo mnoge porodice vode restorane.": [
+  "Many families there run restaurants.",
+  "Di sana banyak keluarga yang mengelola restoran."
+ ],
+ "oslanjati se na, živeti od": [
+  "to rely on, to live by",
+  "mengandalkan, hidup dari"
+ ],
+ "Žive od vođenja hotela.": [
+  "They make a living by running hotels.",
+  "Mereka hidup dari mengelola penginapan."
+ ],
+ "voditi (posao)": [
+  "to run (a business)",
+  "mengelola (usaha)"
+ ],
+ "On vodi restoran.": [
+  "He runs a restaurant.",
+  "Dia mengelola sebuah restoran."
+ ],
+ "obogatiti se": [
+  "to get rich",
+  "menjadi kaya"
+ ],
+ "Mnogi su se obogatili.": [
+  "Many people have got rich.",
+  "Banyak orang menjadi kaya."
+ ],
+ "lišće": [
+  "leaves (of a tree)",
+  "daun pohon"
+ ],
+ "Lišće je pocrvenelo.": [
+  "The leaves have all turned red.",
+  "Daun-daun sudah jadi merah."
+ ],
+ "podići, pokupiti (sa zemlje)": [
+  "to pick up (from the ground)",
+  "memungut"
+ ],
+ "Idem da pokupim nekoliko crvenih listova.": [
+  "I'm going to pick up a few red leaves.",
+  "Saya mau memungut beberapa daun merah."
+ ],
+ "crveno jesenje lišće": [
+  "red autumn leaves",
+  "daun merah musim gugur"
+ ],
+ "Crveno lišće je baš lepo!": [
+  "The red leaves are really beautiful!",
+  "Daun merahnya cantik sekali!"
+ ],
+ "nervozan, zabrinut": [
+  "anxious, in a hurry",
+  "cemas, terburu-buru"
+ ],
+ "Ne brini, rano je još.": [
+  "Don't rush, it's still early.",
+  "Jangan buru-buru, masih pagi."
+ ],
+ "baš, jako": [
+  "really, very (spoken)",
+  "sangat, sekali (lisan)"
+ ],
+ "Napolju je baš hladno.": [
+  "It's really cold outside.",
+  "Di luar dingin sekali."
+ ],
+ "sat (ručni)": [
+  "watch",
+  "jam tangan"
+ ],
+ "Pogledaj na sat, koliko je?": [
+  "Have a look at your watch: what time is it?",
+  "Coba lihat jam tanganmu, jam berapa?"
+ ],
+ "loš, pokvaren": [
+  "bad; broken",
+  "jelek; rusak"
+ ],
+ "Telefon mi se pokvario.": [
+  "My phone has broken.",
+  "HP saya rusak."
+ ],
+ "jao!": [
+  "oh no!",
+  "aduh!"
+ ],
+ "Jao, zaboravio sam!": [
+  "Oh no, I forgot!",
+  "Aduh, saya lupa!"
+ ],
+ "stati": [
+  "to stop",
+  "berhenti"
+ ],
+ "Sat mi je stao.": [
+  "My watch has stopped.",
+  "Jam tangan saya mati."
+ ],
+ "trebalo bi, vreme je": [
+  "should; it's time to",
+  "seharusnya; sudah waktunya"
+ ],
+ "Vreme je za spavanje.": [
+  "It's time to sleep.",
+  "Sudah waktunya tidur."
+ ],
+ "baterija": [
+  "battery",
+  "baterai"
+ ],
+ "Treba promeniti bateriju.": [
+  "The battery needs changing.",
+  "Sudah waktunya ganti baterai."
+ ],
+ "zakasniti": [
+  "to be late",
+  "terlambat"
+ ],
+ "Izvini, zakasnio sam.": [
+  "Sorry, I'm late.",
+  "Maaf, saya terlambat."
+ ],
+ "lepa stvar, dobra vest": [
+  "good thing, good news",
+  "hal baik, kabar baik"
+ ],
+ "Kakva je to dobra vest?": [
+  "What's the good news?",
+  "Ada kabar baik apa?"
+ ],
+ "loša stvar": [
+  "bad thing",
+  "hal buruk"
+ ],
+ "To nije loša stvar.": [
+  "That's not a bad thing.",
+  "Itu bukan hal buruk."
+ ],
+ "了 + 啊, uzvik ili pitanje": [
+  "了 + 啊, in exclamations or questions",
+  "了 + 啊, untuk seruan atau pertanyaan"
+ ],
+ "Pada sneg!": [
+  "It's snowing!",
+  "Turun salju!"
+ ],
+ "majka": [
+  "mother",
+  "ibu"
+ ],
+ "Stiglo mi je pismo od majke.": [
+  "I've got a letter from my mother.",
+  "Ibu saya mengirim surat."
+ ],
+ "otac": [
+  "father",
+  "ayah"
+ ],
+ "Njegov otac je lekar.": [
+  "His father is a doctor.",
+  "Ayahnya dokter."
+ ],
+ "gradi prilog (-o)": [
+  "makes an adverb (-ly)",
+  "membentuk keterangan (dengan …)"
+ ],
+ "Radosno se nasmejao.": [
+  "He laughed happily.",
+  "Dia tertawa dengan senang."
+ ],
+ "venčati se": [
+  "to get married",
+  "menikah"
+ ],
+ "Venčavaju se već sledećeg meseca.": [
+  "They're getting married next month.",
+  "Mereka bulan depan sudah akan menikah."
+ ],
+ "razvesti se": [
+  "to get divorced",
+  "bercerai"
+ ],
+ "Razveli su se.": [
+  "They've got divorced.",
+  "Mereka sudah bercerai."
+ ],
+ "verenik": [
+  "fiancé",
+  "tunangan (laki-laki)"
+ ],
+ "Verenik joj ne da da radi.": [
+  "Her fiancé won't let her work.",
+  "Tunangannya tidak mengizinkan dia bekerja."
+ ],
+ "verenica": [
+  "fiancée",
+  "tunangan (perempuan)"
+ ],
+ "Ovo je moja verenica.": [
+  "This is my fiancée.",
+  "Ini tunangan saya."
+ ],
+ "budućnost, ubuduće": [
+  "the future; in the future",
+  "masa depan; nanti"
+ ],
+ "Šta želiš da radiš u budućnosti?": [
+  "What do you want to do in the future?",
+  "Nanti kamu mau kerja apa?"
+ ],
+ "ovako, ovakav": [
+  "like this, this way",
+  "begini, seperti ini"
+ ],
+ "Ne možeš tako da pričaš.": [
+  "You can't talk like that.",
+  "Kamu tidak boleh bicara begitu."
+ ],
+ "onako, onakav": [
+  "like that, that way",
+  "begitu, seperti itu"
+ ],
+ "Ne želim tako da uradim.": [
+  "I don't want to do it like that.",
+  "Saya tidak mau melakukannya begitu."
+ ],
+ "skinuti (odeću)": [
+  "to take off (clothes)",
+  "melepas (baju)"
+ ],
+ "doterati se": [
+  "to dress up",
+  "berdandan"
+ ],
+ "veslati": [
+  "to row a boat",
+  "mendayung perahu"
+ ],
+ "svuda": [
+  "everywhere",
+  "di mana-mana"
+ ],
+ "izgledati, delovati": [
+  "to look, to seem",
+  "kelihatan, tampak"
+ ],
+ "hot pot": [
+  "hot pot",
+  "hot pot (huoguo)"
+ ],
+ "praviti (Sneška)": [
+  "to pile up (make a snowman)",
+  "menumpuk (membuat boneka salju)"
+ ],
+ "okolina grada": [
+  "the outskirts of the city",
+  "pinggiran kota"
+ ],
+ "sneg u pravo vreme donosi dobru žetvu": [
+  "timely snow promises a good harvest",
+  "salju yang tepat waktu menandakan panen yang baik"
+ ],
+ "Duva vetar, danas je baš hladno, zima samo što nije stigla.": [
+  "The wind is blowing and it's really cold today; winter is almost here.",
+  "Angin bertiup, hari ini dingin sekali, musim dingin sudah hampir tiba."
+ ],
+ "Tijen Fang ne voli zimu, a Džang Dung voli, jer voli i klizanje i skijanje.": [
+  "Tian Fang doesn't like winter, but Zhang Dong does, because he loves ice skating and skiing.",
+  "Tian Fang tidak suka musim dingin, Zhang Dong suka, karena dia suka seluncur es dan ski."
+ ],
+ "Džang Dungov zavičaj je poznato izletište, turista ima cele godine, naročito leti.": [
+  "Zhang Dong's home town is a famous scenic area; people visit all year round, especially in summer.",
+  "Kampung halaman Zhang Dong adalah kawasan wisata terkenal; sepanjang tahun ada yang berwisata, terutama musim panas."
+ ],
+ "Mnoge porodice su se tamo obogatile vodeći hotele i restorane.": [
+  "Many families there have got rich by running hotels and restaurants.",
+  "Banyak keluarga di sana menjadi kaya dari mengelola penginapan dan restoran."
+ ],
+ "Lišće je pocrvenelo i Tijen Fang hoće da pokupi koji list.": [
+  "The leaves have turned red and Tian Fang wants to pick up a few red leaves.",
+  "Daun-daun sudah merah, Tian Fang mau memungut beberapa daun merah."
+ ],
+ "Džang Dung je nervozno rekao: „Pusti to, počinje čas!“": [
+  "Zhang Dong said anxiously: \"Stop picking them, class is about to start!\"",
+  "Zhang Dong berkata dengan cemas: \"Jangan dipungut lagi, kelas mau mulai!\""
+ ],
+ "Tijen Fang je pogledala na sat, tek pola osam, ali njen sat je stao i treba mu nova baterija.": [
+  "Tian Fang looked at her watch: only half past seven. But her watch had stopped and needs a new battery.",
+  "Tian Fang melihat jam tangannya: baru setengah delapan. Tapi jam tangannya mati dan perlu ganti baterai."
+ ],
+ "Već je deset do osam, ako ne požure, zakasniće.": [
+  "It's already ten to eight; if they don't hurry they'll be late.",
+  "Sudah jam delapan kurang sepuluh; kalau tidak cepat mereka terlambat."
+ ],
+ "Jamamoto je danas jako srećna jer joj je stiglo pismo od majke.": [
+  "Yamamoto is very happy today because she has got a letter from her mother.",
+  "Yamamoto hari ini senang sekali karena ibunya mengirim surat."
+ ],
+ "Majka u pismu radosno piše da se Jamamotova sestra već sledećeg meseca udaje.": [
+  "In the letter her mother writes happily that Yamamoto's older sister is getting married next month.",
+  "Di surat itu ibunya menulis dengan senang bahwa kakak Yamamoto bulan depan akan menikah."
+ ],
+ "Meri misli da je to brzo, jer je sestra tek našla posao.": [
+  "Mary thinks that's quick, because the sister has only just found a job.",
+  "Mary merasa itu cepat, karena kakaknya baru saja dapat pekerjaan."
+ ],
+ "Sestrin verenik ne želi da ona radi, pa posle svadbe više neće raditi.": [
+  "The sister's fiancé doesn't want her to work, so after the wedding she won't work any more.",
+  "Tunangan kakaknya tidak mau dia bekerja, jadi setelah menikah dia tidak bekerja lagi."
+ ],
+ "Jamamoto nije kao sestra, ona voli da radi.": [
+  "Yamamoto isn't like her sister; she likes working.",
+  "Yamamoto berbeda dengan kakaknya, dia suka bekerja."
+ ],
+ "Kaže: „Ako mi ne daju da radim, neću se udati.“": [
+  "She says: \"If they won't let me work, I won't get married.\"",
+  "Dia bilang: \"Kalau saya tidak boleh bekerja, saya tidak mau menikah.\""
+ ],
+ "Decembar je, zahladnelo je.": [
+  "It's December now and it has got cold.",
+  "Sudah bulan Desember, cuaca sudah dingin."
+ ],
+ "Marko ima ispit već dvadeset osmog ovog meseca i malo je nervozan.": [
+  "Marko has an exam on the 28th of this month and is a bit anxious.",
+  "Marko tanggal 28 bulan ini sudah ujian, dia agak cemas."
+ ],
+ "Ranije je išao na spavanje u ponoć, sada više ne ide tako kasno.": [
+  "He used to go to bed at midnight; now he doesn't stay up that late any more.",
+  "Dulu dia tidur jam dua belas malam, sekarang tidak tidur selarut itu lagi."
+ ],
+ "Kad je jutros ustao, već je bilo osam.": [
+  "When he got up this morning it was already eight.",
+  "Waktu dia bangun pagi ini, sudah jam delapan."
+ ],
+ "„Jao, zakasniću!“ Sat mu se pokvario, vreme je za novi.": [
+  "\"Oh no, I'll be late!\" His watch is broken; it's time to replace it.",
+  "\"Aduh, saya bakal terlambat!\" Jam tangannya rusak, sudah waktunya diganti."
+ ],
+ "Drug Lin se nasmejao: „Šta se nerviraš? Danas je subota, nema časa!“": [
+  "His friend Xiao Lin laughed: \"What are you rushing for? It's Saturday, there's no class!\"",
+  "Temannya, Xiao Lin, tertawa: \"Buat apa buru-buru? Hari ini Sabtu, tidak ada kelas!\""
+ ],
+ "I Marko se nasmejao, pa su veseli zajedno otišli u biblioteku da uče.": [
+  "Marko laughed too, and they happily went to the library together to study.",
+  "Marko juga tertawa, lalu mereka dengan senang pergi ke perpustakaan bersama untuk belajar."
+ ],
+ "Posle ispita počinje zimski raspust i Marko bi da ide na skijanje.": [
+  "After the exams the winter holiday starts, and Marko wants to go skiing.",
+  "Setelah ujian, libur musim dingin mulai, dan Marko ingin main ski."
+ ],
+ "明天 je tačno vreme → 就要…了.": [
+  "明天 is an exact time → 就要…了.",
+  "明天 adalah waktu pasti → 就要…了."
+ ],
+ "快…了 = samo što nije. Samo 就 nije dovoljno, treba 就要.": [
+  "快…了 = about to. 就 alone isn't enough; you need 就要.",
+  "快…了 = hampir. 就 saja tidak cukup; perlu 就要."
+ ],
+ "该…了 = vreme je da…": [
+  "该…了 = it's time to …",
+  "该…了 = sudah waktunya …"
+ ],
+ "都…了 = već je (kasno).": [
+  "都…了 = it's already (late).",
+  "都…了 = sudah (larut)."
+ ],
+ "不…了 = više ne.": [
+  "不…了 = no longer.",
+  "不…了 = tidak … lagi."
+ ],
+ "Ispred glagola → 地.": [
+  "Before a verb → 地.",
+  "Sebelum kata kerja → 地."
+ ],
+ "Iza glagola, ocena → 得.": [
+  "After a verb, a judgement → 得.",
+  "Sesudah kata kerja, penilaian → 得."
+ ],
+ "Ispred imenice → 的.": [
+  "Before a noun → 的.",
+  "Sebelum kata benda → 的."
+ ],
+ "着呢 = baš je rano, ima vremena.": [
+  "着呢 = it's really early, there's time.",
+  "着呢 = masih pagi sekali, masih ada waktu."
+ ],
+ "尤其是 = naročito.": [
+  "尤其是 = especially.",
+  "尤其是 = terutama."
+ ],
+ "靠 = oslanjajući se na.": [
+  "靠 = by relying on.",
+  "靠 = dengan mengandalkan."
+ ],
+ "要是 … 就 … = ako …, onda …": [
+  "要是 … 就 … = if …, then …",
+  "要是 … 就 … = kalau …, maka …"
+ ],
+ "Posle udaje više neće raditi.": [
+  "After she marries she won't work any more.",
+  "Setelah menikah dia tidak akan bekerja lagi."
+ ],
+ "Mom satu treba promeniti bateriju.": [
+  "It's time to change my watch's battery.",
+  "Jam tangan saya sudah waktunya ganti baterai."
+ ],
+ "Ako mi ne daju da radim, neću se venčati.": [
+  "If they won't let me work, I won't get married.",
+  "Kalau saya tidak boleh bekerja, saya tidak mau menikah."
+ ],
+ "Tačno vreme → 就要.": [
+  "Exact time → 就要.",
+  "Waktu pasti → 就要."
+ ],
+ "要 ide iza subjekta.": [
+  "要 goes after the subject.",
+  "要 ditaruh sesudah subjek."
+ ],
+ "真 ne ide u opis ispred imenice.": [
+  "真 doesn't describe a noun.",
+  "真 tidak dipakai untuk menerangkan kata benda."
+ ],
+ "Samo što nije počela kiša.": [
+  "It's about to rain.",
+  "Sebentar lagi hujan."
+ ],
+ "Vreme je za ustajanje.": [
+  "It's time to get up.",
+  "Sudah waktunya bangun."
+ ],
+ "Danas ipak ne idem.": [
+  "I'm not going today after all.",
+  "Hari ini saya tidak jadi pergi."
+ ],
+ "Već je osam!": [
+  "It's already eight!",
+  "Sudah jam delapan!"
+ ],
+ "tačno vreme → 就要": [
+  "exact time → 就要",
+  "waktu pasti → 就要"
+ ],
+ "Prekosutra nam je ispit.": [
+  "We have an exam the day after tomorrow.",
+  "Lusa kami ujian."
+ ],
+ "Šta se nerviraš? Još je rano.": [
+  "What are you rushing for? It's still early.",
+  "Buat apa buru-buru? Masih pagi."
+ ],
+ "Ako pada kiša, neću ići.": [
+  "If it rains, I won't go.",
+  "Kalau hujan, saya tidak pergi."
+ ],
+ "Kakvo je sada vreme?": [
+  "What's the weather like now?",
+  "Cuacanya sekarang bagaimana?"
+ ],
+ "Sada je zima, zahladnelo je, često duva.": [
+  "It's winter now; it has got cold and it's often windy.",
+  "Sekarang musim dingin, cuaca sudah dingin, sering berangin."
+ ],
+ "Kada ti je ispit?": [
+  "When is your exam?",
+  "Kapan kamu ujian?"
+ ],
+ "Ispit mi je već dvadeset osmog.": [
+  "My exam is already on the 28th of this month.",
+  "Saya tanggal 28 bulan ini sudah ujian."
+ ],
+ "Da li je tvoj zavičaj poznat? Kakav je tamo pejzaž?": [
+  "Is your home town famous? What's the scenery like there?",
+  "Kampung halamanmu terkenal? Pemandangannya bagaimana?"
+ ],
+ "Moj zavičaj nije veliki, ali je lep i leti ima mnogo turista.": [
+  "My home town isn't big, but the scenery is beautiful and many people visit in summer.",
+  "Kampung halaman saya tidak besar, tetapi pemandangannya indah, musim panas banyak yang berwisata."
+ ],
+ "Umeš li da skijaš?": [
+  "Can you ski?",
+  "Kamu bisa main ski?"
+ ],
+ "Umem da klizam, ali ne umem da skijam. Baš bih da naučim.": [
+  "I can ice-skate but I can't ski. I'd really like to learn.",
+  "Saya bisa seluncur es, tetapi tidak bisa ski. Saya ingin sekali belajar."
+ ],
+ "U budućnosti želim da radim u Kini.": [
+  "In the future I want to work in China.",
+  "Nanti saya ingin bekerja di Tiongkok."
+ ],
+ "1 tačno · 2 netačno (u tekstu toga nema) · 3 tačno · 4 tačno · 5 netačno, to je jesenja aktivnost": [
+  "1 true · 2 false (the text doesn't say that) · 3 true · 4 true · 5 false, that's an autumn activity",
+  "1 benar · 2 salah (tidak ada di teks) · 3 benar · 4 benar · 5 salah, itu kegiatan musim gugur"
+ ]
+}

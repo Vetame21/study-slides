@@ -1,0 +1,8094 @@
+{
+ "l": [
+  {
+   "n": 7,
+   "zh": "我们那儿的冬天跟北京一样冷",
+   "p": "Wǒmen nàr de dōngtiān gēn Běijīng yíyàng lěng",
+   "sr": "Zima je kod nas hladna kao u Pekingu",
+   "pg": "108–124",
+   "g": [
+    {
+     "t": "A 跟 B 一样",
+     "s": "isto je kao, isto toliko",
+     "f": [
+      "A {跟} B {一样}",
+      "A {跟} B {一样} + pridev",
+      "A {跟} B {一样} + glagol (喜欢, 想, 会…)",
+      "A {跟} B {不一样} (+ pridev)"
+     ],
+     "x": "Kad su dve stvari iste, koristi 跟…一样. 跟 znači „sa“, a 一样 „isto“, pa bukvalno kažeš „A sa B isto“. Ako hoćeš da kažeš u čemu su iste, pridev ide na sam kraj, posle 一样.<br>Pitanje praviš sa 吗 ili sa 一样不一样. Za odrični oblik 不 ide ispred 一样, a ne ispred prideva.<br>Ceo izraz može da stoji i ispred imenice, uz 的: 跟你这本一样的词典 = rečnik isti kao ovaj tvoj.",
+     "r": "Na srpskom kažeš „hladno <b>kao</b> u Pekingu“: prvo pridev, pa poređenje. Na kineskom je obrnuto: prvo poređenje, pa pridev: „sa Pekingom isto hladno“. Slično je našem „isto <b>kao</b>“, samo što umesto „kao“ stoji „sa“.",
+     "e": [
+      [
+       "这个箱子跟那个箱子一样。",
+       "Zhège xiāngzi gēn nàge xiāngzi yíyàng.",
+       "Ovaj kofer je isti kao onaj.",
+       "这个箱子<i>跟</i>那个箱子<i>一样</i>。"
+      ],
+      [
+       "我弟弟跟我一样高。",
+       "Wǒ dìdi gēn wǒ yíyàng gāo.",
+       "Moj brat je visok koliko i ja.",
+       "我弟弟<i>跟</i>我<i>一样</i>高。"
+      ],
+      [
+       "她跟我一样喜欢听音乐。",
+       "Tā gēn wǒ yíyàng xǐhuan tīng yīnyuè.",
+       "Ona voli da sluša muziku isto kao i ja.",
+       "她<i>跟</i>我<i>一样</i>喜欢听音乐。"
+      ],
+      [
+       "他考得跟你一样好。",
+       "Tā kǎo de gēn nǐ yíyàng hǎo.",
+       "On je uradio ispit dobro kao i ti.",
+       "他考得<i>跟</i>你<i>一样</i>好。"
+      ],
+      [
+       "这件衣服跟那件价钱不一样。",
+       "Zhè jiàn yīfu gēn nà jiàn jiàqián bù yíyàng.",
+       "Cena ove i one odeće nije ista.",
+       "这件衣服<i>跟</i>那件价钱<i>不一样</i>。"
+      ],
+      [
+       "我买了一本跟你这本一样的词典。",
+       "Wǒ mǎi le yì běn gēn nǐ zhè běn yíyàng de cídiǎn.",
+       "Kupio sam rečnik isti kao ovaj tvoj.",
+       "我买了一本<i>跟</i>你这本<i>一样</i>的词典。"
+      ]
+     ],
+     "w": [
+      [
+       "今天跟昨天冷一样。",
+       "今天跟昨天一样冷。",
+       "Jīntiān gēn zuótiān yíyàng lěng.",
+       "Pridev ide posle 一样."
+      ],
+      [
+       "我们班的学生比他们班一样多。",
+       "我们班的学生跟他们班一样多。",
+       "Wǒmen bān de xuésheng gēn tāmen bān yíyàng duō.",
+       "Sa 一样 ide 跟, nikad 比."
+      ],
+      [
+       "我们国家跟中国一样气候。",
+       "我们国家的气候跟中国一样。",
+       "Wǒmen guójiā de qìhòu gēn Zhōngguó yíyàng.",
+       "Ono što poredimo (klima) ide na početak."
+      ]
+     ]
+    },
+    {
+     "t": "A 比 B · A 没有 B",
+     "s": "ponavljanje: više nego, manje nego",
+     "f": [
+      "A {比} B + pridev (+ koliko)",
+      "A {没有} B ({这么/那么}) + pridev"
+     ],
+     "x": "Da bi pričao o razlikama, uz 一样 trebaju ti i ova dva oblika. 比 = „više od“, a razlika ide na kraj. 没有 = „nije toliko … koliko“.",
+     "r": "比 je naše „od“ ili „nego“: 我比他大 = stariji sam <b>od</b> njega. Pridev se ne menja, pa nema „stariji“, samo „velik“. Zato pogrešno zvuči *我比他很大: kod 比 nikad ne ide 很.",
+     "e": [
+      [
+       "北京比我们那儿早七个小时。",
+       "Běijīng bǐ wǒmen nàr zǎo qī gè xiǎoshí.",
+       "Peking je sedam sati ispred nas.",
+       "北京<i>比</i>我们那儿早七个小时。"
+      ],
+      [
+       "我们那儿夏天没有北京这么热。",
+       "Wǒmen nàr xiàtiān méiyǒu Běijīng zhème rè.",
+       "Kod nas leti nije ovako vruće kao u Pekingu.",
+       "我们那儿夏天<i>没有</i>北京<i>这么</i>热。"
+      ],
+      [
+       "这本比那本容易一点儿。",
+       "Zhè běn bǐ nà běn róngyì yìdiǎnr.",
+       "Ova knjiga je malo lakša od one.",
+       "这本<i>比</i>那本容易一点儿。"
+      ],
+      [
+       "这儿比那儿冷得多。",
+       "Zhèr bǐ nàr lěng de duō.",
+       "Ovde je mnogo hladnije nego tamo.",
+       "这儿<i>比</i>那儿冷得多。"
+      ]
+     ],
+     "w": [
+      [
+       "我比他很大。",
+       "我比他大得多。",
+       "Wǒ bǐ tā dà de duō.",
+       "Uz 比 ne ide 很. Za „mnogo“ kaži 得多 ili 多了."
+      ]
+     ]
+    },
+    {
+     "t": "不但……而且……",
+     "s": "ne samo … nego i",
+     "f": [
+      "S {不但} …，{而且} (还/也) … → isti subjekat",
+      "{不但} S₁ …，{而且} S₂ {也} … → dva subjekta"
+     ],
+     "x": "Druga rečenica dodaje nešto jače od prve. Pazi samo na mesto 不但:<br>• jedan subjekat → 不但 ide <b>posle</b> njega: 他不但…<br>• dva različita subjekta → 不但 ide <b>ispred</b> prvog: 不但他…",
+     "r": "Isto kao naše „ne samo … nego i“. I na srpskom pomeraš „ne samo“: „On <b>ne samo</b> da govori…“ ali „<b>Ne samo</b> on, nego i sestra…“. Prati srpski osećaj i pogodićeš mesto.",
+     "e": [
+      [
+       "他不但会说英语，而且还会说法语。",
+       "Tā búdàn huì shuō Yīngyǔ, érqiě hái huì shuō Fǎyǔ.",
+       "On ne samo da govori engleski, nego govori i francuski.",
+       "他<i>不但</i>会说英语，<i>而且</i>还会说法语。"
+      ],
+      [
+       "她不但喜欢唱歌，而且唱得不错。",
+       "Tā búdàn xǐhuan chànggē, érqiě chàng de búcuò.",
+       "Ne samo da voli da peva, nego i dobro peva.",
+       "她<i>不但</i>喜欢唱歌，<i>而且</i>唱得不错。"
+      ],
+      [
+       "不但她会说汉语，而且她妹妹也会说汉语。",
+       "Búdàn tā huì shuō Hànyǔ, érqiě tā mèimei yě huì shuō Hànyǔ.",
+       "Ne samo ona, nego i njena sestra govori kineski.",
+       "<i>不但</i>她会说汉语，<i>而且</i>她妹妹<i>也</i>会说汉语。"
+      ],
+      [
+       "那儿的冬天不但常下雪，而且下得很大。",
+       "Nàr de dōngtiān búdàn cháng xiàxuě, érqiě xià de hěn dà.",
+       "Zimi tamo ne samo da često pada sneg, nego pada jako.",
+       "那儿的冬天<i>不但</i>常下雪，<i>而且</i>下得很大。"
+      ]
+     ],
+     "w": [
+      [
+       "不但他学汉语，而且还学日语。",
+       "他不但学汉语，而且还学日语。",
+       "Tā búdàn xué Hànyǔ, érqiě hái xué Rìyǔ.",
+       "Isti subjekat → 不但 ide posle njega."
+      ]
+     ]
+    },
+    {
+     "t": "对……感兴趣",
+     "s": "zanima me…",
+     "f": [
+      "S {对} X (很) {感兴趣}",
+      "S {对} X {不感兴趣}",
+      "S {对} X {产生了兴趣}"
+     ],
+     "x": "Ono što te zanima stoji između 对 i 感兴趣, dakle <b>ispred</b> glagola. 产生兴趣 znači da se interesovanje tek pojavilo („zainteresovao sam se“). 只是 ispred znači „samo, jedino“.",
+     "r": "Na srpskom „zanima me istorija“ ili „zainteresovan sam <b>za</b> istoriju“. 对 radi posao našeg „za“, ali cela grupa dolazi pre glagola: „ja za istoriju osećam interes“.",
+     "e": [
+      [
+       "我对中国历史很感兴趣。",
+       "Wǒ duì Zhōngguó lìshǐ hěn gǎnxìngqù.",
+       "Veoma me zanima kineska istorija.",
+       "我<i>对</i>中国历史很<i>感兴趣</i>。"
+      ],
+      [
+       "你怎么对历史产生兴趣了？",
+       "Nǐ zěnme duì lìshǐ chǎnshēng xìngqù le?",
+       "Kako si se zainteresovao za istoriju?",
+       "你怎么<i>对</i>历史产生兴趣了？"
+      ],
+      [
+       "我只是感兴趣，不打算研究。",
+       "Wǒ zhǐshì gǎnxìngqù, bù dǎsuàn yánjiū.",
+       "Samo me zanima, ne planiram da to izučavam.",
+       "我只是<i>感兴趣</i>，不打算研究。"
+      ]
+     ],
+     "w": [
+      [
+       "我很感兴趣中国电影。",
+       "我对中国电影很感兴趣。",
+       "Wǒ duì Zhōngguó diànyǐng hěn gǎnxìngqù.",
+       "感兴趣 ne može da ima objekat iza sebe, potrebno je 对."
+      ]
+     ]
+    },
+    {
+     "t": "好了，……",
+     "s": "dobro, dosta o tome",
+     "f": [
+      "{好了}，不…了。",
+      "{好了}，(我们该)…了。"
+     ],
+     "x": "Kad hoćeš da prekineš temu ili radnju, počni sa 好了.",
+     "r": "Isto kao naše „Dobro, dosta…“ ili „Ajde, dosta priče“.",
+     "e": [
+      [
+       "好了，不谈考试了。",
+       "Hǎo le, bù tán kǎoshì le.",
+       "Dobro, dosta o ispitu.",
+       "<i>好了</i>，不谈考试了。"
+      ],
+      [
+       "好了，今天先讲到这儿吧。",
+       "Hǎo le, jīntiān xiān jiǎng dào zhèr ba.",
+       "Dobro, za danas ćemo stati ovde.",
+       "<i>好了</i>，今天先讲到这儿吧。"
+      ]
+     ],
+     "w": []
+    }
+   ],
+   "w": [
+    [
+     "国家",
+     "guójiā",
+     "im.",
+     "država, zemlja",
+     "你们国家大不大？",
+     "Nǐmen guójiā dà bu dà?",
+     "Da li je tvoja zemlja velika?"
+    ],
+    [
+     "一样",
+     "yíyàng",
+     "pr.",
+     "isti",
+     "这两个字不一样。",
+     "Zhè liǎng gè zì bù yíyàng.",
+     "Ova dva karaktera nisu ista."
+    ],
+    [
+     "时差",
+     "shíchā",
+     "im.",
+     "vremenska razlika",
+     "有七个小时的时差。",
+     "Yǒu qī gè xiǎoshí de shíchā.",
+     "Razlika je sedam sati."
+    ],
+    [
+     "夜",
+     "yè",
+     "im.",
+     "noć",
+     "我们那儿才夜里一点。",
+     "Wǒmen nàr cái yèlǐ yì diǎn.",
+     "Kod nas je tek jedan noću."
+    ],
+    [
+     "季节",
+     "jìjié",
+     "im.",
+     "godišnje doba",
+     "你最喜欢哪个季节？",
+     "Nǐ zuì xǐhuan nǎgè jìjié?",
+     "Koje godišnje doba najviše voliš?"
+    ],
+    [
+     "春天",
+     "chūntiān",
+     "im.",
+     "proleće",
+     "春天花都开了。",
+     "Chūntiān huā dōu kāi le.",
+     "U proleće je sve procvetalo."
+    ],
+    [
+     "夏天",
+     "xiàtiān",
+     "im.",
+     "leto",
+     "夏天可以去游泳。",
+     "Xiàtiān kěyǐ qù yóuyǒng.",
+     "Leti može da se ide na plivanje."
+    ],
+    [
+     "秋天",
+     "qiūtiān",
+     "im.",
+     "jesen",
+     "北京的秋天最好。",
+     "Běijīng de qiūtiān zuì hǎo.",
+     "Jesen u Pekingu je najlepša."
+    ],
+    [
+     "冬天",
+     "dōngtiān",
+     "im.",
+     "zima",
+     "冬天太冷了。",
+     "Dōngtiān tài lěng le.",
+     "Zima je prehladna."
+    ],
+    [
+     "热",
+     "rè",
+     "pr.",
+     "vruće",
+     "今天比昨天热。",
+     "Jīntiān bǐ zuótiān rè.",
+     "Danas je toplije nego juče."
+    ],
+    [
+     "冷",
+     "lěng",
+     "pr.",
+     "hladno",
+     "外边很冷。",
+     "Wàibiān hěn lěng.",
+     "Napolju je hladno."
+    ],
+    [
+     "刮风",
+     "guā fēng",
+     "gl.",
+     "duva vetar",
+     "昨天刮大风了。",
+     "Zuótiān guā dàfēng le.",
+     "Juče je duvao jak vetar."
+    ],
+    [
+     "下雪",
+     "xià xuě",
+     "gl.",
+     "pada sneg",
+     "那儿常常下雪。",
+     "Nàr chángcháng xiàxuě.",
+     "Tamo često pada sneg."
+    ],
+    [
+     "下雨",
+     "xià yǔ",
+     "gl.",
+     "pada kiša",
+     "下雨了，别出去了。",
+     "Xià Yǔ le, bié chūqu le.",
+     "Pada kiša, nemoj da izlaziš."
+    ],
+    [
+     "不但……而且……",
+     "búdàn … érqiě …",
+     "vezn.",
+     "ne samo … nego i",
+     "这件衣服不但好看，而且便宜。",
+     "Zhè jiàn yīfu búdàn hǎokàn, érqiě piányi.",
+     "Ova odeća nije samo lepa nego i jeftina."
+    ],
+    [
+     "分",
+     "fēn",
+     "im.",
+     "poen, bod",
+     "我考了九十分。",
+     "Wǒ kǎo le jiǔshífēn.",
+     "Dobio sam 90 poena."
+    ],
+    [
+     "得",
+     "dé",
+     "gl.",
+     "dobiti",
+     "我只得了八十分。",
+     "Wǒ zhǐ dé le bāshífēn.",
+     "Dobio sam samo 80 poena."
+    ],
+    [
+     "听写",
+     "tīngxiě",
+     "gl.",
+     "diktat, pisati po diktatu",
+     "今天有听写。",
+     "Jīntiān yǒu tīngxiě.",
+     "Danas imamo diktat."
+    ],
+    [
+     "周末",
+     "zhōumò",
+     "im.",
+     "vikend",
+     "周末你有什么打算？",
+     "Zhōumò nǐ yǒu shénme dǎsuàn?",
+     "Šta planiraš za vikend?"
+    ],
+    [
+     "出去",
+     "chūqu",
+     "gl.",
+     "izaći (odavde)",
+     "我们出去玩儿吧。",
+     "Wǒmen chūqu wánr ba.",
+     "Hajde da izađemo."
+    ],
+    [
+     "历史",
+     "lìshǐ",
+     "im.",
+     "istorija",
+     "他在研究历史。",
+     "Tā zài yánjiū lìshǐ.",
+     "On izučava istoriju."
+    ],
+    [
+     "产生",
+     "chǎnshēng",
+     "gl.",
+     "nastati, pojaviti se",
+     "我对京剧产生了兴趣。",
+     "Wǒ duì jīngjù chǎnshēng le xìngqù.",
+     "Zainteresovao sam se za pekinšku operu."
+    ],
+    [
+     "画册",
+     "huàcè",
+     "im.",
+     "album, ilustrovana knjiga",
+     "我买到了一本画册。",
+     "Wǒ mǎi dào le yì běn huàcè.",
+     "Uspeo sam da kupim album."
+    ],
+    [
+     "研究",
+     "yánjiū",
+     "gl.",
+     "istraživati, izučavati",
+     "你打算研究什么？",
+     "Nǐ dǎsuàn yánjiū shénme?",
+     "Šta planiraš da izučavaš?"
+    ],
+    [
+     "只是",
+     "zhǐshì",
+     "pril.",
+     "samo, jedino",
+     "我只是问问。",
+     "Wǒ zhǐshì wènwen.",
+     "Samo pitam."
+    ],
+    [
+     "老",
+     "lǎo",
+     "pr.",
+     "star",
+     "你喜欢老的还是新的？",
+     "Nǐ xǐhuan lǎo de háishì xīn de?",
+     "Voliš li staro ili novo?"
+    ],
+    [
+     "改革",
+     "gǎigé",
+     "gl.",
+     "reforma, reformisati",
+     "改革以后变化很大。",
+     "Gǎigé yǐhòu biànhuà hěn dà.",
+     "Posle reformi su promene velike."
+    ],
+    [
+     "开放",
+     "kāifàng",
+     "gl.",
+     "otvoriti (se)",
+     "改革开放以后，中国变化很大。",
+     "Gǎigé kāifàng yǐhòu, Zhōngguó biànhuà hěn dà.",
+     "Posle reformi i otvaranja Kina se mnogo promenila."
+    ],
+    [
+     "一切",
+     "yíqiè",
+     "zam.",
+     "sve",
+     "这儿的一切都很好。",
+     "Zhèr de yíqiè dōu hěn hǎo.",
+     "Ovde je sve dobro."
+    ]
+   ],
+   "xw": [
+    [
+     "专业",
+     "zhuānyè",
+     "struka, smer"
+    ],
+    [
+     "速度",
+     "sùdù",
+     "brzina"
+    ],
+    [
+     "想法",
+     "xiǎngfǎ",
+     "ideja, mišljenje"
+    ],
+    [
+     "价格",
+     "jiàgé",
+     "cena"
+    ],
+    [
+     "赛马",
+     "sài mǎ",
+     "trka konja"
+    ],
+    [
+     "国王",
+     "guówáng",
+     "kralj"
+    ],
+    [
+     "上等",
+     "shàngděng",
+     "prvoklasan"
+    ],
+    [
+     "同样",
+     "tóngyàng",
+     "isti, jednak"
+    ]
+   ],
+   "t": [
+    {
+     "t": "罗兰的国家",
+     "b": "Prepričan tekst 1, str. 108",
+     "p": [
+      [
+       "罗兰的国家跟北京有七个小时的时差，北京比那儿早。",
+       "Luólán de guójiā gēn Běijīng yǒu qī gè xiǎoshí de shíchā, Běijīng bǐ nàr zǎo.",
+       "Između Rolandine zemlje i Pekinga je sedam sati razlike, Peking je ispred."
+      ],
+      [
+       "现在北京是上午八点多，那儿才夜里一点多。",
+       "Xiànzài Běijīng shì shàngwǔ bā diǎn duō, nàr cái yèlǐ yì diǎn duō.",
+       "Sada je u Pekingu prošlo osam ujutru, a tamo je tek prošlo jedan noću."
+      ],
+      [
+       "那儿的季节跟北京一样，也有春、夏、秋、冬四个季节。",
+       "Nàr de jìjié gēn Běijīng yíyàng, yě yǒu chūn, xià, qiū, dōng sì gè jìjié.",
+       "Godišnja doba su ista kao u Pekingu, i tamo ih ima četiri."
+      ],
+      [
+       "可是气候跟北京不一样，夏天没有北京这么热。",
+       "Kěshì qìhòu gēn Běijīng bù yíyàng, xiàtiān méiyǒu Běijīng zhème rè.",
+       "Ali klima nije ista, leti nije ovako vruće kao u Pekingu."
+      ],
+      [
+       "冬天跟北京一样冷，但是不常刮大风。",
+       "Dōngtiān gēn Běijīng yíyàng lěng, dànshì bù cháng guā dàfēng.",
+       "Zima je hladna kao u Pekingu, ali jak vetar ne duva često."
+      ],
+      [
+       "那儿冬天不但常常下雪，而且下得很大。",
+       "Nàr dōngtiān búdàn chángcháng xiàxuě, érqiě xià de hěn dà.",
+       "Zimi tamo ne samo da često pada sneg, nego pada jako."
+      ]
+     ],
+     "tf": [
+      [
+       "那儿的时间比北京早七个小时。",
+       "Nàr de shíjiān bǐ Běijīng zǎo qī gè xiǎoshí.",
+       0,
+       "北京比那儿早。",
+       "Běijīng bǐ nàr zǎo."
+      ],
+      [
+       "那儿一年也有四个季节。",
+       "Nàr yì nián yě yǒu sì gè jìjié.",
+       1,
+       "也有春、夏、秋、冬四个季节。",
+       "Yě yǒu chūn, xià, qiū, dōng sì gè jìjié."
+      ],
+      [
+       "那儿的夏天比北京热。",
+       "Nàr de xiàtiān bǐ Běijīng rè.",
+       0,
+       "没有北京这么热。",
+       "Méiyǒu Běijīng zhème rè."
+      ],
+      [
+       "那儿的冬天跟北京一样冷。",
+       "Nàr de dōngtiān gēn Běijīng yíyàng lěng.",
+       1,
+       "冬天跟北京一样冷。",
+       "Dōngtiān gēn Běijīng yíyàng lěng."
+      ],
+      [
+       "那儿冬天常常刮大风。",
+       "Nàr dōngtiān chángcháng guā dàfēng.",
+       0,
+       "不常刮大风。",
+       "Bù cháng guā dàfēng."
+      ],
+      [
+       "那儿冬天雪下得很大。",
+       "Nàr dōngtiān xuě xià de hěn dà.",
+       1,
+       "而且下得很大。",
+       "Érqiě xià de hěn dà."
+      ]
+     ],
+     "q": [
+      [
+       "现在北京上午八点多，罗兰的国家几点？",
+       "Xiànzài Běijīng shàngwǔ bā diǎn duō, Luólán de guójiā jǐ diǎn?",
+       "夜里一点多。",
+       "Yèlǐ yì diǎn duō."
+      ],
+      [
+       "那儿的气候跟北京一样吗？",
+       "Nàr de qìhòu gēn Běijīng yíyàng ma?",
+       "不一样，夏天没有北京热。",
+       "Bù yíyàng, xiàtiān méiyǒu Běijīng rè."
+      ],
+      [
+       "那儿冬天的天气怎么样？",
+       "Nàr dōngtiān de tiānqì zěnmeyàng?",
+       "跟北京一样冷，常常下雪，不常刮大风。",
+       "Gēn Běijīng yíyàng lěng, chángcháng xiàxuě, bù cháng guā dàfēng."
+      ]
+     ]
+    },
+    {
+     "t": "我跟你不一样",
+     "b": "Prepričan tekst 2, str. 109",
+     "p": [
+      [
+       "这次考试玛丽的综合课考了九十五分，听力和阅读都是九十分。",
+       "Zhè cì kǎoshì Mǎlì de zōnghékè kǎo le jiǔshíwǔfēn, tīnglì hé yuèdú dōu shì jiǔshífēn.",
+       "Meri je na ispitu dobila 95 iz opšteg kursa, a slušanje i čitanje su po 90."
+      ],
+      [
+       "她的口语考得不太好，只考了八十五分。",
+       "Tā de kǒuyǔ kǎo de bútài hǎo, zhǐ kǎo le bāshíwǔfēn.",
+       "Usmeni joj nije baš išao, dobila je samo 85."
+      ],
+      [
+       "麦克的阅读考得跟玛丽一样，可是综合课和听力都没有她考得好。",
+       "Màikè de yuèdú kǎo de gēn Mǎlì yíyàng, kěshì zōnghékè hé tīnglì dōu méiyǒu tā kǎo de hǎo.",
+       "Majk je čitanje uradio isto kao Meri, ali opšti kurs i slušanje nije uradio tako dobro kao ona."
+      ],
+      [
+       "周末玛丽常到历史博物馆去参观。",
+       "Zhōumò Mǎlì cháng dào lìshǐ bówùguǎn qù cānguān.",
+       "Vikendom Meri često ide u istorijski muzej."
+      ],
+      [
+       "学了京剧以后，她对中国历史产生了兴趣。",
+       "Xué le jīngjù yǐhòu, tā duì Zhōngguó lìshǐ chǎnshēng le xìngqù.",
+       "Otkad je učila pekinšku operu, zainteresovala se za kinesku istoriju."
+      ],
+      [
+       "她不打算研究历史，只是感兴趣。",
+       "Tā bù dǎsuàn yánjiū lìshǐ, zhǐshì gǎnxìngqù.",
+       "Ne planira da izučava istoriju, samo je zanima."
+      ],
+      [
+       "麦克跟她不一样，他喜欢新的，对改革开放以后的中国很感兴趣。",
+       "Màikè gēn tā bù yíyàng, tā xǐhuan xīn de, duì gǎigé kāifàng yǐhòu de Zhōngguó hěn gǎnxìngqù.",
+       "Majk nije kao ona, on voli novo i zanima ga Kina posle reformi i otvaranja."
+      ]
+     ],
+     "tf": [
+      [
+       "玛丽的听力跟阅读分一样。",
+       "Mǎlì de tīnglì gēn yuèdú fēn yíyàng.",
+       1,
+       "听力和阅读都是九十分。",
+       "Tīnglì hé yuèdú dōu shì jiǔshífēn."
+      ],
+      [
+       "玛丽的口语考得最好。",
+       "Mǎlì de kǒuyǔ kǎo de zuì hǎo.",
+       0,
+       "口语只考了八十五分。",
+       "Kǒuyǔ zhǐ kǎo le bāshíwǔfēn."
+      ],
+      [
+       "麦克的听力比玛丽好。",
+       "Màikè de tīnglì bǐ Mǎlì hǎo.",
+       0,
+       "他的听力没有玛丽考得好。",
+       "Tā de tīnglì méiyǒu Mǎlì kǎo de hǎo."
+      ],
+      [
+       "玛丽打算研究中国历史。",
+       "Mǎlì dǎsuàn yánjiū Zhōngguó lìshǐ.",
+       0,
+       "她只是感兴趣。",
+       "Tā zhǐshì gǎnxìngqù."
+      ],
+      [
+       "麦克喜欢新的东西。",
+       "Màikè xǐhuan xīn de dōngxi.",
+       1,
+       "他喜欢新的。",
+       "Tā xǐhuan xīn de."
+      ]
+     ],
+     "q": [
+      [
+       "玛丽的综合课考了多少分？",
+       "Mǎlì de zōnghékè kǎo le duōshao fēn?",
+       "考了九十五分。",
+       "Kǎo le jiǔshíwǔfēn."
+      ],
+      [
+       "玛丽是什么时候对历史产生兴趣的？",
+       "Mǎlì shì shénme shíhou duì lìshǐ chǎnshēng xìngqù de?",
+       "学了京剧以后。",
+       "Xué le jīngjù yǐhòu."
+      ],
+      [
+       "麦克对什么感兴趣？",
+       "Màikè duì shénme gǎnxìngqù?",
+       "他对改革开放以后的中国很感兴趣。",
+       "Tā duì gǎigé kāifàng yǐhòu de Zhōngguó hěn gǎnxìngqù."
+      ],
+      [
+       "麦克跟玛丽有什么不一样？",
+       "Màikè gēn Mǎlì yǒu shénme bù yíyàng?",
+       "玛丽喜欢老的，麦克喜欢新的。",
+       "Mǎlì xǐhuan lǎo de, Màikè xǐhuan xīn de."
+      ]
+     ]
+    },
+    {
+     "t": "广州和贝尔格莱德",
+     "b": "Nov tekst za vežbu",
+     "p": [
+      [
+       "马可是塞尔维亚人，现在在广州学习汉语。",
+       "Mǎkě shì Sāi'ěrwéiyàrén, xiànzài zài Guǎngzhōu xuéxí Hànyǔ.",
+       "Marko je iz Srbije i sada uči kineski u Guangdžou."
+      ],
+      [
+       "塞尔维亚的时间跟中国不一样，冬天有七个小时的时差。",
+       "Sāi'ěrwéiyà de shíjiān gēn Zhōngguó bù yíyàng, dōngtiān yǒu qī gè xiǎoshí de shíchā.",
+       "Vreme u Srbiji nije isto kao u Kini, zimi je razlika sedam sati."
+      ],
+      [
+       "他的家乡贝尔格莱德有四个季节，冬天不但冷，而且常常刮风。",
+       "Tā de jiāxiāng Bèi'ěrgéláidé yǒu sì gè jìjié, dōngtiān búdàn lěng, érqiě chángcháng guāfēng.",
+       "Njegov Beograd ima četiri godišnja doba, zimi nije samo hladno nego često i duva."
+      ],
+      [
+       "广州的气候跟贝尔格莱德很不一样。",
+       "Guǎngzhōu de qìhòu gēn Bèi'ěrgéláidé hěn bù yíyàng.",
+       "Klima u Guangdžou je sasvim drugačija nego u Beogradu."
+      ],
+      [
+       "这儿的夏天很长，也比贝尔格莱德热得多，冬天不下雪。",
+       "Zhèr de xiàtiān hěn cháng, yě bǐ Bèi'ěrgéláidé rè de duō, dōngtiān bú xiàxuě.",
+       "Leto je ovde dugo i mnogo toplije nego u Beogradu, a zimi ne pada sneg."
+      ],
+      [
+       "马可跟他的中国朋友小林一样喜欢踢足球，他们周末常常一起去踢球。",
+       "Mǎkě gēn tā de Zhōngguó péngyou Xiǎolín yíyàng xǐhuan tī zúqiú, tāmen zhōumò chángcháng yìqǐ qù tīqiú.",
+       "Marko voli fudbal isto kao njegov kineski drug Lin, vikendom često igraju zajedno."
+      ],
+      [
+       "但是小林对历史很感兴趣，马可跟他不一样，他对中国菜更感兴趣。",
+       "Dànshì Xiǎolín duì lìshǐ hěn gǎnxìngqù, Mǎkě gēn tā bù yíyàng, tā duì Zhōngguócài gèng gǎnxìngqù.",
+       "Ali Lina zanima istorija, a Marko nije kao on, njega više zanima kineska hrana."
+      ]
+     ],
+     "tf": [
+      [
+       "马可是在广州学习汉语的中国人。",
+       "Mǎkě shì zài Guǎngzhōu xuéxí Hànyǔ de Zhōngguórén.",
+       0,
+       "马可是塞尔维亚人。",
+       "Mǎkě shì Sāi'ěrwéiyàrén."
+      ],
+      [
+       "冬天塞尔维亚跟中国有七个小时的时差。",
+       "Dōngtiān Sāi'ěrwéiyà gēn Zhōngguó yǒu qī gè xiǎoshí de shíchā.",
+       1,
+       "冬天有七个小时的时差。",
+       "Dōngtiān yǒu qī gè xiǎoshí de shíchā."
+      ],
+      [
+       "贝尔格莱德的冬天常常刮风。",
+       "Bèi'ěrgéláidé de dōngtiān chángcháng guāfēng.",
+       1,
+       "不但冷，而且常常刮风。",
+       "Búdàn lěng, érqiě chángcháng guāfēng."
+      ],
+      [
+       "广州的夏天没有贝尔格莱德热。",
+       "Guǎngzhōu de xiàtiān méiyǒu Bèi'ěrgéláidé rè.",
+       0,
+       "广州的夏天比贝尔格莱德热得多。",
+       "Guǎngzhōu de xiàtiān bǐ Bèi'ěrgéláidé rè de duō."
+      ],
+      [
+       "马可和小林都喜欢踢足球。",
+       "Mǎkě hé Xiǎolín dōu xǐhuan tī zúqiú.",
+       1,
+       "马可跟小林一样喜欢踢足球。",
+       "Mǎkě gēn Xiǎolín yíyàng xǐhuan tī zúqiú."
+      ],
+      [
+       "马可跟小林一样对历史感兴趣。",
+       "Mǎkě gēn Xiǎolín yíyàng duì lìshǐ gǎnxìngqù.",
+       0,
+       "马可对中国菜更感兴趣。",
+       "Mǎkě duì Zhōngguócài gèng gǎnxìngqù."
+      ]
+     ],
+     "q": [
+      [
+       "广州的冬天下雪吗？",
+       "Guǎngzhōu de dōngtiān xiàxuě ma?",
+       "不下雪。",
+       "Bú xiàxuě."
+      ],
+      [
+       "马可和小林周末常做什么？",
+       "Mǎkě hé Xiǎolín zhōumò cháng zuò shénme?",
+       "他们常常一起去踢足球。",
+       "Tāmen chángcháng yìqǐ qù tī zúqiú."
+      ],
+      [
+       "你的家乡跟广州的气候一样吗？",
+       "Nǐ de jiāxiāng gēn Guǎngzhōu de qìhòu yíyàng ma?",
+       "不一样。我的家乡冬天很冷，常常下雪。",
+       "Bù yíyàng. Wǒ de jiāxiāng dōngtiān hěn lěng, chángcháng xiàxuě."
+      ]
+     ]
+    }
+   ],
+   "q": [
+    {
+     "k": "m",
+     "l": 7,
+     "id": "7m0",
+     "note": "",
+     "q": "我的手机____你的一样。",
+     "p": "Wǒ de shǒujī ____ nǐ de yíyàng.",
+     "o": [
+      "跟",
+      "比",
+      "对",
+      "从"
+     ],
+     "op": [
+      "gēn",
+      "bǐ",
+      "duì",
+      "cóng"
+     ],
+     "h": "Uz 一样 uvek ide 跟.",
+     "z": "我的手机跟你的一样。",
+     "zp": "Wǒ de shǒujī gēn nǐ de yíyàng."
+    },
+    {
+     "k": "m",
+     "l": 7,
+     "id": "7m1",
+     "note": "",
+     "q": "那座楼____这座楼高。",
+     "p": "Nà zuò lóu ____ zhè zuò lóu gāo.",
+     "o": [
+      "比",
+      "跟",
+      "一样",
+      "对"
+     ],
+     "op": [
+      "bǐ",
+      "gēn",
+      "yíyàng",
+      "duì"
+     ],
+     "h": "Nema 一样, jedna zgrada je viša → 比.",
+     "z": "那座楼比这座楼高。",
+     "zp": "Nà zuò lóu bǐ zhè zuò lóu gāo."
+    },
+    {
+     "k": "m",
+     "l": 7,
+     "id": "7m2",
+     "note": "",
+     "q": "我们那儿的夏天____这儿这么热。",
+     "p": "Wǒmen nàr de xiàtiān ____ zhèr zhème rè.",
+     "o": [
+      "没有",
+      "比",
+      "跟",
+      "对"
+     ],
+     "op": [
+      "méiyǒu",
+      "bǐ",
+      "gēn",
+      "duì"
+     ],
+     "h": "„Nije ovako vruće kao ovde“ = 没有 … 这么热.",
+     "z": "我们那儿的夏天没有这儿这么热。",
+     "zp": "Wǒmen nàr de xiàtiān méiyǒu zhèr zhème rè."
+    },
+    {
+     "k": "m",
+     "l": 7,
+     "id": "7m3",
+     "note": "",
+     "q": "他____会唱歌，而且唱得很好听。",
+     "p": "Tā ____ huì chànggē, érqiě chàng de hěn hǎotīng.",
+     "o": [
+      "不但",
+      "所以",
+      "但是",
+      "只是"
+     ],
+     "op": [
+      "búdàn",
+      "suǒyǐ",
+      "dànshì",
+      "zhǐshì"
+     ],
+     "h": "不但 … 而且 … je par.",
+     "z": "他不但会唱歌，而且唱得很好听。",
+     "zp": "Tā búdàn huì chànggē, érqiě chàng de hěn hǎotīng."
+    },
+    {
+     "k": "m",
+     "l": 7,
+     "id": "7m4",
+     "note": "",
+     "q": "我____中国书法很感兴趣。",
+     "p": "Wǒ ____ Zhōngguó shūfǎ hěn gǎnxìngqù.",
+     "o": [
+      "对",
+      "跟",
+      "给",
+      "比"
+     ],
+     "op": [
+      "duì",
+      "gēn",
+      "gěi",
+      "bǐ"
+     ],
+     "h": "感兴趣 traži 对.",
+     "z": "我对中国书法很感兴趣。",
+     "zp": "Wǒ duì Zhōngguó shūfǎ hěn gǎnxìngqù."
+    },
+    {
+     "k": "m",
+     "l": 7,
+     "id": "7m5",
+     "note": "",
+     "q": "____我喜欢吃中国菜，而且我爸爸也喜欢。",
+     "p": "____ wǒ xǐhuan chī Zhōngguócài, érqiě wǒ bàba yě xǐhuan.",
+     "o": [
+      "不但",
+      "虽然",
+      "因为",
+      "只是"
+     ],
+     "op": [
+      "búdàn",
+      "suīrán",
+      "yīnwèi",
+      "zhǐshì"
+     ],
+     "h": "Dva subjekta → 不但 stoji ispred prvog.",
+     "z": "不但我喜欢吃中国菜，而且我爸爸也喜欢。",
+     "zp": "Búdàn wǒ xǐhuan chī Zhōngguócài, érqiě wǒ bàba yě xǐhuan."
+    },
+    {
+     "k": "m",
+     "l": 7,
+     "id": "7m6",
+     "note": "",
+     "q": "____了一夜大风，天气一下子冷了。",
+     "p": "____ le yí yè dàfēng, tiānqì yíxiàzǐ lěng le.",
+     "o": [
+      "刮",
+      "下",
+      "开",
+      "打"
+     ],
+     "op": [
+      "guā",
+      "xià",
+      "kāi",
+      "dǎ"
+     ],
+     "h": "Vetar „duva“ = 刮.",
+     "z": "刮了一夜大风，天气一下子冷了。",
+     "zp": "Guā le yí yè dàfēng, tiānqì yíxiàzǐ lěng le."
+    },
+    {
+     "k": "m",
+     "l": 7,
+     "id": "7m7",
+     "note": "",
+     "q": "我____认识她，对她还不太了解。",
+     "p": "Wǒ ____ rènshi tā, duì tā hái bútài liǎo jiě.",
+     "o": [
+      "只是",
+      "不但",
+      "而且",
+      "一切"
+     ],
+     "op": [
+      "zhǐshì",
+      "búdàn",
+      "érqiě",
+      "yíqiè"
+     ],
+     "h": "只是 = samo.",
+     "z": "我只是认识她，对她还不太了解。",
+     "zp": "Wǒ zhǐshì rènshi tā, duì tā hái bútài liǎo jiě."
+    },
+    {
+     "k": "m",
+     "l": 7,
+     "id": "7m8",
+     "note": "",
+     "q": "看了那个电影以后，我对历史____了兴趣。",
+     "p": "Kàn le nàge diànyǐng yǐhòu, wǒ duì lìshǐ ____ le xìngqù.",
+     "o": [
+      "产生",
+      "研究",
+      "开放",
+      "改革"
+     ],
+     "op": [
+      "chǎnshēng",
+      "yánjiū",
+      "kāifàng",
+      "gǎigé"
+     ],
+     "h": "产生兴趣 = zainteresovati se.",
+     "z": "看了那个电影以后，我对历史产生了兴趣。",
+     "zp": "Kàn le nàge diànyǐng yǐhòu, wǒ duì lìshǐ chǎnshēng le xìngqù."
+    },
+    {
+     "k": "m",
+     "l": 7,
+     "id": "7m9",
+     "note": "",
+     "q": "她说得跟中国人____流利。",
+     "p": "Tā shuō de gēn Zhōngguórén ____ liúlì.",
+     "o": [
+      "一样",
+      "比",
+      "很",
+      "更"
+     ],
+     "op": [
+      "yíyàng",
+      "bǐ",
+      "hěn",
+      "gèng"
+     ],
+     "h": "跟 … 一样 + pridev.",
+     "z": "她说得跟中国人一样流利。",
+     "zp": "Tā shuō de gēn Zhōngguórén yíyàng liúlì."
+    },
+    {
+     "k": "o",
+     "l": 7,
+     "id": "7o10",
+     "w": [
+      "我",
+      "的",
+      "爱好",
+      "跟",
+      "你",
+      "不",
+      "一样"
+     ],
+     "wp": [
+      "wǒ",
+      "de",
+      "àihào",
+      "gēn",
+      "nǐ",
+      "bù",
+      "yíyàng"
+     ],
+     "s": "Moji hobiji nisu isti kao tvoji.",
+     "ok": [
+      "我的爱好跟你不一样"
+     ],
+     "z": "我的爱好跟你不一样。",
+     "zp": "Wǒ de àihào gēn nǐ bù yíyàng."
+    },
+    {
+     "k": "o",
+     "l": 7,
+     "id": "7o11",
+     "w": [
+      "他",
+      "汉字",
+      "写",
+      "得",
+      "跟",
+      "你",
+      "一样",
+      "好"
+     ],
+     "wp": [
+      "tā",
+      "hànzì",
+      "xiě",
+      "de",
+      "gēn",
+      "nǐ",
+      "yíyàng",
+      "hǎo"
+     ],
+     "s": "On piše karaktere dobro kao i ti.",
+     "ok": [
+      "他汉字写得跟你一样好",
+      "他写汉字写得跟你一样好"
+     ],
+     "z": "他汉字写得跟你一样好。",
+     "zp": "Tā hànzì xiě de gēn nǐ yíyàng hǎo."
+    },
+    {
+     "k": "o",
+     "l": 7,
+     "id": "7o12",
+     "w": [
+      "我",
+      "妹妹",
+      "跟",
+      "我",
+      "一样",
+      "喜欢",
+      "旅行"
+     ],
+     "wp": [
+      "wǒ",
+      "mèimei",
+      "gēn",
+      "wǒ",
+      "yíyàng",
+      "xǐhuan",
+      "lǚxíng"
+     ],
+     "s": "Moja sestra voli putovanja isto kao i ja.",
+     "ok": [
+      "我妹妹跟我一样喜欢旅行"
+     ],
+     "z": "我妹妹跟我一样喜欢旅行。",
+     "zp": "Wǒ mèimei gēn wǒ yíyàng xǐhuan lǚxíng."
+    },
+    {
+     "k": "o",
+     "l": 7,
+     "id": "7o13",
+     "w": [
+      "北京",
+      "比",
+      "我们",
+      "那儿",
+      "早",
+      "七",
+      "个",
+      "小时"
+     ],
+     "wp": [
+      "běijīng",
+      "bǐ",
+      "wǒmen",
+      "nàr",
+      "zǎo",
+      "qī",
+      "gè",
+      "xiǎoshí"
+     ],
+     "s": "Peking je sedam sati ispred nas.",
+     "ok": [
+      "北京比我们那儿早七个小时"
+     ],
+     "z": "北京比我们那儿早七个小时。",
+     "zp": "Běijīng bǐ wǒmen nàr zǎo qī gè xiǎoshí."
+    },
+    {
+     "k": "o",
+     "l": 7,
+     "id": "7o14",
+     "w": [
+      "这儿",
+      "的",
+      "冬天",
+      "不但",
+      "很",
+      "冷",
+      "而且",
+      "常常",
+      "刮风"
+     ],
+     "wp": [
+      "zhèr",
+      "de",
+      "dōngtiān",
+      "búdàn",
+      "hěn",
+      "lěng",
+      "érqiě",
+      "chángcháng",
+      "guāfēng"
+     ],
+     "s": "Zima je ovde ne samo hladna, nego često i duva.",
+     "ok": [
+      "这儿的冬天不但很冷而且常常刮风"
+     ],
+     "z": "这儿的冬天不但很冷而且常常刮风。",
+     "zp": "Zhèr de dōngtiān búdàn hěn lěng érqiě chángcháng guāfēng."
+    },
+    {
+     "k": "o",
+     "l": 7,
+     "id": "7o15",
+     "w": [
+      "我",
+      "买",
+      "了",
+      "一",
+      "本",
+      "跟",
+      "你",
+      "一样",
+      "的",
+      "书"
+     ],
+     "wp": [
+      "wǒ",
+      "mǎi",
+      "le",
+      "yì",
+      "běn",
+      "gēn",
+      "nǐ",
+      "yíyàng",
+      "de",
+      "shū"
+     ],
+     "s": "Kupio sam istu knjigu kao ti.",
+     "ok": [
+      "我买了一本跟你一样的书",
+      "我买了跟你一样的一本书"
+     ],
+     "z": "我买了一本跟你一样的书。",
+     "zp": "Wǒ mǎi le yì běn gēn nǐ yíyàng de shū."
+    },
+    {
+     "k": "f",
+     "l": 7,
+     "id": "7f16",
+     "x": "他写了汉字跟你一样好。",
+     "z": "他汉字写得跟你一样好。",
+     "zp": "Tā hànzì xiě de gēn nǐ yíyàng hǎo.",
+     "h": "Kad ocenjuješ kako neko radi nešto, treba ti glagol + 得."
+    },
+    {
+     "k": "f",
+     "l": 7,
+     "id": "7f17",
+     "x": "爸爸也妈妈一样，身体很好。",
+     "z": "爸爸跟妈妈一样，身体很好。",
+     "zp": "Bàba gēn māma yíyàng, shēntǐ hěn hǎo.",
+     "h": "也 ne može da poveže dve imenice, treba 跟."
+    },
+    {
+     "k": "f",
+     "l": 7,
+     "id": "7f18",
+     "x": "我的自行车跟他的一样红颜色。",
+     "z": "我的自行车跟他的颜色一样。",
+     "zp": "Wǒ de zìxíngchē gēn tā de yánsè yíyàng.",
+     "h": "Ono što je isto (boja) stoji ispred 一样."
+    },
+    {
+     "k": "f",
+     "l": 7,
+     "id": "7f19",
+     "x": "我很感兴趣中国音乐。",
+     "z": "我对中国音乐很感兴趣。",
+     "zp": "Wǒ duì Zhōngguó yīnyuè hěn gǎnxìngqù.",
+     "h": "Uvek 对 X 感兴趣."
+    },
+    {
+     "k": "f",
+     "l": 7,
+     "id": "7f20",
+     "x": "他比我很高。",
+     "z": "他比我高得多。",
+     "zp": "Tā bǐ wǒ gāo de duō.",
+     "h": "Uz 比 ne ide 很."
+    },
+    {
+     "k": "p",
+     "l": 7,
+     "id": "7p21",
+     "s": "Moj telefon nije isti kao tvoj.",
+     "z": "我的手机跟你的不一样。",
+     "zp": "Wǒ de shǒujī gēn nǐ de bù yíyàng.",
+     "h": "A 跟 B 不一样"
+    },
+    {
+     "k": "p",
+     "l": 7,
+     "id": "7p22",
+     "s": "Danas je hladno kao juče.",
+     "z": "今天跟昨天一样冷。",
+     "zp": "Jīntiān gēn zuótiān yíyàng lěng.",
+     "h": "pridev na kraj"
+    },
+    {
+     "k": "p",
+     "l": 7,
+     "id": "7p23",
+     "s": "Ona ne samo da govori engleski, nego govori i kineski.",
+     "z": "她不但会说英语，而且还会说汉语。",
+     "zp": "Tā búdàn huì shuō Yīngyǔ, érqiě hái huì shuō Hànyǔ.",
+     "h": "isti subjekat"
+    },
+    {
+     "k": "p",
+     "l": 7,
+     "id": "7p24",
+     "s": "Ne zanima me istorija.",
+     "z": "我对历史不感兴趣。",
+     "zp": "Wǒ duì lìshǐ bù gǎnxìngqù.",
+     "h": "对 … 不感兴趣"
+    },
+    {
+     "k": "p",
+     "l": 7,
+     "id": "7p25",
+     "s": "Kod nas leti nije ovako vruće.",
+     "z": "我们那儿夏天没有这么热。",
+     "zp": "Wǒmen nàr xiàtiān méiyǒu zhème rè.",
+     "h": "没有 … 这么"
+    },
+    {
+     "k": "p",
+     "l": 7,
+     "id": "7p26",
+     "s": "Dobro, dosta o ispitu.",
+     "z": "好了，不谈考试了。",
+     "zp": "Hǎo le, bù tán kǎoshì le.",
+     "h": "好了"
+    }
+   ],
+   "s": [
+    [
+     "你们国家的气候跟中国一样吗？",
+     "Nǐmen guójiā de qìhòu gēn Zhōngguó yíyàng ma?",
+     "Da li je klima u tvojoj zemlji ista kao u Kini?",
+     "不一样。我们那儿冬天很冷，常常下雪。我们的夏天没有这儿这么热。",
+     "Bù yíyàng. Wǒmen nàr dōngtiān hěn lěng, chángcháng xiàxuě. Wǒmen de xiàtiān méiyǒu zhèr zhème rè.",
+     "Nije. Kod nas je zima hladna i često pada sneg. Leto nije ovako vruće kao ovde."
+    ],
+    [
+     "你最喜欢哪个季节？为什么？",
+     "Nǐ zuì xǐhuan nǎgè jìjié? Wèi shénme?",
+     "Koje godišnje doba najviše voliš i zašto?",
+     "我最喜欢春天，因为春天不冷也不热，花都开了。",
+     "Wǒ zuì xǐhuan chūntiān, yīnwèi chūntiān bù lěng yě bú rè, huā dōu kāi le.",
+     "Najviše volim proleće, jer nije ni hladno ni vruće i sve cveta."
+    ],
+    [
+     "你对什么感兴趣？",
+     "Nǐ duì shénme gǎnxìngqù?",
+     "Šta te zanima?",
+     "我对足球和中国菜很感兴趣。",
+     "Wǒ duì zúqiú hé Zhōngguócài hěn gǎnxìngqù.",
+     "Zanimaju me fudbal i kineska hrana."
+    ],
+    [
+     "你的爱好跟你朋友一样吗？",
+     "Nǐ de àihào gēn nǐ péngyou yíyàng ma?",
+     "Da li ti i tvoj drug imate iste hobije?",
+     "不一样。我喜欢踢足球，他喜欢听音乐。",
+     "Bù yíyàng. Wǒ xǐhuan tī zúqiú, tā xǐhuan tīng yīnyuè.",
+     "Nemamo. Ja volim fudbal, on voli muziku."
+    ],
+    [
+     "周末你有什么打算？",
+     "Zhōumò nǐ yǒu shénme dǎsuàn?",
+     "Šta planiraš za vikend?",
+     "我打算跟朋友一起出去玩儿。",
+     "Wǒ dǎsuàn gēn péngyou yìqǐ chūqu wánr.",
+     "Planiram da izađem sa prijateljima."
+    ]
+   ],
+   "k": [
+    [
+     "Vežba 3, str. 116",
+     "1 秋天 · 2 一样 · 3 刮 · 4 研究 · 5 只是 · 6 产生 · 7 博物馆 · 8 开放 · 9 而且"
+    ],
+    [
+     "Vežba 4, str. 117 (一样)",
+     "1 我的专业跟她的一样。<br>2 我的羽绒服跟她的颜色一样。<br>3 我跟她一样高。<br>4 我口语考得跟她一样好。<br>5 他跟我一样喜欢踢足球。<br>6 她跟我一样大。<br>7 她旅行的地方跟我一样。<br>8 他买的词典跟我买的一样。"
+    ],
+    [
+     "Vežba 4, str. 118 (不一样)",
+     "1 我的车跟她的颜色不一样。<br>2 我跟弟弟毕业的时间不一样。<br>3 我的专业跟弟弟不一样。<br>4 我以后的工作跟弟弟不一样。<br>5 火车的速度跟汽车不一样。<br>6 北京今天的气温跟广州不一样。<br>7 这个房间跟那个房间不一样大。<br>8 这件羽绒服跟那件价格不一样。"
+    ],
+    [
+     "Vežba 5, str. 119",
+     "1 跟, 比 · 2 跟, 比 · 3 跟, 比 · 4 比那瓶贵 · 5 比那个重 · 6 比那儿冷"
+    ],
+    [
+     "Vežba 7, str. 120",
+     "1 他汉字写得跟你一样好。<br>2 我们班的学生跟他们班一样多。<br>3 爸爸跟妈妈一样，身体很好。<br>4 今天跟昨天一样冷。<br>5 我们国家的气候跟中国一样。<br>6 我的自行车跟他的颜色一样。"
+    ],
+    [
+     "赛马, str. 122",
+     "1 三场，每场三次，一共九次。<br>2 田忌赢了两场。<br>3 他用下等马跟国王的上等马赛，用上等马跟中等马赛，用中等马跟下等马赛，所以二比一赢了。"
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "zh": "冬天快要到了",
+   "p": "Dōngtiān kuàiyào dào le",
+   "sr": "Zima samo što nije stigla",
+   "pg": "125–142",
+   "g": [
+    {
+     "t": "……了 (promena)",
+     "s": "sada je drugačije nego pre",
+     "f": [
+      "…… {了}。 → nastala je promena",
+      "S {不} + glagol + {了} → više ne…"
+     ],
+     "x": "Ovo 了 stoji na <b>kraju rečenice</b> i ne znači prošlo vreme. Govori da je stanje novo: ranije nije bilo tako, sada jeste. Zato ide i uz prideve (红了 = pocrvenelo je) i uz 不 (不去了 = ipak ne idem, predomislio sam se).",
+     "r": "Srpski promenu često pokazuje glagolom: 红了 = po<b>crvene</b>lo, 冷了 = zahladnelo, 胖了 = ugojio se. A 不…了 je tačno naše „<b>više ne</b>“: 我不工作了 = više ne radim.",
+     "e": [
+      [
+       "树叶都红了。",
+       "Shùyè dōu hóng le.",
+       "Lišće je pocrvenelo. (ranije je bilo zeleno)",
+       "树叶都红<i>了</i>。"
+      ],
+      [
+       "这件衣服小了。",
+       "Zhè jiàn yīfu xiǎo le.",
+       "Ova odeća je postala mala.",
+       "这件衣服小<i>了</i>。"
+      ],
+      [
+       "我今天不发烧了。",
+       "Wǒ jīntiān bù fāshāo le.",
+       "Danas više nemam temperaturu.",
+       "我今天<i>不</i>发烧<i>了</i>。"
+      ],
+      [
+       "结婚以后，她不工作了。",
+       "Jiéhūn yǐhòu, tā bù gōngzuò le.",
+       "Posle udaje više ne radi.",
+       "结婚以后，她<i>不</i>工作<i>了</i>。"
+      ],
+      [
+       "我不回国了。",
+       "Wǒ bù huíguó le.",
+       "Ipak se ne vraćam u zemlju. (planirao sam)",
+       "我<i>不</i>回国<i>了</i>。"
+      ],
+      [
+       "他会说汉语了。",
+       "Tā huì shuō Hànyǔ le.",
+       "Sada ume da govori kineski.",
+       "他会说汉语<i>了</i>。"
+      ]
+     ],
+     "w": [
+      [
+       "他昨天不来了。",
+       "他昨天没来。",
+       "Tā zuótiān méi lái.",
+       "Za prošlost ide 没, bez 了. 不…了 znači „više ne“ ili „ipak ne“."
+      ]
+     ]
+    },
+    {
+     "t": "要……了 · 快要……了",
+     "s": "samo što nije, uskoro će",
+     "f": [
+      "{要} / {快要} / {快} / {就要} + glagol + {了}",
+      "vreme + {就要} + glagol + {了}",
+      "{快} + broj / doba + {了} → 快八点了"
+     ],
+     "x": "Sve četiri varijante znače da će se nešto desiti uskoro. Na kraju obavezno ide 了.<br><b>Najvažnije za ispit:</b> ako u rečenici postoji tačno vreme (明天, 八点, 下个月), stavi 就要…了. 快要…了 i 快…了 tada su greška.",
+     "r": "快要下雨了 = „<b>samo što nije</b> pala kiša“ ili „<b>sad će</b> kiša“. I mi uz tačno vreme menjamo izraz: ne kažeš „sutra samo što nije“, nego „već sutra…“. To „već“ je 就: 明天就要考试了 = već sutra je ispit.",
+     "e": [
+      [
+       "冬天快要到了。",
+       "Dōngtiān kuàiyào dào le.",
+       "Zima samo što nije stigla.",
+       "冬天<i>快要</i>到<i>了</i>。"
+      ],
+      [
+       "快走吧，要上课了。",
+       "Kuài zǒu ba, yào shàngkè le.",
+       "Požuri, počinje čas.",
+       "<i>快</i>走吧，<i>要</i>上课<i>了</i>。"
+      ],
+      [
+       "我姐姐下个月就要结婚了。",
+       "Wǒ jiějie xiàgèyuè jiùyào jiéhūn le.",
+       "Moja sestra se već sledećeg meseca udaje.",
+       "我姐姐下个月<i>就要</i>结婚<i>了</i>。"
+      ],
+      [
+       "快八点了，该起床了。",
+       "Kuài bā diǎn le, gāi qǐchuáng le.",
+       "Skoro je osam, vreme je za ustajanje.",
+       "<i>快</i>八点<i>了</i>，该起床<i>了</i>。"
+      ],
+      [
+       "再有一个星期就要放寒假了。",
+       "Zài yǒu yí gè xīngqī jiùyào fàng hánjià le.",
+       "Još nedelju dana i počinje zimski raspust.",
+       "再有一个星期<i>就要</i>放寒假<i>了</i>。"
+      ]
+     ],
+     "w": [
+      [
+       "下个月姐姐快要结婚了。",
+       "下个月姐姐就要结婚了。",
+       "Xiàgèyuè jiějie jiùyào jiéhūn le.",
+       "Postoji tačno vreme (下个月) → 就要."
+      ],
+      [
+       "我们八点快要上课了。",
+       "我们八点就要上课了。",
+       "Wǒmen bā diǎn jiùyào shàngkè le.",
+       "八点 je tačno vreme."
+      ],
+      [
+       "要天气冷了。",
+       "天气要冷了。",
+       "Tiānqì yào lěng le.",
+       "要 ide ispred glagola ili prideva, ne ispred subjekta."
+      ]
+     ]
+    },
+    {
+     "t": "地 — kako radiš nešto",
+     "s": "prilog ispred glagola",
+     "f": [
+      "pridev + {地} + glagol",
+      "AABB + {地} + glagol"
+     ],
+     "x": "地 (čita se <b>de</b>) pretvara pridev u prilog i stoji <b>ispred</b> glagola. Tri čestice „de“:<br>• 的 + imenica: 漂亮<b>的</b>衣服<br>• 地 + glagol: 高兴<b>地</b>说<br>• glagol + 得 + ocena: 说<b>得</b>很好",
+     "r": "地 radi isto što i naše <b>-o</b>: radostan → radosn<b>o</b>, 高兴 → 高兴地. I redosled je isti kao u srpskom: „radosno kaže“ = 高兴地说.",
+     "e": [
+      [
+       "她高兴地说，姐姐要结婚了。",
+       "Tā gāoxìng de shuō, jiějie yào jiéhūn le.",
+       "Radosno je rekla da se sestra udaje.",
+       "她高兴<i>地</i>说，姐姐要结婚了。"
+      ],
+      [
+       "同学们都在努力地学习。",
+       "Tóngxuémen dōu zài nǔlì de xuéxí.",
+       "Svi učenici vredno uče.",
+       "同学们都在努力<i>地</i>学习。"
+      ],
+      [
+       "他着急地对我说：“快走吧！”",
+       "Tā zháojí de duì wǒ shuō: “Kuài zǒu ba!”",
+       "Zabrinuto mi je rekao: „Hajde, požuri!“",
+       "他着急<i>地</i>对我说：“快走吧！”"
+      ]
+     ],
+     "w": [
+      [
+       "她高兴的说。",
+       "她高兴地说。",
+       "Tā gāoxìng de shuō.",
+       "Ispred glagola ide 地."
+      ],
+      [
+       "他汉语说地很好。",
+       "他汉语说得很好。",
+       "Tā Hànyǔ shuō de hěn hǎo.",
+       "Ocena iza glagola → 得."
+      ]
+     ]
+    },
+    {
+     "t": "Rečenice bez subjekta",
+     "s": "vreme i čestitke",
+     "f": [
+      "{下雨}了 / {刮风}了 / {下雪}了",
+      "{祝你} + želja"
+     ],
+     "x": "Za vremenske prilike i želje subjekat nije potreban.",
+     "r": "I mi kažemo samo „Pada“ ili „Duva“, bez subjekta. 祝你… je naše „Želim ti…“ bez „ja“.",
+     "e": [
+      [
+       "下雨了，你带伞了吗？",
+       "Xià Yǔ le, nǐ dài sǎn le ma?",
+       "Pada kiša, jesi li poneo kišobran?",
+       "<i>下雨</i>了，你带伞了吗？"
+      ],
+      [
+       "祝你生日快乐！",
+       "Zhù nǐ shēngrì kuàilè!",
+       "Srećan rođendan!",
+       "<i>祝你</i>生日快乐！"
+      ],
+      [
+       "祝你考试顺利！",
+       "Zhù nǐ kǎoshì shùnlì!",
+       "Srećno na ispitu!",
+       "<i>祝你</i>考试顺利！"
+      ]
+     ],
+     "w": []
+    },
+    {
+     "t": "该……了 · 都……了 · 着呢",
+     "s": "male, a česte fraze",
+     "f": [
+      "{该} + glagol + {了} → vreme je da…",
+      "{都} + vreme/broj + {了} → već je (čak)…",
+      "pridev + {着呢} → baš je…",
+      "glagol + {什么}？ → šta ima da…",
+      "{要是} …，{就} … → ako …, onda …"
+     ],
+     "x": "都 ovde ne znači „svi“ nego „već“, i izgovara se nenaglašeno. 着呢 se čita <b>zhene</b> i isto je što i 很, samo u govoru. 什么 u 着什么急 nije pravo pitanje, nego neslaganje. 啦 = 了 + 啊.",
+     "r": "着什么急？ = „<b>Šta se nerviraš?</b>“ Potpuno ista logika kao kod nas, pitanje koje zapravo znači „nemoj“. 都八点了 = „<b>već</b> je osam!“",
+     "e": [
+      [
+       "我的表停了，该换电池了。",
+       "Wǒ de biǎo tíng le, gāi huàn diànchí le.",
+       "Sat mi je stao, vreme je da se promeni baterija.",
+       "我的表停<i>了</i>，<i>该</i>换电池<i>了</i>。"
+      ],
+      [
+       "都七点五十了，快走吧！",
+       "Dōu qī diǎn wǔ shí le, kuài zǒu ba!",
+       "Već je deset do osam, hajdemo!",
+       "<i>都</i>七点五十<i>了</i>，快走吧！"
+      ],
+      [
+       "着什么急？还早着呢。",
+       "Zháo shénme jí? Hái zǎo zhene.",
+       "Šta se nerviraš? Ima još vremena.",
+       "着<i>什么</i>急？还早<i>着呢</i>。"
+      ],
+      [
+       "你笑什么？",
+       "Nǐ xiào shénme?",
+       "Šta se smeješ?",
+       "你笑<i>什么</i>？"
+      ],
+      [
+       "要是不让我工作，我就不结婚。",
+       "Yàoshi bú ràng wǒ gōngzuò, wǒ jiù bù jiéhūn.",
+       "Ako mi ne daju da radim, neću se udati.",
+       "<i>要是</i>不让我工作，我<i>就</i>不结婚。"
+      ]
+     ],
+     "w": [
+      [
+       "他是一个真好的老师。",
+       "他是一个很好的老师。",
+       "Tā shì yí gè hěn hǎo de lǎoshī.",
+       "真 ne može u opis ispred imenice, tu ide 很."
+      ],
+      [
+       "姐姐结婚了一个公司职员。",
+       "姐姐跟一个公司职员结婚了。",
+       "Jiějie gēn yí gè gōngsī zhíyuán jiéhūn le.",
+       "结婚 nema objekat, kaže se 跟…结婚, kao naše „udati se <b>za</b>“."
+      ]
+     ]
+    }
+   ],
+   "w": [
+    [
+     "爱",
+     "ài",
+     "gl.",
+     "voleti",
+     "我爱滑冰，也爱滑雪。",
+     "Wǒ ài huábīng, yě ài huáxuě.",
+     "Volim klizanje, a i skijanje."
+    ],
+    [
+     "滑冰",
+     "huá bīng",
+     "gl.",
+     "klizati (se)",
+     "你会滑冰吗？",
+     "Nǐ huì huábīng ma?",
+     "Umeš li da klizaš?"
+    ],
+    [
+     "滑雪",
+     "huá xuě",
+     "gl.",
+     "skijati",
+     "冬天我们去滑雪。",
+     "Dōngtiān wǒmen qù huáxuě.",
+     "Zimi idemo na skijanje."
+    ],
+    [
+     "家乡",
+     "jiāxiāng",
+     "im.",
+     "zavičaj",
+     "我的家乡很漂亮。",
+     "Wǒ de jiāxiāng hěn piàoliang.",
+     "Moj zavičaj je lep."
+    ],
+    [
+     "水",
+     "shuǐ",
+     "im.",
+     "voda",
+     "我们那儿有山有水。",
+     "Wǒmen nàr yǒu shān yǒu shuǐ.",
+     "Kod nas ima i planina i vode."
+    ],
+    [
+     "有名",
+     "yǒumíng",
+     "pr.",
+     "poznat",
+     "这儿是有名的风景区。",
+     "Zhèr shì yǒumíng de fēngjǐng qū.",
+     "Ovo je poznato izletište."
+    ],
+    [
+     "风景",
+     "fēngjǐng",
+     "im.",
+     "pejzaž",
+     "山上的风景真美。",
+     "Shān shàng de fēngjǐng zhēn měi.",
+     "Pejzaž na planini je prelep."
+    ],
+    [
+     "区",
+     "qū",
+     "im.",
+     "oblast, zona",
+     "这是风景区。",
+     "Zhè shì fēngjǐng qū.",
+     "Ovo je turistička zona."
+    ],
+    [
+     "旅游",
+     "lǚyóu",
+     "gl.",
+     "putovati turistički",
+     "来旅游的人很多。",
+     "Lái lǚyóu de rén hěn duō.",
+     "Dolazi mnogo turista."
+    ],
+    [
+     "尤其",
+     "yóuqí",
+     "pril.",
+     "naročito",
+     "我爱运动，尤其是足球。",
+     "Wǒ ài yùndòng, yóuqí shì zúqiú.",
+     "Volim sport, naročito fudbal."
+    ],
+    [
+     "凉快",
+     "liángkuai",
+     "pr.",
+     "prijatno sveže",
+     "山里很凉快。",
+     "Shānlǐ hěn liángkuai.",
+     "U planini je prijatno sveže."
+    ],
+    [
+     "避暑",
+     "bì shǔ",
+     "gl.",
+     "skloniti se od vrućine",
+     "夏天去山里避暑。",
+     "Xiàtiān qù shānlǐ bìshǔ.",
+     "Leti se ide u planinu, da se pobegne od vrućine."
+    ],
+    [
+     "人家",
+     "rénjiā",
+     "im.",
+     "domaćinstvo, porodica",
+     "那儿很多人家都经营饭店。",
+     "Nàr hěn duō rénjiā dōu jīngyíng fàndiàn.",
+     "Tamo mnoge porodice vode restorane."
+    ],
+    [
+     "靠",
+     "kào",
+     "gl.",
+     "oslanjati se na, živeti od",
+     "他们靠经营旅馆生活。",
+     "Tāmen kào jīngyíng lǚguǎn shēnghuó.",
+     "Žive od vođenja hotela."
+    ],
+    [
+     "经营",
+     "jīngyíng",
+     "gl.",
+     "voditi (posao)",
+     "他经营一家饭店。",
+     "Tā jīngyíng yì jiā fàndiàn.",
+     "On vodi restoran."
+    ],
+    [
+     "发财",
+     "fā cái",
+     "gl.",
+     "obogatiti se",
+     "很多人发了财。",
+     "Hěn duō rén fā le cái.",
+     "Mnogi su se obogatili."
+    ],
+    [
+     "树叶",
+     "shùyè",
+     "im.",
+     "lišće",
+     "树叶都红了。",
+     "Shùyè dōu hóng le.",
+     "Lišće je pocrvenelo."
+    ],
+    [
+     "捡",
+     "jiǎn",
+     "gl.",
+     "podići, pokupiti (sa zemlje)",
+     "我去捡几片红叶。",
+     "Wǒ qù jiǎn jǐ piàn hóngyè.",
+     "Idem da pokupim nekoliko crvenih listova."
+    ],
+    [
+     "红叶",
+     "hóngyè",
+     "im.",
+     "crveno jesenje lišće",
+     "红叶真漂亮！",
+     "Hóngyè zhēn piàoliang!",
+     "Crveno lišće je baš lepo!"
+    ],
+    [
+     "着急",
+     "zháo jí",
+     "pr.",
+     "nervozan, zabrinut",
+     "别着急，还早呢。",
+     "Bié zháojí, hái zǎo ne.",
+     "Ne brini, rano je još."
+    ],
+    [
+     "着呢",
+     "zhene",
+     "čest.",
+     "baš, jako",
+     "外边冷着呢。",
+     "Wàibiān lěng zhene.",
+     "Napolju je baš hladno."
+    ],
+    [
+     "表",
+     "biǎo",
+     "im.",
+     "sat (ručni)",
+     "你看看表，几点了？",
+     "Nǐ kànkan biǎo, jǐ diǎn le?",
+     "Pogledaj na sat, koliko je?"
+    ],
+    [
+     "坏",
+     "huài",
+     "pr.",
+     "loš, pokvaren",
+     "我的手机坏了。",
+     "Wǒ de shǒujī huài le.",
+     "Telefon mi se pokvario."
+    ],
+    [
+     "哎呀",
+     "āiyā",
+     "uzv.",
+     "jao!",
+     "哎呀，我忘了！",
+     "Āiyā, wǒ wàng le!",
+     "Jao, zaboravio sam!"
+    ],
+    [
+     "停",
+     "tíng",
+     "gl.",
+     "stati",
+     "我的表停了。",
+     "Wǒ de biǎo tíng le.",
+     "Sat mi je stao."
+    ],
+    [
+     "该",
+     "gāi",
+     "mod.",
+     "trebalo bi, vreme je",
+     "该睡觉了。",
+     "Gāi shuìjiào le.",
+     "Vreme je za spavanje."
+    ],
+    [
+     "电池",
+     "diànchí",
+     "im.",
+     "baterija",
+     "该换电池了。",
+     "Gāi huàn diànchí le.",
+     "Treba promeniti bateriju."
+    ],
+    [
+     "迟到",
+     "chídào",
+     "gl.",
+     "zakasniti",
+     "对不起，我迟到了。",
+     "Duìbuqǐ, wǒ chídào le.",
+     "Izvini, zakasnio sam."
+    ],
+    [
+     "好事",
+     "hǎoshì",
+     "im.",
+     "lepa stvar, dobra vest",
+     "有什么好事啦？",
+     "Yǒu shénme hǎoshì la?",
+     "Kakva je to dobra vest?"
+    ],
+    [
+     "坏事",
+     "huàishì",
+     "im.",
+     "loša stvar",
+     "这不是坏事。",
+     "Zhè bú shì huàishì.",
+     "To nije loša stvar."
+    ],
+    [
+     "啦",
+     "la",
+     "čest.",
+     "了 + 啊, uzvik ili pitanje",
+     "下雪啦！",
+     "Xiàxuě la!",
+     "Pada sneg!"
+    ],
+    [
+     "母亲",
+     "mǔqin",
+     "im.",
+     "majka",
+     "我母亲来信了。",
+     "Wǒ mǔqin láixìn le.",
+     "Stiglo mi je pismo od majke."
+    ],
+    [
+     "父亲",
+     "fùqin",
+     "im.",
+     "otac",
+     "他父亲是大夫。",
+     "Tā fùqin shì dàifu.",
+     "Njegov otac je lekar."
+    ],
+    [
+     "地",
+     "de",
+     "čest.",
+     "gradi prilog (-o)",
+     "他高兴地笑了。",
+     "Tā gāoxìng de xiào le.",
+     "Radosno se nasmejao."
+    ],
+    [
+     "结婚",
+     "jié hūn",
+     "gl.",
+     "venčati se",
+     "他们下个月就要结婚了。",
+     "Tāmen xiàgèyuè jiùyào jiéhūn le.",
+     "Venčavaju se već sledećeg meseca."
+    ],
+    [
+     "离婚",
+     "lí hūn",
+     "gl.",
+     "razvesti se",
+     "他们离婚了。",
+     "Tāmen líhūn le.",
+     "Razveli su se."
+    ],
+    [
+     "未婚夫",
+     "wèihūnfū",
+     "im.",
+     "verenik",
+     "她未婚夫不让她工作。",
+     "Tā wèihūnfū bú ràng tā gōngzuò.",
+     "Verenik joj ne da da radi."
+    ],
+    [
+     "未婚妻",
+     "wèihūnqī",
+     "im.",
+     "verenica",
+     "这是我的未婚妻。",
+     "Zhè shì wǒ de wèihūnqī.",
+     "Ovo je moja verenica."
+    ],
+    [
+     "将来",
+     "jiānglái",
+     "im.",
+     "budućnost, ubuduće",
+     "将来你想做什么？",
+     "Jiānglái nǐ xiǎng zuò shénme?",
+     "Šta želiš da radiš u budućnosti?"
+    ],
+    [
+     "这样",
+     "zhèyàng",
+     "zam.",
+     "ovako, ovakav",
+     "你不能这样说。",
+     "Nǐ bùnéng zhèyàng shuō.",
+     "Ne možeš tako da pričaš."
+    ],
+    [
+     "那样",
+     "nàyàng",
+     "zam.",
+     "onako, onakav",
+     "我不想那样做。",
+     "Wǒ bùxiǎng nàyàng zuò.",
+     "Ne želim tako da uradim."
+    ]
+   ],
+   "xw": [
+    [
+     "脱",
+     "tuō",
+     "skinuti (odeću)"
+    ],
+    [
+     "打扮",
+     "dǎban",
+     "doterati se"
+    ],
+    [
+     "划船",
+     "huá chuán",
+     "veslati"
+    ],
+    [
+     "到处",
+     "dàochù",
+     "svuda"
+    ],
+    [
+     "显得",
+     "xiǎnde",
+     "izgledati, delovati"
+    ],
+    [
+     "火锅",
+     "huǒguō",
+     "hot pot"
+    ],
+    [
+     "堆",
+     "duī",
+     "praviti (Sneška)"
+    ],
+    [
+     "郊外",
+     "jiāowài",
+     "okolina grada"
+    ],
+    [
+     "瑞雪兆丰年",
+     "ruìxuě zhào fēngnián",
+     "sneg u pravo vreme donosi dobru žetvu"
+    ]
+   ],
+   "t": [
+    {
+     "t": "快走吧，要上课了",
+     "b": "Prepričan tekst 1, str. 125",
+     "p": [
+      [
+       "刮风了，今天天气真冷，冬天快要到了。",
+       "Guāfēng le, jīntiān tiānqì zhēn lěng, dōngtiān kuàiyào dào le.",
+       "Duva vetar, danas je baš hladno, zima samo što nije stigla."
+      ],
+      [
+       "田芳不喜欢冬天，张东喜欢，因为他爱滑冰，也爱滑雪。",
+       "Tián Fāng bù xǐhuan dōngtiān, Zhāng Dōng xǐhuan, yīnwèi tā ài huábīng, yě ài huáxuě.",
+       "Tijen Fang ne voli zimu, a Džang Dung voli, jer voli i klizanje i skijanje."
+      ],
+      [
+       "张东的家乡是有名的风景区，一年四季都有人去旅游，尤其是夏天。",
+       "Zhāng Dōng de jiāxiāng shì yǒumíng de fēngjǐng qū, yì nián sì jì dōu yǒu rén qù lǚyóu, yóuqí shì xiàtiān.",
+       "Džang Dungov zavičaj je poznato izletište, turista ima cele godine, naročito leti."
+      ],
+      [
+       "那儿很多人家靠经营旅馆、饭店发了财。",
+       "Nàr hěn duō rénjiā kào jīngyíng lǚguǎn, fàndiàn fā le cái.",
+       "Mnoge porodice su se tamo obogatile vodeći hotele i restorane."
+      ],
+      [
+       "树叶都红了，田芳要去捡几片红叶。",
+       "Shùyè dōu hóng le, Tián Fāng yào qù jiǎn jǐ piàn hóngyè.",
+       "Lišće je pocrvenelo i Tijen Fang hoće da pokupi koji list."
+      ],
+      [
+       "张东着急地说：“别捡了，要上课了！”",
+       "Zhāng Dōng zháojí de shuō: “Bié jiǎn le, yào shàngkè le!”",
+       "Džang Dung je nervozno rekao: „Pusti to, počinje čas!“"
+      ],
+      [
+       "田芳看了看表，刚七点半，可是她的表停了，该换电池了。",
+       "Tián Fāng kàn le kàn biǎo, gāng qī diǎn bàn, kěshì tā de biǎo tíng le, gāi huàn diànchí le.",
+       "Tijen Fang je pogledala na sat, tek pola osam, ali njen sat je stao i treba mu nova baterija."
+      ],
+      [
+       "都七点五十了，再不快点儿就迟到了。",
+       "Dōu qī diǎn wǔ shí le, zài bú kuài diǎnr jiù chídào le.",
+       "Već je deset do osam, ako ne požure, zakasniće."
+      ]
+     ],
+     "tf": [
+      [
+       "田芳喜欢冬天。",
+       "Tián Fāng xǐhuan dōngtiān.",
+       0,
+       "田芳不喜欢冬天。",
+       "Tián Fāng bù xǐhuan dōngtiān."
+      ],
+      [
+       "张东的家乡夏天旅游的人特别多。",
+       "Zhāng Dōng de jiāxiāng xiàtiān lǚyóu de rén tèbié duō.",
+       1,
+       "尤其是夏天。",
+       "Yóuqí shì xiàtiān."
+      ],
+      [
+       "田芳想捡红叶。",
+       "Tián Fāng xiǎng jiǎn hóngyè.",
+       1,
+       "她要去捡几片红叶。",
+       "Tā yào qù jiǎn jǐ piàn hóngyè."
+      ],
+      [
+       "田芳的表没有问题。",
+       "Tián Fāng de biǎo méiyǒu wèntí.",
+       0,
+       "她的表停了。",
+       "Tā de biǎo tíng le."
+      ],
+      [
+       "现在是七点半。",
+       "Xiànzài shì qī diǎn bàn.",
+       0,
+       "都七点五十了。",
+       "Dōu qī diǎn wǔ shí le."
+      ]
+     ],
+     "q": [
+      [
+       "张东为什么喜欢冬天？",
+       "Zhāng Dōng wèi shénme xǐhuan dōngtiān?",
+       "因为他爱滑冰，也爱滑雪。",
+       "Yīnwèi tā ài huábīng, yě ài huáxuě."
+      ],
+      [
+       "张东家乡的人靠什么发了财？",
+       "Zhāng Dōng jiāxiāng de rén kào shénme fā le cái?",
+       "靠经营旅馆和饭店。",
+       "Kào jīngyíng lǚguǎn hé fàndiàn."
+      ],
+      [
+       "张东为什么很着急？",
+       "Zhāng Dōng wèi shénme hěn zháojí?",
+       "因为快要上课了，他怕迟到。",
+       "Yīnwèi kuàiyào shàngkè le, tā pà chídào."
+      ],
+      [
+       "田芳的表怎么了？",
+       "Tián Fāng de biǎo zěnme le?",
+       "她的表停了，可能没电了。",
+       "Tā de biǎo tíng le, kěnéng méi diàn le."
+      ]
+     ]
+    },
+    {
+     "t": "山本的姐姐",
+     "b": "Prepričan tekst 2, str. 126",
+     "p": [
+      [
+       "山本今天很高兴，因为她母亲来信了。",
+       "Shānběn jīntiān hěn gāoxìng, yīnwèi tā mǔqin láixìn le.",
+       "Jamamoto je danas jako srećna jer joj je stiglo pismo od majke."
+      ],
+      [
+       "母亲在信上高兴地说，山本的姐姐下个月就要结婚了。",
+       "Mǔqin zài xìn shàng gāoxìng de shuō, Shānběn de jiějie xiàgèyuè jiùyào jiéhūn le.",
+       "Majka u pismu radosno piše da se Jamamotova sestra već sledećeg meseca udaje."
+      ],
+      [
+       "玛丽觉得很快，因为姐姐刚找到工作。",
+       "Mǎlì juéde hěn kuài, yīnwèi jiějie gāng zhǎodào gōngzuò.",
+       "Meri misli da je to brzo, jer je sestra tek našla posao."
+      ],
+      [
+       "姐姐的未婚夫不愿意让她工作，所以结婚以后她就不工作了。",
+       "Jiějie de wèihūnfū bú yuànyì ràng tā gōngzuò, suǒyǐ jiéhūn yǐhòu tā jiù bù gōngzuò le.",
+       "Sestrin verenik ne želi da ona radi, pa posle svadbe više neće raditi."
+      ],
+      [
+       "山本跟姐姐不一样，她喜欢工作。",
+       "Shānběn gēn jiějie bù yíyàng, tā xǐhuan gōngzuò.",
+       "Jamamoto nije kao sestra, ona voli da radi."
+      ],
+      [
+       "她说：“要是不让我工作，我就不结婚。”",
+       "Tā shuō: “Yàoshi bú ràng wǒ gōngzuò, wǒ jiù bù jiéhūn.”",
+       "Kaže: „Ako mi ne daju da radim, neću se udati.“"
+      ]
+     ],
+     "tf": [
+      [
+       "山本的姐姐上个月结婚了。",
+       "Shānběn de jiějie shànggèyuè jiéhūn le.",
+       0,
+       "下个月就要结婚。",
+       "Xiàgèyuè jiùyào jiéhūn."
+      ],
+      [
+       "山本的姐姐已经找到工作了。",
+       "Shānběn de jiějie yǐjīng zhǎodào gōngzuò le.",
+       1,
+       "姐姐刚找到工作。",
+       "Jiějie gāng zhǎodào gōngzuò."
+      ],
+      [
+       "未婚夫希望姐姐工作。",
+       "Wèihūnfū xīwàng jiějie gōngzuò.",
+       0,
+       "他不愿意让她工作。",
+       "Tā bú yuànyì ràng tā gōngzuò."
+      ],
+      [
+       "山本将来不想工作。",
+       "Shānběn jiānglái bùxiǎng gōngzuò.",
+       0,
+       "山本喜欢工作。",
+       "Shānběn xǐhuan gōngzuò."
+      ]
+     ],
+     "q": [
+      [
+       "山本为什么这么高兴？",
+       "Shānběn wèi shénme zhème gāoxìng?",
+       "因为姐姐下个月就要结婚了。",
+       "Yīnwèi jiějie xiàgèyuè jiùyào jiéhūn le."
+      ],
+      [
+       "姐姐结婚以后还工作吗？",
+       "Jiějie jiéhūn yǐhòu hái gōngzuò ma?",
+       "不工作了。",
+       "Bù gōngzuò le."
+      ],
+      [
+       "山本怎么想？",
+       "Shānběn zěnme xiǎng?",
+       "要是不让她工作，她就不结婚。",
+       "Yàoshi bú ràng tā gōngzuò, tā jiù bù jiéhūn."
+      ]
+     ]
+    },
+    {
+     "t": "快要考试了",
+     "b": "Nov tekst za vežbu",
+     "p": [
+      [
+       "十二月了，天气冷了。",
+       "Shí èr yuè le, tiānqì lěng le.",
+       "Decembar je, zahladnelo je."
+      ],
+      [
+       "马可这个月二十八号就要考试了，他有点儿着急。",
+       "Mǎkě zhège yuè èrshíbāhào jiùyào kǎoshì le, tā yǒudiǎnr zháojí.",
+       "Marko ima ispit već dvadeset osmog ovog meseca i malo je nervozan."
+      ],
+      [
+       "以前他每天十二点睡觉，现在不睡那么晚了。",
+       "Yǐqián tā měitiān shí'èr diǎn shuìjiào, xiànzài bú shuì nàme wǎn le.",
+       "Ranije je išao na spavanje u ponoć, sada više ne ide tako kasno."
+      ],
+      [
+       "今天早上他起床的时候，都八点了。",
+       "Jīntiān zǎoshang tā qǐchuáng de shíhou, dōu bā diǎn le.",
+       "Kad je jutros ustao, već je bilo osam."
+      ],
+      [
+       "“哎呀，要迟到了！”他的表坏了，该换了。",
+       "“Āiyā, yào chídào le!” Tā de biǎo huài le, gāi huàn le.",
+       "„Jao, zakasniću!“ Sat mu se pokvario, vreme je za novi."
+      ],
+      [
+       "他的朋友小林笑着说：“着什么急？今天是星期六，不上课！”",
+       "Tā de péngyou Xiǎolín xiào zhe shuō: “Zháo shénme jí? Jīntiān shì xīngqīliù, bú shàngkè!”",
+       "Drug Lin se nasmejao: „Šta se nerviraš? Danas je subota, nema časa!“"
+      ],
+      [
+       "马可也笑了，他们高兴地一起去图书馆学习了。",
+       "Mǎkě yě xiào le, tāmen gāoxìng de yìqǐ qù túshūguǎn xuéxí le.",
+       "I Marko se nasmejao, pa su veseli zajedno otišli u biblioteku da uče."
+      ],
+      [
+       "考完试就要放寒假了，马可想去滑雪。",
+       "Kǎo wán shì jiùyào fàng hánjià le, Mǎkě xiǎng qù huáxuě.",
+       "Posle ispita počinje zimski raspust i Marko bi da ide na skijanje."
+      ]
+     ],
+     "tf": [
+      [
+       "马可下个月考试。",
+       "Mǎkě xiàgèyuè kǎoshì.",
+       0,
+       "这个月二十八号就要考试了。",
+       "Zhège yuè èrshíbāhào jiùyào kǎoshì le."
+      ],
+      [
+       "马可现在睡得比以前早。",
+       "Mǎkě xiànzài shuì de bǐ yǐqián zǎo.",
+       1,
+       "现在不睡那么晚了。",
+       "Xiànzài bú shuì nàme wǎn le."
+      ],
+      [
+       "马可的表坏了。",
+       "Mǎkě de biǎo huài le.",
+       1,
+       "他的表坏了，该换了。",
+       "Tā de biǎo huài le, gāi huàn le."
+      ],
+      [
+       "今天马可上课迟到了。",
+       "Jīntiān Mǎkě shàngkè chídào le.",
+       0,
+       "今天是星期六，不上课。",
+       "Jīntiān shì xīngqīliù, bú shàngkè."
+      ],
+      [
+       "考试以后马可想去滑雪。",
+       "Kǎoshì yǐhòu Mǎkě xiǎng qù huáxuě.",
+       1,
+       "考完试他想去滑雪。",
+       "Kǎo wán shì tā xiǎng qù huáxuě."
+      ]
+     ],
+     "q": [
+      [
+       "马可为什么有点儿着急？",
+       "Mǎkě wèi shénme yǒudiǎnr zháojí?",
+       "因为他就要考试了。",
+       "Yīnwèi tā jiùyào kǎoshì le."
+      ],
+      [
+       "马可今天早上几点起床？",
+       "Mǎkě jīntiān zǎoshang jǐ diǎn qǐchuáng?",
+       "八点。",
+       "Bā diǎn."
+      ],
+      [
+       "他们今天去哪儿了？",
+       "Tāmen jīntiān qù nǎr le?",
+       "他们一起去图书馆学习了。",
+       "Tāmen yìqǐ qù túshūguǎn xuéxí le."
+      ]
+     ]
+    }
+   ],
+   "q": [
+    {
+     "k": "m",
+     "l": 8,
+     "id": "8m0",
+     "note": "",
+     "q": "明天我们____考试了。",
+     "p": "Míngtiān wǒmen ____ kǎoshì le.",
+     "o": [
+      "就要",
+      "快要",
+      "快",
+      "刚"
+     ],
+     "op": [
+      "jiùyào",
+      "kuàiyào",
+      "kuài",
+      "gāng"
+     ],
+     "h": "明天 je tačno vreme → 就要…了.",
+     "z": "明天我们就要考试了。",
+     "zp": "Míngtiān wǒmen jiùyào kǎoshì le."
+    },
+    {
+     "k": "m",
+     "l": 8,
+     "id": "8m1",
+     "note": "",
+     "q": "你看，____下雨了，我们快走吧。",
+     "p": "Nǐ kàn, ____ xiàyǔ le, wǒmen kuài zǒu ba.",
+     "o": [
+      "快",
+      "就",
+      "刚",
+      "再"
+     ],
+     "op": [
+      "kuài",
+      "jiù",
+      "gāng",
+      "zài"
+     ],
+     "h": "快…了 = samo što nije. Samo 就 nije dovoljno, treba 就要.",
+     "z": "你看，快下雨了，我们快走吧。",
+     "zp": "Nǐ kàn, kuài xiàyǔ le, wǒmen kuài zǒu ba."
+    },
+    {
+     "k": "m",
+     "l": 8,
+     "id": "8m2",
+     "note": "",
+     "q": "十二点了，____睡觉了。",
+     "p": "Shí'èr diǎn le, ____ shuìjiào le.",
+     "o": [
+      "该",
+      "才",
+      "正",
+      "再"
+     ],
+     "op": [
+      "gāi",
+      "cái",
+      "zhèng",
+      "zài"
+     ],
+     "h": "该…了 = vreme je da…",
+     "z": "十二点了，该睡觉了。",
+     "zp": "Shí'èr diǎn le, gāi shuìjiào le."
+    },
+    {
+     "k": "m",
+     "l": 8,
+     "id": "8m3",
+     "note": "",
+     "q": "____十一点了，你怎么还不睡？",
+     "p": "____ shíyī diǎn le, nǐ zěnme hái bú shuì?",
+     "o": [
+      "都",
+      "该",
+      "也",
+      "才"
+     ],
+     "op": [
+      "dōu",
+      "gāi",
+      "yě",
+      "cái"
+     ],
+     "h": "都…了 = već je (kasno).",
+     "z": "都十一点了，你怎么还不睡？",
+     "zp": "Dōu shíyī diǎn le, nǐ zěnme hái bú shuì?"
+    },
+    {
+     "k": "m",
+     "l": 8,
+     "id": "8m4",
+     "note": "",
+     "q": "我感冒好了，今天不发烧____。",
+     "p": "Wǒ gǎnmào hǎo le, jīntiān bù fāshāo ____.",
+     "o": [
+      "了",
+      "过",
+      "的",
+      "得"
+     ],
+     "op": [
+      "le",
+      "guo",
+      "de",
+      "de"
+     ],
+     "h": "不…了 = više ne.",
+     "z": "我感冒好了，今天不发烧了。",
+     "zp": "Wǒ gǎnmào hǎo le, jīntiān bù fāshāo le."
+    },
+    {
+     "k": "m",
+     "l": 8,
+     "id": "8m5",
+     "note": "",
+     "q": "他高兴____说：“我考了九十五分！”",
+     "p": "Tā gāoxìng ____ shuō: “Wǒ kǎo le jiǔshíwǔfēn!”",
+     "o": [
+      "地",
+      "的",
+      "得",
+      "了"
+     ],
+     "op": [
+      "de",
+      "de",
+      "de",
+      "le"
+     ],
+     "h": "Ispred glagola → 地.",
+     "z": "他高兴地说：“我考了九十五分！”",
+     "zp": "Tā gāoxìng de shuō: “Wǒ kǎo le jiǔshíwǔfēn!”"
+    },
+    {
+     "k": "m",
+     "l": 8,
+     "id": "8m6",
+     "note": "",
+     "q": "她汉语说____很流利。",
+     "p": "Tā Hànyǔ shuō ____ hěn liúlì.",
+     "o": [
+      "得",
+      "地",
+      "的",
+      "着"
+     ],
+     "op": [
+      "de",
+      "de",
+      "de",
+      "zhe"
+     ],
+     "h": "Iza glagola, ocena → 得.",
+     "z": "她汉语说得很流利。",
+     "zp": "Tā Hànyǔ shuō de hěn liúlì."
+    },
+    {
+     "k": "m",
+     "l": 8,
+     "id": "8m7",
+     "note": "",
+     "q": "这是妈妈给我买____衣服。",
+     "p": "Zhè shì māma gěi wǒ mǎi ____ yīfu.",
+     "o": [
+      "的",
+      "地",
+      "得",
+      "着"
+     ],
+     "op": [
+      "de",
+      "de",
+      "de",
+      "zhe"
+     ],
+     "h": "Ispred imenice → 的.",
+     "z": "这是妈妈给我买的衣服。",
+     "zp": "Zhè shì māma gěi wǒ mǎi de yīfu."
+    },
+    {
+     "k": "m",
+     "l": 8,
+     "id": "8m8",
+     "note": "",
+     "q": "别着急，时间还早____。",
+     "p": "Bié zháojí, shíjiān hái zǎo ____.",
+     "o": [
+      "着呢",
+      "了吗",
+      "着吧",
+      "过呢"
+     ],
+     "op": [
+      "zhene",
+      "le ma",
+      "zhe ba",
+      "guo ne"
+     ],
+     "h": "着呢 = baš je rano, ima vremena.",
+     "z": "别着急，时间还早着呢。",
+     "zp": "Bié zháojí, shíjiān hái zǎo zhene."
+    },
+    {
+     "k": "m",
+     "l": 8,
+     "id": "8m9",
+     "note": "",
+     "q": "我喜欢运动，____是滑雪。",
+     "p": "Wǒ xǐhuan yùndòng, ____ shì huáxuě.",
+     "o": [
+      "尤其",
+      "着急",
+      "因为",
+      "将来"
+     ],
+     "op": [
+      "yóuqí",
+      "zháojí",
+      "yīnwèi",
+      "jiānglái"
+     ],
+     "h": "尤其是 = naročito.",
+     "z": "我喜欢运动，尤其是滑雪。",
+     "zp": "Wǒ xǐhuan yùndòng, yóuqí shì huáxuě."
+    },
+    {
+     "k": "m",
+     "l": 8,
+     "id": "8m10",
+     "note": "",
+     "q": "很多人家____经营旅馆发了财。",
+     "p": "Hěn duō rénjiā ____ jīngyíng lǚguǎn fā le cái.",
+     "o": [
+      "靠",
+      "跟",
+      "向",
+      "从"
+     ],
+     "op": [
+      "kào",
+      "gēn",
+      "xiàng",
+      "cóng"
+     ],
+     "h": "靠 = oslanjajući se na.",
+     "z": "很多人家靠经营旅馆发了财。",
+     "zp": "Hěn duō rénjiā kào jīngyíng lǚguǎn fā le cái."
+    },
+    {
+     "k": "m",
+     "l": 8,
+     "id": "8m11",
+     "note": "",
+     "q": "____你身体不舒服，就在家休息吧。",
+     "p": "____ nǐ shēntǐ bù shūfu, jiù zài jiā xiūxi ba.",
+     "o": [
+      "要是",
+      "虽然",
+      "不但",
+      "所以"
+     ],
+     "op": [
+      "yàoshi",
+      "suīrán",
+      "búdàn",
+      "suǒyǐ"
+     ],
+     "h": "要是 … 就 … = ako …, onda …",
+     "z": "要是你身体不舒服，就在家休息吧。",
+     "zp": "Yàoshi nǐ shēntǐ bù shūfu, jiù zài jiā xiūxi ba."
+    },
+    {
+     "k": "o",
+     "l": 8,
+     "id": "8o12",
+     "w": [
+      "我",
+      "姐姐",
+      "下",
+      "个",
+      "月",
+      "就",
+      "要",
+      "结婚",
+      "了"
+     ],
+     "wp": [
+      "wǒ",
+      "jiějie",
+      "xià",
+      "gè",
+      "yuè",
+      "jiù",
+      "yào",
+      "jiéhūn",
+      "le"
+     ],
+     "s": "Moja sestra se već sledećeg meseca udaje.",
+     "ok": [
+      "我姐姐下个月就要结婚了",
+      "下个月我姐姐就要结婚了"
+     ],
+     "z": "我姐姐下个月就要结婚了。",
+     "zp": "Wǒ jiějie xiàgèyuè jiùyào jiéhūn le."
+    },
+    {
+     "k": "o",
+     "l": 8,
+     "id": "8o13",
+     "w": [
+      "冬天",
+      "快要",
+      "到",
+      "了"
+     ],
+     "wp": [
+      "dōngtiān",
+      "kuàiyào",
+      "dào",
+      "le"
+     ],
+     "s": "Zima samo što nije stigla.",
+     "ok": [
+      "冬天快要到了"
+     ],
+     "z": "冬天快要到了。",
+     "zp": "Dōngtiān kuàiyào dào le."
+    },
+    {
+     "k": "o",
+     "l": 8,
+     "id": "8o14",
+     "w": [
+      "结婚",
+      "以后",
+      "她",
+      "就",
+      "不",
+      "工作",
+      "了"
+     ],
+     "wp": [
+      "jiéhūn",
+      "yǐhòu",
+      "tā",
+      "jiù",
+      "bù",
+      "gōngzuò",
+      "le"
+     ],
+     "s": "Posle udaje više neće raditi.",
+     "ok": [
+      "结婚以后她就不工作了",
+      "她结婚以后就不工作了"
+     ],
+     "z": "结婚以后她就不工作了。",
+     "zp": "Jiéhūn yǐhòu tā jiù bù gōngzuò le."
+    },
+    {
+     "k": "o",
+     "l": 8,
+     "id": "8o15",
+     "w": [
+      "同学们",
+      "都",
+      "在",
+      "努力",
+      "地",
+      "学习"
+     ],
+     "wp": [
+      "tóngxuémen",
+      "dōu",
+      "zài",
+      "nǔlì",
+      "de",
+      "xuéxí"
+     ],
+     "s": "Svi učenici vredno uče.",
+     "ok": [
+      "同学们都在努力地学习"
+     ],
+     "z": "同学们都在努力地学习。",
+     "zp": "Tóngxuémen dōu zài nǔlì de xuéxí."
+    },
+    {
+     "k": "o",
+     "l": 8,
+     "id": "8o16",
+     "w": [
+      "我",
+      "的",
+      "表",
+      "该",
+      "换",
+      "电池",
+      "了"
+     ],
+     "wp": [
+      "wǒ",
+      "de",
+      "biǎo",
+      "gāi",
+      "huàn",
+      "diànchí",
+      "le"
+     ],
+     "s": "Mom satu treba promeniti bateriju.",
+     "ok": [
+      "我的表该换电池了",
+      "该换我的表电池了"
+     ],
+     "z": "我的表该换电池了。",
+     "zp": "Wǒ de biǎo gāi huàn diànchí le."
+    },
+    {
+     "k": "o",
+     "l": 8,
+     "id": "8o17",
+     "w": [
+      "要是",
+      "不",
+      "让",
+      "我",
+      "工作",
+      "我",
+      "就",
+      "不",
+      "结婚"
+     ],
+     "wp": [
+      "yàoshi",
+      "bú",
+      "ràng",
+      "wǒ",
+      "gōngzuò",
+      "wǒ",
+      "jiù",
+      "bù",
+      "jiéhūn"
+     ],
+     "s": "Ako mi ne daju da radim, neću se venčati.",
+     "ok": [
+      "要是不让我工作我就不结婚"
+     ],
+     "z": "要是不让我工作我就不结婚。",
+     "zp": "Yàoshi bú ràng wǒ gōngzuò wǒ jiù bù jiéhūn."
+    },
+    {
+     "k": "f",
+     "l": 8,
+     "id": "8f18",
+     "x": "我们八点快要上课了。",
+     "z": "我们八点就要上课了。",
+     "zp": "Wǒmen bā diǎn jiùyào shàngkè le.",
+     "h": "Tačno vreme → 就要."
+    },
+    {
+     "k": "f",
+     "l": 8,
+     "id": "8f19",
+     "x": "要天气冷了。",
+     "z": "天气要冷了。",
+     "zp": "Tiānqì yào lěng le.",
+     "h": "要 ide iza subjekta."
+    },
+    {
+     "k": "f",
+     "l": 8,
+     "id": "8f20",
+     "x": "她是一个真好的老师。",
+     "z": "她是一个很好的老师。",
+     "zp": "Tā shì yí gè hěn hǎo de lǎoshī.",
+     "h": "真 ne ide u opis ispred imenice."
+    },
+    {
+     "k": "f",
+     "l": 8,
+     "id": "8f21",
+     "x": "姐姐结婚了一个公司职员。",
+     "z": "姐姐跟一个公司职员结婚了。",
+     "zp": "Jiějie gēn yí gè gōngsī zhíyuán jiéhūn le.",
+     "h": "跟…结婚."
+    },
+    {
+     "k": "f",
+     "l": 8,
+     "id": "8f22",
+     "x": "他努力的学习。",
+     "z": "他努力地学习。",
+     "zp": "Tā nǔlì de xuéxí.",
+     "h": "Ispred glagola → 地."
+    },
+    {
+     "k": "p",
+     "l": 8,
+     "id": "8p23",
+     "s": "Samo što nije počela kiša.",
+     "z": "快要下雨了。",
+     "zp": "Kuàiyào xiàyǔ le.",
+     "h": "快要…了"
+    },
+    {
+     "k": "p",
+     "l": 8,
+     "id": "8p24",
+     "s": "Vreme je za ustajanje.",
+     "z": "该起床了。",
+     "zp": "Gāi qǐchuáng le.",
+     "h": "该…了"
+    },
+    {
+     "k": "p",
+     "l": 8,
+     "id": "8p25",
+     "s": "Danas ipak ne idem.",
+     "z": "我今天不去了。",
+     "zp": "Wǒ jīntiān bú qù le.",
+     "h": "不…了"
+    },
+    {
+     "k": "p",
+     "l": 8,
+     "id": "8p26",
+     "s": "Već je osam!",
+     "z": "都八点了！",
+     "zp": "Dōu bā diǎn le!",
+     "h": "都…了"
+    },
+    {
+     "k": "p",
+     "l": 8,
+     "id": "8p27",
+     "s": "Prekosutra nam je ispit.",
+     "z": "后天我们就要考试了。",
+     "zp": "Hòutiān wǒmen jiùyào kǎoshì le.",
+     "h": "tačno vreme → 就要"
+    },
+    {
+     "k": "p",
+     "l": 8,
+     "id": "8p28",
+     "s": "Šta se nerviraš? Još je rano.",
+     "z": "着什么急？还早着呢。",
+     "zp": "Zháo shénme jí? Hái zǎo zhene.",
+     "h": "什么 + 着呢"
+    },
+    {
+     "k": "p",
+     "l": 8,
+     "id": "8p29",
+     "s": "Ako pada kiša, neću ići.",
+     "z": "要是下雨，我就不去。",
+     "zp": "Yàoshi xiàyǔ, wǒ jiù bú qù.",
+     "h": "要是…就…"
+    }
+   ],
+   "s": [
+    [
+     "现在天气怎么样？",
+     "Xiànzài tiānqì zěnmeyàng?",
+     "Kakvo je sada vreme?",
+     "现在是冬天了，天气冷了，常常刮风。",
+     "Xiànzài shì dōngtiān le, tiānqì lěng le, chángcháng guāfēng.",
+     "Sada je zima, zahladnelo je, često duva."
+    ],
+    [
+     "你什么时候考试？",
+     "Nǐ shénme shíhou kǎoshì?",
+     "Kada ti je ispit?",
+     "我这个月二十八号就要考试了。",
+     "Wǒ zhège yuè èrshíbāhào jiùyào kǎoshì le.",
+     "Ispit mi je već dvadeset osmog."
+    ],
+    [
+     "你的家乡有名吗？那儿风景怎么样？",
+     "Nǐ de jiāxiāng yǒumíng ma? Nàr fēngjǐng zěnmeyàng?",
+     "Da li je tvoj zavičaj poznat? Kakav je tamo pejzaž?",
+     "我的家乡不大，但是风景很美，夏天去旅游的人很多。",
+     "Wǒ de jiāxiāng bú dà, dànshì fēngjǐng hěn měi, xiàtiān qù lǚyóu de rén hěn duō.",
+     "Moj zavičaj nije veliki, ali je lep i leti ima mnogo turista."
+    ],
+    [
+     "你会滑雪吗？",
+     "Nǐ huì huáxuě ma?",
+     "Umeš li da skijaš?",
+     "我会滑冰，但是不会滑雪。我很想学。",
+     "Wǒ huì huábīng, dànshì bú huì huáxuě. Wǒ hěn xiǎng xué.",
+     "Umem da klizam, ali ne umem da skijam. Baš bih da naučim."
+    ],
+    [
+     "将来你想做什么？",
+     "Jiānglái nǐ xiǎng zuò shénme?",
+     "Šta želiš da radiš u budućnosti?",
+     "将来我想在中国工作。",
+     "Jiānglái wǒ xiǎng zài Zhōngguó gōngzuò.",
+     "U budućnosti želim da radim u Kini."
+    ]
+   ],
+   "k": [
+    [
+     "Vežba 3A, str. 135",
+     "1 真 · 2 爱, 爱 · 3 有名, 尤其 · 4 发, 财 · 5 了 · 6 结婚 · 7 要 · 8 迟到 · 9 着呢 · 10 该"
+    ],
+    [
+     "Vežba 3B, str. 135–136",
+     "1 快 · 2 就 · 3 就 · 4 快 · 5 就 · 6 快"
+    ],
+    [
+     "Vežba 5, str. 136–137 (mogući odgovori)",
+     "1 冬天快要到了。<br>2 天气要暖和了。<br>3 天热了。<br>4 树叶快要红了。<br>5 我们快回家吧。<br>6 新年快要到了。<br>7 该睡觉了。<br>8 她后天就要来了。<br>9 就别去了。<br>10 就在家休息吧。"
+    ],
+    [
+     "Vežba 6, str. 137–138",
+     "1 圣诞节快要到了。<br>2 妈妈后天就要来中国了。<br>3 我们后天就要考试了。<br>4 张东就要来了。<br>5 这本书我快要看完了。<br>6 爸爸三天以后就要回国了。<br>7 再有十天运动会就要开始了。<br>8 飞机快要到了。"
+    ],
+    [
+     "Vežba 7, str. 138",
+     "1 姐姐下个月就要结婚了。<br>2 我们八点就要上课了。<br>3 天气要冷了，我该买冬天的衣服了。<br>4 听说我要回国，妈妈很高兴。<br>5 姐姐跟一个公司职员结婚了。<br>6 她是一个很好的老师，我们都很爱她。"
+    ],
+    [
+     "北京的四季, str. 140",
+     "1 tačno · 2 netačno (u tekstu toga nema) · 3 tačno · 4 tačno · 5 netačno, to je jesenja aktivnost"
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "zh": "快上来吧，要开车了",
+   "p": "Kuài shànglai ba, yào kāichē le",
+   "sr": "Penji se brzo, autobus kreće",
+   "pg": "143–159",
+   "g": [
+    {
+     "t": "glagol + 来 / 去",
+     "s": "ka meni ili od mene",
+     "f": [
+      "{上/下/进/出/回/过} + {来} → prema onom ko govori",
+      "{上/下/进/出/回/过} + {去} → od onog ko govori",
+      "{带/拿/送/买/跑/捎} + {来/去}"
+     ],
+     "x": "Uvek se prvo pitaj: <b>gde stoji onaj ko govori?</b> Ako radnja ide ka njemu → 来. Ako ide od njega → 去.<br>上来吧！ = penji se ovamo (ja sam gore). 上去吧！ = penji se tamo (ja sam dole).<br>起来 (ustati) postoji samo sa 来.",
+     "r": "Ovo već znaš iz srpskog: to su naši prefiksi. <b>do</b>-neti = 拿来, <b>od</b>-neti = 拿去. <b>Do</b>đi ovamo = 过来, <b>ot</b>iđi tamo = 过去. <b>Do</b>trčati = 跑来, <b>ot</b>rčati = 跑去. Kod nas stoji ispred glagola, u kineskom iza.",
+     "e": [
+      [
+       "下边的同学快上来吧！",
+       "Xiàbiān de tóngxué kuài shànglai ba!",
+       "Vi dole, penjite se brzo! (ja sam u autobusu)",
+       "<i>下</i>边的同学快<i>上</i><i>来</i>吧！"
+      ],
+      [
+       "外边冷，快进来吧。",
+       "Wàibiān lěng, kuài jìnlai ba.",
+       "Napolju je hladno, uđi. (ja sam unutra)",
+       "外边冷，快<i>进</i><i>来</i>吧。"
+      ],
+      [
+       "我不进去了。",
+       "Wǒ bú jìnqu le.",
+       "Neću ulaziti. (ja sam napolju)",
+       "我不<i>进</i><i>去</i>了。"
+      ],
+      [
+       "她跑来了。",
+       "Tā pǎo lái le.",
+       "Dotrčala je.",
+       "她<i>跑</i><i>来</i>了。"
+      ],
+      [
+       "我过去取吧。",
+       "Wǒ guòqu qǔ ba.",
+       "Ja ću doći tamo da uzmem.",
+       "我<i>过</i><i>去</i>取吧。"
+      ],
+      [
+       "他刚出去。",
+       "Tā gāng chūqu.",
+       "Upravo je izašao.",
+       "他刚<i>出</i><i>去</i>。"
+      ]
+     ],
+     "w": [
+      [
+       "(napolju) 我不进来了。",
+       "我不进去了。",
+       "Wǒ bú jìnqu le.",
+       "Ti si napolju, ulazak ide od tebe → 去."
+      ]
+     ]
+    },
+    {
+     "t": "glagol + MESTO + 来 / 去",
+     "s": "mesto uvek u sredinu",
+     "f": [
+      "{回 / 上 / 进 / 到} + mesto + {来/去}",
+      "… + mesto + {去了} (了 na kraj)"
+     ],
+     "x": "Ako kažeš i mesto (kuća, škola, učionica), ono ide <b>između</b> glagola i 来/去. Nikad posle! Ovo je glavna zamka ove lekcije.",
+     "r": "Srpski kaže „vratio se <b>u Ameriku</b>“, mesto na kraju. Na kineskom 来/去 mora da zatvori rečenicu: 回<b>美国</b>去了, kao „vratio se-Amerika-tamo“.",
+     "e": [
+      [
+       "他回家去了。",
+       "Tā huíjiā qù le.",
+       "Otišao je kući.",
+       "他<i>回</i>家<i>去了</i>。"
+      ],
+      [
+       "外边冷，快进屋来吧。",
+       "Wàibiān lěng, kuài jìn wū lái ba.",
+       "Napolju je hladno, uđi u sobu.",
+       "外边冷，快<i>进</i>屋<i>来</i>吧。"
+      ],
+      [
+       "我正好要下楼去。",
+       "Wǒ zhènghǎo yào xià lóu qù.",
+       "Baš idem dole.",
+       "我正好要下楼<i>去</i>。"
+      ],
+      [
+       "我到小赵家去了。",
+       "Wǒ dào Xiǎozhào jiā qù le.",
+       "Išao sam kod Džaoa kući.",
+       "我<i>到</i>小赵家<i>去了</i>。"
+      ],
+      [
+       "参观完以后，我想到大使馆去看朋友。",
+       "Cānguān wán yǐhòu, wǒ xiǎng dào dàshǐguǎn qù kàn péngyou.",
+       "Posle obilaska želim da odem u ambasadu kod prijatelja.",
+       "参观完以后，我想<i>到</i>大使馆<i>去</i>看朋友。"
+      ]
+     ],
+     "w": [
+      [
+       "他下星期就回去美国了。",
+       "他下星期就回美国去了。",
+       "Tā xiàxīngqī jiù huí Měiguó qù le.",
+       "Mesto ide između 回 i 去."
+      ],
+      [
+       "林老师已经上来车了。",
+       "林老师已经上车来了。",
+       "Lín lǎoshī yǐjīng shàng chē lái le.",
+       "上 + 车 + 来."
+      ],
+      [
+       "他进去展览馆了。",
+       "他进展览馆去了。",
+       "Tā jìn zhǎnlǎnguǎn qù le.",
+       "进 + mesto + 去."
+      ]
+     ]
+    },
+    {
+     "t": "glagol + STVAR + 来 / 去",
+     "s": "stvar može na oba mesta",
+     "f": [
+      "glagol + {了} + stvar + {来/去}",
+      "glagol + {来/去} + {了} + stvar"
+     ],
+     "x": "Kad je objekat stvar (knjiga, aparat, voće), oba redosleda su tačna. Drugi (带来了…) je češći kad je radnja već gotova. Za mesto ovo ne važi!",
+     "r": "„Doneo je aparat“ = 他带来了一个照相机. Zapamti ovaj oblik kao jedan glagol <b>带来 = doneti</b> i rečenica ide kao u srpskom.",
+     "e": [
+      [
+       "他带来了一个照相机。",
+       "Tā dài lái le yí gè zhàoxiàngjī.",
+       "Doneo je fotoaparat.",
+       "他带<i>来</i><i>了</i>一个照相机。"
+      ],
+      [
+       "他带了一个照相机来。",
+       "Tā dài le yí gè zhàoxiàngjī lái.",
+       "Doneo je fotoaparat. (isto značenje)",
+       "他带<i>了</i>一个照相机<i>来</i>。"
+      ],
+      [
+       "我给你捎来了一些东西。",
+       "Wǒ gěi nǐ shāo lái le yìxiē dōngxi.",
+       "Doneo sam ti neke stvari.",
+       "我给你捎<i>来</i><i>了</i>一些东西。"
+      ],
+      [
+       "我给她带去了一些水果。",
+       "Wǒ gěi tā dài qù le yìxiē shuǐguǒ.",
+       "Odneo sam joj voće.",
+       "我给她带<i>去</i><i>了</i>一些水果。"
+      ]
+     ],
+     "w": []
+    },
+    {
+     "t": "一趟 · 一声 · 顺便",
+     "s": "učtive i korisne fraze",
+     "f": [
+      "跑 / 去 / 来 + {一趟} → otići jednom tamo i nazad",
+      "跟 X 说 + {一声} → javi X-u",
+      "{麻烦你} + glagol → zamolio bih te da…",
+      "{顺便} + glagol → usput",
+      "{向} X {问好} → pozdravi X"
+     ],
+     "x": "趟 broji odlaske, 声 broji „glasove“. 辛苦你了 = hvala ti na trudu. 慢走 se kaže gostu koji odlazi. 小林 je za mlađe, 老王 za starije poznanike.",
+     "r": "跟我说一声 = „javi mi“, bukvalno „reci mi jedan glas“. I mi kažemo „pusti <b>glas</b>“! 慢走 bukvalno „idi polako“, kao naše „polako, čuvaj se“.",
+     "e": [
+      [
+       "辛苦你了，还麻烦你跑一趟。",
+       "Xīnkǔ nǐ le, hái máfan nǐ pǎo yí tàng.",
+       "Hvala ti na trudu, morao si da dolaziš zbog toga.",
+       "辛苦你了，还<i>麻烦你</i>跑<i>一趟</i>。"
+      ],
+      [
+       "不回来的同学跟我说一声。",
+       "Bù huílai de tóngxué gēn wǒ shuō yì shēng.",
+       "Ko se ne vraća, neka mi javi.",
+       "不回来的同学跟我说<i>一声</i>。"
+      ],
+      [
+       "我要下楼，顺便给您带去。",
+       "Wǒ yào xià lóu, shùnbiàn gěi nín dài qù.",
+       "Silazim, usput ću vam odneti.",
+       "我要下楼，<i>顺便</i>给您带去。"
+      ],
+      [
+       "她让我向您问好。",
+       "Tā ràng wǒ xiàng nín wènhǎo.",
+       "Zamolila me je da vas pozdravim.",
+       "她让我<i>向</i>您<i>问好</i>。"
+      ]
+     ],
+     "w": []
+    }
+   ],
+   "w": [
+    [
+     "开会",
+     "kāi huì",
+     "gl.",
+     "imati sastanak",
+     "他去开会了。",
+     "Tā qù kāihuì le.",
+     "Otišao je na sastanak."
+    ],
+    [
+     "教学",
+     "jiàoxué",
+     "im.",
+     "nastava",
+     "我们谈谈教学问题。",
+     "Wǒmen tántan jiàoxué wèntí.",
+     "Hajde da popričamo o nastavi."
+    ],
+    [
+     "研讨会",
+     "yántǎohuì",
+     "im.",
+     "seminar, simpozijum",
+     "她到台湾开研讨会去了。",
+     "Tā dào Táiwān kāi yántǎohuì qù le.",
+     "Otišla je na Tajvan na seminar."
+    ],
+    [
+     "经过",
+     "jīngguò",
+     "gl.",
+     "proći kroz, proći pored",
+     "我回来的时候经过香港。",
+     "Wǒ huílai de shíhou jīngguò Xiānggǎng.",
+     "U povratku sam prošao kroz Hongkong."
+    ],
+    [
+     "向",
+     "xiàng",
+     "predl.",
+     "prema, ka",
+     "他向我走来。",
+     "Tā xiàng wǒ zǒu lái.",
+     "Ide prema meni."
+    ],
+    [
+     "问好",
+     "wèn hǎo",
+     "gl.",
+     "pozdraviti nekog",
+     "请向你爸爸问好。",
+     "Qǐng xiàng nǐ bàba wènhǎo.",
+     "Pozdravi tatu."
+    ],
+    [
+     "捎",
+     "shāo",
+     "gl.",
+     "poneti (usput, za nekoga)",
+     "她给您捎来一些东西。",
+     "Tā gěi nín shāo lái yìxiē dōngxi.",
+     "Donela vam je neke stvari."
+    ],
+    [
+     "送",
+     "sòng",
+     "gl.",
+     "odneti; pokloniti; ispratiti",
+     "我送送你。",
+     "Wǒ sòngsong nǐ.",
+     "Ispratiću te."
+    ],
+    [
+     "过去",
+     "guòqu",
+     "gl.",
+     "otići tamo, preći",
+     "你过去吧。",
+     "Nǐ guòqu ba.",
+     "Idi tamo."
+    ],
+    [
+     "过来",
+     "guòlai",
+     "gl.",
+     "doći ovamo",
+     "你过来坐吧。",
+     "Nǐ guòlai zuò ba.",
+     "Dođi ovamo, sedi."
+    ],
+    [
+     "辛苦",
+     "xīnkǔ",
+     "pr./gl.",
+     "naporno; hvala na trudu",
+     "大家辛苦了！",
+     "Dàjiā xīnkǔ le!",
+     "Hvala svima na trudu!"
+    ],
+    [
+     "麻烦",
+     "máfan",
+     "gl./pr.",
+     "smetati, moliti; komplikovan",
+     "麻烦您开一下儿门。",
+     "Máfan nín kāi yíxiàr mén.",
+     "Molim vas, otvorite vrata."
+    ],
+    [
+     "趟",
+     "tàng",
+     "kl.",
+     "put (odlazak)",
+     "我去了一趟上海。",
+     "Wǒ qù le yí tàng Shànghǎi.",
+     "Išao sam jednom do Šangaja."
+    ],
+    [
+     "进去",
+     "jìnqu",
+     "gl.",
+     "ući (tamo)",
+     "我们进去吧。",
+     "Wǒmen jìnqu ba.",
+     "Hajde da uđemo."
+    ],
+    [
+     "爱人",
+     "àiren",
+     "im.",
+     "supružnik",
+     "我爱人在楼下等我。",
+     "Wǒ àiren zài lóuxià děng wǒ.",
+     "Supružnik me čeka dole."
+    ],
+    [
+     "办事",
+     "bàn shì",
+     "gl.",
+     "završiti posao, obaveze",
+     "我出去办点儿事儿。",
+     "Wǒ chūqu bàn diǎnr shìr.",
+     "Izlazim da završim nešto."
+    ],
+    [
+     "慢",
+     "màn",
+     "pr.",
+     "spor, polako",
+     "请慢一点儿说。",
+     "Qǐng màn yìdiǎnr shuō.",
+     "Pričajte malo sporije."
+    ],
+    [
+     "上来",
+     "shànglai",
+     "gl.",
+     "popeti se (ovamo)",
+     "快上来吧！",
+     "Kuài shànglai ba!",
+     "Penji se brzo!"
+    ],
+    [
+     "马上",
+     "mǎshàng",
+     "pril.",
+     "odmah",
+     "我马上就来。",
+     "Wǒ mǎshàng jiù lái.",
+     "Odmah stižem."
+    ],
+    [
+     "开车",
+     "kāi chē",
+     "gl.",
+     "voziti; krenuti (vozilo)",
+     "要开车了！",
+     "Yào kāichē le!",
+     "Krećemo!"
+    ],
+    [
+     "照相机",
+     "zhàoxiàngjī",
+     "im.",
+     "fotoaparat",
+     "我忘带照相机了。",
+     "Wǒ wàng dài zhàoxiàngjī le.",
+     "Zaboravio sam da ponesem aparat."
+    ],
+    [
+     "照相",
+     "zhào xiàng",
+     "gl.",
+     "slikati",
+     "我们一起照相吧。",
+     "Wǒmen yìqǐ zhàoxiàng ba.",
+     "Hajde da se slikamo zajedno."
+    ],
+    [
+     "座位",
+     "zuòwèi",
+     "im.",
+     "mesto, sedište",
+     "这儿还有座位。",
+     "Zhèr hái yǒu zuòwèi.",
+     "Ovde ima još mesta."
+    ],
+    [
+     "注意",
+     "zhùyì",
+     "gl.",
+     "obratiti pažnju",
+     "请大家注意！",
+     "Qǐng dàjiā zhùyì!",
+     "Pažnja, molim!"
+    ],
+    [
+     "出土",
+     "chū tǔ",
+     "gl.",
+     "biti iskopan",
+     "这是新出土的文物。",
+     "Zhè shì xīn chūtǔ de wénwù.",
+     "Ovo je nedavno iskopan predmet."
+    ],
+    [
+     "文物",
+     "wénwù",
+     "im.",
+     "kulturno-istorijski predmet",
+     "博物馆里有很多文物。",
+     "Bówùguǎn lǐ yǒu hěn duō wénwù.",
+     "U muzeju ima mnogo starina."
+    ],
+    [
+     "展览",
+     "zhǎnlǎn",
+     "gl./im.",
+     "izložba, izlagati",
+     "我们去参观展览。",
+     "Wǒmen qù cānguān zhǎnlǎn.",
+     "Idemo na izložbu."
+    ],
+    [
+     "展览馆",
+     "zhǎnlǎnguǎn",
+     "im.",
+     "izložbena hala",
+     "展览馆在哪儿？",
+     "Zhǎnlǎnguǎn zài nǎr?",
+     "Gde je izložbena hala?"
+    ],
+    [
+     "大约",
+     "dàyuē",
+     "pril.",
+     "otprilike",
+     "大约要两个小时。",
+     "Dàyuē yào liǎng gè xiǎoshí.",
+     "Treba otprilike dva sata."
+    ],
+    [
+     "要求",
+     "yāoqiú",
+     "gl./im.",
+     "zahtevati; zahtev",
+     "老师要求我们多说。",
+     "Lǎoshī yāoqiú wǒmen duō shuō.",
+     "Nastavnik traži da što više pričamo."
+    ],
+    [
+     "声",
+     "shēng",
+     "kl./im.",
+     "glas, zvuk",
+     "走的时候跟我说一声。",
+     "Zǒu de shíhou gēn wǒ shuō yì shēng.",
+     "Javi mi kad kreneš."
+    ],
+    [
+     "清楚",
+     "qīngchu",
+     "pr.",
+     "jasan",
+     "听清楚了没有？",
+     "Tīng qīngchu le méiyǒu?",
+     "Je l' sve jasno?"
+    ],
+    [
+     "师傅",
+     "shīfu",
+     "im.",
+     "majstor (oslovljavanje)",
+     "师傅，开车吧。",
+     "Shīfu, kāichē ba.",
+     "Majstore, možemo da krenemo."
+    ],
+    [
+     "大使馆",
+     "dàshǐguǎn",
+     "im.",
+     "ambasada",
+     "我到大使馆去办签证。",
+     "Wǒ dào dàshǐguǎn qù bàn qiānzhèng.",
+     "Idem u ambasadu po vizu."
+    ],
+    [
+     "大使",
+     "dàshǐ",
+     "im.",
+     "ambasador",
+     "他父亲是大使。",
+     "Tā fùqin shì dàshǐ.",
+     "Njegov otac je ambasador."
+    ]
+   ],
+   "xw": [
+    [
+     "顺便",
+     "shùnbiàn",
+     "usput"
+    ],
+    [
+     "准时",
+     "zhǔnshí",
+     "tačno na vreme"
+    ],
+    [
+     "取",
+     "qǔ",
+     "uzeti, podići"
+    ],
+    [
+     "一会儿",
+     "yíhuìr",
+     "malo, za koji tren"
+    ],
+    [
+     "雨伞",
+     "yǔsǎn",
+     "kišobran"
+    ]
+   ],
+   "t": [
+    {
+     "t": "小林送来的东西",
+     "b": "Prepričan tekst 1, str. 143",
+     "p": [
+      [
+       "林老师到台湾开会去了，昨天晚上刚回来。",
+       "Lín lǎoshī dào Táiwān kāihuì qù le, zuótiān wǎnshang gāng huílai.",
+       "Nastavnica Lin je bila na Tajvanu na seminaru, sinoć se tek vratila."
+      ],
+      [
+       "回来的时候她经过香港，到小赵家去看了看。",
+       "Huílai de shíhou tā jīngguò Xiānggǎng, dào Xiǎozhào jiā qù kàn le kàn.",
+       "U povratku je prošla kroz Hongkong i svratila kod Džao kući."
+      ],
+      [
+       "小赵让她向王老师问好，还给王老师捎来了一些东西。",
+       "Xiǎozhào ràng tā xiàng Wáng lǎoshī wènhǎo, hái gěi Wáng lǎoshī shāo lái le yìxiē dōngxi.",
+       "Džao ju je zamolila da pozdravi nastavnika Vanga i poslala mu neke stvari."
+      ],
+      [
+       "王老师想自己过去取，可是小林说：“我正好要下楼去，顺便给您带去。”",
+       "Wáng lǎoshī xiǎng zìjǐ guòqu qǔ, kěshì Xiǎolín shuō: “Wǒ zhènghǎo yào xià lóu qù, shùnbiàn gěi nín dài qù.”",
+       "Nastavnik Vang je hteo sam da dođe po njih, ali Lin je rekla: „Baš silazim, usput ću vam odneti.“"
+      ],
+      [
+       "到了王老师家门口，王老师说：“外边冷，快进屋来坐吧。”",
+       "Dào le Wáng lǎoshī jiā ménkǒu, Wáng lǎoshī shuō: “Wàibiān lěng, kuài jìn wū lái zuò ba.”",
+       "Kad je stigla pred Vangova vrata, on je rekao: „Napolju je hladno, uđi da sedneš.“"
+      ],
+      [
+       "小林没进去，因为她爱人还在楼下等她，他们要出去办事。",
+       "Xiǎolín méi jìnqu, yīnwèi tā àiren hái zài lóuxià děng tā, tāmen yào chūqu bànshì.",
+       "Lin nije ušla jer je supružnik čeka dole, idu nešto da završe."
+      ]
+     ],
+     "tf": [
+      [
+       "林老师到香港开会去了。",
+       "Lín lǎoshī dào Xiānggǎng kāihuì qù le.",
+       0,
+       "她到台湾开会，经过香港。",
+       "Tā dào Táiwān kāihuì, jīngguò Xiānggǎng."
+      ],
+      [
+       "小赵的家在香港。",
+       "Xiǎozhào de jiā zài Xiānggǎng.",
+       1,
+       "她经过香港，到小赵家去看了看。",
+       "Tā jīngguò Xiānggǎng, dào Xiǎozhào jiā qù kàn le kàn."
+      ],
+      [
+       "东西是王老师自己过去取的。",
+       "Dōngxi shì Wáng lǎoshī zìjǐ guòqu qǔ de.",
+       0,
+       "是小林带去的。",
+       "Shì Xiǎolín dài qù de."
+      ],
+      [
+       "小林进屋坐了一会儿。",
+       "Xiǎolín jìn wū zuò le yíhuìr.",
+       0,
+       "小林没进去。",
+       "Xiǎolín méi jìnqu."
+      ],
+      [
+       "小林的爱人在楼下等她。",
+       "Xiǎolín de àiren zài lóuxià děng tā.",
+       1,
+       "她爱人还在楼下等她。",
+       "Tā àiren hái zài lóuxià děng tā."
+      ]
+     ],
+     "q": [
+      [
+       "林老师是什么时候回来的？",
+       "Lín lǎoshī shì shénme shíhou huílai de?",
+       "昨天晚上回来的。",
+       "Zuótiān wǎnshang huílai de."
+      ],
+      [
+       "小赵让小林做什么？",
+       "Xiǎozhào ràng Xiǎolín zuò shénme?",
+       "让她向王老师问好，还给他捎来一些东西。",
+       "Ràng tā xiàng Wáng lǎoshī wènhǎo, hái gěi tā shāo lái yìxiē dōngxi."
+      ],
+      [
+       "小林为什么不进去坐？",
+       "Xiǎolín wèi shénme bú jìnqu zuò?",
+       "因为她爱人在楼下等她，他们要出去办事。",
+       "Yīnwèi tā àiren zài lóuxià děng tā, tāmen yào chūqu bànshì."
+      ]
+     ]
+    },
+    {
+     "t": "参观展览",
+     "b": "Prepričan tekst 2, str. 144",
+     "p": [
+      [
+       "林老师带同学们去参观出土文物展览，车马上要开了。",
+       "Lín lǎoshī dài tóngxuémen qù cānguān chūtǔ wénwù zhǎnlǎn, chē mǎshàng yào kāi le.",
+       "Nastavnica Lin vodi učenike na izložbu iskopina, autobus samo što nije krenuo."
+      ],
+      [
+       "麦克没上来，他到后边的五号车去了，因为他朋友在那儿。",
+       "Màikè méi shànglai, tā dào hòubiān de wǔhào chē qù le, yīnwèi tā péngyou zài nàr.",
+       "Majk se nije popeo, otišao je u autobus broj pet, pozadi, jer mu je tamo prijatelj."
+      ],
+      [
+       "玛丽忘带照相机了，又回宿舍去拿了。",
+       "Mǎlì wàng dài zhàoxiàngjī le, yòu huí sùshè qù ná le.",
+       "Meri je zaboravila aparat, pa se vratila u dom po njega."
+      ],
+      [
+       "过了一会儿，她跑来了：“对不起，我来晚了。”",
+       "Guò le yíhuìr, tā pǎo lái le: “Duìbuqǐ, wǒ lái wǎn le.”",
+       "Posle nekog vremena je dotrčala: „Izvinite, zakasnila sam.“"
+      ],
+      [
+       "老师说，展览大约要参观两个半小时，四点准时坐车回来。",
+       "Lǎoshī shuō, zhǎnlǎn dàyuē yào cānguān liǎng gè bàn xiǎoshí, sì diǎn zhǔnshí zuò chē huílai.",
+       "Nastavnica je rekla da obilazak traje oko dva i po sata, a u četiri se tačno vraćaju."
+      ],
+      [
+       "不回来的同学要跟老师说一声。",
+       "Bù huílai de tóngxué yào gēn lǎoshī shuō yì shēng.",
+       "Ko se ne vraća, treba da se javi nastavnici."
+      ],
+      [
+       "到了展览馆，玛丽说参观完以后她要到大使馆去看朋友，不回学校去了。",
+       "Dào le zhǎnlǎnguǎn, Mǎlì shuō cānguān wán yǐhòu tā yào dào dàshǐguǎn qù kàn péngyou, bù huí xuéxiào qù le.",
+       "Pred halom je Meri rekla da posle obilaska ide u ambasadu kod prijatelja i ne vraća se u školu."
+      ]
+     ],
+     "tf": [
+      [
+       "麦克坐的是五号车。",
+       "Màikè zuò de shì wǔhào chē.",
+       1,
+       "他到五号车去了。",
+       "Tā dào wǔhào chē qù le."
+      ],
+      [
+       "玛丽回宿舍去拿手机了。",
+       "Mǎlì huí sùshè qù ná shǒujī le.",
+       0,
+       "她去拿照相机了。",
+       "Tā qù ná zhàoxiàngjī le."
+      ],
+      [
+       "他们要参观两个半小时。",
+       "Tāmen yào cānguān liǎng gè bàn xiǎoshí.",
+       1,
+       "大约两个半小时。",
+       "Dàyuē liǎng gè bàn xiǎoshí."
+      ],
+      [
+       "他们四点半坐车回来。",
+       "Tāmen sì diǎn bàn zuò chē huílai.",
+       0,
+       "四点准时回来。",
+       "Sì diǎn zhǔnshí huílai."
+      ],
+      [
+       "参观完以后玛丽跟大家一起回学校。",
+       "Cānguān wán yǐhòu Mǎlì gēn dàjiā yìqǐ huí xuéxiào.",
+       0,
+       "她要到大使馆去看朋友。",
+       "Tā yào dào dàshǐguǎn qù kàn péngyou."
+      ]
+     ],
+     "q": [
+      [
+       "麦克为什么不上来？",
+       "Màikè wèi shénme bú shànglai?",
+       "因为他朋友在五号车上。",
+       "Yīnwèi tā péngyou zài wǔhào chē shàng."
+      ],
+      [
+       "玛丽为什么来晚了？",
+       "Mǎlì wèi shénme lái wǎn le?",
+       "因为她忘带照相机了，又回宿舍去拿了。",
+       "Yīnwèi tā wàng dài zhàoxiàngjī le, yòu huí sùshè qù ná le."
+      ],
+      [
+       "参观完以后玛丽要去哪儿？",
+       "Cānguān wán yǐhòu Mǎlì yào qù nǎr?",
+       "她要到大使馆去看朋友。",
+       "Tā yào dào dàshǐguǎn qù kàn péngyou."
+      ]
+     ]
+    },
+    {
+     "t": "小林的生日",
+     "b": "Nov tekst za vežbu",
+     "p": [
+      [
+       "今天是小林的生日，马可和安娜到他家去了。",
+       "Jīntiān shì Xiǎolín de shēngrì, Mǎkě hé Ānnà dào tā jiā qù le.",
+       "Danas je Linov rođendan, Marko i Ana su otišli kod njega."
+      ],
+      [
+       "马可在楼下打电话：“小林，我们来了！”",
+       "Mǎkě zài lóuxià dǎdiànhuà: “Xiǎolín, wǒmen lái le!”",
+       "Marko zove odozdo: „Line, stigli smo!“"
+      ],
+      [
+       "小林高兴地说：“快上来吧，我在楼上等你们！”",
+       "Xiǎolín gāoxìng de shuō: “Kuài shànglai ba, wǒ zài lóushàng děng nǐmen!”",
+       "Lin je radosno rekao: „Penjite se, čekam vas gore!“"
+      ],
+      [
+       "马可和安娜上楼去了，他们给小林带来了一些水果和一本画册。",
+       "Mǎkě hé Ānnà shàng lóu qù le, tāmen gěi Xiǎolín dài lái le yìxiē shuǐguǒ hé yì běn huàcè.",
+       "Marko i Ana su se popeli, doneli su Linu voće i jedan album."
+      ],
+      [
+       "可是安娜忘带蛋糕了，她要回宿舍去拿。",
+       "Kěshì Ānnà wàng dài dàngāo le, tā yào huí sùshè qù ná.",
+       "Ali Ana je zaboravila tortu, mora da se vrati u dom po nju."
+      ],
+      [
+       "小林说：“外边下雨了，你把这把伞拿去吧。”",
+       "Xiǎolín shuō: “Wàibiān xiàyǔ le, nǐ bǎ zhè bǎ sǎn ná qù ba.”",
+       "Lin je rekao: „Napolju pada kiša, uzmi ovaj kišobran.“"
+      ],
+      [
+       "一会儿，安娜跑回来了，大家一起唱歌、吃蛋糕。",
+       "Yíhuìr, Ānnà pǎo huílai le, dàjiā yìqǐ chànggē, chī dàngāo.",
+       "Malo kasnije Ana je dotrčala nazad i svi su zajedno pevali i jeli tortu."
+      ],
+      [
+       "十点了，马可和安娜该回去了，小林送他们下楼去。",
+       "Shí diǎn le, Mǎkě hé Ānnà gāi huíqu le, Xiǎolín sòng tāmen xià lóu qù.",
+       "Bilo je deset, vreme da Marko i Ana krenu, i Lin ih je ispratio dole."
+      ]
+     ],
+     "tf": [
+      [
+       "马可打电话的时候，小林在楼下。",
+       "Mǎkě dǎdiànhuà de shíhou, Xiǎolín zài lóuxià.",
+       0,
+       "马可在楼下，小林在楼上。",
+       "Mǎkě zài lóuxià, Xiǎolín zài lóushàng."
+      ],
+      [
+       "他们给小林带来了水果。",
+       "Tāmen gěi Xiǎolín dài lái le shuǐguǒ.",
+       1,
+       "带来了一些水果和一本画册。",
+       "Dài lái le yìxiē shuǐguǒ hé yì běn huàcè."
+      ],
+      [
+       "安娜回宿舍去拿画册。",
+       "Ānnà huí sùshè qù ná huàcè.",
+       0,
+       "她回宿舍去拿蛋糕。",
+       "Tā huí sùshè qù ná dàngāo."
+      ],
+      [
+       "外边下雨了。",
+       "Wàibiān xiàyǔ le.",
+       1,
+       "小林说外边下雨了。",
+       "Xiǎolín shuō wàibiān xiàyǔ le."
+      ],
+      [
+       "马可和安娜十点回去。",
+       "Mǎkě hé Ānnà shí diǎn huíqu.",
+       1,
+       "十点了，他们该回去了。",
+       "Shí diǎn le, tāmen gāi huíqu le."
+      ]
+     ],
+     "q": [
+      [
+       "小林为什么说“上来”，不说“上去”？",
+       "Xiǎolín wèi shénme shuō “Shànglai”, bù shuō “Shàngqu”?",
+       "因为小林在楼上。",
+       "Yīnwèi Xiǎolín zài lóushàng."
+      ],
+      [
+       "安娜为什么要回宿舍去？",
+       "Ānnà wèi shénme yào huí sùshè qù?",
+       "因为她忘带蛋糕了。",
+       "Yīnwèi tā wàng dài dàngāo le."
+      ],
+      [
+       "谁送他们下楼去？",
+       "Shuí sòng tāmen xià lóu qù?",
+       "小林送他们下楼去。",
+       "Xiǎolín sòng tāmen xià lóu qù."
+      ]
+     ]
+    }
+   ],
+   "q": [
+    {
+     "k": "m",
+     "l": 9,
+     "id": "9m0",
+     "note": "Ti si unutra",
+     "q": "外边很冷，快进屋____吧。",
+     "p": "Wàibiān hěn lěng, kuài jìn wū ____ ba.",
+     "o": [
+      "来",
+      "去",
+      "上",
+      "过"
+     ],
+     "op": [
+      "lái",
+      "qù",
+      "shàng",
+      "guò"
+     ],
+     "h": "Govornik je unutra, ulaziš ka njemu → 来.",
+     "z": "外边很冷，快进屋来吧。",
+     "zp": "Wàibiān hěn lěng, kuài jìn wū lái ba."
+    },
+    {
+     "k": "m",
+     "l": 9,
+     "id": "9m1",
+     "note": "Ti si napolju",
+     "q": "我不进____了，我还有事。",
+     "p": "Wǒ bú jìn ____ le, wǒ hái yǒu shì.",
+     "o": [
+      "去",
+      "来",
+      "上",
+      "过"
+     ],
+     "op": [
+      "qu",
+      "lái",
+      "shàng",
+      "guò"
+     ],
+     "h": "Govornik je napolju → 去.",
+     "z": "我不进去了，我还有事。",
+     "zp": "Wǒ bú jìnqu le, wǒ hái yǒu shì."
+    },
+    {
+     "k": "m",
+     "l": 9,
+     "id": "9m2",
+     "note": "",
+     "q": "他上午不在家，出____了。",
+     "p": "Tā shàngwǔ bú zài jiā, chū ____ le.",
+     "o": [
+      "去",
+      "来",
+      "进",
+      "下"
+     ],
+     "op": [
+      "qu",
+      "lái",
+      "jìn",
+      "xià"
+     ],
+     "h": "Izašao je, udaljio se → 去.",
+     "z": "他上午不在家，出去了。",
+     "zp": "Tā shàngwǔ bú zài jiā, chūqu le."
+    },
+    {
+     "k": "m",
+     "l": 9,
+     "id": "9m3",
+     "note": "U kancelariji",
+     "q": "王老师不在，他回家____了。",
+     "p": "Wáng lǎoshī bú zài, tā huíjiā ____ le.",
+     "o": [
+      "去",
+      "来",
+      "过",
+      "进"
+     ],
+     "op": [
+      "qù",
+      "lái",
+      "guò",
+      "jìn"
+     ],
+     "h": "Od govornika → 去.",
+     "z": "王老师不在，他回家去了。",
+     "zp": "Wáng lǎoshī bú zài, tā huíjiā qù le."
+    },
+    {
+     "k": "m",
+     "l": 9,
+     "id": "9m4",
+     "note": "Ti si gore",
+     "q": "玛丽，你快____吧，我在楼上等你。",
+     "p": "Mǎlì, nǐ kuài ____ ba, wǒ zài lóushàng děng nǐ.",
+     "o": [
+      "上来",
+      "上去",
+      "下来",
+      "下去"
+     ],
+     "op": [
+      "shànglai",
+      "shàngqu",
+      "xiàlai",
+      "xiàqu"
+     ],
+     "h": "Govornik je gore, ona se penje ka njemu.",
+     "z": "玛丽，你快上来吧，我在楼上等你。",
+     "zp": "Mǎlì, nǐ kuài shànglai ba, wǒ zài lóushàng děng nǐ."
+    },
+    {
+     "k": "m",
+     "l": 9,
+     "id": "9m5",
+     "note": "Ti si dole",
+     "q": "你____吧，我在楼下等你。",
+     "p": "Nǐ ____ ba, wǒ zài lóuxià děng nǐ.",
+     "o": [
+      "下来",
+      "下去",
+      "上来",
+      "上去"
+     ],
+     "op": [
+      "xiàlai",
+      "xiàqu",
+      "shànglai",
+      "shàngqu"
+     ],
+     "h": "Silazi ka govorniku → 下来.",
+     "z": "你下来吧，我在楼下等你。",
+     "zp": "Nǐ xiàlai ba, wǒ zài lóuxià děng nǐ."
+    },
+    {
+     "k": "m",
+     "l": 9,
+     "id": "9m6",
+     "note": "",
+     "q": "妈妈给我寄____了一件大衣。",
+     "p": "Māma gěi wǒ jì ____ le yí jiàn dàyī.",
+     "o": [
+      "来",
+      "去",
+      "上",
+      "过"
+     ],
+     "op": [
+      "lái",
+      "qù",
+      "shàng",
+      "guò"
+     ],
+     "h": "Poslato meni → 来.",
+     "z": "妈妈给我寄来了一件大衣。",
+     "zp": "Māma gěi wǒ jì lái le yí jiàn dàyī."
+    },
+    {
+     "k": "m",
+     "l": 9,
+     "id": "9m7",
+     "note": "",
+     "q": "我给国外的朋友寄____了一些照片。",
+     "p": "Wǒ gěi guówài de péngyou jì ____ le yìxiē zhàopiàn.",
+     "o": [
+      "去",
+      "来",
+      "下",
+      "进"
+     ],
+     "op": [
+      "qù",
+      "lái",
+      "xià",
+      "jìn"
+     ],
+     "h": "Šalješ od sebe → 去.",
+     "z": "我给国外的朋友寄去了一些照片。",
+     "zp": "Wǒ gěi guówài de péngyou jì qù le yìxiē zhàopiàn."
+    },
+    {
+     "k": "m",
+     "l": 9,
+     "id": "9m8",
+     "note": "",
+     "q": "我去超市，____给你买点儿水果吧。",
+     "p": "Wǒ qù chāoshì, ____ gěi nǐ mǎi diǎnr shuǐguǒ ba.",
+     "o": [
+      "顺便",
+      "准时",
+      "大约",
+      "清楚"
+     ],
+     "op": [
+      "shùnbiàn",
+      "zhǔnshí",
+      "dàyuē",
+      "qīngchu"
+     ],
+     "h": "顺便 = usput.",
+     "z": "我去超市，顺便给你买点儿水果吧。",
+     "zp": "Wǒ qù chāoshì, shùnbiàn gěi nǐ mǎi diǎnr shuǐguǒ ba."
+    },
+    {
+     "k": "m",
+     "l": 9,
+     "id": "9m9",
+     "note": "",
+     "q": "这个展览____要参观两个小时。",
+     "p": "Zhège zhǎnlǎn ____ yào cānguān liǎng gè xiǎoshí.",
+     "o": [
+      "大约",
+      "顺便",
+      "马上",
+      "注意"
+     ],
+     "op": [
+      "dàyuē",
+      "shùnbiàn",
+      "mǎshàng",
+      "zhùyì"
+     ],
+     "h": "大约 = otprilike.",
+     "z": "这个展览大约要参观两个小时。",
+     "zp": "Zhège zhǎnlǎn dàyuē yào cānguān liǎng gè xiǎoshí."
+    },
+    {
+     "k": "m",
+     "l": 9,
+     "id": "9m10",
+     "note": "",
+     "q": "老师说得太快了，我没听____。",
+     "p": "Lǎoshī shuō de tài kuài le, wǒ méi tīng ____.",
+     "o": [
+      "清楚",
+      "辛苦",
+      "麻烦",
+      "注意"
+     ],
+     "op": [
+      "qīngchu",
+      "xīnkǔ",
+      "máfan",
+      "zhùyì"
+     ],
+     "h": "没听清楚 = nisam dobro čuo.",
+     "z": "老师说得太快了，我没听清楚。",
+     "zp": "Lǎoshī shuō de tài kuài le, wǒ méi tīng qīngchu."
+    },
+    {
+     "k": "m",
+     "l": 9,
+     "id": "9m11",
+     "note": "",
+     "q": "回国以后，请____你父母问好。",
+     "p": "Huíguó yǐhòu, qǐng ____ nǐ fùmǔ wènhǎo.",
+     "o": [
+      "向",
+      "从",
+      "往",
+      "离"
+     ],
+     "op": [
+      "xiàng",
+      "cóng",
+      "wǎng",
+      "lí"
+     ],
+     "h": "向 X 问好 = pozdravi X.",
+     "z": "回国以后，请向你父母问好。",
+     "zp": "Huíguó yǐhòu, qǐng xiàng nǐ fùmǔ wènhǎo."
+    },
+    {
+     "k": "m",
+     "l": 9,
+     "id": "9m12",
+     "note": "",
+     "q": "你走的时候跟我说一____。",
+     "p": "Nǐ zǒu de shíhou gēn wǒ shuō yì ____.",
+     "o": [
+      "声",
+      "趟",
+      "把",
+      "件"
+     ],
+     "op": [
+      "shēng",
+      "tàng",
+      "bǎ",
+      "jiàn"
+     ],
+     "h": "说一声 = javi.",
+     "z": "你走的时候跟我说一声。",
+     "zp": "Nǐ zǒu de shíhou gēn wǒ shuō yì shēng."
+    },
+    {
+     "k": "m",
+     "l": 9,
+     "id": "9m13",
+     "note": "",
+     "q": "下午我去了一____银行。",
+     "p": "Xiàwǔ wǒ qù le yí ____ yínháng.",
+     "o": [
+      "趟",
+      "声",
+      "遍",
+      "把"
+     ],
+     "op": [
+      "tàng",
+      "shēng",
+      "biàn",
+      "bǎ"
+     ],
+     "h": "趟 broji odlaske.",
+     "z": "下午我去了一趟银行。",
+     "zp": "Xiàwǔ wǒ qù le yí tàng yínháng."
+    },
+    {
+     "k": "o",
+     "l": 9,
+     "id": "9o14",
+     "w": [
+      "他",
+      "下",
+      "星期",
+      "就",
+      "回",
+      "美国",
+      "去",
+      "了"
+     ],
+     "wp": [
+      "tā",
+      "xià",
+      "xīngqī",
+      "jiù",
+      "huí",
+      "měiguó",
+      "qù",
+      "le"
+     ],
+     "s": "On se već sledeće nedelje vraća u Ameriku.",
+     "ok": [
+      "他下星期就回美国去了",
+      "下星期他就回美国去了"
+     ],
+     "z": "他下星期就回美国去了。",
+     "zp": "Tā xiàxīngqī jiù huí Měiguó qù le."
+    },
+    {
+     "k": "o",
+     "l": 9,
+     "id": "9o15",
+     "w": [
+      "林",
+      "老师",
+      "已经",
+      "上",
+      "车",
+      "来",
+      "了"
+     ],
+     "wp": [
+      "lín",
+      "lǎoshī",
+      "yǐjīng",
+      "shàng",
+      "chē",
+      "lái",
+      "le"
+     ],
+     "s": "Nastavnica Lin se već popela u autobus.",
+     "ok": [
+      "林老师已经上车来了"
+     ],
+     "z": "林老师已经上车来了。",
+     "zp": "Lín lǎoshī yǐjīng shàng chē lái le."
+    },
+    {
+     "k": "o",
+     "l": 9,
+     "id": "9o16",
+     "w": [
+      "她",
+      "又",
+      "回",
+      "宿舍",
+      "去",
+      "拿",
+      "照相机",
+      "了"
+     ],
+     "wp": [
+      "tā",
+      "yòu",
+      "huí",
+      "sùshè",
+      "qù",
+      "ná",
+      "zhàoxiàngjī",
+      "le"
+     ],
+     "s": "Opet se vratila u dom po aparat.",
+     "ok": [
+      "她又回宿舍去拿照相机了"
+     ],
+     "z": "她又回宿舍去拿照相机了。",
+     "zp": "Tā yòu huí sùshè qù ná zhàoxiàngjī le."
+    },
+    {
+     "k": "o",
+     "l": 9,
+     "id": "9o17",
+     "w": [
+      "我",
+      "给",
+      "你",
+      "带",
+      "来",
+      "了",
+      "一",
+      "本",
+      "书"
+     ],
+     "wp": [
+      "wǒ",
+      "gěi",
+      "nǐ",
+      "dài",
+      "lái",
+      "le",
+      "yì",
+      "běn",
+      "shū"
+     ],
+     "s": "Doneo sam ti knjigu.",
+     "ok": [
+      "我给你带来了一本书",
+      "我给你带了一本书来"
+     ],
+     "z": "我给你带来了一本书。",
+     "zp": "Wǒ gěi nǐ dài lái le yì běn shū."
+    },
+    {
+     "k": "o",
+     "l": 9,
+     "id": "9o18",
+     "w": [
+      "不",
+      "回来",
+      "的",
+      "同学",
+      "跟",
+      "我",
+      "说",
+      "一",
+      "声"
+     ],
+     "wp": [
+      "bù",
+      "huílai",
+      "de",
+      "tóngxué",
+      "gēn",
+      "wǒ",
+      "shuō",
+      "yì",
+      "shēng"
+     ],
+     "s": "Ko se ne vraća, neka mi javi.",
+     "ok": [
+      "不回来的同学跟我说一声"
+     ],
+     "z": "不回来的同学跟我说一声。",
+     "zp": "Bù huílai de tóngxué gēn wǒ shuō yì shēng."
+    },
+    {
+     "k": "o",
+     "l": 9,
+     "id": "9o19",
+     "w": [
+      "他",
+      "喜欢",
+      "进",
+      "我",
+      "的",
+      "房间",
+      "来",
+      "跟",
+      "我",
+      "聊天儿"
+     ],
+     "wp": [
+      "tā",
+      "xǐhuan",
+      "jìn",
+      "wǒ",
+      "de",
+      "fángjiān",
+      "lái",
+      "gēn",
+      "wǒ",
+      "liáotiānr"
+     ],
+     "s": "On voli da uđe u moju sobu i ćaska sa mnom.",
+     "ok": [
+      "他喜欢进我的房间来跟我聊天儿"
+     ],
+     "z": "他喜欢进我的房间来跟我聊天儿。",
+     "zp": "Tā xǐhuan jìn wǒ de fángjiān lái gēn wǒ liáotiānr."
+    },
+    {
+     "k": "f",
+     "l": 9,
+     "id": "9f20",
+     "x": "他进去展览馆了。",
+     "z": "他进展览馆去了。",
+     "zp": "Tā jìn zhǎnlǎnguǎn qù le.",
+     "h": "Mesto ide između 进 i 去."
+    },
+    {
+     "k": "f",
+     "l": 9,
+     "id": "9f21",
+     "x": "玛丽回去宿舍拿照相机了。",
+     "z": "玛丽回宿舍去拿照相机了。",
+     "zp": "Mǎlì huí sùshè qù ná zhàoxiàngjī le.",
+     "h": "回 + 宿舍 + 去."
+    },
+    {
+     "k": "f",
+     "l": 9,
+     "id": "9f22",
+     "x": "要是你回来学校，就给我打电话。",
+     "z": "要是你回学校来，就给我打电话。",
+     "zp": "Yàoshi nǐ huí xuéxiào lái, jiù gěi wǒ dǎdiànhuà.",
+     "h": "回 + 学校 + 来."
+    },
+    {
+     "k": "f",
+     "l": 9,
+     "id": "9f23",
+     "x": "林老师已经上来车了。",
+     "z": "林老师已经上车来了。",
+     "zp": "Lín lǎoshī yǐjīng shàng chē lái le.",
+     "h": "上 + 车 + 来."
+    },
+    {
+     "k": "p",
+     "l": 9,
+     "id": "9p24",
+     "s": "Uđi! (ti si unutra)",
+     "z": "进来吧！",
+     "zp": "Jìnlai ba!",
+     "h": "ka meni → 来"
+    },
+    {
+     "k": "p",
+     "l": 9,
+     "id": "9p25",
+     "s": "Otišao je kući.",
+     "z": "他回家去了。",
+     "zp": "Tā huíjiā qù le.",
+     "h": "mesto u sredinu"
+    },
+    {
+     "k": "p",
+     "l": 9,
+     "id": "9p26",
+     "s": "Donela mi je voće.",
+     "z": "她给我带来了一些水果。",
+     "zp": "Tā gěi wǒ dài lái le yìxiē shuǐguǒ.",
+     "h": "带来 = doneti"
+    },
+    {
+     "k": "p",
+     "l": 9,
+     "id": "9p27",
+     "s": "Napolju je hladno, uđi u sobu da sedneš.",
+     "z": "外边冷，快进屋来坐吧。",
+     "zp": "Wàibiān lěng, kuài jìn wū lái zuò ba.",
+     "h": "进屋来"
+    },
+    {
+     "k": "p",
+     "l": 9,
+     "id": "9p28",
+     "s": "Odmah silazim. (onaj ko te zove je dole)",
+     "z": "我马上就下去。",
+     "zp": "Wǒ mǎshàng jiù xiàqu.",
+     "h": "马上就…"
+    },
+    {
+     "k": "p",
+     "l": 9,
+     "id": "9p29",
+     "s": "Hvala ti na trudu!",
+     "z": "辛苦你了！",
+     "zp": "Xīnkǔ nǐ le!",
+     "h": "fraza"
+    },
+    {
+     "k": "p",
+     "l": 9,
+     "id": "9p30",
+     "s": "Pozdravi nastavnika Vanga.",
+     "z": "请向王老师问好。",
+     "zp": "Qǐng xiàng Wáng lǎoshī wènhǎo.",
+     "h": "向…问好"
+    }
+   ],
+   "s": [
+    [
+     "你怎么去教室？",
+     "Nǐ zěnme qù jiàoshì?",
+     "Kako ideš do učionice?",
+     "我走路去，大约要十分钟。",
+     "Wǒ zǒulù qù, dàyuē yào shí fēnzhōng.",
+     "Idem peške, otprilike deset minuta."
+    ],
+    [
+     "你来中国的时候带来了什么东西？",
+     "Nǐ lái Zhōngguó de shíhou dài lái le shénme dōngxi?",
+     "Šta si doneo kad si došao u Kinu?",
+     "我带来了很多衣服和一个照相机。",
+     "Wǒ dài lái le hěn duō yīfu hé yí gè zhàoxiàngjī.",
+     "Doneo sam dosta odeće i fotoaparat."
+    ],
+    [
+     "朋友在楼下，你在楼上，你怎么说？",
+     "Péngyou zài lóuxià, nǐ zài lóushàng, nǐ zěnme shuō?",
+     "Prijatelj je dole, ti si gore. Šta kažeš?",
+     "快上来吧，我在楼上等你！",
+     "Kuài shànglai ba, wǒ zài lóushàng děng nǐ!",
+     "Penji se, čekam te gore!"
+    ],
+    [
+     "客人要走了，你怎么说？",
+     "Kèrén yào zǒu le, nǐ zěnme shuō?",
+     "Gost odlazi, šta kažeš?",
+     "我送送你。慢走！",
+     "Wǒ sòngsong nǐ. Màn zǒu!",
+     "Ispratiću te. Čuvaj se!"
+    ],
+    [
+     "你想让朋友帮你买东西，怎么说？",
+     "Nǐ xiǎng ràng péngyou bāng nǐ mǎi dōngxi, zěnme shuō?",
+     "Kako da zamoliš druga da ti kupi nešto?",
+     "你去超市的时候，麻烦你顺便给我买点儿水果，好吗？",
+     "Nǐ qù chāoshì de shíhou, máfan nǐ shùnbiàn gěi wǒ mǎi diǎnr shuǐguǒ, hǎo ma?",
+     "Kad budeš išao u market, možeš li usput da mi kupiš voće?"
+    ]
+   ],
+   "k": [
+    [
+     "Vežba 3, str. 153",
+     "1 麻烦 · 2 去 · 3 顺便 · 4 参观 · 5 清楚 · 6 拿 · 7 取 · 8 准时 · 9 要求 · 10 大约"
+    ],
+    [
+     "Vežba 4, str. 153–154 (gde su A i B)",
+     "1 A 上边, B 上边 · 2 A 山下, B 山下 · 3 A 屋里, B 外边 · 4 A 教室外边, B 教室外边 · 5 A 外边, B 外边 · 6 A 书店里, B 书店里 · 7 A 家外边, B 家里 · 8 A 这边, B 这边"
+    ],
+    [
+     "Vežba 5, str. 154–155",
+     "1 去 · 2 去 · 3 去 · 4 去, 来; 来 · 5 来; 去; 去 · 6 来; 来 · 7 来; 去 · 8 去 · 9 来; 去, 去 · 10 去, 去; 去 · 11 来; 去"
+    ],
+    [
+     "Vežba 6, str. 155–156",
+     "1 玛丽回宿舍去拿照相机了。<br>2 林老师已经上车来了。<br>3 他下星期就回美国去了。<br>4 要是你回学校来，就给我打电话。<br>5 他进展览馆去了。<br>6 他喜欢进我的房间来跟我聊天儿。"
+    ],
+    [
+     "Vežba 7, str. 156 (redom)",
+     "打来 · 回来 · 捎来 · 送去 · 过去 · 下楼去 · 带去 · 上来 · 带来 · 进屋来 · 进去 · 下楼去"
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "zh": "我听过钢琴协奏曲《黄河》",
+   "p": "Wǒ tīng guo gāngqín xiézòuqǔ 《Huánghé》",
+   "sr": "Slušao sam klavirski koncert „Žuta reka“",
+   "pg": "160–178",
+   "g": [
+    {
+     "t": "glagol + 过",
+     "s": "iskustvo: nekad u životu",
+     "f": [
+      "S + glagol + {过} + objekat",
+      "S + {没(有)} + glagol + {过} + objekat",
+      "S + glagol + {过} + objekat + {没有}？"
+     ],
+     "x": "过 (čita se lagano, <b>guo</b>) govori da si nešto bar jednom iskusio i da je to završeno. Često ide uz 以前 (ranije) i 曾经 (nekada).<br>U odričnom obliku 过 <b>ostaje</b>: 没去过. Za pitanje dodaj 吗 ili 没有 na kraj.<br>Ne može uz ono što radiš redovno (每天, 常常).",
+     "r": "Srpski ovo pokazuje <b>nesvršenim</b> glagolom i rečju „nekad / ikad“: „Jesi li (ikad) <b>jeo</b> pekinšku patku?“ = 你吃过北京烤鸭吗？ A „Jesi li <b>pojeo</b> patku?“ bi bilo 了 / 完. Znači: jeo sam (iskustvo) = 过, pojeo sam (gotovo) = 了.",
+     "e": [
+      [
+       "我以前来过中国。",
+       "Wǒ yǐqián lái guo Zhōngguó.",
+       "Već sam ranije dolazio u Kinu.",
+       "我以前来<i>过</i>中国。"
+      ],
+      [
+       "你吃过北京烤鸭没有？",
+       "Nǐ chī guo Běijīng kǎoyā méiyǒu?",
+       "Jesi li jeo pekinšku patku?",
+       "你吃<i>过</i>北京烤鸭<i>没有</i>？"
+      ],
+      [
+       "我没扎过针。",
+       "Wǒ méi zhā guo zhēn.",
+       "Nisam nikad išao na akupunkturu.",
+       "我没扎<i>过</i>针。"
+      ],
+      [
+       "在加拿大时，我亲耳听过他的演奏。",
+       "Zài Jiānádà shí, wǒ qīn'ěr tīng guo tā de yǎnzòu.",
+       "U Kanadi sam svojim ušima slušao njegovo izvođenje.",
+       "在加拿大时，我亲耳听<i>过</i>他的演奏。"
+      ],
+      [
+       "我去过北京、上海和西安。",
+       "Wǒ qù guo Běijīng, Shànghǎi hé Xī'ān.",
+       "Bio sam u Pekingu, Šangaju i Sijanu.",
+       "我去<i>过</i>北京、上海和西安。"
+      ]
+     ],
+     "w": [
+      [
+       "我每天读过一次课文。",
+       "我每天读一遍课文。",
+       "Wǒ měitiān dú yí biàn kèwén.",
+       "Redovna radnja ne ide sa 过."
+      ],
+      [
+       "来中国以后，我没有看医生过。",
+       "来中国以后，我没有看过医生。",
+       "Lái Zhōngguó yǐhòu, wǒ méiyǒu kàn guo yīshēng.",
+       "过 ide odmah iza glagola."
+      ],
+      [
+       "我们见面过一次。",
+       "我们见过一次面。",
+       "Wǒmen jiàn guo yí cì miàn.",
+       "见面 je glagol + objekat, pa 过 ulazi u sredinu."
+      ]
+     ]
+    },
+    {
+     "t": "过 ili 了?",
+     "s": "najčešće pitanje na ispitu",
+     "f": [
+      "{过} → nekad se desilo, sad više ne traje",
+      "{了} → konkretna radnja, desila se",
+      "没 + glagol + {过} (过 ostaje)",
+      "没 + glagol (了 otpada)"
+     ],
+     "x": "Uporedi parove:<br>• 他去<b>了</b>中国。Otišao je u Kinu, i dalje je tamo.<br>• 他去<b>过</b>中国。Bio je u Kini, više nije tamo.<br>• 我学<b>了</b>一年汉语<b>了</b>。Učim već godinu dana, i dalje učim.<br>• 我学<b>过</b>一年汉语。Učio sam godinu dana, više ne učim.",
+     "r": "„<b>Otišao</b> je u Kinu“ (tamo je) = 了. „<b>Bio</b> je u Kini“ (vratio se) = 过. Isto razlikuješ i na srpskom, samo drugim glagolom.",
+     "e": [
+      [
+       "昨天晚上的电影你看了吗？我没看。",
+       "Zuótiān wǎnshang de diànyǐng nǐ kàn le ma? Wǒ méi kàn.",
+       "Jesi li gledao sinoćni film? Nisam.",
+       "昨天晚上的电影你看<i>了</i>吗？我没看。"
+      ],
+      [
+       "你看过这个电影吗？我没看过。",
+       "Nǐ kàn guo zhège diànyǐng ma? Wǒ méi kàn guo.",
+       "Jesi li ikad gledao ovaj film? Nisam.",
+       "你看<i>过</i>这个电影吗？我没看<i>过</i>。"
+      ],
+      [
+       "他去年跟爸爸去过中国。",
+       "Tā qùnián gēn bàba qù guo Zhōngguó.",
+       "Prošle godine je bio u Kini sa tatom. (vratio se)",
+       "他去年跟爸爸去<i>过</i>中国。"
+      ]
+     ],
+     "w": [
+      [
+       "我没去了上海。",
+       "我没去上海。",
+       "Wǒ méi qù Shànghǎi.",
+       "Sa 没 ne ide 了."
+      ],
+      [
+       "从九月开始，我在这个大学学过汉语。",
+       "从九月开始，我在这个大学学汉语。",
+       "Cóng jiǔyuè kāishǐ, wǒ zài zhège dàxué xué Hànyǔ.",
+       "Još uvek učiš, pa 过 ne može."
+      ]
+     ]
+    },
+    {
+     "t": "次 · 遍 · 趟 · 声 · 下",
+     "s": "koliko puta",
+     "f": [
+      "glagol + {了/过} + broj + {次/遍/趟} + stvar",
+      "glagol + {过} + 他/你/我 + broj + {次}",
+      "glagol + {过} + broj + {次} + mesto  ili  mesto + broj + {次}"
+     ],
+     "x": "Broj puta ide <b>posle</b> glagola. Mesto objekta zavisi od toga šta je:<br>• stvar → <b>iza</b>: 听过一遍录音<br>• zamenica (你, 他) → <b>ispred</b>: 找过你一次<br>• mesto ili ime → može oba: 来过一次中国 / 来过中国一次<br>次 = puta. 遍 = od početka do kraja. 趟 = odlazak i povratak.",
+     "r": "Mi kažemo „<b>dva puta</b> sam bio“, broj ispred glagola. Na kineskom uvek iza: „bio sam dva puta“. Za 遍 imamo lepu paralelu: 看了一遍 = <b>pro</b>čitao sam celo, 看了一次 = čitao sam jednom.",
+     "e": [
+      [
+       "他来过两次中国。",
+       "Tā lái guo liǎng cì Zhōngguó.",
+       "Dva puta je dolazio u Kinu.",
+       "他来<i>过</i>两<i>次</i>中国。"
+      ],
+      [
+       "他找过你一次。",
+       "Tā zhǎo guo nǐ yí cì.",
+       "Jednom te je tražio.",
+       "他找<i>过</i>你一<i>次</i>。"
+      ],
+      [
+       "这本书我已经看过两遍了。",
+       "Zhè běn shū wǒ yǐjīng kàn guo liǎng biàn le.",
+       "Ovu knjigu sam već dvaput pročitao.",
+       "这本书我已经看<i>过</i>两<i>遍</i><i>了</i>。"
+      ],
+      [
+       "这个电影我看了三次也没看完一遍。",
+       "Zhège diànyǐng wǒ kàn le sān cì yě méi kàn wán yí biàn.",
+       "Triput sam gledao ovaj film, a nijednom do kraja.",
+       "这个电影我看<i>了</i>三<i>次</i>也没看完一<i>遍</i>。"
+      ],
+      [
+       "她住过一次医院。",
+       "Tā zhù guo yí cì yīyuàn.",
+       "Jednom je ležala u bolnici.",
+       "她住<i>过</i>一<i>次</i>医院。"
+      ],
+      [
+       "他敲了一下儿门。",
+       "Tā qiāo le yíxiàr mén.",
+       "Kucnuo je na vrata.",
+       "他敲<i>了</i>一下儿门。"
+      ]
+     ],
+     "w": [
+      [
+       "他找过一次你。",
+       "他找过你一次。",
+       "Tā zhǎo guo nǐ yí cì.",
+       "Zamenica ide ispred 一次."
+      ],
+      [
+       "我两次去过北京。",
+       "我去过两次北京。",
+       "Wǒ qù guo liǎng cì Běijīng.",
+       "Broj puta ide posle glagola."
+      ]
+     ]
+    },
+    {
+     "t": "一……也/都 + 没/不",
+     "s": "nijednom, ni jedan jedini",
+     "f": [
+      "S + {一} + klasifikator + (N) + {也/都} + {没} + glagol + (过)",
+      "S + {一点儿} + {也/都} + {不} + pridev"
+     ],
+     "x": "Ovako se kaže „nijedan“, „nijednom“, „nimalo“. Ceo deo sa 一 ide <b>ispred</b> glagola.",
+     "r": "Isto kao naše „<b>ni jednom</b> nisam“: 一次也没. I mi i oni imamo duplu negaciju: „ni jednu knjigu <b>nisam</b> pročitao“ = 一本书也<b>没</b>看过. Engleski to ne može, pa ti je ovde lakše nego drugima.",
+     "e": [
+      [
+       "我一次也没去过。",
+       "Wǒ yí cì yě méi qù guo.",
+       "Nijednom nisam bio.",
+       "我<i>一</i>次<i>也</i><i>没</i>去过。"
+      ],
+      [
+       "他一天课也没上。",
+       "Tā yì tiān kè yě méi shàng.",
+       "Nije bio ni na jednom danu nastave.",
+       "他<i>一</i>天课<i>也</i><i>没</i>上。"
+      ],
+      [
+       "这个药一点儿也不苦。",
+       "Zhège yào yìdiǎnr yě bù kǔ.",
+       "Ovaj lek nije nimalo gorak.",
+       "这个药<i>一点儿</i><i>也</i><i>不</i>苦。"
+      ],
+      [
+       "我一本中文书也没看过。",
+       "Wǒ yì běn zhōngwén shū yě méi kàn guo.",
+       "Nisam pročitao nijednu kinesku knjigu.",
+       "我<i>一</i>本中文书<i>也</i><i>没</i>看过。"
+      ]
+     ],
+     "w": [
+      [
+       "我没去过一次也。",
+       "我一次也没去过。",
+       "Wǒ yí cì yě méi qù guo.",
+       "一次也 ide ispred 没."
+      ]
+     ]
+    },
+    {
+     "t": "第 · 极了 · 嘛 · 什么的",
+     "s": "male, a korisne",
+     "f": [
+      "{第} + broj (+ klasifikator) → 第一次, 第二天",
+      "pridev + {极了} → strašno, prejako",
+      "rečenica + {嘛} → pa naravno",
+      "A、B {什么的} → i tako to"
+     ],
+     "x": "第 pravi redni broj. Bez 第 idu meseci, spratovi i kapije: 一月, 三楼, 四门. 极了 ne trpi 很 ispred. 嘛 dodaje „pa to je jasno“.",
+     "r": "什么的 je naše „<b>i tako to</b>“ ili „i šta ti ja znam“. 好极了 = „fenomenalno!“ 嘛 = naše „pa“: 有问题就问嘛 = „<b>pa</b> pitaj ako imaš pitanje“.",
+     "e": [
+      [
+       "这是我第一次来中国。",
+       "Zhè shì wǒ dì yī cì lái Zhōngguó.",
+       "Ovo mi je prvi put u Kini.",
+       "这是我<i>第</i>一次来中国。"
+      ],
+      [
+       "这个曲子好听极了！",
+       "Zhège qǔzi hǎotīng jíle!",
+       "Ova melodija je predivna!",
+       "这个曲子好听<i>极了</i>！"
+      ],
+      [
+       "有问题就问嘛。",
+       "Yǒu wèntí jiù wèn ma.",
+       "Pa pitaj ako imaš pitanje.",
+       "有问题就问<i>嘛</i>。"
+      ],
+      [
+       "我爱吃烤白薯、糖葫芦什么的。",
+       "Wǒ ài chī kǎo báishǔ, tánghúlu shénmede.",
+       "Volim pečeni batat, tanghulu i tako to.",
+       "我爱吃烤白薯、糖葫芦<i>什么的</i>。"
+      ]
+     ],
+     "w": []
+    }
+   ],
+   "w": [
+    [
+     "过",
+     "guo",
+     "čest.",
+     "čestica za iskustvo",
+     "我听过这个歌。",
+     "Wǒ tīng guo zhège gē.",
+     "Slušao sam ovu pesmu."
+    ],
+    [
+     "住院",
+     "zhù yuàn",
+     "gl.",
+     "ležati u bolnici",
+     "他住过一次院。",
+     "Tā zhù guo yí cì yuàn.",
+     "Jednom je ležao u bolnici."
+    ],
+    [
+     "中医",
+     "zhōngyī",
+     "im.",
+     "kineska medicina; lekar te medicine",
+     "你看过中医吗？",
+     "Nǐ kàn guo zhōngyī ma?",
+     "Jesi li išao kod kineskog lekara?"
+    ],
+    [
+     "苦",
+     "kǔ",
+     "pr.",
+     "gorak",
+     "中药很苦。",
+     "Zhōngyào hěn kǔ.",
+     "Kineski lek je gorak."
+    ],
+    [
+     "中成药",
+     "zhōngchéngyào",
+     "im.",
+     "gotov kineski lek",
+     "我喝的是中成药。",
+     "Wǒ hē de shì zhōngchéngyào.",
+     "Ja pijem gotov kineski lek."
+    ],
+    [
+     "甜",
+     "tián",
+     "pr.",
+     "sladak",
+     "这个苹果很甜。",
+     "Zhège píngguǒ hěn tián.",
+     "Ova jabuka je slatka."
+    ],
+    [
+     "摸",
+     "mō",
+     "gl.",
+     "opipati, dodirnuti",
+     "别摸！",
+     "Bié mō!",
+     "Ne diraj!"
+    ],
+    [
+     "脉",
+     "mài",
+     "im.",
+     "puls",
+     "大夫给我摸了摸脉。",
+     "Dàifu gěi wǒ mō le mō mài.",
+     "Lekar mi je opipao puls."
+    ],
+    [
+     "药方",
+     "yàofāng",
+     "im.",
+     "recept",
+     "大夫开了一个药方。",
+     "Dàifu kāi le yí gè yàofāng.",
+     "Lekar je napisao recept."
+    ],
+    [
+     "按摩",
+     "ànmó",
+     "gl.",
+     "masirati, masaža",
+     "我做过按摩。",
+     "Wǒ zuò guo ànmó.",
+     "Išao sam na masažu."
+    ],
+    [
+     "针灸",
+     "zhēnjiǔ",
+     "gl./im.",
+     "akupunktura",
+     "你针灸过吗？",
+     "Nǐ zhēnjiǔ guo ma?",
+     "Jesi li išao na akupunkturu?"
+    ],
+    [
+     "方法",
+     "fāngfǎ",
+     "im.",
+     "metod, način",
+     "这个学习方法很好。",
+     "Zhège xuéxí fāngfǎ hěn hǎo.",
+     "Ovaj način učenja je dobar."
+    ],
+    [
+     "治",
+     "zhì",
+     "gl.",
+     "lečiti",
+     "中医能治这个病。",
+     "Zhōngyī néng zhì zhège bìng.",
+     "Kineska medicina može da izleči ovu bolest."
+    ],
+    [
+     "针",
+     "zhēn",
+     "im.",
+     "igla",
+     "这种针很细。",
+     "Zhè zhǒng zhēn hěn xì.",
+     "Ova igla je tanka."
+    ],
+    [
+     "扎针",
+     "zhā zhēn",
+     "gl.",
+     "bosti igle (akupunktura)",
+     "我没扎过针。",
+     "Wǒ méi zhā guo zhēn.",
+     "Nisam nikad išao na akupunkturu."
+    ],
+    [
+     "细",
+     "xì",
+     "pr.",
+     "tanak",
+     "这是很细的针。",
+     "Zhè shì hěn xì de zhēn.",
+     "Ovo je veoma tanka igla."
+    ],
+    [
+     "曾经",
+     "céngjīng",
+     "pril.",
+     "nekada, svojevremeno",
+     "我曾经来过这儿。",
+     "Wǒ céngjīng lái guo zhèr.",
+     "Nekada sam dolazio ovde."
+    ],
+    [
+     "第",
+     "dì",
+     "pref.",
+     "redni broj",
+     "我们学第十课。",
+     "Wǒmen xué dì shí kè.",
+     "Učimo desetu lekciju."
+    ],
+    [
+     "中餐",
+     "zhōngcān",
+     "im.",
+     "kineska hrana",
+     "我习惯吃中餐了。",
+     "Wǒ xíguàn chī zhōngcān le.",
+     "Navikao sam na kinesku hranu."
+    ],
+    [
+     "烤鸭",
+     "kǎoyā",
+     "im.",
+     "pečena patka",
+     "北京烤鸭很有名。",
+     "Běijīng kǎoyā hěn yǒumíng.",
+     "Pekinška patka je poznata."
+    ],
+    [
+     "烤",
+     "kǎo",
+     "gl.",
+     "peći",
+     "我们吃烤鸭吧。",
+     "Wǒmen chī kǎoyā ba.",
+     "Hajde da jedemo pečenu patku."
+    ],
+    [
+     "白薯",
+     "báishǔ",
+     "im.",
+     "batat",
+     "烤白薯又甜又热。",
+     "Kǎo báishǔ yòu tián yòu rè.",
+     "Pečeni batat je sladak i vreo."
+    ],
+    [
+     "糖葫芦",
+     "tánghúlu",
+     "im.",
+     "ušećereno voće na štapiću",
+     "你吃过糖葫芦吗？",
+     "Nǐ chī guo tánghúlu ma?",
+     "Jesi li jeo tanghulu?"
+    ],
+    [
+     "糖",
+     "táng",
+     "im.",
+     "šećer, bombona",
+     "咖啡里要放糖吗？",
+     "Kāfēi lǐ yào fàng táng ma?",
+     "Hoćeš šećer u kafu?"
+    ],
+    [
+     "什么的",
+     "shénmede",
+     "čest.",
+     "i tako to",
+     "我买了苹果、橘子什么的。",
+     "Wǒ mǎi le píngguǒ, júzi shénmede.",
+     "Kupio sam jabuke, mandarine i tako to."
+    ],
+    [
+     "亲耳",
+     "qīn'ěr",
+     "pril.",
+     "svojim ušima",
+     "我亲耳听过。",
+     "Wǒ qīn'ěr tīng guo.",
+     "Čuo sam svojim ušima."
+    ],
+    [
+     "钢琴",
+     "gāngqín",
+     "im.",
+     "klavir",
+     "她钢琴弹得很好。",
+     "Tā gāngqín tán de hěn hǎo.",
+     "Dobro svira klavir."
+    ],
+    [
+     "家",
+     "jiā",
+     "suf.",
+     "stručnjak (pijanista, pisac…)",
+     "他是有名的钢琴家。",
+     "Tā shì yǒumíng de gāngqínjiā.",
+     "On je poznat pijanista."
+    ],
+    [
+     "演奏",
+     "yǎnzòu",
+     "gl.",
+     "izvoditi, svirati",
+     "他演奏得好极了。",
+     "Tā yǎnzòu de hǎo jíle.",
+     "Svirao je fenomenalno."
+    ],
+    [
+     "极了",
+     "jíle",
+     "izraz",
+     "strašno, izuzetno",
+     "今天热极了。",
+     "Jīntiān rè jíle.",
+     "Danas je strašno vruće."
+    ],
+    [
+     "小提琴",
+     "xiǎotíqín",
+     "im.",
+     "violina",
+     "你会拉小提琴吗？",
+     "Nǐ huì lā xiǎotíqín ma?",
+     "Umeš li da sviraš violinu?"
+    ],
+    [
+     "协奏曲",
+     "xiézòuqǔ",
+     "im.",
+     "koncert (kompozicija)",
+     "我爱听协奏曲。",
+     "Wǒ ài tīng xiézòuqǔ.",
+     "Volim da slušam koncerte."
+    ],
+    [
+     "好听",
+     "hǎotīng",
+     "pr.",
+     "lep za slušanje",
+     "这个歌很好听。",
+     "Zhège gē hěn hǎotīng.",
+     "Ova pesma je lepa."
+    ],
+    [
+     "还",
+     "huán",
+     "gl.",
+     "vratiti (pozajmljeno)",
+     "听完就还给我。",
+     "Tīng wán jiù huán gěi wǒ.",
+     "Vrati mi čim odslušaš."
+    ],
+    [
+     "嘛",
+     "ma",
+     "čest.",
+     "pa (očigledno)",
+     "他是孩子嘛！",
+     "Tā shì háizi ma!",
+     "Pa on je dete!"
+    ]
+   ],
+   "xw": [
+    [
+     "互相",
+     "hùxiāng",
+     "međusobno"
+    ],
+    [
+     "谈恋爱",
+     "tán liàn'ài",
+     "zabavljati se (veza)"
+    ],
+    [
+     "说谎",
+     "shuō huǎng",
+     "lagati"
+    ],
+    [
+     "老实",
+     "lǎoshi",
+     "iskren, pošten"
+    ],
+    [
+     "分手",
+     "fēn shǒu",
+     "raskinuti"
+    ],
+    [
+     "大声",
+     "dà shēng",
+     "glasno"
+    ],
+    [
+     "小说",
+     "xiǎoshuō",
+     "roman"
+    ],
+    [
+     "欧洲",
+     "Ōuzhōu",
+     "Evropa"
+    ],
+    [
+     "好借好还，再借不难",
+     "hǎo jiè hǎo huán, zài jiè bù nán",
+     "ko uredno vraća, lako opet pozajmi"
+    ]
+   ],
+   "t": [
+    {
+     "t": "我吃过中药",
+     "b": "Prepričan tekst 1, str. 160",
+     "p": [
+      [
+       "来中国以后，山本已经得过三次感冒了，她还住过一次院。",
+       "Lái Zhōngguó yǐhòu, Shānběn yǐjīng dé guo sān cì gǎnmào le, tā hái zhù guo yí cì yuàn.",
+       "Otkad je u Kini, Jamamoto je već triput bila prehlađena, a jednom je ležala i u bolnici."
+      ],
+      [
+       "爱德华身体很好，一次病也没得过。",
+       "Àidéhuá shēntǐ hěn hǎo, yí cì bìng yě méi dé guo.",
+       "Edvard je dobrog zdravlja, nijednom se nije razboleo."
+      ],
+      [
+       "山本看过中医，也吃过中药。",
+       "Shānběn kàn guo zhōngyī, yě chī guo zhōngyào.",
+       "Jamamoto je išla kod kineskog lekara i pila kineske lekove."
+      ],
+      [
+       "有的中药很苦，可是她喝的中成药甜甜的，一点儿也不苦。",
+       "Yǒude zhōngyào hěn kǔ, kěshì tā hē de zhōngchéngyào tiántián de, yìdiǎnr yě bù kǔ.",
+       "Neki kineski lekovi su gorki, ali onaj koji je ona pila bio je sladak, nimalo gorak."
+      ],
+      [
+       "中医看病不化验，只摸一摸脉就开药方。",
+       "Zhōngyī kànbìng bú huàyàn, zhǐ mō yi mō mài jiù kāi yàofāng.",
+       "Kineski lekar ne traži analize, samo opipa puls i napiše recept."
+      ],
+      [
+       "中医还用按摩、针灸等方法治病。",
+       "Zhōngyī hái yòng ànmó, zhēnjiǔ děng fāngfǎ zhìbìng.",
+       "Kineska medicina leči i masažom, akupunkturom i drugim metodama."
+      ],
+      [
+       "山本做过按摩，没针灸过，但是见过那种很细很细的针。",
+       "Shānběn zuò guo ànmó, méi zhēnjiǔ guo, dànshì jiàn guo nà zhǒng hěn xì hěn xì de zhēn.",
+       "Jamamoto je išla na masažu, na akupunkturu nije, ali je videla one sasvim tanke igle."
+      ]
+     ],
+     "tf": [
+      [
+       "山本得过三次感冒。",
+       "Shānběn dé guo sān cì gǎnmào.",
+       1,
+       "已经得过三次感冒了。",
+       "Yǐjīng dé guo sān cì gǎnmào le."
+      ],
+      [
+       "爱德华得过一次病。",
+       "Àidéhuá dé guo yí cì bìng.",
+       0,
+       "他一次病也没得过。",
+       "Tā yí cì bìng yě méi dé guo."
+      ],
+      [
+       "山本吃的中成药很苦。",
+       "Shānběn chī de zhōngchéngyào hěn kǔ.",
+       0,
+       "甜甜的，一点儿也不苦。",
+       "Tiántián de, yìdiǎnr yě bù kǔ."
+      ],
+      [
+       "中医看病要化验。",
+       "Zhōngyī kànbìng yào huàyàn.",
+       0,
+       "不化验，只摸一摸脉。",
+       "Bú huàyàn, zhǐ mō yi mō mài."
+      ],
+      [
+       "山本没针灸过。",
+       "Shānběn méi zhēnjiǔ guo.",
+       1,
+       "她做过按摩，没针灸过。",
+       "Tā zuò guo ànmó, méi zhēnjiǔ guo."
+      ]
+     ],
+     "q": [
+      [
+       "山本住过几次院？",
+       "Shānběn zhù guo jǐ cì yuàn?",
+       "住过一次。",
+       "Zhù guo yí cì."
+      ],
+      [
+       "中医怎么看病？",
+       "Zhōngyī zěnme kànbìng?",
+       "不化验，摸一摸脉就开药方。",
+       "Bú huàyàn, mō yi mō mài jiù kāi yàofāng."
+      ],
+      [
+       "中医用什么方法治病？",
+       "Zhōngyī yòng shénme fāngfǎ zhìbìng?",
+       "用中药、按摩、针灸等方法。",
+       "Yòng zhōngyào, ànmó, zhēnjiǔ děng fāngfǎ."
+      ]
+     ]
+    },
+    {
+     "t": "山本和罗兰",
+     "b": "Prepričani tekstovi 2 i 3, str. 161–163",
+     "p": [
+      [
+       "山本曾经来过一次中国，罗兰没来过，这是她第一次来。",
+       "Shānběn céngjīng lái guo yí cì Zhōngguó, Luólán méi lái guo, zhè shì tā dì yī cì lái.",
+       "Jamamoto je već jednom bila u Kini, a Rolanda nije, ovo joj je prvi put."
+      ],
+      [
+       "山本去过很多地方：哈尔滨、海南岛、泰山、西安和敦煌。",
+       "Shānběn qù guo hěn duō dìfāng: Hā'ěrbīn, Hǎinándǎo, Tàishān, Xī'ān hé Dūnhuáng.",
+       "Jamamoto je bila na mnogo mesta: Harbin, Hajnan, Tajšan, Sijan i Dunhuang."
+      ],
+      [
+       "罗兰只去过颐和园、故宫和长城。",
+       "Luólán zhǐ qù guo Yíhéyuán, Gùgōng hé Chángchéng.",
+       "Rolanda je bila samo u Letnjoj palati, Zabranjenom gradu i na Kineskom zidu."
+      ],
+      [
+       "罗兰早就习惯吃中餐了，她最喜欢吃北京烤鸭。",
+       "Luólán zǎo jiù xíguàn chī zhōngcān le, tā zuì xǐhuan chī Běijīng kǎoyā.",
+       "Rolanda se odavno navikla na kinesku hranu, najviše voli pekinšku patku."
+      ],
+      [
+       "她们都没看过京剧，山本很想去看看。",
+       "Tāmen dōu méi kàn guo jīngjù, Shānběn hěn xiǎng qù kànkan.",
+       "Pekinšku operu nisu gledale, a Jamamoto bi mnogo volela."
+      ],
+      [
+       "爱德华是个音乐迷，他亲耳听过一位中国钢琴家演奏《黄河》。",
+       "Àidéhuá shì gè yīnyuèmí, tā qīn'ěr tīng guo yí wèi Zhōngguó gāngqínjiā yǎnzòu 《Huánghé》.",
+       "Edvard obožava muziku, svojim ušima je čuo kako kineski pijanista svira „Žutu reku“."
+      ],
+      [
+       "他没听过《梁祝》，就跟田芳借了一个优盘，听完就还给她。",
+       "Tā méi tīng guo 《Liángzhù》, jiù gēn Tián Fāng jiè le yí gè yōupán, tīng wán jiù huán gěi tā.",
+       "Nije slušao „Leptire ljubavnike“, pa je od Tijen Fang pozajmio USB, vratiće čim odsluša."
+      ]
+     ],
+     "tf": [
+      [
+       "罗兰是第二次来中国。",
+       "Luólán shì dì èr cì lái Zhōngguó.",
+       0,
+       "这是她第一次来。",
+       "Zhè shì tā dì yī cì lái."
+      ],
+      [
+       "山本去过西安。",
+       "Shānběn qù guo Xī'ān.",
+       1,
+       "她去过西安和敦煌。",
+       "Tā qù guo Xī'ān hé Dūnhuáng."
+      ],
+      [
+       "罗兰吃不习惯中餐。",
+       "Luólán chī bù xíguàn zhōngcān.",
+       0,
+       "她早就习惯了。",
+       "Tā zǎo jiù xíguàn le."
+      ],
+      [
+       "爱德华听过《黄河》。",
+       "Àidéhuá tīng guo 《Huánghé》.",
+       1,
+       "他亲耳听过。",
+       "Tā qīn'ěr tīng guo."
+      ],
+      [
+       "爱德华也听过《梁祝》。",
+       "Àidéhuá yě tīng guo 《Liángzhù》.",
+       0,
+       "他没听过《梁祝》。",
+       "Tā méi tīng guo 《Liángzhù》."
+      ]
+     ],
+     "q": [
+      [
+       "山本来过几次中国？",
+       "Shānběn lái guo jǐ cì Zhōngguó?",
+       "来过一次。",
+       "Lái guo yí cì."
+      ],
+      [
+       "罗兰去过哪些地方？",
+       "Luólán qù guo nǎxiē dìfāng?",
+       "颐和园、故宫和长城。",
+       "Yíhéyuán, Gùgōng hé Chángchéng."
+      ],
+      [
+       "爱德华为什么借田芳的优盘？",
+       "Àidéhuá wèi shénme jiè Tián Fāng de yōupán?",
+       "因为他想听《梁祝》。",
+       "Yīnwèi tā xiǎng tīng 《Liángzhù》."
+      ]
+     ]
+    },
+    {
+     "t": "马可的经历",
+     "b": "Nov tekst za vežbu",
+     "p": [
+      [
+       "马可以前没来过中国，这是第一次。",
+       "Mǎkě yǐqián méi lái guo Zhōngguó, zhè shì dì yī cì.",
+       "Marko ranije nije bio u Kini, ovo mu je prvi put."
+      ],
+      [
+       "来中国以前，他在贝尔格莱德学过半年汉语。",
+       "Lái Zhōngguó yǐqián, tā zài Bèi'ěrgéláidé xué guo bàn nián Hànyǔ.",
+       "Pre dolaska u Kinu, u Beogradu je učio kineski pola godine."
+      ],
+      [
+       "来中国以后，他去过两次深圳，去过一趟香港，可是北京一次也没去过。",
+       "Lái Zhōngguó yǐhòu, tā qù guo liǎng cì Shēnzhèn, qù guo yí tàng Xiānggǎng, kěshì Běijīng yí cì yě méi qù guo.",
+       "Otkad je došao, dvaput je bio u Šendženu i jednom u Hongkongu, ali u Pekingu nijednom."
+      ],
+      [
+       "他吃过很多广东菜，觉得好吃极了。",
+       "Tā chī guo hěn duō Guǎngdōngcài, juéde hǎochī jíle.",
+       "Probao je mnogo kantonskih jela i misli da su fantastična."
+      ],
+      [
+       "上个月他感冒了，朋友带他去看中医。",
+       "Shànggèyuè tā gǎnmào le, péngyou dài tā qù kàn zhōngyī.",
+       "Prošlog meseca se prehladio, pa ga je drug odveo kod kineskog lekara."
+      ],
+      [
+       "他以前没喝过中药，第一次喝的时候觉得苦极了。",
+       "Tā yǐqián méi hē guo zhōngyào, dì yī cì hē de shíhou juéde kǔ jíle.",
+       "Ranije nije pio kineske lekove, prvi put mu je bilo strašno gorko."
+      ],
+      [
+       "可是喝了三天，他的病就好了。",
+       "Kěshì hē le sāntiān, tā de bìng jiù hǎo le.",
+       "Ali posle tri dana je ozdravio."
+      ],
+      [
+       "现在他每天听一遍课文录音，有问题就问朋友。",
+       "Xiànzài tā měitiān tīng yí biàn kèwén lùyīn, yǒu wèntí jiù wèn péngyou.",
+       "Sada svaki dan jednom presluša snimak teksta, a ako ima pitanja, pita drugove."
+      ]
+     ],
+     "tf": [
+      [
+       "马可以前来过中国。",
+       "Mǎkě yǐqián lái guo Zhōngguó.",
+       0,
+       "这是第一次。",
+       "Zhè shì dì yī cì."
+      ],
+      [
+       "马可在塞尔维亚学过汉语。",
+       "Mǎkě zài Sāi'ěrwéiyà xué guo Hànyǔ.",
+       1,
+       "他在贝尔格莱德学过半年汉语。",
+       "Tā zài Bèi'ěrgéláidé xué guo bàn nián Hànyǔ."
+      ],
+      [
+       "马可去过一次北京。",
+       "Mǎkě qù guo yí cì Běijīng.",
+       0,
+       "北京一次也没去过。",
+       "Běijīng yí cì yě méi qù guo."
+      ],
+      [
+       "马可得过一次感冒。",
+       "Mǎkě dé guo yí cì gǎnmào.",
+       1,
+       "上个月他感冒了。",
+       "Shànggèyuè tā gǎnmào le."
+      ],
+      [
+       "马可觉得中药很甜。",
+       "Mǎkě juéde zhōngyào hěn tián.",
+       0,
+       "他觉得苦极了。",
+       "Tā juéde kǔ jíle."
+      ]
+     ],
+     "q": [
+      [
+       "马可去过哪些地方？",
+       "Mǎkě qù guo nǎxiē dìfāng?",
+       "他去过深圳和香港。",
+       "Tā qù guo Shēnzhèn hé Xiānggǎng."
+      ],
+      [
+       "马可喝了几天中药？",
+       "Mǎkě hē le jǐ tiān zhōngyào?",
+       "三天。",
+       "Sāntiān."
+      ],
+      [
+       "马可每天听几遍录音？",
+       "Mǎkě měitiān tīng jǐ biàn lùyīn?",
+       "每天听一遍。",
+       "Měitiān tīng yí biàn."
+      ]
+     ]
+    }
+   ],
+   "q": [
+    {
+     "k": "m",
+     "l": 10,
+     "id": "10m0",
+     "note": "",
+     "q": "我从来没吃____北京烤鸭。",
+     "p": "Wǒ cónglái méi chī ____ Běijīng kǎoyā.",
+     "o": [
+      "过",
+      "了",
+      "着",
+      "的"
+     ],
+     "op": [
+      "guo",
+      "le",
+      "zhe",
+      "de"
+     ],
+     "h": "Iskustvo + 没 → 过 ostaje.",
+     "z": "我从来没吃过北京烤鸭。",
+     "zp": "Wǒ cónglái méi chī guo Běijīng kǎoyā."
+    },
+    {
+     "k": "m",
+     "l": 10,
+     "id": "10m1",
+     "note": "",
+     "q": "他去年去____中国，现在还在那儿。",
+     "p": "Tā qùnián qù ____ Zhōngguó, xiànzài hái zài nàr.",
+     "o": [
+      "了",
+      "过",
+      "着",
+      "得"
+     ],
+     "op": [
+      "le",
+      "guo",
+      "zhe",
+      "de"
+     ],
+     "h": "I dalje je tamo → 了.",
+     "z": "他去年去了中国，现在还在那儿。",
+     "zp": "Tā qùnián qù le Zhōngguó, xiànzài hái zài nàr."
+    },
+    {
+     "k": "m",
+     "l": 10,
+     "id": "10m2",
+     "note": "",
+     "q": "她在上海工作____两年，现在在北京工作。",
+     "p": "Tā zài Shànghǎi gōngzuò ____ liǎng nián, xiànzài zài Běijīng gōngzuò.",
+     "o": [
+      "过",
+      "着",
+      "得",
+      "的"
+     ],
+     "op": [
+      "guo",
+      "zhe",
+      "de",
+      "de"
+     ],
+     "h": "Završeno iskustvo → 过.",
+     "z": "她在上海工作过两年，现在在北京工作。",
+     "zp": "Tā zài Shànghǎi gōngzuò guo liǎng nián, xiànzài zài Běijīng gōngzuò."
+    },
+    {
+     "k": "m",
+     "l": 10,
+     "id": "10m3",
+     "note": "",
+     "q": "明天下____课，我就去医院看她。",
+     "p": "Míngtiān xià ____ kè, wǒ jiù qù yīyuàn kàn tā.",
+     "o": [
+      "了",
+      "过",
+      "着",
+      "的"
+     ],
+     "op": [
+      "le",
+      "guo",
+      "zhe",
+      "de"
+     ],
+     "h": "Kad se prva radnja završi → 了.",
+     "z": "明天下了课，我就去医院看她。",
+     "zp": "Míngtiān xià le kè, wǒ jiù qù yīyuàn kàn tā."
+    },
+    {
+     "k": "m",
+     "l": 10,
+     "id": "10m4",
+     "note": "",
+     "q": "老师，请再读一____课文，好吗？",
+     "p": "Lǎoshī, qǐng zài dú yí ____ kèwén, hǎo ma?",
+     "o": [
+      "遍",
+      "趟",
+      "个",
+      "家"
+     ],
+     "op": [
+      "biàn",
+      "tàng",
+      "gè",
+      "jiā"
+     ],
+     "h": "Od početka do kraja → 遍.",
+     "z": "老师，请再读一遍课文，好吗？",
+     "zp": "Lǎoshī, qǐng zài dú yí biàn kèwén, hǎo ma?"
+    },
+    {
+     "k": "m",
+     "l": 10,
+     "id": "10m5",
+     "note": "",
+     "q": "我已经去过两____长城了。",
+     "p": "Wǒ yǐjīng qù guo liǎng ____ Chángchéng le.",
+     "o": [
+      "次",
+      "遍",
+      "声",
+      "个"
+     ],
+     "op": [
+      "cì",
+      "biàn",
+      "shēng",
+      "gè"
+     ],
+     "h": "Koliko puta si bio → 次.",
+     "z": "我已经去过两次长城了。",
+     "zp": "Wǒ yǐjīng qù guo liǎng cì Chángchéng le."
+    },
+    {
+     "k": "m",
+     "l": 10,
+     "id": "10m6",
+     "note": "",
+     "q": "今天的课文我读了八____。",
+     "p": "Jīntiān de kèwén wǒ dú le bā ____.",
+     "o": [
+      "遍",
+      "声",
+      "趟",
+      "家"
+     ],
+     "op": [
+      "biàn",
+      "shēng",
+      "tàng",
+      "jiā"
+     ],
+     "h": "Ceo tekst → 遍.",
+     "z": "今天的课文我读了八遍。",
+     "zp": "Jīntiān de kèwén wǒ dú le bā biàn."
+    },
+    {
+     "k": "m",
+     "l": 10,
+     "id": "10m7",
+     "note": "",
+     "q": "这个菜我一次____没吃过。",
+     "p": "Zhège cài wǒ yí cì ____ méi chī guo.",
+     "o": [
+      "也",
+      "就",
+      "还",
+      "才"
+     ],
+     "op": [
+      "yě",
+      "jiù",
+      "hái",
+      "cái"
+     ],
+     "h": "一次也没…",
+     "z": "这个菜我一次也没吃过。",
+     "zp": "Zhège cài wǒ yí cì yě méi chī guo."
+    },
+    {
+     "k": "m",
+     "l": 10,
+     "id": "10m8",
+     "note": "",
+     "q": "药不苦，____也不苦。",
+     "p": "Yào bù kǔ, ____ yě bù kǔ.",
+     "o": [
+      "一点儿",
+      "一次",
+      "有点儿",
+      "一下儿"
+     ],
+     "op": [
+      "yìdiǎnr",
+      "yí cì",
+      "yǒudiǎnr",
+      "yíxiàr"
+     ],
+     "h": "一点儿也不 = nimalo.",
+     "z": "药不苦，一点儿也不苦。",
+     "zp": "Yào bù kǔ, yìdiǎnr yě bù kǔ."
+    },
+    {
+     "k": "m",
+     "l": 10,
+     "id": "10m9",
+     "note": "",
+     "q": "他演奏得好____！",
+     "p": "Tā yǎnzòu de hǎo ____!",
+     "o": [
+      "极了",
+      "很",
+      "非常",
+      "太"
+     ],
+     "op": [
+      "jíle",
+      "hěn",
+      "fēicháng",
+      "tài"
+     ],
+     "h": "极了 stoji posle prideva.",
+     "z": "他演奏得好极了！",
+     "zp": "Tā yǎnzòu de hǎo jíle!"
+    },
+    {
+     "k": "m",
+     "l": 10,
+     "id": "10m10",
+     "note": "",
+     "q": "这是我____一次来广州。",
+     "p": "Zhè shì wǒ ____ yī cì lái Guǎngzhōu.",
+     "o": [
+      "第",
+      "曾",
+      "过",
+      "几"
+     ],
+     "op": [
+      "dì",
+      "céng",
+      "guo",
+      "jǐ"
+     ],
+     "h": "Redni broj → 第一次.",
+     "z": "这是我第一次来广州。",
+     "zp": "Zhè shì wǒ dì yī cì lái Guǎngzhōu."
+    },
+    {
+     "k": "m",
+     "l": 10,
+     "id": "10m11",
+     "note": "",
+     "q": "我买了面包、牛奶、水果____。",
+     "p": "Wǒ mǎi le miànbāo, niúnǎi, shuǐguǒ ____.",
+     "o": [
+      "什么的",
+      "极了",
+      "嘛",
+      "着呢"
+     ],
+     "op": [
+      "shénmede",
+      "jíle",
+      "ma",
+      "zhene"
+     ],
+     "h": "什么的 = i tako to.",
+     "z": "我买了面包、牛奶、水果什么的。",
+     "zp": "Wǒ mǎi le miànbāo, niúnǎi, shuǐguǒ shénmede."
+    },
+    {
+     "k": "m",
+     "l": 10,
+     "id": "10m12",
+     "note": "",
+     "q": "听说他____来过中国。",
+     "p": "Tīng shuō tā ____ lái guo Zhōngguó.",
+     "o": [
+      "曾经",
+      "后来",
+      "将来",
+      "马上"
+     ],
+     "op": [
+      "céngjīng",
+      "hòulái",
+      "jiānglái",
+      "mǎshàng"
+     ],
+     "h": "曾经 + glagol + 过.",
+     "z": "听说他曾经来过中国。",
+     "zp": "Tīng shuō tā céngjīng lái guo Zhōngguó."
+    },
+    {
+     "k": "o",
+     "l": 10,
+     "id": "10o13",
+     "w": [
+      "他",
+      "来",
+      "过",
+      "两",
+      "次",
+      "中国"
+     ],
+     "wp": [
+      "tā",
+      "lái",
+      "guo",
+      "liǎng",
+      "cì",
+      "zhōngguó"
+     ],
+     "s": "Dva puta je dolazio u Kinu.",
+     "ok": [
+      "他来过两次中国",
+      "他来过中国两次"
+     ],
+     "z": "他来过两次中国。",
+     "zp": "Tā lái guo liǎng cì Zhōngguó."
+    },
+    {
+     "k": "o",
+     "l": 10,
+     "id": "10o14",
+     "w": [
+      "我",
+      "朋友",
+      "昨天",
+      "找",
+      "过",
+      "你",
+      "一",
+      "次"
+     ],
+     "wp": [
+      "wǒ",
+      "péngyou",
+      "zuótiān",
+      "zhǎo",
+      "guo",
+      "nǐ",
+      "yí",
+      "cì"
+     ],
+     "s": "Moj drug te je juče jednom tražio.",
+     "ok": [
+      "我朋友昨天找过你一次",
+      "昨天我朋友找过你一次"
+     ],
+     "z": "我朋友昨天找过你一次。",
+     "zp": "Wǒ péngyou zuótiān zhǎo guo nǐ yí cì."
+    },
+    {
+     "k": "o",
+     "l": 10,
+     "id": "10o15",
+     "w": [
+      "我",
+      "一",
+      "本",
+      "中文",
+      "书",
+      "也",
+      "没",
+      "看",
+      "过"
+     ],
+     "wp": [
+      "wǒ",
+      "yì",
+      "běn",
+      "zhōngwén",
+      "shū",
+      "yě",
+      "méi",
+      "kàn",
+      "guo"
+     ],
+     "s": "Nisam pročitao nijednu kinesku knjigu.",
+     "ok": [
+      "我一本中文书也没看过"
+     ],
+     "z": "我一本中文书也没看过。",
+     "zp": "Wǒ yì běn zhōngwén shū yě méi kàn guo."
+    },
+    {
+     "k": "o",
+     "l": 10,
+     "id": "10o16",
+     "w": [
+      "这",
+      "本",
+      "书",
+      "我",
+      "已经",
+      "看",
+      "过",
+      "两",
+      "遍",
+      "了"
+     ],
+     "wp": [
+      "zhè",
+      "běn",
+      "shū",
+      "wǒ",
+      "yǐjīng",
+      "kàn",
+      "guo",
+      "liǎng",
+      "biàn",
+      "le"
+     ],
+     "s": "Ovu knjigu sam već dvaput pročitao.",
+     "ok": [
+      "这本书我已经看过两遍了",
+      "我已经看过这本书两遍了",
+      "我已经看过两遍这本书了"
+     ],
+     "z": "这本书我已经看过两遍了。",
+     "zp": "Zhè běn shū wǒ yǐjīng kàn guo liǎng biàn le."
+    },
+    {
+     "k": "o",
+     "l": 10,
+     "id": "10o17",
+     "w": [
+      "这",
+      "是",
+      "我",
+      "第一",
+      "次",
+      "吃",
+      "烤鸭"
+     ],
+     "wp": [
+      "zhè",
+      "shì",
+      "wǒ",
+      "dìyī",
+      "cì",
+      "chī",
+      "kǎoyā"
+     ],
+     "s": "Ovo mi je prvi put da jedem pečenu patku.",
+     "ok": [
+      "这是我第一次吃烤鸭"
+     ],
+     "z": "这是我第一次吃烤鸭。",
+     "zp": "Zhè shì wǒ dì yī cì chī kǎoyā."
+    },
+    {
+     "k": "o",
+     "l": 10,
+     "id": "10o18",
+     "w": [
+      "你",
+      "以前",
+      "学",
+      "过",
+      "汉语",
+      "没有"
+     ],
+     "wp": [
+      "nǐ",
+      "yǐqián",
+      "xué",
+      "guo",
+      "hànyǔ",
+      "méiyǒu"
+     ],
+     "s": "Jesi li ranije učio kineski?",
+     "ok": [
+      "你以前学过汉语没有",
+      "以前你学过汉语没有"
+     ],
+     "z": "你以前学过汉语没有？",
+     "zp": "Nǐ yǐqián xué guo Hànyǔ méiyǒu?"
+    },
+    {
+     "k": "f",
+     "l": 10,
+     "id": "10f19",
+     "x": "我每天读过一次课文。",
+     "z": "我每天读一遍课文。",
+     "zp": "Wǒ měitiān dú yí biàn kèwén.",
+     "h": "Uz 每天 ne ide 过, a za ceo tekst ide 遍."
+    },
+    {
+     "k": "f",
+     "l": 10,
+     "id": "10f20",
+     "x": "来中国以后，我没有看医生过。",
+     "z": "来中国以后，我没有看过医生。",
+     "zp": "Lái Zhōngguó yǐhòu, wǒ méiyǒu kàn guo yīshēng.",
+     "h": "过 odmah posle glagola."
+    },
+    {
+     "k": "f",
+     "l": 10,
+     "id": "10f21",
+     "x": "我们见面过一次。",
+     "z": "我们见过一次面。",
+     "zp": "Wǒmen jiàn guo yí cì miàn.",
+     "h": "见 + 过 + 一次 + 面."
+    },
+    {
+     "k": "f",
+     "l": 10,
+     "id": "10f22",
+     "x": "他找过一次你。",
+     "z": "他找过你一次。",
+     "zp": "Tā zhǎo guo nǐ yí cì.",
+     "h": "Zamenica ispred 一次."
+    },
+    {
+     "k": "f",
+     "l": 10,
+     "id": "10f23",
+     "x": "从九月开始，我在这个大学学过汉语。",
+     "z": "从九月开始，我在这个大学学汉语。",
+     "zp": "Cóng jiǔyuè kāishǐ, wǒ zài zhège dàxué xué Hànyǔ.",
+     "h": "Još traje → bez 过."
+    },
+    {
+     "k": "f",
+     "l": 10,
+     "id": "10f24",
+     "x": "我没去了上海。",
+     "z": "我没去上海。",
+     "zp": "Wǒ méi qù Shànghǎi.",
+     "h": "没 i 了 ne idu zajedno."
+    },
+    {
+     "k": "p",
+     "l": 10,
+     "id": "10p25",
+     "s": "Jesi li ikad bio na Kineskom zidu?",
+     "z": "你去过长城吗？",
+     "zp": "Nǐ qù guo Chángchéng ma?",
+     "h": "过"
+    },
+    {
+     "k": "p",
+     "l": 10,
+     "id": "10p26",
+     "s": "Nijednom nisam bio.",
+     "z": "我一次也没去过。",
+     "zp": "Wǒ yí cì yě méi qù guo.",
+     "h": "一次也没"
+    },
+    {
+     "k": "p",
+     "l": 10,
+     "id": "10p27",
+     "s": "Dvaput sam gledao ovaj film.",
+     "z": "这个电影我看过两遍。",
+     "zp": "Zhège diànyǐng wǒ kàn guo liǎng biàn.",
+     "h": "遍 = ceo"
+    },
+    {
+     "k": "p",
+     "l": 10,
+     "id": "10p28",
+     "s": "Ranije nisam učio kineski.",
+     "z": "我以前没学过汉语。",
+     "zp": "Wǒ yǐqián méi xué guo Hànyǔ.",
+     "h": "没…过"
+    },
+    {
+     "k": "p",
+     "l": 10,
+     "id": "10p29",
+     "s": "Ovaj lek nije nimalo gorak.",
+     "z": "这个药一点儿也不苦。",
+     "zp": "Zhège yào yìdiǎnr yě bù kǔ.",
+     "h": "一点儿也不"
+    },
+    {
+     "k": "p",
+     "l": 10,
+     "id": "10p30",
+     "s": "Ovo mi je prvi put u Kini.",
+     "z": "这是我第一次来中国。",
+     "zp": "Zhè shì wǒ dì yī cì lái Zhōngguó.",
+     "h": "第一次"
+    },
+    {
+     "k": "p",
+     "l": 10,
+     "id": "10p31",
+     "s": "Fantastično!",
+     "z": "好极了！",
+     "zp": "Hǎo jíle!",
+     "h": "…极了"
+    }
+   ],
+   "s": [
+    [
+     "你以前来过中国吗？来过几次？",
+     "Nǐ yǐqián lái guo Zhōngguó ma? Lái guo jǐ cì?",
+     "Jesi li ranije dolazio u Kinu? Koliko puta?",
+     "没来过，这是第一次。",
+     "Méi lái guo, zhè shì dì yī cì.",
+     "Nisam, ovo je prvi put."
+    ],
+    [
+     "来中国以前你学过汉语没有？",
+     "Lái Zhōngguó yǐqián nǐ xué guo Hànyǔ méiyǒu?",
+     "Jesi li učio kineski pre dolaska u Kinu?",
+     "学过。我学过半年汉语。",
+     "Xué guo. Wǒ xué guo bàn nián Hànyǔ.",
+     "Jesam. Učio sam pola godine."
+    ],
+    [
+     "你去过中国哪些地方？",
+     "Nǐ qù guo Zhōngguó nǎxiē dìfāng?",
+     "Gde si sve bio u Kini?",
+     "我去过广州、深圳和香港，北京一次也没去过。",
+     "Wǒ qù guo Guǎngzhōu, Shēnzhèn hé Xiānggǎng, Běijīng yí cì yě méi qù guo.",
+     "Bio sam u Guangdžou, Šendženu i Hongkongu, u Pekingu nijednom."
+    ],
+    [
+     "你吃过哪些中国菜？觉得怎么样？",
+     "Nǐ chī guo nǎxiē Zhōngguócài? Juéde zěnmeyàng?",
+     "Koja kineska jela si probao i kako su ti se svidela?",
+     "我吃过烤鸭、饺子什么的，好吃极了。",
+     "Wǒ chī guo kǎoyā, jiǎozi shénmede, hǎochī jíle.",
+     "Jeo sam patku, pelmene i tako to, izuzetno je ukusno."
+    ],
+    [
+     "来中国以后你得过病没有？",
+     "Lái Zhōngguó yǐhòu nǐ dé guo bìng méiyǒu?",
+     "Jesi li bio bolestan otkad si u Kini?",
+     "得过一次感冒，没住过院。",
+     "Dé guo yí cì gǎnmào, méi zhù guo yuàn.",
+     "Jednom sam bio prehlađen, u bolnici nisam ležao."
+    ]
+   ],
+   "k": [
+    [
+     "Vežba 3A, str. 172",
+     "1 钢琴 · 2 中餐 · 3 中药 · 4 烤鸭 · 5 治 · 6 极了 · 7 院 · 8 感冒"
+    ],
+    [
+     "Vežba 3B, str. 173",
+     "1 次 · 2 次 · 3 遍 · 4 遍 · 5 次 · 6 遍"
+    ],
+    [
+     "Vežba 3C, str. 173",
+     "1 过 · 2 过 · 3 了 · 4 过 · 5 过, 过 · 6 了"
+    ],
+    [
+     "Vežba 6, str. 175",
+     "1 从九月开始，我在这个大学学汉语。<br>2 我每天读一遍课文。<br>3 来中国以后，我没有看过医生。<br>4 我朋友来中国了，上星期我去看过他。<br>5 我们见过一次面。<br>6 这个中国电影我在电视上看过。"
+    ],
+    [
+     "Čitanje, str. 177",
+     "1 山本说当然谈过。<br>2 “我”是杰克。小时候他不想上学，就给老师打电话，说自己是爸爸。<br>3 马丁说没说过谎，可是麦克说他正在说谎，因为他谈过三次恋爱。<br>4 (tvoj odgovor) 说过。小时候我没做作业，跟老师说忘带了。"
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "zh": "我是跟旅游团一起来的",
+   "p": "Wǒ shì gēn lǚyóutuán yìqǐ lái de",
+   "sr": "Došao sam sa turističkom grupom",
+   "pg": "179–195",
+   "g": [
+    {
+     "t": "是……的",
+     "s": "kada, gde, kako, s kim se desilo",
+     "f": [
+      "S ({是}) + vreme / mesto / način / s kim + glagol + {的}",
+      "S {不是} + … + glagol + {的}",
+      "S ({是}) + … + glagol + {的} + objekat"
+     ],
+     "x": "Radnja se <b>već desila</b> i obojica to znate. Sada te zanima <b>detalj</b>: kada, gde, kako, s kim, zašto. Taj detalj staviš između 是 i 的.<br>是 možeš da izostaviš u potvrdnoj rečenici, ali u odričnoj <b>ne smeš</b>: 不是…的.<br>Ako glagol ima objekat, on često ide iza 的: 你是在哪儿学<b>的</b>汉语？<br>Nikad ne ide zajedno sa 了!",
+     "r": "Na srpskom detalj naglasiš glasom ili redom reči: „Došao sam <b>avionom</b>“, „<b>Juče</b> sam došao“. Kineski to radi okvirom 是…的. Trik: ako možeš da dodaš „<b>to je bilo</b>“ ili „<b>baš</b>“, treba ti 是…的: „Baš juče sam došao“ = 我是昨天来的.",
+     "e": [
+      [
+       "我是去年九月来中国的。",
+       "Wǒ shì qùnián jiǔyuè lái Zhōngguó de.",
+       "Došao sam u Kinu prošlog septembra.",
+       "我<i>是</i>去年九月来中国<i>的</i>。"
+      ],
+      [
+       "你的汉语是在哪儿学的？",
+       "Nǐ de Hànyǔ shì zài nǎr xué de?",
+       "Gde si naučio kineski?",
+       "你的汉语<i>是</i>在哪儿学<i>的</i>？"
+      ],
+      [
+       "他们不是坐飞机来的，是坐高铁来的。",
+       "Tāmen bú shì zuò fēijī lái de, shì zuò gāotiě lái de.",
+       "Nisu došli avionom, nego brzim vozom.",
+       "他们<i>不是</i>坐飞机来<i>的</i>，<i>是</i>坐高铁来<i>的</i>。"
+      ],
+      [
+       "我是跟朋友一起来的。",
+       "Wǒ shì gēn péngyou yìqǐ lái de.",
+       "Došao sam sa prijateljem.",
+       "我<i>是</i>跟朋友一起来<i>的</i>。"
+      ],
+      [
+       "我不是来旅行的，我是来留学的。",
+       "Wǒ bú shì lái lǚxíng de, wǒ shì lái liúxué de.",
+       "Nisam došao da putujem, nego da studiram.",
+       "我<i>不是</i>来旅行<i>的</i>，我<i>是</i>来留学<i>的</i>。"
+      ],
+      [
+       "你是怎么去的上海？",
+       "Nǐ shì zěnme qù de Shànghǎi?",
+       "Kako si otišao u Šangaj?",
+       "你<i>是</i>怎么去<i>的</i>上海？"
+      ]
+     ],
+     "w": [
+      [
+       "你是什么时候来了中国？",
+       "你是什么时候来中国的？",
+       "Nǐ shì shénme shíhou lái Zhōngguó de?",
+       "Na kraju 的, a ne 了."
+      ],
+      [
+       "我来中国不是坐高铁的。",
+       "我不是坐高铁来中国的。",
+       "Wǒ bú shì zuò gāotiě lái Zhōngguó de.",
+       "不是 ide ispred detalja, a 的 iza glagola."
+      ],
+      [
+       "我是跟朋友一起去大使馆。",
+       "我是跟朋友一起去大使馆的。",
+       "Wǒ shì gēn péngyou yìqǐ qù dàshǐguǎn de.",
+       "Ne zaboravi 的."
+      ]
+     ]
+    },
+    {
+     "t": "了 ili 是……的?",
+     "s": "da li se desilo ↔ kako se desilo",
+     "f": [
+      "Novo: 你去北京{了}吗？ → Jesi li išao?",
+      "Detalj: 你{是}什么时候去{的}？ → Kada si išao?"
+     ],
+     "x": "Razgovor skoro uvek ide ovim redom: prvo 了 ili 过 (da li se desilo), pa onda 是…的 za sve detalje. Nauči ovaj dijalog napamet, na usmenom pokriva pola gramatike.",
+     "r": "Srpski za oba pitanja koristi isto prošlo vreme, pa nas ovo lako prevari. Čim u pitanju imaš „kada, gde, kako, s kim“ o prošlosti, prebaci na 是…的.",
+     "e": [
+      [
+       "你去过天津了吗？",
+       "Nǐ qù guo Tiānjīn le ma?",
+       "Jesi li bio u Tjencinu?",
+       "你去过天津<i>了</i>吗？"
+      ],
+      [
+       "去过了。",
+       "Qù guo le.",
+       "Jesam.",
+       "去过<i>了</i>。"
+      ],
+      [
+       "你是怎么去的？",
+       "Nǐ shì zěnme qù de?",
+       "Kako si otišao?",
+       "你<i>是</i>怎么去<i>的</i>？"
+      ],
+      [
+       "坐高铁去的。",
+       "Zuò gāotiě qù de.",
+       "Brzim vozom.",
+       "坐高铁去<i>的</i>。"
+      ],
+      [
+       "是一个人去的吗？",
+       "Shì yí gè rén qù de ma?",
+       "Jesi li išao sam?",
+       "<i>是</i>一个人去的吗？"
+      ],
+      [
+       "不是，是跟爱德华一起去的。",
+       "Bú shì, shì gēn Àidéhuá yìqǐ qù de.",
+       "Nisam, išao sam sa Edvardom.",
+       "不<i>是</i>，<i>是</i>跟爱德华一起去<i>的</i>。"
+      ]
+     ],
+     "w": []
+    },
+    {
+     "t": "一……就……",
+     "s": "čim … (odmah) …",
+     "f": [
+      "S {一} + glagol₁ {就} + glagol₂",
+      "S₁ {一} + glagol₁，S₂ {就} + glagol₂"
+     ],
+     "x": "Dva značenja:<br>• druga radnja ide odmah posle prve: 一下课就去 = čim se završi čas, idem<br>• uvek kad se desi prvo, desi se i drugo: 一喝酒就脸红 = čim pije, pocrveni<br>就 uvek stoji <b>posle</b> drugog subjekta, odmah ispred glagola.",
+     "r": "Isto kao naše „<b>čim</b> … (odmah) …“. 一 = čim, 就 = odmah. Razlika: na srpskom „odmah“ smeš da izostaviš, na kineskom 就 ne smeš.",
+     "e": [
+      [
+       "今天我一下课就去看你。",
+       "Jīntiān wǒ yí xiàkè jiù qù kàn nǐ.",
+       "Danas, čim se završi čas, dolazim kod tebe.",
+       "今天我<i>一</i>下课<i>就</i>去看你。"
+      ],
+      [
+       "他一到中国就给我来了电话。",
+       "Tā yí dào Zhōngguó jiù gěi wǒ lái le diànhuà.",
+       "Čim je stigao u Kinu, pozvao me je.",
+       "他<i>一</i>到中国<i>就</i>给我来了电话。"
+      ],
+      [
+       "中国人一听就知道你是老外。",
+       "Zhōngguórén yì tīng jiù zhīdào nǐ shì lǎowài.",
+       "Kinezi čim te čuju, znaju da si stranac.",
+       "中国人<i>一</i>听<i>就</i>知道你是老外。"
+      ],
+      [
+       "我一感冒就咳嗽。",
+       "Wǒ yì gǎnmào jiù késou.",
+       "Čim se prehladim, kašljem.",
+       "我<i>一</i>感冒<i>就</i>咳嗽。"
+      ],
+      [
+       "一有来中国的旅游团，他就安排我陪团来。",
+       "Yì yǒu lái Zhōngguó de lǚyóutuán, tā jiù ānpái wǒ péi tuán lái.",
+       "Čim ima grupa za Kinu, on me odredi da idem sa njima.",
+       "<i>一</i>有来中国的旅游团，他<i>就</i>安排我陪团来。"
+      ]
+     ],
+     "w": [
+      [
+       "我一下课，就我去看你。",
+       "我一下课就去看你。",
+       "Wǒ yí xiàkè jiù qù kàn nǐ.",
+       "就 ide ispred glagola, ne ispred subjekta."
+      ]
+     ]
+    },
+    {
+     "t": "AA i AABB",
+     "s": "duplirani pridevi",
+     "f": [
+      "A → {AA} + 的 + imenica → 高高的鼻子",
+      "A → {AA(儿)} + glagol → 慢慢儿说",
+      "AB → {AABB} (+ 地 + glagol) → 高高兴兴地说"
+     ],
+     "x": "Duplirani pridev pojačava sliku i zvuči živo. Pošto već znači „veoma“, <b>ne trpi 很</b>: ne može *很高高.<br>高兴 → 高高兴兴, 漂亮 → 漂漂亮亮, 清楚 → 清清楚楚, 认真 → 认认真真.",
+     "r": "I mi dupliramo za slikovitost: „<b>polako-polako</b>“, „<b>sitno-sitno</b>“. 慢慢儿说 = pričaj polako. Po osećaju liči i na naše „-cat / -cit“: pun puncat, nov novcat.",
+     "e": [
+      [
+       "他有高高的鼻子、蓝蓝的眼睛。",
+       "Tā yǒu gāo gāo de bízi, lán lán de yǎnjing.",
+       "Ima visok nos i plave-plave oči.",
+       "他有高高的鼻子、蓝蓝的眼睛。"
+      ],
+      [
+       "别着急，你慢慢儿说。",
+       "Bié zháojí, nǐ mànmānr shuō.",
+       "Ne brini, pričaj polako.",
+       "别着急，你慢慢儿说。"
+      ],
+      [
+       "她高高兴兴地对我说，她要结婚了。",
+       "Tā gāogāoxìngxìng de duì wǒ shuō, tā yào jiéhūn le.",
+       "Sva srećna mi je rekla da se udaje.",
+       "她高高兴兴地对我说，她要结婚了。"
+      ],
+      [
+       "学习要认认真真，不能马马虎虎。",
+       "Xuéxí yào rènrènzhēnzhēn, bùnéng mǎmǎhūhū.",
+       "Učiti treba ozbiljno, ne kako bilo.",
+       "学习要认认真真，不能马马虎虎。"
+      ]
+     ],
+     "w": [
+      [
+       "我汉字写得很马马虎虎。",
+       "我汉字写得马马虎虎。",
+       "Wǒ hànzì xiě de mǎmǎhūhū.",
+       "Duplirani oblik ne ide sa 很."
+      ]
+     ]
+    },
+    {
+     "t": "马马虎虎 · 呀 · 再走吧",
+     "s": "male fraze",
+     "f": [
+      "说得{马马虎虎} → tako-tako",
+      "不能{马马虎虎} → ne sme površno",
+      "glagol₁ + {了} + … + {再} + glagol₂ → prvo…, pa onda…"
+     ],
+     "x": "马马虎虎 ima dva značenja: „osrednje“ i „nemarno“. 呀 je samo 啊 posle glasova a, e, i, o, ü.",
+     "r": "马马虎虎 bukvalno „konj-konj-tigar-tigar“, a znači tačno naše „<b>tako-tako</b>“.",
+     "e": [
+      [
+       "我的英语也马马虎虎。",
+       "Wǒ de Yīngyǔ yě mǎmǎhūhū.",
+       "I moj engleski je tako-tako.",
+       "我的英语也<i>马马虎虎</i>。"
+      ],
+      [
+       "在这儿吃了晚饭再走吧。",
+       "Zài zhèr chī le wǎnfàn zài zǒu ba.",
+       "Večeraj ovde, pa onda idi.",
+       "在这儿吃<i>了</i>晚饭<i>再</i>走吧。"
+      ]
+     ],
+     "w": []
+    }
+   ],
+   "w": [
+    [
+     "前天",
+     "qiántiān",
+     "im.",
+     "prekjuče",
+     "我是前天到的。",
+     "Wǒ shì qiántiān dào de.",
+     "Stigao sam prekjuče."
+    ],
+    [
+     "后天",
+     "hòutiān",
+     "im.",
+     "prekosutra",
+     "后天他们就回去了。",
+     "Hòutiān tāmen jiù huíqu le.",
+     "Prekosutra se već vraćaju."
+    ],
+    [
+     "导游",
+     "dǎoyóu",
+     "im.",
+     "turistički vodič",
+     "她是我们的导游。",
+     "Tā shì wǒmen de dǎoyóu.",
+     "Ona je naš vodič."
+    ],
+    [
+     "研究生",
+     "yánjiūshēng",
+     "im.",
+     "student master / doktorskih",
+     "我还在读研究生。",
+     "Wǒ hái zài dú yánjiūshēng.",
+     "Još sam na postdiplomskim studijama."
+    ],
+    [
+     "打工",
+     "dǎ gōng",
+     "gl.",
+     "raditi honorarno",
+     "她在旅行社打工。",
+     "Tā zài lǚxíngshè dǎgōng.",
+     "Honorarno radi u agenciji."
+    ],
+    [
+     "利用",
+     "lìyòng",
+     "gl.",
+     "iskoristiti",
+     "我利用假期打工。",
+     "Wǒ lìyòng jiàqī dǎgōng.",
+     "Koristim raspust da radim."
+    ],
+    [
+     "假期",
+     "jiàqī",
+     "im.",
+     "raspust, odmor",
+     "假期你去哪儿？",
+     "Jiàqī nǐ qù nǎr?",
+     "Gde ideš na raspustu?"
+    ],
+    [
+     "旅行社",
+     "lǚxíngshè",
+     "im.",
+     "turistička agencija",
+     "这家旅行社很有名。",
+     "Zhè jiā lǚxíngshè hěn yǒumíng.",
+     "Ova agencija je poznata."
+    ],
+    [
+     "组织",
+     "zǔzhī",
+     "gl./im.",
+     "organizovati; organizacija",
+     "学校组织我们去旅行。",
+     "Xuéxiào zǔzhī wǒmen qù lǚxíng.",
+     "Škola nam organizuje putovanje."
+    ],
+    [
+     "老板",
+     "lǎobǎn",
+     "im.",
+     "gazda, šef",
+     "我们老板人很好。",
+     "Wǒmen lǎobǎn rén hěn hǎo.",
+     "Naš šef je dobar čovek."
+    ],
+    [
+     "需要",
+     "xūyào",
+     "gl./im.",
+     "trebati; potreba",
+     "学外语需要时间。",
+     "Xué wàiyǔ xūyào shíjiān.",
+     "Za učenje jezika treba vremena."
+    ],
+    [
+     "经常",
+     "jīngcháng",
+     "pril.",
+     "često",
+     "我经常来这儿吃饭。",
+     "Wǒ jīngcháng lái zhèr chī fàn.",
+     "Često dolazim ovde da jedem."
+    ],
+    [
+     "收集",
+     "shōují",
+     "gl.",
+     "prikupljati",
+     "她来中国收集资料。",
+     "Tā lái Zhōngguó shōují zīliào.",
+     "Došla je u Kinu da prikuplja materijal."
+    ],
+    [
+     "一……就……",
+     "yī … jiù …",
+     "konstr.",
+     "čim … odmah …",
+     "他一看就懂。",
+     "Tā yí kàn jiù dǒng.",
+     "Čim pogleda, razume."
+    ],
+    [
+     "安排",
+     "ānpái",
+     "gl.",
+     "rasporediti, organizovati",
+     "老板安排我陪团。",
+     "Lǎobǎn ānpái wǒ péi tuán.",
+     "Šef me je odredio da vodim grupu."
+    ],
+    [
+     "帮助",
+     "bāngzhù",
+     "gl.",
+     "pomoći; pomoć",
+     "他给了我很多帮助。",
+     "Tā gěi le wǒ hěn duō bāngzhù.",
+     "Mnogo mi je pomogao."
+    ],
+    [
+     "帮",
+     "bāng",
+     "gl.",
+     "pomoći",
+     "我帮你练汉语。",
+     "Wǒ bāng nǐ liàn Hànyǔ.",
+     "Pomoći ću ti da vežbaš kineski."
+    ],
+    [
+     "高铁",
+     "gāotiě",
+     "im.",
+     "brzi voz",
+     "我是坐高铁来的。",
+     "Wǒ shì zuò gāotiě lái de.",
+     "Došao sam brzim vozom."
+    ],
+    [
+     "铁路",
+     "tiělù",
+     "im.",
+     "železnica",
+     "铁路两边风景很美。",
+     "Tiělù liǎng biān fēngjǐng hěn měi.",
+     "Pejzaž uz prugu je lep."
+    ],
+    [
+     "风光",
+     "fēngguāng",
+     "im.",
+     "pejzaž, prizor",
+     "我想看看南方的风光。",
+     "Wǒ xiǎng kànkan nánfāng de fēngguāng.",
+     "Želim da vidim pejzaže juga."
+    ],
+    [
+     "商量",
+     "shāngliang",
+     "gl.",
+     "dogovoriti se, posavetovati se",
+     "我跟老板商量好了。",
+     "Wǒ gēn lǎobǎn shāngliang hǎo le.",
+     "Dogovorio sam se sa šefom."
+    ],
+    [
+     "故乡",
+     "gùxiāng",
+     "im.",
+     "rodni kraj",
+     "孔子的故乡在山东。",
+     "Kǒngzǐ de gùxiāng zài Shāndōng.",
+     "Konfučijev rodni kraj je u Šandungu."
+    ],
+    [
+     "自由",
+     "zìyóu",
+     "pr.",
+     "slobodan",
+     "下午是自由活动时间。",
+     "Xiàwǔ shì zìyóu huódòng shíjiān.",
+     "Popodne je slobodno vreme."
+    ],
+    [
+     "活动",
+     "huódòng",
+     "im./gl.",
+     "aktivnost; kretati se",
+     "周末有什么活动？",
+     "Zhōumò yǒu shénme huódòng?",
+     "Šta se dešava za vikend?"
+    ],
+    [
+     "马马虎虎",
+     "mǎmǎhūhū",
+     "pr.",
+     "tako-tako; nemarno",
+     "我说得马马虎虎。",
+     "Wǒ shuō de mǎmǎhūhū.",
+     "Pričam tako-tako."
+    ],
+    [
+     "老外",
+     "lǎowài",
+     "im.",
+     "stranac (kolokv.)",
+     "一看就知道他是老外。",
+     "Yí kàn jiù zhīdào tā shì lǎowài.",
+     "Vidi se odmah da je stranac."
+    ],
+    [
+     "呀",
+     "ya",
+     "čest.",
+     "啊 posle samoglasnika",
+     "你是谁呀？",
+     "Nǐ shì shuí ya?",
+     "A ko si ti?"
+    ],
+    [
+     "鼻子",
+     "bízi",
+     "im.",
+     "nos",
+     "他的鼻子高高的。",
+     "Tā de bízi gāo gāo de.",
+     "Nos mu je visok."
+    ],
+    [
+     "头发",
+     "tóufa",
+     "im.",
+     "kosa",
+     "她的头发很长。",
+     "Tā de tóufa hěn cháng.",
+     "Kosa joj je duga."
+    ],
+    [
+     "眼睛",
+     "yǎnjing",
+     "im.",
+     "oko, oči",
+     "她的眼睛很大。",
+     "Tā de yǎnjing hěn dà.",
+     "Oči su joj velike."
+    ],
+    [
+     "声调",
+     "shēngdiào",
+     "im.",
+     "ton",
+     "汉语有四个声调。",
+     "Hànyǔ yǒu sì gè shēngdiào.",
+     "Kineski ima četiri tona."
+    ],
+    [
+     "互相",
+     "hùxiāng",
+     "pril.",
+     "međusobno, jedan drugog",
+     "我们互相帮助吧。",
+     "Wǒmen hùxiāng bāngzhù ba.",
+     "Hajde da pomažemo jedno drugom."
+    ],
+    [
+     "希望",
+     "xīwàng",
+     "gl./im.",
+     "nadati se; nada",
+     "希望你常来。",
+     "Xīwàng nǐ cháng lái.",
+     "Nadam se da ćeš često dolaziti."
+    ]
+   ],
+   "xw": [
+    [
+     "陪",
+     "péi",
+     "praviti društvo, pratiti"
+    ],
+    [
+     "兼",
+     "jiān",
+     "istovremeno i (dva posla)"
+    ],
+    [
+     "课题",
+     "kètí",
+     "tema istraživanja"
+    ],
+    [
+     "与",
+     "yǔ",
+     "i, sa (pisano)"
+    ],
+    [
+     "脸",
+     "liǎn",
+     "lice"
+    ],
+    [
+     "研究",
+     "yánjiū",
+     "istraživati"
+    ],
+    [
+     "采访",
+     "cǎifǎng",
+     "intervjuisati"
+    ]
+   ],
+   "t": [
+    {
+     "t": "丹尼丝来看王老师",
+     "b": "Prepričan tekst 1, str. 179",
+     "p": [
+      [
+       "丹尼丝是王老师两年前的学生，她是前天到北京的。",
+       "Dānnísī shì Wáng lǎoshī liǎng nián qián de xuésheng, tā shì qiántiān dào Běijīng de.",
+       "Deniz je bila učenica nastavnika Vanga pre dve godine, stigla je u Peking prekjuče."
+      ],
+      [
+       "这次她不是来学习的，是来旅行的。",
+       "Zhè cì tā bú shì lái xuéxí de, shì lái lǚxíng de.",
+       "Ovog puta nije došla da uči, nego da putuje."
+      ],
+      [
+       "她不是一个人来的，是跟旅游团一起来的，她当翻译，也是导游。",
+       "Tā bú shì yí gè rén lái de, shì gēn lǚyóutuán yìqǐ lái de, tā dāng fānyì, yě shì dǎoyóu.",
+       "Nije došla sama, nego sa grupom, kao prevodilac i vodič."
+      ],
+      [
+       "她还在读研究生，常利用假期到旅行社打工。",
+       "Tā hái zài dú yánjiūshēng, cháng lìyòng jiàqī dào lǚxíngshè dǎgōng.",
+       "Još je na postdiplomskim, a na raspustu često radi u agenciji."
+      ],
+      [
+       "老板知道她需要来中国收集资料，所以一有来中国的旅游团，就安排她陪团来。",
+       "Lǎobǎn zhīdào tā xūyào lái Zhōngguó shōují zīliào, suǒyǐ yì yǒu lái Zhōngguó de lǚyóutuán, jiù ānpái tā péi tuán lái.",
+       "Šef zna da joj treba materijal iz Kine, pa čim ima grupa za Kinu, pošalje nju."
+      ],
+      [
+       "他们先在香港玩儿了三天，又去了深圳，是坐高铁从深圳来的。",
+       "Tāmen xiān zài Xiānggǎng wánr le sāntiān, yòu qù le Shēnzhèn, shì zuò gāotiě cóng Shēnzhèn lái de.",
+       "Prvo su bili tri dana u Hongkongu, pa u Šendženu, a iz Šendžena su došli brzim vozom."
+      ],
+      [
+       "旅游团后天就回去了，丹尼丝跟老板商量好了，晚回去几天。",
+       "Lǚyóutuán hòutiān jiù huíqu le, Dānnísī gēn lǎobǎn shāngliang hǎo le, wǎn huíqu jǐ tiān.",
+       "Grupa se vraća već prekosutra, a Deniz se sa šefom dogovorila da se vrati nekoliko dana kasnije."
+      ],
+      [
+       "她要到孔子的故乡去一趟。",
+       "Tā yào dào Kǒngzǐ de gùxiāng qù yí tàng.",
+       "Hoće da ode do Konfučijevog rodnog kraja."
+      ]
+     ],
+     "tf": [
+      [
+       "丹尼丝是昨天到北京的。",
+       "Dānnísī shì zuótiān dào Běijīng de.",
+       0,
+       "她是前天到的。",
+       "Tā shì qiántiān dào de."
+      ],
+      [
+       "她是来旅行的。",
+       "Tā shì lái lǚxíng de.",
+       1,
+       "不是来学习的，是来旅行的。",
+       "Bú shì lái xuéxí de, shì lái lǚxíng de."
+      ],
+      [
+       "她是一个人来的。",
+       "Tā shì yí gè rén lái de.",
+       0,
+       "是跟旅游团一起来的。",
+       "Shì gēn lǚyóutuán yìqǐ lái de."
+      ],
+      [
+       "他们是坐飞机来北京的。",
+       "Tāmen shì zuò fēijī lái Běijīng de.",
+       0,
+       "是坐高铁来的。",
+       "Shì zuò gāotiě lái de."
+      ],
+      [
+       "丹尼丝跟旅游团一起回去。",
+       "Dānnísī gēn lǚyóutuán yìqǐ huíqu.",
+       0,
+       "她晚回去几天。",
+       "Tā wǎn huíqu jǐ tiān."
+      ]
+     ],
+     "q": [
+      [
+       "丹尼丝是什么时候来的？",
+       "Dānnísī shì shénme shíhou lái de?",
+       "她是前天来的。",
+       "Tā shì qiántiān lái de."
+      ],
+      [
+       "她是跟谁一起来的？",
+       "Tā shì gēn shuí yìqǐ lái de?",
+       "是跟旅游团一起来的。",
+       "Shì gēn lǚyóutuán yìqǐ lái de."
+      ],
+      [
+       "她是怎么来北京的？",
+       "Tā shì zěnme lái Běijīng de?",
+       "是坐高铁来的。",
+       "Shì zuò gāotiě lái de."
+      ],
+      [
+       "她为什么晚回去几天？",
+       "Tā wèi shénme wǎn huíqu jǐ tiān?",
+       "因为她要到孔子的故乡去一趟。",
+       "Yīnwèi tā yào dào Kǒngzǐ de gùxiāng qù yí tàng."
+      ]
+     ]
+    },
+    {
+     "t": "麦克的汉语",
+     "b": "Prepričan tekst 2, str. 181",
+     "p": [
+      [
+       "麦克的汉语是在美国学的，不是在大学，是在一个语言学校学的。",
+       "Màikè de Hànyǔ shì zài Měiguó xué de, bú shì zài dàxué, shì zài yí gè yǔyánxuéxiào xué de.",
+       "Majk je kineski učio u Americi, ali ne na fakultetu, nego u školi jezika."
+      ],
+      [
+       "他是从去年暑假才开始学的，学了一年多了。",
+       "Tā shì cóng qùnián shǔjià cái kāishǐ xué de, xué le yì nián duō le.",
+       "Počeo je tek od prošlog letnjeg raspusta, uči već više od godinu dana."
+      ],
+      [
+       "教他的有中国老师，也有美国老师。",
+       "Jiāo tā de yǒu Zhōngguó lǎoshī, yě yǒu Měiguó lǎoshī.",
+       "Predavali su mu i kineski i američki nastavnici."
+      ],
+      [
+       "他说得马马虎虎，中国人一听就知道他是老外。",
+       "Tā shuō de mǎmǎhūhū, Zhōngguórén yì tīng jiù zhīdào tā shì lǎowài.",
+       "Govori tako-tako, Kinezi čim ga čuju znaju da je stranac."
+      ],
+      [
+       "一看也知道：高高的鼻子，黄黄的头发，蓝蓝的眼睛。",
+       "Yí kàn yě zhīdào: gāo gāo de bízi, huáng huáng de tóufa, lán lán de yǎnjing.",
+       "I čim ga vide: visok nos, plava kosa, plave oči."
+      ],
+      [
+       "田芳想跟他互相帮助：她帮麦克练汉语，麦克帮她练英语。",
+       "Tián Fāng xiǎng gēn tā hùxiāng bāngzhù: tā bāng Màikè liàn Hànyǔ, Màikè bāng tā liàn Yīngyǔ.",
+       "Tijen Fang želi da se uzajamno pomažu: ona njemu kineski, on njoj engleski."
+      ],
+      [
+       "麦克的爸爸是美国人，妈妈是意大利人，他是十岁才到美国的。",
+       "Màikè de bàba shì Měiguórén, māma shì Yìdàlìrén, tā shì shí suì cái dào Měiguó de.",
+       "Majkov tata je Amerikanac, mama Italijanka, u Ameriku je došao tek sa deset godina."
+      ]
+     ],
+     "tf": [
+      [
+       "麦克的汉语是在中国学的。",
+       "Màikè de Hànyǔ shì zài Zhōngguó xué de.",
+       0,
+       "是在美国学的。",
+       "Shì zài Měiguó xué de."
+      ],
+      [
+       "麦克学汉语学了一年多了。",
+       "Màikè xué Hànyǔ xué le yì nián duō le.",
+       1,
+       "学了一年多了。",
+       "Xué le yì nián duō le."
+      ],
+      [
+       "麦克的老师都是中国人。",
+       "Màikè de lǎoshī dōu shì Zhōngguórén.",
+       0,
+       "也有美国老师。",
+       "Yě yǒu Měiguó lǎoshī."
+      ],
+      [
+       "麦克的头发是黄的。",
+       "Màikè de tóufa shì huáng de.",
+       1,
+       "黄黄的头发。",
+       "Huáng huáng de tóufa."
+      ],
+      [
+       "麦克是在美国出生的。",
+       "Màikè shì zài Měiguó chūshēng de.",
+       0,
+       "他是十岁才到美国的。",
+       "Tā shì shí suì cái dào Měiguó de."
+      ]
+     ],
+     "q": [
+      [
+       "麦克是在哪儿学的汉语？",
+       "Màikè shì zài nǎr xué de Hànyǔ?",
+       "是在美国的一个语言学校学的。",
+       "Shì zài Měiguó de yí gè yǔyánxuéxiào xué de."
+      ],
+      [
+       "他是什么时候开始学汉语的？",
+       "Tā shì shénme shíhou kāishǐ xué Hànyǔ de?",
+       "是从去年暑假开始的。",
+       "Shì cóng qùnián shǔjià kāishǐ de."
+      ],
+      [
+       "田芳和麦克怎么互相帮助？",
+       "Tián Fāng hé Màikè zěnme hùxiāng bāngzhù?",
+       "田芳帮麦克练汉语，麦克帮田芳练英语。",
+       "Tián Fāng bāng Màikè liàn Hànyǔ, Màikè bāng Tián Fāng liàn Yīngyǔ."
+      ]
+     ]
+    },
+    {
+     "t": "马可是怎么来中国的",
+     "b": "Nov tekst za vežbu",
+     "p": [
+      [
+       "马可是今年九月来中国的。",
+       "Mǎkě shì jīnnián jiǔyuè lái Zhōngguó de.",
+       "Marko je došao u Kinu ovog septembra."
+      ],
+      [
+       "他是从贝尔格莱德坐飞机来的，不是一个人来的，是跟一个同学一起来的。",
+       "Tā shì cóng Bèi'ěrgéláidé zuò fēijī lái de, bú shì yí gè rén lái de, shì gēn yí gè tóngxué yìqǐ lái de.",
+       "Došao je avionom iz Beograda, i to ne sam, nego sa kolegom."
+      ],
+      [
+       "他不是来旅行的，是来留学的。",
+       "Tā bú shì lái lǚxíng de, shì lái liúxué de.",
+       "Nije došao da putuje, nego da studira."
+      ],
+      [
+       "一到广州，他就给妈妈打了一个电话。",
+       "Yí dào Guǎngzhōu, tā jiù gěi māma dǎ le yí gè diànhuà.",
+       "Čim je stigao u Guangdžou, pozvao je mamu."
+      ],
+      [
+       "他一下课就去食堂吃饭，一吃完饭就去图书馆学习。",
+       "Tā yí xiàkè jiù qù shítáng chī fàn, yì chī wán fàn jiù qù túshūguǎn xuéxí.",
+       "Čim se završi čas, ide u menzu, a čim jede, ide u biblioteku da uči."
+      ],
+      [
+       "他的中国朋友小林常常帮助他，他们互相学习。",
+       "Tā de Zhōngguó péngyou Xiǎolín chángcháng bāngzhù tā, tāmen hùxiāng xuéxí.",
+       "Kineski drug Lin mu često pomaže, uče jedan od drugog."
+      ],
+      [
+       "小林说：“你的声调还马马虎虎，别着急，慢慢儿说。”",
+       "Xiǎolín shuō: “Nǐ de shēngdiào hái mǎmǎhūhū, bié zháojí, mànmānr shuō.”",
+       "Lin kaže: „Tonovi su ti još tako-tako, ne brini, pričaj polako.“"
+      ],
+      [
+       "马可认认真真地学习，希望将来能在中国工作。",
+       "Mǎkě rènrènzhēnzhēn de xuéxí, xīwàng jiānglái néng zài Zhōngguó gōngzuò.",
+       "Marko uči ozbiljno i nada se da će jednog dana raditi u Kini."
+      ]
+     ],
+     "tf": [
+      [
+       "马可是今年九月来的。",
+       "Mǎkě shì jīnnián jiǔyuè lái de.",
+       1,
+       "他是今年九月来中国的。",
+       "Tā shì jīnnián jiǔyuè lái Zhōngguó de."
+      ],
+      [
+       "马可是一个人来的。",
+       "Mǎkě shì yí gè rén lái de.",
+       0,
+       "是跟一个同学一起来的。",
+       "Shì gēn yí gè tóngxué yìqǐ lái de."
+      ],
+      [
+       "马可是来旅行的。",
+       "Mǎkě shì lái lǚxíng de.",
+       0,
+       "是来留学的。",
+       "Shì lái liúxué de."
+      ],
+      [
+       "马可一下课就回宿舍。",
+       "Mǎkě yí xiàkè jiù huí sùshè.",
+       0,
+       "他一下课就去食堂吃饭。",
+       "Tā yí xiàkè jiù qù shítáng chī fàn."
+      ],
+      [
+       "马可学习很认真。",
+       "Mǎkě xuéxí hěn rènzhēn.",
+       1,
+       "他认认真真地学习。",
+       "Tā rènrènzhēnzhēn de xuéxí."
+      ]
+     ],
+     "q": [
+      [
+       "马可是怎么来中国的？",
+       "Mǎkě shì zěnme lái Zhōngguó de?",
+       "是坐飞机来的。",
+       "Shì zuò fēijī lái de."
+      ],
+      [
+       "马可一到广州就做什么了？",
+       "Mǎkě yí dào Guǎngzhōu jiù zuò shénme le?",
+       "一到广州就给妈妈打了一个电话。",
+       "Yí dào Guǎngzhōu jiù gěi māma dǎ le yí gè diànhuà."
+      ],
+      [
+       "小林觉得马可的声调怎么样？",
+       "Xiǎolín juéde Mǎkě de shēngdiào zěnmeyàng?",
+       "马马虎虎。",
+       "Mǎmǎhūhū."
+      ],
+      [
+       "马可希望将来做什么？",
+       "Mǎkě xīwàng jiānglái zuò shénme?",
+       "他希望将来能在中国工作。",
+       "Tā xīwàng jiānglái néng zài Zhōngguó gōngzuò."
+      ]
+     ]
+    }
+   ],
+   "q": [
+    {
+     "k": "m",
+     "l": 11,
+     "id": "11m0",
+     "note": "",
+     "q": "你是什么时候来中国____？",
+     "p": "Nǐ shì shénme shíhou lái Zhōngguó ____?",
+     "o": [
+      "的",
+      "了",
+      "过",
+      "吧"
+     ],
+     "op": [
+      "de",
+      "le",
+      "guo",
+      "ba"
+     ],
+     "h": "Detalj o prošlosti → 是…的.",
+     "z": "你是什么时候来中国的？",
+     "zp": "Nǐ shì shénme shíhou lái Zhōngguó de?"
+    },
+    {
+     "k": "m",
+     "l": 11,
+     "id": "11m1",
+     "note": "",
+     "q": "我____坐飞机来的，是坐高铁来的。",
+     "p": "Wǒ ____ zuò fēijī lái de, shì zuò gāotiě lái de.",
+     "o": [
+      "不是",
+      "没",
+      "不",
+      "没有"
+     ],
+     "op": [
+      "búshì",
+      "méi",
+      "bù",
+      "méiyǒu"
+     ],
+     "h": "Negacija je uvek 不是…的.",
+     "z": "我不是坐飞机来的，是坐高铁来的。",
+     "zp": "Wǒ bú shì zuò fēijī lái de, shì zuò gāotiě lái de."
+    },
+    {
+     "k": "m",
+     "l": 11,
+     "id": "11m2",
+     "note": "",
+     "q": "A：你去北京了吗？B：去了。A：你是____去的？",
+     "p": "A: nǐ qù Běijīng le ma? B: qù le. A: nǐ shì ____ qù de?",
+     "o": [
+      "怎么",
+      "什么",
+      "怎么样",
+      "多少"
+     ],
+     "op": [
+      "zěnme",
+      "shénme",
+      "zěnmeyàng",
+      "duōshao"
+     ],
+     "h": "Način → 怎么.",
+     "z": "A：你去北京了吗？B：去了。A：你是怎么去的？",
+     "zp": "A: nǐ qù Běijīng le ma? B: qù le. A: nǐ shì zěnme qù de?"
+    },
+    {
+     "k": "m",
+     "l": 11,
+     "id": "11m3",
+     "note": "",
+     "q": "他一到家____给我打电话了。",
+     "p": "Tā yí dào jiā ____ gěi wǒ dǎdiànhuà le.",
+     "o": [
+      "就",
+      "才",
+      "再",
+      "都"
+     ],
+     "op": [
+      "jiù",
+      "cái",
+      "zài",
+      "dōu"
+     ],
+     "h": "一…就… ide u paru.",
+     "z": "他一到家就给我打电话了。",
+     "zp": "Tā yí dào jiā jiù gěi wǒ dǎdiànhuà le."
+    },
+    {
+     "k": "m",
+     "l": 11,
+     "id": "11m4",
+     "note": "",
+     "q": "我____喝咖啡就睡不着觉。",
+     "p": "Wǒ ____ hē kāfēi jiù shuì bu zháo jiào.",
+     "o": [
+      "一",
+      "就",
+      "才",
+      "刚才"
+     ],
+     "op": [
+      "yì",
+      "jiù",
+      "cái",
+      "gāngcái"
+     ],
+     "h": "Čim → 一.",
+     "z": "我一喝咖啡就睡不着觉。",
+     "zp": "Wǒ yì hē kāfēi jiù shuì bu zháo jiào."
+    },
+    {
+     "k": "m",
+     "l": 11,
+     "id": "11m5",
+     "note": "",
+     "q": "别着急，你____说。",
+     "p": "Bié zháojí, nǐ ____ shuō.",
+     "o": [
+      "慢慢儿",
+      "很慢慢儿",
+      "慢慢的很",
+      "快慢"
+     ],
+     "op": [
+      "mànmānr",
+      "hěn mànmānr",
+      "mànmàn de hěn",
+      "kuài màn"
+     ],
+     "h": "AA儿 + glagol, bez 很.",
+     "z": "别着急，你慢慢儿说。",
+     "zp": "Bié zháojí, nǐ mànmānr shuō."
+    },
+    {
+     "k": "m",
+     "l": 11,
+     "id": "11m6",
+     "note": "",
+     "q": "她____地对我说：“我考得很好！”",
+     "p": "Tā ____ de duì wǒ shuō: “Wǒ kǎo de hěn hǎo!”",
+     "o": [
+      "高高兴兴",
+      "高兴高兴",
+      "很高高兴兴",
+      "高高兴"
+     ],
+     "op": [
+      "gāogāoxìngxìng",
+      "gāoxìng gāoxìng",
+      "hěn gāogāoxìngxìng",
+      "gāo gāoxìng"
+     ],
+     "h": "AB → AABB.",
+     "z": "她高高兴兴地对我说：“我考得很好！”",
+     "zp": "Tā gāogāoxìngxìng de duì wǒ shuō: “Wǒ kǎo de hěn hǎo!”"
+    },
+    {
+     "k": "m",
+     "l": 11,
+     "id": "11m7",
+     "note": "",
+     "q": "她这次是____代表团来的。",
+     "p": "Tā zhè cì shì ____ dàibiǎo tuán lái de.",
+     "o": [
+      "陪",
+      "帮",
+      "派",
+      "需"
+     ],
+     "op": [
+      "péi",
+      "bāng",
+      "pài",
+      "xū"
+     ],
+     "h": "陪 = pratiti, biti u društvu.",
+     "z": "她这次是陪代表团来的。",
+     "zp": "Tā zhè cì shì péi dàibiǎo tuán lái de."
+    },
+    {
+     "k": "m",
+     "l": 11,
+     "id": "11m8",
+     "note": "",
+     "q": "她常____假期去公司打工。",
+     "p": "Tā cháng ____ jiàqī qù gōngsī dǎgōng.",
+     "o": [
+      "利用",
+      "需要",
+      "希望",
+      "组织"
+     ],
+     "op": [
+      "lìyòng",
+      "xūyào",
+      "xīwàng",
+      "zǔzhī"
+     ],
+     "h": "利用假期 = iskoristiti raspust.",
+     "z": "她常利用假期去公司打工。",
+     "zp": "Tā cháng lìyòng jiàqī qù gōngsī dǎgōng."
+    },
+    {
+     "k": "m",
+     "l": 11,
+     "id": "11m9",
+     "note": "",
+     "q": "学好一门外语____时间。",
+     "p": "Xuéhǎo yì mén wàiyǔ ____ shíjiān.",
+     "o": [
+      "需要",
+      "利用",
+      "安排",
+      "收集"
+     ],
+     "op": [
+      "xūyào",
+      "lìyòng",
+      "ānpái",
+      "shōují"
+     ],
+     "h": "需要 = treba.",
+     "z": "学好一门外语需要时间。",
+     "zp": "Xuéhǎo yì mén wàiyǔ xūyào shíjiān."
+    },
+    {
+     "k": "m",
+     "l": 11,
+     "id": "11m10",
+     "note": "",
+     "q": "我们班的同学常常____帮助。",
+     "p": "Wǒmen bān de tóngxué chángcháng ____ bāngzhù.",
+     "o": [
+      "互相",
+      "自由",
+      "经常",
+      "一切"
+     ],
+     "op": [
+      "hùxiāng",
+      "zìyóu",
+      "jīngcháng",
+      "yíqiè"
+     ],
+     "h": "互相帮助 = pomagati jedni drugima.",
+     "z": "我们班的同学常常互相帮助。",
+     "zp": "Wǒmen bān de tóngxué chángcháng hùxiāng bāngzhù."
+    },
+    {
+     "k": "m",
+     "l": 11,
+     "id": "11m11",
+     "note": "",
+     "q": "学校____我们去南方旅行。",
+     "p": "Xuéxiào ____ wǒmen qù nánfāng lǚxíng.",
+     "o": [
+      "组织",
+      "商量",
+      "收集",
+      "研究"
+     ],
+     "op": [
+      "zǔzhī",
+      "shāngliang",
+      "shōují",
+      "yánjiū"
+     ],
+     "h": "组织 = organizovati.",
+     "z": "学校组织我们去南方旅行。",
+     "zp": "Xuéxiào zǔzhī wǒmen qù nánfāng lǚxíng."
+    },
+    {
+     "k": "m",
+     "l": 11,
+     "id": "11m12",
+     "note": "",
+     "q": "我跟老板____好了，晚回去几天。",
+     "p": "Wǒ gēn lǎobǎn ____ hǎo le, wǎn huíqu jǐ tiān.",
+     "o": [
+      "商量",
+      "需要",
+      "希望",
+      "组织"
+     ],
+     "op": [
+      "shāngliang",
+      "xūyào",
+      "xīwàng",
+      "zǔzhī"
+     ],
+     "h": "商量好 = dogovoriti se.",
+     "z": "我跟老板商量好了，晚回去几天。",
+     "zp": "Wǒ gēn lǎobǎn shāngliang hǎo le, wǎn huíqu jǐ tiān."
+    },
+    {
+     "k": "o",
+     "l": 11,
+     "id": "11o13",
+     "w": [
+      "我",
+      "是",
+      "去年",
+      "九月",
+      "来",
+      "中国",
+      "的"
+     ],
+     "wp": [
+      "wǒ",
+      "shì",
+      "qùnián",
+      "jiǔyuè",
+      "lái",
+      "zhōngguó",
+      "de"
+     ],
+     "s": "Došao sam u Kinu prošlog septembra.",
+     "ok": [
+      "我是去年九月来中国的",
+      "我是去年九月来的中国"
+     ],
+     "z": "我是去年九月来中国的。",
+     "zp": "Wǒ shì qùnián jiǔyuè lái Zhōngguó de."
+    },
+    {
+     "k": "o",
+     "l": 11,
+     "id": "11o14",
+     "w": [
+      "你",
+      "的",
+      "汉语",
+      "是",
+      "在",
+      "哪儿",
+      "学",
+      "的"
+     ],
+     "wp": [
+      "nǐ",
+      "de",
+      "hànyǔ",
+      "shì",
+      "zài",
+      "nǎr",
+      "xué",
+      "de"
+     ],
+     "s": "Gde si naučio kineski?",
+     "ok": [
+      "你的汉语是在哪儿学的"
+     ],
+     "z": "你的汉语是在哪儿学的？",
+     "zp": "Nǐ de Hànyǔ shì zài nǎr xué de?"
+    },
+    {
+     "k": "o",
+     "l": 11,
+     "id": "11o15",
+     "w": [
+      "他们",
+      "不是",
+      "坐",
+      "飞机",
+      "来",
+      "的"
+     ],
+     "wp": [
+      "tāmen",
+      "búshì",
+      "zuò",
+      "fēijī",
+      "lái",
+      "de"
+     ],
+     "s": "Nisu došli avionom.",
+     "ok": [
+      "他们不是坐飞机来的"
+     ],
+     "z": "他们不是坐飞机来的。",
+     "zp": "Tāmen bú shì zuò fēijī lái de."
+    },
+    {
+     "k": "o",
+     "l": 11,
+     "id": "11o16",
+     "w": [
+      "我",
+      "是",
+      "跟",
+      "朋友",
+      "一起",
+      "来",
+      "的"
+     ],
+     "wp": [
+      "wǒ",
+      "shì",
+      "gēn",
+      "péngyou",
+      "yìqǐ",
+      "lái",
+      "de"
+     ],
+     "s": "Došao sam sa prijateljem.",
+     "ok": [
+      "我是跟朋友一起来的"
+     ],
+     "z": "我是跟朋友一起来的。",
+     "zp": "Wǒ shì gēn péngyou yìqǐ lái de."
+    },
+    {
+     "k": "o",
+     "l": 11,
+     "id": "11o17",
+     "w": [
+      "他",
+      "一",
+      "到",
+      "中国",
+      "就",
+      "给",
+      "我",
+      "打",
+      "电话",
+      "了"
+     ],
+     "wp": [
+      "tā",
+      "yí",
+      "dào",
+      "zhōngguó",
+      "jiù",
+      "gěi",
+      "wǒ",
+      "dǎ",
+      "diànhuà",
+      "le"
+     ],
+     "s": "Čim je stigao u Kinu, pozvao me je.",
+     "ok": [
+      "他一到中国就给我打电话了"
+     ],
+     "z": "他一到中国就给我打电话了。",
+     "zp": "Tā yí dào Zhōngguó jiù gěi wǒ dǎdiànhuà le."
+    },
+    {
+     "k": "o",
+     "l": 11,
+     "id": "11o18",
+     "w": [
+      "中国人",
+      "一",
+      "听",
+      "就",
+      "知道",
+      "你",
+      "是",
+      "老外"
+     ],
+     "wp": [
+      "zhōngguórén",
+      "yì",
+      "tīng",
+      "jiù",
+      "zhīdào",
+      "nǐ",
+      "shì",
+      "lǎowài"
+     ],
+     "s": "Kinezi čim te čuju znaju da si stranac.",
+     "ok": [
+      "中国人一听就知道你是老外"
+     ],
+     "z": "中国人一听就知道你是老外。",
+     "zp": "Zhōngguórén yì tīng jiù zhīdào nǐ shì lǎowài."
+    },
+    {
+     "k": "f",
+     "l": 11,
+     "id": "11f19",
+     "x": "你是什么时候来了中国？",
+     "z": "你是什么时候来中国的？",
+     "zp": "Nǐ shì shénme shíhou lái Zhōngguó de?",
+     "h": "了 → 的."
+    },
+    {
+     "k": "f",
+     "l": 11,
+     "id": "11f20",
+     "x": "我是在操场看见了玛丽的。",
+     "z": "我是在操场看见玛丽的。",
+     "zp": "Wǒ shì zài cāochǎng kànjiàn Mǎlì de.",
+     "h": "U 是…的 nema 了."
+    },
+    {
+     "k": "f",
+     "l": 11,
+     "id": "11f21",
+     "x": "我来中国不是坐高铁的。",
+     "z": "我不是坐高铁来中国的。",
+     "zp": "Wǒ bú shì zuò gāotiě lái Zhōngguó de.",
+     "h": "不是 + način + glagol + 的."
+    },
+    {
+     "k": "f",
+     "l": 11,
+     "id": "11f22",
+     "x": "我汉字写得很马马虎虎。",
+     "z": "我汉字写得马马虎虎。",
+     "zp": "Wǒ hànzì xiě de mǎmǎhūhū.",
+     "h": "Duplirano ne ide sa 很."
+    },
+    {
+     "k": "f",
+     "l": 11,
+     "id": "11f23",
+     "x": "我们是坐公共汽车到博物馆去的参观。",
+     "z": "我们是坐公共汽车去博物馆参观的。",
+     "zp": "Wǒmen shì zuò gōnggòngqìchē qù bówùguǎn cānguān de.",
+     "h": "的 ide na sam kraj."
+    },
+    {
+     "k": "f",
+     "l": 11,
+     "id": "11f24",
+     "x": "我是跟朋友一起去大使馆。",
+     "z": "我是跟朋友一起去大使馆的。",
+     "zp": "Wǒ shì gēn péngyou yìqǐ qù dàshǐguǎn de.",
+     "h": "Fali 的."
+    },
+    {
+     "k": "p",
+     "l": 11,
+     "id": "11p25",
+     "s": "Kada si došao u Kinu?",
+     "z": "你是什么时候来中国的？",
+     "zp": "Nǐ shì shénme shíhou lái Zhōngguó de?",
+     "h": "是…的"
+    },
+    {
+     "k": "p",
+     "l": 11,
+     "id": "11p26",
+     "s": "Nisam došao sam.",
+     "z": "我不是一个人来的。",
+     "zp": "Wǒ bú shì yí gè rén lái de.",
+     "h": "不是…的"
+    },
+    {
+     "k": "p",
+     "l": 11,
+     "id": "11p27",
+     "s": "Došao sam brzim vozom.",
+     "z": "我是坐高铁来的。",
+     "zp": "Wǒ shì zuò gāotiě lái de.",
+     "h": "način"
+    },
+    {
+     "k": "p",
+     "l": 11,
+     "id": "11p28",
+     "s": "Čim se završi čas, idem kući.",
+     "z": "我一下课就回家。",
+     "zp": "Wǒ yí xiàkè jiù huíjiā.",
+     "h": "一…就…"
+    },
+    {
+     "k": "p",
+     "l": 11,
+     "id": "11p29",
+     "s": "Hajde da pomažemo jedno drugom!",
+     "z": "我们互相帮助吧！",
+     "zp": "Wǒmen hùxiāng bāngzhù ba!",
+     "h": "互相"
+    },
+    {
+     "k": "p",
+     "l": 11,
+     "id": "11p30",
+     "s": "Govorim kineski tako-tako.",
+     "z": "我汉语说得马马虎虎。",
+     "zp": "Wǒ Hànyǔ shuō de mǎmǎhūhū.",
+     "h": "bez 很"
+    },
+    {
+     "k": "p",
+     "l": 11,
+     "id": "11p31",
+     "s": "Gde si kupio ovaj kofer?",
+     "z": "这个箱子是在哪儿买的？",
+     "zp": "Zhège xiāngzi shì zài nǎr mǎi de?",
+     "h": "是…的"
+    }
+   ],
+   "s": [
+    [
+     "你是什么时候来中国的？",
+     "Nǐ shì shénme shíhou lái Zhōngguó de?",
+     "Kada si došao u Kinu?",
+     "我是今年九月来中国的。",
+     "Wǒ shì jīnnián jiǔyuè lái Zhōngguó de.",
+     "Došao sam u Kinu ovog septembra."
+    ],
+    [
+     "你是从哪国来的？是怎么来的？",
+     "Nǐ shì cóng nǎ guó lái de? Shì zěnme lái de?",
+     "Iz koje zemlje si došao i kako?",
+     "我是从塞尔维亚来的，是坐飞机来的。",
+     "Wǒ shì cóng Sāi'ěrwéiyà lái de, shì zuò fēijī lái de.",
+     "Došao sam iz Srbije, avionom."
+    ],
+    [
+     "你是一个人来的吗？",
+     "Nǐ shì yí gè rén lái de ma?",
+     "Jesi li došao sam?",
+     "不是，我是跟同学一起来的。",
+     "Bú shì, wǒ shì gēn tóngxué yìqǐ lái de.",
+     "Nisam, došao sam sa kolegom."
+    ],
+    [
+     "你的汉语是在哪儿学的？学了多长时间了？",
+     "Nǐ de Hànyǔ shì zài nǎr xué de? Xué le duō cháng shíjiān le?",
+     "Gde si učio kineski i koliko dugo?",
+     "是在中国学的，学了一年多了。",
+     "Shì zài Zhōngguó xué de, xué le yì nián duō le.",
+     "U Kini, učim već više od godinu dana."
+    ],
+    [
+     "你一下课就做什么？",
+     "Nǐ yí xiàkè jiù zuò shénme?",
+     "Šta radiš čim se završi čas?",
+     "我一下课就去吃饭，然后回宿舍休息。",
+     "Wǒ yí xiàkè jiù qù chī fàn, ránhòu huí sùshè xiūxi.",
+     "Čim se završi čas idem da jedem, pa se vratim u dom da se odmorim."
+    ]
+   ],
+   "k": [
+    [
+     "Vežba 3, str. 189",
+     "1 研究 · 2 利用 · 3 收集 · 4 需要 · 5 老板 · 6 希望 · 7 陪 · 8 互相, 互相 · 9 风光 · 10 组织"
+    ],
+    [
+     "Vežba 6, str. 191 (pitanja novinara)",
+     "你好！<br>你是什么时候来的？<br>你是从哪儿来的？<br>你是一个人来的吗？<br>你女儿在中国做什么？<br>你这次来中国做什么？<br>你觉得中国怎么样？<br>你习惯这儿的生活吗？<br>谢谢你！"
+    ],
+    [
+     "Vežba 7, str. 192 (mogući odgovori)",
+     "1 去跑步<br>2 感冒<br>3 给朋友打电话<br>4 脸红<br>5 开<br>6 睡不着觉<br>7 去打球<br>8 发烧"
+    ],
+    [
+     "Vežba 8, str. 192–193",
+     "1 你是什么时候来中国的？<br>2 我是在操场看见玛丽的。<br>3 他是今年九月来中国的。<br>4 我不是坐高铁来中国的。<br>5 她是前天下午到上海的。<br>6 我汉字写得马马虎虎。<br>7 我们是坐公共汽车去博物馆参观的。<br>8 我是跟朋友一起去大使馆的。"
+    ]
+   ]
+  }
+ ],
+ "c": [
+  {
+   "t": "了 · 过 · 是……的",
+   "n": "Prošlost. Pitaj se: da li se desilo, da li sam ikad, ili kako se desilo?",
+   "r": [
+    [
+     "glagol + 了",
+     "desilo se, gotovo",
+     "我昨天看了一个电影。",
+     "Wǒ zuótiān kàn le yí gè diànyǐng.",
+     "Juče sam gledao jedan film."
+    ],
+    [
+     "glagol + 过",
+     "iskustvo, bar jednom u životu",
+     "我看过这个电影。",
+     "Wǒ kàn guo zhège diànyǐng.",
+     "Gledao sam taj film (nekad)."
+    ],
+    [
+     "是 … 的",
+     "znamo da se desilo, pitamo kada / gde / kako",
+     "我是在电影院看的。",
+     "Wǒ shì zài diànyǐngyuàn kàn de.",
+     "Gledao sam ga u bioskopu."
+    ],
+    [
+     "没 + glagol (bez 了)",
+     "nije se desilo",
+     "我昨天没看电影。",
+     "Wǒ zuótiān méi kàn diànyǐng.",
+     "Juče nisam gledao film."
+    ],
+    [
+     "没 + glagol + 过",
+     "nikad",
+     "我没看过这个电影。",
+     "Wǒ méi kàn guo zhège diànyǐng.",
+     "Nikad nisam gledao taj film."
+    ]
+   ]
+  },
+  {
+   "t": "不 ili 没?",
+   "n": "不 = ne, neću, inače ne. 没 = nisam, nemam, nije uspelo.",
+   "r": [
+    [
+     "不 + glagol",
+     "navika ili volja",
+     "我不喝酒。",
+     "Wǒ bù hējiǔ.",
+     "Ne pijem alkohol."
+    ],
+    [
+     "没 + glagol",
+     "nije se desilo",
+     "我今天没喝咖啡。",
+     "Wǒ jīntiān méi hē kāfēi.",
+     "Danas nisam pio kafu."
+    ],
+    [
+     "不 … 了",
+     "više ne, ipak ne",
+     "我不喝了。",
+     "Wǒ bù hē le.",
+     "Neću više da pijem."
+    ],
+    [
+     "没 + glagol + dopuna",
+     "nije uspelo",
+     "我没找到。",
+     "Wǒ méi zhǎodào.",
+     "Nisam našao."
+    ]
+   ]
+  },
+  {
+   "t": "Dva 了",
+   "n": "Mesto u rečenici menja značenje.",
+   "r": [
+    [
+     "glagol + 了 + količina",
+     "završena količina",
+     "我学了一年汉语。",
+     "Wǒ xué le yì nián Hànyǔ.",
+     "Učio sam kineski godinu dana."
+    ],
+    [
+     "glagol + 了 + količina + 了",
+     "do sada, i dalje traje",
+     "我学了一年汉语了。",
+     "Wǒ xué le yì nián Hànyǔ le.",
+     "Učim kineski već godinu dana."
+    ],
+    [
+     "rečenica + 了",
+     "promena",
+     "我会说汉语了。",
+     "Wǒ huì shuō Hànyǔ le.",
+     "Sada umem da govorim kineski."
+    ]
+   ]
+  },
+  {
+   "t": "的 · 地 · 得",
+   "n": "Sva tri se čitaju de.",
+   "r": [
+    [
+     "的 + imenica",
+     "čiji, kakav",
+     "这是我的护照。",
+     "Zhè shì wǒ de hùzhào.",
+     "Ovo je moj pasoš."
+    ],
+    [
+     "地 + glagol",
+     "kako radi (naše -o)",
+     "她高兴地笑了。",
+     "Tā gāoxìng de xiào le.",
+     "Radosno se nasmejala."
+    ],
+    [
+     "glagol + 得 + ocena",
+     "koliko dobro radi",
+     "她唱得很好听。",
+     "Tā chàng de hěn hǎotīng.",
+     "Lepo peva."
+    ]
+   ]
+  },
+  {
+   "t": "Uskoro",
+   "n": "Tačno vreme u rečenici traži 就要.",
+   "r": [
+    [
+     "快要 / 快 / 要 … 了",
+     "samo što nije, bez tačnog vremena",
+     "快要下雪了。",
+     "Kuàiyào xiàxuě le.",
+     "Samo što nije počeo sneg."
+    ],
+    [
+     "vreme + 就要 … 了",
+     "već u to i to vreme",
+     "我们明天就要考试了。",
+     "Wǒmen míngtiān jiùyào kǎoshì le.",
+     "Već sutra imamo ispit."
+    ],
+    [
+     "该 … 了",
+     "vreme je da",
+     "该休息了。",
+     "Gāi xiūxi le.",
+     "Vreme je za odmor."
+    ],
+    [
+     "都 … 了",
+     "već je (kasno)",
+     "都十二点了！",
+     "Dōu shí'èr diǎn le!",
+     "Već je dvanaest!"
+    ]
+   ]
+  },
+  {
+   "t": "Isto, više, manje",
+   "n": "Tri načina da porediš.",
+   "r": [
+    [
+     "A 跟 B 一样 + pridev",
+     "isto",
+     "我跟他一样高。",
+     "Wǒ gēn tā yíyàng gāo.",
+     "Visok sam kao on."
+    ],
+    [
+     "A 比 B + pridev",
+     "više",
+     "我比他高一点儿。",
+     "Wǒ bǐ tā gāo yìdiǎnr.",
+     "Malo sam viši od njega."
+    ],
+    [
+     "A 没有 B + pridev",
+     "manje",
+     "我没有他高。",
+     "Wǒ méiyǒu tā gāo.",
+     "Nisam visok kao on."
+    ]
+   ]
+  },
+  {
+   "t": "来 ili 去?",
+   "n": "Gde stoji onaj ko govori? Ka njemu 来, od njega 去. Mesto ide u sredinu.",
+   "r": [
+    [
+     "glagol + 来",
+     "ka meni",
+     "你快下来吧！",
+     "Nǐ kuài xiàlai ba!",
+     "Siđi brzo! (ja sam dole)"
+    ],
+    [
+     "glagol + 去",
+     "od mene",
+     "他刚下去。",
+     "Tā gāng xiàqu.",
+     "Upravo je sišao. (ja sam gore)"
+    ],
+    [
+     "glagol + mesto + 去",
+     "mesto u sredini",
+     "他回宿舍去了。",
+     "Tā huí sùshè qù le.",
+     "Vratio se u dom."
+    ],
+    [
+     "glagol + 来了 + stvar",
+     "stvar može posle",
+     "她带来了一些水果。",
+     "Tā dài lái le yìxiē shuǐguǒ.",
+     "Donela je voće."
+    ]
+   ]
+  },
+  {
+   "t": "次 · 遍 · 趟 · 声",
+   "n": "Svi dolaze posle glagola.",
+   "r": [
+    [
+     "次",
+     "koliko puta, opšte",
+     "我去过两次。",
+     "Wǒ qù guo liǎng cì.",
+     "Bio sam dva puta."
+    ],
+    [
+     "遍",
+     "od početka do kraja",
+     "请再说一遍。",
+     "Qǐng zài shuō yí biàn.",
+     "Ponovite još jednom."
+    ],
+    [
+     "趟",
+     "otići i vratiti se",
+     "我去了一趟银行。",
+     "Wǒ qù le yí tàng yínháng.",
+     "Otišao sam do banke."
+    ],
+    [
+     "声",
+     "glas: javi, pozovi",
+     "走的时候跟我说一声。",
+     "Zǒu de shíhou gēn wǒ shuō yì shēng.",
+     "Javi mi kad kreneš."
+    ]
+   ]
+  },
+  {
+   "t": "Dopune rezultata",
+   "n": "Srpski svršeni vid: pročitati, naći, zaspati. Negacija je uvek 没, bez 了.",
+   "r": [
+    [
+     "完",
+     "do kraja",
+     "我看完了。",
+     "Wǒ kàn wán le.",
+     "Pročitao sam."
+    ],
+    [
+     "好",
+     "gotovo i spremno",
+     "晚饭做好了。",
+     "Wǎnfàn zuò hǎo le.",
+     "Večera je gotova."
+    ],
+    [
+     "着 zháo / 到",
+     "cilj postignut",
+     "我买到票了。",
+     "Wǒ mǎi dào piào le.",
+     "Uspeo sam da kupim kartu."
+    ],
+    [
+     "成",
+     "uspelo, ili pretvoriti u",
+     "我没去成。",
+     "Wǒ méi qù chéng.",
+     "Nisam uspeo da odem."
+    ],
+    [
+     "在 + mesto",
+     "gde je završilo",
+     "书放在桌子上了。",
+     "Shū fàng zài zhuōzi shàng le.",
+     "Knjiga je stavljena na sto."
+    ],
+    [
+     "给 + osoba",
+     "kome",
+     "作业交给老师了。",
+     "Zuòyè jiāo gěi lǎoshī le.",
+     "Domaći je predat nastavniku."
+    ],
+    [
+     "懂 / 见 / 住",
+     "razumeti / opaziti / zapamtiti",
+     "我听见了，可是没听懂。",
+     "Wǒ tīngjiàn le, kěshì méi tīngdǒng.",
+     "Čuo sam, ali nisam razumeo."
+    ]
+   ]
+  },
+  {
+   "t": "Veznici u paru",
+   "n": "Druga reč je obavezna i kad je u srpskom nema.",
+   "r": [
+    [
+     "不但 … 而且 …",
+     "ne samo … nego i",
+     "他不但聪明，而且努力。",
+     "Tā búdàn cōngming, érqiě nǔlì.",
+     "Ne samo da je pametan, nego je i vredan."
+    ],
+    [
+     "一 … 就 …",
+     "čim … odmah",
+     "我一到家就睡觉。",
+     "Wǒ yí dào jiā jiù shuìjiào.",
+     "Čim dođem kući, legnem."
+    ],
+    [
+     "要是 … 就 …",
+     "ako … onda",
+     "要是有时间，我就去。",
+     "Yàoshi yǒu shíjiān, wǒ jiù qù.",
+     "Ako budem imao vremena, idem."
+    ],
+    [
+     "为了 … ，…",
+     "da bi, radi",
+     "为了考试，我每天学习。",
+     "Wèile kǎoshì, wǒ měitiān xuéxí.",
+     "Zbog ispita učim svaki dan."
+    ],
+    [
+     "一次也没 …",
+     "nijednom",
+     "我一次也没迟到过。",
+     "Wǒ yí cì yě méi chídào guo.",
+     "Nijednom nisam zakasnio."
+    ]
+   ]
+  }
+ ]
+}
