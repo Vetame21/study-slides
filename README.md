@@ -36,6 +36,7 @@ mobile-development/
   slides.json, quiz.json    8 chapters + chapter quizzes + teacher's mock exam + AI-made mock test, with 5 animated demos
 tools/figures.py            draws the Data Structure figures
 tools/data-structure/      source of Data Structure ch 4–7, 9–11 and the 2024 exam reviews
+tools/statistics/          source of Statistics S06–S14
 tools/chinese/              source of the Comprehensive Chinese A lessons
 tools/mobile-development/   source of the Mobile Application Development slides, quizzes and demos
 ```
@@ -265,6 +266,15 @@ Run `python3 tools/data-structure/build.py`: it keeps chapters 1–3 as they are
 and draws their figures. Chapters 9 and 10 follow the teacher's PPT (sources are PPT page numbers). No PPT was
 available for 4–7 and 11, so they are written from a classmate's study guide and the textbook, and their first
 slide says so in a `[NOTE]`. Chapter 8 (file processing) is not covered yet.
+
+Statistics S01–S05 are hand-written in `slides.json` and `quiz.json`. S06–S14 come from `tools/statistics/` (one file
+per lecture, `statlib.py` draws the charts and reuses the Data Structure slide helpers). Run
+`python3 tools/statistics/build.py`: it keeps S01–S05 as they are and replaces only its own chapters. Their source is a
+set of condensed summaries of the teacher's lecture slides, so sources read "S06 summary p. N"; quiz questions marked
+[ADDED] are extra practice written for the site.
+Formulas inside the text get the math font: the builder finds them (`auto_math` in `build.py`) and writes them as
+`$…$` LaTeX, which the site typesets with KaTeX because the subject has `math: true` in `SUBJECTS`. Other subjects
+keep plain text, so a price like "$343" in Java stays as it is.
 
 For a new subject, add your figure functions to `tools/figures.py` the same way, or make a similar script.
 Draw from the PPT's own data, and caption it "redrawn from p. X" (or `[ADDED]` if it's new).

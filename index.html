@@ -193,6 +193,7 @@
   .hw-part > button { margin-top: 8px; }
   .why b.ok, .hw-part b.ok { color: var(--right); }
   .q .rich p, .q p.rich { margin: 6px 0 0; }
+  .rich .katex { font-size: 1.05em; }  /* inline formulas in running text: close to the text size */
   .formula { margin-top: 14px; padding: 6px 16px; border-radius: 10px; background: var(--code-bg);
              border-left: 3px solid var(--accent); overflow-x: auto; }
   .formula .katex-display { margin: 10px 0; }
@@ -629,7 +630,7 @@ const ICON_PHONE = SVG_OPEN + '<rect x="7" y="2" width="10" height="20" rx="2"/>
 const SUBJECTS = [
   { id: "data-structure",        name: "Data Structure",            icon: ICON_TREE, color: "#60a5fa",
     book: "Data Structures and Algorithm Analysis in C++, Third Edition, Clifford A. Shaffer" },
-  { id: "statistics-probability", name: "Statistics and Probability", icon: ICON_BELL, color: "#2dd4bf",
+  { id: "statistics-probability", name: "Statistics and Probability", icon: ICON_BELL, color: "#2dd4bf", math: true,
     book: "Probability and Statistics for Engineering and the Sciences, International 9th ed. (2017), Jay L. Devore" },
   { id: "digital-logic",          name: "Digital Logic",             icon: ICON_GATE, color: "#a78bfa", learn: true, drill: true, lecture: true, cram: "homework/rangkuman-kilat.pdf",
     book: "Digital Design: Principles and Practices, 4th ed., John F. Wakerly · lecture slides © Dr. HeWei Yu (hwyu@scut.edu.cn)" },
@@ -1370,7 +1371,7 @@ function renderSlide(subject, slides, i) {
     s.word ? wordBoxes(s.word) : null,
     s.concept ? conceptBox(s.concept, (t.concept || s.concept).text) : null,
     s.concept ? el("div", { class: "label q-label" }, ui().question) : null,
-    t.lesson ? lessonText(t.lesson) : el("div", { class: "body" }, t.body),
+    t.lesson ? lessonText(t.lesson) : el("div", { class: "body" }, M(t.body)),
     s.zh ? zhLines(s.zh) : null,
     s.formula ? formulaBox(s.formula) : null,
     s.code && !t.lesson ? el("pre", {}, s.code) : null,  // a lesson has its code inside
@@ -1379,7 +1380,7 @@ function renderSlide(subject, slides, i) {
     s.demo && window.DEMOS && DEMOS[s.demo] ? demoBox(s.demo) : null,
     (cache[subject.id + "/code"] || []).some(p => p.ref === refOf(s))
       ? el("a", { class: "btn-link", href: "#/" + subject.id + "/code/" + refOf(s) }, ui().openEditor) : null,
-    t.explain && !t.lesson ? el("div", { class: "box" }, el("div", { class: "label" }, ui().explain), t.explain) : null,  // a lesson has its trap inside
+    t.explain && !t.lesson ? el("div", { class: "box" }, el("div", { class: "label" }, ui().explain), M(t.explain)) : null,  // a lesson has its trap inside
     s.wrong_right ? el("div", {},
       el("div", { class: "wr" },
         el("div", { class: "wrong" }, el("div", { class: "label" }, ui().wrongLbl), el("pre", {}, s.wrong_right.wrong)),
@@ -1483,8 +1484,10 @@ function figure(url, caption) {
   return fig;
 }
 
-// Quiz text with `code` and **bold** (the Java app's questions use both). No LaTeX here, so "$343" stays "$343".
+// Quiz text with `code` and **bold** (the Java app's questions use both). No LaTeX here, so "$343" stays "$343",
+// except in a subject marked `math: true`, where $…$ is typeset by KaTeX (see M below).
 function codeText(text) {
+  if (mathOn) return rich(text);
   const node = el("span", {});
   for (const t of String(text).split(/(`[^`]+`|\*\*[^*]+\*\*)/)) {
     if (t.length > 2 && t[0] === "`" && t.endsWith("`")) node.append(el("code", { class: "ic" }, t.slice(1, -1)));
@@ -1537,10 +1540,13 @@ function lessonText(md) {
   }
   return out;
 }
+// A subject marked `math: true` writes formulas inside slide text as $…$; there they get the math font.
+let mathOn = false;
+const M = text => (mathOn && text ? rich(text) : text);
 const optLabel = (o, oi) => el("span", { class: "ot" }, String.fromCharCode(65 + oi) + ". ", codeText(tr(o)));
 
 // Text with $inline$ / $$display$$ LaTeX and **bold**, typeset by KaTeX (plain text if KaTeX is missing).
-// Only used for our own homework files, so the text is trusted.
+// Used for our own homework files and for the slide and quiz text of a `math: true` subject, so the text is trusted.
 function rich(text, tag = "span") {
   const node = el(tag, { class: "rich" });
   for (const piece of String(text).split(/(\$\$[^$]+\$\$|\$[^$]+\$)/)) {
@@ -1876,10 +1882,10 @@ function prevNext(label, enabled, fn) {
 // or give up to see the answer. Without `accept` it's the old "show answer" button.
 // save = {sid, id}: the question can be bookmarked, and its first Periksa (or giving up) is saved with recordAnswer.
 function quickCheck(qc, save) {
-  const ans = el("div", { class: "answer" }, qc.a, qc.solution ? el("pre", {}, qc.solution) : null);  // solution: a task's model answer
+  const ans = el("div", { class: "answer" }, M(qc.a), qc.solution ? el("pre", {}, qc.solution) : null);  // solution: a task's model answer
   ans.hidden = true;
   const head = [el("div", { class: "qc-head" }, el("div", { class: "label" }, ui().quickCheck), save ? starBtn(save.sid, save.id) : null),
-    el("div", { class: "qc-q" }, qc.q), qc.code ? el("pre", {}, qc.code) : null];
+    el("div", { class: "qc-q" }, M(qc.q)), qc.code ? el("pre", {}, qc.code) : null];
   let first = true;
   const rec = (ok, answer) => { if (first && save) recordAnswer(save.sid, save.id, ok, answer); first = false; };
   if (qc.options) return pickAnswer(qc, head, ans, rec);
@@ -2039,6 +2045,7 @@ async function route() {
   document.onkeydown = null;
   const [, id, view, num, num2] = location.hash.split("/");
   const subject = SUBJECTS.find(s => s.id === id);
+  mathOn = !!(subject && subject.math);
   if (!langPicked) lang = (subject && subject.defaultLang) || "en";
   paintBar();
   menuOpen(false);

@@ -1530,5 +1530,1918 @@
     "formula": [
       "P(a \\le X \\le b) = F(b) - F(a-1), \\qquad p(a) = F(a) - F(a-1)"
     ]
+  },
+  {
+    "chapter": "S06. Expected Value, Variance, and the Binomial Distribution",
+    "title": "[NOTE] Where S06–S14 Come From",
+    "tag": "REMEMBER",
+    "body": "Lectures S06–S14 are built from condensed summaries of the teacher's slides (Youliang Zhong, based on Devore), not from the full PPT. Sources say \"S06 summary p. N\": the page in that summary.",
+    "quick_check": {
+      "q": "Where do the S06–S14 slides come from?",
+      "a": "Condensed summaries of the teacher's lecture slides."
+    },
+    "explain": "Every slide has two layers. The top is the core in one or two sentences. The Explain box gives an analogy, a small worked example and why it works. Quiz questions marked [ADDED] are extra practice written for this site; all the others come from the summaries.",
+    "id": {
+      "chapter": "S06. Nilai Harapan, Varians, dan Distribusi Binomial",
+      "title": "[NOTE] Sumber S06–S14",
+      "body": "Kuliah S06–S14 dibuat dari ringkasan slide dosen (Youliang Zhong, berdasarkan Devore), bukan dari PPT lengkap. Sumber ditulis \"S06 summary p. N\": halaman di ringkasan itu.",
+      "quick_check": {
+        "q": "Dari mana slide S06–S14 berasal?",
+        "a": "Ringkasan slide kuliah dosen."
+      },
+      "explain": "Setiap slide punya dua lapis. Bagian atas adalah inti dalam satu atau dua kalimat. Kotak Penjelasan berisi analogi, contoh kecil yang dikerjakan, dan kenapa itu berlaku. Soal kuis bertanda [ADDED] adalah latihan tambahan untuk situs ini; sisanya berasal dari ringkasan."
+    }
+  },
+  {
+    "chapter": "S06. Expected Value, Variance, and the Binomial Distribution",
+    "title": "Expected Value",
+    "tag": "WHAT",
+    "body": "$E(X) = \\sum  x\\cdot p(x)$: weight every value by its probability and add. It is the long-run average.",
+    "quick_check": {
+      "q": "Must $E(X)$ be a value X can take?",
+      "a": "No."
+    },
+    "formula": [
+      "E(X) = \\mu = \\sum_x x\\,p(x)"
+    ],
+    "explain": "Analogy: The balance point of a seesaw: put weight $p(x)$ at each x and find where it balances.\n\nExample: Courses per student: $1(.01) + 2(.03) + 3(.13) + 4(.25) + 5(.39) + 6(.17) + 7(.02) = 4.57$. Not the middle value 4, and not even a possible value.\n\nWhy: Over many repetitions, value x shows up a share $p(x)$ of the time, so the average of all results is $\\sum  x\\cdot p(x)$. A Bernoulli variable (1 with probability p, else 0) has $E(X) = 0(1 - p) + 1\\cdot p = p$.",
+    "id": {
+      "chapter": "S06. Nilai Harapan, Varians, dan Distribusi Binomial",
+      "title": "Nilai Harapan",
+      "body": "$E(X) = \\sum  x\\cdot p(x)$: bobot setiap nilai dengan peluangnya lalu jumlahkan. Itu rata-rata jangka panjang.",
+      "quick_check": {
+        "q": "Apakah $E(X)$ harus nilai yang bisa diambil X?",
+        "a": "Tidak."
+      },
+      "explain": "Analogi: Titik seimbang jungkat-jungkit: taruh beban $p(x)$ di setiap x dan cari titik seimbangnya.\n\nContoh: Mata kuliah per mahasiswa: $1(.01) + 2(.03) + 3(.13) + 4(.25) + 5(.39) + 6(.17) + 7(.02) = 4{,}57$. Bukan nilai tengah 4, dan bahkan bukan nilai yang mungkin.\n\nKenapa: Setelah banyak pengulangan, nilai x muncul sebanyak proporsi $p(x)$, jadi rata-rata semua hasil adalah $\\sum  x\\cdot p(x)$. Variabel Bernoulli (1 dengan peluang p, selain itu 0) punya $E(X) = 0(1 - p) + 1\\cdot p = p$."
+    }
+  },
+  {
+    "chapter": "S06. Expected Value, Variance, and the Binomial Distribution",
+    "title": "Expected Value of a Function",
+    "tag": "HOW",
+    "body": "$E[h(X)] = \\sum  h(x)\\cdot p(x)$: apply h to every value, then average. Plugging in the mean works only for a straight line: $E(aX + b) = aE(X) + b$.",
+    "quick_check": {
+      "q": "$E(Y) = 0.6$. Is $E(100Y^{2})$ equal to 36?",
+      "a": "No, compute $\\sum  100y^{2}\\cdot p(y) (= 110)$."
+    },
+    "formula": [
+      "E[h(X)] = \\sum_x h(x)\\,p(x)",
+      "E(aX+b) = aE(X)+b"
+    ],
+    "explain": "Analogy: Averaging the prices of the items you bought is not the same as the price of the 'average item'.\n\nExample: Violations Y: $P = .60$, .25, .10, .05 for $y = 0..3$, $E(Y) = 0.60$. Surcharge $100Y^{2}$: $E = 0(.60) + 100(.25) + 400(.10) + 900(.05) = 110$ dollars, not $100(0.60)^{2} = 36$. Profit 800X − 900 with $E(X) = 2$: $800(2) - 900 = 700$.\n\nWhy: Squaring makes rare large values count far more, so the average of squares is bigger than the square of the average. A straight line moves every value the same way, so the average moves the same way too.",
+    "id": {
+      "chapter": "S06. Nilai Harapan, Varians, dan Distribusi Binomial",
+      "title": "Nilai Harapan dari Suatu Fungsi",
+      "body": "$E[h(X)] = \\sum  h(x)\\cdot p(x)$: terapkan h ke setiap nilai, lalu rata-ratakan. Memasukkan rata-rata hanya berlaku untuk garis lurus: $E(aX + b) = aE(X) + b$.",
+      "quick_check": {
+        "q": "$E(Y) = 0{,}6$. Apakah $E(100Y^{2}) = 36$?",
+        "a": "Tidak, hitung $\\sum  100y^{2}\\cdot p(y) (= 110)$."
+      },
+      "explain": "Analogi: Rata-rata harga barang yang dibeli tidak sama dengan harga 'barang rata-rata'.\n\nContoh: Pelanggaran Y: $P = .60$, .25, .10, .05 untuk $y = 0..3$, $E(Y) = 0{,}60$. Biaya tambahan $100Y^{2}$: $E = 0(.60) + 100(.25) + 400(.10) + 900(.05) = 110$ dolar, bukan $100(0{,}60)^{2} = 36$. Laba 800X − 900 dengan $E(X) = 2$: $800(2) - 900 = 700$.\n\nKenapa: Pengkuadratan membuat nilai besar yang jarang jauh lebih berpengaruh, jadi rata-rata kuadrat lebih besar dari kuadrat rata-rata. Garis lurus menggeser semua nilai dengan cara yang sama, jadi rata-ratanya juga."
+    }
+  },
+  {
+    "chapter": "S06. Expected Value, Variance, and the Binomial Distribution",
+    "title": "Variance and Standard Deviation",
+    "tag": "WHAT",
+    "body": "$V(X) = E[(X - \\mu )^{2}] = E(X^{2}) - \\mu ^{2}$. $\\sigma  = \\sqrt{V}(X)$ is back in the original units.",
+    "quick_check": {
+      "q": "$E(X^{2}) = 5$ and $\\mu  = 2$. $V(X)$?",
+      "a": "1."
+    },
+    "formula": [
+      "V(X) = E(X^2) - \\mu^2"
+    ],
+    "explain": "Analogy: How far, on average, the darts land from the bullseye (squared, so misses on both sides count).\n\nExample: Computer store: $x = 0$, 1, 2, 3 with $p = .1$, .2, .3, .4, $\\mu  = 2$. Definition: $4(.1) + 1(.2) + 0(.3) + 1(.4) = 1$. Shortcut: $E(X^{2}) = 0 + .2 + 1.2 + 3.6 = 5$, so $5 - 2^{2} = 1$.\n\nWhy: Squaring stops positive and negative deviations from cancelling. The shortcut is quicker because you only need $E(X^{2})$: square first, then average. $\\mu ^{2}$ is the other order: average first, then square.",
+    "id": {
+      "chapter": "S06. Nilai Harapan, Varians, dan Distribusi Binomial",
+      "title": "Varians dan Simpangan Baku",
+      "body": "$V(X) = E[(X - \\mu )^{2}] = E(X^{2}) - \\mu ^{2}$. $\\sigma  = \\sqrt{V}(X)$ kembali ke satuan asli.",
+      "quick_check": {
+        "q": "$E(X^{2}) = 5$ dan $\\mu  = 2$. $V(X)$?",
+        "a": "1."
+      },
+      "explain": "Analogi: Seberapa jauh rata-rata anak panah mendarat dari pusat (dikuadratkan, jadi meleset ke dua arah sama-sama dihitung).\n\nContoh: Toko komputer: $x = 0$, 1, 2, 3 dengan $p = .1$, .2, .3, .4, $\\mu  = 2$. Definisi: $4(.1) + 1(.2) + 0(.3) + 1(.4) = 1$. Jalan pintas: $E(X^{2}) = 0 + .2 + 1{,}2 + 3{,}6 = 5$, jadi $5 - 2^{2} = 1$.\n\nKenapa: Pengkuadratan mencegah simpangan positif dan negatif saling menghapus. Jalan pintas lebih cepat karena cukup $E(X^{2})$: kuadratkan dulu, baru rata-ratakan. $\\mu ^{2}$ urutan sebaliknya: rata-ratakan dulu, baru kuadratkan."
+    }
+  },
+  {
+    "chapter": "S06. Expected Value, Variance, and the Binomial Distribution",
+    "title": "Shifting and Scaling",
+    "tag": "REMEMBER",
+    "body": "$V(aX + b) = a^{2}V(X)$ and $\\sigma (aX+b) = |a|\\sigma$. Adding b changes nothing about the spread.",
+    "quick_check": {
+      "q": "$V(X) = 1$. $V(-2X + 5)$?",
+      "a": "4."
+    },
+    "formula": [
+      "V(aX+b) = a^2 V(X)"
+    ],
+    "explain": "Analogy: Moving a whole class one row back does not change how far apart the students sit.\n\nExample: $V(X) = 1$. Profit 800X − 900: variance $800^{2}\\cdot 1 = 640{,}000$ and $\\sigma  = 800$. For −X and 3 − X: variance still 1.\n\nWhy: Every deviation from the mean is multiplied by a, and the variance squares deviations, so it gets $a^{2}$. A variance is never negative: if you get one, you forgot to square a or you kept b. Chebyshev: $P(|X - \\mu | \\ge  k\\sigma ) \\le  1/k^{2}$ for every distribution.",
+    "id": {
+      "chapter": "S06. Nilai Harapan, Varians, dan Distribusi Binomial",
+      "title": "Menggeser dan Menskala",
+      "body": "$V(aX + b) = a^{2}V(X)$ dan $\\sigma (aX+b) = |a|\\sigma$. Menambah b tidak mengubah sebaran sama sekali.",
+      "quick_check": {
+        "q": "$V(X) = 1$. $V(-2X + 5)$?",
+        "a": "4."
+      },
+      "explain": "Analogi: Memindahkan seluruh kelas satu baris ke belakang tidak mengubah jarak antar mahasiswa.\n\nContoh: $V(X) = 1$. Laba 800X − 900: varians $800^{2}\\cdot 1 = 640.000$ dan $\\sigma  = 800$. Untuk −X dan 3 − X: varians tetap 1.\n\nKenapa: Setiap simpangan dari rata-rata dikali a, dan varians mengkuadratkan simpangan, jadi dapat $a^{2}$. Varians tidak pernah negatif: kalau dapat negatif, a lupa dikuadratkan atau b masih ikut. Chebyshev: $P(|X - \\mu | \\ge  k\\sigma ) \\le  1/k^{2}$ untuk semua distribusi."
+    }
+  },
+  {
+    "chapter": "S06. Expected Value, Variance, and the Binomial Distribution",
+    "title": "When Is a Count Binomial?",
+    "tag": "WHAT",
+    "body": "Four conditions: n fixed in advance, each trial success or failure, trials independent, and the same p every time.",
+    "quick_check": {
+      "q": "Can sampling without replacement be treated as binomial?",
+      "a": "Only if the sample is at most 5% of the population."
+    },
+    "explain": "Analogy: Flipping the same coin a set number of times and counting heads.\n\nExample: Cars passing an emissions test, next 10: yes, $n = 10$. Employed people among 6 drawn from 50 without replacement: no, $6/50 = 12$% $> 5$%. Children up to the first boy: no, n is not fixed.\n\nWhy: Without replacement, each draw changes what is left, so p changes. If the sample is at most 5% of the population the change is tiny, and the binomial is still a good approximation.",
+    "id": {
+      "chapter": "S06. Nilai Harapan, Varians, dan Distribusi Binomial",
+      "title": "Kapan Hitungan Itu Binomial?",
+      "body": "Empat syarat: n tetap sejak awal, setiap percobaan sukses atau gagal, percobaan saling bebas, dan p sama setiap kali.",
+      "quick_check": {
+        "q": "Bolehkah pengambilan tanpa pengembalian dianggap binomial?",
+        "a": "Hanya jika sampel paling banyak 5% populasi."
+      },
+      "explain": "Analogi: Melempar koin yang sama sebanyak yang sudah ditentukan dan menghitung angka.\n\nContoh: Mobil lulus uji emisi, 10 berikutnya: ya, $n = 10$. Orang bekerja di antara 6 yang diambil dari 50 tanpa pengembalian: tidak, $6/50 = 12$% $> 5$%. Anak sampai anak laki-laki pertama: tidak, n tidak tetap.\n\nKenapa: Tanpa pengembalian, setiap pengambilan mengubah sisa populasi, jadi p berubah. Kalau sampel paling banyak 5% populasi, perubahannya kecil, dan binomial tetap pendekatan yang baik."
+    }
+  },
+  {
+    "chapter": "S06. Expected Value, Variance, and the Binomial Distribution",
+    "title": "The Binomial Formula",
+    "tag": "HOW",
+    "body": "$b(x; n, p) = C(n, x)\\cdot p^{x}(1 - p)^{n-x}$, with $E(X) = np$ and $V(X) = np(1 - p)$.",
+    "quick_check": {
+      "q": "$X \\sim  \\mathrm{Bin}(100, 0.2)$. $\\sigma$?",
+      "a": "4."
+    },
+    "formula": [
+      "b(x;n,p)=\\binom{n}{x}p^x(1-p)^{n-x}",
+      "E(X)=np,\\quad V(X)=np(1-p)"
+    ],
+    "explain": "Analogy: Count the ways to arrange the successes, times the chance of one arrangement.\n\nExample: Six tasters guess between two colas, $X \\sim  \\mathrm{Bin}(6, 0.5)$: $P(X = 3) = C(6, 3)(0.5)^{6} = 20/64 = 0.313$. 100 customers paying by debit card with $p = 0.2$: mean 20, variance 16, $\\sigma  = 4$.\n\nWhy: $C(n, x)$ counts the success/failure sequences with x successes, and each one has probability $p^{x}(1 - p)^{n-x}$ because the trials are independent. X is a sum of n Bernoulli variables, so its mean is np.",
+    "images": [
+      {
+        "src": "img/s06-bin-6.svg",
+        "caption": { "en": "Bin(6, 0.5): P(X = 3) = 20/64", "id": "Bin(6, 0,5): P(X = 3) = 20/64" }
+      }
+    ],
+    "id": {
+      "chapter": "S06. Nilai Harapan, Varians, dan Distribusi Binomial",
+      "title": "Rumus Binomial",
+      "body": "$b(x; n, p) = C(n, x)\\cdot p^{x}(1 - p)^{n-x}$, dengan $E(X) = np$ dan $V(X) = np(1 - p)$.",
+      "quick_check": {
+        "q": "$X \\sim  \\mathrm{Bin}(100, 0{,}2)$. $\\sigma$?",
+        "a": "4."
+      },
+      "explain": "Analogi: Hitung banyak cara menyusun sukses, dikali peluang satu susunan.\n\nContoh: Enam pencicip menebak di antara dua cola, $X \\sim  \\mathrm{Bin}(6, 0{,}5)$: $P(X = 3) = C(6, 3)(0{,}5)^{6} = 20/64 = 0{,}313$. 100 pelanggan membayar dengan kartu debit dengan $p = 0{,}2$: rata-rata 20, varians 16, $\\sigma  = 4$.\n\nKenapa: $C(n, x)$ menghitung barisan sukses/gagal dengan x sukses, dan masing-masing berpeluang $p^{x}(1 - p)^{n-x}$ karena percobaannya saling bebas. X adalah jumlah n variabel Bernoulli, jadi rata-ratanya np."
+    }
+  },
+  {
+    "chapter": "S06. Expected Value, Variance, and the Binomial Distribution",
+    "title": "Using the Binomial Table",
+    "tag": "HOW",
+    "body": "The table gives $B(x) = P(X \\le  x)$. Turn the words into an interval, then $P(a \\le  X \\le  b) = B(b) - B(a - 1)$.",
+    "quick_check": {
+      "q": "Write $P(X \\ge  3)$ with the table.",
+      "a": "$1 - B(2)$."
+    },
+    "formula": [
+      "P(a \\le X \\le b) = B(b) - B(a-1)"
+    ],
+    "explain": "Analogy: Counting the steps from 3 to 7 on a staircase: everything up to 7, minus everything up to 2.\n\nExample: Rackets: 60% want oversize, 10 customers, 7 of each size in stock. Oversize $X \\le  7$ and midsize $10 - X \\le  7$, so $X \\ge  3$. $P(3 \\le  X \\le  7) = B(7) - B(2) = .833 - .012 = .821$.\n\nWhy: X takes whole numbers, so 'at least 3' leaves out 0, 1, 2: subtract $B(2)$, not $B(3)$. Using only $X \\le  7$ would forget the midsize customers.",
+    "id": {
+      "chapter": "S06. Nilai Harapan, Varians, dan Distribusi Binomial",
+      "title": "Memakai Tabel Binomial",
+      "body": "Tabel memberi $B(x) = P(X \\le  x)$. Ubah kata-kata jadi interval, lalu $P(a \\le  X \\le  b) = B(b) - B(a - 1)$.",
+      "quick_check": {
+        "q": "Tulis $P(X \\ge  3)$ dengan tabel.",
+        "a": "$1 - B(2)$."
+      },
+      "explain": "Analogi: Menghitung anak tangga 3 sampai 7: semua sampai 7, dikurangi semua sampai 2.\n\nContoh: Raket: 60% ingin ukuran besar, 10 pelanggan, stok 7 untuk tiap ukuran. Besar $X \\le  7$ dan sedang $10 - X \\le  7$, jadi $X \\ge  3$. $P(3 \\le  X \\le  7) = B(7) - B(2) = .833 - .012 = .821$.\n\nKenapa: X bernilai bilangan bulat, jadi 'paling sedikit 3' membuang 0, 1, 2: kurangi $B(2)$, bukan $B(3)$. Memakai $X \\le  7$ saja berarti melupakan pelanggan ukuran sedang."
+    }
+  },
+  {
+    "chapter": "S06. Expected Value, Variance, and the Binomial Distribution",
+    "title": "Define the Success First",
+    "tag": "HOW",
+    "body": "Write 'success' in one sentence before you write n and p. A success may need several steps, so p is a product.",
+    "quick_check": {
+      "q": "20% sent in, 40% of those replaced. p for 'replaced'?",
+      "a": "0.08."
+    },
+    "explain": "Analogy: Before counting the goals, agree on what counts as a goal.\n\nExample: Warranty: 20% of phones are sent in and 40% of those replaced, so $p = 0.2\\cdot 0.4 = 0.08$; 10 phones give $E(X) = 0.8$. Toll: 25 vehicles, 60% cars paying 1.00, others 2.50: revenue 62.5 − 1.5X, $E = 62.5 - 1.5(15) = 40$. Peas: $p = .25$, $P(X \\ge  1) = 1 - .75^{10} = .944$.\n\nWhy: A clear success makes n and p obvious, and a linear function of X then takes its mean straight from np.",
+    "id": {
+      "chapter": "S06. Nilai Harapan, Varians, dan Distribusi Binomial",
+      "title": "Tentukan Sukses Dulu",
+      "body": "Tulis 'sukses' dalam satu kalimat sebelum menulis n dan p. Sukses bisa butuh beberapa langkah, jadi p berupa hasil kali.",
+      "quick_check": {
+        "q": "20% dikirim balik, 40% di antaranya diganti. p untuk 'diganti'?",
+        "a": "0,08."
+      },
+      "explain": "Analogi: Sebelum menghitung gol, sepakati dulu apa yang dihitung sebagai gol.\n\nContoh: Garansi: 20% ponsel dikirim balik dan 40% di antaranya diganti, jadi $p = 0{,}2\\cdot 0{,}4 = 0{,}08$; 10 ponsel memberi $E(X) = 0{,}8$. Tol: 25 kendaraan, 60% mobil bayar 1,00, lainnya 2,50: pendapatan 62,5 − 1,5X, $E = 62{,}5 - 1{,}5(15) = 40$. Kacang: $p = 0{,}25$, $P(X \\ge  1) = 1 - 0{,}75^{10} = 0{,}944$.\n\nKenapa: Sukses yang jelas membuat n dan p langsung terlihat, dan fungsi linear dari X lalu mengambil rata-ratanya langsung dari np."
+    }
+  },
+  {
+    "chapter": "S06. Expected Value, Variance, and the Binomial Distribution",
+    "title": "Deciding with Probabilities",
+    "tag": "HOW",
+    "body": "'At least half' is not one fixed chance: it depends on n and p, and the better choice can flip when p changes.",
+    "quick_check": {
+      "q": "$p = 0.5$: safer topic, A (1 of 2) or B (2 of 4)?",
+      "a": "A."
+    },
+    "explain": "Analogy: With an unreliable bus, needing one bus is safer; with a reliable one, more spare buses help.\n\nExample: Topic A needs $\\ge  1$ of 2 books, topic $B \\ge  2$ of 4, each arrives with p. At $p = 0.5$: $A 1 - .5^{2} = .750$, $B 11/16 = .688$, so A. At $p = 0.9$: A .9900, B .9963, so B. The curves cross at $p = 2/3$.\n\nWhy: A larger n gives more spare chances, but also needs more successes. Which effect wins depends on p.",
+    "id": {
+      "chapter": "S06. Nilai Harapan, Varians, dan Distribusi Binomial",
+      "title": "Memutuskan dengan Peluang",
+      "body": "'Paling sedikit setengah' bukan satu peluang tetap: tergantung n dan p, dan pilihan terbaik bisa berbalik saat p berubah.",
+      "quick_check": {
+        "q": "$p = 0{,}5$: topik lebih aman, A (1 dari 2) atau B (2 dari 4)?",
+        "a": "A."
+      },
+      "explain": "Analogi: Dengan bus yang tidak bisa diandalkan, butuh satu bus lebih aman; dengan bus yang andal, bus cadangan lebih membantu.\n\nContoh: Topik A butuh $\\ge  1$ dari 2 buku, topik $B \\ge  2$ dari 4, masing-masing datang dengan p. Pada $p = 0{,}5$: $A 1 - 0{,}5^{2} = .750$, $B 11/16 = .688$, jadi A. Pada $p = 0{,}9$: A .9900, B .9963, jadi B. Kurvanya berpotongan di $p = 2/3$.\n\nKenapa: n yang lebih besar memberi lebih banyak kesempatan cadangan, tapi juga butuh lebih banyak sukses. Efek mana yang menang tergantung p."
+    }
+  },
+  {
+    "chapter": "S06. Expected Value, Variance, and the Binomial Distribution",
+    "title": "S06 Cheat Sheet",
+    "tag": "REMEMBER",
+    "body": "$E(X) = \\sum  x p(x)$; $E[h(X)] = \\sum  h(x) p(x)$.\n$E(aX + b) = a\\mu  + b$; $V(aX + b) = a^{2}\\sigma ^{2}$.\n$V(X) = E(X^{2}) - \\mu ^{2}$.\nBinomial: fixed n, two results, independent, same p.\n$b(x) = C(n,x) p^{x}(1-p)^{n-x}$, mean np, variance $np(1-p)$.\n$P(a \\le  X \\le  b) = B(b) - B(a - 1)$.",
+    "quick_check": {
+      "q": "Mean and variance of $\\mathrm{Bin}(n, p)$?",
+      "a": "np and $np(1 - p)$."
+    },
+    "id": {
+      "chapter": "S06. Nilai Harapan, Varians, dan Distribusi Binomial",
+      "title": "Ringkasan S06",
+      "body": "$E(X) = \\sum  x p(x)$; $E[h(X)] = \\sum  h(x) p(x)$.\n$E(aX + b) = a\\mu  + b$; $V(aX + b) = a^{2}\\sigma ^{2}$.\n$V(X) = E(X^{2}) - \\mu ^{2}$.\nBinomial: n tetap, dua hasil, saling bebas, p sama.\n$b(x) = C(n,x) p^{x}(1-p)^{n-x}$, rata-rata np, varians $np(1-p)$.\n$P(a \\le  X \\le  b) = B(b) - B(a - 1)$.",
+      "quick_check": {
+        "q": "Rata-rata dan varians $\\mathrm{Bin}(n, p)$?",
+        "a": "np dan $np(1 - p)$."
+      }
+    }
+  },
+  {
+    "chapter": "S07. Poisson, Hypergeometric, and Negative Binomial",
+    "title": "The Poisson Distribution",
+    "tag": "WHAT",
+    "body": "Poisson counts events when there is no list of trials: $p(x) = e^{-\\mu } \\mu ^{x} / x!$, $x = 0$, 1, 2, …, and $E(X) = V(X) = \\mu$.",
+    "quick_check": {
+      "q": "Poisson with $\\mu  = 4$. Standard deviation?",
+      "a": "2."
+    },
+    "formula": [
+      "p(x;\\mu)=\\frac{e^{-\\mu}\\mu^x}{x!}",
+      "E(X)=V(X)=\\mu"
+    ],
+    "explain": "Analogy: Counting raindrops on a window: you can count what fell, but not the drops that 'did not fall'.\n\nExample: Defects in a transistor, $\\mu  = 2$: $P(X = 3) = e^{-2}\\cdot 8/6 = .135 \\cdot  1.333 = .180$, and $P(X = 0) = e^{-2} = .135$.\n\nWhy: Website visits, accidents and defects have no fixed n, so the binomial cannot be written down. One number $\\mu$ sets both the centre and the spread. Since $0! = 1$, $P(X = 0) = e^{-\\mu }$ is never zero.",
+    "images": [
+      {
+        "src": "img/s07-pois-2.svg",
+        "caption": { "en": "Poisson(2): P(X = 3) = .180", "id": "Poisson(2): P(X = 3) = .180" }
+      }
+    ],
+    "id": {
+      "chapter": "S07. Poisson, Hipergeometrik, dan Binomial Negatif",
+      "title": "Distribusi Poisson",
+      "body": "Poisson menghitung kejadian tanpa daftar percobaan: $p(x) = e^{-\\mu } \\mu ^{x} / x!$, $x = 0$, 1, 2, …, dan $E(X) = V(X) = \\mu$.",
+      "quick_check": {
+        "q": "Poisson dengan $\\mu  = 4$. Simpangan baku?",
+        "a": "2."
+      },
+      "explain": "Analogi: Menghitung tetes hujan di jendela: yang jatuh bisa dihitung, tapi tetes yang 'tidak jatuh' tidak bisa.\n\nContoh: Cacat pada transistor, $\\mu  = 2$: $P(X = 3) = e^{-2}\\cdot 8/6 = .135 \\cdot  1{,}333 = .180$, dan $P(X = 0) = e^{-2} = .135$.\n\nKenapa: Kunjungan situs, kecelakaan, dan cacat tidak punya n tetap, jadi binomial tidak bisa ditulis. Satu angka $\\mu$ menentukan pusat dan sebaran sekaligus. Karena $0! = 1$, $P(X = 0) = e^{-\\mu }$ tidak pernah nol."
+    }
+  },
+  {
+    "chapter": "S07. Poisson, Hypergeometric, and Negative Binomial",
+    "title": "Poisson Table and 'At Least'",
+    "tag": "HOW",
+    "body": "The table gives $F(x) = P(X \\le  x)$. A Poisson count has no largest value, so 'at least' always needs 1 − F.",
+    "quick_check": {
+      "q": "Write $P(X \\ge  8)$ with the Poisson table.",
+      "a": "$1 - F(7)$."
+    },
+    "explain": "Analogy: The list of possible values never ends, so you count the short part and subtract it from 1.\n\nExample: Turbine anomalies, $\\mu  = 4$, $\\sigma  = 2$: $P(X < 4) = F(3) = .433$; $P(X \\ge  8) = 1 - F(7) = .051$; $P(4 \\le  X \\le  8) = F(8) - F(3) = .546$; above $\\mu$ by no more than $1\\sigma$: $X \\le  6$, $F(6) = .889$.\n\nWhy: X is a whole number, so '$< 4$' is '$\\le  3$' and '$\\ge  8$' is the complement of '$\\le  7$'. The same a − 1 rule as the binomial.",
+    "id": {
+      "chapter": "S07. Poisson, Hipergeometrik, dan Binomial Negatif",
+      "title": "Tabel Poisson dan 'Paling Sedikit'",
+      "body": "Tabel memberi $F(x) = P(X \\le  x)$. Hitungan Poisson tidak punya nilai terbesar, jadi 'paling sedikit' selalu butuh 1 − F.",
+      "quick_check": {
+        "q": "Tulis $P(X \\ge  8)$ dengan tabel Poisson.",
+        "a": "$1 - F(7)$."
+      },
+      "explain": "Analogi: Daftar nilai yang mungkin tidak pernah habis, jadi hitung bagian yang pendek lalu kurangkan dari 1.\n\nContoh: Anomali turbin, $\\mu  = 4$, $\\sigma  = 2$: $P(X < 4) = F(3) = .433$; $P(X \\ge  8) = 1 - F(7) = .051$; $P(4 \\le  X \\le  8) = F(8) - F(3) = .546$; di atas $\\mu$ paling banyak $1\\sigma$: $X \\le  6$, $F(6) = .889$.\n\nKenapa: X bilangan bulat, jadi '$< 4$' sama dengan '$\\le  3$' dan '$\\ge  8$' adalah komplemen '$\\le  7$'. Aturan a − 1 yang sama dengan binomial."
+    }
+  },
+  {
+    "chapter": "S07. Poisson, Hypergeometric, and Negative Binomial",
+    "title": "Poisson as a Shortcut for the Binomial",
+    "tag": "HOW",
+    "body": "Many trials with a small p: $b(x; n, p) \\approx  p(x; \\mu )$ with $\\mu  = np$. Safe when $n > 50$ and $np < 5$.",
+    "quick_check": {
+      "q": "Is $\\mathrm{Bin}(30, 0.1)$ safe to approximate by Poisson(3)?",
+      "a": "No, $n = 30$ is not more than 50."
+    },
+    "formula": [
+      "b(x;n,p)\\approx p(x;np)\\quad (n>50,\\ np<5)"
+    ],
+    "explain": "Analogy: Rare typos spread over a long book behave like random events in time.\n\nExample: 600 pages, each with an error with $p = .005$: $\\mu  = 3$, $P(X = 1) \\approx  F(1; 3) - F(0; 3) = .199 - .050 = .149$. $\\mathrm{Bin}(30, .1)$ also has $np = 3$, but $n = 30$ is too small, and its $P(X = 0) = .042$ instead of .050.\n\nWhy: When p is tiny, $1 - p \\approx  1$ and $np(1 - p) \\approx  np$, so mean and variance agree, just like the Poisson. Check both conditions, not only np.",
+    "id": {
+      "chapter": "S07. Poisson, Hipergeometrik, dan Binomial Negatif",
+      "title": "Poisson sebagai Jalan Pintas Binomial",
+      "body": "Banyak percobaan dengan p kecil: $b(x; n, p) \\approx  p(x; \\mu )$ dengan $\\mu  = np$. Aman jika $n > 50$ dan $np < 5$.",
+      "quick_check": {
+        "q": "Amankah $\\mathrm{Bin}(30, 0{,}1)$ didekati dengan Poisson(3)?",
+        "a": "Tidak, $n = 30$ tidak lebih dari 50."
+      },
+      "explain": "Analogi: Salah ketik yang jarang di buku tebal berperilaku seperti kejadian acak dalam waktu.\n\nContoh: 600 halaman, masing-masing ada kesalahan dengan $p = .005$: $\\mu  = 3$, $P(X = 1) \\approx  F(1; 3) - F(0; 3) = .199 - .050 = .149$. $\\mathrm{Bin}(30, .1)$ juga punya $np = 3$, tapi $n = 30$ terlalu kecil, dan $P(X = 0)-$nya .042, bukan .050.\n\nKenapa: Jika p sangat kecil, $1 - p \\approx  1$ dan $np(1 - p) \\approx  np$, jadi rata-rata dan varians sama, persis seperti Poisson. Cek kedua syarat, bukan hanya np."
+    }
+  },
+  {
+    "chapter": "S07. Poisson, Hypergeometric, and Negative Binomial",
+    "title": "The Poisson Process",
+    "tag": "HOW",
+    "body": "Events at a steady rate $\\alpha$ give a Poisson count with $\\mu  = \\alpha t$ over time t (or $\\alpha  \\times$ area in space).",
+    "quick_check": {
+      "q": "4 calls per hour, 30-minute break. $\\mu$?",
+      "a": "2."
+    },
+    "formula": [
+      "\\mu=\\alpha t"
+    ],
+    "explain": "Analogy: A tap dripping at a steady rate: twice as long, twice as many drops expected.\n\nExample: Pulses 6 per minute for half a minute: $\\mu  = 3$, $P(X \\ge  1) = 1 - e^{-3} = .950$. Aircraft 8 per hour for 90 minutes: $\\mu  = 12$, $\\sigma  = \\sqrt{12} = 3.46$. Trees 80 per hectare in a quarter hectare: $\\mu  = 20$, $P(X \\le  16) = .221$.\n\nWhy: It needs a constant rate, no two events at the same instant, and independent counts in separate intervals. Match the units first: 4 calls per hour and a 30-minute break give $\\mu  = 2$, not 4 and not 120.",
+    "id": {
+      "chapter": "S07. Poisson, Hipergeometrik, dan Binomial Negatif",
+      "title": "Proses Poisson",
+      "body": "Kejadian dengan laju tetap $\\alpha$ memberi hitungan Poisson dengan $\\mu  = \\alpha t$ selama waktu t (atau $\\alpha  \\times$ luas di ruang).",
+      "quick_check": {
+        "q": "4 panggilan per jam, istirahat 30 menit. $\\mu$?",
+        "a": "2."
+      },
+      "explain": "Analogi: Keran menetes dengan laju tetap: dua kali lebih lama, dua kali lebih banyak tetes yang diharapkan.\n\nContoh: Pulsa 6 per menit selama setengah menit: $\\mu  = 3$, $P(X \\ge  1) = 1 - e^{-3} = .950$. Pesawat 8 per jam selama 90 menit: $\\mu  = 12$, $\\sigma  = \\sqrt{12} = 3{,}46$. Pohon 80 per hektar di seperempat hektar: $\\mu  = 20$, $P(X \\le  16) = .221$.\n\nKenapa: Syaratnya laju konstan, tidak ada dua kejadian di saat yang sama, dan hitungan di interval terpisah saling bebas. Samakan satuan dulu: 4 panggilan per jam dan istirahat 30 menit memberi $\\mu  = 2$, bukan 4 dan bukan 120."
+    }
+  },
+  {
+    "chapter": "S07. Poisson, Hypergeometric, and Negative Binomial",
+    "title": "The Hypergeometric Distribution",
+    "tag": "WHAT",
+    "body": "Drawing n without replacement from N items with M successes: same mean nM/N as the binomial, but a smaller variance, multiplied by (N − n)/(N − 1).",
+    "quick_check": {
+      "q": "Compared with the binomial, is the hypergeometric variance larger or smaller?",
+      "a": "Smaller."
+    },
+    "formula": [
+      "h(x)=\\frac{\\binom{M}{x}\\binom{N-M}{n-x}}{\\binom{N}{n}}",
+      "V(X)=\\frac{N-n}{N-1}\\,n\\frac{M}{N}\\left(1-\\frac{M}{N}\\right)"
+    ],
+    "explain": "Analogy: Dealing cards from a deck: every card you take changes what is left.\n\nExample: 5 of 25 animals tagged, catch 10. Mean $10\\cdot 5/25 = 2$ either way. Variance with replacement 1.6, without replacement $(15/24)\\cdot 1.6 = 1.0$.\n\nWhy: Each catch uses up the population, so extreme counts are harder to reach. Take all 25 and the count is exactly 5, variance 0.",
+    "id": {
+      "chapter": "S07. Poisson, Hipergeometrik, dan Binomial Negatif",
+      "title": "Distribusi Hipergeometrik",
+      "body": "Mengambil n tanpa pengembalian dari N barang dengan M sukses: rata-rata sama nM/N seperti binomial, tapi variansnya lebih kecil, dikali (N − n)/(N − 1).",
+      "quick_check": {
+        "q": "Dibanding binomial, varians hipergeometrik lebih besar atau lebih kecil?",
+        "a": "Lebih kecil."
+      },
+      "explain": "Analogi: Membagi kartu dari tumpukan: setiap kartu yang diambil mengubah sisanya.\n\nContoh: 5 dari 25 hewan bertanda, tangkap 10. Rata-rata $10\\cdot 5/25 = 2$ di kedua cara. Varians dengan pengembalian 1,6, tanpa pengembalian $(15/24)\\cdot 1{,}6 = 1{,}0$.\n\nKenapa: Setiap tangkapan mengurangi populasi, jadi hitungan ekstrem lebih sulit dicapai. Ambil semua 25 dan hitungannya tepat 5, varians 0."
+    }
+  },
+  {
+    "chapter": "S07. Poisson, Hypergeometric, and Negative Binomial",
+    "title": "Possible Values of a Hypergeometric",
+    "tag": "HOW",
+    "body": "Check the possible values first: $\\max (0, n - (N - M)) \\le  x \\le  \\min (n, M)$.",
+    "quick_check": {
+      "q": "7 bad and 5 good, draw 6. Smallest possible number of bad?",
+      "a": "1."
+    },
+    "explain": "Analogy: If a bag has only 5 red balls, you cannot draw 6 reds; and if you draw more balls than there are blues, some must be red.\n\nExample: 12 returned fridges: 7 bad compressors, 5 fine; examine 6. Only 5 are fine, so $x = 1..6$. $P(X = 4) = C(7{,}4)C(5{,}2)/C(12{,}6) = 35\\cdot 10/924 = .379$.\n\nWhy: The numerators over all possible x must add up to the denominator, a free check. Jury: 12 people, 4 for acquittal, 4 interviewed: $70 + 224 + 168 + 32 + 1 = 495 = C(12, 4)$.",
+    "id": {
+      "chapter": "S07. Poisson, Hipergeometrik, dan Binomial Negatif",
+      "title": "Nilai yang Mungkin pada Hipergeometrik",
+      "body": "Cek nilai yang mungkin dulu: $\\max (0, n - (N - M)) \\le  x \\le  \\min (n, M)$.",
+      "quick_check": {
+        "q": "7 rusak dan 5 baik, ambil 6. Jumlah rusak terkecil yang mungkin?",
+        "a": "1."
+      },
+      "explain": "Analogi: Kalau kantong hanya punya 5 bola merah, tidak bisa mengambil 6 merah; dan kalau mengambil lebih banyak dari jumlah bola biru, sebagian pasti merah.\n\nContoh: 12 kulkas dikembalikan: 7 kompresor rusak, 5 baik; periksa 6. Hanya 5 yang baik, jadi $x = 1..6$. $P(X = 4) = C(7{,}4)C(5{,}2)/C(12{,}6) = 35\\cdot 10/924 = .379$.\n\nKenapa: Pembilang untuk semua x yang mungkin harus berjumlah sama dengan penyebut, pengecekan gratis. Juri: 12 orang, 4 untuk bebas, 4 diwawancarai: $70 + 224 + 168 + 32 + 1 = 495 = C(12, 4)$."
+    }
+  },
+  {
+    "chapter": "S07. Poisson, Hypergeometric, and Negative Binomial",
+    "title": "The Negative Binomial",
+    "tag": "WHAT",
+    "body": "$X =$ failures before the r-th success: $nb(x) = C(x + r - 1, r - 1) p^{r}(1 - p)^{x}$, $E(X) = r(1 - p)/p$, $V(X) = r(1 - p)/p^{2}$. With $r = 1$ it is the geometric.",
+    "quick_check": {
+      "q": "$p = .2$, $r = 2$. Expected number of failures?",
+      "a": "8."
+    },
+    "formula": [
+      "nb(x;r,p)=\\binom{x+r-1}{r-1}p^r(1-p)^x"
+    ],
+    "explain": "Analogy: Buying cereal boxes until you collect 2 prizes: you stop exactly on a prize.\n\nExample: $p = .2$, stop at 2 prizes. 'Four boxes' means $x = 2$ failures: $C(3, 1)(.2)^{2}(.8)^{2} = 3(.04)(.64) = .0768$. $E(X) = 2(.8)/.2 = 8$ failures, so 10 boxes expected.\n\nWhy: The last trial must be a success, so only the first x + r − 1 trials can be arranged freely: choose where the other r − 1 successes go. Some books count all trials (X + r); check the convention.",
+    "id": {
+      "chapter": "S07. Poisson, Hipergeometrik, dan Binomial Negatif",
+      "title": "Binomial Negatif",
+      "body": "$X =$ kegagalan sebelum sukses ke-r: $nb(x) = C(x + r - 1, r - 1) p^{r}(1 - p)^{x}$, $E(X) = r(1 - p)/p$, $V(X) = r(1 - p)/p^{2}$. Dengan $r = 1$ itu geometrik.",
+      "quick_check": {
+        "q": "$p = .2$, $r = 2$. Nilai harapan jumlah kegagalan?",
+        "a": "8."
+      },
+      "explain": "Analogi: Membeli kotak sereal sampai dapat 2 hadiah: kamu berhenti tepat pada hadiah.\n\nContoh: $p = .2$, berhenti di 2 hadiah. 'Empat kotak' berarti $x = 2$ kegagalan: $C(3, 1)(.2)^{2}(.8)^{2} = 3(.04)(.64) = .0768$. $E(X) = 2(.8)/.2 = 8$ kegagalan, jadi 10 kotak yang diharapkan.\n\nKenapa: Percobaan terakhir pasti sukses, jadi hanya x + r − 1 percobaan pertama yang bisa disusun bebas: pilih posisi r − 1 sukses lainnya. Beberapa buku menghitung semua percobaan (X + r); cek konvensinya."
+    }
+  },
+  {
+    "chapter": "S07. Poisson, Hypergeometric, and Negative Binomial",
+    "title": "Choosing the Model",
+    "tag": "HOW",
+    "body": "Ask what is fixed and what is counted: n fixed with the same p → binomial; drawn without replacement from a small group → hypergeometric; keep going until r successes → negative binomial; events in time or space → Poisson.",
+    "quick_check": {
+      "q": "Keep asking couples until 5 agree. Which model?",
+      "a": "Negative binomial."
+    },
+    "explain": "Analogy: Choosing a tool: first look at the screw, then pick the screwdriver.\n\nExample: 15 buyers, 75% choose chain drive: binomial. 6 of 18 candidates, 8 first-timers: hypergeometric. Ask couples until 5 agree: negative binomial. Aircraft in one hour: Poisson. 5 ill people $(p = .9)$ and 5 healthy $(p = .2)$: none, p changes.\n\nWhy: Models can chain: five operators each get Poisson calls with $\\mu  = 2$, so P(no call) = e⁻² = .135, and the number of idle operators is $\\mathrm{Bin}(5, .135)$.",
+    "id": {
+      "chapter": "S07. Poisson, Hipergeometrik, dan Binomial Negatif",
+      "title": "Memilih Model",
+      "body": "Tanya apa yang tetap dan apa yang dihitung: n tetap dengan p sama → binomial; diambil tanpa pengembalian dari kelompok kecil → hipergeometrik; terus sampai r sukses → binomial negatif; kejadian dalam waktu atau ruang → Poisson.",
+      "quick_check": {
+        "q": "Terus bertanya ke pasangan sampai 5 setuju. Model apa?",
+        "a": "Binomial negatif."
+      },
+      "explain": "Analogi: Memilih alat: lihat dulu sekrupnya, baru pilih obengnya.\n\nContoh: 15 pembeli, 75% memilih rantai: binomial. 6 dari 18 kandidat, 8 pemula: hipergeometrik. Tanya pasangan sampai 5 setuju: binomial negatif. Pesawat dalam satu jam: Poisson. 5 orang sakit $(p = .9)$ dan 5 sehat $(p = .2)$: tidak ada, p berubah.\n\nKenapa: Model bisa berantai: lima operator masing-masing mendapat panggilan Poisson dengan $\\mu  = 2$, jadi P(tidak ada panggilan) = e⁻² = .135, dan jumlah operator yang menganggur adalah $\\mathrm{Bin}(5, .135)$."
+    }
+  },
+  {
+    "chapter": "S07. Poisson, Hypergeometric, and Negative Binomial",
+    "title": "S07 Cheat Sheet",
+    "tag": "REMEMBER",
+    "body": "Poisson: $e^{-\\mu }\\mu ^{x}/x!$, mean $=$ variance $= \\mu$, $\\mu  = \\alpha t$.\nBinomial $\\approx$ Poisson if $n > 50$ and $np < 5$.\nHypergeometric: mean nM/N, variance × (N−n)/(N−1).\nBinomial $\\approx$ hypergeometric if $n/N \\le  5$%.\nNegative binomial: failures before r-th success, mean $r(1-p)/p$.",
+    "quick_check": {
+      "q": "Which model has mean equal to variance?",
+      "a": "Poisson."
+    },
+    "id": {
+      "chapter": "S07. Poisson, Hipergeometrik, dan Binomial Negatif",
+      "title": "Ringkasan S07",
+      "body": "Poisson: $e^{-\\mu }\\mu ^{x}/x!$, rata-rata $=$ varians $= \\mu$, $\\mu  = \\alpha t$.\nBinomial $\\approx$ Poisson jika $n > 50$ dan $np < 5$.\nHipergeometrik: rata-rata nM/N, varians × (N−n)/(N−1).\nBinomial $\\approx$ hipergeometrik jika $n/N \\le  5$%.\nBinomial negatif: kegagalan sebelum sukses ke-r, rata-rata $r(1-p)/p$.",
+      "quick_check": {
+        "q": "Model mana yang rata-ratanya sama dengan varians?",
+        "a": "Poisson."
+      }
+    }
+  },
+  {
+    "chapter": "S08. Continuous Random Variables and Density Functions",
+    "title": "Probability Is Area",
+    "tag": "WHAT",
+    "body": "For a continuous X, $P(a \\le  X \\le  b) = \\int _{a}^{b} f(x) dx$. A density needs $f(x) \\ge  0$ and total area 1.",
+    "quick_check": {
+      "q": "Can a density $f(x)$ be larger than 1?",
+      "a": "Yes, a height is not a probability."
+    },
+    "formula": [
+      "P(a\\le X\\le b)=\\int_a^b f(x)\\,dx",
+      "f(x)\\ge 0,\\quad \\int_{-\\infty}^{\\infty} f(x)\\,dx=1"
+    ],
+    "explain": "Analogy: A histogram with finer and finer bars: the total area stays 1 while the top becomes a smooth curve.\n\nExample: Uniform on [0, 0.5] has height $f(x) = 2$. That is fine: a height is not a probability, only areas are.\n\nWhy: Between any two values there are infinitely many others, so we cannot list values and add probabilities. Instead we spread probability over the line, and an area collects it.",
+    "id": {
+      "chapter": "S08. Variabel Acak Kontinu dan Fungsi Densitas",
+      "title": "Peluang adalah Luas",
+      "body": "Untuk X kontinu, $P(a \\le  X \\le  b) = \\int _{a}^{b} f(x) dx$. Densitas butuh $f(x) \\ge  0$ dan luas total 1.",
+      "quick_check": {
+        "q": "Bisakah densitas $f(x)$ lebih dari 1?",
+        "a": "Bisa, tinggi bukan peluang."
+      },
+      "explain": "Analogi: Histogram dengan batang yang makin tipis: luas totalnya tetap 1, sementara puncaknya jadi kurva mulus.\n\nContoh: Uniform di [0; 0,5] punya tinggi $f(x) = 2$. Itu tidak masalah: tinggi bukan peluang, hanya luas yang peluang.\n\nKenapa: Di antara dua nilai ada tak hingga nilai lain, jadi kita tidak bisa mendaftar nilai dan menjumlahkan peluang. Peluang disebar di sepanjang garis, dan luas mengumpulkannya."
+    }
+  },
+  {
+    "chapter": "S08. Continuous Random Variables and Density Functions",
+    "title": "Finding the Constant k",
+    "tag": "HOW",
+    "body": "An unknown constant is fixed by 'total area $= 1$'.",
+    "quick_check": {
+      "q": "$f(x) = kx^{2}$ on [0, 2]. k?",
+      "a": "3/8."
+    },
+    "explain": "Analogy: Resizing a photo until it exactly fills the frame.\n\nExample: Lecture end, $f(x) = kx^{2}$ on [0, 2]: $\\int  kx^{2} dx = 8k/3 = 1$, so $k = 3/8$. Then $P(1 \\le  X \\le  1.5) = (1.5^{3} - 1)/8 = 2.375/8 = 19/64 = .297$. Headway $f(x) = k/x^{4}$ for $x > 1$: $k/3 = 1$, so $k = 3$.\n\nWhy: Every legal density has total area 1, so that single equation pins down one unknown. Integrate only where f is positive, and keep one unit: 90 seconds must become 1.5 minutes.",
+    "images": [
+      {
+        "src": "img/s08-kx2.svg",
+        "caption": { "en": "P(1 ≤ X ≤ 1.5) = 19/64 = .297", "id": "P(1 ≤ X ≤ 1,5) = 19/64 = .297" }
+      }
+    ],
+    "id": {
+      "chapter": "S08. Variabel Acak Kontinu dan Fungsi Densitas",
+      "title": "Mencari Konstanta k",
+      "body": "Konstanta yang belum diketahui ditentukan oleh 'luas total $= 1$'.",
+      "quick_check": {
+        "q": "$f(x) = kx^{2}$ di [0, 2]. k?",
+        "a": "3/8."
+      },
+      "explain": "Analogi: Mengubah ukuran foto sampai pas memenuhi bingkai.\n\nContoh: Akhir kuliah, $f(x) = kx^{2}$ di [0, 2]: $\\int  kx^{2} dx = 8k/3 = 1$, jadi $k = 3/8$. Lalu $P(1 \\le  X \\le  1{,}5) = (1{,}5^{3} - 1)/8 = 2{,}375/8 = 19/64 = .297$. Jarak antar kendaraan $f(x) = k/x^{4}$ untuk $x > 1$: $k/3 = 1$, jadi $k = 3$.\n\nKenapa: Setiap densitas sah punya luas total 1, jadi satu persamaan itu menentukan satu konstanta. Integralkan hanya di tempat f positif, dan pakai satu satuan: 90 detik harus jadi 1,5 menit."
+    }
+  },
+  {
+    "chapter": "S08. Continuous Random Variables and Density Functions",
+    "title": "A Single Point Has Probability Zero",
+    "tag": "REMEMBER",
+    "body": "$P(X = c) = 0$ for a continuous X, so $<$ and $\\le$ are interchangeable: $P(a \\le  X \\le  b) = F(b) - F(a)$.",
+    "quick_check": {
+      "q": "X continuous, $P(X \\le  4) = .4625$. $P(X < 4)$?",
+      "a": ".4625."
+    },
+    "explain": "Analogy: A line drawn with a perfect pen has no width, so it covers no area of the page.\n\nExample: Current $f(x) = .075x + .2$ on [3, 5]: $P(X \\le  4) = [.0375x^{2} + .2x]$ from 3 to $4 = 1.4 - .9375 = .4625$, and $P(X < 4)$ is exactly the same.\n\nWhy: An area over an interval of width 0 is 0. The 'a − 1' habit belongs to whole-number variables only. Some variables are mixed: a haircut wait can be exactly 0 with positive probability.",
+    "id": {
+      "chapter": "S08. Variabel Acak Kontinu dan Fungsi Densitas",
+      "title": "Satu Titik Berpeluang Nol",
+      "body": "$P(X = c) = 0$ untuk X kontinu, jadi $<$ dan $\\le$ bisa saling ganti: $P(a \\le  X \\le  b) = F(b) - F(a)$.",
+      "quick_check": {
+        "q": "X kontinu, $P(X \\le  4) = .4625$. $P(X < 4)$?",
+        "a": ".4625."
+      },
+      "explain": "Analogi: Garis yang digambar dengan pena sempurna tidak punya lebar, jadi tidak menutupi luas halaman.\n\nContoh: Arus $f(x) = .075x + .2$ di [3, 5]: $P(X \\le  4) = [.0375x^{2} + .2x]$ dari 3 ke $4 = 1{,}4 - .9375 = .4625$, dan $P(X < 4)$ persis sama.\n\nKenapa: Luas di atas interval selebar 0 adalah 0. Kebiasaan 'a − 1' hanya untuk variabel bilangan bulat. Ada variabel campuran: waktu tunggu potong rambut bisa tepat 0 dengan peluang positif."
+    }
+  },
+  {
+    "chapter": "S08. Continuous Random Variables and Density Functions",
+    "title": "The CDF of a Continuous Variable",
+    "tag": "HOW",
+    "body": "$F(x) = P(X \\le  x) = \\int  f(y) dy$ up to x, and $F'(x) = f(x)$: integrate f to get F, differentiate F to get f.",
+    "quick_check": {
+      "q": "How do you get f from F?",
+      "a": "Differentiate: $f(x) = F'(x)$."
+    },
+    "formula": [
+      "F(x)=\\int_{-\\infty}^{x} f(y)\\,dy,\\quad F'(x)=f(x)"
+    ],
+    "explain": "Analogy: F is the odometer, f is the speedometer: the odometer adds up the speed, and the speed is how fast the odometer turns.\n\nExample: Bridge load $f(x) = 1/8 + 3x/8$ on [0, 2]: $F(x) = x/8 + 3x^{2}/16$. $P(1 \\le  X \\le  1.5) = F(1.5) - F(1) = 39/64 - 20/64 = 19/64$, and $P(X > 1) = 1 - 20/64 = 44/64 = 11/16$.\n\nWhy: The shaded area under f between a and b equals how much F rises over the same interval (the fundamental theorem of calculus).",
+    "id": {
+      "chapter": "S08. Variabel Acak Kontinu dan Fungsi Densitas",
+      "title": "CDF Variabel Kontinu",
+      "body": "$F(x) = P(X \\le  x) = \\int  f(y) dy$ sampai x, dan $F'(x) = f(x)$: integralkan f untuk F, turunkan F untuk f.",
+      "quick_check": {
+        "q": "Bagaimana mendapat f dari F?",
+        "a": "Turunkan: $f(x) = F'(x)$."
+      },
+      "explain": "Analogi: F adalah odometer, f adalah spidometer: odometer menjumlahkan kecepatan, dan kecepatan adalah seberapa cepat odometer berputar.\n\nContoh: Beban jembatan $f(x) = 1/8 + 3x/8$ di [0, 2]: $F(x) = x/8 + 3x^{2}/16$. $P(1 \\le  X \\le  1{,}5) = F(1{,}5) - F(1) = 39/64 - 20/64 = 19/64$, dan $P(X > 1) = 1 - 20/64 = 44/64 = 11/16$.\n\nKenapa: Luas di bawah f antara a dan b sama dengan kenaikan F di interval yang sama (teorema dasar kalkulus)."
+    }
+  },
+  {
+    "chapter": "S08. Continuous Random Variables and Density Functions",
+    "title": "Median and Percentiles",
+    "tag": "HOW",
+    "body": "The p-th percentile $\\eta (p)$ solves $F(\\eta (p)) = p$; the median solves $F(\\tilde\\mu ) = 0.5$.",
+    "quick_check": {
+      "q": "$F(x) = x^{2}/4$ on [0, 2]. Median?",
+      "a": "$\\sqrt{2} \\approx  1.41$."
+    },
+    "explain": "Analogy: The median is where you cut the area under the curve into two equal halves.\n\nExample: Library loan $F(x) = x^{2}/4$ on [0, 2]: $\\tilde\\mu ^{2}/4 = .5$, so $\\tilde\\mu  = \\sqrt{2} \\approx  1.41$ hours, not the middle value 1. Uniform on [A, B]: $\\eta (p) = A + (B - A)p$.\n\nWhy: More area sits on the right of this density, so the cut point moves right. For a symmetric density the median is the centre of symmetry. A percentile is a value of x, with units; p is an area, without units.",
+    "id": {
+      "chapter": "S08. Variabel Acak Kontinu dan Fungsi Densitas",
+      "title": "Median dan Persentil",
+      "body": "Persentil ke$-p \\eta (p)$ memenuhi $F(\\eta (p)) = p$; median memenuhi $F(\\tilde\\mu ) = 0{,}5$.",
+      "quick_check": {
+        "q": "$F(x) = x^{2}/4$ di [0, 2]. Median?",
+        "a": "$\\sqrt{2} \\approx  1{,}41$."
+      },
+      "explain": "Analogi: Median adalah tempat memotong luas di bawah kurva jadi dua bagian sama besar.\n\nContoh: Pinjaman perpustakaan $F(x) = x^{2}/4$ di [0, 2]: $\\tilde\\mu ^{2}/4 = .5$, jadi $\\tilde\\mu  = \\sqrt{2} \\approx  1{,}41$ jam, bukan nilai tengah 1. Uniform di [A, B]: $\\eta (p) = A + (B - A)p$.\n\nKenapa: Densitas ini punya lebih banyak luas di kanan, jadi titik potongnya bergeser ke kanan. Untuk densitas simetris, median adalah pusat simetri. Persentil adalah nilai x, bersatuan; p adalah luas, tanpa satuan."
+    }
+  },
+  {
+    "chapter": "S08. Continuous Random Variables and Density Functions",
+    "title": "Expected Value by Integration",
+    "tag": "HOW",
+    "body": "Replace the sum by an integral: $E[h(X)] = \\int  h(x) f(x) dx$ and $V(X) = E(X^{2}) - \\mu ^{2}$. Every rule from S06 stays.",
+    "quick_check": {
+      "q": "Average length of the longer piece of a 1 m stick broken at random?",
+      "a": "3/4 m."
+    },
+    "formula": [
+      "E[h(X)]=\\int h(x)\\,f(x)\\,dx"
+    ],
+    "explain": "Analogy: Same recipe, finer ingredients: instead of weighting a few values, weight every point by its density.\n\nExample: Break a 1 m stick at a uniform point; longer piece $h(x) = \\max (x, 1 - x)$: $\\int _{0}^$½ $(1 - x) dx + \\int _$½$^{1} x dx = 3/8 + 3/8 = 3/4 m$. Gravel $f(x) = (3/2)(1 - x^{2})$ on [0, 1]: $E(X) = 3/8$, $E(X^{2}) = 1/5$, $V = 1/5 - 9/64 = 19/320$, $\\sigma  \\approx  .244$ ton.\n\nWhy: h(E(X)) = max(½, ½) = ½ m is wrong for the same reason as in S06: average the outputs, never plug in the average.",
+    "id": {
+      "chapter": "S08. Variabel Acak Kontinu dan Fungsi Densitas",
+      "title": "Nilai Harapan dengan Integral",
+      "body": "Ganti jumlah dengan integral: $E[h(X)] = \\int  h(x) f(x) dx$ dan $V(X) = E(X^{2}) - \\mu ^{2}$. Semua aturan dari S06 tetap berlaku.",
+      "quick_check": {
+        "q": "Rata-rata panjang potongan lebih panjang dari tongkat 1 m yang dipatahkan acak?",
+        "a": "3/4 m."
+      },
+      "explain": "Analogi: Resep yang sama, bahan yang lebih halus: alih-alih membobot beberapa nilai, bobot setiap titik dengan densitasnya.\n\nContoh: Patahkan tongkat 1 m di titik uniform; potongan lebih panjang $h(x) = \\max (x, 1 - x)$: $\\int _{0}^$½ $(1 - x) dx + \\int _$½$^{1} x dx = 3/8 + 3/8 = 3/4 m$. Kerikil $f(x) = (3/2)(1 - x^{2})$ di [0, 1]: $E(X) = 3/8$, $E(X^{2}) = 1/5$, $V = 1/5 - 9/64 = 19/320$, $\\sigma  \\approx  .244$ ton.\n\nKenapa: h(E(X)) = max(½, ½) = ½ m salah karena alasan yang sama dengan S06: rata-ratakan hasilnya, jangan memasukkan rata-rata."
+    }
+  },
+  {
+    "chapter": "S08. Continuous Random Variables and Density Functions",
+    "title": "Changing Units",
+    "tag": "REMEMBER",
+    "body": "$E(aX + b) = a\\mu  + b$, but $\\sigma (aX+b) = |a|\\sigma$: the mean shifts and scales, the standard deviation only scales.",
+    "quick_check": {
+      "q": "$\\sigma  = 2$ °C. $\\sigma$ in °F?",
+      "a": "3.6 °F."
+    },
+    "explain": "Analogy: Repainting a ruler in Fahrenheit: the marks move, but the gaps between two objects only stretch.\n\nExample: Melting point $\\mu  = 120$ °C, $\\sigma  = 2$ °C, °$F = 1.8\\cdot$°C + 32: mean $1.8(120) + 32 = 248$ °F, $\\sigma  = 1.8(2) = 3.6$ °F, not 35.6.\n\nWhy: Adding 32 moves every value equally, so the distances between values, and the spread, do not change.",
+    "id": {
+      "chapter": "S08. Variabel Acak Kontinu dan Fungsi Densitas",
+      "title": "Mengubah Satuan",
+      "body": "$E(aX + b) = a\\mu  + b$, tetapi $\\sigma (aX+b) = |a|\\sigma$: rata-rata bergeser dan berskala, simpangan baku hanya berskala.",
+      "quick_check": {
+        "q": "$\\sigma  = 2$ °C. $\\sigma$ dalam °F?",
+        "a": "3,6 °F."
+      },
+      "explain": "Analogi: Mengecat ulang penggaris dalam Fahrenheit: tandanya bergeser, tapi jarak antar dua benda hanya meregang.\n\nContoh: Titik leleh $\\mu  = 120$ °C, $\\sigma  = 2$ °C, °$F = 1{,}8\\cdot$°C + 32: rata-rata $1{,}8(120) + 32 = 248$ °F, $\\sigma  = 1{,}8(2) = 3{,}6$ °F, bukan 35,6.\n\nKenapa: Menambah 32 menggeser semua nilai sama besar, jadi jarak antar nilai, dan sebarannya, tidak berubah."
+    }
+  },
+  {
+    "chapter": "S08. Continuous Random Variables and Density Functions",
+    "title": "The Uniform Distribution",
+    "tag": "WHAT",
+    "body": "Uniform on [A, B]: $f = 1/(B - A)$, probability $=$ ratio of widths, mean (A + B)/2, variance $(B - A)^{2}/12$.",
+    "quick_check": {
+      "q": "Uniform on [0, 25]. 90th percentile?",
+      "a": "22.5."
+    },
+    "formula": [
+      "f(x)=\\frac{1}{B-A},\\quad E(X)=\\frac{A+B}{2},\\quad V(X)=\\frac{(B-A)^2}{12}"
+    ],
+    "explain": "Analogy: A spinner with no favourite spot: every equal-width slice is equally likely.\n\nExample: Disk search uniform on [0, 25] ms: $P(10 \\le  X \\le  20) = 10/25 = .4$; 90th percentile 22.5 ms; mean 12.5 ms; $\\sigma  = 25/\\sqrt{12} = 7.22 ms$.\n\nWhy: A flat density makes each area a rectangle, width × height, and the height is 1/(B − A). Within one $\\sigma$ of the mean lies $2/\\sqrt{12} = 57.7$% for every uniform; within two $\\sigma$, 100%.",
+    "id": {
+      "chapter": "S08. Variabel Acak Kontinu dan Fungsi Densitas",
+      "title": "Distribusi Uniform",
+      "body": "Uniform di [A, B]: $f = 1/(B - A)$, peluang $=$ rasio lebar, rata-rata (A + B)/2, varians $(B - A)^{2}/12$.",
+      "quick_check": {
+        "q": "Uniform di [0, 25]. Persentil ke-90?",
+        "a": "22,5."
+      },
+      "explain": "Analogi: Pemutar tanpa posisi favorit: setiap irisan selebar sama sama mungkinnya.\n\nContoh: Pencarian disk uniform di [0, 25] ms: $P(10 \\le  X \\le  20) = 10/25 = .4$; persentil ke-90 22,5 ms; rata-rata 12,5 ms; $\\sigma  = 25/\\sqrt{12} = 7{,}22 ms$.\n\nKenapa: Densitas datar membuat setiap luas berupa persegi panjang, lebar × tinggi, dan tingginya 1/(B − A). Dalam satu $\\sigma$ dari rata-rata ada $2/\\sqrt{12} = 57{,}7$% untuk setiap uniform; dalam dua $\\sigma$, 100%."
+    }
+  },
+  {
+    "chapter": "S08. Continuous Random Variables and Density Functions",
+    "title": "S08 Cheat Sheet",
+    "tag": "REMEMBER",
+    "body": "Probability $=$ area; f is a height, can be $> 1$.\nTotal area 1 fixes a constant.\n$P(X = c) = 0$, so $< = \\le$.\n$F = \\int  f$, $f = F$′; $P(a \\le  X \\le  b) = F(b) - F(a)$.\nPercentile: $F(\\eta ) = p$.\n$E[h(X)] = \\int  h f$; $V = E(X^{2}) - \\mu ^{2}$.\nUniform: mean (A+B)/2, variance $(B-A)^{2}/12$.",
+    "quick_check": {
+      "q": "Variance of a uniform on [A, B]?",
+      "a": "$(B - A)^{2}/12$."
+    },
+    "id": {
+      "chapter": "S08. Variabel Acak Kontinu dan Fungsi Densitas",
+      "title": "Ringkasan S08",
+      "body": "Peluang $=$ luas; f adalah tinggi, bisa $> 1$.\nLuas total 1 menentukan konstanta.\n$P(X = c) = 0$, jadi $< = \\le$.\n$F = \\int  f$, $f = F$′; $P(a \\le  X \\le  b) = F(b) - F(a)$.\nPersentil: $F(\\eta ) = p$.\n$E[h(X)] = \\int  h f$; $V = E(X^{2}) - \\mu ^{2}$.\nUniform: rata-rata (A+B)/2, varians $(B-A)^{2}/12$.",
+      "quick_check": {
+        "q": "Varians uniform di [A, B]?",
+        "a": "$(B - A)^{2}/12$."
+      }
+    }
+  },
+  {
+    "chapter": "S09. The Normal Distribution",
+    "title": "The Bell Curve",
+    "tag": "WHAT",
+    "body": "$X \\sim  N(\\mu , \\sigma ^{2})$: $\\mu$ slides the curve, $\\sigma$ changes its width. The second number is the variance.",
+    "quick_check": {
+      "q": "$N(104, 25)$. $\\sigma$?",
+      "a": "5."
+    },
+    "formula": [
+      "f(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-(x-\\mu)^2/(2\\sigma^2)}"
+    ],
+    "explain": "Analogy: Heights of many people: most near the middle, fewer and fewer far away, the same on both sides.\n\nExample: $N(104, 25)$ has $\\sigma  = 5$, not 25. It is symmetric, so mean $=$ median $= \\mu$, and it bends at $\\mu$ ± $\\sigma$.\n\nWhy: A larger $\\sigma$ spreads the same total area of 1 over a wider range, so the peak must be lower. $f(\\mu )$ is a height, not $P(X = \\mu )$, which is 0.",
+    "images": [
+      {
+        "src": "img/s09-sigma.svg",
+        "caption": { "en": "Larger σ: lower and wider", "id": "σ lebih besar: lebih rendah dan lebih lebar" }
+      }
+    ],
+    "id": {
+      "chapter": "S09. Distribusi Normal",
+      "title": "Kurva Lonceng",
+      "body": "$X \\sim  N(\\mu , \\sigma ^{2})$: $\\mu$ menggeser kurva, $\\sigma$ mengubah lebarnya. Angka kedua adalah varians.",
+      "quick_check": {
+        "q": "$N(104, 25)$. $\\sigma$?",
+        "a": "5."
+      },
+      "explain": "Analogi: Tinggi badan banyak orang: kebanyakan di sekitar tengah, makin jarang makin jauh, sama di kedua sisi.\n\nContoh: $N(104, 25)$ punya $\\sigma  = 5$, bukan 25. Simetris, jadi rata-rata $=$ median $= \\mu$, dan kurvanya berbelok di $\\mu$ ± $\\sigma$.\n\nKenapa: $\\sigma$ yang lebih besar menyebar luas total 1 yang sama ke rentang lebih lebar, jadi puncaknya harus lebih rendah. $f(\\mu )$ adalah tinggi, bukan $P(X = \\mu )$, yang bernilai 0."
+    }
+  },
+  {
+    "chapter": "S09. The Normal Distribution",
+    "title": "The Standard Normal Table",
+    "tag": "HOW",
+    "body": "$Z \\sim  N(0, 1)$ and $\\Phi (z) = P(Z \\le  z)$ is always the area to the left. Right: $1 - \\Phi (z)$; between: $\\Phi (b) - \\Phi (a)$; mirror: $\\Phi (-z) = 1 - \\Phi (z)$.",
+    "quick_check": {
+      "q": "$\\Phi (1.25) = .8944$. $P(Z > 1.25)$?",
+      "a": ".1056."
+    },
+    "formula": [
+      "\\Phi(-z)=1-\\Phi(z)"
+    ],
+    "explain": "Analogy: The table only ever measures from the left wall, like a tape measure fixed at one end.\n\nExample: $P(Z \\le  1.25) = .8944$; $P(Z > 1.25) = .1056$; $P(-.38 \\le  Z \\le  1.25) = .8944 - .3520 = .5424$; $\\Phi (-1.25) = .1056$.\n\nWhy: The curve is symmetric about 0, so the area left of −z equals the area right of z. Sanity check: the area right of a negative z must be more than half. Beyond ±3.49 treat $\\Phi$ as 1 or 0.",
+    "id": {
+      "chapter": "S09. Distribusi Normal",
+      "title": "Tabel Normal Standar",
+      "body": "$Z \\sim  N(0, 1)$ dan $\\Phi (z) = P(Z \\le  z)$ selalu luas di kiri. Kanan: $1 - \\Phi (z)$; di antara: $\\Phi (b) - \\Phi (a)$; cermin: $\\Phi (-z) = 1 - \\Phi (z)$.",
+      "quick_check": {
+        "q": "$\\Phi (1{,}25) = .8944$. $P(Z > 1{,}25)$?",
+        "a": ".1056."
+      },
+      "explain": "Analogi: Tabel selalu mengukur dari dinding kiri, seperti meteran yang ujungnya dipaku di satu sisi.\n\nContoh: $P(Z \\le  1{,}25) = .8944$; $P(Z > 1{,}25) = .1056$; $P(-.38 \\le  Z \\le  1{,}25) = .8944 - .3520 = .5424$; $\\Phi (-1{,}25) = .1056$.\n\nKenapa: Kurvanya simetris di 0, jadi luas di kiri −z sama dengan luas di kanan z. Cek kewajaran: luas di kanan z negatif pasti lebih dari setengah. Di luar ±3,49 anggap $\\Phi  = 1$ atau 0."
+    }
+  },
+  {
+    "chapter": "S09. The Normal Distribution",
+    "title": "Standardising",
+    "tag": "HOW",
+    "body": "$Z = (X - \\mu )/\\sigma$ counts how many standard deviations x is from the mean. Then $P(a \\le  X \\le  b) = \\Phi ((b-\\mu )/\\sigma ) - \\Phi ((a-\\mu )/\\sigma )$.",
+    "quick_check": {
+      "q": "$\\mu  = 1.25$, $\\sigma  = .46$, $x = 2$. z?",
+      "a": "1.63."
+    },
+    "formula": [
+      "Z=\\frac{X-\\mu}{\\sigma}"
+    ],
+    "explain": "Analogy: Converting any currency to one standard currency so that one price list (the Z table) works for all.\n\nExample: Brake reaction $\\mu  = 1.25 s$, $\\sigma  = .46 s$. $P(1.00 \\le  X \\le  1.75)$: $z = -.54$ and 1.09, $\\Phi (1.09) - \\Phi (-.54) = .8621 - .2946 = .5675$. $P(X > 2) = 1 - \\Phi (1.63) = .0516$: about 5% of drivers.\n\nWhy: Subtracting $\\mu$ and dividing by $\\sigma$ only relabels the axis; the area under the curve stays the same. Divide by $\\sigma$, not by the variance.",
+    "id": {
+      "chapter": "S09. Distribusi Normal",
+      "title": "Standardisasi",
+      "body": "$Z = (X - \\mu )/\\sigma$ menghitung berapa simpangan baku x dari rata-rata. Lalu $P(a \\le  X \\le  b) = \\Phi ((b-\\mu )/\\sigma ) - \\Phi ((a-\\mu )/\\sigma )$.",
+      "quick_check": {
+        "q": "$\\mu  = 1{,}25$, $\\sigma  = .46$, $x = 2$. z?",
+        "a": "1,63."
+      },
+      "explain": "Analogi: Mengubah mata uang apa pun ke satu mata uang standar supaya satu daftar harga (tabel Z) berlaku untuk semua.\n\nContoh: Reaksi rem $\\mu  = 1{,}25 s$, $\\sigma  = .46 s$. $P(1{,}00 \\le  X \\le  1{,}75)$: $z = -.54$ dan 1,09, $\\Phi (1{,}09) - \\Phi (-.54) = .8621 - .2946 = .5675$. $P(X > 2) = 1 - \\Phi (1{,}63) = .0516$: sekitar 5% pengemudi.\n\nKenapa: Mengurangi $\\mu$ dan membagi $\\sigma$ hanya mengganti label sumbu; luas di bawah kurva tetap. Bagi dengan $\\sigma$, bukan varians."
+    }
+  },
+  {
+    "chapter": "S09. The Normal Distribution",
+    "title": "Backwards: From an Area to a Value",
+    "tag": "HOW",
+    "body": "Look up the area first, read z, then return: $x = \\mu  + z\\sigma$. Right-tail areas .10, .05, .025, .01, .005 give $z = 1.28$, 1.645, 1.96, 2.33, 2.58.",
+    "quick_check": {
+      "q": "Which z holds the middle 95%?",
+      "a": "±1.96."
+    },
+    "formula": [
+      "x=\\mu+z\\sigma"
+    ],
+    "explain": "Analogy: Like asking 'what score puts me in the top 5%?' instead of 'what share beat my score?'\n\nExample: Crack depth $\\mu  = 5.496 mm$, $\\sigma  = .067$: only .5% are deeper than $5.496 + 2.58(.067) = 5.669 mm$. Thermometer with 95% of readings within .1°: .$1/\\sigma  = 1.96$, so $\\sigma  = .051$°.\n\nWhy: 'Middle 95%' leaves 2.5% in each tail, so the right tail is .025 and $z = 1.96$, not 1.645 (which leaves 5% in one tail).",
+    "images": [
+      {
+        "src": "img/s09-95.svg",
+        "caption": { "en": "Middle 95%: z = ±1.96", "id": "95% tengah: z = ±1,96" }
+      }
+    ],
+    "id": {
+      "chapter": "S09. Distribusi Normal",
+      "title": "Mundur: Dari Luas ke Nilai",
+      "body": "Cari luasnya dulu, baca z, lalu kembali: $x = \\mu  + z\\sigma$. Luas ekor kanan .10, .05, .025, .01, .005 memberi $z = 1{,}28$; 1,645; 1,96; 2,33; 2,58.",
+      "quick_check": {
+        "q": "z mana yang memuat 95% tengah?",
+        "a": "±1,96."
+      },
+      "explain": "Analogi: Seperti bertanya 'skor berapa supaya masuk 5% teratas?' alih-alih 'berapa persen yang mengalahkan skorku?'\n\nContoh: Kedalaman retak $\\mu  = 5{,}496 mm$, $\\sigma  = .067$: hanya .5% yang lebih dalam dari $5{,}496 + 2{,}58(.067) = 5{,}669 mm$. Termometer dengan 95% bacaan dalam .1°: .$1/\\sigma  = 1{,}96$, jadi $\\sigma  = .051$°.\n\nKenapa: '95% tengah' menyisakan 2,5% di tiap ekor, jadi ekor kanan .025 dan $z = 1{,}96$, bukan 1,645 (yang menyisakan 5% di satu ekor)."
+    }
+  },
+  {
+    "chapter": "S09. The Normal Distribution",
+    "title": "[ADDED] Normal Probabilities on the Calculator",
+    "tag": "HOW",
+    "body": "Casio ClassWiz (fx-991CN X, fx-991EX, fx-991CW): MENU → Distribution. Normal CD gives P(Lower $\\le  X \\le$ Upper) straight from $\\mu$ and $\\sigma$; Inverse Normal turns a LEFT area back into x. Still write $z = (x - \\mu )/\\sigma$ on paper.",
+    "quick_check": {
+      "q": "Inverse Normal for the value that cuts off the TOP 10%. Area?",
+      "a": ".90."
+    },
+    "explain": "Analogy: The calculator is the table in your pocket: it does the lookup, but the examiner still wants to see which area you asked for.\n\nExample: Brake $X \\sim  N(1.25, .46^{2})$, $P(1 \\le  X \\le  2)$: Normal CD, Lower $= 1$, Upper $= 2$, $\\sigma  = .46$, $\\mu  = 1.25$ gives .6551. The table with z rounded to −.54 and 1.63 gives .6538; both are accepted. Left tail $P(X \\le  2)$: Lower −1E99 (or −100σ), Upper 2. Right tail $P(X \\ge  1)$: Lower 1, Upper 1E99. Top 5% of $N(50, 10^{2})$: Inverse Normal, Area = .95 (not .05), $\\sigma  = 10$, $\\mu  = 50$ gives 66.45.\n\nWhy: Setup before the exam: SHIFT MENU (SETUP) → Input/Output → MathI/DecimalO so answers come out as decimals; Number Format → Fix 4 to match the table's four digits. Enter $\\sigma$, not $\\sigma ^{2}$, and watch the order: the screen asks $\\sigma$ before $\\mu$. Inverse Normal always uses the area to the LEFT, so a right tail of .05 is Area .95. Normal PD is the curve's height $f(x)$, never a probability. Binomial CD (asks x, N and p) and Poisson CD (asks x and λ) give $B(x)$ and $F(x)$ the same way. An fx-82 or fx-350 has no Distribution menu: use the table. Check that your exam allows the calculator before relying on it.",
+    "id": {
+      "chapter": "S09. Distribusi Normal",
+      "title": "[ADDED] Peluang Normal dengan Kalkulator",
+      "body": "Casio ClassWiz (fx-991CN X, fx-991EX, fx-991CW): MENU → Distribution (分布). Normal CD memberi P(Lower $\\le  X \\le$ Upper) langsung dari $\\mu$ dan $\\sigma$; Inverse Normal mengubah luas KIRI kembali jadi x. Tetap tulis $z = (x - \\mu )/\\sigma$ di kertas.",
+      "quick_check": {
+        "q": "Inverse Normal untuk nilai yang memotong 10% TERATAS. Area?",
+        "a": ".90."
+      },
+      "explain": "Analogi: Kalkulator itu tabel di saku: dia yang mencari nilainya, tapi penguji tetap mau melihat luas mana yang kamu minta.\n\nContoh: Rem $X \\sim  N(1{,}25; .46^{2})$, $P(1 \\le  X \\le  2)$: Normal CD, Lower $= 1$, Upper $= 2$, $\\sigma  = .46$, $\\mu  = 1{,}25$ memberi .6551. Tabel dengan z dibulatkan ke −.54 dan 1,63 memberi .6538; keduanya diterima. Ekor kiri $P(X \\le  2)$: Lower −1E99 (atau −100σ), Upper 2. Ekor kanan $P(X \\ge  1)$: Lower 1, Upper 1E99. 5% teratas dari $N(50, 10^{2})$: Inverse Normal, Area = .95 (bukan .05), $\\sigma  = 10$, $\\mu  = 50$ memberi 66,45.\n\nKenapa: Atur sebelum ujian: SHIFT MENU (SETUP) → Input/Output → MathI/DecimalO supaya jawaban keluar desimal; Number Format → Fix 4 supaya sama dengan empat digit tabel. Masukkan $\\sigma$, bukan $\\sigma ^{2}$, dan perhatikan urutannya: layar meminta $\\sigma$ sebelum $\\mu$. Inverse Normal selalu memakai luas di KIRI, jadi ekor kanan .05 berarti Area .95. Normal PD adalah tinggi kurva $f(x)$, bukan peluang. Binomial CD (meminta x, N dan p) dan Poisson CD (meminta x dan λ) memberi $B(x)$ dan $F(x)$ dengan cara sama. fx-82 atau fx-350 tidak punya menu Distribution: pakai tabel. Pastikan ujianmu mengizinkan kalkulator sebelum mengandalkannya."
+    }
+  },
+  {
+    "chapter": "S09. The Normal Distribution",
+    "title": "The 68-95-99.7 Rule",
+    "tag": "REMEMBER",
+    "body": "For every normal: about 68% within $1\\sigma$ of $\\mu$, 95% within $2\\sigma$, 99.7% within 3σ (exactly .6826, .9544, .9974).",
+    "quick_check": {
+      "q": "Share within $2\\sigma$ of $\\mu$ for a normal?",
+      "a": "About 95%."
+    },
+    "explain": "Analogy: Rings around a target: the first ring catches two thirds of the shots, the second almost all, the third nearly every one.\n\nExample: IQ-like scores $\\mu  = 100$, $\\sigma  = 15$: about 95% lie between 70 and 130. A value more than $2\\sigma$ from $\\mu$ is unusual.\n\nWhy: Standardising turns every normal into the same Z, so the same areas hold whatever $\\mu$ and $\\sigma$ are. Chebyshev only guarantees 75% within $2\\sigma$, because it must hold for every distribution.",
+    "id": {
+      "chapter": "S09. Distribusi Normal",
+      "title": "Aturan 68-95-99,7",
+      "body": "Untuk setiap normal: sekitar 68% dalam $1\\sigma$ dari $\\mu$, 95% dalam $2\\sigma$, 99,7% dalam 3σ (tepatnya .6826, .9544, .9974).",
+      "quick_check": {
+        "q": "Proporsi dalam $2\\sigma$ dari $\\mu$ untuk normal?",
+        "a": "Sekitar 95%."
+      },
+      "explain": "Analogi: Lingkaran di papan target: lingkaran pertama menangkap dua pertiga tembakan, yang kedua hampir semua, yang ketiga nyaris semuanya.\n\nContoh: Skor mirip $IQ \\mu  = 100$, $\\sigma  = 15$: sekitar 95% ada di antara 70 dan 130. Nilai lebih dari $2\\sigma$ dari $\\mu$ termasuk tidak biasa.\n\nKenapa: Standardisasi mengubah setiap normal jadi Z yang sama, jadi luasnya sama berapa pun $\\mu$ dan $\\sigma$. Chebyshev hanya menjamin 75% dalam $2\\sigma$, karena harus berlaku untuk semua distribusi."
+    }
+  },
+  {
+    "chapter": "S09. The Normal Distribution",
+    "title": "Centred Is Not Always Better",
+    "tag": "HOW",
+    "body": "Judge a process by the area inside the limits, not by its mean alone: a small $\\sigma$ can beat a perfectly centred mean.",
+    "quick_check": {
+      "q": "Corks 2.9–3.1: $\\mu  3.00/\\sigma  .10$ or $\\mu  3.04/\\sigma  .02$, which makes more good corks?",
+      "a": "$\\mu  3.04$, $\\sigma  .02$."
+    },
+    "explain": "Analogy: A precise archer slightly off-centre beats a wild archer aimed dead centre.\n\nExample: Corks must be 2.9–3.1 cm. Machine 1: $\\mu  = 3.00$, $\\sigma  = .10$, $z =$ ±1, .6826. Machine 2: $\\mu  = 3.04$, $\\sigma  = .02$, $z = -7$ and 3, .9987. Machine 2 wins.\n\nWhy: Even off centre, machine 2's nearer limit is still 3 standard deviations away, while machine 1's limits are only 1 away.",
+    "id": {
+      "chapter": "S09. Distribusi Normal",
+      "title": "Tepat di Tengah Belum Tentu Lebih Baik",
+      "body": "Nilai sebuah proses dari luas di dalam batas, bukan dari rata-ratanya saja: $\\sigma$ kecil bisa mengalahkan rata-rata yang tepat di tengah.",
+      "quick_check": {
+        "q": "Gabus 2,9–3,1: $\\mu  3{,}00/\\sigma  .10$ atau $\\mu  3{,}04/\\sigma  .02$, mana yang lebih banyak gabus baik?",
+        "a": "$\\mu  3{,}04$, $\\sigma  .02$."
+      },
+      "explain": "Analogi: Pemanah yang presisi tapi sedikit melenceng mengalahkan pemanah liar yang membidik tepat di tengah.\n\nContoh: Gabus harus 2,9–3,1 cm. Mesin 1: $\\mu  = 3{,}00$, $\\sigma  = .10$, $z =$ ±1, .6826. Mesin 2: $\\mu  = 3{,}04$, $\\sigma  = .02$, $z = -7$ dan 3, .9987. Mesin 2 menang.\n\nKenapa: Meski tidak di tengah, batas terdekat mesin 2 masih 3 simpangan baku jauhnya, sementara batas mesin 1 hanya 1."
+    }
+  },
+  {
+    "chapter": "S09. The Normal Distribution",
+    "title": "Chaining Normal and Binomial",
+    "tag": "HOW",
+    "body": "First one item with the normal, then many items with the binomial or a complement.",
+    "quick_check": {
+      "q": "One item fails with $p = .0004$. P(at least one of 5 fails)?",
+      "a": "$1 - .9996^{5} \\approx  .002$."
+    },
+    "explain": "Analogy: Find the chance one seed sprouts, then count how many of the packet sprout.\n\nExample: Hardness $N(70, 3^{2})$, 10 specimens, $Y =$ number below 73.84. One: $\\Phi (1.28) \\approx  .90$; ten: $Y \\sim  \\mathrm{Bin}(10, .9)$, $P(Y \\le  8) = .264$. Parachutes $N(200, 30^{2})$, damaged below 100 m: one $\\Phi (-3.33) = .0004$; at least one of five: $1 - .9996^{5} = .002$.\n\nWhy: Each item independently passes or fails with the same normal probability, which is exactly a binomial p.",
+    "id": {
+      "chapter": "S09. Distribusi Normal",
+      "title": "Merangkai Normal dan Binomial",
+      "body": "Pertama satu barang dengan normal, lalu banyak barang dengan binomial atau komplemen.",
+      "quick_check": {
+        "q": "Satu barang gagal dengan $p = .0004$. P(paling sedikit satu dari 5 gagal)?",
+        "a": "$1 - .9996^{5} \\approx  .002$."
+      },
+      "explain": "Analogi: Cari peluang satu biji tumbuh, lalu hitung berapa biji dalam satu bungkus yang tumbuh.\n\nContoh: Kekerasan $N(70, 3^{2})$, 10 spesimen, $Y =$ jumlah di bawah 73,84. Satu: $\\Phi (1{,}28) \\approx  .90$; sepuluh: $Y \\sim  \\mathrm{Bin}(10, .9)$, $P(Y \\le  8) = .264$. Parasut $N(200, 30^{2})$, rusak di bawah 100 m: satu $\\Phi (-3{,}33) = .0004$; paling sedikit satu dari lima: $1 - .9996^{5} = .002$.\n\nKenapa: Setiap barang secara bebas lolos atau gagal dengan peluang normal yang sama, dan itu persis p binomial."
+    }
+  },
+  {
+    "chapter": "S09. The Normal Distribution",
+    "title": "Normal Approximation to the Binomial",
+    "tag": "HOW",
+    "body": "$B(x; n, p) \\approx  \\Phi ((x + 0.5 - np)/\\sqrt{np(1 - p)})$ when $np \\ge  10$ and $n(1 - p) \\ge  10$.",
+    "quick_check": {
+      "q": "Continuity correction for 'fewer than 30'?",
+      "a": "29.5."
+    },
+    "formula": [
+      "B(x;n,p)\\approx\\Phi\\left(\\frac{x+0.5-np}{\\sqrt{np(1-p)}}\\right)"
+    ],
+    "explain": "Analogy: Each bar of the histogram is 1 wide, so the bar for 10 reaches from 9.5 to 10.5.\n\nExample: Financial aid $n = 50$, $p = .25$: $\\mu  = 12.5$, $\\sigma  = 3.06$. P(X ≤ 10) ≈ Φ((10.5 − 12.5)/3.06) = Φ(−.65) = .2578 (exact .2622). $P(5 \\le  X \\le  15)$: use 4.5 and 15.5, .8320 (exact .8348).\n\nWhy: The half-unit correction makes the smooth curve cover whole bars. 'At most 30' uses 30.5, but 'fewer than 30' uses 29.5.",
+    "id": {
+      "chapter": "S09. Distribusi Normal",
+      "title": "Pendekatan Normal untuk Binomial",
+      "body": "$B(x; n, p) \\approx  \\Phi ((x + 0{,}5 - np)/\\sqrt{np(1 - p)})$ jika $np \\ge  10$ dan $n(1 - p) \\ge  10$.",
+      "quick_check": {
+        "q": "Koreksi kontinuitas untuk 'kurang dari 30'?",
+        "a": "29,5."
+      },
+      "explain": "Analogi: Setiap batang histogram selebar 1, jadi batang untuk 10 membentang dari 9,5 sampai 10,5.\n\nContoh: Bantuan biaya $n = 50$, $p = .25$: $\\mu  = 12{,}5$, $\\sigma  = 3{,}06$. P(X ≤ 10) ≈ Φ((10,5 − 12,5)/3,06) = Φ(−.65) = .2578 (tepat .2622). $P(5 \\le  X \\le  15)$: pakai 4,5 dan 15,5, .8320 (tepat .8348).\n\nKenapa: Koreksi setengah satuan membuat kurva mulus menutupi batang yang utuh. 'Paling banyak 30' memakai 30,5, tetapi 'kurang dari 30' memakai 29,5."
+    }
+  },
+  {
+    "chapter": "S09. The Normal Distribution",
+    "title": "S09 Cheat Sheet",
+    "tag": "REMEMBER",
+    "body": "$z = (x - \\mu )/\\sigma$; $\\Phi$ gives the LEFT area.\nRight tail $1 - \\Phi$; between $\\Phi (b) - \\Phi (a)$.\nValue: $x = \\mu  + z\\sigma$.\nMiddle 90, 95, 99%: $z = 1.645$, 1.96, 2.58.\n68-95-99.7 within 1, 2, $3\\sigma$.\nCount: $\\mu  = np$, $\\sigma  = \\sqrt{np(1-p)}$, ±0.5, needs $np \\ge  10$ and $n(1-p) \\ge  10$.",
+    "quick_check": {
+      "q": "z for the middle 99%?",
+      "a": "2.58."
+    },
+    "id": {
+      "chapter": "S09. Distribusi Normal",
+      "title": "Ringkasan S09",
+      "body": "$z = (x - \\mu )/\\sigma$; $\\Phi$ memberi luas KIRI.\nEkor kanan $1 - \\Phi$; di antara $\\Phi (b) - \\Phi (a)$.\nNilai: $x = \\mu  + z\\sigma$.\n90, 95, 99% tengah: $z = 1{,}645$; 1,96; 2,58.\n68-95-99,7 dalam 1, 2, $3\\sigma$.\nHitungan: $\\mu  = np$, $\\sigma  = \\sqrt{np(1-p)}$, ±0,5, butuh $np \\ge  10$ dan $n(1-p) \\ge  10$.",
+      "quick_check": {
+        "q": "z untuk 99% tengah?",
+        "a": "2,58."
+      }
+    }
+  },
+  {
+    "chapter": "S10. Exponential, Gamma, and Other Continuous Distributions",
+    "title": "The Exponential Distribution",
+    "tag": "WHAT",
+    "body": "$f(x) = \\lambda e^{-\\lambda x}$ for $x \\ge  0$, $P(X > x) = e^{-\\lambda x}$, mean $= \\sigma  = 1/\\lambda$. $\\lambda$ is a rate, not the mean.",
+    "quick_check": {
+      "q": "Mean 6. $\\lambda$?",
+      "a": "1/6."
+    },
+    "formula": [
+      "f(x)=\\lambda e^{-\\lambda x},\\quad P(X>x)=e^{-\\lambda x},\\quad \\mu=\\sigma=1/\\lambda"
+    ],
+    "explain": "Analogy: The wait for the next bus when buses come at random: short waits are the most common.\n\nExample: Stress range with mean 6 MPa, so $\\lambda  = 1/6$: $P(X \\le  10) = 1 - e^{-10/6} = .811$; $P(5 \\le  X \\le  10) = e^{-5/6} - e^{-5/3} = .435 - .189 = .246$.\n\nWhy: The right tail is one power of e, so every probability is a difference of two exponentials. A large $\\lambda$ means events come often, so waits are short.",
+    "id": {
+      "chapter": "S10. Eksponensial, Gamma, dan Distribusi Kontinu Lainnya",
+      "title": "Distribusi Eksponensial",
+      "body": "$f(x) = \\lambda e^{-\\lambda x}$ untuk $x \\ge  0$, $P(X > x) = e^{-\\lambda x}$, rata-rata $= \\sigma  = 1/\\lambda$. $\\lambda$ adalah laju, bukan rata-rata.",
+      "quick_check": {
+        "q": "Rata-rata 6. $\\lambda$?",
+        "a": "1/6."
+      },
+      "explain": "Analogi: Menunggu bus berikutnya saat bus datang acak: tunggu yang singkat paling sering.\n\nContoh: Rentang tegangan dengan rata-rata 6 MPa, jadi $\\lambda  = 1/6$: $P(X \\le  10) = 1 - e^{-10/6} = .811$; $P(5 \\le  X \\le  10) = e^{-5/6} - e^{-5/3} = .435 - .189 = .246$.\n\nKenapa: Ekor kanannya satu pangkat e, jadi setiap peluang adalah selisih dua eksponensial. $\\lambda$ besar berarti kejadian sering datang, jadi tunggunya singkat."
+    }
+  },
+  {
+    "chapter": "S10. Exponential, Gamma, and Other Continuous Distributions",
+    "title": "Most Waits Are Shorter Than the Mean",
+    "tag": "REMEMBER",
+    "body": "Median $= \\ln  2/\\lambda  \\approx  .693/\\lambda$, below the mean $1/\\lambda$, and $P(X > \\mu ) = e^{-1} = .368$ for every exponential.",
+    "quick_check": {
+      "q": "Exponential: P(X > mean)?",
+      "a": "$e^{-1} = .368$."
+    },
+    "formula": [
+      "\\eta(p)=-\\frac{\\ln(1-p)}{\\lambda}"
+    ],
+    "explain": "Analogy: A few very long waits pull the average up, like one billionaire raising a town's average income.\n\nExample: Calls every 2 days on average $(\\lambda  = .5)$: median 1.386 days; 75th percentile $2 \\ln  4 = 2.77$ days, from $\\eta (p) = -\\ln (1 - p)/\\lambda$.\n\nWhy: The long right tail pulls the mean above the median. 'Half the values lie above the mean' holds only for symmetric models.",
+    "images": [
+      {
+        "src": "img/s10-exp.svg",
+        "caption": { "en": "Exponential: median below the mean", "id": "Eksponensial: median di bawah rata-rata" }
+      }
+    ],
+    "id": {
+      "chapter": "S10. Eksponensial, Gamma, dan Distribusi Kontinu Lainnya",
+      "title": "Kebanyakan Tunggu Lebih Singkat dari Rata-rata",
+      "body": "Median $= \\ln  2/\\lambda  \\approx  .693/\\lambda$, di bawah rata-rata $1/\\lambda$, dan $P(X > \\mu ) = e^{-1} = .368$ untuk setiap eksponensial.",
+      "quick_check": {
+        "q": "Eksponensial: P(X > rata-rata)?",
+        "a": "$e^{-1} = .368$."
+      },
+      "explain": "Analogi: Beberapa tunggu yang sangat lama menarik rata-rata ke atas, seperti satu miliarder yang menaikkan rata-rata pendapatan satu kota.\n\nContoh: Panggilan rata-rata tiap 2 hari $(\\lambda  = .5)$: median 1,386 hari; persentil ke$-75 2 \\ln  4 = 2{,}77$ hari, dari $\\eta (p) = -\\ln (1 - p)/\\lambda$.\n\nKenapa: Ekor kanan yang panjang menarik rata-rata di atas median. 'Setengah nilai di atas rata-rata' hanya berlaku untuk model simetris."
+    }
+  },
+  {
+    "chapter": "S10. Exponential, Gamma, and Other Continuous Distributions",
+    "title": "Exponential and Poisson Are One Process",
+    "tag": "HOW",
+    "body": "In a Poisson process with rate $\\alpha$, the count in time t is Poisson$(\\alpha t)$ and the wait for the next event is exponential with $\\lambda  = \\alpha$.",
+    "quick_check": {
+      "q": "Rate $\\alpha$. Distribution of the wait for the next event?",
+      "a": "Exponential with $\\lambda  = \\alpha$."
+    },
+    "explain": "Analogy: Two questions about the same rain: how many drops in a minute, and how long until the next drop.\n\nExample: Pulses at 6 per minute, no pulse in half a minute. Waiting: $e^{-6\\cdot 0.5} = .050$. Counting: Poisson(3) gives $p(0) = e^{-3} = .050$.\n\nWhy: 'The wait exceeds t' and 'zero events by time t' are the same event, so they must have the same probability.",
+    "id": {
+      "chapter": "S10. Eksponensial, Gamma, dan Distribusi Kontinu Lainnya",
+      "title": "Eksponensial dan Poisson Satu Proses",
+      "body": "Dalam proses Poisson dengan laju $\\alpha$, hitungan dalam waktu t adalah Poisson$(\\alpha t)$ dan tunggu untuk kejadian berikutnya eksponensial dengan $\\lambda  = \\alpha$.",
+      "quick_check": {
+        "q": "Laju $\\alpha$. Distribusi tunggu sampai kejadian berikutnya?",
+        "a": "Eksponensial dengan $\\lambda  = \\alpha$."
+      },
+      "explain": "Analogi: Dua pertanyaan tentang hujan yang sama: berapa tetes dalam semenit, dan berapa lama sampai tetes berikutnya.\n\nContoh: Pulsa 6 per menit, tidak ada pulsa dalam setengah menit. Menunggu: $e^{-6\\cdot 0{,}5} = .050$. Menghitung: Poisson(3) memberi $p(0) = e^{-3} = .050$.\n\nKenapa: 'Tunggu lebih dari t' dan 'nol kejadian sampai waktu t' adalah kejadian yang sama, jadi peluangnya pasti sama."
+    }
+  },
+  {
+    "chapter": "S10. Exponential, Gamma, and Other Continuous Distributions",
+    "title": "No Memory",
+    "tag": "REMEMBER",
+    "body": "$P(X \\ge  t_{0} + t | X \\ge  t_{0}) = e^{-\\lambda t} = P(X \\ge  t)$: a used exponential component is as good as new.",
+    "quick_check": {
+      "q": "An exponential part has worked 100 h. Is it more likely to fail in the next 50 h than a new one?",
+      "a": "No, equally likely."
+    },
+    "explain": "Analogy: A lottery ticket does not 'get due' after many losing draws; every draw starts fresh.\n\nExample: $\\lambda  = .01$ per hour, 50 more hours. Used (already 100 h): $P(X \\ge  150 | X \\ge  100) = e^{-.5} = .607$. New: $P(X \\ge  50) = e^{-.5} = .607$. Expected remaining life is still 100 hours.\n\nWhy: Dividing $e^{-\\lambda (t_{0}+t)}$ by $e^{-\\lambda t_{0}}$ leaves $e^{-\\lambda t}$: $t_{0}$ cancels. Real parts that wear out are not exponential; then use a Weibull, gamma or lognormal model.",
+    "id": {
+      "chapter": "S10. Eksponensial, Gamma, dan Distribusi Kontinu Lainnya",
+      "title": "Tanpa Ingatan",
+      "body": "$P(X \\ge  t_{0} + t | X \\ge  t_{0}) = e^{-\\lambda t} = P(X \\ge  t)$: komponen eksponensial bekas sama bagusnya dengan yang baru.",
+      "quick_check": {
+        "q": "Komponen eksponensial sudah bekerja 100 jam. Lebih mungkin rusak dalam 50 jam berikutnya dibanding yang baru?",
+        "a": "Tidak, sama mungkinnya."
+      },
+      "explain": "Analogi: Tiket lotre tidak jadi 'waktunya menang' setelah banyak kali kalah; setiap undian mulai dari nol.\n\nContoh: $\\lambda  = .01$ per jam, 50 jam lagi. Bekas (sudah 100 jam): $P(X \\ge  150 | X \\ge  100) = e^{-.5} = .607$. Baru: $P(X \\ge  50) = e^{-.5} = .607$. Sisa umur harapan tetap 100 jam.\n\nKenapa: Membagi $e^{-\\lambda (t_{0}+t)}$ dengan $e^{-\\lambda t_{0}}$ menyisakan $e^{-\\lambda t}$: $t_{0}$ saling menghapus. Komponen nyata yang aus bukan eksponensial; gunakan model Weibull, gamma, atau lognormal."
+    }
+  },
+  {
+    "chapter": "S10. Exponential, Gamma, and Other Continuous Distributions",
+    "title": "Components in Series",
+    "tag": "HOW",
+    "body": "n independent exponential parts in series, each with rate $\\lambda$: the system is exponential with rate $n\\lambda$.",
+    "quick_check": {
+      "q": "5 exponential parts in series, each mean 100 h. System mean?",
+      "a": "20 h."
+    },
+    "explain": "Analogy: A chain breaks at its weakest link, and more links mean more chances to break.\n\nExample: Five parts with $\\lambda  = .01$: P(system ≥ t) = (e^(−.01t))⁵ = e^(−.05t). One part lasts 100 h on average, the system only $1/.05 = 20 h$, and $P(X \\ge  20) = e^{-1} = .368$.\n\nWhy: The system works only while all parts work, so its survival is the product of their survivals; multiplying powers of e adds the rates.",
+    "id": {
+      "chapter": "S10. Eksponensial, Gamma, dan Distribusi Kontinu Lainnya",
+      "title": "Komponen Seri",
+      "body": "n komponen eksponensial bebas yang dirangkai seri, masing-masing laju $\\lambda$: sistemnya eksponensial dengan laju $n\\lambda$.",
+      "quick_check": {
+        "q": "5 komponen eksponensial seri, masing-masing rata-rata 100 jam. Rata-rata sistem?",
+        "a": "20 jam."
+      },
+      "explain": "Analogi: Rantai putus di mata rantai terlemah, dan makin banyak mata rantai makin banyak peluang putus.\n\nContoh: Lima komponen dengan $\\lambda  = .01$: P(sistem ≥ t) = (e^(−.01t))⁵ = e^(−.05t). Satu komponen rata-rata tahan 100 jam, sistemnya hanya $1/.05 = 20$ jam, dan $P(X \\ge  20) = e^{-1} = .368$.\n\nKenapa: Sistem bekerja hanya selama semua komponen bekerja, jadi ketahanannya adalah hasil kali ketahanan mereka; mengalikan pangkat e menjumlahkan lajunya."
+    }
+  },
+  {
+    "chapter": "S10. Exponential, Gamma, and Other Continuous Distributions",
+    "title": "The Gamma Distribution",
+    "tag": "WHAT",
+    "body": "Gamma$(\\alpha , \\beta )$: a flexible skewed shape with $E(X) = \\alpha \\beta$ and $V(X) = \\alpha \\beta ^{2}$. $\\alpha  = 1$ gives the exponential with $\\lambda  = 1/\\beta$.",
+    "quick_check": {
+      "q": "Gamma with mean 24 and $\\sigma  = 12$. $\\alpha$ and $\\beta$?",
+      "a": "$\\alpha  = 4$, $\\beta  = 6$."
+    },
+    "formula": [
+      "f(x)=\\frac{x^{\\alpha-1}e^{-x/\\beta}}{\\beta^\\alpha\\Gamma(\\alpha)}",
+      "E(X)=\\alpha\\beta,\\quad V(X)=\\alpha\\beta^2",
+      "P(X\\le x)=F(x/\\beta;\\alpha)"
+    ],
+    "explain": "Analogy: $\\alpha$ sets the shape like the mould of a cake, $\\beta$ stretches it like the size of the oven tray.\n\nExample: Transistor life mean 24, $\\sigma  = 12$: $\\beta  = \\sigma ^{2}/\\mu  = 144/24 = 6$ and $\\alpha  = \\mu /\\beta  = 4$. With the table: $P(12 \\le  X \\le  24) = F(4; 4) - F(2; 4) = .567 - .143 = .424$.\n\nWhy: The table is for $\\beta  = 1$, so divide x by $\\beta$ first, just as standardising does for the normal. $\\Gamma (n) = (n - 1)!$ and Γ(½) = √π.",
+    "images": [
+      {
+        "src": "img/s10-gamma.svg",
+        "caption": { "en": "Gamma shapes for α = 1, 2, 4", "id": "Bentuk gamma untuk α = 1, 2, 4" }
+      }
+    ],
+    "id": {
+      "chapter": "S10. Eksponensial, Gamma, dan Distribusi Kontinu Lainnya",
+      "title": "Distribusi Gamma",
+      "body": "Gamma$(\\alpha , \\beta )$: bentuk miring yang fleksibel dengan $E(X) = \\alpha \\beta$ dan $V(X) = \\alpha \\beta ^{2}$. $\\alpha  = 1$ memberi eksponensial dengan $\\lambda  = 1/\\beta$.",
+      "quick_check": {
+        "q": "Gamma dengan rata-rata 24 dan $\\sigma  = 12$. $\\alpha$ dan $\\beta$?",
+        "a": "$\\alpha  = 4$, $\\beta  = 6$."
+      },
+      "explain": "Analogi: $\\alpha$ menentukan bentuk seperti cetakan kue, $\\beta$ meregangkannya seperti ukuran loyang.\n\nContoh: Umur transistor rata-rata 24, $\\sigma  = 12$: $\\beta  = \\sigma ^{2}/\\mu  = 144/24 = 6$ dan $\\alpha  = \\mu /\\beta  = 4$. Dengan tabel: $P(12 \\le  X \\le  24) = F(4; 4) - F(2; 4) = .567 - .143 = .424$.\n\nKenapa: Tabel untuk $\\beta  = 1$, jadi bagi x dengan $\\beta$ dulu, sama seperti standardisasi untuk normal. $\\Gamma (n) = (n - 1)!$ dan Γ(½) = √π."
+    }
+  },
+  {
+    "chapter": "S10. Exponential, Gamma, and Other Continuous Distributions",
+    "title": "Waiting for the n-th Event",
+    "tag": "HOW",
+    "body": "The time to the n-th event of a Poisson process with rate $\\lambda$ is gamma with $\\alpha  = n$, β = 1/λ (Erlang), mean $n/\\lambda$.",
+    "quick_check": {
+      "q": "$\\lambda  = .5$ per minute. Mean time to the 10th customer?",
+      "a": "20 minutes."
+    },
+    "explain": "Analogy: Waiting for the 10th customer is ten exponential waits stacked one after another.\n\nExample: $\\lambda  = .5$ per minute, 10th customer: mean 20 min. $P(X \\le  30) = F(15; 10) = .930$. Same as Poisson(15): at least 10 customers by minute $30 = 1 - F(9; 15) = 1 - .070 = .930$.\n\nWhy: 'The n-th event by time t' means 'at least n events in time t'. One rate $\\lambda$, three questions: how many (Poisson), the next one (exponential), the n-th one (gamma).",
+    "id": {
+      "chapter": "S10. Eksponensial, Gamma, dan Distribusi Kontinu Lainnya",
+      "title": "Menunggu Kejadian ke-n",
+      "body": "Waktu sampai kejadian ke-n dari proses Poisson dengan laju $\\lambda$ adalah gamma dengan $\\alpha  = n$, β = 1/λ (Erlang), rata-rata $n/\\lambda$.",
+      "quick_check": {
+        "q": "$\\lambda  = .5$ per menit. Rata-rata waktu sampai pelanggan ke-10?",
+        "a": "20 menit."
+      },
+      "explain": "Analogi: Menunggu pelanggan ke-10 adalah sepuluh tunggu eksponensial yang ditumpuk berurutan.\n\nContoh: $\\lambda  = .5$ per menit, pelanggan ke-10: rata-rata 20 menit. $P(X \\le  30) = F(15; 10) = .930$. Sama dengan Poisson(15): paling sedikit 10 pelanggan sampai menit $30 = 1 - F(9; 15) = 1 - .070 = .930$.\n\nKenapa: 'Kejadian ke-n sampai waktu t' berarti 'paling sedikit n kejadian dalam waktu t'. Satu laju $\\lambda$, tiga pertanyaan: berapa banyak (Poisson), yang berikutnya (eksponensial), yang ke-n (gamma)."
+    }
+  },
+  {
+    "chapter": "S10. Exponential, Gamma, and Other Continuous Distributions",
+    "title": "Weibull, Lognormal, Beta, Chi-squared",
+    "tag": "WHAT",
+    "body": "Know each family's values and its cdf route: Weibull $F = 1 - e^{-(x/\\beta )^\\alpha }$; lognormal $F = \\Phi ((\\ln  x - \\mu )/\\sigma )$; beta on [A, B], mean $A + (B - A)\\alpha /(\\alpha  + \\beta )$; chi-squared $\\nu  =$ gamma with $\\alpha  = \\nu /2$, $\\beta  = 2$.",
+    "quick_check": {
+      "q": "Lognormal: do $\\mu$ and $\\sigma$ describe X or ln X?",
+      "a": "ln X."
+    },
+    "explain": "Analogy: Specialised tools: Weibull for wear, lognormal for sizes, beta for proportions, chi-squared for inference.\n\nExample: Weibull $\\alpha  = 2$, $\\beta  = 10$: $P(X \\le  10) = 1 - e^{-1} = .632$. Lognormal pit depth $\\mu  = .353$, $\\sigma  = .754$: $P(1 \\le  X \\le  2) = \\Phi (.45) - \\Phi (-.47) = .354$; median $e^.353 = 1.42$, mean 1.89. Beta on [2, 5], $\\alpha  = 2$, $\\beta  = 3$: mean $2 + 3(2/5) = 3.2$ days.\n\nWhy: In the lognormal, $\\mu$ and $\\sigma$ describe ln X, not X, so take logs first. Write $(x/\\beta )^\\alpha$ carefully: divide first, then raise to the power.",
+    "id": {
+      "chapter": "S10. Eksponensial, Gamma, dan Distribusi Kontinu Lainnya",
+      "title": "Weibull, Lognormal, Beta, Chi-kuadrat",
+      "body": "Kenali nilai dan jalur cdf tiap keluarga: Weibull $F = 1 - e^{-(x/\\beta )^\\alpha }$; lognormal $F = \\Phi ((\\ln  x - \\mu )/\\sigma )$; beta di [A, B], rata-rata $A + (B - A)\\alpha /(\\alpha  + \\beta )$; chi-kuadrat $\\nu  =$ gamma dengan $\\alpha  = \\nu /2$, $\\beta  = 2$.",
+      "quick_check": {
+        "q": "Lognormal: $\\mu$ dan $\\sigma$ menggambarkan X atau ln X?",
+        "a": "ln X."
+      },
+      "explain": "Analogi: Alat khusus: Weibull untuk keausan, lognormal untuk ukuran, beta untuk proporsi, chi-kuadrat untuk inferensi.\n\nContoh: Weibull $\\alpha  = 2$, $\\beta  = 10$: $P(X \\le  10) = 1 - e^{-1} = .632$. Kedalaman lubang lognormal $\\mu  = .353$, $\\sigma  = .754$: $P(1 \\le  X \\le  2) = \\Phi (.45) - \\Phi (-.47) = .354$; median $e^.353 = 1{,}42$, rata-rata 1,89. Beta di [2, 5], $\\alpha  = 2$, $\\beta  = 3$: rata-rata $2 + 3(2/5) = 3{,}2$ hari.\n\nKenapa: Pada lognormal, $\\mu$ dan $\\sigma$ menggambarkan ln X, bukan X, jadi ambil log dulu. Tulis $(x/\\beta )^\\alpha$ dengan hati-hati: bagi dulu, baru pangkatkan."
+    }
+  },
+  {
+    "chapter": "S10. Exponential, Gamma, and Other Continuous Distributions",
+    "title": "The Mean Alone Does Not Fix a Probability",
+    "tag": "HOW",
+    "body": "Three models with mean 1 hour give different $P(X \\le  1)$: uniform [0, 2] .500, exponential .632, gamma $(\\alpha  = 2, \\beta  = .5) .594$.",
+    "quick_check": {
+      "q": "Uniform [0, 2], exponential, gamma, all mean 1. Largest $P(X \\le  1)$?",
+      "a": "Exponential (.632)."
+    },
+    "explain": "Analogy: Two classes can share the same average grade and still have very different shares of passes.\n\nExample: To choose a family, ask: which values are possible (all reals, $x \\ge  0$, or an interval)? Symmetric or skewed? Does the story mention a Poisson process, a proportion or a normal logarithm?\n\nWhy: The longer the right tail, the more the mean is pulled up, and the more values sit below it.",
+    "id": {
+      "chapter": "S10. Eksponensial, Gamma, dan Distribusi Kontinu Lainnya",
+      "title": "Rata-rata Saja Tidak Menentukan Peluang",
+      "body": "Tiga model dengan rata-rata 1 jam memberi $P(X \\le  1)$ yang berbeda: uniform [0, 2] .500, eksponensial .632, gamma $(\\alpha  = 2, \\beta  = .5) .594$.",
+      "quick_check": {
+        "q": "Uniform [0, 2], eksponensial, gamma, semua rata-rata 1. $P(X \\le  1)$ terbesar?",
+        "a": "Eksponensial (.632)."
+      },
+      "explain": "Analogi: Dua kelas bisa punya rata-rata nilai yang sama tetapi proporsi lulus yang sangat berbeda.\n\nContoh: Untuk memilih keluarga, tanya: nilai apa yang mungkin (semua real, $x \\ge  0$, atau interval)? Simetris atau miring? Apakah ceritanya menyebut proses Poisson, proporsi, atau logaritma normal?\n\nKenapa: Makin panjang ekor kanan, makin tertarik rata-rata ke atas, dan makin banyak nilai di bawahnya."
+    }
+  },
+  {
+    "chapter": "S10. Exponential, Gamma, and Other Continuous Distributions",
+    "title": "S10 Cheat Sheet",
+    "tag": "REMEMBER",
+    "body": "Exponential: $P(X > x) = e^{-\\lambda x}$, mean $1/\\lambda$, median .$693/\\lambda$, no memory.\nSeries of n: rate $n\\lambda$.\nGamma: mean $\\alpha \\beta$, variance $\\alpha \\beta ^{2}$; $P(X \\le  x) = F(x/\\beta ; \\alpha )$.\nn-th event: gamma $\\alpha  = n$, $\\beta  = 1/\\lambda$.\nWeibull $1 - e^{-(x/\\beta )^\\alpha }$; lognormal $\\Phi ((\\ln  x - \\mu )/\\sigma )$.",
+    "quick_check": {
+      "q": "Gamma mean and variance?",
+      "a": "$\\alpha \\beta$ and $\\alpha \\beta ^{2}$."
+    },
+    "id": {
+      "chapter": "S10. Eksponensial, Gamma, dan Distribusi Kontinu Lainnya",
+      "title": "Ringkasan S10",
+      "body": "Eksponensial: $P(X > x) = e^{-\\lambda x}$, rata-rata $1/\\lambda$, median .$693/\\lambda$, tanpa ingatan.\nSeri n komponen: laju $n\\lambda$.\nGamma: rata-rata $\\alpha \\beta$, varians $\\alpha \\beta ^{2}$; $P(X \\le  x) = F(x/\\beta ; \\alpha )$.\nKejadian ke-n: gamma $\\alpha  = n$, $\\beta  = 1/\\lambda$.\nWeibull $1 - e^{-(x/\\beta )^\\alpha }$; lognormal $\\Phi ((\\ln  x - \\mu )/\\sigma )$.",
+      "quick_check": {
+        "q": "Rata-rata dan varians gamma?",
+        "a": "$\\alpha \\beta$ dan $\\alpha \\beta ^{2}$."
+      }
+    }
+  },
+  {
+    "chapter": "S11. Joint Probability Distributions",
+    "title": "The Joint PMF",
+    "tag": "WHAT",
+    "body": "p(x, y) = P(X = x and Y = y) gives every pair a probability; the whole table adds to 1, and an event is a set of cells.",
+    "quick_check": {
+      "q": "Must each row of a joint table add to 1?",
+      "a": "No, only the whole table."
+    },
+    "explain": "Analogy: A seating chart: each seat (row, column) has its own chance of being taken.\n\nExample: Deductibles X (auto: 100, 500, 1000) and Y (home: 500, 1000, 5000), rows .30 .05 0 / .15 .20 .05 / .10 .10 .05. $P(X = Y) = .15 + .10 = .25$; $P(X \\ge  500) =$ bottom two rows $= .65$.\n\nWhy: Each cell is one outcome of the pair, so an event is just the cells where it happens. Shade them first, then add. Only the whole table adds to 1, not each row.",
+    "id": {
+      "chapter": "S11. Distribusi Peluang Bersama",
+      "title": "PMF Bersama",
+      "body": "p(x, y) = P(X = x dan Y = y) memberi setiap pasangan sebuah peluang; seluruh tabel berjumlah 1, dan sebuah kejadian adalah sekumpulan sel.",
+      "quick_check": {
+        "q": "Apakah setiap baris tabel bersama harus berjumlah 1?",
+        "a": "Tidak, hanya seluruh tabel."
+      },
+      "explain": "Analogi: Denah tempat duduk: setiap kursi (baris, kolom) punya peluang sendiri untuk ditempati.\n\nContoh: Potongan X (mobil: 100, 500, 1000) dan Y (rumah: 500, 1000, 5000), baris .30 .05 0 / .15 .20 .05 / .10 .10 .05. $P(X = Y) = .15 + .10 = .25$; $P(X \\ge  500) =$ dua baris bawah $= .65$.\n\nKenapa: Setiap sel adalah satu hasil pasangan, jadi kejadian hanyalah sel-sel tempat ia terjadi. Arsir dulu, lalu jumlahkan. Hanya seluruh tabel yang berjumlah 1, bukan setiap baris."
+    }
+  },
+  {
+    "chapter": "S11. Joint Probability Distributions",
+    "title": "Marginal Distributions",
+    "tag": "HOW",
+    "body": "Add across a row to get $p_{X}(x)$, down a column to get $p_{Y}(y)$.",
+    "quick_check": {
+      "q": "How do you get pX from the joint table?",
+      "a": "Add each row."
+    },
+    "formula": [
+      "p_X(x)=\\sum_y p(x,y)"
+    ],
+    "explain": "Analogy: Totals written in the margin of the table, hence the name.\n\nExample: Deductibles: $p_{X} = .35$, .40, .25 and $p_{Y} = .55$, .35, .10. An event about X alone needs only pX.\n\nWhy: Summing over all y collects every way $X = x$ can happen. Marginals come from the joint table, but the joint table cannot be rebuilt from the marginals unless X and Y are independent.",
+    "id": {
+      "chapter": "S11. Distribusi Peluang Bersama",
+      "title": "Distribusi Marginal",
+      "body": "Jumlahkan sepanjang baris untuk $p_{X}(x)$, sepanjang kolom untuk $p_{Y}(y)$.",
+      "quick_check": {
+        "q": "Bagaimana mendapat pX dari tabel bersama?",
+        "a": "Jumlahkan tiap baris."
+      },
+      "explain": "Analogi: Total yang ditulis di pinggir (margin) tabel, karena itu namanya.\n\nContoh: Potongan: $p_{X} = .35$, .40, .25 dan $p_{Y} = .55$, .35, .10. Kejadian tentang X saja hanya butuh pX.\n\nKenapa: Menjumlahkan semua y mengumpulkan semua cara $X = x$ bisa terjadi. Marginal berasal dari tabel bersama, tetapi tabel bersama tidak bisa dibangun ulang dari marginal kecuali X dan Y saling bebas."
+    }
+  },
+  {
+    "chapter": "S11. Joint Probability Distributions",
+    "title": "Independence Needs Every Cell",
+    "tag": "REMEMBER",
+    "body": "X and Y are independent only if $p(x, y) = p_{X}(x)\\cdot p_{Y}(y)$ for every pair. One failing cell proves dependence.",
+    "quick_check": {
+      "q": "One cell matches pX·pY. Are X and Y independent?",
+      "a": "Not enough: check every cell."
+    },
+    "explain": "Analogy: One honest answer does not make a witness honest; one lie is enough to doubt them.\n\nExample: Rows .10 .10 / .10 .30 / .30 .10, $p_{X} = .2$, .4, .4, $p_{Y} = .5$, .5. Cell (0, 0): .$2\\cdot .5 = .10$ ✓. Cell (1, 0): .$4\\cdot .5 = .20$, but the table says .10 ✗, so dependent.\n\nWhy: Fast test: a 0 cell whose row and column totals are positive means dependent, because the product cannot be 0. In the deductible table $p(100, 5000) = 0$ but $(.35)(.10) \\ne  0$.",
+    "id": {
+      "chapter": "S11. Distribusi Peluang Bersama",
+      "title": "Kebebasan Butuh Setiap Sel",
+      "body": "X dan Y saling bebas hanya jika $p(x, y) = p_{X}(x)\\cdot p_{Y}(y)$ untuk setiap pasangan. Satu sel yang gagal membuktikan ketergantungan.",
+      "quick_check": {
+        "q": "Satu sel cocok dengan pX·pY. Apakah X dan Y saling bebas?",
+        "a": "Belum cukup: cek setiap sel."
+      },
+      "explain": "Analogi: Satu jawaban jujur tidak membuat saksi jujur; satu kebohongan cukup untuk meragukannya.\n\nContoh: Baris .10 .10 / .10 .30 / .30 .10, $p_{X} = .2$, .4, .4, $p_{Y} = .5$, .5. Sel (0, 0): .$2\\cdot .5 = .10$ ✓. Sel (1, 0): .$4\\cdot .5 = .20$, tetapi tabel .10 ✗, jadi bergantung.\n\nKenapa: Tes cepat: sel bernilai 0 dengan total baris dan kolom positif berarti bergantung, karena hasil kalinya tidak mungkin 0. Di tabel potongan $p(100, 5000) = 0$ tetapi $(.35)(.10) \\ne  0$."
+    }
+  },
+  {
+    "chapter": "S11. Joint Probability Distributions",
+    "title": "Building a Table by Multiplying",
+    "tag": "HOW",
+    "body": "If X and Y are independent, every cell is $p_{X}(x)\\cdot p_{Y}(y)$. If Y depends on X, use $p(x, y) = p_{X}(x)\\cdot p(y | x)$.",
+    "quick_check": {
+      "q": "Independent, $p_{X}(2) = .3$, $p_{Y}(1) = .3$. $p(2, 1)$?",
+      "a": ".09."
+    },
+    "explain": "Analogy: Two dice thrown separately: the chance of a pair is just the product of the two chances.\n\nExample: Hospitals, $p_{X} = .1$, .2, .3, .2, .2 and $p_{Y} = .1$, .3, .4, .2: $p(2, 1) = .3\\cdot .3 = .09$; $P(X \\le  1, Y \\le  1) = (.3)(.4) = .12$; at least one empty $= .1 + .1 - .01 = .19$. Cameras: $P(X = 4, Y = 2) = .15\\cdot C(4{,}2)(.6)^{2}(.4)^{2} = .0518$.\n\nWhy: Independence means knowing X tells you nothing about Y, so you just multiply. Decide first whether the second variable depends on the first.",
+    "id": {
+      "chapter": "S11. Distribusi Peluang Bersama",
+      "title": "Membangun Tabel dengan Mengalikan",
+      "body": "Jika X dan Y saling bebas, setiap sel adalah $p_{X}(x)\\cdot p_{Y}(y)$. Jika Y bergantung pada X, pakai $p(x, y) = p_{X}(x)\\cdot p(y | x)$.",
+      "quick_check": {
+        "q": "Bebas, $p_{X}(2) = .3$, $p_{Y}(1) = .3$. $p(2, 1)$?",
+        "a": ".09."
+      },
+      "explain": "Analogi: Dua dadu dilempar terpisah: peluang sepasang hasil hanyalah hasil kali dua peluangnya.\n\nContoh: Rumah sakit, $p_{X} = .1$, .2, .3, .2, .2 dan $p_{Y} = .1$, .3, .4, .2: $p(2, 1) = .3\\cdot .3 = .09$; $P(X \\le  1, Y \\le  1) = (.3)(.4) = .12$; paling sedikit satu kosong $= .1 + .1 - .01 = .19$. Kamera: $P(X = 4, Y = 2) = .15\\cdot C(4{,}2)(.6)^{2}(.4)^{2} = .0518$.\n\nKenapa: Kebebasan berarti mengetahui X tidak memberi tahu apa pun tentang Y, jadi tinggal kalikan. Putuskan dulu apakah variabel kedua bergantung pada yang pertama."
+    }
+  },
+  {
+    "chapter": "S11. Joint Probability Distributions",
+    "title": "Joint Densities: Probability Is Volume",
+    "tag": "WHAT",
+    "body": "For two continuous variables, $P[(X, Y) \\in  A] = ∬_A f(x, y) dx dy$; a marginal integrates the other variable out.",
+    "quick_check": {
+      "q": "$f = 24xy$ on the triangle $x + y \\le  1$. Inner limits for y?",
+      "a": "0 to 1 − x."
+    },
+    "formula": [
+      "f_X(x)=\\int f(x,y)\\,dy"
+    ],
+    "explain": "Analogy: A sheet of dough of uneven thickness: the dough over a region is its volume.\n\nExample: Bank windows $f = (6/5)(x + y^{2})$ on the unit square: total 1. Marginal $f_{X}(x) = (6/5)x + 2/5$. Mixed nuts $f = 24xy$ on x, $y \\ge  0$, $x + y \\le  1$: $f_{X}(x) = \\int _{0}^{1-x} 24xy dy = 12x(1 - x)^{2}$, and $P(X + Y \\le  .5) = 1/16$.\n\nWhy: Draw the region, write the limits, integrate inside first. On a triangle the inner limit depends on the outer variable: letting y run 0 to 1 would cover the whole square and give 6, not 1.",
+    "id": {
+      "chapter": "S11. Distribusi Peluang Bersama",
+      "title": "Densitas Bersama: Peluang adalah Volume",
+      "body": "Untuk dua variabel kontinu, $P[(X, Y) \\in  A] = ∬_A f(x, y) dx dy$; marginal mengintegralkan variabel lainnya.",
+      "quick_check": {
+        "q": "$f = 24xy$ di segitiga $x + y \\le  1$. Batas dalam untuk y?",
+        "a": "0 sampai 1 − x."
+      },
+      "explain": "Analogi: Lembaran adonan yang tebalnya tidak rata: adonan di atas suatu daerah adalah volumenya.\n\nContoh: Loket bank $f = (6/5)(x + y^{2})$ di persegi satuan: total 1. Marginal $f_{X}(x) = (6/5)x + 2/5$. Kacang campur $f = 24xy$ di x, $y \\ge  0$, $x + y \\le  1$: $f_{X}(x) = \\int _{0}^{1-x} 24xy dy = 12x(1 - x)^{2}$, dan $P(X + Y \\le  .5) = 1/16$.\n\nKenapa: Gambar daerahnya, tulis batasnya, integralkan bagian dalam dulu. Di segitiga, batas dalam bergantung pada variabel luar: membiarkan y dari 0 ke 1 akan menutupi seluruh persegi dan memberi 6, bukan 1."
+    }
+  },
+  {
+    "chapter": "S11. Joint Probability Distributions",
+    "title": "Continuous Independence",
+    "tag": "REMEMBER",
+    "body": "Continuous X and Y are independent when $f(x, y) = g(x)h(y)$ AND the region is a rectangle.",
+    "quick_check": {
+      "q": "$f = 24xy$ on a triangle. Independent?",
+      "a": "No, the region is not a rectangle."
+    },
+    "explain": "Analogy: On a triangle, a large x leaves little room for y, so they are tied together.\n\nExample: $(6/5)(x + y^{2})$ on the square: no product, dependent. 24xy on the triangle: product but not a rectangle, dependent. $e^{-x-y}$ on x, $y \\ge  0$: independent. Two lifetimes with means 1000 and 1200 h: P(both ≥ 1500) = e^(−1.5)e^(−1.25) = .0639.\n\nWhy: Knowing X limits which Y are possible on a triangle or disc, and that alone is dependence.",
+    "id": {
+      "chapter": "S11. Distribusi Peluang Bersama",
+      "title": "Kebebasan untuk Kontinu",
+      "body": "X dan Y kontinu saling bebas jika $f(x, y) = g(x)h(y)$ DAN daerahnya persegi panjang.",
+      "quick_check": {
+        "q": "$f = 24xy$ di segitiga. Bebas?",
+        "a": "Tidak, daerahnya bukan persegi panjang."
+      },
+      "explain": "Analogi: Di segitiga, x yang besar menyisakan sedikit ruang untuk y, jadi keduanya terikat.\n\nContoh: $(6/5)(x + y^{2})$ di persegi: bukan hasil kali, bergantung. 24xy di segitiga: hasil kali tetapi bukan persegi panjang, bergantung. $e^{-x-y}$ di x, $y \\ge  0$: bebas. Dua umur dengan rata-rata 1000 dan 1200 jam: P(keduanya ≥ 1500) = e^(−1,5)e^(−1,25) = .0639.\n\nKenapa: Mengetahui X membatasi Y yang mungkin di segitiga atau cakram, dan itu saja sudah ketergantungan."
+    }
+  },
+  {
+    "chapter": "S11. Joint Probability Distributions",
+    "title": "Conditional Distributions",
+    "tag": "HOW",
+    "body": "$p(y | x) = p(x, y)/p_{X}(x)$: take one row and divide by its total. Same for densities: $f(y | x) = f(x, y)/f_{X}(x)$.",
+    "quick_check": {
+      "q": "Row .08, .20, .06. $P(Y = 1 | X = 1)$?",
+      "a": "10/17."
+    },
+    "formula": [
+      "p_{Y|X}(y\\mid x)=\\frac{p(x,y)}{p_X(x)}"
+    ],
+    "explain": "Analogy: Zooming in on one row of the table and treating it as the whole world.\n\nExample: Petrol station, row $X = 1$ is .08 .20 .06 with total .34: given $X = 1$, $Y = 0$, 1, 2 has 4/17, 10/17, 3/17. Bank: $P(Y \\le  .5 | X = .8) = .390$ against $P(Y \\le  .5) = .350$.\n\nWhy: Once $X = x$ is known, only that row can happen, so its cells are rescaled to add to 1. If X and Y are independent, every conditional equals the marginal.",
+    "id": {
+      "chapter": "S11. Distribusi Peluang Bersama",
+      "title": "Distribusi Bersyarat",
+      "body": "$p(y | x) = p(x, y)/p_{X}(x)$: ambil satu baris dan bagi dengan totalnya. Sama untuk densitas: $f(y | x) = f(x, y)/f_{X}(x)$.",
+      "quick_check": {
+        "q": "Baris .08, .20, .06. $P(Y = 1 | X = 1)$?",
+        "a": "10/17."
+      },
+      "explain": "Analogi: Memperbesar satu baris tabel dan menganggapnya sebagai seluruh dunia.\n\nContoh: Pom bensin, baris $X = 1$ adalah .08 .20 .06 dengan total .34: diketahui $X = 1$, $Y = 0$, 1, 2 punya 4/17, 10/17, 3/17. Bank: $P(Y \\le  .5 | X = .8) = .390$ dibanding $P(Y \\le  .5) = .350$.\n\nKenapa: Setelah $X = x$ diketahui, hanya baris itu yang bisa terjadi, jadi selnya diskalakan ulang supaya berjumlah 1. Jika X dan Y bebas, setiap distribusi bersyarat sama dengan marginalnya."
+    }
+  },
+  {
+    "chapter": "S11. Joint Probability Distributions",
+    "title": "Constant Density: Probability Is an Area Ratio",
+    "tag": "HOW",
+    "body": "If the joint density is constant, $P(A) =$ area of A ÷ area of the whole region.",
+    "quick_check": {
+      "q": "Probability the two friends meet?",
+      "a": "$11/36 \\approx  .306$."
+    },
+    "explain": "Analogy: Throwing darts blindly at a board: the chance of a zone is its share of the board.\n\nExample: Two friends arrive uniformly between 5:00 and 6:00 and each waits 10 minutes. They meet when $|x - y| \\le  1/6$: 1 − 2·½$(5/6)^{2} = 1 - 25/36 = 11/36 \\approx  .306$.\n\nWhy: The band is not a rectangle of width 1/3: its corners are cut off, so 1/3 is slightly too big. The two missing corners are triangles with legs 5/6.",
+    "images": [
+      {
+        "src": "img/s11-meet.svg",
+        "caption": { "en": "They meet in the shaded band |x − y| ≤ 1/6", "id": "Mereka bertemu di pita terarsir |x − y| ≤ 1/6" }
+      }
+    ],
+    "id": {
+      "chapter": "S11. Distribusi Peluang Bersama",
+      "title": "Densitas Konstan: Peluang adalah Rasio Luas",
+      "body": "Jika densitas bersama konstan, $P(A) =$ luas A ÷ luas seluruh daerah.",
+      "quick_check": {
+        "q": "Peluang dua teman bertemu?",
+        "a": "$11/36 \\approx  .306$."
+      },
+      "explain": "Analogi: Melempar anak panah dengan mata tertutup ke papan: peluang suatu zona adalah bagiannya dari papan.\n\nContoh: Dua teman datang uniform antara 5:00 dan 6:00 dan masing-masing menunggu 10 menit. Mereka bertemu jika $|x - y| \\le  1/6$: 1 − 2·½$(5/6)^{2} = 1 - 25/36 = 11/36 \\approx  .306$.\n\nKenapa: Pitanya bukan persegi panjang selebar 1/3: sudutnya terpotong, jadi 1/3 sedikit terlalu besar. Dua sudut yang hilang adalah segitiga dengan kaki 5/6."
+    }
+  },
+  {
+    "chapter": "S11. Joint Probability Distributions",
+    "title": "S11 Cheat Sheet",
+    "tag": "REMEMBER",
+    "body": "Event $=$ set of cells; add them (∬ f for continuous).\nMarginal: row/column total, $\\int  f dy$.\nIndependent: EVERY cell $= p_{X}\\cdot p_{Y}$; continuous: product form on a rectangle.\nConditional: row ÷ row total.\nConstant density: area ratio.",
+    "quick_check": {
+      "q": "How do you get a conditional distribution from a joint table?",
+      "a": "Divide the row by its total."
+    },
+    "id": {
+      "chapter": "S11. Distribusi Peluang Bersama",
+      "title": "Ringkasan S11",
+      "body": "Kejadian $=$ sekumpulan sel; jumlahkan (∬ f untuk kontinu).\nMarginal: total baris/kolom, $\\int  f dy$.\nBebas: SETIAP sel $= p_{X}\\cdot p_{Y}$; kontinu: bentuk hasil kali di persegi panjang.\nBersyarat: baris ÷ total baris.\nDensitas konstan: rasio luas.",
+      "quick_check": {
+        "q": "Bagaimana mendapat distribusi bersyarat dari tabel bersama?",
+        "a": "Bagi baris dengan totalnya."
+      }
+    }
+  },
+  {
+    "chapter": "S12. Covariance, Correlation, and Linear Combinations",
+    "title": "Expected Value of h(X, Y)",
+    "tag": "HOW",
+    "body": "$E[h(X, Y)] = \\sum  h(x, y)\\cdot p(x, y)$: compute h in every cell, weight by the cell, add.",
+    "quick_check": {
+      "q": "$E(X) = 5.55$, $E(Y) = 8.55$. $E(X + Y)$?",
+      "a": "14.10."
+    },
+    "formula": [
+      "E[h(X,Y)]=\\sum_x\\sum_y h(x,y)\\,p(x,y)"
+    ],
+    "explain": "Analogy: Grading every possible pair of exam parts and averaging the grades with their chances.\n\nExample: Two quiz parts: $E(X) = 5.55$, $E(Y) = 8.55$, so $E(X + Y) = 14.10$. The best part: $E[\\max (X, Y)] = 9.60$, not $\\max (5.55, 8.55) = 8.55$.\n\nWhy: Only linear functions may be applied to the means. max picks the better part in each cell, which is often not the part with the better mean.",
+    "id": {
+      "chapter": "S12. Kovarians, Korelasi, dan Kombinasi Linear",
+      "title": "Nilai Harapan h(X, Y)",
+      "body": "$E[h(X, Y)] = \\sum  h(x, y)\\cdot p(x, y)$: hitung h di setiap sel, bobot dengan selnya, jumlahkan.",
+      "quick_check": {
+        "q": "$E(X) = 5{,}55$, $E(Y) = 8{,}55$. $E(X + Y)$?",
+        "a": "14,10."
+      },
+      "explain": "Analogi: Menilai setiap kemungkinan pasangan bagian ujian dan merata-ratakan nilainya dengan peluangnya.\n\nContoh: Dua bagian kuis: $E(X) = 5{,}55$, $E(Y) = 8{,}55$, jadi $E(X + Y) = 14{,}10$. Bagian terbaik: $E[\\max (X, Y)] = 9{,}60$, bukan $\\max (5{,}55; 8{,}55) = 8{,}55$.\n\nKenapa: Hanya fungsi linear yang boleh diterapkan ke rata-rata. max memilih bagian yang lebih baik di setiap sel, yang sering bukan bagian dengan rata-rata lebih baik."
+    }
+  },
+  {
+    "chapter": "S12. Covariance, Correlation, and Linear Combinations",
+    "title": "Covariance",
+    "tag": "WHAT",
+    "body": "$\\mathrm{Cov}(X, Y) = E[(X - \\mu_{X})(Y - \\mu_{Y})] = E(XY) - \\mu_{X}\\mu_{Y}$: positive when both tend to be large together, negative when one goes up as the other goes down.",
+    "quick_check": {
+      "q": "$\\mathrm{Cov}(X, X)$?",
+      "a": "$V(X)$."
+    },
+    "formula": [
+      "\\mathrm{Cov}(X,Y)=E(XY)-\\mu_X\\mu_Y"
+    ],
+    "explain": "Analogy: Ice cream sales and temperature rise together; coat sales and temperature move in opposite directions.\n\nExample: Deductibles: $E(XY) = 682{,}500$, $\\mu_{X} = 485$, $\\mu_{Y} = 1125$, Cov = 682,500 − 545,625 = 136,875 (positive). Quiz parts: 44.25 − (5.55)(8.55) = −3.20 (negative).\n\nWhy: When both are above their means (or both below), the product of deviations is positive. $\\mathrm{Cov}(X, X) = V(X)$. But $\\mathrm{Cov}(aX + b, cY + d) = ac\\cdot \\mathrm{Cov}(X, Y)$: in cents instead of dollars it is 10,000 times larger, so its size says nothing about strength.",
+    "id": {
+      "chapter": "S12. Kovarians, Korelasi, dan Kombinasi Linear",
+      "title": "Kovarians",
+      "body": "$\\mathrm{Cov}(X, Y) = E[(X - \\mu_{X})(Y - \\mu_{Y})] = E(XY) - \\mu_{X}\\mu_{Y}$: positif jika keduanya cenderung besar bersama, negatif jika yang satu naik saat yang lain turun.",
+      "quick_check": {
+        "q": "$\\mathrm{Cov}(X, X)$?",
+        "a": "$V(X)$."
+      },
+      "explain": "Analogi: Penjualan es krim dan suhu naik bersama; penjualan jaket dan suhu bergerak berlawanan.\n\nContoh: Potongan: $E(XY) = 682.500$, $\\mu_{X} = 485$, $\\mu_{Y} = 1125$, Cov = 682.500 − 545.625 = 136.875 (positif). Bagian kuis: 44,25 − (5,55)(8,55) = −3,20 (negatif).\n\nKenapa: Jika keduanya di atas rata-ratanya (atau keduanya di bawah), hasil kali simpangannya positif. $\\mathrm{Cov}(X, X) = V(X)$. Tetapi $\\mathrm{Cov}(aX + b, cY + d) = ac\\cdot \\mathrm{Cov}(X, Y)$: dalam sen bukan dolar nilainya 10.000 kali lebih besar, jadi besarnya tidak mengatakan apa pun tentang kekuatan."
+    }
+  },
+  {
+    "chapter": "S12. Covariance, Correlation, and Linear Combinations",
+    "title": "Correlation",
+    "tag": "WHAT",
+    "body": "$\\rho  = \\mathrm{Cov}(X, Y)/(\\sigma_{X}\\sigma_{Y})$ is unit-free and lies between −1 and 1. $|\\rho | \\le  .5$ weak, .5–.8 moderate, $\\ge  .8$ strong.",
+    "quick_check": {
+      "q": "Which is stronger, $\\rho  = -0.9$ or $\\rho  = 0.5$?",
+      "a": "−0.9."
+    },
+    "formula": [
+      "\\rho=\\frac{\\mathrm{Cov}(X,Y)}{\\sigma_X\\sigma_Y}"
+    ],
+    "explain": "Analogy: Covariance in a standard currency: divide out the units and only the strength of the link is left.\n\nExample: Deductibles: $\\rho  = 136{,}875/((343.9)(1312.2)) = .303$: a huge covariance, yet a weak link. Quiz: $\\rho  = -3.2025/((3.528)(4.376)) = -.207$: weak and negative.\n\nWhy: Dividing by both $\\sigma$ cancels the units, so changing units leaves $\\rho$ alone; a negative factor flips its sign. The sign gives the direction and $|\\rho |$ the strength, so −0.9 is stronger than 0.5.",
+    "id": {
+      "chapter": "S12. Kovarians, Korelasi, dan Kombinasi Linear",
+      "title": "Korelasi",
+      "body": "$\\rho  = \\mathrm{Cov}(X, Y)/(\\sigma_{X}\\sigma_{Y})$ tanpa satuan dan berada di antara −1 dan 1. $|\\rho | \\le  .5$ lemah, .5–.8 sedang, $\\ge  .8$ kuat.",
+      "quick_check": {
+        "q": "Mana yang lebih kuat, $\\rho  = -0{,}9$ atau $\\rho  = 0{,}5$?",
+        "a": "−0,9."
+      },
+      "explain": "Analogi: Kovarians dalam mata uang standar: bagi satuannya, dan yang tersisa hanya kekuatan hubungannya.\n\nContoh: Potongan: $\\rho  = 136.875/((343{,}9)(1312{,}2)) = .303$: kovarians besar, tapi hubungan lemah. Kuis: $\\rho  = -3{,}2025/((3{,}528)(4{,}376)) = -.207$: lemah dan negatif.\n\nKenapa: Membagi dengan kedua $\\sigma$ menghapus satuan, jadi mengganti satuan tidak mengubah $\\rho$; faktor negatif membalik tandanya. Tanda memberi arah dan $|\\rho |$ kekuatan, jadi −0,9 lebih kuat dari 0,5."
+    }
+  },
+  {
+    "chapter": "S12. Covariance, Correlation, and Linear Combinations",
+    "title": "ρ = 0 Does Not Mean Independent",
+    "tag": "REMEMBER",
+    "body": "$\\rho$ measures straight-line links only. Independent $\\Rightarrow  \\rho  = 0$, but not the reverse.",
+    "quick_check": {
+      "q": "$\\rho  = 0$. Are X and Y independent?",
+      "a": "Not necessarily."
+    },
+    "explain": "Analogy: A ruler measures straight distances; it cannot see how curved a road is.\n\nExample: Points (−4, 1), (−2, −2), (2, 2), (4, −1), each ¼: $E(XY) =$ ¼$(-4 - 4 + 4 + 4) = 0 = \\mu_{X}\\mu_{Y}$, so $\\rho  = 0$, yet each x tells you y exactly.\n\nWhy: If X and Y are independent then $E(XY) = E(X)E(Y)$, so the covariance vanishes; but a curved or symmetric pattern can also cancel out. $\\rho  =$ ±1 exactly when $Y = aX + b$. And correlation is not causation: vocabulary and cavities both grow with age.",
+    "images": [
+      {
+        "src": "img/s12-rho0.svg",
+        "caption": { "en": "ρ = 0, yet y is fixed by x", "id": "ρ = 0, tetapi y ditentukan oleh x" }
+      }
+    ],
+    "id": {
+      "chapter": "S12. Kovarians, Korelasi, dan Kombinasi Linear",
+      "title": "ρ = 0 Tidak Berarti Bebas",
+      "body": "$\\rho$ hanya mengukur hubungan garis lurus. Bebas $\\Rightarrow  \\rho  = 0$, tetapi tidak sebaliknya.",
+      "quick_check": {
+        "q": "$\\rho  = 0$. Apakah X dan Y bebas?",
+        "a": "Belum tentu."
+      },
+      "explain": "Analogi: Penggaris mengukur jarak lurus; ia tidak bisa melihat seberapa berkelok sebuah jalan.\n\nContoh: Titik (−4, 1), (−2, −2), (2, 2), (4, −1), masing-masing ¼: $E(XY) =$ ¼$(-4 - 4 + 4 + 4) = 0 = \\mu_{X}\\mu_{Y}$, jadi $\\rho  = 0$, padahal setiap x memberi tahu y dengan pasti.\n\nKenapa: Jika X dan Y bebas maka $E(XY) = E(X)E(Y)$, jadi kovariansnya hilang; tetapi pola melengkung atau simetris juga bisa saling menghapus. $\\rho  =$ ±1 tepat jika $Y = aX + b$. Dan korelasi bukan sebab-akibat: kosakata dan gigi berlubang sama-sama bertambah dengan usia."
+    }
+  },
+  {
+    "chapter": "S12. Covariance, Correlation, and Linear Combinations",
+    "title": "Linear Combinations of Independent Variables",
+    "tag": "HOW",
+    "body": "$E(\\sum  a_{i}X_{i}) = \\sum  a_{i}\\mu _{i}$ always; $V(\\sum  a_{i}X_{i}) = \\sum  a_{i}^{2}\\sigma _{i}^{2}$ if independent. Standard deviations never add.",
+    "quick_check": {
+      "q": "Independent, $\\sigma  = 1.2$ and 1.5. $\\sigma$ of the difference?",
+      "a": "$\\sqrt{3.69} = 1.92$."
+    },
+    "formula": [
+      "V\\left(\\sum a_iX_i\\right)=\\sum a_i^2\\sigma_i^2\\ \\text{(independent)}"
+    ],
+    "explain": "Analogy: Two shaky hands: whether you add or subtract their positions, the wobbles pile up.\n\nExample: $\\sigma  = 1.2$ and 1.5, independent: $V(X_{1} - X_{2}) = 1.44 + 2.25 = 3.69$, $\\sigma  = 1.92$. Petrol revenue $Y = .80X_{1} + .85X_{2} + .90X_{3}$, means 1000, 500, 300, $\\sigma  = 100$, 80, 50: $E(Y) = 1495$, $V(Y) = 6400 + 4624 + 2025 = 13{,}049$, $\\sigma  = 114.2$.\n\nWhy: Each coefficient is squared, so −1 becomes +1: a difference is more variable than either part. Add variances, then take the root last.",
+    "id": {
+      "chapter": "S12. Kovarians, Korelasi, dan Kombinasi Linear",
+      "title": "Kombinasi Linear Variabel Bebas",
+      "body": "$E(\\sum  a_{i}X_{i}) = \\sum  a_{i}\\mu _{i}$ selalu; $V(\\sum  a_{i}X_{i}) = \\sum  a_{i}^{2}\\sigma _{i}^{2}$ jika bebas. Simpangan baku tidak pernah dijumlahkan.",
+      "quick_check": {
+        "q": "Bebas, $\\sigma  = 1{,}2$ dan 1,5. $\\sigma$ dari selisihnya?",
+        "a": "$\\sqrt{3},69 = 1{,}92$."
+      },
+      "explain": "Analogi: Dua tangan yang gemetar: mau posisinya dijumlah atau dikurang, goyangannya tetap menumpuk.\n\nContoh: $\\sigma  = 1{,}2$ dan 1,5, bebas: $V(X_{1} - X_{2}) = 1{,}44 + 2{,}25 = 3{,}69$, $\\sigma  = 1{,}92$. Pendapatan bensin $Y = .80X_{1} + .85X_{2} + .90X_{3}$, rata-rata 1000, 500, 300, $\\sigma  = 100$, 80, 50: $E(Y) = 1495$, $V(Y) = 6400 + 4624 + 2025 = 13.049$, $\\sigma  = 114{,}2$.\n\nKenapa: Setiap koefisien dikuadratkan, jadi −1 menjadi +1: selisih lebih bervariasi dari masing-masing bagian. Jumlahkan varians, lalu ambil akarnya paling akhir."
+    }
+  },
+  {
+    "chapter": "S12. Covariance, Correlation, and Linear Combinations",
+    "title": "When the Variables Are Related",
+    "tag": "HOW",
+    "body": "V(aX + bY) = a²σX² + b²σY² + 2ab·Cov(X, Y). Given $\\rho$, first compute $\\mathrm{Cov} = \\rho \\sigma_{X}\\sigma_{Y}$.",
+    "quick_check": {
+      "q": "$\\sigma  = 2$ and 4, $\\rho  = .5$. Cov?",
+      "a": "4."
+    },
+    "formula": [
+      "V(aX+bY)=a^2\\sigma_X^2+b^2\\sigma_Y^2+2ab\\,\\mathrm{Cov}(X,Y)"
+    ],
+    "explain": "Analogy: Two friends who always arrive late together make the group's total delay swing more.\n\nExample: Queues, variances 1.59 and 1.0875, $\\mathrm{Cov} = .695$: $V(X + Y) = 2.6775 + 1.39 = 4.07$; $V(X - Y) = 2.6775 - 1.39 = 1.29$. Beam $X_{1} + 2X_{2}$, $\\sigma  = 2$ and 4, $\\rho  = .5$: $\\mathrm{Cov} = 4$, $V = 4 + 64 + 2(1)(2)(4) = 84$, $\\sigma  = 9.17$.\n\nWhy: Expanding (aX + bY − mean)² gives the cross term $2ab(X - \\mu_{X})(Y - \\mu_{Y})$, whose average is 2ab·Cov. Long lines that come together add up; differences partly cancel.",
+    "id": {
+      "chapter": "S12. Kovarians, Korelasi, dan Kombinasi Linear",
+      "title": "Saat Variabel Saling Berhubungan",
+      "body": "V(aX + bY) = a²σX² + b²σY² + 2ab·Cov(X, Y). Jika diketahui $\\rho$, hitung dulu $\\mathrm{Cov} = \\rho \\sigma_{X}\\sigma_{Y}$.",
+      "quick_check": {
+        "q": "$\\sigma  = 2$ dan 4, $\\rho  = .5$. Cov?",
+        "a": "4."
+      },
+      "explain": "Analogi: Dua teman yang selalu telat bersamaan membuat total keterlambatan kelompok makin berayun.\n\nContoh: Antrean, varians 1,59 dan 1,0875, $\\mathrm{Cov} = .695$: $V(X + Y) = 2{,}6775 + 1{,}39 = 4{,}07$; $V(X - Y) = 2{,}6775 - 1{,}39 = 1{,}29$. Balok $X_{1} + 2X_{2}$, $\\sigma  = 2$ dan 4, $\\rho  = .5$: $\\mathrm{Cov} = 4$, $V = 4 + 64 + 2(1)(2)(4) = 84$, $\\sigma  = 9{,}17$.\n\nKenapa: Menjabarkan (aX + bY − rata-rata)² memberi suku silang $2ab(X - \\mu_{X})(Y - \\mu_{Y})$, yang rata-ratanya 2ab·Cov. Antrean panjang yang datang bersamaan saling menambah; selisihnya sebagian saling menghapus."
+    }
+  },
+  {
+    "chapter": "S12. Covariance, Correlation, and Linear Combinations",
+    "title": "Sums of Independent Normals",
+    "tag": "HOW",
+    "body": "A linear combination of independent normal variables is normal. Route: mean → variance → standardise $\\to  \\Phi$.",
+    "quick_check": {
+      "q": "Variance of $X_{1} + X_{2} - 2X_{3}$ with variances 10, 12, 14?",
+      "a": "78."
+    },
+    "explain": "Analogy: Adding bell curves gives another bell curve, just wider.\n\nExample: Repair tasks, means 40, 50, 60, variances 10, 12, 14. Total T: mean 150, variance 36, $\\sigma  = 6$, $P(T \\le  160) = \\Phi (1.67) = .9525$. $D = X_{1} + X_{2} - 2X_{3}$: mean −30, variance $10 + 12 + 4(14) = 78$, $P(D \\ge  0) = 1 - \\Phi (3.40) = .0003$.\n\nWhy: To compare two quantities, move everything to one side and study the single variable D. For −2X the variance factor is $(-2)^{2} = 4$.",
+    "id": {
+      "chapter": "S12. Kovarians, Korelasi, dan Kombinasi Linear",
+      "title": "Jumlah Normal yang Bebas",
+      "body": "Kombinasi linear dari variabel normal yang bebas tetap normal. Jalurnya: rata-rata → varians → standardisasi $\\to  \\Phi$.",
+      "quick_check": {
+        "q": "Varians $X_{1} + X_{2} - 2X_{3}$ dengan varians 10, 12, 14?",
+        "a": "78."
+      },
+      "explain": "Analogi: Menjumlahkan kurva lonceng memberi kurva lonceng lagi, hanya lebih lebar.\n\nContoh: Tugas perbaikan, rata-rata 40, 50, 60, varians 10, 12, 14. Total T: rata-rata 150, varians 36, $\\sigma  = 6$, $P(T \\le  160) = \\Phi (1{,}67) = .9525$. $D = X_{1} + X_{2} - 2X_{3}$: rata-rata −30, varians $10 + 12 + 4(14) = 78$, $P(D \\ge  0) = 1 - \\Phi (3{,}40) = .0003$.\n\nKenapa: Untuk membandingkan dua besaran, pindahkan semua ke satu sisi dan pelajari satu variabel D. Untuk −2X faktor variansnya $(-2)^{2} = 4$."
+    }
+  },
+  {
+    "chapter": "S12. Covariance, Correlation, and Linear Combinations",
+    "title": "S12 Cheat Sheet",
+    "tag": "REMEMBER",
+    "body": "$E[h] = \\sum \\sum  h p$.\n$\\mathrm{Cov} = E(XY) - \\mu_{X}\\mu_{Y}$; $\\rho  = \\mathrm{Cov}/(\\sigma_{X}\\sigma_{Y})$, −1 to 1.\nIndependent ⇒ ρ = 0 (not the reverse).\nE(aX + bY) = aμX + bμY always.\nV(aX + bY) = a²σX² + b²σY² + 2ab Cov.\nIndependent normals combine to a normal.",
+    "quick_check": {
+      "q": "Does the mean rule E(aX + bY) need independence?",
+      "a": "No."
+    },
+    "id": {
+      "chapter": "S12. Kovarians, Korelasi, dan Kombinasi Linear",
+      "title": "Ringkasan S12",
+      "body": "$E[h] = \\sum \\sum  h p$.\n$\\mathrm{Cov} = E(XY) - \\mu_{X}\\mu_{Y}$; $\\rho  = \\mathrm{Cov}/(\\sigma_{X}\\sigma_{Y})$, −1 sampai 1.\nBebas ⇒ ρ = 0 (tidak sebaliknya).\nE(aX + bY) = aμX + bμY selalu.\nV(aX + bY) = a²σX² + b²σY² + 2ab Cov.\nNormal-normal yang bebas tetap normal.",
+      "quick_check": {
+        "q": "Apakah aturan rata-rata E(aX + bY) butuh kebebasan?",
+        "a": "Tidak."
+      }
+    }
+  },
+  {
+    "chapter": "S13. Statistics and Their Sampling Distributions",
+    "title": "Statistics Are Random",
+    "tag": "WHAT",
+    "body": "A new sample gives a new mean, so a statistic like $\\bar X$ has its own distribution: its sampling distribution. The parameter $\\mu$ stays fixed.",
+    "quick_check": {
+      "q": "Which is random: $\\mu$ or $\\bar X$?",
+      "a": "$\\bar X$."
+    },
+    "explain": "Analogy: Scooping soup with a ladle: every scoop tastes a little different, but the pot does not change.\n\nExample: Six samples of 10 from a population with $\\mu  = 4.43$ gave means 4.40, 4.23, 4.13, 3.62, 5.93, 5.76: none equals $\\mu$.\n\nWhy: Before sampling, $\\bar X$ and S² (capitals) are random variables; after sampling, $\\bar x$ and s² (small) are just numbers. $\\mu$ and $\\sigma$ are fixed and usually unknown.",
+    "id": {
+      "chapter": "S13. Statistik dan Distribusi Samplingnya",
+      "title": "Statistik Itu Acak",
+      "body": "Sampel baru memberi rata-rata baru, jadi statistik seperti $\\bar X$ punya distribusinya sendiri: distribusi sampling. Parameter $\\mu$ tetap.",
+      "quick_check": {
+        "q": "Mana yang acak: $\\mu$ atau $\\bar X$?",
+        "a": "$\\bar X$."
+      },
+      "explain": "Analogi: Menyendok sup dengan sendok sayur: setiap sendokan rasanya sedikit beda, tapi isi pancinya tidak berubah.\n\nContoh: Enam sampel berukuran 10 dari populasi dengan $\\mu  = 4{,}43$ memberi rata-rata 4,40; 4,23; 4,13; 3,62; 5,93; 5,76: tidak ada yang sama dengan $\\mu$.\n\nKenapa: Sebelum sampling, $\\bar X$ dan S² (huruf besar) adalah variabel acak; setelah sampling, $\\bar x$ dan s² (huruf kecil) hanya angka. $\\mu$ dan $\\sigma$ tetap dan biasanya tidak diketahui."
+    }
+  },
+  {
+    "chapter": "S13. Statistics and Their Sampling Distributions",
+    "title": "What Counts as a Random Sample",
+    "tag": "REMEMBER",
+    "body": "A random sample means $X_{1}$, …, $X_{n}$ are independent and from the same distribution (iid).",
+    "quick_check": {
+      "q": "4 drawn from a box of 10 without replacement. Random sample (iid)?",
+      "a": "No."
+    },
+    "explain": "Analogy: Drawing from a well-shuffled deck and putting each card back every time.\n\nExample: With replacement, or from an endless process: exactly iid. Without replacement with $n \\le  5$% of N: approximately iid (50 of 10,000 is 0.5%). 4 from a box of 10 without replacement: not iid.\n\nWhy: Three things shape a sampling distribution: the population, n and the sampling method. When listing is too hard, simulate: state the statistic, population, n and repetitions k, then histogram the k values.",
+    "id": {
+      "chapter": "S13. Statistik dan Distribusi Samplingnya",
+      "title": "Apa Itu Sampel Acak",
+      "body": "Sampel acak berarti $X_{1}$, …, $X_{n}$ saling bebas dan dari distribusi yang sama (iid).",
+      "quick_check": {
+        "q": "4 diambil dari kotak berisi 10 tanpa pengembalian. Sampel acak (iid)?",
+        "a": "Tidak."
+      },
+      "explain": "Analogi: Mengambil dari tumpukan kartu yang dikocok rata dan mengembalikan setiap kartu tiap kali.\n\nContoh: Dengan pengembalian, atau dari proses tanpa akhir: tepat iid. Tanpa pengembalian dengan $n \\le  5$% dari N: kira-kira iid (50 dari 10.000 adalah 0,5%). 4 dari kotak berisi 10 tanpa pengembalian: tidak iid.\n\nKenapa: Tiga hal membentuk distribusi sampling: populasi, n, dan cara sampling. Jika terlalu sulit didaftar, simulasikan: sebutkan statistik, populasi, n, dan pengulangan k, lalu buat histogram k nilai itu."
+    }
+  },
+  {
+    "chapter": "S13. Statistics and Their Sampling Distributions",
+    "title": "Listing a Sampling Distribution",
+    "tag": "HOW",
+    "body": "For a small case, list every ordered sample, compute the statistic, and collect equal values.",
+    "quick_check": {
+      "q": "$\\sigma ^{2} = 244$, $n = 2$. $V(\\bar X )$?",
+      "a": "122."
+    },
+    "explain": "Analogy: Rolling two dice and tallying every possible average.\n\nExample: Two sales, each 80, 100, 120 with $p = .2$, .3, .5: $\\bar x  = 80$, 90, 100, 110, 120 with $p = .04$, .12, .29, .30, .25. (80, 100) and (100, 80) both give 90: .$06 + .06 = .12$. $\\mu  = 106$, $\\sigma ^{2} = 244$: $E(\\bar X ) = 106$, $V(\\bar X ) = 122 = 244/2$, $E(S^{2}) = 244$.\n\nWhy: Same centre, narrower with larger n. Dividing by n − 1 makes $S^{2}$ hit $\\sigma ^{2}$ on average.",
+    "images": [
+      {
+        "src": "img/s13-xbar.svg",
+        "caption": { "en": "Sampling distribution of x̄ for n = 2", "id": "Distribusi sampling x̄ untuk n = 2" }
+      }
+    ],
+    "id": {
+      "chapter": "S13. Statistik dan Distribusi Samplingnya",
+      "title": "Mendaftar Distribusi Sampling",
+      "body": "Untuk kasus kecil, daftar setiap sampel berurutan, hitung statistiknya, dan kumpulkan nilai yang sama.",
+      "quick_check": {
+        "q": "$\\sigma ^{2} = 244$, $n = 2$. $V(\\bar X )$?",
+        "a": "122."
+      },
+      "explain": "Analogi: Melempar dua dadu dan mencatat setiap rata-rata yang mungkin.\n\nContoh: Dua penjualan, masing-masing 80, 100, 120 dengan $p = .2$, .3, .5: $\\bar x  = 80$, 90, 100, 110, 120 dengan $p = .04$, .12, .29, .30, .25. (80, 100) dan (100, 80) sama-sama memberi 90: .$06 + .06 = .12$. $\\mu  = 106$, $\\sigma ^{2} = 244$: $E(\\bar X ) = 106$, $V(\\bar X ) = 122 = 244/2$, $E(S^{2}) = 244$.\n\nKenapa: Pusat sama, makin sempit dengan n lebih besar. Membagi dengan n − 1 membuat $S^{2}$ rata-rata tepat $\\sigma ^{2}$."
+    }
+  },
+  {
+    "chapter": "S13. Statistics and Their Sampling Distributions",
+    "title": "The Largest of n",
+    "tag": "HOW",
+    "body": "For a maximum M, work with 'all of them are at most c': $P(M \\le  c) = [P(X \\le  c)]^{n}$, then subtract.",
+    "quick_check": {
+      "q": "$P(X \\le  5) = .8$, three draws. $P(\\max  \\le  5)$?",
+      "a": ".512."
+    },
+    "formula": [
+      "P(M\\le c)=[P(X\\le c)]^n"
+    ],
+    "explain": "Analogy: The tallest in a group is at most 180 cm exactly when everyone is at most 180 cm.\n\nExample: Envelopes 0, 5, 10 with $p = .5$, .3, .2, three drawn: $P(M = 0) = .5^{3} = .125$; $P(M = 5) = .8^{3} - .5^{3} = .512 - .125 = .387$; $P(M = 10) = 1 - .8^{3} = .488$.\n\nWhy: 'All at most c' is an AND of independent events, so it multiplies. $P(M = 5)$ is not .$3^{3}$: only one envelope needs 5, as long as none has 10.",
+    "id": {
+      "chapter": "S13. Statistik dan Distribusi Samplingnya",
+      "title": "Yang Terbesar dari n",
+      "body": "Untuk maksimum M, pakai 'semuanya paling besar c': $P(M \\le  c) = [P(X \\le  c)]^{n}$, lalu kurangkan.",
+      "quick_check": {
+        "q": "$P(X \\le  5) = .8$, tiga pengambilan. P(maks ≤ 5)?",
+        "a": ".512."
+      },
+      "explain": "Analogi: Yang tertinggi di kelompok paling tinggi 180 cm tepat jika semua orang paling tinggi 180 cm.\n\nContoh: Amplop 0, 5, 10 dengan $p = .5$, .3, .2, tiga diambil: $P(M = 0) = .5^{3} = .125$; $P(M = 5) = .8^{3} - .5^{3} = .512 - .125 = .387$; $P(M = 10) = 1 - .8^{3} = .488$.\n\nKenapa: 'Semua paling besar c' adalah DAN dari kejadian bebas, jadi dikalikan. $P(M = 5)$ bukan .$3^{3}$: cukup satu amplop berisi 5, asalkan tidak ada yang berisi 10."
+    }
+  },
+  {
+    "chapter": "S13. Statistics and Their Sampling Distributions",
+    "title": "Mean and Spread of X̄ and the Total",
+    "tag": "REMEMBER",
+    "body": "$E(\\bar X ) = \\mu$ and $\\sigma_{\\bar X} = \\sigma /\\sqrt{n}$; the total $T_{0}$ has mean $n\\mu$ and $\\sigma \\sqrt{n}$. True for any population and any n.",
+    "quick_check": {
+      "q": "How much larger must n be to halve $\\sigma_{\\bar X}$?",
+      "a": "4 times."
+    },
+    "formula": [
+      "E(\\bar X)=\\mu,\\quad \\sigma_{\\bar X}=\\frac{\\sigma}{\\sqrt n}",
+      "E(T_0)=n\\mu,\\quad \\sigma_{T_0}=\\sqrt n\\,\\sigma"
+    ],
+    "explain": "Analogy: Averages calm down like a crowd's opinion; totals pile up like a stack of bricks.\n\nExample: Fatigue cycles $\\mu  = 28{,}000$, $\\sigma  = 5000$, $n = 25$: $\\sigma_{\\bar X} = 5000/5 = 1000$ and $\\sigma T_{0} = 5(5000) = 25{,}000$. With $n = 100$: $\\sigma_{\\bar X} = 500$.\n\nWhy: Variances of independent values add: $V(T_{0}) = n\\sigma ^{2}$, and $\\bar X  = T_{0}/n$ divides that by $n^{2}$. To halve $\\sigma_{\\bar X}$ you need 4 times the data; for a tenth, 100 times.",
+    "id": {
+      "chapter": "S13. Statistik dan Distribusi Samplingnya",
+      "title": "Rata-rata dan Sebaran X̄ dan Total",
+      "body": "$E(\\bar X ) = \\mu$ dan $\\sigma_{\\bar X} = \\sigma /\\sqrt{n}$; total $T_{0}$ punya rata-rata $n\\mu$ dan $\\sigma \\sqrt{n}$. Berlaku untuk populasi apa pun dan n berapa pun.",
+      "quick_check": {
+        "q": "Berapa kali n harus diperbesar untuk membagi dua $\\sigma_{\\bar X}$?",
+        "a": "4 kali."
+      },
+      "explain": "Analogi: Rata-rata menjadi tenang seperti pendapat orang banyak; total menumpuk seperti tumpukan bata.\n\nContoh: Siklus kelelahan $\\mu  = 28.000$, $\\sigma  = 5000$, $n = 25$: $\\sigma_{\\bar X} = 5000/5 = 1000$ dan $\\sigma T_{0} = 5(5000) = 25.000$. Dengan $n = 100$: $\\sigma_{\\bar X} = 500$.\n\nKenapa: Varians nilai-nilai bebas dijumlahkan: $V(T_{0}) = n\\sigma ^{2}$, dan $\\bar X  = T_{0}/n$ membaginya dengan $n^{2}$. Untuk membagi dua $\\sigma_{\\bar X}$ butuh 4 kali data; untuk sepersepuluh, 100 kali."
+    }
+  },
+  {
+    "chapter": "S13. Statistics and Their Sampling Distributions",
+    "title": "Sampling from a Normal Population",
+    "tag": "HOW",
+    "body": "If the population is normal, $\\bar X$ and $T_{0}$ are exactly normal for every n: $Z = (\\bar X  - \\mu )/(\\sigma /\\sqrt{n})$.",
+    "quick_check": {
+      "q": "$N(13, 4^{2})$, mean of 16. $\\sigma$ of the mean?",
+      "a": "1."
+    },
+    "formula": [
+      "Z=\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}"
+    ],
+    "explain": "Analogy: Ask who the question is about, one item or an average, before choosing $\\sigma$ or $\\sigma /\\sqrt{n}$.\n\nExample: Garbage trucks $N(13, 4^{2}) \\min$, between 12 and 15. One truck: $z = -.25$ and .50, .2902. Mean of 16: $\\sigma  = 4/4 = 1$, $z = -1$ and 2, .8185. Eggs $N(53, .3^{2})$, a dozen: total mean 636, $\\sigma  = \\sqrt{12}(.3) = 1.039$.\n\nWhy: A sum of independent normals is normal (S12), and $\\bar X$ is a sum divided by n.",
+    "id": {
+      "chapter": "S13. Statistik dan Distribusi Samplingnya",
+      "title": "Sampling dari Populasi Normal",
+      "body": "Jika populasinya normal, $\\bar X$ dan $T_{0}$ tepat normal untuk n berapa pun: $Z = (\\bar X  - \\mu )/(\\sigma /\\sqrt{n})$.",
+      "quick_check": {
+        "q": "$N(13, 4^{2})$, rata-rata 16. $\\sigma$ dari rata-ratanya?",
+        "a": "1."
+      },
+      "explain": "Analogi: Tanya pertanyaannya tentang siapa, satu barang atau rata-rata, sebelum memilih $\\sigma$ atau $\\sigma /\\sqrt{n}$.\n\nContoh: Truk sampah $N(13, 4^{2})$ menit, antara 12 dan 15. Satu truk: $z = -.25$ dan .50, .2902. Rata-rata 16: $\\sigma  = 4/4 = 1$, $z = -1$ dan 2, .8185. Telur $N(53; .3^{2})$, selusin: rata-rata total 636, $\\sigma  = \\sqrt{12}(.3) = 1{,}039$.\n\nKenapa: Jumlah normal-normal yang bebas tetap normal (S12), dan $\\bar X$ adalah jumlah dibagi n."
+    }
+  },
+  {
+    "chapter": "S13. Statistics and Their Sampling Distributions",
+    "title": "How Large Must n Be?",
+    "tag": "HOW",
+    "body": "Set the condition with $\\sigma /\\sqrt{n}$, solve for n, and always round up.",
+    "quick_check": {
+      "q": "You get $n \\ge  15.96$. Which n?",
+      "a": "16."
+    },
+    "explain": "Analogy: Buying enough paint: 15.96 cans means you buy 16.\n\nExample: Density $N(2.65, .85^{2})$, want $P(\\bar X  \\le  3.00) \\ge  .95$: .$35 \\ge  1.645(.85/\\sqrt{n})$, $\\sqrt{n} \\ge  3.995$, $n \\ge  15.96$, so $n = 16$. Pack of 4 batteries $N(10, 1)$ each: total $N(40, 2^{2})$, exceeded by only 5%: $40 + 1.645(2) = 43.29 h$.\n\nWhy: A larger n shrinks $\\sigma /\\sqrt{n}$, so the condition holds from some n on. Rounding down (15) would miss the target.",
+    "id": {
+      "chapter": "S13. Statistik dan Distribusi Samplingnya",
+      "title": "Seberapa Besar n Harus?",
+      "body": "Tulis syaratnya dengan $\\sigma /\\sqrt{n}$, selesaikan untuk n, dan selalu bulatkan ke atas.",
+      "quick_check": {
+        "q": "Didapat $n \\ge  15{,}96$. n berapa?",
+        "a": "16."
+      },
+      "explain": "Analogi: Membeli cat secukupnya: 15,96 kaleng berarti beli 16.\n\nContoh: Densitas $N(2{,}65; .85^{2})$, ingin $P(\\bar X  \\le  3{,}00) \\ge  .95$: .$35 \\ge  1{,}645(.85/\\sqrt{n})$, $\\sqrt{n} \\ge  3{,}995$, $n \\ge  15{,}96$, jadi $n = 16$. Paket 4 baterai $N(10, 1)$ masing-masing: total $N(40, 2^{2})$, dilampaui hanya 5%: $40 + 1{,}645(2) = 43{,}29$ jam.\n\nKenapa: n yang lebih besar mengecilkan $\\sigma /\\sqrt{n}$, jadi syaratnya terpenuhi mulai n tertentu. Membulatkan ke bawah (15) akan meleset dari target."
+    }
+  },
+  {
+    "chapter": "S13. Statistics and Their Sampling Distributions",
+    "title": "S13 Cheat Sheet",
+    "tag": "REMEMBER",
+    "body": "Statistic $=$ random; parameter $=$ fixed.\nRandom sample $= \\mathrm{iid}$.\n$E(\\bar X ) = \\mu$, $\\sigma_{\\bar X} = \\sigma /\\sqrt{n}$.\n$T_{0}$: mean $n\\mu$, $\\sigma \\sqrt{n}$.\nNormal population $\\Rightarrow  \\bar X$ normal for every n.\nMax: $P(M \\le  c) = [P(X \\le  c)]^{n}$.\nSample size: round up.",
+    "quick_check": {
+      "q": "$\\sigma_{\\bar X}$ for $\\sigma  = 10$ and $n = 25$?",
+      "a": "2."
+    },
+    "id": {
+      "chapter": "S13. Statistik dan Distribusi Samplingnya",
+      "title": "Ringkasan S13",
+      "body": "Statistik $=$ acak; parameter $=$ tetap.\nSampel acak $= \\mathrm{iid}$.\n$E(\\bar X ) = \\mu$, $\\sigma_{\\bar X} = \\sigma /\\sqrt{n}$.\n$T_{0}$: rata-rata $n\\mu$, $\\sigma \\sqrt{n}$.\nPopulasi normal $\\Rightarrow  \\bar X$ normal untuk setiap n.\nMaks: $P(M \\le  c) = [P(X \\le  c)]^{n}$.\nUkuran sampel: bulatkan ke atas.",
+      "quick_check": {
+        "q": "$\\sigma_{\\bar X}$ untuk $\\sigma  = 10$ dan $n = 25$?",
+        "a": "2."
+      }
+    }
+  },
+  {
+    "chapter": "S14. The Central Limit Theorem",
+    "title": "The Central Limit Theorem",
+    "tag": "WHAT",
+    "body": "For a random sample from any population with mean $\\mu$ and finite $\\sigma ^{2}$, if n is large: $\\bar X  \\approx  N(\\mu , \\sigma ^{2}/n)$ and $T_{0} \\approx  N(n\\mu , n\\sigma ^{2})$.",
+    "quick_check": {
+      "q": "What becomes approximately normal for large n?",
+      "a": "The distribution of the sample mean."
+    },
+    "formula": [
+      "\\bar X\\approx N\\left(\\mu,\\frac{\\sigma^2}{n}\\right),\\quad T_0\\approx N(n\\mu,n\\sigma^2)"
+    ],
+    "explain": "Analogy: One person's guess of a jar of sweets is wild, but the average of many guesses lands in a tidy bell around the truth.\n\nExample: Exponential waiting times are strongly skewed, yet the mean of 30 of them is already close to a bell (see the figure).\n\nWhy: The mean and $\\sigma /\\sqrt{n}$ are exact for every n (S13); the theorem adds the shape. The population never changes: a bigger sample from a skewed population still looks skewed. Only its average behaves normally.",
+    "images": [
+      {
+        "src": "img/s14-clt.svg",
+        "caption": { "en": "Means of 1, 5, 30 exponential values", "id": "Rata-rata 1, 5, 30 nilai eksponensial" }
+      }
+    ],
+    "id": {
+      "chapter": "S14. Teorema Limit Pusat",
+      "title": "Teorema Limit Pusat",
+      "body": "Untuk sampel acak dari populasi apa pun dengan rata-rata $\\mu$ dan $\\sigma ^{2}$ hingga, jika n besar: $\\bar X  \\approx  N(\\mu , \\sigma ^{2}/n)$ dan $T_{0} \\approx  N(n\\mu , n\\sigma ^{2})$.",
+      "quick_check": {
+        "q": "Apa yang mendekati normal untuk n besar?",
+        "a": "Distribusi rata-rata sampel."
+      },
+      "explain": "Analogi: Tebakan satu orang tentang isi toples permen bisa ngawur, tetapi rata-rata banyak tebakan membentuk lonceng rapi di sekitar nilai sebenarnya.\n\nContoh: Waktu tunggu eksponensial sangat miring, tetapi rata-rata 30 di antaranya sudah mendekati lonceng (lihat gambar).\n\nKenapa: Rata-rata dan $\\sigma /\\sqrt{n}$ tepat untuk setiap n (S13); teorema ini menambahkan bentuknya. Populasinya tidak pernah berubah: sampel lebih besar dari populasi miring tetap terlihat miring. Hanya rata-ratanya yang berperilaku normal."
+    }
+  },
+  {
+    "chapter": "S14. The Central Limit Theorem",
+    "title": "How Large Is Large?",
+    "tag": "REMEMBER",
+    "body": "$n > 30$ is a guide, not a law. Strong skew slows the theorem down.",
+    "quick_check": {
+      "q": "Population normal, $n = 4$. Is $\\bar X$ normal?",
+      "a": "Yes, exactly."
+    },
+    "explain": "Analogy: Smoothing out a lumpy dough takes longer the lumpier it is.\n\nExample: Normal population, $n = 4$: exactly normal. Uniform, $n = 12$: enough. Skewed courtship times $(\\mu  = 120, \\sigma  = 110)$, $n = 50$: approximately; $n = 15$: not justified.\n\nWhy: Two separate reasons allow a normal calculation: a normal population (any n) or the theorem (large n); say which. Spotting skew: for a quantity that cannot be negative, $\\sigma$ nearly as large as $\\mu$ means a long right tail.",
+    "id": {
+      "chapter": "S14. Teorema Limit Pusat",
+      "title": "Seberapa Besar Itu Besar?",
+      "body": "$n > 30$ adalah pedoman, bukan hukum. Kemiringan yang kuat memperlambat teorema.",
+      "quick_check": {
+        "q": "Populasi normal, $n = 4$. Apakah $\\bar X$ normal?",
+        "a": "Ya, tepat."
+      },
+      "explain": "Analogi: Meratakan adonan yang menggumpal butuh lebih lama makin menggumpal adonannya.\n\nContoh: Populasi normal, $n = 4$: tepat normal. Uniform, $n = 12$: cukup. Waktu pendekatan yang miring $(\\mu  = 120, \\sigma  = 110)$, $n = 50$: kira-kira; $n = 15$: tidak dibenarkan.\n\nKenapa: Dua alasan berbeda membolehkan perhitungan normal: populasi normal (n berapa pun) atau teorema (n besar); sebutkan yang mana. Mendeteksi kemiringan: untuk besaran yang tidak bisa negatif, $\\sigma$ yang hampir sebesar $\\mu$ berarti ekor kanan panjang."
+    }
+  },
+  {
+    "chapter": "S14. The Central Limit Theorem",
+    "title": "Using the Theorem",
+    "tag": "HOW",
+    "body": "Treat X̄ (or T₀) as normal, then standardise with its own $\\sigma$: $\\sigma /\\sqrt{n}$ for the mean, $\\sigma \\sqrt{n}$ for the total.",
+    "quick_check": {
+      "q": "$\\sigma  = 1.5$, $n = 36$. $\\sigma$ of the mean?",
+      "a": ".25."
+    },
+    "explain": "Analogy: Use the ruler that fits the object: a mean has a short ruler, a total a long one.\n\nExample: Impurity mean 4.0 g, $\\sigma  = 1.5$. 50 batches, mean 3.5–3.8: $\\sigma  = .2121$, $\\Phi (-.94) - \\Phi (-2.36) = .1645$. 100 batches, total $\\le  425$: mean 400, $\\sigma  = 15$, $\\Phi (1.67) = .9525$. 36 batches, mean $\\ge  4.5$: $\\sigma  = .25$, $1 - \\Phi (2) = .0228$.\n\nWhy: Using $\\sigma  = 1.5$ in the last line would give .3707, which answers a question about one batch, not the average. It works for discrete populations too: texts per day $\\mu  = 7$, $\\sigma  = 6$, $n = 100$: $P(\\bar X  > 5) = 1 - \\Phi (-3.33) = .9996$.",
+    "id": {
+      "chapter": "S14. Teorema Limit Pusat",
+      "title": "Memakai Teorema",
+      "body": "Anggap X̄ (atau T₀) normal, lalu standardisasi dengan $\\sigma -$nya sendiri: $\\sigma /\\sqrt{n}$ untuk rata-rata, $\\sigma \\sqrt{n}$ untuk total.",
+      "quick_check": {
+        "q": "$\\sigma  = 1{,}5$, $n = 36$. $\\sigma$ dari rata-ratanya?",
+        "a": ".25."
+      },
+      "explain": "Analogi: Pakai penggaris yang sesuai bendanya: rata-rata punya penggaris pendek, total penggaris panjang.\n\nContoh: Kotoran rata-rata 4,0 g, $\\sigma  = 1{,}5$. 50 batch, rata-rata 3,5–3,8: $\\sigma  = .2121$, $\\Phi (-.94) - \\Phi (-2{,}36) = .1645$. 100 batch, total $\\le  425$: rata-rata 400, $\\sigma  = 15$, $\\Phi (1{,}67) = .9525$. 36 batch, rata-rata $\\ge  4{,}5$: $\\sigma  = .25$, $1 - \\Phi (2) = .0228$.\n\nKenapa: Memakai $\\sigma  = 1{,}5$ di baris terakhir memberi .3707, yang menjawab pertanyaan tentang satu batch, bukan rata-rata. Ini juga berlaku untuk populasi diskrit: SMS per hari $\\mu  = 7$, $\\sigma  = 6$, $n = 100$: $P(\\bar X  > 5) = 1 - \\Phi (-3{,}33) = .9996$."
+    }
+  },
+  {
+    "chapter": "S14. The Central Limit Theorem",
+    "title": "Counts and Proportions",
+    "tag": "HOW",
+    "body": "A binomial count is a sum of 0s and 1s, so it is approximately normal when $np \\ge  10$ and $n(1 - p) \\ge  10$. The proportion X/n has mean p and $\\sigma  = \\sqrt{p(1 - p)/n}$.",
+    "quick_check": {
+      "q": "$n = 50$, $p = .1$. Normal approximation OK?",
+      "a": "No, $np = 5 < 10$."
+    },
+    "formula": [
+      "\\frac{X}{n}:\\ \\mu=p,\\quad \\sigma=\\sqrt{\\frac{p(1-p)}{n}}"
+    ],
+    "explain": "Analogy: Counting heads is adding up many tiny 0-or-1 coins, and sums of many small pieces become a bell.\n\nExample: 900 bits, error chance .1, at most 12% wrong: $X \\le  108$, mean 90, $\\sigma  = \\sqrt{81} = 9$, $\\Phi ((108.5 - 90)/9) = \\Phi (2.06) = .9803$. $n = 50$, $p = .1$: $np = 5$, not normal even though $n > 30$.\n\nWhy: Each bit is one draw of a 0/1 population with mean p and variance $p(1 - p)$, so the CLT applies. A small p is a very skewed population, so it needs more n. A Poisson count is nearly normal when $\\mu  > 20$, with $\\sigma  = \\sqrt{\\mu }$.",
+    "id": {
+      "chapter": "S14. Teorema Limit Pusat",
+      "title": "Hitungan dan Proporsi",
+      "body": "Hitungan binomial adalah jumlah 0 dan 1, jadi kira-kira normal jika $np \\ge  10$ dan $n(1 - p) \\ge  10$. Proporsi X/n punya rata-rata p dan $\\sigma  = \\sqrt{p(1 - p)/n}$.",
+      "quick_check": {
+        "q": "$n = 50$, $p = .1$. Pendekatan normal boleh?",
+        "a": "Tidak, $np = 5 < 10$."
+      },
+      "explain": "Analogi: Menghitung angka sama dengan menjumlahkan banyak koin 0 atau 1 yang kecil, dan jumlah banyak potongan kecil menjadi lonceng.\n\nContoh: 900 bit, peluang salah .1, paling banyak 12% salah: $X \\le  108$, rata-rata 90, $\\sigma  = \\sqrt{81} = 9$, $\\Phi ((108{,}5 - 90)/9) = \\Phi (2{,}06) = .9803$. $n = 50$, $p = .1$: $np = 5$, tidak normal walaupun $n > 30$.\n\nKenapa: Setiap bit adalah satu pengambilan dari populasi 0/1 dengan rata-rata p dan varians $p(1 - p)$, jadi CLT berlaku. p kecil adalah populasi yang sangat miring, jadi butuh n lebih besar. Hitungan Poisson hampir normal jika $\\mu  > 20$, dengan $\\sigma  = \\sqrt{\\mu }$."
+    }
+  },
+  {
+    "chapter": "S14. The Central Limit Theorem",
+    "title": "The Law of Large Numbers",
+    "tag": "WHAT",
+    "body": "As n grows, $\\bar X$ settles near $\\mu$: more and more of its distribution falls inside any fixed window around $\\mu$.",
+    "quick_check": {
+      "q": "After 10 losses in a row, is a win now more likely?",
+      "a": "No, the next trial is independent."
+    },
+    "explain": "Analogy: A casino does not know who wins tonight, but it knows its average take over a year very well.\n\nExample: Texting $\\mu  = 7$, $\\sigma  = 6$, $P(6 \\le  \\bar X  \\le  8)$: $n = 36$, $\\sigma_{\\bar X} = 1$, .6826; $n = 144$, $\\sigma_{\\bar X} = .5$, .9544; $n = 576$, $\\sigma_{\\bar X} = .25$, about 1.\n\nWhy: $\\sigma /\\sqrt{n}$ shrinks to 0, so the window covers more and more standard deviations. The law is about averages over many trials: the next trial never 'makes up' for past results. Totals do the opposite and spread out.",
+    "id": {
+      "chapter": "S14. Teorema Limit Pusat",
+      "title": "Hukum Bilangan Besar",
+      "body": "Saat n membesar, $\\bar X$ menetap di dekat $\\mu$: makin banyak distribusinya jatuh di dalam jendela tetap di sekitar $\\mu$.",
+      "quick_check": {
+        "q": "Setelah 10 kali kalah berturut-turut, apakah menang sekarang lebih mungkin?",
+        "a": "Tidak, percobaan berikutnya bebas."
+      },
+      "explain": "Analogi: Kasino tidak tahu siapa yang menang malam ini, tetapi tahu rata-rata pendapatannya selama setahun dengan baik.\n\nContoh: SMS $\\mu  = 7$, $\\sigma  = 6$, $P(6 \\le  \\bar X  \\le  8)$: $n = 36$, $\\sigma_{\\bar X} = 1$, .6826; $n = 144$, $\\sigma_{\\bar X} = .5$, .9544; $n = 576$, $\\sigma_{\\bar X} = .25$, hampir 1.\n\nKenapa: $\\sigma /\\sqrt{n}$ menyusut ke 0, jadi jendelanya mencakup makin banyak simpangan baku. Hukum ini tentang rata-rata dari banyak percobaan: percobaan berikutnya tidak pernah 'menebus' hasil sebelumnya. Total kebalikannya, makin menyebar."
+    }
+  },
+  {
+    "chapter": "S14. The Central Limit Theorem",
+    "title": "Comparing Two Samples",
+    "tag": "HOW",
+    "body": "Study the difference of the means: E(X̄ − Ȳ) = μ₁ − μ₂ and V(X̄ − Ȳ) = σ₁²/m + σ₂²/n.",
+    "quick_check": {
+      "q": "$\\sigma _{1} = 60$, $m = 40$; $\\sigma _{2} = 45$, $n = 35$. V(X̄ − Ȳ)?",
+      "a": "147.9."
+    },
+    "formula": [
+      "V(\\bar X-\\bar Y)=\\frac{\\sigma_1^2}{m}+\\frac{\\sigma_2^2}{n}"
+    ],
+    "explain": "Analogy: To compare two classes, look at the gap between their averages and how much that gap wobbles.\n\nExample: Steels A: $\\mu  750$, $\\sigma  60$, 40 specimens; B: $\\mu  700$, $\\sigma  45$, 35 specimens. $V = 3600/40 + 2025/35 = 90 + 57.9 = 147.9$, $\\sigma  = 12.16$, mean difference 50. P(X̄ − Ȳ ≥ 100): $z = 4.11$, essentially 0.\n\nWhy: The two samples are independent, so their variances add, even for a difference. If you did see a difference of 100, you should doubt the claimed 50: that is the logic of a hypothesis test.",
+    "id": {
+      "chapter": "S14. Teorema Limit Pusat",
+      "title": "Membandingkan Dua Sampel",
+      "body": "Pelajari selisih rata-ratanya: E(X̄ − Ȳ) = μ₁ − μ₂ dan V(X̄ − Ȳ) = σ₁²/m + σ₂²/n.",
+      "quick_check": {
+        "q": "$\\sigma _{1} = 60$, $m = 40$; $\\sigma _{2} = 45$, $n = 35$. V(X̄ − Ȳ)?",
+        "a": "147,9."
+      },
+      "explain": "Analogi: Untuk membandingkan dua kelas, lihat selisih rata-ratanya dan seberapa besar selisih itu bergoyang.\n\nContoh: Baja A: $\\mu  750$, $\\sigma  60$, 40 spesimen; B: $\\mu  700$, $\\sigma  45$, 35 spesimen. $V = 3600/40 + 2025/35 = 90 + 57{,}9 = 147{,}9$, $\\sigma  = 12{,}16$, selisih rata-rata 50. P(X̄ − Ȳ ≥ 100): $z = 4{,}11$, praktis 0.\n\nKenapa: Dua sampelnya bebas, jadi variansnya dijumlahkan, walaupun untuk selisih. Kalau kamu benar-benar melihat selisih 100, kamu patut meragukan klaim 50: itulah logika uji hipotesis."
+    }
+  },
+  {
+    "chapter": "S14. The Central Limit Theorem",
+    "title": "Related Parts Need the Covariance",
+    "tag": "HOW",
+    "body": "Even in a total, correlated parts add 2·Cov to the variance. Negative correlation steadies a total; positive makes it swing more.",
+    "quick_check": {
+      "q": "Negative correlation between parts makes the total's variance…",
+      "a": "smaller."
+    },
+    "explain": "Analogy: A big lunch tends to go with a small dinner, so the day's calories even out.\n\nExample: Calories $500 (\\sigma  50)$, $900 (\\sigma  100)$, $2000 (\\sigma  180)$: total mean 3400. Independent: $V = 2500 + 10{,}000 + 32{,}400 = 44{,}900$, $\\sigma  = 211.9$. Lunch and dinner with $\\rho  = -.5$: $44{,}900 + 2(-.5)(100)(180) = 26{,}900$, $\\sigma  = 164.0$.\n\nWhy: The mean of a total never needs independence; the simple variance rule does. This is the S12 rule $V(X + Y) = \\sigma_{X}^{2} + \\sigma_{Y}^{2} + 2Cov$ used inside a total.",
+    "id": {
+      "chapter": "S14. Teorema Limit Pusat",
+      "title": "Bagian yang Berhubungan Butuh Kovarians",
+      "body": "Bahkan dalam total, bagian yang berkorelasi menambah 2·Cov ke varians. Korelasi negatif menstabilkan total; positif membuatnya makin berayun.",
+      "quick_check": {
+        "q": "Korelasi negatif antar bagian membuat varians total…",
+        "a": "lebih kecil."
+      },
+      "explain": "Analogi: Makan siang besar cenderung diikuti makan malam kecil, jadi kalori sehari jadi rata.\n\nContoh: Kalori $500 (\\sigma  50)$, $900 (\\sigma  100)$, $2000 (\\sigma  180)$: rata-rata total 3400. Bebas: $V = 2500 + 10.000 + 32.400 = 44.900$, $\\sigma  = 211{,}9$. Makan siang dan malam dengan $\\rho  = -.5$: $44.900 + 2(-.5)(100)(180) = 26.900$, $\\sigma  = 164{,}0$.\n\nKenapa: Rata-rata total tidak pernah butuh kebebasan; aturan varians sederhana butuh. Ini aturan $S12 V(X + Y) = \\sigma_{X}^{2} + \\sigma_{Y}^{2} + 2Cov$ yang dipakai di dalam total."
+    }
+  },
+  {
+    "chapter": "S14. The Central Limit Theorem",
+    "title": "Towards Estimation",
+    "tag": "HOW",
+    "body": "For a chosen precision, solve for n: $P(|\\bar X  - \\mu | \\le  d) \\ge  .95$ needs $n \\ge  (1.96\\sigma /d)^{2}$. Parameter (fixed), estimator (a random rule) and estimate (the number you got) are three different things.",
+    "quick_check": {
+      "q": "You get $n \\ge  96.04$. Sample size?",
+      "a": "97."
+    },
+    "formula": [
+      "n\\ge\\left(\\frac{1.96\\,\\sigma}{d}\\right)^2"
+    ],
+    "explain": "Analogy: Probability goes from a known $\\mu$ to likely data; inference runs it backwards, from the data to believable $\\mu$.\n\nExample: $pH \\sigma  = .1$, average within .02: $n \\ge  (1.96(.1)/.02)^{2} = 9.8^{2} = 96.04$, so $n = 97$. Is $\\mu  = 82$ believable? 277 men average 86.3, $\\sigma  = 15$: $\\sigma_{\\bar X} = .901$, $z = 4.77$, almost impossible; with $\\mu  = 85$, $P(\\bar X  \\ge  86.3) = .0749$, quite possible.\n\nWhy: $\\bar X$ is a good guess for $\\mu$: it is centred on the target, its typical miss $\\sigma /\\sqrt{n}$ shrinks, and for large n about 95% of samples land within $1.96\\sigma /\\sqrt{n}$ of $\\mu$.",
+    "id": {
+      "chapter": "S14. Teorema Limit Pusat",
+      "title": "Menuju Estimasi",
+      "body": "Untuk ketelitian yang dipilih, selesaikan n: $P(|\\bar X  - \\mu | \\le  d) \\ge  .95$ butuh $n \\ge  (1{,}96\\sigma /d)^{2}$. Parameter (tetap), estimator (aturan acak), dan estimasi (angka yang didapat) adalah tiga hal berbeda.",
+      "quick_check": {
+        "q": "Didapat $n \\ge  96{,}04$. Ukuran sampel?",
+        "a": "97."
+      },
+      "explain": "Analogi: Peluang berjalan dari $\\mu$ yang diketahui ke data yang mungkin; inferensi berjalan mundur, dari data ke $\\mu$ yang masuk akal.\n\nContoh: $pH \\sigma  = .1$, rata-rata dalam .02: $n \\ge  (1{,}96(.1)/.02)^{2} = 9{,}8^{2} = 96{,}04$, jadi $n = 97$. Apakah $\\mu  = 82$ masuk akal? 277 pria rata-rata 86,3, $\\sigma  = 15$: $\\sigma_{\\bar X} = .901$, $z = 4{,}77$, hampir mustahil; dengan $\\mu  = 85$, $P(\\bar X  \\ge  86{,}3) = .0749$, cukup mungkin.\n\nKenapa: $\\bar X$ adalah tebakan yang baik untuk $\\mu$: berpusat di target, meleset khasnya $\\sigma /\\sqrt{n}$ menyusut, dan untuk n besar sekitar 95% sampel jatuh dalam $1{,}96\\sigma /\\sqrt{n}$ dari $\\mu$."
+    }
+  },
+  {
+    "chapter": "S14. The Central Limit Theorem",
+    "title": "S14 Cheat Sheet: Which σ?",
+    "tag": "REMEMBER",
+    "body": "One value: $\\sigma$.\nSample mean: $\\sigma /\\sqrt{n}$.\nTotal: $\\sigma \\sqrt{n}$.\nCount $\\mathrm{Bin}(n, p)$: $\\sqrt{np(1-p)}$.\nProportion: $\\sqrt{p(1-p)/n}$.\nDifference of means: $\\sqrt{\\sigma _{1}^{2}/m + \\sigma _{2}^{2}/n}$.\nCLT: large n (≈ 30, more if skewed); counts need np, $n(1-p) \\ge  10$.",
+    "quick_check": {
+      "q": "$\\sigma$ of a sample total of n values?",
+      "a": "$\\sigma \\sqrt{n}$."
+    },
+    "id": {
+      "chapter": "S14. Teorema Limit Pusat",
+      "title": "Ringkasan S14: σ yang Mana?",
+      "body": "Satu nilai: $\\sigma$.\nRata-rata sampel: $\\sigma /\\sqrt{n}$.\nTotal: $\\sigma \\sqrt{n}$.\nHitungan $\\mathrm{Bin}(n, p)$: $\\sqrt{np(1-p)}$.\nProporsi: $\\sqrt{p(1-p)/n}$.\nSelisih rata-rata: $\\sqrt{\\sigma _{1}^{2}/m + \\sigma _{2}^{2}/n}$.\nCLT: n besar (≈ 30, lebih jika miring); hitungan butuh np, $n(1-p) \\ge  10$.",
+      "quick_check": {
+        "q": "$\\sigma$ dari total sampel n nilai?",
+        "a": "$\\sigma \\sqrt{n}$."
+      }
+    }
   }
 ]

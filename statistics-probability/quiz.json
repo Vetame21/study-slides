@@ -540,5 +540,937 @@
         "why": { "en": "F(5) − F(1) = .97 − .19 = .78. Subtracting F(2) (giving .58) would drop the mass at 2.", "id": "F(5) − F(1) = 0,97 − 0,19 = 0,78. Mengurangkan F(2) (hasil 0,58) membuang massa di 2." }
       }
     ]
+  },
+  {
+    "chapter": { "en": "S06. Expected Value, Variance, and the Binomial Distribution", "id": "S06. Nilai Harapan, Varians, dan Distribusi Binomial" },
+    "questions": [
+      {
+        "source": "S06 summary p. 3–4",
+        "q": { "en": "Violations Y average 0.60 (P = .60, .25, .10, .05 for y = 0, 1, 2, 3). The surcharge is $100Y^{2}$ dollars. Expected surcharge?", "id": "Rata-rata pelanggaran Y = 0,60 (P = .60, .25, .10, .05 untuk y = 0, 1, 2, 3). Biaya tambahan $100Y^{2}$ dolar. Nilai harapan biaya tambahan?" },
+        "options": [
+          { "en": "36 dollars, from $100 \\cdot  0.60^{2}$", "id": "36 dolar, dari $100 \\cdot  0{,}60^{2}$" },
+          { "en": "60 dollars", "id": "60 dolar" },
+          { "en": "110 dollars", "id": "110 dolar" }
+        ],
+        "answer": 2,
+        "why": { "en": "$0(.60) + 100(.25) + 400(.10) + 900(.05) = 110$. Average the outputs; never plug in the average.", "id": "$0(.60) + 100(.25) + 400(.10) + 900(.05) = 110$. Rata-ratakan hasilnya; jangan memasukkan rata-rata." }
+      },
+      {
+        "source": "S06 summary p. 2",
+        "q": { "en": "Courses per student: $P = .01$, .03, .13, .25, .39, .17, .02 for $x = 1..7$. $E(X)$?", "id": "Mata kuliah per mahasiswa: $P = .01$, .03, .13, .25, .39, .17, .02 untuk $x = 1..7$. $E(X)$?" },
+        "accept": [
+          "4.57",
+          "4,57"
+        ],
+        "why": { "en": "$\\sum  x p(x) = .01 + .06 + .39 + 1.00 + 1.95 + 1.02 + .14 = 4.57$.", "id": "$\\sum  x p(x) = .01 + .06 + .39 + 1{,}00 + 1{,}95 + 1{,}02 + .14 = 4{,}57$." }
+      },
+      {
+        "source": "S06 summary p. 5",
+        "q": { "en": "$x = 0$, 1, 2, 3 with $p = .1$, .2, .3, .4. $V(X)$?", "id": "$x = 0$, 1, 2, 3 dengan $p = .1$, .2, .3, .4. $V(X)$?" },
+        "accept": [
+          "1"
+        ],
+        "why": { "en": "$\\mu  = 2$ and $E(X^{2}) = 5$, so $V = 5 - 4 = 1$.", "id": "$\\mu  = 2$ dan $E(X^{2}) = 5$, jadi $V = 5 - 4 = 1$." }
+      },
+      {
+        "source": "S06 summary p. 6",
+        "q": { "en": "$V(X) = 1$. Variance of the profit 800X − 900?", "id": "$V(X) = 1$. Varians laba 800X − 900?" },
+        "options": [
+          { "en": "800", "id": "800" },
+          { "en": "640,000", "id": "640,000" },
+          { "en": "−100", "id": "−100" },
+          { "en": "640,000 − 900", "id": "640,000 − 900" }
+        ],
+        "answer": 1,
+        "why": { "en": "$V(aX + b) = a^{2}V(X) = 800^{2} = 640{,}000$. The −900 shifts but does not spread.", "id": "$V(aX + b) = a^{2}V(X) = 800^{2} = 640.000$. −900 menggeser tetapi tidak menyebarkan." }
+      },
+      {
+        "source": "S06 summary p. 7",
+        "q": { "en": "6 people are drawn without replacement from 50, and X counts the employed ones. Binomial?", "id": "6 orang diambil tanpa pengembalian dari 50, dan X menghitung yang bekerja. Binomial?" },
+        "options": [
+          { "en": "Yes, $n = 6$ is fixed", "id": "Ya, $n = 6$ tetap" },
+          { "en": "No: $6/50 = 12$% is more than 5%, so p changes too much", "id": "Tidak: $6/50 = 12$% lebih dari 5%, jadi p terlalu berubah" },
+          { "en": "No, because there are more than two results", "id": "Tidak, karena ada lebih dari dua hasil" }
+        ],
+        "answer": 1,
+        "why": { "en": "Draws without replacement affect each other. The binomial is only acceptable when the sample is at most 5%.", "id": "Pengambilan tanpa pengembalian saling memengaruhi. Binomial hanya bisa dipakai jika sampel paling banyak 5%." }
+      },
+      {
+        "source": "S06 summary p. 8",
+        "q": { "en": "$X \\sim  \\mathrm{Bin}(6, 0.5)$. $P(X = 3)$? (3 decimals)", "id": "$X \\sim  \\mathrm{Bin}(6, 0{,}5)$. $P(X = 3)$? (3 desimal)" },
+        "accept": [
+          "0.313",
+          ".313",
+          "0,313",
+          ",313",
+          "20/64",
+          "5/16"
+        ],
+        "why": { "en": "$C(6, 3)(0.5)^{6} = 20/64 = 0.3125$.", "id": "$C(6, 3)(0{,}5)^{6} = 20/64 = 0{,}3125$." }
+      },
+      {
+        "source": "S06 summary p. 9",
+        "q": { "en": "10 customers, 60% want oversize; 7 rackets of each size in stock. Which expression is P(everyone gets their choice)?", "id": "10 pelanggan, 60% ingin ukuran besar; stok 7 raket untuk tiap ukuran. Ekspresi mana P(semua dapat pilihannya)?" },
+        "options": [
+          { "en": "$B(7)$", "id": "$B(7)$" },
+          { "en": "$B(7) - B(3)$", "id": "$B(7) - B(3)$" },
+          { "en": "$B(7) - B(2)$", "id": "$B(7) - B(2)$" },
+          { "en": "$1 - B(7)$", "id": "$1 - B(7)$" }
+        ],
+        "answer": 2,
+        "why": { "en": "Oversize $X \\le  7$ and midsize $10 - X \\le  7$ give $3 \\le  X \\le  7 = B(7) - B(2) = .821$. $B(7)$ alone forgets the midsize buyers.", "id": "Besar $X \\le  7$ dan sedang $10 - X \\le  7$ memberi $3 \\le  X \\le  7 = B(7) - B(2) = .821$. $B(7)$ saja melupakan pembeli ukuran sedang." }
+      },
+      {
+        "source": "S06 summary p. 10",
+        "q": { "en": "20% of phones are sent in under warranty and 40% of those are replaced. A company buys 10. Expected number replaced?", "id": "20% ponsel dikirim balik dengan garansi dan 40% di antaranya diganti. Sebuah perusahaan membeli 10. Nilai harapan yang diganti?" },
+        "accept": [
+          "0.8",
+          "0,8",
+          ".8"
+        ],
+        "why": { "en": "$p = 0.2 \\cdot  0.4 = 0.08$ and $E(X) = np = 10(0.08) = 0.8$.", "id": "$p = 0{,}2 \\cdot  0{,}4 = 0{,}08$ dan $E(X) = np = 10(0{,}08) = 0{,}8$." }
+      },
+      {
+        "source": "S06 summary p. 11–12",
+        "q": { "en": "Topic A needs at least 1 of its 2 books; topic B at least 2 of its 4. Each book arrives with probability 1/2. Safer topic?", "id": "Topik A butuh paling sedikit 1 dari 2 bukunya; topik B paling sedikit 2 dari 4. Tiap buku datang dengan peluang 1/2. Topik lebih aman?" },
+        "options": [
+          { "en": "Topic A", "id": "Topik A" },
+          { "en": "Topic B", "id": "Topik B" },
+          { "en": "Equally safe, both need half", "id": "Sama aman, keduanya butuh setengah" }
+        ],
+        "answer": 0,
+        "why": { "en": "A: $1 - (1/2)^{2} = .750$. B: $1 - 1/16 - 4/16 = 11/16 = .688$. The order flips above $p = 2/3$.", "id": "A: $1 - (1/2)^{2} = .750$. B: $1 - 1/16 - 4/16 = 11/16 = .688$. Urutannya berbalik di atas $p = 2/3$." }
+      },
+      {
+        "source": "S06 [ADDED]",
+        "q": { "en": "$X \\sim  \\mathrm{Bin}(20, 0.3)$. $V(X)$?", "id": "$X \\sim  \\mathrm{Bin}(20, 0{,}3)$. $V(X)$?" },
+        "accept": [
+          "4.2",
+          "4,2"
+        ],
+        "why": { "en": "$np(1 - p) = 20(0.3)(0.7) = 4.2$.", "id": "$np(1 - p) = 20(0{,}3)(0{,}7) = 4{,}2$." }
+      }
+    ]
+  },
+  {
+    "chapter": { "en": "S07. Poisson, Hypergeometric, and Negative Binomial", "id": "S07. Poisson, Hipergeometrik, dan Binomial Negatif" },
+    "questions": [
+      {
+        "source": "S07 summary p. 2",
+        "q": { "en": "Defects in a transistor are Poisson with $\\mu  = 2$. $P(X = 3)$? (3 decimals)", "id": "Cacat pada transistor berdistribusi Poisson dengan $\\mu  = 2$. $P(X = 3)$? (3 desimal)" },
+        "accept": [
+          "0.180",
+          ".180",
+          "0,180",
+          "0.18",
+          "0,18"
+        ],
+        "why": { "en": "$e^{-2} \\cdot  2^{3}/3! = .1353 \\cdot  8/6 = .180$.", "id": "$e^{-2} \\cdot  2^{3}/3! = .1353 \\cdot  8/6 = .180$." }
+      },
+      {
+        "source": "S07 summary p. 3",
+        "q": { "en": "Poisson $\\mu  = 4$, table $F(3) = .433$, $F(4) = .629$, $F(6) = .889$, $F(7) = .949$, $F(8) = .979$. $P(X \\ge  8)$?", "id": "Poisson $\\mu  = 4$, tabel $F(3) = .433$, $F(4) = .629$, $F(6) = .889$, $F(7) = .949$, $F(8) = .979$. $P(X \\ge  8)$?" },
+        "options": [
+          { "en": ".979", "id": ".979" },
+          { "en": ".021", "id": ".021" },
+          { "en": ".051", "id": ".051" },
+          { "en": ".030", "id": ".030" }
+        ],
+        "answer": 2,
+        "why": { "en": "$1 - F(7) = 1 - .949 = .051$. '$\\ge  8$' leaves out 0..7.", "id": "$1 - F(7) = 1 - .949 = .051$. '$\\ge  8$' membuang 0..7." }
+      },
+      {
+        "source": "S07 summary p. 4",
+        "q": { "en": "Which binomial may be approximated by a Poisson?", "id": "Binomial mana yang boleh didekati dengan Poisson?" },
+        "options": [
+          { "en": "$\\mathrm{Bin}(30, 0.1)$", "id": "$\\mathrm{Bin}(30, 0.1)$" },
+          { "en": "$\\mathrm{Bin}(300, 0.01)$", "id": "$\\mathrm{Bin}(300, 0.01)$" },
+          { "en": "$\\mathrm{Bin}(60, 0.2)$", "id": "$\\mathrm{Bin}(60, 0.2)$" },
+          { "en": "$\\mathrm{Bin}(40, 0.05)$", "id": "$\\mathrm{Bin}(40, 0.05)$" }
+        ],
+        "answer": 1,
+        "why": { "en": "Needs $n > 50$ and $np < 5$. $\\mathrm{Bin}(300, .01)$: $np = 3$ ✓. $\\mathrm{Bin}(30, .1)$ and $\\mathrm{Bin}(40, .05)$ have n too small; $\\mathrm{Bin}(60, .2)$ has $np = 12$.", "id": "Butuh $n > 50$ dan $np < 5$. $\\mathrm{Bin}(300, .01)$: $np = 3$ ✓. $\\mathrm{Bin}(30, .1)$ dan $\\mathrm{Bin}(40, .05) n-$nya terlalu kecil; $\\mathrm{Bin}(60, .2) np = 12$." }
+      },
+      {
+        "source": "S07 summary p. 5",
+        "q": { "en": "Pulses arrive at 6 per minute (Poisson process). P(at least one pulse in half a minute)? (3 decimals)", "id": "Pulsa datang 6 per menit (proses Poisson). P(paling sedikit satu pulsa dalam setengah menit)? (3 desimal)" },
+        "accept": [
+          "0.950",
+          ".950",
+          "0,950",
+          "0.95",
+          "0,95"
+        ],
+        "why": { "en": "$\\mu  = 6(0.5) = 3$, so $1 - e^{-3} = .950$.", "id": "$\\mu  = 6(0{,}5) = 3$, jadi $1 - e^{-3} = .950$." }
+      },
+      {
+        "source": "S07 summary p. 6–7",
+        "q": { "en": "5 of 25 animals are tagged. You catch 10. Compared with catching and releasing one at a time, the number of tagged animals is…", "id": "5 dari 25 hewan bertanda. Kamu menangkap 10. Dibanding menangkap dan melepas satu per satu, jumlah hewan bertanda…" },
+        "options": [
+          { "en": "more variable", "id": "lebih bervariasi" },
+          { "en": "equally variable", "id": "sama bervariasinya" },
+          { "en": "less variable", "id": "kurang bervariasi" }
+        ],
+        "answer": 2,
+        "why": { "en": "Same mean 2, but variance $(15/24)\\cdot 1.6 = 1.0$ instead of 1.6. Each catch uses up the population.", "id": "Rata-rata sama 2, tapi varians $(15/24)\\cdot 1{,}6 = 1{,}0$, bukan 1,6. Setiap tangkapan mengurangi populasi." }
+      },
+      {
+        "source": "S07 summary p. 8",
+        "q": { "en": "12 fridges: 7 bad, 5 fine. 6 are examined. P(exactly 4 bad)? (3 decimals)", "id": "12 kulkas: 7 rusak, 5 baik. 6 diperiksa. P(tepat 4 rusak)? (3 desimal)" },
+        "accept": [
+          "0.379",
+          ".379",
+          "0,379"
+        ],
+        "why": { "en": "$C(7{,}4)C(5{,}2)/C(12{,}6) = 35\\cdot 10/924 = .379$.", "id": "$C(7{,}4)C(5{,}2)/C(12{,}6) = 35\\cdot 10/924 = .379$." }
+      },
+      {
+        "source": "S07 summary p. 9",
+        "q": { "en": "Each cereal box has a prize with $p = .2$. You stop at the 2nd prize. P(you open exactly 4 boxes)? (4 decimals)", "id": "Setiap kotak sereal berhadiah dengan $p = .2$. Kamu berhenti di hadiah ke-2. P(tepat 4 kotak dibuka)? (4 desimal)" },
+        "accept": [
+          "0.0768",
+          ".0768",
+          "0,0768"
+        ],
+        "why": { "en": "4 boxes $= 2$ failures, the last box a prize: $C(3{,}1)(.2)^{2}(.8)^{2} = .0768$.", "id": "4 kotak $= 2$ kegagalan, kotak terakhir berhadiah: $C(3{,}1)(.2)^{2}(.8)^{2} = .0768$." }
+      },
+      {
+        "source": "S07 summary p. 10",
+        "q": { "en": "5 ill people (each tests positive with p = .9) and 5 healthy $(p = .2)$. The number of positives is…", "id": "5 orang sakit (masing-masing positif dengan p = .9) dan 5 sehat $(p = .2)$. Jumlah yang positif adalah…" },
+        "options": [
+          { "en": "binomial $\\mathrm{Bin}(10, 0.55)$", "id": "binomial $\\mathrm{Bin}(10, 0{,}55)$" },
+          { "en": "hypergeometric", "id": "hipergeometrik" },
+          { "en": "none of these models, p changes between trials", "id": "bukan model-model ini, p berubah antar percobaan" }
+        ],
+        "answer": 2,
+        "why": { "en": "n is fixed but p is not the same every time, so it is not binomial.", "id": "n tetap tetapi p tidak sama setiap kali, jadi bukan binomial." }
+      },
+      {
+        "source": "S07 [ADDED]",
+        "q": { "en": "Calls arrive at 4 per hour (Poisson process). Expected number during a 45-minute shift?", "id": "Panggilan datang 4 per jam (proses Poisson). Nilai harapan selama shift 45 menit?" },
+        "accept": [
+          "3"
+        ],
+        "why": { "en": "$\\mu  = \\alpha t = 4(0.75) = 3$. Convert 45 minutes to 0.75 hours first.", "id": "$\\mu  = \\alpha t = 4(0{,}75) = 3$. Ubah 45 menit jadi 0,75 jam dulu." }
+      }
+    ]
+  },
+  {
+    "chapter": { "en": "S08. Continuous Random Variables and Density Functions", "id": "S08. Variabel Acak Kontinu dan Fungsi Densitas" },
+    "questions": [
+      {
+        "source": "S08 summary p. 3",
+        "q": { "en": "$f(x) = kx^{2}$ on [0, 2] is a density. k? (fraction)", "id": "$f(x) = kx^{2}$ di [0, 2] adalah densitas. k? (pecahan)" },
+        "accept": [
+          "3/8",
+          "0.375",
+          "0,375"
+        ],
+        "why": { "en": "$\\int _{0}^{2} kx^{2} dx = 8k/3 = 1$, so $k = 3/8$.", "id": "$\\int _{0}^{2} kx^{2} dx = 8k/3 = 1$, jadi $k = 3/8$." }
+      },
+      {
+        "source": "S08 summary p. 4–5",
+        "q": { "en": "X is continuous and $P(X \\le  4) = 0.4625$. $P(X < 4)$?", "id": "X kontinu dan $P(X \\le  4) = 0{,}4625$. $P(X < 4)$?" },
+        "options": [
+          { "en": "Smaller, because 4 is left out", "id": "Lebih kecil, karena 4 tidak ikut" },
+          { "en": "Exactly the same", "id": "Persis sama" },
+          { "en": "You need $F(3)$ to know", "id": "Perlu $F(3)$ untuk tahu" }
+        ],
+        "answer": 1,
+        "why": { "en": "A single point has no width, so $P(X = 4) = 0$.", "id": "Satu titik tidak punya lebar, jadi $P(X = 4) = 0$." }
+      },
+      {
+        "source": "S08 summary p. 6",
+        "q": { "en": "$F(x) = x/8 + 3x^{2}/16$ on [0, 2]. $P(1 \\le  X \\le  1.5)$?", "id": "$F(x) = x/8 + 3x^{2}/16$ di [0, 2]. $P(1 \\le  X \\le  1{,}5)$?" },
+        "options": [
+          { "en": "19/64", "id": "19/64" },
+          { "en": "39/64", "id": "39/64" },
+          { "en": "20/64", "id": "20/64" },
+          { "en": "11/16", "id": "11/16" }
+        ],
+        "answer": 0,
+        "why": { "en": "$F(1.5) - F(1) = 39/64 - 20/64 = 19/64$.", "id": "$F(1{,}5) - F(1) = 39/64 - 20/64 = 19/64$." }
+      },
+      {
+        "source": "S08 summary p. 7",
+        "q": { "en": "$F(x) = x^{2}/4$ on [0, 2]. Median? (2 decimals)", "id": "$F(x) = x^{2}/4$ di [0, 2]. Median? (2 desimal)" },
+        "accept": [
+          "1.41",
+          "1,41",
+          "√2"
+        ],
+        "why": { "en": "$x^{2}/4 = 0.5$ gives $x = \\sqrt{2} \\approx  1.41$.", "id": "$x^{2}/4 = 0{,}5$ memberi $x = \\sqrt{2} \\approx  1{,}41$." }
+      },
+      {
+        "source": "S08 summary p. 8–9",
+        "q": { "en": "Break a 1-metre stick at a random point. On average, how long is the longer piece?", "id": "Patahkan tongkat 1 meter di titik acak. Rata-rata, berapa panjang potongan yang lebih panjang?" },
+        "options": [
+          { "en": "½ m", "id": "½ m" },
+          { "en": "⅔ m", "id": "⅔ m" },
+          { "en": "¾ m", "id": "¾ m" }
+        ],
+        "answer": 2,
+        "why": { "en": "$E[\\max (X, 1 - X)] = 3/8 + 3/8 = 3/4$. Plugging in $E(X) =$ ½ gives ½, the trap.", "id": "$E[\\max (X, 1 - X)] = 3/8 + 3/8 = 3/4$. Memasukkan $E(X) =$ ½ memberi ½, jebakannya." }
+      },
+      {
+        "source": "S08 summary p. 10",
+        "q": { "en": "Melting point: $\\mu  = 120$ °C, $\\sigma  = 2$ °C. In °F (= 1.8·°C + 32), $\\sigma$ is…", "id": "Titik leleh: $\\mu  = 120$ °C, $\\sigma  = 2$ °C. Dalam °F (= 1,8·°C + 32), $\\sigma$ adalah…" },
+        "options": [
+          { "en": "3.6 °F", "id": "3.6 °F" },
+          { "en": "35.6 °F", "id": "35.6 °F" },
+          { "en": "2 °F", "id": "2 °F" },
+          { "en": "6.48 °F", "id": "6.48 °F" }
+        ],
+        "answer": 0,
+        "why": { "en": "$\\sigma (aX+b) = |a|\\sigma  = 1.8(2) = 3.6$. Adding 32 does not spread.", "id": "$\\sigma (aX+b) = |a|\\sigma  = 1{,}8(2) = 3{,}6$. Menambah 32 tidak menyebarkan." }
+      },
+      {
+        "source": "S08 summary p. 11",
+        "q": { "en": "Uniform on [0, 25] ms. $P(10 \\le  X \\le  20)$?", "id": "Uniform di [0, 25] ms. $P(10 \\le  X \\le  20)$?" },
+        "accept": [
+          "0.4",
+          ".4",
+          "0,4",
+          "2/5"
+        ],
+        "why": { "en": "Width 10 out of 25: $10/25 = 0.4$.", "id": "Lebar 10 dari 25: $10/25 = 0{,}4$." }
+      },
+      {
+        "source": "S08 [ADDED]",
+        "q": { "en": "Uniform on [2, 8]. $V(X)$?", "id": "Uniform di [2, 8]. $V(X)$?" },
+        "accept": [
+          "3"
+        ],
+        "why": { "en": "$(8 - 2)^{2}/12 = 36/12 = 3$.", "id": "$(8 - 2)^{2}/12 = 36/12 = 3$." }
+      },
+      {
+        "source": "S08 [ADDED]",
+        "q": { "en": "$f(x) = 2x$ on [0, 1]. $E(X)$?", "id": "$f(x) = 2x$ di [0, 1]. $E(X)$?" },
+        "options": [
+          { "en": "1/2", "id": "1/2" },
+          { "en": "2/3", "id": "2/3" },
+          { "en": "1", "id": "1" },
+          { "en": "1/3", "id": "1/3" }
+        ],
+        "answer": 1,
+        "why": { "en": "$\\int _{0}^{1} x\\cdot 2x dx = 2/3$. More area sits on the right, so the mean is above ½.", "id": "$\\int _{0}^{1} x\\cdot 2x dx = 2/3$. Lebih banyak luas di kanan, jadi rata-rata di atas ½." }
+      }
+    ]
+  },
+  {
+    "chapter": { "en": "S09. The Normal Distribution", "id": "S09. Distribusi Normal" },
+    "questions": [
+      {
+        "source": "S09 summary p. 2",
+        "q": { "en": "$X \\sim  N(104, 25)$. $\\sigma$?", "id": "$X \\sim  N(104, 25)$. $\\sigma$?" },
+        "options": [
+          { "en": "25", "id": "25" },
+          { "en": "5", "id": "5" },
+          { "en": "625", "id": "625" },
+          { "en": "$\\sqrt{104}$", "id": "$\\sqrt{104}$" }
+        ],
+        "answer": 1,
+        "why": { "en": "The second number is the variance $\\sigma ^{2} = 25$, so $\\sigma  = 5$.", "id": "Angka kedua adalah varians $\\sigma ^{2} = 25$, jadi $\\sigma  = 5$." }
+      },
+      {
+        "source": "S09 summary p. 3",
+        "q": { "en": "$\\Phi (1.25) = .8944$ and $\\Phi (-.38) = .3520$. $P(-.38 \\le  Z \\le  1.25)$?", "id": "$\\Phi (1{,}25) = .8944$ dan $\\Phi (-.38) = .3520$. $P(-.38 \\le  Z \\le  1{,}25)$?" },
+        "accept": [
+          ".5424",
+          "0.5424",
+          "0,5424"
+        ],
+        "why": { "en": ".$8944 - .3520 = .5424$.", "id": ".$8944 - .3520 = .5424$." }
+      },
+      {
+        "source": "S09 summary p. 4",
+        "q": { "en": "Brake reaction time $N(1.25, .46^{2})$, in seconds. $P(X > 2)$? $\\Phi (1.63) = .9484$.", "id": "Waktu reaksi rem $N(1{,}25; .46^{2})$, dalam detik. $P(X > 2)$? $\\Phi (1{,}63) = .9484$." },
+        "accept": [
+          ".0516",
+          "0.0516",
+          "0,0516"
+        ],
+        "why": { "en": "$z = (2 - 1.25)/.46 = 1.63$; $1 - .9484 = .0516$.", "id": "$z = (2 - 1{,}25)/.46 = 1{,}63$; $1 - .9484 = .0516$." }
+      },
+      {
+        "source": "S09 summary p. 5",
+        "q": { "en": "95% of readings must lie within ±0.1° of the true value (normal, mean on target). $\\sigma$?", "id": "95% bacaan harus dalam ±0,1° dari nilai sebenarnya (normal, rata-rata tepat). $\\sigma$?" },
+        "options": [
+          { "en": "$0.1/1.645 = .061$", "id": "$0.1/1.645 = .061$" },
+          { "en": "$0.1/1.96 = .051$", "id": "$0.1/1.96 = .051$" },
+          { "en": "$0.1/2.58 = .039$", "id": "$0.1/2.58 = .039$" },
+          { "en": "$0.1 \\times  1.96 = .196$", "id": "$0.1 \\times  1.96 = .196$" }
+        ],
+        "answer": 1,
+        "why": { "en": "Middle 95% leaves 2.5% per tail, so $z = 1.96$ and $\\sigma  = .1/1.96 = .051$.", "id": "95% tengah menyisakan 2,5% per ekor, jadi $z = 1{,}96$ dan $\\sigma  = .1/1{,}96 = .051$." }
+      },
+      {
+        "source": "S09 summary p. 6",
+        "q": { "en": "For any normal distribution, about what share lies within $2\\sigma$ of $\\mu$?", "id": "Untuk distribusi normal apa pun, kira-kira berapa proporsi dalam $2\\sigma$ dari $\\mu$?" },
+        "options": [
+          { "en": "68%", "id": "68%" },
+          { "en": "75%", "id": "75%" },
+          { "en": "95%", "id": "95%" },
+          { "en": "99.7%", "id": "99.7%" }
+        ],
+        "answer": 2,
+        "why": { "en": "68-95-99.7: $2\\sigma$ covers about 95% (.9544). 75% is Chebyshev's guarantee for any shape.", "id": "68-95-99,7: $2\\sigma$ mencakup sekitar 95% (.9544). 75% adalah jaminan Chebyshev untuk bentuk apa pun." }
+      },
+      {
+        "source": "S09 summary p. 8–9",
+        "q": { "en": "Corks must measure 2.9 to 3.1 cm. Machine 1: $\\mu  = 3.00$, $\\sigma  = 0.10$. Machine 2: $\\mu  = 3.04$, $\\sigma  = 0.02$. Which makes more good corks?", "id": "Gabus harus 2,9 sampai 3,1 cm. Mesin 1: $\\mu  = 3{,}00$, $\\sigma  = 0{,}10$. Mesin 2: $\\mu  = 3{,}04$, $\\sigma  = 0{,}02$. Mana yang membuat lebih banyak gabus baik?" },
+        "options": [
+          { "en": "Machine 1: it is on target", "id": "Mesin 1: tepat sasaran" },
+          { "en": "Machine 2: it is more consistent", "id": "Mesin 2: lebih konsisten" },
+          { "en": "About the same", "id": "Kurang lebih sama" }
+        ],
+        "answer": 1,
+        "why": { "en": "Machine 1: $z =$ ±1, .6826. Machine 2: $z = -7$ and 3, .9987.", "id": "Mesin 1: $z =$ ±1, .6826. Mesin 2: $z = -7$ dan 3, .9987." }
+      },
+      {
+        "source": "S09 summary p. 11",
+        "q": { "en": "$X \\sim  \\mathrm{Bin}(50, .25)$, normal approximation of $P(X \\le  10)$. Which z?", "id": "$X \\sim  \\mathrm{Bin}(50, .25)$, pendekatan normal untuk $P(X \\le  10)$. z yang mana?" },
+        "options": [
+          { "en": "(10 − 12.5)/3.06", "id": "(10 − 12.5)/3.06" },
+          { "en": "(10.5 − 12.5)/3.06", "id": "(10.5 − 12.5)/3.06" },
+          { "en": "(9.5 − 12.5)/3.06", "id": "(9.5 − 12.5)/3.06" },
+          { "en": "(10.5 − 12.5)/9.375", "id": "(10.5 − 12.5)/9.375" }
+        ],
+        "answer": 1,
+        "why": { "en": "Bar 10 reaches 10.5; $\\sigma  = \\sqrt{50\\cdot .25\\cdot .75} = 3.06$, not the variance 9.375.", "id": "Batang 10 sampai 10,5; $\\sigma  = \\sqrt{50\\cdot .25\\cdot .75} = 3{,}06$, bukan varians 9,375." }
+      },
+      {
+        "source": "S09 [ADDED]",
+        "q": { "en": "$X \\sim  N(50, 10^{2})$. The 90th percentile? $(z = 1.28)$", "id": "$X \\sim  N(50, 10^{2})$. Persentil ke-90? $(z = 1{,}28)$" },
+        "accept": [
+          "62.8",
+          "62,8"
+        ],
+        "why": { "en": "$x = \\mu  + z\\sigma  = 50 + 1.28(10) = 62.8$.", "id": "$x = \\mu  + z\\sigma  = 50 + 1{,}28(10) = 62{,}8$." }
+      },
+      {
+        "source": "S09 [ADDED]",
+        "q": { "en": "Calculator: $X \\sim  N(50, 10^{2})$. Which Inverse Normal input gives the value that only the top 5% exceed?", "id": "Kalkulator: $X \\sim  N(50, 10^{2})$. Input Inverse Normal mana yang memberi nilai yang hanya dilewati 5% teratas?" },
+        "options": [
+          { "en": "Area .05, $\\sigma  10$, $\\mu  50$", "id": "Area .05, $\\sigma  10$, $\\mu  50$" },
+          { "en": "Area .95, $\\sigma  10$, $\\mu  50$", "id": "Area .95, $\\sigma  10$, $\\mu  50$" },
+          { "en": "Area .95, $\\sigma  100$, $\\mu  50$", "id": "Area .95, $\\sigma  100$, $\\mu  50$" },
+          { "en": "Area .05, $\\sigma  100$, $\\mu  50$", "id": "Area .05, $\\sigma  100$, $\\mu  50$" }
+        ],
+        "answer": 1,
+        "why": { "en": "Inverse Normal uses the left area: the top 5% has .95 to its left. And $\\sigma$ is 10, not the variance 100. Result 66.45.", "id": "Inverse Normal memakai luas kiri: 5% teratas punya .95 di kirinya. Dan $\\sigma$ adalah 10, bukan varians 100. Hasil 66,45." }
+      },
+      {
+        "source": "S09 [ADDED]",
+        "q": { "en": "Which binomial may NOT use the normal approximation?", "id": "Binomial mana yang TIDAK boleh memakai pendekatan normal?" },
+        "options": [
+          { "en": "$\\mathrm{Bin}(100, 0.5)$", "id": "$\\mathrm{Bin}(100, 0.5)$" },
+          { "en": "$\\mathrm{Bin}(50, 0.3)$", "id": "$\\mathrm{Bin}(50, 0.3)$" },
+          { "en": "$\\mathrm{Bin}(40, 0.1)$", "id": "$\\mathrm{Bin}(40, 0.1)$" },
+          { "en": "$\\mathrm{Bin}(200, 0.1)$", "id": "$\\mathrm{Bin}(200, 0.1)$" }
+        ],
+        "answer": 2,
+        "why": { "en": "$\\mathrm{Bin}(40, .1)$: $np = 4 < 10$. The others have np and $n(1 - p)$ at least 10.", "id": "$\\mathrm{Bin}(40, .1)$: $np = 4 < 10$. Yang lain punya np dan $n(1 - p)$ paling sedikit 10." }
+      }
+    ]
+  },
+  {
+    "chapter": { "en": "S10. Exponential, Gamma, and Other Continuous Distributions", "id": "S10. Eksponensial, Gamma, dan Distribusi Kontinu Lainnya" },
+    "questions": [
+      {
+        "source": "S10 summary p. 2",
+        "q": { "en": "Exponential with mean 6. $P(X \\le  10)$? (3 decimals)", "id": "Eksponensial dengan rata-rata 6. $P(X \\le  10)$? (3 desimal)" },
+        "accept": [
+          "0.811",
+          ".811",
+          "0,811"
+        ],
+        "why": { "en": "$\\lambda  = 1/6$: $1 - e^{-10/6} = 1 - .189 = .811$.", "id": "$\\lambda  = 1/6$: $1 - e^{-10/6} = 1 - .189 = .811$." }
+      },
+      {
+        "source": "S10 summary p. 3",
+        "q": { "en": "For every exponential distribution, P(X > mean) is…", "id": "Untuk setiap distribusi eksponensial, P(X > rata-rata) adalah…" },
+        "options": [
+          { "en": ".5", "id": ".5" },
+          { "en": ".368", "id": ".368" },
+          { "en": ".632", "id": ".632" },
+          { "en": "it depends on $\\lambda$", "id": "it depends on $\\lambda$" }
+        ],
+        "answer": 1,
+        "why": { "en": "$P(X > 1/\\lambda ) = e^{-\\lambda \\cdot 1/\\lambda } = e^{-1} = .368$. The long tail pulls the mean up.", "id": "$P(X > 1/\\lambda ) = e^{-\\lambda \\cdot 1/\\lambda } = e^{-1} = .368$. Ekor panjang menarik rata-rata ke atas." }
+      },
+      {
+        "source": "S10 summary p. 5–6",
+        "q": { "en": "An exponential component has already worked 100 hours. Is it more likely to fail in the next 50 hours than a new one?", "id": "Komponen eksponensial sudah bekerja 100 jam. Apakah lebih mungkin rusak dalam 50 jam berikutnya dibanding yang baru?" },
+        "options": [
+          { "en": "Yes, it is old", "id": "Ya, sudah tua" },
+          { "en": "No, exactly as likely", "id": "Tidak, persis sama mungkinnya" },
+          { "en": "No, it has proved itself strong", "id": "Tidak, sudah terbukti kuat" }
+        ],
+        "answer": 1,
+        "why": { "en": "No memory: $P(X \\ge  150 | X \\ge  100) = e^{-50\\lambda } = P(X \\ge  50)$.", "id": "Tanpa ingatan: $P(X \\ge  150 | X \\ge  100) = e^{-50\\lambda } = P(X \\ge  50)$." }
+      },
+      {
+        "source": "S10 summary p. 7",
+        "q": { "en": "Five independent exponential parts in series, each with $\\lambda  = .01$ per hour. Mean life of the system (hours)?", "id": "Lima komponen eksponensial bebas dirangkai seri, masing-masing $\\lambda  = .01$ per jam. Rata-rata umur sistem (jam)?" },
+        "accept": [
+          "20"
+        ],
+        "why": { "en": "Rates add: $5(.01) = .05$, so the mean is $1/.05 = 20$.", "id": "Laju dijumlahkan: $5(.01) = .05$, jadi rata-ratanya $1/.05 = 20$." }
+      },
+      {
+        "source": "S10 summary p. 9",
+        "q": { "en": "A gamma variable has mean 24 and standard deviation 12. $(\\alpha , \\beta )$?", "id": "Variabel gamma punya rata-rata 24 dan simpangan baku 12. $(\\alpha , \\beta )$?" },
+        "options": [
+          { "en": "(2, 12)", "id": "(2, 12)" },
+          { "en": "(4, 6)", "id": "(4, 6)" },
+          { "en": "(6, 4)", "id": "(6, 4)" },
+          { "en": "(24, 1)", "id": "(24, 1)" }
+        ],
+        "answer": 1,
+        "why": { "en": "$\\beta  = \\sigma ^{2}/\\mu  = 144/24 = 6$, $\\alpha  = \\mu /\\beta  = 4$.", "id": "$\\beta  = \\sigma ^{2}/\\mu  = 144/24 = 6$, $\\alpha  = \\mu /\\beta  = 4$." }
+      },
+      {
+        "source": "S10 summary p. 10",
+        "q": { "en": "Customers arrive at $\\lambda  = .5$ per minute. The time until the 10th customer is…", "id": "Pelanggan datang dengan $\\lambda  = .5$ per menit. Waktu sampai pelanggan ke-10 adalah…" },
+        "options": [
+          { "en": "exponential with mean 20", "id": "eksponensial dengan rata-rata 20" },
+          { "en": "gamma with $\\alpha  = 10$, $\\beta  = 2$", "id": "gamma dengan $\\alpha  = 10$, $\\beta  = 2$" },
+          { "en": "Poisson with $\\mu  = 5$", "id": "Poisson dengan $\\mu  = 5$" },
+          { "en": "gamma with $\\alpha  = 10$, $\\beta  = .5$", "id": "gamma dengan $\\alpha  = 10$, $\\beta  = .5$" }
+        ],
+        "answer": 1,
+        "why": { "en": "The n-th event is gamma with $\\alpha  = n = 10$ and $\\beta  = 1/\\lambda  = 2$, mean 20.", "id": "Kejadian ke-n adalah gamma dengan $\\alpha  = n = 10$ dan $\\beta  = 1/\\lambda  = 2$, rata-rata 20." }
+      },
+      {
+        "source": "S10 summary p. 13",
+        "q": { "en": "Weibull with $\\alpha  = 2$, $\\beta  = 10$. $P(X \\le  10)$? (3 decimals)", "id": "Weibull dengan $\\alpha  = 2$, $\\beta  = 10$. $P(X \\le  10)$? (3 desimal)" },
+        "accept": [
+          "0.632",
+          ".632",
+          "0,632"
+        ],
+        "why": { "en": "$1 - e^{-(10/10)^{2}} = 1 - e^{-1} = .632$.", "id": "$1 - e^{-(10/10)^{2}} = 1 - e^{-1} = .632$." }
+      },
+      {
+        "source": "S10 summary p. 14–15",
+        "q": { "en": "Three waiting-time models all have mean 1 hour: uniform on [0, 2], exponential, gamma. Which gives the best chance of waiting at most 1 hour?", "id": "Tiga model waktu tunggu semuanya rata-rata 1 jam: uniform di [0, 2], eksponensial, gamma. Mana yang memberi peluang terbesar menunggu paling lama 1 jam?" },
+        "options": [
+          { "en": "Uniform", "id": "Uniform" },
+          { "en": "Exponential", "id": "Eksponensial" },
+          { "en": "All equal, the means agree", "id": "Semua sama, rata-ratanya sama" }
+        ],
+        "answer": 1,
+        "why": { "en": "Uniform .500, exponential .632, gamma $(\\alpha  = 2) .594$. Shape, not the mean, fixes the probability.", "id": "Uniform .500, eksponensial .632, gamma $(\\alpha  = 2) .594$. Bentuk, bukan rata-rata, yang menentukan peluang." }
+      },
+      {
+        "source": "S10 summary p. 3",
+        "q": { "en": "Calls come every 2 days on average (exponential). Median wait in days? (3 decimals)", "id": "Panggilan datang rata-rata tiap 2 hari (eksponensial). Median tunggu dalam hari? (3 desimal)" },
+        "accept": [
+          "1.386",
+          "1,386"
+        ],
+        "why": { "en": "$\\lambda  = .5$, median $= \\ln  2/\\lambda  = .693/.5 = 1.386$.", "id": "$\\lambda  = .5$, median $= \\ln  2/\\lambda  = .693/.5 = 1{,}386$." }
+      }
+    ]
+  },
+  {
+    "chapter": { "en": "S11. Joint Probability Distributions", "id": "S11. Distribusi Peluang Bersama" },
+    "questions": [
+      {
+        "source": "S11 summary p. 2",
+        "q": { "en": "Deductibles: rows $X = 100$: .30 .05 0; $X = 500$: .15 .20 .05; $X = 1000$: .10 .10 .05 (columns Y = 500, 1000, 5000). $P(X = Y)$?", "id": "Potongan: baris $X = 100$: .30 .05 0; $X = 500$: .15 .20 .05; $X = 1000$: .10 .10 .05 (kolom Y = 500, 1000, 5000). $P(X = Y)$?" },
+        "accept": [
+          ".25",
+          "0.25",
+          "0,25"
+        ],
+        "why": { "en": "Cells (500, 500) and (1000, 1000): .$15 + .10 = .25$.", "id": "Sel (500, 500) dan (1000, 1000): .$15 + .10 = .25$." }
+      },
+      {
+        "source": "S11 summary p. 3",
+        "q": { "en": "Same table. $p_{Y}(500)$? (marginal of Y at 500)", "id": "Tabel yang sama. $p_{Y}(500)$? (marginal Y di 500)" },
+        "accept": [
+          ".55",
+          "0.55",
+          "0,55"
+        ],
+        "why": { "en": "Column total: .$30 + .15 + .10 = .55$.", "id": "Total kolom: .$30 + .15 + .10 = .55$." }
+      },
+      {
+        "source": "S11 summary p. 4–5",
+        "q": { "en": "In a joint table, $p(0, 0) = 0.10$ equals $P(X = 0)\\cdot P(Y = 0) = 0.20\\cdot 0.50$. Are X and Y independent?", "id": "Dalam tabel bersama, $p(0, 0) = 0{,}10$ sama dengan $P(X = 0)\\cdot P(Y = 0) = 0{,}20\\cdot 0{,}50$. Apakah X dan Y saling bebas?" },
+        "options": [
+          { "en": "Yes, the product rule holds", "id": "Ya, aturan hasil kali berlaku" },
+          { "en": "No, they are dependent", "id": "Tidak, mereka bergantung" },
+          { "en": "Not enough information", "id": "Informasi belum cukup" }
+        ],
+        "answer": 2,
+        "why": { "en": "One matching cell proves nothing; independence needs every cell.", "id": "Satu sel yang cocok tidak membuktikan apa pun; kebebasan butuh setiap sel." }
+      },
+      {
+        "source": "S11 summary p. 6",
+        "q": { "en": "Independent hospitals: $p_{X} = .1$, .2, .3, .2, .$2 (x = 0..4)$, $p_{Y} = .1$, .3, .4, .$2 (y = 0..3)$. P(at least one hospital empty)?", "id": "Rumah sakit bebas: $p_{X} = .1$, .2, .3, .2, .$2 (x = 0..4)$, $p_{Y} = .1$, .3, .4, .$2 (y = 0..3)$. P(paling sedikit satu rumah sakit kosong)?" },
+        "accept": [
+          ".19",
+          "0.19",
+          "0,19"
+        ],
+        "why": { "en": "$P(X = 0) + P(Y = 0) -$ both $= .1 + .1 - .01 = .19$.", "id": "$P(X = 0) + P(Y = 0) -$ keduanya $= .1 + .1 - .01 = .19$." }
+      },
+      {
+        "source": "S11 summary p. 8",
+        "q": { "en": "$f(x, y) = 24xy$ for x, $y \\ge  0$, $x + y \\le  1$. Marginal $f_{X}(x)$?", "id": "$f(x, y) = 24xy$ untuk x, $y \\ge  0$, $x + y \\le  1$. Marginal $f_{X}(x)$?" },
+        "options": [
+          { "en": "12x", "id": "12x" },
+          { "en": "$12x(1 - x)^{2}$", "id": "$12x(1 - x)^{2}$" },
+          { "en": "$24x(1 - x)$", "id": "$24x(1 - x)$" },
+          { "en": "$12x(1 - x)$", "id": "$12x(1 - x)$" }
+        ],
+        "answer": 1,
+        "why": { "en": "$\\int _{0}^{1-x} 24xy dy = 12x(1 - x)^{2}$. y stops at 1 − x, not at 1.", "id": "$\\int _{0}^{1-x} 24xy dy = 12x(1 - x)^{2}$. y berhenti di 1 − x, bukan di 1." }
+      },
+      {
+        "source": "S11 summary p. 9",
+        "q": { "en": "Which pair is independent?", "id": "Pasangan mana yang saling bebas?" },
+        "options": [
+          { "en": "$f = (6/5)(x + y^{2})$ on the unit square", "id": "$f = (6/5)(x + y^{2})$ on the unit square" },
+          { "en": "$f = 24xy$ on the triangle $x + y \\le  1$", "id": "$f = 24xy$ on the triangle $x + y \\le  1$" },
+          { "en": "$f = e^{-x-y}$ for x, $y \\ge  0$", "id": "$f = e^{-x-y}$ for x, $y \\ge  0$" },
+          { "en": "f constant on a disc", "id": "f constant on a disc" }
+        ],
+        "answer": 2,
+        "why": { "en": "Needs a product form on a rectangle; only $e^{-x-y} = e^{-x}e^{-y}$ on the quadrant has both.", "id": "Butuh bentuk hasil kali di persegi panjang; hanya $e^{-x-y} = e^{-x}e^{-y}$ di kuadran yang punya keduanya." }
+      },
+      {
+        "source": "S11 summary p. 10",
+        "q": { "en": "Row $X = 1$ of a joint table is .08, .20, .06 for $Y = 0$, 1, 2. $P(Y = 1 | X = 1)$? (fraction)", "id": "Baris $X = 1$ dari tabel bersama adalah .08, .20, .06 untuk $Y = 0$, 1, 2. $P(Y = 1 | X = 1)$? (pecahan)" },
+        "accept": [
+          "10/17",
+          "20/34"
+        ],
+        "why": { "en": ".$20/.34 = 10/17$.", "id": ".$20/.34 = 10/17$." }
+      },
+      {
+        "source": "S11 summary p. 11–12",
+        "q": { "en": "Two friends each arrive at a random moment between 5:00 and 6:00. Whoever is first waits 10 minutes. How likely are they to meet?", "id": "Dua teman masing-masing datang di saat acak antara 5:00 dan 6:00. Yang datang duluan menunggu 10 menit. Seberapa mungkin mereka bertemu?" },
+        "options": [
+          { "en": "1/6, about 17%", "id": "1/6, sekitar 17%" },
+          { "en": "About 31%", "id": "Sekitar 31%" },
+          { "en": "1/3, about 33%", "id": "1/3, sekitar 33%" }
+        ],
+        "answer": 1,
+        "why": { "en": "$1 - (5/6)^{2} = 11/36 \\approx  .306$. The band's corners are cut off, so 1/3 is too big.", "id": "$1 - (5/6)^{2} = 11/36 \\approx  .306$. Sudut pitanya terpotong, jadi 1/3 terlalu besar." }
+      },
+      {
+        "source": "S11 [ADDED]",
+        "q": { "en": "X and Y independent with $p_{X}(1) = .4$ and $p_{Y}(2) = .25$. $p(1, 2)$?", "id": "X dan Y bebas dengan $p_{X}(1) = .4$ dan $p_{Y}(2) = .25$. $p(1, 2)$?" },
+        "accept": [
+          ".1",
+          "0.1",
+          "0,1",
+          ".10"
+        ],
+        "why": { "en": ".$4 \\times  .25 = .10$.", "id": ".$4 \\times  .25 = .10$." }
+      }
+    ]
+  },
+  {
+    "chapter": { "en": "S12. Covariance, Correlation, and Linear Combinations", "id": "S12. Kovarians, Korelasi, dan Kombinasi Linear" },
+    "questions": [
+      {
+        "source": "S12 summary p. 2",
+        "q": { "en": "$E(X) = 5.55$ and $E(Y) = 8.55$. Which is always true?", "id": "$E(X) = 5{,}55$ dan $E(Y) = 8{,}55$. Mana yang selalu benar?" },
+        "options": [
+          { "en": "$E[\\max (X, Y)] = 8.55$", "id": "$E[\\max (X, Y)] = 8.55$" },
+          { "en": "$E(X + Y) = 14.10$", "id": "$E(X + Y) = 14.10$" },
+          { "en": "$E(XY) = 5.55 \\times  8.55$", "id": "$E(XY) = 5.55 \\times  8.55$" },
+          { "en": "$V(X + Y) = V(X) + V(Y)$", "id": "$V(X + Y) = V(X) + V(Y)$" }
+        ],
+        "answer": 1,
+        "why": { "en": "The mean of a sum needs no independence. max is not linear (here E[max] = 9.60).", "id": "Rata-rata jumlah tidak butuh kebebasan. max bukan linear (di sini E[max] = 9,60)." }
+      },
+      {
+        "source": "S12 summary p. 3",
+        "q": { "en": "$E(XY) = 44.25$, $E(X) = 5.55$, $E(Y) = 8.55$. $\\mathrm{Cov}(X, Y)$? (2 decimals)", "id": "$E(XY) = 44{,}25$, $E(X) = 5{,}55$, $E(Y) = 8{,}55$. $\\mathrm{Cov}(X, Y)$? (2 desimal)" },
+        "accept": [
+          "−3.20",
+          "-3.20",
+          "−3,20",
+          "-3,20",
+          "−3.2",
+          "-3.2",
+          "−3,2",
+          "-3,2"
+        ],
+        "why": { "en": "$44.25 - 47.4525 = -3.2025$, negative.", "id": "$44{,}25 - 47{,}4525 = -3{,}2025$, negatif." }
+      },
+      {
+        "source": "S12 summary p. 4",
+        "q": { "en": "$\\mathrm{Cov}(X, Y) = 136{,}875$, a huge number. What does that say about the strength of the link?", "id": "$\\mathrm{Cov}(X, Y) = 136.875$, angka yang besar. Apa artinya bagi kekuatan hubungannya?" },
+        "options": [
+          { "en": "Very strong", "id": "Sangat kuat" },
+          { "en": "Nothing: the size depends on units; compute ρ (here .303, weak)", "id": "Tidak ada: besarnya tergantung satuan; hitung ρ (di sini .303, lemah)" },
+          { "en": "Perfect positive", "id": "Positif sempurna" }
+        ],
+        "answer": 1,
+        "why": { "en": "Covariance scales with units. $\\rho$ divides them out.", "id": "Kovarians berskala dengan satuan. $\\rho$ menghapus satuannya." }
+      },
+      {
+        "source": "S12 summary p. 5–6",
+        "q": { "en": "Four points (−4, 1), (−2, −2), (2, 2), (4, −1), each with probability ¼, have correlation exactly 0. Are X and Y independent?", "id": "Empat titik (−4, 1), (−2, −2), (2, 2), (4, −1), masing-masing berpeluang ¼, punya korelasi tepat 0. Apakah X dan Y bebas?" },
+        "options": [
+          { "en": "Yes, $\\rho  = 0$ means independent", "id": "Ya, $\\rho  = 0$ berarti bebas" },
+          { "en": "No, they are completely dependent", "id": "Tidak, mereka sepenuhnya bergantung" },
+          { "en": "Only if both are normal", "id": "Hanya jika keduanya normal" }
+        ],
+        "answer": 1,
+        "why": { "en": "Each x fixes y exactly. $\\rho$ sees straight lines only.", "id": "Setiap x menentukan y dengan pasti. $\\rho$ hanya melihat garis lurus." }
+      },
+      {
+        "source": "S12 summary p. 7–8",
+        "q": { "en": "Two independent measurements have $\\sigma  = 1.2$ and $\\sigma  = 1.5$. How variable is their difference?", "id": "Dua pengukuran bebas punya $\\sigma  = 1{,}2$ dan $\\sigma  = 1{,}5$. Seberapa bervariasi selisihnya?" },
+        "options": [
+          { "en": "Less variable than either", "id": "Kurang bervariasi dari keduanya" },
+          { "en": "In between the two", "id": "Di antara keduanya" },
+          { "en": "More variable than either", "id": "Lebih bervariasi dari keduanya" }
+        ],
+        "answer": 2,
+        "why": { "en": "$V = 1.44 + 2.25 = 3.69$, $\\sigma  = 1.92 > 1.5$. The −1 is squared.", "id": "$V = 1{,}44 + 2{,}25 = 3{,}69$, $\\sigma  = 1{,}92 > 1{,}5$. −1 dikuadratkan." }
+      },
+      {
+        "source": "S12 summary p. 9",
+        "q": { "en": "$\\sigma _{1} = 2$, $\\sigma _{2} = 4$, $\\rho  = .5$. $V(X_{1} + 2X_{2})$?", "id": "$\\sigma _{1} = 2$, $\\sigma _{2} = 4$, $\\rho  = .5$. $V(X_{1} + 2X_{2})$?" },
+        "accept": [
+          "84"
+        ],
+        "why": { "en": "$\\mathrm{Cov} = .5(2)(4) = 4$; $V = 4 + 4(16) + 2(1)(2)(4) = 84$.", "id": "$\\mathrm{Cov} = .5(2)(4) = 4$; $V = 4 + 4(16) + 2(1)(2)(4) = 84$." }
+      },
+      {
+        "source": "S12 summary p. 10",
+        "q": { "en": "Independent normals, means 40, 50, 60 and variances 10, 12, 14. Variance of $X_{1} + X_{2} - 2X_{3}$?", "id": "Normal bebas, rata-rata 40, 50, 60 dan varians 10, 12, 14. Varians $X_{1} + X_{2} - 2X_{3}$?" },
+        "options": [
+          { "en": "8", "id": "8" },
+          { "en": "50", "id": "50" },
+          { "en": "78", "id": "78" },
+          { "en": "36", "id": "36" }
+        ],
+        "answer": 2,
+        "why": { "en": "$10 + 12 + (-2)^{2}\\cdot 14 = 78$.", "id": "$10 + 12 + (-2)^{2}\\cdot 14 = 78$." }
+      },
+      {
+        "source": "S12 [ADDED]",
+        "q": { "en": "X, Y independent, $V(X) = 4$, $V(Y) = 9$. $V(3X - 2Y)$?", "id": "X, Y bebas, $V(X) = 4$, $V(Y) = 9$. $V(3X - 2Y)$?" },
+        "accept": [
+          "72"
+        ],
+        "why": { "en": "$9(4) + 4(9) = 72$.", "id": "$9(4) + 4(9) = 72$." }
+      },
+      {
+        "source": "S12 [ADDED]",
+        "q": { "en": "Changing X from dollars to cents (×100) does what to $\\rho (X, Y)$?", "id": "Mengubah X dari dolar ke sen (×100) berpengaruh apa ke $\\rho (X, Y)$?" },
+        "options": [
+          { "en": "Multiplies it by 100", "id": "Mengalikannya dengan 100" },
+          { "en": "Multiplies it by 10,000", "id": "Mengalikannya dengan 10.000" },
+          { "en": "Nothing", "id": "Tidak ada" }
+        ],
+        "answer": 2,
+        "why": { "en": "Cov grows 100 times and so does $\\sigma_{X}$; the ratio is unchanged.", "id": "Cov naik 100 kali dan $\\sigma_{X}$ juga; rasionya tidak berubah." }
+      }
+    ]
+  },
+  {
+    "chapter": { "en": "S13. Statistics and Their Sampling Distributions", "id": "S13. Statistik dan Distribusi Samplingnya" },
+    "questions": [
+      {
+        "source": "S13 summary p. 2",
+        "q": { "en": "Which is a random variable?", "id": "Mana yang merupakan variabel acak?" },
+        "options": [
+          { "en": "$\\mu$", "id": "$\\mu$" },
+          { "en": "$\\sigma$", "id": "$\\sigma$" },
+          { "en": "X̄ (before sampling)", "id": "X̄ (before sampling)" },
+          { "en": "x̄ = 4.40 (after sampling)", "id": "x̄ = 4.40 (after sampling)" }
+        ],
+        "answer": 2,
+        "why": { "en": "$\\bar X$ changes from sample to sample. $\\mu$ and $\\sigma$ are fixed; $\\bar x$ is one observed number.", "id": "$\\bar X$ berubah dari sampel ke sampel. $\\mu$ dan $\\sigma$ tetap; $\\bar x$ adalah satu angka yang teramati." }
+      },
+      {
+        "source": "S13 summary p. 3",
+        "q": { "en": "Which is NOT (even approximately) a random sample?", "id": "Mana yang BUKAN (bahkan kira-kira) sampel acak?" },
+        "options": [
+          { "en": "With replacement from a box", "id": "Dengan pengembalian dari kotak" },
+          { "en": "50 students from 10,000", "id": "50 mahasiswa dari 10.000" },
+          { "en": "4 drawn without replacement from a box of 10", "id": "4 diambil tanpa pengembalian dari kotak berisi 10" }
+        ],
+        "answer": 2,
+        "why": { "en": "$4/10 = 40$% $> 5$%: later draws depend on earlier ones.", "id": "$4/10 = 40$% $> 5$%: pengambilan berikutnya bergantung pada sebelumnya." }
+      },
+      {
+        "source": "S13 summary p. 4",
+        "q": { "en": "Two sales, each 80, 100 or 120 with $p = .2$, .3, .5. $P(\\bar x  = 90)$?", "id": "Dua penjualan, masing-masing 80, 100, atau 120 dengan $p = .2$, .3, .5. $P(\\bar x  = 90)$?" },
+        "accept": [
+          ".12",
+          "0.12",
+          "0,12"
+        ],
+        "why": { "en": "(80, 100) and (100, 80): $2(.2)(.3) = .12$.", "id": "(80, 100) dan (100, 80): $2(.2)(.3) = .12$." }
+      },
+      {
+        "source": "S13 summary p. 5",
+        "q": { "en": "Envelopes hold 0, 5, 10 with $p = .5$, .3, .2. Three drawn with replacement. P(largest = 5)? (3 decimals)", "id": "Amplop berisi 0, 5, 10 dengan $p = .5$, .3, .2. Tiga diambil dengan pengembalian. P(terbesar = 5)? (3 desimal)" },
+        "accept": [
+          ".387",
+          "0.387",
+          "0,387"
+        ],
+        "why": { "en": ".$8^{3} - .5^{3} = .512 - .125 = .387$.", "id": ".$8^{3} - .5^{3} = .512 - .125 = .387$." }
+      },
+      {
+        "source": "S13 summary p. 6–7",
+        "q": { "en": "You want to halve the standard deviation of your sample mean. How much larger must the sample be?", "id": "Kamu ingin membagi dua simpangan baku rata-rata sampel. Berapa kali sampel harus diperbesar?" },
+        "options": [
+          { "en": "$\\sqrt{2}$ times", "id": "$\\sqrt{2}$ times" },
+          { "en": "2 times", "id": "2 times" },
+          { "en": "4 times", "id": "4 times" }
+        ],
+        "answer": 2,
+        "why": { "en": "$\\sigma /\\sqrt{n}$ halves when $\\sqrt{n}$ doubles, i.e. n × 4.", "id": "$\\sigma /\\sqrt{n}$ jadi setengah saat $\\sqrt{n}$ dua kali lipat, yaitu n × 4." }
+      },
+      {
+        "source": "S13 summary p. 8",
+        "q": { "en": "Truck times $N(13, 4^{2})$. $P(12 \\le  \\bar X  \\le  15)$ for the mean of 16 trucks uses which $\\sigma$?", "id": "Waktu truk $N(13, 4^{2})$. $P(12 \\le  \\bar X  \\le  15)$ untuk rata-rata 16 truk memakai $\\sigma$ yang mana?" },
+        "options": [
+          { "en": "4", "id": "4" },
+          { "en": "1", "id": "1" },
+          { "en": "16", "id": "16" },
+          { "en": "0.25", "id": "0.25" }
+        ],
+        "answer": 1,
+        "why": { "en": "$\\sigma /\\sqrt{n} = 4/\\sqrt{16} = 1$, giving $z = -1$ and 2, .8185.", "id": "$\\sigma /\\sqrt{n} = 4/\\sqrt{16} = 1$, memberi $z = -1$ dan 2, .8185." }
+      },
+      {
+        "source": "S13 summary p. 9",
+        "q": { "en": "Batteries $N(10, 1^{2}) h$ each, pack of 4. The total exceeded by only 5% of packs? (2 decimals)", "id": "Baterai $N(10, 1^{2})$ jam masing-masing, paket isi 4. Total yang hanya dilampaui 5% paket? (2 desimal)" },
+        "accept": [
+          "43.29",
+          "43,29"
+        ],
+        "why": { "en": "Total $N(40, 2^{2})$: $40 + 1.645(2) = 43.29$.", "id": "Total $N(40, 2^{2})$: $40 + 1{,}645(2) = 43{,}29$." }
+      },
+      {
+        "source": "S13 summary p. 9",
+        "q": { "en": "$\\sigma  = .85$, want $P(\\bar X  \\le  \\mu  + .35) \\ge  .95$. Smallest n?", "id": "$\\sigma  = .85$, ingin $P(\\bar X  \\le  \\mu  + .35) \\ge  .95$. n terkecil?" },
+        "accept": [
+          "16"
+        ],
+        "why": { "en": "$1.645(.85)/\\sqrt{n} \\le  .35$ gives $n \\ge  15.96$; round up to 16.", "id": "$1{,}645(.85)/\\sqrt{n} \\le  .35$ memberi $n \\ge  15{,}96$; bulatkan ke atas jadi 16." }
+      },
+      {
+        "source": "S13 [ADDED]",
+        "q": { "en": "Population $\\sigma  = 12$, sample of $n = 36$. $\\sigma_{\\bar X}$?", "id": "$\\sigma$ populasi $= 12$, sampel $n = 36$. $\\sigma_{\\bar X}$?" },
+        "accept": [
+          "2"
+        ],
+        "why": { "en": "$12/\\sqrt{36} = 2$.", "id": "$12/\\sqrt{36} = 2$." }
+      }
+    ]
+  },
+  {
+    "chapter": { "en": "S14. The Central Limit Theorem", "id": "S14. Teorema Limit Pusat" },
+    "questions": [
+      {
+        "source": "S14 summary p. 2–3",
+        "q": { "en": "A population is strongly skewed. You take larger and larger samples. What becomes approximately normal?", "id": "Sebuah populasi sangat miring. Kamu mengambil sampel yang makin besar. Apa yang mendekati normal?" },
+        "options": [
+          { "en": "The population", "id": "Populasinya" },
+          { "en": "The data inside each sample", "id": "Data di dalam setiap sampel" },
+          { "en": "The distribution of the sample mean", "id": "Distribusi rata-rata sampel" }
+        ],
+        "answer": 2,
+        "why": { "en": "The population never changes, and a large sample from it still looks skewed. Only the average behaves normally.", "id": "Populasinya tidak berubah, dan sampel besar darinya tetap terlihat miring. Hanya rata-ratanya yang berperilaku normal." }
+      },
+      {
+        "source": "S14 summary p. 4",
+        "q": { "en": "Skewed population $(\\mu  = 120, \\sigma  = 110)$. For which n is a normal $\\bar X$ justified?", "id": "Populasi miring $(\\mu  = 120, \\sigma  = 110)$. Untuk n berapa $\\bar X$ normal bisa dibenarkan?" },
+        "options": [
+          { "en": "$n = 4$", "id": "$n = 4$" },
+          { "en": "$n = 15$", "id": "$n = 15$" },
+          { "en": "$n = 50$", "id": "$n = 50$" }
+        ],
+        "answer": 2,
+        "why": { "en": "Strong skew needs n beyond 30; 15 is not justified.", "id": "Kemiringan kuat butuh n di atas 30; 15 tidak dibenarkan." }
+      },
+      {
+        "source": "S14 summary p. 5",
+        "q": { "en": "Mean 4.0 g, $\\sigma  = 1.5 g$, shape unknown. 36 batches. $P(\\bar X  \\ge  4.5)$? $\\Phi (2) = .9772$.", "id": "Rata-rata 4,0 g, $\\sigma  = 1{,}5 g$, bentuk tidak diketahui. 36 batch. $P(\\bar X  \\ge  4{,}5)$? $\\Phi (2) = .9772$." },
+        "accept": [
+          ".0228",
+          "0.0228",
+          "0,0228"
+        ],
+        "why": { "en": "$\\sigma_{\\bar X} = 1.5/6 = .25$, $z = 2$, $1 - .9772 = .0228$.", "id": "$\\sigma_{\\bar X} = 1{,}5/6 = .25$, $z = 2$, $1 - .9772 = .0228$." }
+      },
+      {
+        "source": "S14 summary p. 6",
+        "q": { "en": "Which binomial is approximately normal?", "id": "Binomial mana yang kira-kira normal?" },
+        "options": [
+          { "en": "$n = 50$, $p = .1$", "id": "$n = 50$, $p = .1$" },
+          { "en": "$n = 200$, $p = .1$", "id": "$n = 200$, $p = .1$" },
+          { "en": "$n = 20$, $p = .3$", "id": "$n = 20$, $p = .3$" }
+        ],
+        "answer": 1,
+        "why": { "en": "Needs $np \\ge  10$ and $n(1 - p) \\ge  10$: $200(.1) = 20$ ✓. $50(.1) = 5$ fails even though $n > 30$.", "id": "Butuh $np \\ge  10$ dan $n(1 - p) \\ge  10$: $200(.1) = 20$ ✓. $50(.1) = 5$ gagal walaupun $n > 30$." }
+      },
+      {
+        "source": "S14 summary p. 7",
+        "q": { "en": "$\\mu  = 7$, $\\sigma  = 6$. $P(6 \\le  \\bar X  \\le  8)$ for $n = 144$?", "id": "$\\mu  = 7$, $\\sigma  = 6$. $P(6 \\le  \\bar X  \\le  8)$ untuk $n = 144$?" },
+        "options": [
+          { "en": ".6826", "id": ".6826" },
+          { "en": ".9544", "id": ".9544" },
+          { "en": ".9974", "id": ".9974" },
+          { "en": ".3830", "id": ".3830" }
+        ],
+        "answer": 1,
+        "why": { "en": "$\\sigma_{\\bar X} = 6/12 = .5$, so 6 to 8 is ±$2\\sigma_{\\bar X}$: .9544.", "id": "$\\sigma_{\\bar X} = 6/12 = .5$, jadi 6 sampai 8 adalah ±$2\\sigma_{\\bar X}$: .9544." }
+      },
+      {
+        "source": "S14 summary p. 9",
+        "q": { "en": "A: $\\sigma  = 60$, 40 specimens; B: $\\sigma  = 45$, 35 specimens, independent. V(X̄ − Ȳ)? (1 decimal)", "id": "A: $\\sigma  = 60$, 40 spesimen; B: $\\sigma  = 45$, 35 spesimen, bebas. V(X̄ − Ȳ)? (1 desimal)" },
+        "accept": [
+          "147.9",
+          "147,9"
+        ],
+        "why": { "en": "$3600/40 + 2025/35 = 90 + 57.86 = 147.9$.", "id": "$3600/40 + 2025/35 = 90 + 57{,}86 = 147{,}9$." }
+      },
+      {
+        "source": "S14 summary p. 10",
+        "q": { "en": "$\\sigma  100$ and 180 for lunch and dinner, $\\rho  = -.5$, breakfast $\\sigma  50$ independent. Variance of the daily total?", "id": "$\\sigma  100$ dan 180 untuk makan siang dan malam, $\\rho  = -.5$, sarapan $\\sigma  50$ bebas. Varians total harian?" },
+        "accept": [
+          "26900",
+          "26,900",
+          "26.900"
+        ],
+        "why": { "en": "$2500 + 10{,}000 + 32{,}400 + 2(-.5)(100)(180) = 26{,}900$.", "id": "$2500 + 10.000 + 32.400 + 2(-.5)(100)(180) = 26.900$." }
+      },
+      {
+        "source": "S14 summary p. 11",
+        "q": { "en": "$\\sigma  = .1$. Smallest n so that the mean is within .02 of $\\mu$ with probability .95?", "id": "$\\sigma  = .1$. n terkecil supaya rata-rata dalam .02 dari $\\mu$ dengan peluang .95?" },
+        "accept": [
+          "97"
+        ],
+        "why": { "en": "$(1.96 \\times  .1/.02)^{2} = 96.04$, round up to 97.", "id": "$(1{,}96 \\times  .1/.02)^{2} = 96{,}04$, bulatkan ke atas jadi 97." }
+      },
+      {
+        "source": "S14 summary p. 12",
+        "q": { "en": "Batteries: 5.0, 6.4, 5.9 h, and $\\bar X  = (X_{1} + X_{2} + X_{3})/3$. Which is the estimator?", "id": "Baterai: 5,0; 6,4; 5,9 jam, dan $\\bar X  = (X_{1} + X_{2} + X_{3})/3$. Mana yang estimator?" },
+        "options": [
+          { "en": "$\\mu$", "id": "$\\mu$" },
+          { "en": "$\\bar X  = (X_{1} + X_{2} + X_{3})/3$", "id": "$\\bar X  = (X_{1} + X_{2} + X_{3})/3$" },
+          { "en": "5.77 h", "id": "5.77 h" }
+        ],
+        "answer": 1,
+        "why": { "en": "$\\mu$ is the parameter (fixed), $\\bar X$ the estimator (a random rule), 5.77 the estimate (the number you got).", "id": "$\\mu$ adalah parameter (tetap), $\\bar X$ estimator (aturan acak), 5,77 estimasi (angka yang didapat)." }
+      }
+    ]
   }
 ]
