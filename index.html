@@ -1574,6 +1574,7 @@ async function renderHomeworkList(subject, pdfs) {
   if (!hw) return renderSubject(subject);
   app.replaceChildren(topbar("#/" + subject.id, "← " + subject.name), el("h1", {}, pdfs ? ui().hwSolutions : ui().hwPractice),
     el("div", { class: "rows" }, ...(pdfs && subject.cram ? [pdfRow(subject.id + "/" + subject.cram, "⚡ Rangkuman kilat / Exam cram sheet")] : []), ...hw.map((s, i) => {
+      if (pdfs && !s.pdf) return null;  // a set without a solutions PDF (the exam draft) is only in Practice
       if (!pdfs) return row("#/" + subject.id + "/homework/" + (i + 1), ICON_HW, s.title, ui().questions(s.items.length));
       return pdfRow(subject.id + "/" + s.pdf, s.title);
     })));
@@ -1610,6 +1611,7 @@ async function renderHomework(subject, n) {
         ...it.parts.map(p => el("div", { class: "hw-part" },
           el("div", {}, p.label ? el("b", {}, p.label + " ") : null, rich(p.q)),
           ...reveal(ui().show, [el("b", { class: "ok" }, ui().answerIs), rich(p.answer),
+            ...(p.solution && p.solution !== p.answer ? [rich(p.solution, "p")] : []),  // the worked steps
             ...(p.figure ? [bigFig(subject.id + "/" + p.figure)] : []),
             ...(p.method ? [el("div", { class: "muted" }, ui().method, rich(p.method))] : [])]))));
     }
@@ -1635,8 +1637,8 @@ async function renderHomework(subject, n) {
   app.replaceChildren(
     topbar("#/" + subject.id + "/homework", "← " + ui().hwPractice),
     el("h1", {}, set.title),
-    el("p", {}, el("a", { href: subject.id + "/" + set.pdf, target: "_blank", rel: "noopener" }, ui().openPdf)),
-    ...(set.intro ? [el("div", { class: "box" }, set.intro)] : []),
+    ...(set.pdf ? [el("p", {}, el("a", { href: subject.id + "/" + set.pdf, target: "_blank", rel: "noopener" }, ui().openPdf))] : []),
+    ...(set.intro ? [el("div", { class: "box" }, rich(set.intro))] : []),
     ...cards,
     ...(graded ? [el("div", { class: "score" }, scoreText, el("button", { onclick: () => { renderHomework(subject, n); window.scrollTo(0, 0); } }, ui().retry))] : []));
 }
