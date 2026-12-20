@@ -47,7 +47,7 @@
     "title": "Unit, Variable, Observation",
     "tag": "WHAT",
     "body": "Observational unit: one case on which a variable is recorded (one driver).\nVariable: a characteristic recorded for every unit (regular lap-belt use).\nObservation: one unit's recorded value ('regular user').",
-    "explain": "Variable answers 'what is recorded for everyone?'. Observation answers 'what value did this one case get?'. Baseball: unit = one team in one game, variable = hits, observation = e.g. 8 hits.",
+    "explain": "Variable answers 'what is recorded for everyone?'. Observation answers 'what value did this one case get?'. Baseball: unit $=$ one team in one game, variable $=$ hits, observation $=$ e.g. 8 hits.",
     "quick_check": {
       "q": "In the baseball data, what is one observational unit?",
       "a": "One team in one nine-inning game."
@@ -56,7 +56,7 @@
       "chapter": "S01. Gambaran Umum dan Statistika Deskriptif",
       "title": "Unit, Variabel, Observasi",
       "body": "Unit observasi: satu kasus tempat variabel dicatat (satu pengemudi).\nVariabel: karakteristik yang dicatat untuk setiap unit (pemakaian sabuk pangkuan rutin).\nObservasi: nilai tercatat untuk satu unit ('pengguna rutin').",
-      "explain": "Variabel menjawab 'apa yang dicatat untuk semua orang?'. Observasi menjawab 'nilai apa yang didapat kasus ini?'. Bisbol: unit = satu tim dalam satu pertandingan, variabel = jumlah hit, observasi = mis. 8 hit.",
+      "explain": "Variabel menjawab 'apa yang dicatat untuk semua orang?'. Observasi menjawab 'nilai apa yang didapat kasus ini?'. Bisbol: unit $=$ satu tim dalam satu pertandingan, variabel $=$ jumlah hit, observasi $=$ mis. 8 hit.",
       "quick_check": {
         "q": "Pada data bisbol, apa satu unit observasinya?",
         "a": "Satu tim dalam satu pertandingan sembilan inning."
@@ -123,20 +123,20 @@
     "chapter": "S01. Overview and Descriptive Statistics",
     "title": "Frequency and Relative Frequency",
     "tag": "HOW",
-    "body": "Frequency: number of observations with a stated value.\nRelative frequency = frequency ÷ total observations.\nBaseball: 2403 of 19,383 team-games had 8 hits → 2403/19,383 ≈ 0.1240 = 12.40%.",
+    "body": "Frequency: number of observations with a stated value.\nRelative frequency $=$ frequency ÷ total observations.\nBaseball: 2403 of 19,383 team-games had 8 hits $\\to  2403/19{,}383 \\approx  0.1240 = 12.40$%.",
     "explain": "A raw list of 19,383 hit counts is too long to compare. A frequency table gives exact counts; dividing by the total turns each count into a share you can compare across datasets with different totals.",
     "quick_check": {
       "q": "65 regular users out of 100 drivers: relative frequency?",
-      "a": "65/100 = 0.65 = 65%."
+      "a": "$65/100 = 0.65 = 65$%."
     },
     "id": {
       "chapter": "S01. Gambaran Umum dan Statistika Deskriptif",
       "title": "Frekuensi dan Frekuensi Relatif",
-      "body": "Frekuensi: banyaknya observasi dengan nilai tertentu.\nFrekuensi relatif = frekuensi ÷ total observasi.\nBisbol: 2403 dari 19.383 tim-pertandingan punya 8 hit → 2403/19.383 ≈ 0,1240 = 12,40%.",
+      "body": "Frekuensi: banyaknya observasi dengan nilai tertentu.\nFrekuensi relatif $=$ frekuensi ÷ total observasi.\nBisbol: 2403 dari 19.383 tim-pertandingan punya 8 hit $\\to  2403/19.383 \\approx  0{,}1240 = 12{,}40$%.",
       "explain": "Daftar mentah 19.383 jumlah hit terlalu panjang untuk dibandingkan. Tabel frekuensi memberi cacahan tepat; membaginya dengan total mengubah tiap cacahan menjadi bagian yang bisa dibandingkan antar-data dengan total berbeda.",
       "quick_check": {
         "q": "65 pengguna rutin dari 100 pengemudi: frekuensi relatifnya?",
-        "a": "65/100 = 0,65 = 65%."
+        "a": "$65/100 = 0{,}65 = 65$%."
       }
     },
     "formula": [
@@ -175,20 +175,20 @@
     "title": "The Sample Mean",
     "tag": "HOW",
     "practice": "H01 Q2–Q3",
-    "body": "x̄ = (1/n) Σ xᵢ: add every observation, divide by n.\nWater absorption, n = 14, Σxᵢ = 229.0% → x̄ = 229.0/14 = 16.36%.\nThe mean keeps the data's unit.",
+    "body": "$\\bar x  = (1/n) \\sum  x_{i}$: add every observation, divide by n.\nWater absorption, $n = 14$, $\\sum x_{i} = 229.0$% $\\to  \\bar x  = 229.0/14 = 16.36$%.\nThe mean keeps the data's unit.",
     "explain": "Think of the mean as the balance point of a dotplot. Each value pulls toward its side, and farther values have more leverage. Move one value far away and the mean follows it.",
     "quick_check": {
       "q": "Mean of 2, 4, 6 seconds?",
-      "a": "12/3 = 4 seconds."
+      "a": "$12/3 = 4$ seconds."
     },
     "id": {
       "chapter": "S01. Gambaran Umum dan Statistika Deskriptif",
       "title": "Rata-rata Sampel",
-      "body": "x̄ = (1/n) Σ xᵢ: jumlahkan semua observasi, bagi dengan n.\nPenyerapan air, n = 14, Σxᵢ = 229,0% → x̄ = 229,0/14 = 16,36%.\nRata-rata memakai satuan data yang sama.",
+      "body": "$\\bar x  = (1/n) \\sum  x_{i}$: jumlahkan semua observasi, bagi dengan n.\nPenyerapan air, $n = 14$, $\\sum x_{i} = 229{,}0$% $\\to  \\bar x  = 229{,}0/14 = 16{,}36$%.\nRata-rata memakai satuan data yang sama.",
       "explain": "Bayangkan rata-rata sebagai titik keseimbangan dotplot. Setiap nilai menarik ke sisinya, dan nilai yang lebih jauh punya daya ungkit lebih besar. Pindahkan satu nilai jauh-jauh dan rata-rata akan mengikutinya.",
       "quick_check": {
         "q": "Rata-rata dari 2, 4, 6 detik?",
-        "a": "12/3 = 4 detik."
+        "a": "$12/3 = 4$ detik."
       }
     },
     "formula": [
@@ -200,11 +200,11 @@
     "title": "The Sample Median",
     "tag": "HOW",
     "practice": "H01 Q3",
-    "body": "x̃ = the middle value after ordering.\nOdd n: take the one middle value. Even n: average the two middle values.\nSymphony durations, n = 12, middle pair 66.4 and 67.4 → x̃ = 66.90 min.",
+    "body": "$\\tilde x  =$ the middle value after ordering.\nOdd n: take the one middle value. Even n: average the two middle values.\nSymphony durations, $n = 12$, middle pair 66.4 and $67.4 \\to  \\tilde x  = 66.90 \\min$.",
     "explain": "The median depends on position, not on every magnitude. Raise the two longest recordings by 10 minutes: the middle pair is unchanged, so the median stays 66.90, but the mean rises.",
     "wrong_right": {
-      "wrong": "Median of 7, 1, 5 = 1\n(the middle as written)",
-      "right": "Order first: 1, 5, 7\n→ median = 5",
+      "wrong": "Median of 7, 1, $5 = 1$\n(the middle as written)",
+      "right": "Order first: 1, 5, 7\n→ median $= 5$",
       "reason": "Order the data before picking the middle."
     },
     "quick_check": {
@@ -214,7 +214,7 @@
     "id": {
       "chapter": "S01. Gambaran Umum dan Statistika Deskriptif",
       "title": "Median Sampel",
-      "body": "x̃ = nilai tengah setelah data diurutkan.\nn ganjil: ambil satu nilai tengah. n genap: rata-ratakan dua nilai tengah.\nDurasi simfoni, n = 12, pasangan tengah 66,4 dan 67,4 → x̃ = 66,90 menit.",
+      "body": "$\\tilde x  =$ nilai tengah setelah data diurutkan.\nn ganjil: ambil satu nilai tengah. n genap: rata-ratakan dua nilai tengah.\nDurasi simfoni, $n = 12$, pasangan tengah 66,4 dan $67{,}4 \\to  \\tilde x  = 66{,}90$ menit.",
       "explain": "Median bergantung pada posisi, bukan pada setiap besaran. Naikkan dua rekaman terpanjang 10 menit: pasangan tengah tidak berubah, jadi median tetap 66,90, tetapi rata-rata naik.",
       "wrong_right_reason": "Urutkan data sebelum memilih nilai tengah.",
       "quick_check": {
@@ -276,24 +276,28 @@
     "title": "Deviations Always Sum to Zero",
     "tag": "WHAT",
     "practice": "H01 Q4",
-    "body": "Deviation = xᵢ − x̄: signed distance from the mean, in the data's unit.\nData 2, 4, 6 s (x̄ = 4): deviations −2, 0, 2 s.\nSum = 0, so raw deviations can't measure spread.",
+    "body": "Deviation $= x_{i} - \\bar x$: signed distance from the mean, in the data's unit.\nData 2, 4, $6 s (\\bar x  = 4)$: deviations −2, 0, 2 s.\nSum $= 0$, so raw deviations can't measure spread.",
     "explain": "Negative and positive deviations cancel around the mean, always. A zero sum is a property of the mean, not evidence of zero spread. That's why we square them next.",
     "quick_check": {
-      "q": "Data 2, 4, 6 s. Why can't Σ(xᵢ − x̄) = 0 measure spread?",
+      "q": "Data 2, 4, 6 s. Why can'$t \\sum (x_{i} - \\bar x ) = 0$ measure spread?",
       "a": "The −2 and +2 cancel; the sum around the mean is always 0, whatever the spread."
     },
     "id": {
       "chapter": "S01. Gambaran Umum dan Statistika Deskriptif",
       "title": "Jumlah Deviasi Selalu Nol",
-      "body": "Deviasi = xᵢ − x̄: jarak bertanda dari rata-rata, dalam satuan data.\nData 2, 4, 6 dtk (x̄ = 4): deviasi −2, 0, 2 dtk.\nJumlahnya 0, jadi deviasi mentah tidak bisa mengukur sebaran.",
+      "body": "Deviasi $= x_{i} - \\bar x$: jarak bertanda dari rata-rata, dalam satuan data.\nData 2, 4, 6 dtk $(\\bar x  = 4)$: deviasi −2, 0, 2 dtk.\nJumlahnya 0, jadi deviasi mentah tidak bisa mengukur sebaran.",
       "explain": "Deviasi negatif dan positif selalu saling meniadakan di sekitar rata-rata. Jumlah nol adalah sifat rata-rata, bukan bukti sebaran nol. Itulah sebabnya kita mengkuadratkannya.",
       "quick_check": {
-        "q": "Data 2, 4, 6 dtk. Mengapa Σ(xᵢ − x̄) = 0 tidak bisa mengukur sebaran?",
+        "q": "Data 2, 4, 6 dtk. Mengapa $\\sum (x_{i} - \\bar x ) = 0$ tidak bisa mengukur sebaran?",
         "a": "−2 dan +2 saling meniadakan; jumlah di sekitar rata-rata selalu 0, berapa pun sebarannya."
       }
     },
     "formula": [
       "\\sum_{i=1}^{n}\\left(x_i - \\bar x\\right) = 0"
+    ],
+    "key": [
+      "Deviations Always Sum to Zero",
+      "Data 2, 4, 6 s. Why can't Σ(xᵢ − x̄) = 0 measure spread?"
     ]
   },
   {
@@ -302,38 +306,42 @@
     "tag": "HOW",
     "practice": "H01 Q4",
     "demo": "spread",
-    "body": "Sxx = Σ(xᵢ − x̄)²\ns² = Sxx / (n − 1)   (squared units)\ns = √s²   (original units)\n2, 4, 6 s: Sxx = 4 + 0 + 4 = 8 s², s² = 8/2 = 4 s², s = 2 s.",
-    "explain": "Squaring stops cancellation and makes farther values count more, but turns seconds into seconds². The square root brings the unit back. s is a representative distance from the mean, not every value's exact distance. The course uses n − 1 for samples; the reason comes later.",
+    "body": "$S_{xx} = \\sum (x_{i} - \\bar x )^{2}$\n$s^{2} = S_{xx} / (n - 1)$   (squared units)\n$s = \\sqrt{s^{2}}$   (original units)\n2, 4, 6 s: $S_{xx} = 4 + 0 + 4 = 8 s^{2}$, $s^{2} = 8/2 = 4 s^{2}$, $s = 2 s$.",
+    "explain": "Squaring stops cancellation and makes farther values count more, but turns seconds into seconds$^{2}$. The square root brings the unit back. s is a representative distance from the mean, not every value's exact distance. The course uses n − 1 for samples; the reason comes later.",
     "wrong_right": {
-      "wrong": "s² = 8/3            (used n)\ns² = 4 seconds      (unit)\ns  = 4 seconds²     (no root)",
-      "right": "s² = 8/2 = 4\ns² = 4 s²\ns  = √4 = 2 s",
+      "wrong": "$s^{2} = 8/3$            (used n)\n$s^{2} = 4$ seconds      (unit)\n$s  = 4$ seconds$^{2}$     (no root)",
+      "right": "$s^{2} = 8/2 = 4$\n$s^{2} = 4 s^{2}$\n$s  = \\sqrt{4} = 2 s$",
       "reason": "Divide by n − 1, variance has squared units, and s is the square root."
     },
     "quick_check": {
-      "q": "Ford Focus: n = 11, Sxx = 314.110 mpg². Find s.",
-      "a": "s² = 314.110/10 = 31.41 mpg², s = √31.41 ≈ 5.60 mpg."
+      "q": "Ford Focus: $n = 11$, $S_{xx} = 314.110$ mpg$^{2}$. Find s.",
+      "a": "$s^{2} = 314.110/10 = 31.41$ mpg$^{2}$, $s = \\sqrt{31.41} \\approx  5.60$ mpg."
     },
     "id": {
       "chapter": "S01. Gambaran Umum dan Statistika Deskriptif",
       "title": "Variansi dan Simpangan Baku",
-      "body": "Sxx = Σ(xᵢ − x̄)²\ns² = Sxx / (n − 1)   (satuan kuadrat)\ns = √s²   (satuan asli)\n2, 4, 6 dtk: Sxx = 4 + 0 + 4 = 8 dtk², s² = 8/2 = 4 dtk², s = 2 dtk.",
-      "explain": "Pengkuadratan mencegah saling meniadakan dan membuat nilai yang lebih jauh lebih berpengaruh, tetapi mengubah detik menjadi detik². Akar kuadrat mengembalikan satuannya. s adalah jarak representatif dari rata-rata, bukan jarak tepat setiap nilai. Mata kuliah ini memakai n − 1 untuk sampel; alasannya dibahas nanti.",
+      "body": "$S_{xx} = \\sum (x_{i} - \\bar x )^{2}$\n$s^{2} = S_{xx} / (n - 1)$   (satuan kuadrat)\n$s = \\sqrt{s^{2}}$   (satuan asli)\n2, 4, 6 dtk: $S_{xx} = 4 + 0 + 4 = 8$ dtk$^{2}$, $s^{2} = 8/2 = 4$ dtk$^{2}$, $s = 2$ dtk.",
+      "explain": "Pengkuadratan mencegah saling meniadakan dan membuat nilai yang lebih jauh lebih berpengaruh, tetapi mengubah detik menjadi detik$^{2}$. Akar kuadrat mengembalikan satuannya. s adalah jarak representatif dari rata-rata, bukan jarak tepat setiap nilai. Mata kuliah ini memakai n − 1 untuk sampel; alasannya dibahas nanti.",
       "wrong_right_reason": "Bagi dengan n − 1, variansi bersatuan kuadrat, dan s adalah akar kuadratnya.",
       "quick_check": {
-        "q": "Ford Focus: n = 11, Sxx = 314,110 mpg². Hitung s.",
-        "a": "s² = 314,110/10 = 31,41 mpg², s = √31,41 ≈ 5,60 mpg."
+        "q": "Ford Focus: $n = 11$, $S_{xx} = 314{,}110$ mpg$^{2}$. Hitung s.",
+        "a": "$s^{2} = 314{,}110/10 = 31{,}41$ mpg$^{2}$, $s = \\sqrt{31},41 \\approx  5{,}60$ mpg."
       }
     },
     "formula": [
       "S_{xx} = \\sum_{i=1}^{n}\\left(x_i - \\bar x\\right)^2, \\qquad s^2 = \\frac{S_{xx}}{n-1}, \\qquad s = \\sqrt{s^2}",
       "2, 4, 6: \\quad S_{xx} = 8, \\quad s^2 = \\frac{8}{2} = 4, \\quad s = 2"
+    ],
+    "key": [
+      "Variance and Standard Deviation",
+      "Ford Focus: n = 11, Sxx = 314.110 mpg². Find s."
     ]
   },
   {
     "chapter": "S01. Overview and Descriptive Statistics",
     "title": "Reading a Boxplot",
     "tag": "WHAT",
-    "body": "Line = median. Box = middle half of the data. Whiskers = overall extent.\nTurbocharger failure times (40 values): the lower whisker is longer and the box is broad → longer low-end extension, fairly large middle-half spread.",
+    "body": "Line $=$ median. Box $=$ middle half of the data. Whiskers $=$ overall extent.\nTurbocharger failure times (40 values): the lower whisker is longer and the box is broad → longer low-end extension, fairly large middle-half spread.",
     "explain": "A longer low-end extension supports recognizing negative skew. Box width shows spread graphically; s gives it as a number in the original unit. They complement each other.",
     "quick_check": {
       "q": "In a boxplot, what does the box show?",
@@ -342,7 +350,7 @@
     "id": {
       "chapter": "S01. Gambaran Umum dan Statistika Deskriptif",
       "title": "Membaca Boxplot",
-      "body": "Garis = median. Kotak = separuh data bagian tengah. Whisker = rentang keseluruhan.\nWaktu gagal turbocharger (40 nilai): whisker bawah lebih panjang dan kotaknya lebar → perpanjangan ke arah rendah lebih jauh, sebaran separuh tengah cukup besar.",
+      "body": "Garis $=$ median. Kotak $=$ separuh data bagian tengah. Whisker $=$ rentang keseluruhan.\nWaktu gagal turbocharger (40 nilai): whisker bawah lebih panjang dan kotaknya lebar → perpanjangan ke arah rendah lebih jauh, sebaran separuh tengah cukup besar.",
       "explain": "Perpanjangan yang lebih jauh ke arah rendah mendukung pengenalan kemencengan negatif. Lebar kotak menunjukkan sebaran secara grafis; s memberikannya sebagai angka dalam satuan asli. Keduanya saling melengkapi.",
       "quick_check": {
         "q": "Pada boxplot, apa yang ditunjukkan kotaknya?",
@@ -354,7 +362,7 @@
     "chapter": "S02. Sample Spaces, Events, and Probability Rules",
     "title": "Experiment and Outcome",
     "tag": "WHAT",
-    "body": "Experiment: an activity whose result is uncertain (inspect one weld). It need not be in a lab.\nOutcome: one complete possible result (N = not defective, D = defective).",
+    "body": "Experiment: an activity whose result is uncertain (inspect one weld). It need not be in a lab.\nOutcome: one complete possible result (N = not defective, $D =$ defective).",
     "wrong_right": {
       "wrong": "Outcome: 'inspect the weld'",
       "right": "Experiment: inspect the weld\nOutcome: D (defective)",
@@ -367,7 +375,7 @@
     "id": {
       "chapter": "S02. Ruang Sampel, Kejadian, dan Aturan Peluang",
       "title": "Eksperimen dan Hasil",
-      "body": "Eksperimen: kegiatan yang hasilnya tidak pasti (memeriksa satu las). Tidak harus di laboratorium.\nHasil (outcome): satu kemungkinan hasil yang lengkap (N = tidak cacat, D = cacat).",
+      "body": "Eksperimen: kegiatan yang hasilnya tidak pasti (memeriksa satu las). Tidak harus di laboratorium.\nHasil (outcome): satu kemungkinan hasil yang lengkap (N = tidak cacat, $D =$ cacat).",
       "wrong_right_reason": "Jangan tertukar antara tindakan dan hasilnya.",
       "quick_check": {
         "q": "Apakah 'lasnya cacat' adalah eksperimen atau hasil?",
@@ -380,7 +388,7 @@
     "title": "The Sample Space",
     "tag": "WHAT",
     "practice": "H01 Q5",
-    "body": "𝒮 = the set of all possible outcomes. One weld: 𝒮 = {N, D}.\nThree welds in order: 8 outcomes, each of length 3:\n{NNN, NND, NDN, NDD, DNN, DND, DDN, DDD}.\nCheck: complete, and every entry at the same level of detail.",
+    "body": "𝒮 $=$ the set of all possible outcomes. One weld: 𝒮 $=$ {N, D}.\nThree welds in order: 8 outcomes, each of length 3:\n{NNN, NND, NDN, NDD, DNN, DND, DDN, DDD}.\nCheck: complete, and every entry at the same level of detail.",
     "explain": "List systematically: hold the first symbol at N and list the four endings, then hold it at D. NDN means first fine, second defective, third fine; order matters.",
     "wrong_right": {
       "wrong": "{NNN, NND, NDN, NDD,\n DNN, DND, DDN, D}",
@@ -394,7 +402,7 @@
     "id": {
       "chapter": "S02. Ruang Sampel, Kejadian, dan Aturan Peluang",
       "title": "Ruang Sampel",
-      "body": "𝒮 = himpunan semua hasil yang mungkin. Satu las: 𝒮 = {N, D}.\nTiga las berurutan: 8 hasil, masing-masing sepanjang 3:\n{NNN, NND, NDN, NDD, DNN, DND, DDN, DDD}.\nCek: lengkap, dan setiap anggota pada tingkat detail yang sama.",
+      "body": "𝒮 $=$ himpunan semua hasil yang mungkin. Satu las: 𝒮 $=$ {N, D}.\nTiga las berurutan: 8 hasil, masing-masing sepanjang 3:\n{NNN, NND, NDN, NDD, DNN, DND, DDN, DDD}.\nCek: lengkap, dan setiap anggota pada tingkat detail yang sama.",
       "explain": "Tulis secara sistematis: tahan simbol pertama di N lalu tulis empat akhiran, kemudian tahan di D. NDN berarti las pertama baik, kedua cacat, ketiga baik; urutan berpengaruh.",
       "wrong_right_reason": "'D' adalah laporan tidak lengkap, dan DDD hilang.",
       "quick_check": {
@@ -410,7 +418,7 @@
     "chapter": "S02. Sample Spaces, Events, and Probability Rules",
     "title": "Events",
     "tag": "WHAT",
-    "body": "An event is any subset of 𝒮 (including ∅).\nA = exactly one defective = {DNN, NDN, NND}.\nA occurs when the actual outcome belongs to A.\nSimple: one outcome. Compound: more than one. Null: none.",
+    "body": "An event is any subset of 𝒮 (including ∅).\n$A =$ exactly one defective $=$ {DNN, NDN, NND}.\nA occurs when the actual outcome belongs to A.\nSimple: one outcome. Compound: more than one. Null: none.",
     "explain": "An outcome is an element; an event is a set of outcomes. Exactly one outcome happens, but it can belong to several events at once.",
     "wrong_right": {
       "wrong": "DNN is a simple event",
@@ -418,40 +426,44 @@
       "reason": "Braces turn an outcome into a (singleton) event."
     },
     "quick_check": {
-      "q": "Does A = {DNN, NDN, NND} occur when the result is NDD?",
+      "q": "Does $A =$ {DNN, NDN, NND} occur when the result is NDD?",
       "a": "No. NDD is not in A."
     },
     "id": {
       "chapter": "S02. Ruang Sampel, Kejadian, dan Aturan Peluang",
       "title": "Kejadian (Event)",
-      "body": "Kejadian adalah sembarang himpunan bagian dari 𝒮 (termasuk ∅).\nA = tepat satu cacat = {DNN, NDN, NND}.\nA terjadi jika hasil sebenarnya termasuk dalam A.\nSederhana: satu hasil. Majemuk: lebih dari satu. Kosong: tidak ada.",
+      "body": "Kejadian adalah sembarang himpunan bagian dari 𝒮 (termasuk ∅).\n$A =$ tepat satu cacat $=$ {DNN, NDN, NND}.\nA terjadi jika hasil sebenarnya termasuk dalam A.\nSederhana: satu hasil. Majemuk: lebih dari satu. Kosong: tidak ada.",
       "explain": "Hasil adalah elemen; kejadian adalah himpunan hasil. Tepat satu hasil yang terjadi, tetapi hasil itu bisa termasuk dalam beberapa kejadian sekaligus.",
       "wrong_right_reason": "Kurung kurawal mengubah hasil menjadi kejadian (singleton).",
       "quick_check": {
-        "q": "Apakah A = {DNN, NDN, NND} terjadi jika hasilnya NDD?",
+        "q": "Apakah $A =$ {DNN, NDN, NND} terjadi jika hasilnya NDD?",
         "a": "Tidak. NDD tidak ada di A."
       }
-    }
+    },
+    "key": [
+      "Events",
+      "Does A = {DNN, NDN, NND} occur when the result is NDD?"
+    ]
   },
   {
     "chapter": "S02. Sample Spaces, Events, and Probability Rules",
     "title": "Complement, Union, Intersection",
     "tag": "HOW",
     "practice": "H01 Q5",
-    "body": "A′: everything in 𝒮 not in A.\nA ∪ B: in A, in B, or both.\nA ∩ B: in both. Disjoint: A ∩ B = ∅.\nPumps: 𝒮 = {0..6}, A = {0..4}, B = {3..6} → A′ = {5, 6}, A ∩ B = {3, 4}.",
+    "body": "A′: everything in 𝒮 not in A.\nA ∪ B: in A, in B, or both.\nA ∩ B: in both. Disjoint: A ∩ $B =$ ∅.\nPumps: 𝒮 $=$ {0..6}, $A =$ {0..4}, $B =$ {3..6} $\\to  A' =$ {5, 6}, A ∩ $B =$ {3, 4}.",
     "explain": "A complement always depends on the stated sample space. In a union, an outcome in both events is listed once.",
     "quick_check": {
       "q": "Are A and A′ mutually exclusive?",
-      "a": "Yes, A ∩ A′ = ∅ always."
+      "a": "Yes, A ∩ $A' =$ ∅ always."
     },
     "id": {
       "chapter": "S02. Ruang Sampel, Kejadian, dan Aturan Peluang",
       "title": "Komplemen, Gabungan, Irisan",
-      "body": "A′: semua di 𝒮 yang tidak di A.\nA ∪ B: di A, di B, atau keduanya.\nA ∩ B: di keduanya. Saling lepas: A ∩ B = ∅.\nPompa: 𝒮 = {0..6}, A = {0..4}, B = {3..6} → A′ = {5, 6}, A ∩ B = {3, 4}.",
+      "body": "A′: semua di 𝒮 yang tidak di A.\nA ∪ B: di A, di B, atau keduanya.\nA ∩ B: di keduanya. Saling lepas: A ∩ $B =$ ∅.\nPompa: 𝒮 $=$ {0..6}, $A =$ {0..4}, $B =$ {3..6} $\\to  A' =$ {5, 6}, A ∩ $B =$ {3, 4}.",
       "explain": "Komplemen selalu bergantung pada ruang sampel yang dinyatakan. Dalam gabungan, hasil yang ada di kedua kejadian ditulis sekali saja.",
       "quick_check": {
         "q": "Apakah A dan A′ saling lepas?",
-        "a": "Ya, A ∩ A′ = ∅ selalu."
+        "a": "Ya, A ∩ $A' =$ ∅ selalu."
       }
     },
     "formula": [
@@ -462,48 +474,52 @@
     "chapter": "S02. Sample Spaces, Events, and Probability Rules",
     "title": "The Three Axioms",
     "tag": "REMEMBER",
-    "body": "1. P(A) ≥ 0 for every event.\n2. P(𝒮) = 1.\n3. Disjoint events add: P(A₁ ∪ A₂ ∪ …) = Σ P(Aᵢ).\nConsequences: P(∅) = 0 and 0 ≤ P(A) ≤ 1.",
-    "explain": "Axioms say which assignments are valid, not which one is right for the situation. A thumbtack with P(U) = 1/2 or P(U) = 3/4 both obey the axioms; physical knowledge or data decides.",
+    "body": "1. $P(A) \\ge  0$ for every event.\n2. P(𝒮) $= 1$.\n3. Disjoint events add: P(A₁ ∪ $A_{2}$ ∪ …) = Σ P(Aᵢ).\nConsequences: P(∅) $= 0$ and $0 \\le  P(A) \\le  1$.",
+    "explain": "Axioms say which assignments are valid, not which one is right for the situation. A thumbtack with $P(U) = 1/2$ or $P(U) = 3/4$ both obey the axioms; physical knowledge or data decides.",
     "quick_check": {
-      "q": "Is P(A) = 5/4 valid?",
+      "q": "Is $P(A) = 5/4$ valid?",
       "a": "No. Probabilities can't exceed 1."
     },
     "id": {
       "chapter": "S02. Ruang Sampel, Kejadian, dan Aturan Peluang",
       "title": "Tiga Aksioma",
-      "body": "1. P(A) ≥ 0 untuk setiap kejadian.\n2. P(𝒮) = 1.\n3. Kejadian saling lepas dijumlahkan: P(A₁ ∪ A₂ ∪ …) = Σ P(Aᵢ).\nAkibatnya: P(∅) = 0 dan 0 ≤ P(A) ≤ 1.",
-      "explain": "Aksioma menyatakan penugasan mana yang sah, bukan mana yang tepat untuk situasinya. Paku payung dengan P(U) = 1/2 atau P(U) = 3/4 sama-sama memenuhi aksioma; pengetahuan fisik atau data yang menentukan.",
+      "body": "1. $P(A) \\ge  0$ untuk setiap kejadian.\n2. P(𝒮) $= 1$.\n3. Kejadian saling lepas dijumlahkan: P(A₁ ∪ $A_{2}$ ∪ …) = Σ P(Aᵢ).\nAkibatnya: P(∅) $= 0$ dan $0 \\le  P(A) \\le  1$.",
+      "explain": "Aksioma menyatakan penugasan mana yang sah, bukan mana yang tepat untuk situasinya. Paku payung dengan $P(U) = 1/2$ atau $P(U) = 3/4$ sama-sama memenuhi aksioma; pengetahuan fisik atau data yang menentukan.",
       "quick_check": {
-        "q": "Apakah P(A) = 5/4 sah?",
+        "q": "Apakah $P(A) = 5/4$ sah?",
         "a": "Tidak. Peluang tidak bisa melebihi 1."
       }
     },
     "formula": [
       "P(A) \\ge 0, \\qquad P(\\mathcal S) = 1, \\qquad P\\Big(\\bigcup_i A_i\\Big) = \\sum_i P(A_i)"
+    ],
+    "key": [
+      "The Three Axioms",
+      "Is P(A) = 5/4 valid?"
     ]
   },
   {
     "chapter": "S02. Sample Spaces, Events, and Probability Rules",
     "title": "Is This a Valid Probability Model?",
     "tag": "HOW",
-    "body": "Check BOTH: every value ≥ 0, and the total = 1.\n(1/2, 1/4, 1/4): valid.\n(1/2, 3/4, −1/4): invalid, negative value.\n(1/2, 1/4, 1/2): invalid, total 5/4.",
+    "body": "Check BOTH: every value $\\ge  0$, and the total $= 1$.\n(1/2, 1/4, 1/4): valid.\n(1/2, 3/4, −1/4): invalid, negative value.\n(1/2, 1/4, 1/2): invalid, total 5/4.",
     "wrong_right": {
       "wrong": "Only check the total:\n(1/2, 3/4, −1/4) sums to 1 ✓",
-      "right": "Check both conditions:\n−1/4 < 0 → invalid",
+      "right": "Check both conditions:\n$-1/4 < 0 \\to$ invalid",
       "reason": "Checking only the total accepts row 2; checking only ranges accepts row 3."
     },
     "quick_check": {
       "q": "Probabilities 1/8, 1/4, 3/8, x fill 𝒮. Find x.",
-      "a": "x = 1 − 3/4 = 1/4."
+      "a": "$x = 1 - 3/4 = 1/4$."
     },
     "id": {
       "chapter": "S02. Ruang Sampel, Kejadian, dan Aturan Peluang",
       "title": "Apakah Model Peluang Ini Sah?",
-      "body": "Cek KEDUANYA: setiap nilai ≥ 0, dan totalnya = 1.\n(1/2, 1/4, 1/4): sah.\n(1/2, 3/4, −1/4): tidak sah, ada nilai negatif.\n(1/2, 1/4, 1/2): tidak sah, total 5/4.",
+      "body": "Cek KEDUANYA: setiap nilai $\\ge  0$, dan totalnya $= 1$.\n(1/2, 1/4, 1/4): sah.\n(1/2, 3/4, −1/4): tidak sah, ada nilai negatif.\n(1/2, 1/4, 1/2): tidak sah, total 5/4.",
       "wrong_right_reason": "Hanya mengecek total menerima baris 2; hanya mengecek rentang menerima baris 3.",
       "quick_check": {
         "q": "Peluang 1/8, 1/4, 3/8, x mengisi 𝒮. Cari x.",
-        "a": "x = 1 − 3/4 = 1/4."
+        "a": "$x = 1 - 3/4 = 1/4$."
       }
     }
   },
@@ -512,30 +528,34 @@
     "title": "Relative Frequency and the Long Run",
     "tag": "WHAT",
     "demo": "long-run",
-    "body": "Observed relative frequency = n(A)/n.\nDeliveries: 5 of the first 10 arrived within a day → 1/2. One more Y → 6/11.\nShort runs move; over many repetitions the share stabilizes, and that limit is identified with P(A).",
+    "body": "Observed relative frequency $= n(A)/n$.\nDeliveries: 5 of the first 10 arrived within a day → 1/2. One more Y → 6/11.\nShort runs move; over many repetitions the share stabilizes, and that limit is identified with $P(A)$.",
     "explain": "Relative frequency is an observed share; probability is the long-run chance in the model. Flip the coin in the demo 10 times, then 1000, and watch the line settle.",
     "wrong_right": {
-      "wrong": "P(A) = 0.6, so every 10 trials\ncontain exactly 6 A's",
+      "wrong": "$P(A) = 0.6$, so every 10 trials\ncontain exactly 6 A's",
       "right": "About 60% of a LARGE number\nof repetitions are in A",
       "reason": "A probability doesn't force short runs or guarantee the next result."
     },
     "quick_check": {
-      "q": "Does P(A) = 0.6 guarantee the next outcome is in A?",
+      "q": "Does $P(A) = 0.6$ guarantee the next outcome is in A?",
       "a": "No."
     },
     "id": {
       "chapter": "S02. Ruang Sampel, Kejadian, dan Aturan Peluang",
       "title": "Frekuensi Relatif dan Jangka Panjang",
-      "body": "Frekuensi relatif teramati = n(A)/n.\nPengiriman: 5 dari 10 pertama tiba dalam sehari → 1/2. Satu Y lagi → 6/11.\nRangkaian pendek berubah-ubah; setelah banyak pengulangan, proporsinya stabil, dan batas itu diidentikkan dengan P(A).",
+      "body": "Frekuensi relatif teramati $= n(A)/n$.\nPengiriman: 5 dari 10 pertama tiba dalam sehari → 1/2. Satu Y lagi → 6/11.\nRangkaian pendek berubah-ubah; setelah banyak pengulangan, proporsinya stabil, dan batas itu diidentikkan dengan $P(A)$.",
       "explain": "Frekuensi relatif adalah proporsi yang diamati; peluang adalah kesempatan jangka panjang dalam model. Lempar koin di demo 10 kali, lalu 1000 kali, dan lihat garisnya menjadi stabil.",
       "wrong_right_reason": "Peluang tidak memaksa rangkaian pendek atau menjamin hasil berikutnya.",
       "quick_check": {
-        "q": "Apakah P(A) = 0,6 menjamin hasil berikutnya ada di A?",
+        "q": "Apakah $P(A) = 0{,}6$ menjamin hasil berikutnya ada di A?",
         "a": "Tidak."
       }
     },
     "formula": [
       "\\frac{n(A)}{n} \\;\\longrightarrow\\; P(A) \\quad (n \\to \\infty)"
+    ],
+    "key": [
+      "Relative Frequency and the Long Run",
+      "Does P(A) = 0.6 guarantee the next outcome is in A?"
     ]
   },
   {
@@ -543,24 +563,28 @@
     "title": "Build Events from Simple Events",
     "tag": "HOW",
     "practice": "H01 Q7",
-    "body": "Simple events are disjoint and fill 𝒮, so P(A) = sum of the simple-event probabilities in A.\nBond funds: 0.15 + 0.10 + 0.05 = 0.30.\nTrain cars, weights 1, 2, 4, 2, 1: P({2, 3, 4}) = 4/5.",
+    "body": "Simple events are disjoint and fill 𝒮, so $P(A) =$ sum of the simple-event probabilities in A.\nBond funds: $0.15 + 0.10 + 0.05 = 0.30$.\nTrain cars, weights 1, 2, 4, 2, 1: P({2, 3, 4}) $= 4/5$.",
     "explain": "For 'twice as likely' problems, give the smallest outcome one weight x, translate the ratios, then make the total 1.",
     "quick_check": {
-      "q": "Train cars: what is p₃?",
-      "a": "4x with x = 1/10, so 2/5."
+      "q": "Train cars: what is $p_{3}$?",
+      "a": "4x with $x = 1/10$, so 2/5."
     },
     "id": {
       "chapter": "S02. Ruang Sampel, Kejadian, dan Aturan Peluang",
       "title": "Membangun Kejadian dari Kejadian Sederhana",
-      "body": "Kejadian sederhana saling lepas dan mengisi 𝒮, jadi P(A) = jumlah peluang kejadian sederhana di A.\nReksa dana obligasi: 0,15 + 0,10 + 0,05 = 0,30.\nGerbong kereta, bobot 1, 2, 4, 2, 1: P({2, 3, 4}) = 4/5.",
+      "body": "Kejadian sederhana saling lepas dan mengisi 𝒮, jadi $P(A) =$ jumlah peluang kejadian sederhana di A.\nReksa dana obligasi: $0{,}15 + 0{,}10 + 0{,}05 = 0{,}30$.\nGerbong kereta, bobot 1, 2, 4, 2, 1: P({2, 3, 4}) $= 4/5$.",
       "explain": "Untuk soal 'dua kali lebih mungkin', beri hasil terkecil satu bobot x, terjemahkan rasionya, lalu buat totalnya 1.",
       "quick_check": {
-        "q": "Gerbong kereta: berapa p₃?",
-        "a": "4x dengan x = 1/10, jadi 2/5."
+        "q": "Gerbong kereta: berapa $p_{3}$?",
+        "a": "4x dengan $x = 1/10$, jadi 2/5."
       }
     },
     "formula": [
       "P(A) = \\sum_{E_i \\in A} P(E_i)"
+    ],
+    "key": [
+      "Build Events from Simple Events",
+      "Train cars: what is p₃?"
     ]
   },
   {
@@ -568,58 +592,66 @@
     "title": "Equally Likely Is an Assumption",
     "tag": "REMEMBER",
     "practice": "H01 Q8",
-    "body": "Only if all N outcomes are equally likely: P(A) = N(A)/N.\nBooks: 9 of 36 equally likely pairs are both paperback → 1/4.\nTrain cars aren't equally likely: the middle three have 4/5, not 3/5.",
+    "body": "Only if all N outcomes are equally likely: $P(A) = N(A)/N$.\nBooks: 9 of 36 equally likely pairs are both paperback → 1/4.\nTrain cars aren't equally likely: the middle three have 4/5, not 3/5.",
     "wrong_right": {
-      "wrong": "3 of 5 cars → P = 3/5",
-      "right": "Unequal weights → P = 4/5",
-      "reason": "Don't use N(A)/N just because outcomes have been listed."
+      "wrong": "3 of 5 cars $\\to  P = 3/5$",
+      "right": "Unequal weights $\\to  P = 4/5$",
+      "reason": "Don't use $N(A)/N$ just because outcomes have been listed."
     },
     "quick_check": {
-      "q": "When may you use P(A) = N(A)/N?",
+      "q": "When may you use $P(A) = N(A)/N$?",
       "a": "Only when the outcomes are equally likely."
     },
     "id": {
       "chapter": "S02. Ruang Sampel, Kejadian, dan Aturan Peluang",
       "title": "Sama Mungkin Adalah Asumsi",
-      "body": "Hanya jika semua N hasil sama mungkin: P(A) = N(A)/N.\nBuku: 9 dari 36 pasangan sama mungkin keduanya paperback → 1/4.\nGerbong kereta tidak sama mungkin: tiga gerbong tengah berpeluang 4/5, bukan 3/5.",
-      "wrong_right_reason": "Jangan pakai N(A)/N hanya karena hasilnya sudah didaftar.",
+      "body": "Hanya jika semua N hasil sama mungkin: $P(A) = N(A)/N$.\nBuku: 9 dari 36 pasangan sama mungkin keduanya paperback → 1/4.\nGerbong kereta tidak sama mungkin: tiga gerbong tengah berpeluang 4/5, bukan 3/5.",
+      "wrong_right_reason": "Jangan pakai $N(A)/N$ hanya karena hasilnya sudah didaftar.",
       "quick_check": {
-        "q": "Kapan boleh memakai P(A) = N(A)/N?",
+        "q": "Kapan boleh memakai $P(A) = N(A)/N$?",
         "a": "Hanya jika hasil-hasilnya sama mungkin."
       }
     },
     "formula": [
       "P(A) = \\frac{N(A)}{N}"
+    ],
+    "key": [
+      "Equally Likely Is an Assumption",
+      "When may you use P(A) = N(A)/N?"
     ]
   },
   {
     "chapter": "S02. Sample Spaces, Events, and Probability Rules",
     "title": "The Complement Rule",
     "tag": "HOW",
-    "body": "A and A′ partition 𝒮, so P(A) + P(A′) = 1:\nP(A′) = 1 − P(A).\nDryers: P(at most one buys electric) = 0.428 → P(at least two) = 1 − 0.428 = 0.572.",
+    "body": "A and A′ partition 𝒮, so $P(A) + P(A') = 1$:\n$P(A') = 1 - P(A)$.\nDryers: P(at most one buys electric) $= 0.428 \\to  P$(at least two) $= 1 - 0.428 = 0.572$.",
     "explain": "Use it when the opposite event is easier to name or already known. Name the opposite in words before subtracting.",
     "wrong_right": {
-      "wrong": "opposite of 'at most one'\n= 'exactly two'",
-      "right": "opposite of 'at most one'\n= 'at least two'",
+      "wrong": "opposite of 'at most one'\n$=$ 'exactly two'",
+      "right": "opposite of 'at most one'\n$=$ 'at least two'",
       "reason": "The complement must include every outcome outside the event."
     },
     "quick_check": {
-      "q": "P({U}) = 3/4 for a thumbtack. P({D})?",
-      "a": "1 − 3/4 = 1/4."
+      "q": "P({U}) $= 3/4$ for a thumbtack. P({D})?",
+      "a": "$1 - 3/4 = 1/4$."
     },
     "id": {
       "chapter": "S02. Ruang Sampel, Kejadian, dan Aturan Peluang",
       "title": "Aturan Komplemen",
-      "body": "A dan A′ mempartisi 𝒮, jadi P(A) + P(A′) = 1:\nP(A′) = 1 − P(A).\nPengering: P(paling banyak satu membeli listrik) = 0,428 → P(paling sedikit dua) = 1 − 0,428 = 0,572.",
+      "body": "A dan A′ mempartisi 𝒮, jadi $P(A) + P(A') = 1$:\n$P(A') = 1 - P(A)$.\nPengering: P(paling banyak satu membeli listrik) $= 0{,}428 \\to  P$(paling sedikit dua) $= 1 - 0{,}428 = 0{,}572$.",
       "explain": "Pakai aturan ini jika kejadian lawannya lebih mudah disebut atau sudah diketahui. Sebutkan lawannya dengan kata-kata sebelum mengurangkan.",
       "wrong_right_reason": "Komplemen harus mencakup setiap hasil di luar kejadian itu.",
       "quick_check": {
-        "q": "P({U}) = 3/4 untuk paku payung. P({D})?",
-        "a": "1 − 3/4 = 1/4."
+        "q": "P({U}) $= 3/4$ untuk paku payung. P({D})?",
+        "a": "$1 - 3/4 = 1/4$."
       }
     },
     "formula": [
       "P(A') = 1 - P(A)"
+    ],
+    "key": [
+      "The Complement Rule",
+      "P({U}) = 3/4 for a thumbtack. P({D})?"
     ]
   },
   {
@@ -628,30 +660,34 @@
     "tag": "HOW",
     "practice": "H01 Q6",
     "demo": "venn",
-    "body": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B).\nIf disjoint, P(A ∩ B) = 0 and it becomes P(A) + P(B).\nInternet 0.6, TV 0.8, both 0.5 → P(at least one) = 0.6 + 0.8 − 0.5 = 0.9.",
-    "explain": "P(A) and P(B) each include the shared region, so adding them counts the overlap twice. Subtract one copy. Check the intersection before deciding; the word 'or' alone doesn't make events disjoint.",
+    "body": "P(A ∪ $B) = P(A) + P(B) - P(A$ ∩ B).\nIf disjoint, P(A ∩ B) = 0 and it becomes $P(A) + P(B)$.\nInternet 0.6, TV 0.8, both 0.5 → P(at least one) $= 0.6 + 0.8 - 0.5 = 0.9$.",
+    "explain": "$P(A)$ and $P(B)$ each include the shared region, so adding them counts the overlap twice. Subtract one copy. Check the intersection before deciding; the word 'or' alone doesn't make events disjoint.",
     "wrong_right": {
       "wrong": "P(A ∪ B) = 0.6 + 0.8 = 1.4",
-      "right": "P(A ∪ B) = 0.6 + 0.8 − 0.5\n         = 0.9",
+      "right": "P(A ∪ B) = 0.6 + 0.8 − 0.5\n         $= 0.9$",
       "reason": "Direct addition counts the 0.5 overlap twice."
     },
     "quick_check": {
-      "q": "A ∩ B = ∅. Which rule?",
+      "q": "A ∩ $B =$ ∅. Which rule?",
       "a": "Direct addition: P(A ∪ B) = P(A) + P(B)."
     },
     "id": {
       "chapter": "S02. Ruang Sampel, Kejadian, dan Aturan Peluang",
       "title": "Aturan Penjumlahan Umum",
-      "body": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B).\nJika saling lepas, P(A ∩ B) = 0 dan menjadi P(A) + P(B).\nInternet 0,6, TV 0,8, keduanya 0,5 → P(paling sedikit satu) = 0,6 + 0,8 − 0,5 = 0,9.",
-      "explain": "P(A) dan P(B) masing-masing mencakup daerah irisan, jadi menjumlahkannya menghitung irisan dua kali. Kurangi satu salinan. Cek irisannya sebelum memutuskan; kata 'atau' saja tidak membuat kejadian saling lepas.",
+      "body": "P(A ∪ $B) = P(A) + P(B) - P(A$ ∩ B).\nJika saling lepas, P(A ∩ B) = 0 dan menjadi $P(A) + P(B)$.\nInternet 0,6, TV 0,8, keduanya 0,5 → P(paling sedikit satu) $= 0{,}6 + 0{,}8 - 0{,}5 = 0{,}9$.",
+      "explain": "$P(A)$ dan $P(B)$ masing-masing mencakup daerah irisan, jadi menjumlahkannya menghitung irisan dua kali. Kurangi satu salinan. Cek irisannya sebelum memutuskan; kata 'atau' saja tidak membuat kejadian saling lepas.",
       "wrong_right_reason": "Penjumlahan langsung menghitung irisan 0,5 dua kali.",
       "quick_check": {
-        "q": "A ∩ B = ∅. Aturan apa yang dipakai?",
+        "q": "A ∩ $B =$ ∅. Aturan apa yang dipakai?",
         "a": "Penjumlahan langsung: P(A ∪ B) = P(A) + P(B)."
       }
     },
     "formula": [
       "P(A\\cup B) = P(A) + P(B) - P(A\\cap B)"
+    ],
+    "key": [
+      "The General Addition Rule",
+      "A ∩ B = ∅. Which rule?"
     ]
   },
   {
@@ -659,26 +695,26 @@
     "title": "At Least One vs Exactly One vs Neither",
     "tag": "REMEMBER",
     "practice": "H01 Q6",
-    "body": "Map the three Venn regions first.\nInternet 0.6, TV 0.8, both 0.5 → only-Internet 0.1, only-TV 0.3.\nAt least one = A ∪ B = 0.9 (overlap included).\nExactly one = 0.1 + 0.3 = 0.4 (overlap excluded).",
-    "explain": "Card example: Visa 0.6, MasterCard 0.4, both 0.3. At least one = 0.7, so neither = 1 − 0.7 = 0.3. Similar words name different regions; translate before you calculate.",
+    "body": "Map the three Venn regions first.\nInternet 0.6, TV 0.8, both 0.5 → only-Internet 0.1, only-TV 0.3.\nAt least one $= A$ ∪ $B = 0.9$ (overlap included).\nExactly one $= 0.1 + 0.3 = 0.4$ (overlap excluded).",
+    "explain": "Card example: Visa 0.6, MasterCard 0.4, both 0.3. At least one $= 0.7$, so neither $= 1 - 0.7 = 0.3$. Similar words name different regions; translate before you calculate.",
     "wrong_right": {
-      "wrong": "P(neither) = 1 − P(A ∩ B)\n           = 1 − 0.3",
-      "right": "P(neither) = 1 − P(A ∪ B)\n           = 1 − 0.7 = 0.3",
+      "wrong": "P(neither) = 1 − P(A ∩ B)\n           $= 1 - 0.3$",
+      "right": "P(neither) = 1 − P(A ∪ B)\n           $= 1 - 0.7 = 0.3$",
       "reason": "Neither is the complement of the union, not of the overlap."
     },
     "quick_check": {
       "q": "Visa 0.6, MasterCard 0.4, both 0.3. P(Visa but not MasterCard)?",
-      "a": "0.6 − 0.3 = 0.3."
+      "a": "$0.6 - 0.3 = 0.3$."
     },
     "id": {
       "chapter": "S02. Ruang Sampel, Kejadian, dan Aturan Peluang",
       "title": "Paling Sedikit Satu vs Tepat Satu vs Tidak Keduanya",
-      "body": "Petakan dulu tiga daerah Venn.\nInternet 0,6, TV 0,8, keduanya 0,5 → hanya-Internet 0,1, hanya-TV 0,3.\nPaling sedikit satu = A ∪ B = 0,9 (irisan termasuk).\nTepat satu = 0,1 + 0,3 = 0,4 (irisan tidak termasuk).",
-      "explain": "Contoh kartu: Visa 0,6, MasterCard 0,4, keduanya 0,3. Paling sedikit satu = 0,7, jadi tidak keduanya = 1 − 0,7 = 0,3. Kata-kata yang mirip menunjuk daerah berbeda; terjemahkan sebelum menghitung.",
+      "body": "Petakan dulu tiga daerah Venn.\nInternet 0,6, TV 0,8, keduanya 0,5 → hanya-Internet 0,1, hanya-TV 0,3.\nPaling sedikit satu $= A$ ∪ $B = 0{,}9$ (irisan termasuk).\nTepat satu $= 0{,}1 + 0{,}3 = 0{,}4$ (irisan tidak termasuk).",
+      "explain": "Contoh kartu: Visa 0,6, MasterCard 0,4, keduanya 0,3. Paling sedikit satu $= 0{,}7$, jadi tidak keduanya $= 1 - 0{,}7 = 0{,}3$. Kata-kata yang mirip menunjuk daerah berbeda; terjemahkan sebelum menghitung.",
       "wrong_right_reason": "'Tidak keduanya' adalah komplemen gabungan, bukan komplemen irisan.",
       "quick_check": {
         "q": "Visa 0,6, MasterCard 0,4, keduanya 0,3. P(Visa tetapi bukan MasterCard)?",
-        "a": "0,6 − 0,3 = 0,3."
+        "a": "$0{,}6 - 0{,}3 = 0{,}3$."
       }
     },
     "formula": [
@@ -690,24 +726,28 @@
     "chapter": "S03. Counting Techniques for Probability",
     "title": "Why Count? N and N(A)",
     "tag": "WHY",
-    "body": "With equally likely outcomes, P(A) = N(A)/N.\nN counts every outcome in 𝒮; N(A) counts those in A.\nListing works when N is small. Counting rules replace a long list when N is large.",
+    "body": "With equally likely outcomes, $P(A) = N(A)/N$.\nN counts every outcome in 𝒮; $N(A)$ counts those in A.\nListing works when N is small. Counting rules replace a long list when N is large.",
     "explain": "Equal likelihood must be justified by the experiment or the sampling method first. Counting alone doesn't create a probability model.",
     "quick_check": {
-      "q": "What must be true before using N(A)/N?",
+      "q": "What must be true before using $N(A)/N$?",
       "a": "The outcomes must be equally likely."
     },
     "id": {
       "chapter": "S03. Teknik Pencacahan untuk Peluang",
       "title": "Mengapa Mencacah? N dan N(A)",
-      "body": "Dengan hasil yang sama mungkin, P(A) = N(A)/N.\nN mencacah semua hasil di 𝒮; N(A) mencacah hasil di A.\nMendaftar cukup jika N kecil. Aturan pencacahan menggantikan daftar panjang jika N besar.",
+      "body": "Dengan hasil yang sama mungkin, $P(A) = N(A)/N$.\nN mencacah semua hasil di 𝒮; $N(A)$ mencacah hasil di A.\nMendaftar cukup jika N kecil. Aturan pencacahan menggantikan daftar panjang jika N besar.",
       "explain": "Kesamaan peluang harus dibenarkan dulu oleh eksperimen atau metode samplingnya. Mencacah saja tidak membuat model peluang.",
       "quick_check": {
-        "q": "Apa yang harus benar sebelum memakai N(A)/N?",
+        "q": "Apa yang harus benar sebelum memakai $N(A)/N$?",
         "a": "Hasil-hasilnya harus sama mungkin."
       }
     },
     "formula": [
       "P(A) = \\frac{N(A)}{N}"
+    ],
+    "key": [
+      "Why Count? N and N(A)",
+      "What must be true before using N(A)/N?"
     ]
   },
   {
@@ -715,26 +755,26 @@
     "title": "The Product Rule",
     "tag": "HOW",
     "practice": "H02 Q1",
-    "body": "Stage 1 has n₁ choices; every stage-1 choice allows the same n₂ stage-2 choices → N = n₁·n₂.\n12 plumbers × 9 electricians = 108 pairs.\nk stages: N = n₁·n₂⋯n_k (5 dealers · 12 · 9 = 540).",
+    "body": "Stage 1 has $n_{1}$ choices; every stage-1 choice allows the same $n_{2}$ stage-2 choices $\\to  N = n_{1}\\cdot n_{2}$.\n12 plumbers × 9 electricians $= 108$ pairs.\nk stages: $N = n_{1}\\cdot n_{2}$⋯n_k (5 dealers · 12 · 9 = 540).",
     "explain": "Name each stage before multiplying, and check that every complete outcome uses one choice from every stage. A later choice may depend on earlier ones (doctors from the chosen clinic), as long as the COUNT at each stage stays fixed.",
     "wrong_right": {
-      "wrong": "4 plumbers, 3 electricians\n→ 4 + 3 = 7 pairs",
-      "right": "→ 4 · 3 = 12 pairs",
+      "wrong": "4 plumbers, 3 electricians\n$\\to  4 + 3 = 7$ pairs",
+      "right": "$\\to  4 \\cdot  3 = 12$ pairs",
       "reason": "Every complete outcome needs both stages, so multiply."
     },
     "quick_check": {
       "q": "3 receivers, 2 players, 2 speaker sets: how many complete systems?",
-      "a": "3 · 2 · 2 = 12."
+      "a": "$3 \\cdot  2 \\cdot  2 = 12$."
     },
     "id": {
       "chapter": "S03. Teknik Pencacahan untuk Peluang",
       "title": "Aturan Perkalian",
-      "body": "Tahap 1 punya n₁ pilihan; setiap pilihan tahap 1 memberi n₂ pilihan tahap 2 yang sama banyak → N = n₁·n₂.\n12 tukang ledeng × 9 teknisi listrik = 108 pasangan.\nk tahap: N = n₁·n₂⋯n_k (5 dealer · 12 · 9 = 540).",
+      "body": "Tahap 1 punya $n_{1}$ pilihan; setiap pilihan tahap 1 memberi $n_{2}$ pilihan tahap 2 yang sama banyak $\\to  N = n_{1}\\cdot n_{2}$.\n12 tukang ledeng × 9 teknisi listrik $= 108$ pasangan.\nk tahap: $N = n_{1}\\cdot n_{2}$⋯n_k (5 dealer · 12 · 9 = 540).",
       "explain": "Sebutkan setiap tahap sebelum mengalikan, dan cek bahwa setiap hasil lengkap memakai satu pilihan dari setiap tahap. Pilihan berikutnya boleh bergantung pada pilihan sebelumnya (dokter dari klinik yang dipilih), asalkan BANYAKNYA pilihan di tiap tahap tetap.",
       "wrong_right_reason": "Setiap hasil lengkap memerlukan kedua tahap, jadi kalikan.",
       "quick_check": {
         "q": "3 receiver, 2 pemutar, 2 set speaker: berapa sistem lengkap?",
-        "a": "3 · 2 · 2 = 12."
+        "a": "$3 \\cdot  2 \\cdot  2 = 12$."
       }
     },
     "formula": [
@@ -745,11 +785,11 @@
     "chapter": "S03. Counting Techniques for Probability",
     "title": "Tree Diagrams",
     "tag": "WHAT",
-    "body": "Each stage is one generation of branches. Each root-to-leaf path is one complete outcome.\n4 first-stage branches, each with 3 leaves → 4 · 3 = 12 leaves.",
+    "body": "Each stage is one generation of branches. Each root-to-leaf path is one complete outcome.\n4 first-stage branches, each with 3 leaves $\\to  4 \\cdot  3 = 12$ leaves.",
     "explain": "If the branch counts are unequal, one product won't count all leaves. The tree still organizes the list; count the leaves by cases.",
     "wrong_right": {
-      "wrong": "2-letter names from A, B, C, D\nwith repetition: 4 · 3 = 12",
-      "right": "Repetition allowed:\n4 · 4 = 16",
+      "wrong": "2-letter names from A, B, C, D\nwith repetition: $4 \\cdot  3 = 12$",
+      "right": "Repetition allowed:\n$4 \\cdot  4 = 16$",
       "reason": "4 · 3 is for selection without replacement."
     },
     "quick_check": {
@@ -759,7 +799,7 @@
     "id": {
       "chapter": "S03. Teknik Pencacahan untuk Peluang",
       "title": "Diagram Pohon",
-      "body": "Setiap tahap adalah satu generasi cabang. Setiap jalur dari akar ke daun adalah satu hasil lengkap.\n4 cabang tahap pertama, masing-masing 3 daun → 4 · 3 = 12 daun.",
+      "body": "Setiap tahap adalah satu generasi cabang. Setiap jalur dari akar ke daun adalah satu hasil lengkap.\n4 cabang tahap pertama, masing-masing 3 daun $\\to  4 \\cdot  3 = 12$ daun.",
       "explain": "Jika banyak cabangnya tidak sama, satu perkalian tidak akan mencacah semua daun. Pohon tetap membantu menyusun daftar; cacah daunnya per kasus.",
       "wrong_right_reason": "4 · 3 berlaku untuk pemilihan tanpa pengembalian.",
       "quick_check": {
@@ -772,28 +812,32 @@
     "chapter": "S03. Counting Techniques for Probability",
     "title": "Factorial",
     "tag": "REMEMBER",
-    "body": "m! = m(m − 1)⋯2·1 for a positive integer m.\n4! = 4·3·2·1 = 24.\n0! = 1: there is one way to arrange nothing (do nothing).",
+    "body": "$m! = m(m - 1)$⋯2·1 for a positive integer m.\n$4! = 4\\cdot 3\\cdot 2\\cdot 1 = 24$.\n$0! = 1$: there is one way to arrange nothing (do nothing).",
     "wrong_right": {
-      "wrong": "0! = 0",
-      "right": "0! = 1",
+      "wrong": "$0! = 0$",
+      "right": "$0! = 1$",
       "reason": "The empty arrangement is one outcome."
     },
     "quick_check": {
-      "q": "3! = ?",
-      "a": "3·2·1 = 6."
+      "q": "$3! =$ ?",
+      "a": "$3\\cdot 2\\cdot 1 = 6$."
     },
     "id": {
       "chapter": "S03. Teknik Pencacahan untuk Peluang",
       "title": "Faktorial",
-      "body": "m! = m(m − 1)⋯2·1 untuk bilangan bulat positif m.\n4! = 4·3·2·1 = 24.\n0! = 1: ada satu cara menyusun tidak ada apa-apa (tidak melakukan apa pun).",
+      "body": "$m! = m(m - 1)$⋯2·1 untuk bilangan bulat positif m.\n$4! = 4\\cdot 3\\cdot 2\\cdot 1 = 24$.\n$0! = 1$: ada satu cara menyusun tidak ada apa-apa (tidak melakukan apa pun).",
       "wrong_right_reason": "Susunan kosong adalah satu hasil.",
       "quick_check": {
-        "q": "3! = ?",
-        "a": "3·2·1 = 6."
+        "q": "$3! =$ ?",
+        "a": "$3\\cdot 2\\cdot 1 = 6$."
       }
     },
     "formula": [
       "m! = m(m-1)\\cdots 2\\cdot 1, \\qquad 0! = 1"
+    ],
+    "key": [
+      "Factorial",
+      "3! = ?"
     ]
   },
   {
@@ -801,20 +845,20 @@
     "title": "Permutations: Order Matters",
     "tag": "HOW",
     "practice": "H02 Q2",
-    "body": "A permutation is an ordered selection of distinct objects.\nP(k,n) = n(n − 1)⋯(n − k + 1) = n!/(n − k)!\nChair, vice-chair, secretary from 7: P(3,7) = 7·6·5 = 210.",
+    "body": "A permutation is an ordered selection of distinct objects.\n$P(k,n) = n(n - 1)$⋯$(n - k + 1) = n!/(n - k)!$\nChair, vice-chair, secretary from 7: $P(3,7) = 7\\cdot 6\\cdot 5 = 210$.",
     "explain": "The three offices are different roles, so swapping who holds which office creates a different outcome. Fill the roles one at a time without replacement; the choices descend.",
     "quick_check": {
       "q": "Six representatives; chair, vice-chair and secretary. How many assignments?",
-      "a": "P(3,6) = 6·5·4 = 120."
+      "a": "$P(3,6) = 6\\cdot 5\\cdot 4 = 120$."
     },
     "id": {
       "chapter": "S03. Teknik Pencacahan untuk Peluang",
       "title": "Permutasi: Urutan Berpengaruh",
-      "body": "Permutasi adalah pemilihan objek berbeda secara berurutan.\nP(k,n) = n(n − 1)⋯(n − k + 1) = n!/(n − k)!\nKetua, wakil ketua, sekretaris dari 7 orang: P(3,7) = 7·6·5 = 210.",
+      "body": "Permutasi adalah pemilihan objek berbeda secara berurutan.\n$P(k,n) = n(n - 1)$⋯$(n - k + 1) = n!/(n - k)!$\nKetua, wakil ketua, sekretaris dari 7 orang: $P(3,7) = 7\\cdot 6\\cdot 5 = 210$.",
       "explain": "Tiga jabatan itu peran yang berbeda, jadi menukar siapa memegang jabatan apa menghasilkan hasil berbeda. Isi peran satu per satu tanpa pengembalian; pilihannya menurun.",
       "quick_check": {
         "q": "Enam perwakilan; ketua, wakil ketua, dan sekretaris. Berapa susunannya?",
-        "a": "P(3,6) = 6·5·4 = 120."
+        "a": "$P(3,6) = 6\\cdot 5\\cdot 4 = 120$."
       }
     },
     "formula": [
@@ -827,35 +871,39 @@
     "tag": "HOW",
     "practice": "H02 Q2–Q3",
     "demo": "order-or-not",
-    "body": "A combination is an unordered selection.\nP(k,n) counts each group k! times (once per internal order), so divide:\nC(n,k) = P(k,n)/k! = n!/(k!(n − k)!)\nThree delegates from 7: C(7,3) = 7·6·5/(3·2·1) = 35.",
-    "explain": "{a, c, g} is the same delegation in all 3! = 6 listing orders. Boundary values: C(n,0) = 1, C(n,1) = n, C(n,n) = 1. The demo shows ordered lists collapsing into groups.",
+    "body": "A combination is an unordered selection.\n$P(k,n)$ counts each group k! times (once per internal order), so divide:\n$C(n,k) = P(k,n)/k! = n!/(k!(n - k)!)$\nThree delegates from 7: $C(7,3) = 7\\cdot 6\\cdot 5/(3\\cdot 2\\cdot 1) = 35$.",
+    "explain": "{a, c, g} is the same delegation in all $3! = 6$ listing orders. Boundary values: $C(n,0) = 1$, $C(n,1) = n$, $C(n,n) = 1$. The demo shows ordered lists collapsing into groups.",
     "quick_check": {
-      "q": "C(5,3) = ?",
-      "a": "5·4·3/(3·2·1) = 10."
+      "q": "$C(5,3) =$ ?",
+      "a": "$5\\cdot 4\\cdot 3/(3\\cdot 2\\cdot 1) = 10$."
     },
     "id": {
       "chapter": "S03. Teknik Pencacahan untuk Peluang",
       "title": "Kombinasi: Hanya Kelompoknya yang Penting",
-      "body": "Kombinasi adalah pemilihan tanpa memperhatikan urutan.\nP(k,n) menghitung setiap kelompok k! kali (sekali per urutan internal), jadi bagi:\nC(n,k) = P(k,n)/k! = n!/(k!(n − k)!)\nTiga delegasi dari 7: C(7,3) = 7·6·5/(3·2·1) = 35.",
-      "explain": "{a, c, g} adalah delegasi yang sama dalam ke-3! = 6 urutan penulisannya. Nilai batas: C(n,0) = 1, C(n,1) = n, C(n,n) = 1. Demo menunjukkan daftar berurutan yang melebur menjadi kelompok.",
+      "body": "Kombinasi adalah pemilihan tanpa memperhatikan urutan.\n$P(k,n)$ menghitung setiap kelompok k! kali (sekali per urutan internal), jadi bagi:\n$C(n,k) = P(k,n)/k! = n!/(k!(n - k)!)$\nTiga delegasi dari 7: $C(7,3) = 7\\cdot 6\\cdot 5/(3\\cdot 2\\cdot 1) = 35$.",
+      "explain": "{a, c, g} adalah delegasi yang sama dalam ke$-3! = 6$ urutan penulisannya. Nilai batas: $C(n,0) = 1$, $C(n,1) = n$, $C(n,n) = 1$. Demo menunjukkan daftar berurutan yang melebur menjadi kelompok.",
       "quick_check": {
-        "q": "C(5,3) = ?",
-        "a": "5·4·3/(3·2·1) = 10."
+        "q": "$C(5,3) =$ ?",
+        "a": "$5\\cdot 4\\cdot 3/(3\\cdot 2\\cdot 1) = 10$."
       }
     },
     "formula": [
       "\\binom{n}{k} = \\frac{P_{k,n}}{k!} = \\frac{n!}{k!\\,(n-k)!}"
+    ],
+    "key": [
+      "Combinations: Only the Group Matters",
+      "C(5,3) = ?"
     ]
   },
   {
     "chapter": "S03. Counting Techniques for Probability",
     "title": "Officers or Delegates?",
     "tag": "WHY",
-    "body": "Five people, choose three.\nChair / vice-chair / secretary: order by role matters → P(3,5) = 60.\nThree equal delegates: only the group matters → C(5,3) = 10.\nEach group gives 3! = 6 officer orders: 60/6 = 10.",
+    "body": "Five people, choose three.\nChair / vice-chair / secretary: order by role matters $\\to  P(3,5) = 60$.\nThree equal delegates: only the group matters $\\to  C(5,3) = 10$.\nEach group gives $3! = 6$ officer orders: $60/6 = 10$.",
     "explain": "Ask one question: does swapping two selected people change the recorded result? Yes → permutation. No → combination. Several required stages → product rule.",
     "wrong_right": {
-      "wrong": "Both pick 3 people,\nso both use C(5,3)",
-      "right": "Distinct offices → P(3,5)\nEqual roles → C(5,3)",
+      "wrong": "Both pick 3 people,\nso both use $C(5,3)$",
+      "right": "Distinct offices $\\to  P(3,5)$\nEqual roles $\\to  C(5,3)$",
       "reason": "Selecting people doesn't decide it; the final outcome's description does."
     },
     "quick_check": {
@@ -865,7 +913,7 @@
     "id": {
       "chapter": "S03. Teknik Pencacahan untuk Peluang",
       "title": "Pengurus atau Delegasi?",
-      "body": "Lima orang, pilih tiga.\nKetua / wakil / sekretaris: urutan berdasarkan peran berpengaruh → P(3,5) = 60.\nTiga delegasi setara: hanya kelompoknya yang penting → C(5,3) = 10.\nSetiap kelompok memberi 3! = 6 susunan pengurus: 60/6 = 10.",
+      "body": "Lima orang, pilih tiga.\nKetua / wakil / sekretaris: urutan berdasarkan peran berpengaruh $\\to  P(3,5) = 60$.\nTiga delegasi setara: hanya kelompoknya yang penting $\\to  C(5,3) = 10$.\nSetiap kelompok memberi $3! = 6$ susunan pengurus: $60/6 = 10$.",
       "explain": "Ajukan satu pertanyaan: apakah menukar dua orang terpilih mengubah hasil yang dicatat? Ya → permutasi. Tidak → kombinasi. Beberapa tahap wajib → aturan perkalian.",
       "wrong_right_reason": "Memilih orang tidak menentukannya; deskripsi hasil akhirnya yang menentukan.",
       "quick_check": {
@@ -881,46 +929,50 @@
     "chapter": "S03. Counting Techniques for Probability",
     "title": "From Counts to Probability",
     "tag": "HOW",
-    "body": "1. Define the experiment and its outcomes.\n2. Justify equal likelihood.\n3. Count N.\n4. Count N(A).\n5. Divide exactly and interpret.\nNumerator and denominator must use the same outcome type.",
+    "body": "1. Define the experiment and its outcomes.\n2. Justify equal likelihood.\n3. Count N.\n4. Count $N(A)$.\n5. Divide exactly and interpret.\nNumerator and denominator must use the same outcome type.",
     "wrong_right": {
       "wrong": "Ordered denominator,\nunordered numerator",
       "right": "Both counted as unordered\n(or both as ordered)",
       "reason": "Mixing outcome types gives a meaningless ratio."
     },
     "quick_check": {
-      "q": "Can the final ratio N(A)/N be greater than 1?",
+      "q": "Can the final ratio $N(A)/N$ be greater than 1?",
       "a": "No. If it is, a count is wrong."
     },
     "id": {
       "chapter": "S03. Teknik Pencacahan untuk Peluang",
       "title": "Dari Cacahan ke Peluang",
-      "body": "1. Tentukan eksperimen dan hasilnya.\n2. Benarkan bahwa hasilnya sama mungkin.\n3. Cacah N.\n4. Cacah N(A).\n5. Bagi secara eksak dan tafsirkan.\nPembilang dan penyebut harus memakai jenis hasil yang sama.",
+      "body": "1. Tentukan eksperimen dan hasilnya.\n2. Benarkan bahwa hasilnya sama mungkin.\n3. Cacah N.\n4. Cacah $N(A)$.\n5. Bagi secara eksak dan tafsirkan.\nPembilang dan penyebut harus memakai jenis hasil yang sama.",
       "wrong_right_reason": "Mencampur jenis hasil menghasilkan rasio yang tidak bermakna.",
       "quick_check": {
-        "q": "Bisakah rasio akhir N(A)/N lebih dari 1?",
+        "q": "Bisakah rasio akhir $N(A)/N$ lebih dari 1?",
         "a": "Tidak. Jika ya, ada cacahan yang salah."
       }
-    }
+    },
+    "key": [
+      "From Counts to Probability",
+      "Can the final ratio N(A)/N be greater than 1?"
+    ]
   },
   {
     "chapter": "S03. Counting Techniques for Probability",
     "title": "Worked Example: Printer Inspection",
     "tag": "HOW",
     "practice": "H02 Q2",
-    "body": "2 laser + 4 inkjet; pick 3 uniformly, order ignored. A = exactly one laser.\nN = C(6,3) = 20.\nN(A) = C(2,1)·C(4,2) = 2·6 = 12.\nP(A) = 12/20 = 3/5.",
+    "body": "2 laser + 4 inkjet; pick 3 uniformly, order ignored. $A =$ exactly one laser.\n$N = C(6,3) = 20$.\n$N(A) = C(2,1)\\cdot C(4,2) = 2\\cdot 6 = 12$.\n$P(A) = 12/20 = 3/5$.",
     "explain": "The favorable count is a product because both type-specific selections are required in the same sample: one laser AND two inkjets.",
     "quick_check": {
       "q": "Cards R1, R2, B1, B2, B3; pick 2. P(exactly one red)?",
-      "a": "C(2,1)·C(3,1)/C(5,2) = 6/10 = 3/5."
+      "a": "$C(2,1)\\cdot C(3,1)/C(5,2) = 6/10 = 3/5$."
     },
     "id": {
       "chapter": "S03. Teknik Pencacahan untuk Peluang",
       "title": "Contoh: Inspeksi Printer",
-      "body": "2 laser + 4 inkjet; ambil 3 secara seragam, urutan diabaikan. A = tepat satu laser.\nN = C(6,3) = 20.\nN(A) = C(2,1)·C(4,2) = 2·6 = 12.\nP(A) = 12/20 = 3/5.",
+      "body": "2 laser + 4 inkjet; ambil 3 secara seragam, urutan diabaikan. $A =$ tepat satu laser.\n$N = C(6,3) = 20$.\n$N(A) = C(2,1)\\cdot C(4,2) = 2\\cdot 6 = 12$.\n$P(A) = 12/20 = 3/5$.",
       "explain": "Cacahan yang menguntungkan berupa perkalian karena kedua pemilihan per jenis wajib ada dalam sampel yang sama: satu laser DAN dua inkjet.",
       "quick_check": {
         "q": "Kartu R1, R2, B1, B2, B3; ambil 2. P(tepat satu merah)?",
-        "a": "C(2,1)·C(3,1)/C(5,2) = 6/10 = 3/5."
+        "a": "$C(2,1)\\cdot C(3,1)/C(5,2) = 6/10 = 3/5$."
       }
     },
     "formula": [
@@ -931,11 +983,11 @@
     "chapter": "S03. Counting Techniques for Probability",
     "title": "Use the Complement for 'At Least One'",
     "tag": "HOW",
-    "body": "6 keyboards: 2 electrical, 4 mechanical defects; pick 2.\nA = at least one electrical. Opposite: both mechanical.\nN = C(6,2) = 15, N(A′) = C(4,2) = 6.\nN(A) = 15 − 6 = 9 → P(A) = 9/15 = 3/5.",
+    "body": "6 keyboards: 2 electrical, 4 mechanical defects; pick 2.\n$A =$ at least one electrical. Opposite: both mechanical.\n$N = C(6,2) = 15$, $N(A') = C(4,2) = 6$.\n$N(A) = 15 - 6 = 9 \\to  P(A) = 9/15 = 3/5$.",
     "explain": "'At least one' includes exactly one AND two. Its opposite is a single condition, so count that and subtract.",
     "wrong_right": {
-      "wrong": "N(A) = C(2,1)·C(4,1) = 8\n→ P = 8/15",
-      "right": "N(A) = 15 − C(4,2) = 9\n→ P = 9/15 = 3/5",
+      "wrong": "$N(A) = C(2,1)\\cdot C(4,1) = 8$\n$\\to  P = 8/15$",
+      "right": "$N(A) = 15 - C(4,2) = 9$\n$\\to  P = 9/15 = 3/5$",
       "reason": "8 counts only 'exactly one'; it misses the pair with both electrical keyboards."
     },
     "quick_check": {
@@ -945,7 +997,7 @@
     "id": {
       "chapter": "S03. Teknik Pencacahan untuk Peluang",
       "title": "Pakai Komplemen untuk 'Paling Sedikit Satu'",
-      "body": "6 keyboard: 2 cacat listrik, 4 cacat mekanis; ambil 2.\nA = paling sedikit satu listrik. Lawannya: keduanya mekanis.\nN = C(6,2) = 15, N(A′) = C(4,2) = 6.\nN(A) = 15 − 6 = 9 → P(A) = 9/15 = 3/5.",
+      "body": "6 keyboard: 2 cacat listrik, 4 cacat mekanis; ambil 2.\n$A =$ paling sedikit satu listrik. Lawannya: keduanya mekanis.\n$N = C(6,2) = 15$, $N(A') = C(4,2) = 6$.\n$N(A) = 15 - 6 = 9 \\to  P(A) = 9/15 = 3/5$.",
       "explain": "'Paling sedikit satu' mencakup tepat satu DAN dua. Lawannya hanya satu kondisi, jadi cacah itu lalu kurangkan.",
       "wrong_right_reason": "8 hanya menghitung 'tepat satu'; pasangan dengan kedua keyboard listrik terlewat.",
       "quick_check": {
@@ -982,8 +1034,8 @@
     "chapter": "S04. Conditional Probability and Independence",
     "title": "Conditional Probability",
     "tag": "REMEMBER",
-    "body": "For P(B) > 0:\nP(A | B) = P(A ∩ B) / P(B)\nWith equally likely outcomes: N(A ∩ B) / N(B).\nRead the condition after the bar first: 'A given B'.\nRestrict to B → intersect with A → divide.",
-    "explain": "P(A | B) is the proportion of the restricted group B that also belongs to A. The denominator is the restricted space, not the original one.",
+    "body": "For $P(B) > 0$:\nP(A | B) = P(A ∩ B) / P(B)\nWith equally likely outcomes: N(A ∩ B) / N(B).\nRead the condition after the bar first: 'A given B'.\nRestrict to B → intersect with A → divide.",
+    "explain": "$P(A | B)$ is the proportion of the restricted group B that also belongs to A. The denominator is the restricted space, not the original one.",
     "quick_check": {
       "q": "Components: P(older | defective)?",
       "a": "2/3."
@@ -991,8 +1043,8 @@
     "id": {
       "chapter": "S04. Peluang Bersyarat dan Kebebasan (Independensi)",
       "title": "Peluang Bersyarat",
-      "body": "Untuk P(B) > 0:\nP(A | B) = P(A ∩ B) / P(B)\nDengan hasil sama mungkin: N(A ∩ B) / N(B).\nBaca syarat setelah garis lebih dulu: 'A diketahui B'.\nBatasi ke B → iriskan dengan A → bagi.",
-      "explain": "P(A | B) adalah proporsi kelompok terbatas B yang juga termasuk A. Penyebutnya adalah ruang yang dibatasi, bukan ruang awal.",
+      "body": "Untuk $P(B) > 0$:\nP(A | B) = P(A ∩ B) / P(B)\nDengan hasil sama mungkin: N(A ∩ B) / N(B).\nBaca syarat setelah garis lebih dulu: 'A diketahui B'.\nBatasi ke B → iriskan dengan A → bagi.",
+      "explain": "$P(A | B)$ adalah proporsi kelompok terbatas B yang juga termasuk A. Penyebutnya adalah ruang yang dibatasi, bukan ruang awal.",
       "quick_check": {
         "q": "Komponen: P(lini lama | cacat)?",
         "a": "2/3."
@@ -1007,11 +1059,11 @@
     "title": "Reverse Conditions Have Different Denominators",
     "tag": "HOW",
     "practice": "H02 Q4",
-    "body": "Components: P(older | defective) = 2/3, but P(defective | older) = 2/8 = 1/4.\nCoffee table: P(decaf | small) = 20/34 = 10/17, P(small | decaf) = 20/40 = 1/2.\nSame intersection, different reference groups.",
+    "body": "Components: P(older | defective) $= 2/3$, but P(defective | older) $= 2/8 = 1/4$.\nCoffee table: P(decaf | small) $= 20/34 = 10/17$, P(small | decaf) $= 20/40 = 1/2$.\nSame intersection, different reference groups.",
     "explain": "Ask: which event is now the whole reference set? It's the event after the bar. Read the matching row or column total.",
     "wrong_right": {
-      "wrong": "P(A|B) = P(B|A) = .30/.40\n(same intersection)",
-      "right": "P(A|B) = .30/.40 = .75\nP(B|A) = .30/.60 = .50",
+      "wrong": "$P(A|B) = P(B|A) = .30/.40$\n(same intersection)",
+      "right": "$P(A|B) = .30/.40 = .75$\n$P(B|A) = .30/.60 = .50$",
       "reason": "The numerator is shared; the denominator follows the condition."
     },
     "quick_check": {
@@ -1021,7 +1073,7 @@
     "id": {
       "chapter": "S04. Peluang Bersyarat dan Kebebasan (Independensi)",
       "title": "Syarat Terbalik, Penyebut Berbeda",
-      "body": "Komponen: P(lama | cacat) = 2/3, tetapi P(cacat | lama) = 2/8 = 1/4.\nTabel kopi: P(decaf | kecil) = 20/34 = 10/17, P(kecil | decaf) = 20/40 = 1/2.\nIrisan sama, kelompok acuan berbeda.",
+      "body": "Komponen: P(lama | cacat) $= 2/3$, tetapi P(cacat | lama) $= 2/8 = 1/4$.\nTabel kopi: P(decaf | kecil) $= 20/34 = 10/17$, P(kecil | decaf) $= 20/40 = 1/2$.\nIrisan sama, kelompok acuan berbeda.",
       "explain": "Tanyakan: kejadian mana yang sekarang menjadi seluruh himpunan acuan? Yaitu kejadian setelah garis. Baca total baris atau kolom yang sesuai.",
       "wrong_right_reason": "Pembilangnya sama; penyebutnya mengikuti syarat.",
       "quick_check": {
@@ -1037,26 +1089,30 @@
     "chapter": "S04. Conditional Probability and Independence",
     "title": "Information Can Change Probability",
     "tag": "WHY",
-    "body": "Unconditional: P(older) = 8/18 = 4/9.\nAfter learning 'defective': P(older | defective) = 2/3.\nThe information raised the probability that the component came from the older line.",
+    "body": "Unconditional: P(older) $= 8/18 = 4/9$.\nAfter learning 'defective': P(older | defective) $= 2/3$.\nThe information raised the probability that the component came from the older line.",
     "quick_check": {
-      "q": "If learning B changes P(A), are A and B independent?",
+      "q": "If learning B changes $P(A)$, are A and B independent?",
       "a": "No, they are dependent."
     },
     "id": {
       "chapter": "S04. Peluang Bersyarat dan Kebebasan (Independensi)",
       "title": "Informasi Bisa Mengubah Peluang",
-      "body": "Tanpa syarat: P(lama) = 8/18 = 4/9.\nSetelah tahu 'cacat': P(lama | cacat) = 2/3.\nInformasi itu menaikkan peluang bahwa komponen berasal dari lini lama.",
+      "body": "Tanpa syarat: P(lama) $= 8/18 = 4/9$.\nSetelah tahu 'cacat': P(lama | cacat) $= 2/3$.\nInformasi itu menaikkan peluang bahwa komponen berasal dari lini lama.",
       "quick_check": {
-        "q": "Jika mengetahui B mengubah P(A), apakah A dan B independen?",
+        "q": "Jika mengetahui B mengubah $P(A)$, apakah A dan B independen?",
         "a": "Tidak, keduanya dependen."
       }
-    }
+    },
+    "key": [
+      "Information Can Change Probability",
+      "If learning B changes P(A), are A and B independent?"
+    ]
   },
   {
     "chapter": "S04. Conditional Probability and Independence",
     "title": "The Multiplication Rule",
     "tag": "HOW",
-    "body": "Rearrange the definition:\nP(A ∩ B) = P(A)·P(B | A) = P(B)·P(A | B).\nOne of four people is the desired donor; pick two in order without replacement:\nP(neither is the donor) = 3/4 · 2/3 = 1/2.",
+    "body": "Rearrange the definition:\nP(A ∩ B) = P(A)·P(B | A) = P(B)·P(A | B).\nOne of four people is the desired donor; pick two in order without replacement:\nP(neither is the donor) $= 3/4 \\cdot  2/3 = 1/2$.",
     "explain": "Pick the orientation that matches the conditional probability you're given. Without replacement, each later branch is conditioned on everything earlier on that route; don't reuse the first branch's probability.",
     "quick_check": {
       "q": "Why is the second factor 2/3, not 3/4?",
@@ -1065,7 +1121,7 @@
     "id": {
       "chapter": "S04. Peluang Bersyarat dan Kebebasan (Independensi)",
       "title": "Aturan Perkalian",
-      "body": "Susun ulang definisinya:\nP(A ∩ B) = P(A)·P(B | A) = P(B)·P(A | B).\nSatu dari empat orang adalah donor yang dicari; pilih dua berurutan tanpa pengembalian:\nP(keduanya bukan donor) = 3/4 · 2/3 = 1/2.",
+      "body": "Susun ulang definisinya:\nP(A ∩ B) = P(A)·P(B | A) = P(B)·P(A | B).\nSatu dari empat orang adalah donor yang dicari; pilih dua berurutan tanpa pengembalian:\nP(keduanya bukan donor) $= 3/4 \\cdot  2/3 = 1/2$.",
       "explain": "Pilih orientasi yang sesuai dengan peluang bersyarat yang diberikan. Tanpa pengembalian, setiap cabang berikutnya bersyarat pada semua hasil sebelumnya di jalur itu; jangan pakai ulang peluang cabang pertama.",
       "quick_check": {
         "q": "Mengapa faktor kedua 2/3, bukan 3/4?",
@@ -1080,8 +1136,8 @@
     "chapter": "S04. Conditional Probability and Independence",
     "title": "Probability Trees",
     "tag": "HOW",
-    "body": "Model A sells 3/5, model B 2/5. Repair needed: 1/3 of A, 1/4 of B.\nRoute A → R: prior 3/5 × conditional 1/3 = joint 1/5.\nRoute B → R: 2/5 × 1/4 = 1/10.\nBranches leaving one node must sum to 1.",
-    "explain": "Multiply ALONG a route to get a joint probability. Check every split first: 3/5 + 2/5 = 1, 1/3 + 2/3 = 1, 1/4 + 3/4 = 1.",
+    "body": "Model A sells 3/5, model B 2/5. Repair needed: 1/3 of A, 1/4 of B.\nRoute A → R: prior 3/5 × conditional $1/3 =$ joint 1/5.\nRoute B → R: $2/5 \\times  1/4 = 1/10$.\nBranches leaving one node must sum to 1.",
+    "explain": "Multiply ALONG a route to get a joint probability. Check every split first: $3/5 + 2/5 = 1$, $1/3 + 2/3 = 1$, $1/4 + 3/4 = 1$.",
     "quick_check": {
       "q": "What do you get by multiplying along one route?",
       "a": "The joint probability of that route, e.g. P(A ∩ R)."
@@ -1089,8 +1145,8 @@
     "id": {
       "chapter": "S04. Peluang Bersyarat dan Kebebasan (Independensi)",
       "title": "Pohon Peluang",
-      "body": "Model A terjual 3/5, model B 2/5. Perlu perbaikan: 1/3 dari A, 1/4 dari B.\nJalur A → R: prior 3/5 × bersyarat 1/3 = gabungan 1/5.\nJalur B → R: 2/5 × 1/4 = 1/10.\nCabang yang keluar dari satu simpul harus berjumlah 1.",
-      "explain": "Kalikan SEPANJANG jalur untuk mendapat peluang gabungan. Cek setiap percabangan dulu: 3/5 + 2/5 = 1, 1/3 + 2/3 = 1, 1/4 + 3/4 = 1.",
+      "body": "Model A terjual 3/5, model B 2/5. Perlu perbaikan: 1/3 dari A, 1/4 dari B.\nJalur A → R: prior 3/5 × bersyarat $1/3 =$ gabungan 1/5.\nJalur B → R: $2/5 \\times  1/4 = 1/10$.\nCabang yang keluar dari satu simpul harus berjumlah 1.",
+      "explain": "Kalikan SEPANJANG jalur untuk mendapat peluang gabungan. Cek setiap percabangan dulu: $3/5 + 2/5 = 1$, $1/3 + 2/3 = 1$, $1/4 + 3/4 = 1$.",
       "quick_check": {
         "q": "Apa hasil mengalikan sepanjang satu jalur?",
         "a": "Peluang gabungan jalur itu, mis. P(A ∩ R)."
@@ -1105,7 +1161,7 @@
     "title": "Total Probability",
     "tag": "HOW",
     "practice": "H02 Q5",
-    "body": "If A₁, …, A_k are mutually exclusive and exhaustive:\nP(B) = Σ P(Aᵢ)·P(B | Aᵢ).\nRepair: P(R) = 1/5 + 1/10 = 3/10.",
+    "body": "If $A_{1}$, …, A_k are mutually exclusive and exhaustive:\n$P(B) = \\sum  P(A_{i})\\cdot P(B | A_{i})$.\nRepair: $P(R) = 1/5 + 1/10 = 3/10$.",
     "explain": "Multiply within each route, then add across all the disjoint routes that end at the observation. The spam example uses three account routes the same way.",
     "quick_check": {
       "q": "Why can the routes be added?",
@@ -1114,7 +1170,7 @@
     "id": {
       "chapter": "S04. Peluang Bersyarat dan Kebebasan (Independensi)",
       "title": "Peluang Total",
-      "body": "Jika A₁, …, A_k saling lepas dan menyeluruh:\nP(B) = Σ P(Aᵢ)·P(B | Aᵢ).\nPerbaikan: P(R) = 1/5 + 1/10 = 3/10.",
+      "body": "Jika $A_{1}$, …, A_k saling lepas dan menyeluruh:\n$P(B) = \\sum  P(A_{i})\\cdot P(B | A_{i})$.\nPerbaikan: $P(R) = 1/5 + 1/10 = 3/10$.",
       "explain": "Kalikan di dalam setiap jalur, lalu jumlahkan semua jalur saling lepas yang berakhir di observasi. Contoh spam memakai tiga jalur akun dengan cara yang sama.",
       "quick_check": {
         "q": "Mengapa jalur-jalurnya boleh dijumlahkan?",
@@ -1130,7 +1186,7 @@
     "title": "Bayes' Rule",
     "tag": "REMEMBER",
     "practice": "H02 Q5",
-    "body": "P(Aⱼ | B) = P(Aⱼ)·P(B | Aⱼ) / Σ P(Aᵢ)·P(B | Aᵢ)\nprior → likelihood → joint route → total evidence → posterior.\nRepair: P(A | R) = (1/5)/(3/10) = 2/3.",
+    "body": "P(Aⱼ $| B) = P(A$ⱼ)·P(B | Aⱼ) $/ \\sum  P(A_{i})\\cdot P(B | A_{i})$\nprior → likelihood → joint route → total evidence → posterior.\nRepair: $P(A | R) = (1/5)/(3/10) = 2/3$.",
     "explain": "Multiply, add, divide: the desired route divided by ALL routes to the observation. Among devices needing repair, two thirds are model A. The posterior describes the repaired group, not all sales.",
     "quick_check": {
       "q": "In Bayes' rule, what is the denominator?",
@@ -1139,7 +1195,7 @@
     "id": {
       "chapter": "S04. Peluang Bersyarat dan Kebebasan (Independensi)",
       "title": "Aturan Bayes",
-      "body": "P(Aⱼ | B) = P(Aⱼ)·P(B | Aⱼ) / Σ P(Aᵢ)·P(B | Aᵢ)\nprior → likelihood → jalur gabungan → bukti total → posterior.\nPerbaikan: P(A | R) = (1/5)/(3/10) = 2/3.",
+      "body": "P(Aⱼ $| B) = P(A$ⱼ)·P(B | Aⱼ) $/ \\sum  P(A_{i})\\cdot P(B | A_{i})$\nprior → likelihood → jalur gabungan → bukti total → posterior.\nPerbaikan: $P(A | R) = (1/5)/(3/10) = 2/3$.",
       "explain": "Kalikan, jumlahkan, bagi: jalur yang dicari dibagi SEMUA jalur menuju observasi. Di antara perangkat yang perlu perbaikan, dua pertiga adalah model A. Posterior menggambarkan kelompok yang diperbaiki, bukan semua penjualan.",
       "quick_check": {
         "q": "Dalam aturan Bayes, apa penyebutnya?",
@@ -1156,31 +1212,35 @@
     "tag": "WHY",
     "practice": "H02 Q6",
     "demo": "bayes",
-    "body": "Fictional screening: P(D) = 1/10, P(+ | D) = 4/5, P(+ | D′) = 1/5.\nDisease-positive route: 2/25. No-disease-positive route: 9/50.\nP(+) = 13/50, so P(D | +) = 4/13 ≈ 0.31, not 4/5.",
+    "body": "Fictional screening: $P(D) = 1/10$, $P(+ | D) = 4/5$, $P(+ | D') = 1/5$.\nDisease-positive route: 2/25. No-disease-positive route: 9/50.\n$P(+) = 13/50$, so $P(D | +) = 4/13 \\approx  0.31$, not 4/5.",
     "explain": "Positive results come from both groups, and the no-disease group is 9 times bigger, so its false positives outnumber the true positives. The posterior compares the disease-positive route with ALL positive routes. Try the sliders in the demo.",
     "wrong_right": {
-      "wrong": "The test catches 4/5 of disease,\nso P(D | +) = 4/5",
-      "right": "P(+ | D) = 4/5 is the likelihood;\nP(D | +) = 4/13",
+      "wrong": "The test catches 4/5 of disease,\nso $P(D | +) = 4/5$",
+      "right": "$P(+ | D) = 4/5$ is the likelihood;\n$P(D | +) = 4/13$",
       "reason": "Likelihood conditions on disease; the posterior conditions on a positive result."
     },
     "quick_check": {
-      "q": "P(D) = 1/20, P(+|D) = 9/10, P(+|D′) = 1/10. Find P(D | +).",
-      "a": "(9/200)/(28/200) = 9/28."
+      "q": "$P(D) = 1/20$, $P(+|D) = 9/10$, $P(+|D') = 1/10$. Find $P(D | +)$.",
+      "a": "$(9/200)/(28/200) = 9/28$."
     },
     "id": {
       "chapter": "S04. Peluang Bersyarat dan Kebebasan (Independensi)",
       "title": "Likelihood Bukan Posterior",
-      "body": "Skrining fiktif: P(D) = 1/10, P(+ | D) = 4/5, P(+ | D′) = 1/5.\nJalur sakit-positif: 2/25. Jalur tidak-sakit-positif: 9/50.\nP(+) = 13/50, jadi P(D | +) = 4/13 ≈ 0,31, bukan 4/5.",
+      "body": "Skrining fiktif: $P(D) = 1/10$, $P(+ | D) = 4/5$, $P(+ | D') = 1/5$.\nJalur sakit-positif: 2/25. Jalur tidak-sakit-positif: 9/50.\n$P(+) = 13/50$, jadi $P(D | +) = 4/13 \\approx  0{,}31$, bukan 4/5.",
       "explain": "Hasil positif datang dari kedua kelompok, dan kelompok tidak-sakit 9 kali lebih besar, sehingga positif palsunya melebihi positif benar. Posterior membandingkan jalur sakit-positif dengan SEMUA jalur positif. Coba slider di demo.",
       "wrong_right_reason": "Likelihood bersyarat pada penyakit; posterior bersyarat pada hasil positif.",
       "quick_check": {
-        "q": "P(D) = 1/20, P(+|D) = 9/10, P(+|D′) = 1/10. Cari P(D | +).",
-        "a": "(9/200)/(28/200) = 9/28."
+        "q": "$P(D) = 1/20$, $P(+|D) = 9/10$, $P(+|D') = 1/10$. Cari $P(D | +)$.",
+        "a": "$(9/200)/(28/200) = 9/28$."
       }
     },
     "formula": [
       "P(D \\mid +) = \\dfrac{(1/10)(4/5)}{(1/10)(4/5) + (9/10)(1/5)}",
       "= \\dfrac{2/25}{13/50} = \\dfrac{4}{13} \\approx 0.31"
+    ],
+    "key": [
+      "Likelihood Is Not the Posterior",
+      "P(D) = 1/20, P(+|D) = 9/10, P(+|D′) = 1/10. Find P(D | +)."
     ]
   },
   {
@@ -1188,24 +1248,28 @@
     "title": "Independence",
     "tag": "WHAT",
     "practice": "H02 Q7",
-    "body": "A and B are independent if knowing one doesn't change the other:\nP(A | B) = P(A), equivalently P(A ∩ B) = P(A)·P(B).\nOne label from {1..6}: A = {2,4,6}, C = {2,3,4,5}.\nP(A ∩ C) = 1/3 = (1/2)(2/3) → independent.",
-    "explain": "Use whichever criterion fits the data you have: compare P(A | B) with P(A) when conditionals are given, or P(A ∩ B) with P(A)P(B) when the intersection is given. Equal marginals are not required.",
+    "body": "A and B are independent if knowing one doesn't change the other:\n$P(A | B) = P(A)$, equivalently P(A ∩ B) = P(A)·P(B).\nOne label from {1..6}: $A =$ {2,4,6}, $C =$ {2,3,4,5}.\nP(A ∩ C) = 1/3 = (1/2)(2/3) → independent.",
+    "explain": "Use whichever criterion fits the data you have: compare $P(A | B)$ with $P(A)$ when conditionals are given, or P(A ∩ B) with $P(A)P(B)$ when the intersection is given. Equal marginals are not required.",
     "quick_check": {
-      "q": "P(A) = 2/5, P(B) = 1/2, P(A ∩ B) = 1/5. Independent?",
-      "a": "Yes: (2/5)(1/2) = 1/5."
+      "q": "$P(A) = 2/5$, $P(B) = 1/2$, P(A ∩ B) = 1/5. Independent?",
+      "a": "Yes: $(2/5)(1/2) = 1/5$."
     },
     "id": {
       "chapter": "S04. Peluang Bersyarat dan Kebebasan (Independensi)",
       "title": "Kebebasan (Independensi)",
-      "body": "A dan B independen jika mengetahui salah satunya tidak mengubah yang lain:\nP(A | B) = P(A), setara dengan P(A ∩ B) = P(A)·P(B).\nSatu label dari {1..6}: A = {2,4,6}, C = {2,3,4,5}.\nP(A ∩ C) = 1/3 = (1/2)(2/3) → independen.",
-      "explain": "Pakai kriteria yang sesuai dengan data: bandingkan P(A | B) dengan P(A) jika peluang bersyarat diberikan, atau P(A ∩ B) dengan P(A)P(B) jika irisan diberikan. Peluang marginal tidak harus sama.",
+      "body": "A dan B independen jika mengetahui salah satunya tidak mengubah yang lain:\n$P(A | B) = P(A)$, setara dengan P(A ∩ B) = P(A)·P(B).\nSatu label dari {1..6}: $A =$ {2,4,6}, $C =$ {2,3,4,5}.\nP(A ∩ C) = 1/3 = (1/2)(2/3) → independen.",
+      "explain": "Pakai kriteria yang sesuai dengan data: bandingkan $P(A | B)$ dengan $P(A)$ jika peluang bersyarat diberikan, atau P(A ∩ B) dengan $P(A)P(B)$ jika irisan diberikan. Peluang marginal tidak harus sama.",
       "quick_check": {
-        "q": "P(A) = 2/5, P(B) = 1/2, P(A ∩ B) = 1/5. Independen?",
-        "a": "Ya: (2/5)(1/2) = 1/5."
+        "q": "$P(A) = 2/5$, $P(B) = 1/2$, P(A ∩ B) = 1/5. Independen?",
+        "a": "Ya: $(2/5)(1/2) = 1/5$."
       }
     },
     "formula": [
       "P(A \\mid B) = P(A) \\iff P(A\\cap B) = P(A)\\,P(B)"
+    ],
+    "key": [
+      "Independence",
+      "P(A) = 2/5, P(B) = 1/2, P(A ∩ B) = 1/5. Independent?"
     ]
   },
   {
@@ -1213,11 +1277,11 @@
     "title": "Independent Is Not Mutually Exclusive",
     "tag": "WHY",
     "practice": "H02 Q7",
-    "body": "Mutually exclusive: A ∩ B = ∅, so P(A ∩ B) = 0.\nIf P(A) > 0 and P(B) > 0, then P(A)P(B) > 0 ≠ 0.\nSo positive-probability disjoint events are DEPENDENT: seeing B makes A impossible.",
+    "body": "Mutually exclusive: A ∩ $B =$ ∅, so P(A ∩ B) = 0.\nIf $P(A) > 0$ and $P(B) > 0$, then $P(A)P(B) > 0 \\ne  0$.\nSo positive-probability disjoint events are DEPENDENT: seeing B makes A impossible.",
     "wrong_right": {
       "wrong": "A and B can't happen together,\nso they are independent",
-      "right": "Can't happen together (P > 0)\n→ dependent",
-      "reason": "Learning B changes P(A) to 0, which is the opposite of 'no difference'."
+      "right": "Can't happen together $(P > 0)$\n→ dependent",
+      "reason": "Learning B changes $P(A)$ to 0, which is the opposite of 'no difference'."
     },
     "quick_check": {
       "q": "Can two independent events with positive probability occur together?",
@@ -1226,8 +1290,8 @@
     "id": {
       "chapter": "S04. Peluang Bersyarat dan Kebebasan (Independensi)",
       "title": "Independen Bukan Saling Lepas",
-      "body": "Saling lepas: A ∩ B = ∅, jadi P(A ∩ B) = 0.\nJika P(A) > 0 dan P(B) > 0, maka P(A)P(B) > 0 ≠ 0.\nJadi kejadian saling lepas berpeluang positif bersifat DEPENDEN: melihat B membuat A mustahil.",
-      "wrong_right_reason": "Mengetahui B mengubah P(A) menjadi 0, kebalikan dari 'tidak ada pengaruh'.",
+      "body": "Saling lepas: A ∩ $B =$ ∅, jadi P(A ∩ B) = 0.\nJika $P(A) > 0$ dan $P(B) > 0$, maka $P(A)P(B) > 0 \\ne  0$.\nJadi kejadian saling lepas berpeluang positif bersifat DEPENDEN: melihat B membuat A mustahil.",
+      "wrong_right_reason": "Mengetahui B mengubah $P(A)$ menjadi 0, kebalikan dari 'tidak ada pengaruh'.",
       "quick_check": {
         "q": "Bisakah dua kejadian independen berpeluang positif terjadi bersamaan?",
         "a": "Ya."
@@ -1241,7 +1305,7 @@
     "chapter": "S04. Conditional Probability and Independence",
     "title": "Complements, and More Than Two Events",
     "tag": "REMEMBER",
-    "body": "If A and B are independent, so are (A′, B), (A, B′) and (A′, B′).\nP(A) = .30, P(B) = .10: P(A ∩ B) = .03, P(A′ ∩ B′) = .70·.90 = .63.\nFor 3+ events, pairwise checks are not enough.",
+    "body": "If A and B are independent, so are (A′, B), (A, B′) and (A′, B′).\n$P(A) = .30$, $P(B) = .10$: P(A ∩ B) = .03, P(A′ ∩ B′) = .70·.90 = .63.\nFor 3+ events, pairwise checks are not enough.",
     "explain": "Mutual independence of more than two events needs every relevant subset product. Also, a tree diagram shows conditional branches; it doesn't prove independence. Multiply marginals only when independence is given or verified.",
     "quick_check": {
       "q": "Independent A, B. Is P(A′ ∩ B′) = P(A′)P(B′)?",
@@ -1250,7 +1314,7 @@
     "id": {
       "chapter": "S04. Peluang Bersyarat dan Kebebasan (Independensi)",
       "title": "Komplemen, dan Lebih dari Dua Kejadian",
-      "body": "Jika A dan B independen, begitu juga (A′, B), (A, B′), dan (A′, B′).\nP(A) = 0,30, P(B) = 0,10: P(A ∩ B) = 0,03, P(A′ ∩ B′) = 0,70·0,90 = 0,63.\nUntuk 3+ kejadian, cek berpasangan tidak cukup.",
+      "body": "Jika A dan B independen, begitu juga (A′, B), (A, B′), dan (A′, B′).\n$P(A) = 0{,}30$, $P(B) = 0{,}10$: P(A ∩ B) = 0,03, P(A′ ∩ B′) = 0,70·0,90 = 0,63.\nUntuk 3+ kejadian, cek berpasangan tidak cukup.",
       "explain": "Independensi bersama lebih dari dua kejadian memerlukan setiap perkalian subhimpunan yang relevan. Diagram pohon menunjukkan cabang bersyarat; ia tidak membuktikan independensi. Kalikan peluang marginal hanya jika independensi diberikan atau sudah diverifikasi.",
       "quick_check": {
         "q": "A, B independen. Apakah P(A′ ∩ B′) = P(A′)P(B′)?",
@@ -1266,7 +1330,7 @@
     "title": "Reliability: At Least One Works",
     "tag": "HOW",
     "practice": "H02 Q8",
-    "body": "A service stays up if at least one of two independent modules works; each works with probability 3/4.\nP(both fail) = (1/4)(1/4) = 1/16.\nP(available) = 1 − 1/16 = 15/16.",
+    "body": "A service stays up if at least one of two independent modules works; each works with probability 3/4.\nP(both fail) $= (1/4)(1/4) = 1/16$.\nP(available) $= 1 - 1/16 = 15/16$.",
     "explain": "'At least one works' has several routes; 'both fail' is one route. Independence is what allows multiplying the two failure probabilities.",
     "quick_check": {
       "q": "What justifies multiplying 1/4 · 1/4?",
@@ -1275,7 +1339,7 @@
     "id": {
       "chapter": "S04. Peluang Bersyarat dan Kebebasan (Independensi)",
       "title": "Keandalan: Paling Sedikit Satu Bekerja",
-      "body": "Layanan tetap hidup jika paling sedikit satu dari dua modul independen bekerja; masing-masing bekerja dengan peluang 3/4.\nP(keduanya gagal) = (1/4)(1/4) = 1/16.\nP(tersedia) = 1 − 1/16 = 15/16.",
+      "body": "Layanan tetap hidup jika paling sedikit satu dari dua modul independen bekerja; masing-masing bekerja dengan peluang 3/4.\nP(keduanya gagal) $= (1/4)(1/4) = 1/16$.\nP(tersedia) $= 1 - 1/16 = 15/16$.",
       "explain": "'Paling sedikit satu bekerja' punya beberapa jalur; 'keduanya gagal' hanya satu jalur. Independensilah yang membolehkan dua peluang gagal itu dikalikan.",
       "quick_check": {
         "q": "Apa yang membenarkan perkalian 1/4 · 1/4?",
@@ -1290,7 +1354,7 @@
     "chapter": "S05. Random Variables, PMF, and CDF",
     "title": "Random Variables",
     "tag": "WHAT",
-    "body": "A random variable X assigns a real number to every outcome:\nX : 𝒮 → ℝ, ω ↦ X(ω).\nThe rule is fixed; the outcome is random.\nBernoulli: only values 0 and 1, e.g. X(S) = 1, X(F) = 0.",
+    "body": "A random variable X assigns a real number to every outcome:\nX : 𝒮 → ℝ, $ω$ ↦ $X(ω)$.\nThe rule is fixed; the outcome is random.\nBernoulli: only values 0 and 1, e.g. $X(S) = 1$, $X(F) = 0$.",
     "explain": "One experiment has many details; a random variable picks out one numerical feature: how many components fail, total waiting time, whether support is immediate (1) or not (0).",
     "quick_check": {
       "q": "What are the possible values of a Bernoulli random variable?",
@@ -1299,7 +1363,7 @@
     "id": {
       "chapter": "S05. Variabel Acak, PMF, dan CDF",
       "title": "Variabel Acak",
-      "body": "Variabel acak X memberi bilangan real pada setiap hasil:\nX : 𝒮 → ℝ, ω ↦ X(ω).\nAturannya tetap; hasilnya acak.\nBernoulli: hanya bernilai 0 dan 1, mis. X(S) = 1, X(F) = 0.",
+      "body": "Variabel acak X memberi bilangan real pada setiap hasil:\nX : 𝒮 → ℝ, $ω$ ↦ $X(ω)$.\nAturannya tetap; hasilnya acak.\nBernoulli: hanya bernilai 0 dan 1, mis. $X(S) = 1$, $X(F) = 0$.",
       "explain": "Satu eksperimen punya banyak detail; variabel acak memilih satu ciri numerik: berapa komponen yang gagal, total waktu tunggu, apakah layanan langsung (1) atau tidak (0).",
       "quick_check": {
         "q": "Apa nilai-nilai yang mungkin dari variabel acak Bernoulli?",
@@ -1314,119 +1378,139 @@
     "chapter": "S05. Random Variables, PMF, and CDF",
     "title": "X vs x",
     "tag": "REMEMBER",
-    "body": "Uppercase X: the random variable, a rule defined for every outcome.\nLowercase x: one possible or observed value.\nOne outcome ω = (2, 3) pumps in use: total X(ω) = 5, difference Y(ω) = −1.",
+    "body": "Uppercase X: the random variable, a rule defined for every outcome.\nLowercase x: one possible or observed value.\nOne outcome $ω = (2, 3)$ pumps in use: total $X(ω) = 5$, difference $Y(ω) = -1$.",
     "explain": "The same outcome can feed different rules. X and Y are two different random variables on the same sample space.",
     "quick_check": {
-      "q": "In p(x) = P(X = x), which one is the rule?",
+      "q": "In $p(x) = P(X = x)$, which one is the rule?",
       "a": "X (uppercase)."
     },
     "id": {
       "chapter": "S05. Variabel Acak, PMF, dan CDF",
       "title": "X vs x",
-      "body": "X kapital: variabel acak, aturan yang berlaku untuk setiap hasil.\nx kecil: satu nilai yang mungkin atau teramati.\nSatu hasil ω = (2, 3) pompa terpakai: total X(ω) = 5, selisih Y(ω) = −1.",
+      "body": "X kapital: variabel acak, aturan yang berlaku untuk setiap hasil.\nx kecil: satu nilai yang mungkin atau teramati.\nSatu hasil $ω = (2, 3)$ pompa terpakai: total $X(ω) = 5$, selisih $Y(ω) = -1$.",
       "explain": "Hasil yang sama bisa dimasukkan ke aturan berbeda. X dan Y adalah dua variabel acak berbeda pada ruang sampel yang sama.",
       "quick_check": {
-        "q": "Pada p(x) = P(X = x), mana yang merupakan aturan?",
+        "q": "Pada $p(x) = P(X = x)$, mana yang merupakan aturan?",
         "a": "X (kapital)."
       }
-    }
+    },
+    "key": [
+      "X vs x",
+      "In p(x) = P(X = x), which one is the rule?"
+    ]
   },
   {
     "chapter": "S05. Random Variables, PMF, and CDF",
     "title": "Discrete or Continuous?",
     "tag": "WHAT",
-    "body": "Discrete: possible values form a finite or countably infinite set (usually counting).\nContinuous: values fill an interval, and P(X = c) = 0 for each single c (usually measuring).\nTrials until first success: 1, 2, 3, … is still discrete.",
+    "body": "Discrete: possible values form a finite or countably infinite set (usually counting).\nContinuous: values fill an interval, and $P(X = c) = 0$ for each single c (usually measuring).\nTrials until first success: 1, 2, 3, … is still discrete.",
     "wrong_right": {
       "wrong": "Infinitely many values\n→ continuous",
       "right": "1, 2, 3, … is countably infinite\n→ discrete",
       "reason": "Infinite does not automatically mean continuous."
     },
     "quick_check": {
-      "q": "X = number of nonzero digits in a random 4-digit PIN. Range and type?",
+      "q": "$X =$ number of nonzero digits in a random 4-digit PIN. Range and type?",
       "a": "{0, 1, 2, 3, 4}; discrete (finite range)."
     },
     "id": {
       "chapter": "S05. Variabel Acak, PMF, dan CDF",
       "title": "Diskrit atau Kontinu?",
-      "body": "Diskrit: nilai-nilai yang mungkin membentuk himpunan berhingga atau tak hingga terhitung (biasanya hasil mencacah).\nKontinu: nilai mengisi suatu interval, dan P(X = c) = 0 untuk setiap c tunggal (biasanya hasil mengukur).\nPercobaan sampai sukses pertama: 1, 2, 3, … tetap diskrit.",
+      "body": "Diskrit: nilai-nilai yang mungkin membentuk himpunan berhingga atau tak hingga terhitung (biasanya hasil mencacah).\nKontinu: nilai mengisi suatu interval, dan $P(X = c) = 0$ untuk setiap c tunggal (biasanya hasil mengukur).\nPercobaan sampai sukses pertama: 1, 2, 3, … tetap diskrit.",
       "wrong_right_reason": "Tak hingga tidak otomatis berarti kontinu.",
       "quick_check": {
-        "q": "X = banyaknya digit bukan nol pada PIN 4 digit acak. Rentang dan jenisnya?",
+        "q": "$X =$ banyaknya digit bukan nol pada PIN 4 digit acak. Rentang dan jenisnya?",
         "a": "{0, 1, 2, 3, 4}; diskrit (rentang berhingga)."
       }
-    }
+    },
+    "key": [
+      "Discrete or Continuous?",
+      "X = number of nonzero digits in a random 4-digit PIN. Range and type?"
+    ]
   },
   {
     "chapter": "S05. Random Variables, PMF, and CDF",
     "title": "The Probability Mass Function",
     "tag": "WHAT",
-    "body": "For a discrete X: p(x) = P(X = x), the probability that X equals x.\nIt shows how the total probability 1 is spread over the possible values.\nValid only if p(x) ≥ 0 for every x AND Σ p(x) = 1.",
+    "body": "For a discrete X: $p(x) = P(X = x)$, the probability that X equals x.\nIt shows how the total probability 1 is spread over the possible values.\nValid only if $p(x) \\ge  0$ for every x AND $\\sum  p(x) = 1$.",
     "wrong_right": {
-      "wrong": "x:    0    1    2    3\np(x): .20  .35  .30  .25\nAll ≥ 0, so it's a pmf",
-      "right": "Total = 1.10 ≠ 1\n→ not a pmf",
+      "wrong": "x:    0    1    2    3\n$p(x)$: .20  .35  .30  .25\nAll $\\ge  0$, so it's a pmf",
+      "right": "Total $= 1.10 \\ne  1$\n→ not a pmf",
       "reason": "Do both checks: nonnegative AND summing to 1."
     },
     "quick_check": {
-      "q": "What does p(x) give?",
+      "q": "What does $p(x)$ give?",
       "a": "The probability mass exactly at the value x."
     },
     "id": {
       "chapter": "S05. Variabel Acak, PMF, dan CDF",
       "title": "Fungsi Massa Peluang (PMF)",
-      "body": "Untuk X diskrit: p(x) = P(X = x), peluang X sama dengan x.\nPMF menunjukkan bagaimana total peluang 1 tersebar ke nilai-nilai yang mungkin.\nSah hanya jika p(x) ≥ 0 untuk setiap x DAN Σ p(x) = 1.",
+      "body": "Untuk X diskrit: $p(x) = P(X = x)$, peluang X sama dengan x.\nPMF menunjukkan bagaimana total peluang 1 tersebar ke nilai-nilai yang mungkin.\nSah hanya jika $p(x) \\ge  0$ untuk setiap x DAN $\\sum  p(x) = 1$.",
       "wrong_right_reason": "Lakukan kedua cek: tak negatif DAN berjumlah 1.",
       "quick_check": {
-        "q": "Apa yang diberikan p(x)?",
+        "q": "Apa yang diberikan $p(x)$?",
         "a": "Massa peluang tepat di nilai x."
       }
     },
     "formula": [
       "p(x) = P(X = x), \\qquad p(x) \\ge 0, \\qquad \\sum_{x} p(x) = 1"
+    ],
+    "key": [
+      "The Probability Mass Function",
+      "What does p(x) give?"
     ]
   },
   {
     "chapter": "S05. Random Variables, PMF, and CDF",
     "title": "Building a PMF",
     "tag": "HOW",
-    "body": "Six equally likely boxes hold 0, 2, 0, 1, 2, 0 defectives. X = defectives in the chosen box.\nGroup by value, divide by 6:\np(0) = 1/2, p(1) = 1/6, p(2) = 1/3.\nCheck: they sum to 1.",
-    "explain": "Many outcomes can give the same value; p(x) collects all of them. In a probability histogram, each bar sits at a possible value and its height is the mass there.",
+    "body": "Six equally likely boxes hold 0, 2, 0, 1, 2, 0 defectives. $X =$ defectives in the chosen box.\nGroup by value, divide by 6:\n$p(0) = 1/2$, $p(1) = 1/6$, $p(2) = 1/3$.\nCheck: they sum to 1.",
+    "explain": "Many outcomes can give the same value; $p(x)$ collects all of them. In a probability histogram, each bar sits at a possible value and its height is the mass there.",
     "quick_check": {
-      "q": "Why is p(0) = 3/6?",
+      "q": "Why is $p(0) = 3/6$?",
       "a": "Three of the six equally likely boxes have 0 defectives."
     },
     "id": {
       "chapter": "S05. Variabel Acak, PMF, dan CDF",
       "title": "Menyusun PMF",
-      "body": "Enam kotak sama mungkin berisi 0, 2, 0, 1, 2, 0 cacat. X = banyak cacat di kotak terpilih.\nKelompokkan per nilai, bagi 6:\np(0) = 1/2, p(1) = 1/6, p(2) = 1/3.\nCek: jumlahnya 1.",
-      "explain": "Banyak hasil bisa memberi nilai yang sama; p(x) mengumpulkan semuanya. Pada histogram peluang, setiap batang berada di nilai yang mungkin dan tingginya adalah massa di sana.",
+      "body": "Enam kotak sama mungkin berisi 0, 2, 0, 1, 2, 0 cacat. $X =$ banyak cacat di kotak terpilih.\nKelompokkan per nilai, bagi 6:\n$p(0) = 1/2$, $p(1) = 1/6$, $p(2) = 1/3$.\nCek: jumlahnya 1.",
+      "explain": "Banyak hasil bisa memberi nilai yang sama; $p(x)$ mengumpulkan semuanya. Pada histogram peluang, setiap batang berada di nilai yang mungkin dan tingginya adalah massa di sana.",
       "quick_check": {
-        "q": "Mengapa p(0) = 3/6?",
+        "q": "Mengapa $p(0) = 3/6$?",
         "a": "Tiga dari enam kotak sama mungkin berisi 0 cacat."
       }
-    }
+    },
+    "key": [
+      "Building a PMF",
+      "Why is p(0) = 3/6?"
+    ]
   },
   {
     "chapter": "S05. Random Variables, PMF, and CDF",
     "title": "Translate the Words, Then Add",
     "tag": "HOW",
-    "body": "At most 2: X ≤ 2. Fewer than 2: X < 2. At least 2: X ≥ 2.\nIf p(0) = .20, p(1) = .30, p(2) = .50:\nP(X ≥ 1) = .30 + .50 = .80, or 1 − p(0) = .80.",
-    "explain": "Add p(x) over exactly the included values. The complement is often shorter, but keep the event boundary visible.",
+    "body": "At most 2: $X \\le  2$. Fewer than 2: $X < 2$. At least 2: $X \\ge  2$.\nIf $p(0) = .20$, $p(1) = .30$, $p(2) = .50$:\n$P(X \\ge  1) = .30 + .50 = .80$, or $1 - p(0) = .80$.",
+    "explain": "Add $p(x)$ over exactly the included values. The complement is often shorter, but keep the event boundary visible.",
     "quick_check": {
-      "q": "Lines in use: p = .10 .15 .20 .25 .20 .06 .04 for x = 0..6. P(X ≥ 3)?",
-      "a": ".25 + .20 + .06 + .04 = .55."
+      "q": "Lines in use: $p = .10 .15 .20 .25 .20 .06 .04$ for $x = 0..6$. $P(X \\ge  3)$?",
+      "a": ".$25 + .20 + .06 + .04 = .55$."
     },
     "id": {
       "chapter": "S05. Variabel Acak, PMF, dan CDF",
       "title": "Terjemahkan Kata-katanya, Lalu Jumlahkan",
-      "body": "Paling banyak 2: X ≤ 2. Kurang dari 2: X < 2. Paling sedikit 2: X ≥ 2.\nJika p(0) = 0,20, p(1) = 0,30, p(2) = 0,50:\nP(X ≥ 1) = 0,30 + 0,50 = 0,80, atau 1 − p(0) = 0,80.",
-      "explain": "Jumlahkan p(x) tepat pada nilai-nilai yang termasuk. Komplemen sering lebih singkat, tetapi tetap perhatikan batas kejadiannya.",
+      "body": "Paling banyak 2: $X \\le  2$. Kurang dari 2: $X < 2$. Paling sedikit 2: $X \\ge  2$.\nJika $p(0) = 0{,}20$, $p(1) = 0{,}30$, $p(2) = 0{,}50$:\n$P(X \\ge  1) = 0{,}30 + 0{,}50 = 0{,}80$, atau $1 - p(0) = 0{,}80$.",
+      "explain": "Jumlahkan $p(x)$ tepat pada nilai-nilai yang termasuk. Komplemen sering lebih singkat, tetapi tetap perhatikan batas kejadiannya.",
       "quick_check": {
-        "q": "Saluran terpakai: p = 0,10 0,15 0,20 0,25 0,20 0,06 0,04 untuk x = 0..6. P(X ≥ 3)?",
-        "a": "0,25 + 0,20 + 0,06 + 0,04 = 0,55."
+        "q": "Saluran terpakai: $p = 0{,}10 0{,}15 0{,}20 0{,}25 0{,}20 0{,}06 0{,}04$ untuk $x = 0..6$. $P(X \\ge  3)$?",
+        "a": "$0{,}25 + 0{,}20 + 0{,}06 + 0{,}04 = 0{,}55$."
       }
     },
     "formula": [
       "P(X \\ge 1) = 1 - p(0)"
+    ],
+    "key": [
+      "Translate the Words, Then Add",
+      "Lines in use: p = .10 .15 .20 .25 .20 .06 .04 for x = 0..6. P(X ≥ 3)?"
     ]
   },
   {
@@ -1434,101 +1518,117 @@
     "title": "The Cumulative Distribution Function",
     "tag": "WHAT",
     "demo": "pmf-cdf",
-    "body": "F(x) = P(X ≤ x) = Σ p(y) over y ≤ x.\nFlash drive Y: p = .05, .10, .35, .40, .10 at 1, 2, 4, 8, 16 GB.\nRunning totals: F = .05, .15, .50, .90, 1.",
+    "body": "$F(x) = P(X \\le  x) = \\sum  p(y)$ over $y \\le  x$.\nFlash drive Y: $p = .05$, .10, .35, .40, .10 at 1, 2, 4, 8, 16 GB.\nRunning totals: $F = .05$, .15, .50, .90, 1.",
     "explain": "The pmf is the mass AT one value; the cdf is the mass accumulated AT OR BELOW a value. Edit the bars in the demo and watch the steps move.",
     "quick_check": {
-      "q": "Flash drive: P(Y ≤ 4)?",
-      "a": "F(4) = .50."
+      "q": "Flash drive: $P(Y \\le  4)$?",
+      "a": "$F(4) = .50$."
     },
     "id": {
       "chapter": "S05. Variabel Acak, PMF, dan CDF",
       "title": "Fungsi Distribusi Kumulatif (CDF)",
-      "body": "F(x) = P(X ≤ x) = Σ p(y) untuk y ≤ x.\nFlash drive Y: p = 0,05, 0,10, 0,35, 0,40, 0,10 di 1, 2, 4, 8, 16 GB.\nTotal berjalan: F = 0,05, 0,15, 0,50, 0,90, 1.",
+      "body": "$F(x) = P(X \\le  x) = \\sum  p(y)$ untuk $y \\le  x$.\nFlash drive Y: $p = 0{,}05$, 0,10, 0,35, 0,40, 0,10 di 1, 2, 4, 8, 16 GB.\nTotal berjalan: $F = 0{,}05$, 0,15, 0,50, 0,90, 1.",
       "explain": "PMF adalah massa TEPAT di satu nilai; CDF adalah massa yang terkumpul DI ATAU DI BAWAH suatu nilai. Ubah batang di demo dan lihat anak tangganya bergeser.",
       "quick_check": {
-        "q": "Flash drive: P(Y ≤ 4)?",
-        "a": "F(4) = 0,50."
+        "q": "Flash drive: $P(Y \\le  4)$?",
+        "a": "$F(4) = 0{,}50$."
       }
     },
     "formula": [
       "F(x) = P(X \\le x) = \\sum_{y \\le x} p(y)"
+    ],
+    "key": [
+      "The Cumulative Distribution Function",
+      "Flash drive: P(Y ≤ 4)?"
     ]
   },
   {
     "chapter": "S05. Random Variables, PMF, and CDF",
     "title": "A Discrete CDF Is a Step Function",
     "tag": "REMEMBER",
-    "body": "Flat between possible values; jumps at each value with positive mass.\nNo value lies between 4 and 8, so F(7) = F(4) = .50.\nBelow the smallest value F = 0; at or beyond the largest F = 1; F never decreases.",
+    "body": "Flat between possible values; jumps at each value with positive mass.\nNo value lies between 4 and 8, so $F(7) = F(4) = .50$.\nBelow the smallest value $F = 0$; at or beyond the largest $F = 1$; F never decreases.",
     "quick_check": {
-      "q": "Flash drive: F(10)?",
-      "a": "F(8) = .90 (no value between 8 and 16)."
+      "q": "Flash drive: $F(10)$?",
+      "a": "$F(8) = .90$ (no value between 8 and 16)."
     },
     "id": {
       "chapter": "S05. Variabel Acak, PMF, dan CDF",
       "title": "CDF Diskrit Berbentuk Tangga",
-      "body": "Datar di antara nilai-nilai yang mungkin; melompat di setiap nilai bermassa positif.\nTidak ada nilai antara 4 dan 8, jadi F(7) = F(4) = 0,50.\nDi bawah nilai terkecil F = 0; di atau melewati nilai terbesar F = 1; F tidak pernah turun.",
+      "body": "Datar di antara nilai-nilai yang mungkin; melompat di setiap nilai bermassa positif.\nTidak ada nilai antara 4 dan 8, jadi $F(7) = F(4) = 0{,}50$.\nDi bawah nilai terkecil $F = 0$; di atau melewati nilai terbesar $F = 1$; F tidak pernah turun.",
       "quick_check": {
-        "q": "Flash drive: F(10)?",
-        "a": "F(8) = 0,90 (tidak ada nilai antara 8 dan 16)."
+        "q": "Flash drive: $F(10)$?",
+        "a": "$F(8) = 0{,}90$ (tidak ada nilai antara 8 dan 16)."
       }
-    }
+    },
+    "key": [
+      "A Discrete CDF Is a Step Function",
+      "Flash drive: F(10)?"
+    ]
   },
   {
     "chapter": "S05. Random Variables, PMF, and CDF",
     "title": "Strict vs Inclusive Inequalities",
     "tag": "HOW",
-    "body": "p(0) = .20, p(1) = .25, p(2) = .30:\nP(X < 2) = .20 + .25 = .45\nP(X ≤ 2) = .20 + .25 + .30 = .75\nThe second includes the mass at 2.",
+    "body": "$p(0) = .20$, $p(1) = .25$, $p(2) = .30$:\n$P(X < 2) = .20 + .25 = .45$\n$P(X \\le  2) = .20 + .25 + .30 = .75$\nThe second includes the mass at 2.",
     "wrong_right": {
-      "wrong": "P(X < 2) = F(2) = .75",
-      "right": "P(X < 2) = F(1) = .45",
-      "reason": "For integer X, 'X < 2' means X ≤ 1."
+      "wrong": "$P(X < 2) = F(2) = .75$",
+      "right": "$P(X < 2) = F(1) = .45$",
+      "reason": "For integer X, '$X < 2$' means $X \\le  1$."
     },
     "quick_check": {
-      "q": "Integer X: rewrite P(X < 5) using ≤.",
-      "a": "P(X ≤ 4) = F(4)."
+      "q": "Integer X: rewrite $P(X < 5)$ using $\\le$.",
+      "a": "$P(X \\le  4) = F(4)$."
     },
     "id": {
       "chapter": "S05. Variabel Acak, PMF, dan CDF",
       "title": "Pertidaksamaan Tegas vs Inklusif",
-      "body": "p(0) = 0,20, p(1) = 0,25, p(2) = 0,30:\nP(X < 2) = 0,20 + 0,25 = 0,45\nP(X ≤ 2) = 0,20 + 0,25 + 0,30 = 0,75\nYang kedua mencakup massa di 2.",
-      "wrong_right_reason": "Untuk X bilangan bulat, 'X < 2' berarti X ≤ 1.",
+      "body": "$p(0) = 0{,}20$, $p(1) = 0{,}25$, $p(2) = 0{,}30$:\n$P(X < 2) = 0{,}20 + 0{,}25 = 0{,}45$\n$P(X \\le  2) = 0{,}20 + 0{,}25 + 0{,}30 = 0{,}75$\nYang kedua mencakup massa di 2.",
+      "wrong_right_reason": "Untuk X bilangan bulat, '$X < 2$' berarti $X \\le  1$.",
       "quick_check": {
-        "q": "X bilangan bulat: tulis ulang P(X < 5) dengan ≤.",
-        "a": "P(X ≤ 4) = F(4)."
+        "q": "X bilangan bulat: tulis ulang $P(X < 5)$ dengan $\\le$.",
+        "a": "$P(X \\le  4) = F(4)$."
       }
     },
     "formula": [
       "P(X < 2) = F(1), \\qquad P(X \\le 2) = F(2)"
+    ],
+    "key": [
+      "Strict vs Inclusive Inequalities",
+      "Integer X: rewrite P(X < 5) using ≤."
     ]
   },
   {
     "chapter": "S05. Random Variables, PMF, and CDF",
     "title": "Probabilities from the CDF",
     "tag": "HOW",
-    "body": "Integer X:\nP(a ≤ X ≤ b) = F(b) − F(a − 1)\np(a) = F(a) − F(a − 1)\nATMs: F(1) = .19, F(2) = .39, F(5) = .97 → P(X = 2) = .20, P(2 ≤ X ≤ 5) = .78.",
-    "explain": "A point mass is one jump of the step function. Subtracting F(a − 1) keeps the mass at a inside the interval.",
+    "body": "Integer X:\n$P(a \\le  X \\le  b) = F(b) - F(a - 1)$\n$p(a) = F(a) - F(a - 1)$\nATMs: $F(1) = .19$, $F(2) = .39$, $F(5) = .97 \\to  P(X = 2) = .20$, $P(2 \\le  X \\le  5) = .78$.",
+    "explain": "A point mass is one jump of the step function. Subtracting $F(a - 1)$ keeps the mass at a inside the interval.",
     "wrong_right": {
-      "wrong": "P(2 ≤ X ≤ 5) = F(5) − F(2)\n             = .58",
-      "right": "P(2 ≤ X ≤ 5) = F(5) − F(1)\n             = .78",
-      "reason": "Subtracting F(2) removes the mass at 2, which should be included."
+      "wrong": "$P(2 \\le  X \\le  5) = F(5) - F(2)$\n             $= .58$",
+      "right": "$P(2 \\le  X \\le  5) = F(5) - F(1)$\n             $= .78$",
+      "reason": "Subtracting $F(2)$ removes the mass at 2, which should be included."
     },
     "quick_check": {
-      "q": "ATMs: P(X = 2) from the cdf?",
-      "a": "F(2) − F(1) = .39 − .19 = .20."
+      "q": "ATMs: $P(X = 2)$ from the cdf?",
+      "a": "$F(2) - F(1) = .39 - .19 = .20$."
     },
     "id": {
       "chapter": "S05. Variabel Acak, PMF, dan CDF",
       "title": "Peluang dari CDF",
-      "body": "X bulat:\nP(a ≤ X ≤ b) = F(b) − F(a − 1)\np(a) = F(a) − F(a − 1)\nATM: F(1) = 0,19, F(2) = 0,39, F(5) = 0,97 → P(X = 2) = 0,20, P(2 ≤ X ≤ 5) = 0,78.",
-      "explain": "Massa titik adalah satu lompatan fungsi tangga. Mengurangkan F(a − 1) menjaga massa di a tetap di dalam interval.",
-      "wrong_right_reason": "Mengurangkan F(2) membuang massa di 2, padahal seharusnya termasuk.",
+      "body": "X bulat:\n$P(a \\le  X \\le  b) = F(b) - F(a - 1)$\n$p(a) = F(a) - F(a - 1)$\nATM: $F(1) = 0{,}19$, $F(2) = 0{,}39$, $F(5) = 0{,}97 \\to  P(X = 2) = 0{,}20$, $P(2 \\le  X \\le  5) = 0{,}78$.",
+      "explain": "Massa titik adalah satu lompatan fungsi tangga. Mengurangkan $F(a - 1)$ menjaga massa di a tetap di dalam interval.",
+      "wrong_right_reason": "Mengurangkan $F(2)$ membuang massa di 2, padahal seharusnya termasuk.",
       "quick_check": {
-        "q": "ATM: P(X = 2) dari cdf?",
-        "a": "F(2) − F(1) = 0,39 − 0,19 = 0,20."
+        "q": "ATM: $P(X = 2)$ dari cdf?",
+        "a": "$F(2) - F(1) = 0{,}39 - 0{,}19 = 0{,}20$."
       }
     },
     "formula": [
       "P(a \\le X \\le b) = F(b) - F(a-1), \\qquad p(a) = F(a) - F(a-1)"
+    ],
+    "key": [
+      "Probabilities from the CDF",
+      "ATMs: P(X = 2) from the cdf?"
     ]
   },
   {
@@ -1598,7 +1698,7 @@
         "q": "$E(Y) = 0{,}6$. Apakah $E(100Y^{2}) = 36$?",
         "a": "Tidak, hitung $\\sum  100y^{2}\\cdot p(y) (= 110)$."
       },
-      "explain": "Analogi: Rata-rata harga barang yang dibeli tidak sama dengan harga 'barang rata-rata'.\n\nContoh: Pelanggaran Y: $P = .60$, .25, .10, .05 untuk $y = 0..3$, $E(Y) = 0{,}60$. Biaya tambahan $100Y^{2}$: $E = 0(.60) + 100(.25) + 400(.10) + 900(.05) = 110$ dolar, bukan $100(0{,}60)^{2} = 36$. Laba 800X − 900 dengan $E(X) = 2$: $800(2) - 900 = 700$.\n\nKenapa: Pengkuadratan membuat nilai besar yang jarang jauh lebih berpengaruh, jadi rata-rata kuadrat lebih besar dari kuadrat rata-rata. Garis lurus menggeser semua nilai dengan cara yang sama, jadi rata-ratanya juga."
+      "explain": "Analogi: Rata-rata harga barang yang dibeli tidak sama dengan harga 'barang rata-rata'.\n\nContoh: Pelanggaran Y: $P = .60$, .25, .10, .05 untuk $y = 0..3$, $E(Y) = 0{,}60$. Biaya tambahan $100Y^{2}$: $E = 0(.60) + 100(.25) + 400(.10) + 900(.05) = 110$ dolar, bukan $100(0,60)^{2} = 36$. Laba 800X − 900 dengan $E(X) = 2$: $800(2) - 900 = 700$.\n\nKenapa: Pengkuadratan membuat nilai besar yang jarang jauh lebih berpengaruh, jadi rata-rata kuadrat lebih besar dari kuadrat rata-rata. Garis lurus menggeser semua nilai dengan cara yang sama, jadi rata-ratanya juga."
     }
   },
   {
@@ -1695,10 +1795,10 @@
       "title": "Rumus Binomial",
       "body": "$b(x; n, p) = C(n, x)\\cdot p^{x}(1 - p)^{n-x}$, dengan $E(X) = np$ dan $V(X) = np(1 - p)$.",
       "quick_check": {
-        "q": "$X \\sim  \\mathrm{Bin}(100, 0{,}2)$. $\\sigma$?",
+        "q": "$X \\sim  \\mathrm{Bin}(100, 0,2)$. $\\sigma$?",
         "a": "4."
       },
-      "explain": "Analogi: Hitung banyak cara menyusun sukses, dikali peluang satu susunan.\n\nContoh: Enam pencicip menebak di antara dua cola, $X \\sim  \\mathrm{Bin}(6, 0{,}5)$: $P(X = 3) = C(6, 3)(0{,}5)^{6} = 20/64 = 0{,}313$. 100 pelanggan membayar dengan kartu debit dengan $p = 0{,}2$: rata-rata 20, varians 16, $\\sigma  = 4$.\n\nKenapa: $C(n, x)$ menghitung barisan sukses/gagal dengan x sukses, dan masing-masing berpeluang $p^{x}(1 - p)^{n-x}$ karena percobaannya saling bebas. X adalah jumlah n variabel Bernoulli, jadi rata-ratanya np."
+      "explain": "Analogi: Hitung banyak cara menyusun sukses, dikali peluang satu susunan.\n\nContoh: Enam pencicip menebak di antara dua cola, $X \\sim  \\mathrm{Bin}(6, 0,5)$: $P(X = 3) = C(6, 3)(0,5)^{6} = 20/64 = 0{,}313$. 100 pelanggan membayar dengan kartu debit dengan $p = 0{,}2$: rata-rata 20, varians 16, $\\sigma  = 4$.\n\nKenapa: $C(n, x)$ menghitung barisan sukses/gagal dengan x sukses, dan masing-masing berpeluang $p^{x}(1 - p)^{n-x}$ karena percobaannya saling bebas. X adalah jumlah n variabel Bernoulli, jadi rata-ratanya np."
     }
   },
   {
@@ -1856,7 +1956,7 @@
       "title": "Poisson sebagai Jalan Pintas Binomial",
       "body": "Banyak percobaan dengan p kecil: $b(x; n, p) \\approx  p(x; \\mu )$ dengan $\\mu  = np$. Aman jika $n > 50$ dan $np < 5$.",
       "quick_check": {
-        "q": "Amankah $\\mathrm{Bin}(30, 0{,}1)$ didekati dengan Poisson(3)?",
+        "q": "Amankah $\\mathrm{Bin}(30, 0,1)$ didekati dengan Poisson(3)?",
         "a": "Tidak, $n = 30$ tidak lebih dari 50."
       },
       "explain": "Analogi: Salah ketik yang jarang di buku tebal berperilaku seperti kejadian acak dalam waktu.\n\nContoh: 600 halaman, masing-masing ada kesalahan dengan $p = .005$: $\\mu  = 3$, $P(X = 1) \\approx  F(1; 3) - F(0; 3) = .199 - .050 = .149$. $\\mathrm{Bin}(30, .1)$ juga punya $np = 3$, tapi $n = 30$ terlalu kecil, dan $P(X = 0)-$nya .042, bukan .050.\n\nKenapa: Jika p sangat kecil, $1 - p \\approx  1$ dan $np(1 - p) \\approx  np$, jadi rata-rata dan varians sama, persis seperti Poisson. Cek kedua syarat, bukan hanya np."
@@ -1920,7 +2020,7 @@
       "q": "7 bad and 5 good, draw 6. Smallest possible number of bad?",
       "a": "1."
     },
-    "explain": "Analogy: If a bag has only 5 red balls, you cannot draw 6 reds; and if you draw more balls than there are blues, some must be red.\n\nExample: 12 returned fridges: 7 bad compressors, 5 fine; examine 6. Only 5 are fine, so $x = 1..6$. $P(X = 4) = C(7{,}4)C(5{,}2)/C(12{,}6) = 35\\cdot 10/924 = .379$.\n\nWhy: The numerators over all possible x must add up to the denominator, a free check. Jury: 12 people, 4 for acquittal, 4 interviewed: $70 + 224 + 168 + 32 + 1 = 495 = C(12, 4)$.",
+    "explain": "Analogy: If a bag has only 5 red balls, you cannot draw 6 reds; and if you draw more balls than there are blues, some must be red.\n\nExample: 12 returned fridges: 7 bad compressors, 5 fine; examine 6. Only 5 are fine, so $x = 1..6$. $P(X = 4) = C(7,4)C(5,2)/C(12,6) = 35\\cdot 10/924 = .379$.\n\nWhy: The numerators over all possible x must add up to the denominator, a free check. Jury: 12 people, 4 for acquittal, 4 interviewed: $70 + 224 + 168 + 32 + 1 = 495 = C(12, 4)$.",
     "id": {
       "chapter": "S07. Poisson, Hipergeometrik, dan Binomial Negatif",
       "title": "Nilai yang Mungkin pada Hipergeometrik",
@@ -1929,7 +2029,7 @@
         "q": "7 rusak dan 5 baik, ambil 6. Jumlah rusak terkecil yang mungkin?",
         "a": "1."
       },
-      "explain": "Analogi: Kalau kantong hanya punya 5 bola merah, tidak bisa mengambil 6 merah; dan kalau mengambil lebih banyak dari jumlah bola biru, sebagian pasti merah.\n\nContoh: 12 kulkas dikembalikan: 7 kompresor rusak, 5 baik; periksa 6. Hanya 5 yang baik, jadi $x = 1..6$. $P(X = 4) = C(7{,}4)C(5{,}2)/C(12{,}6) = 35\\cdot 10/924 = .379$.\n\nKenapa: Pembilang untuk semua x yang mungkin harus berjumlah sama dengan penyebut, pengecekan gratis. Juri: 12 orang, 4 untuk bebas, 4 diwawancarai: $70 + 224 + 168 + 32 + 1 = 495 = C(12, 4)$."
+      "explain": "Analogi: Kalau kantong hanya punya 5 bola merah, tidak bisa mengambil 6 merah; dan kalau mengambil lebih banyak dari jumlah bola biru, sebagian pasti merah.\n\nContoh: 12 kulkas dikembalikan: 7 kompresor rusak, 5 baik; periksa 6. Hanya 5 yang baik, jadi $x = 1..6$. $P(X = 4) = C(7,4)C(5,2)/C(12,6) = 35\\cdot 10/924 = .379$.\n\nKenapa: Pembilang untuk semua x yang mungkin harus berjumlah sama dengan penyebut, pengecekan gratis. Juri: 12 orang, 4 untuk bebas, 4 diwawancarai: $70 + 224 + 168 + 32 + 1 = 495 = C(12, 4)$."
     }
   },
   {
@@ -1965,7 +2065,7 @@
       "q": "Keep asking couples until 5 agree. Which model?",
       "a": "Negative binomial."
     },
-    "explain": "Analogy: Choosing a tool: first look at the screw, then pick the screwdriver.\n\nExample: 15 buyers, 75% choose chain drive: binomial. 6 of 18 candidates, 8 first-timers: hypergeometric. Ask couples until 5 agree: negative binomial. Aircraft in one hour: Poisson. 5 ill people $(p = .9)$ and 5 healthy $(p = .2)$: none, p changes.\n\nWhy: Models can chain: five operators each get Poisson calls with $\\mu  = 2$, so P(no call) = e⁻² = .135, and the number of idle operators is $\\mathrm{Bin}(5, .135)$.",
+    "explain": "Analogy: Choosing a tool: first look at the screw, then pick the screwdriver.\n\nExample: 15 buyers, 75% choose chain drive: binomial. 6 of 18 candidates, 8 first-timers: hypergeometric. Ask couples until 5 agree: negative binomial. Aircraft in one hour: Poisson. 5 ill people $(p = .9)$ and 5 healthy $(p = .2)$: none, p changes.\n\nWhy: Models can chain: five operators each get Poisson calls with $\\mu  = 2$, so P(no call) $= e^{-2} = .135$, and the number of idle operators is $\\mathrm{Bin}(5, .135)$.",
     "id": {
       "chapter": "S07. Poisson, Hipergeometrik, dan Binomial Negatif",
       "title": "Memilih Model",
@@ -1974,7 +2074,7 @@
         "q": "Terus bertanya ke pasangan sampai 5 setuju. Model apa?",
         "a": "Binomial negatif."
       },
-      "explain": "Analogi: Memilih alat: lihat dulu sekrupnya, baru pilih obengnya.\n\nContoh: 15 pembeli, 75% memilih rantai: binomial. 6 dari 18 kandidat, 8 pemula: hipergeometrik. Tanya pasangan sampai 5 setuju: binomial negatif. Pesawat dalam satu jam: Poisson. 5 orang sakit $(p = .9)$ dan 5 sehat $(p = .2)$: tidak ada, p berubah.\n\nKenapa: Model bisa berantai: lima operator masing-masing mendapat panggilan Poisson dengan $\\mu  = 2$, jadi P(tidak ada panggilan) = e⁻² = .135, dan jumlah operator yang menganggur adalah $\\mathrm{Bin}(5, .135)$."
+      "explain": "Analogi: Memilih alat: lihat dulu sekrupnya, baru pilih obengnya.\n\nContoh: 15 pembeli, 75% memilih rantai: binomial. 6 dari 18 kandidat, 8 pemula: hipergeometrik. Tanya pasangan sampai 5 setuju: binomial negatif. Pesawat dalam satu jam: Poisson. 5 orang sakit $(p = .9)$ dan 5 sehat $(p = .2)$: tidak ada, p berubah.\n\nKenapa: Model bisa berantai: lima operator masing-masing mendapat panggilan Poisson dengan $\\mu  = 2$, jadi P(tidak ada panggilan) $= e^{-2} = .135$, dan jumlah operator yang menganggur adalah $\\mathrm{Bin}(5, .135)$."
     }
   },
   {
@@ -2045,7 +2145,7 @@
         "q": "$f(x) = kx^{2}$ di [0, 2]. k?",
         "a": "3/8."
       },
-      "explain": "Analogi: Mengubah ukuran foto sampai pas memenuhi bingkai.\n\nContoh: Akhir kuliah, $f(x) = kx^{2}$ di [0, 2]: $\\int  kx^{2} dx = 8k/3 = 1$, jadi $k = 3/8$. Lalu $P(1 \\le  X \\le  1{,}5) = (1{,}5^{3} - 1)/8 = 2{,}375/8 = 19/64 = .297$. Jarak antar kendaraan $f(x) = k/x^{4}$ untuk $x > 1$: $k/3 = 1$, jadi $k = 3$.\n\nKenapa: Setiap densitas sah punya luas total 1, jadi satu persamaan itu menentukan satu konstanta. Integralkan hanya di tempat f positif, dan pakai satu satuan: 90 detik harus jadi 1,5 menit."
+      "explain": "Analogi: Mengubah ukuran foto sampai pas memenuhi bingkai.\n\nContoh: Akhir kuliah, $f(x) = kx^{2}$ di [0, 2]: $\\int  kx^{2} dx = 8k/3 = 1$, jadi $k = 3/8$. Lalu $P(1 \\le  X \\le  1,5) = (1,5^{3} - 1)/8 = 2{,}375/8 = 19/64 = .297$. Jarak antar kendaraan $f(x) = k/x^{4}$ untuk $x > 1$: $k/3 = 1$, jadi $k = 3$.\n\nKenapa: Setiap densitas sah punya luas total 1, jadi satu persamaan itu menentukan satu konstanta. Integralkan hanya di tempat f positif, dan pakai satu satuan: 90 detik harus jadi 1,5 menit."
     }
   },
   {
@@ -2090,7 +2190,7 @@
         "q": "Bagaimana mendapat f dari F?",
         "a": "Turunkan: $f(x) = F'(x)$."
       },
-      "explain": "Analogi: F adalah odometer, f adalah spidometer: odometer menjumlahkan kecepatan, dan kecepatan adalah seberapa cepat odometer berputar.\n\nContoh: Beban jembatan $f(x) = 1/8 + 3x/8$ di [0, 2]: $F(x) = x/8 + 3x^{2}/16$. $P(1 \\le  X \\le  1{,}5) = F(1{,}5) - F(1) = 39/64 - 20/64 = 19/64$, dan $P(X > 1) = 1 - 20/64 = 44/64 = 11/16$.\n\nKenapa: Luas di bawah f antara a dan b sama dengan kenaikan F di interval yang sama (teorema dasar kalkulus)."
+      "explain": "Analogi: F adalah odometer, f adalah spidometer: odometer menjumlahkan kecepatan, dan kecepatan adalah seberapa cepat odometer berputar.\n\nContoh: Beban jembatan $f(x) = 1/8 + 3x/8$ di [0, 2]: $F(x) = x/8 + 3x^{2}/16$. $P(1 \\le  X \\le  1,5) = F(1,5) - F(1) = 39/64 - 20/64 = 19/64$, dan $P(X > 1) = 1 - 20/64 = 44/64 = 11/16$.\n\nKenapa: Luas di bawah f antara a dan b sama dengan kenaikan F di interval yang sama (teorema dasar kalkulus)."
     }
   },
   {
@@ -2126,7 +2226,7 @@
     "formula": [
       "E[h(X)]=\\int h(x)\\,f(x)\\,dx"
     ],
-    "explain": "Analogy: Same recipe, finer ingredients: instead of weighting a few values, weight every point by its density.\n\nExample: Break a 1 m stick at a uniform point; longer piece $h(x) = \\max (x, 1 - x)$: $\\int _{0}^$½ $(1 - x) dx + \\int _$½$^{1} x dx = 3/8 + 3/8 = 3/4 m$. Gravel $f(x) = (3/2)(1 - x^{2})$ on [0, 1]: $E(X) = 3/8$, $E(X^{2}) = 1/5$, $V = 1/5 - 9/64 = 19/320$, $\\sigma  \\approx  .244$ ton.\n\nWhy: h(E(X)) = max(½, ½) = ½ m is wrong for the same reason as in S06: average the outputs, never plug in the average.",
+    "explain": "Analogy: Same recipe, finer ingredients: instead of weighting a few values, weight every point by its density.\n\nExample: Break a 1 m stick at a uniform point; longer piece $h(x) = \\max (x, 1 - x)$: $\\int _{0}^$½ $(1 - x) dx + \\int _$½$^{1} x dx = 3/8 + 3/8 = 3/4 m$. Gravel $f(x) = (3/2)(1 - x^{2})$ on [0, 1]: $E(X) = 3/8$, $E(X^{2}) = 1/5$, $V = 1/5 - 9/64 = 19/320$, $\\sigma  \\approx  .244$ ton.\n\nWhy: $h(E(X)) = \\max$(½, ½) $=$ ½ m is wrong for the same reason as in S06: average the outputs, never plug in the average.",
     "id": {
       "chapter": "S08. Variabel Acak Kontinu dan Fungsi Densitas",
       "title": "Nilai Harapan dengan Integral",
@@ -2135,7 +2235,7 @@
         "q": "Rata-rata panjang potongan lebih panjang dari tongkat 1 m yang dipatahkan acak?",
         "a": "3/4 m."
       },
-      "explain": "Analogi: Resep yang sama, bahan yang lebih halus: alih-alih membobot beberapa nilai, bobot setiap titik dengan densitasnya.\n\nContoh: Patahkan tongkat 1 m di titik uniform; potongan lebih panjang $h(x) = \\max (x, 1 - x)$: $\\int _{0}^$½ $(1 - x) dx + \\int _$½$^{1} x dx = 3/8 + 3/8 = 3/4 m$. Kerikil $f(x) = (3/2)(1 - x^{2})$ di [0, 1]: $E(X) = 3/8$, $E(X^{2}) = 1/5$, $V = 1/5 - 9/64 = 19/320$, $\\sigma  \\approx  .244$ ton.\n\nKenapa: h(E(X)) = max(½, ½) = ½ m salah karena alasan yang sama dengan S06: rata-ratakan hasilnya, jangan memasukkan rata-rata."
+      "explain": "Analogi: Resep yang sama, bahan yang lebih halus: alih-alih membobot beberapa nilai, bobot setiap titik dengan densitasnya.\n\nContoh: Patahkan tongkat 1 m di titik uniform; potongan lebih panjang $h(x) = \\max (x, 1 - x)$: $\\int _{0}^$½ $(1 - x) dx + \\int _$½$^{1} x dx = 3/8 + 3/8 = 3/4 m$. Kerikil $f(x) = (3/2)(1 - x^{2})$ di [0, 1]: $E(X) = 3/8$, $E(X^{2}) = 1/5$, $V = 1/5 - 9/64 = 19/320$, $\\sigma  \\approx  .244$ ton.\n\nKenapa: $h(E(X)) = \\max$(½, ½) $=$ ½ m salah karena alasan yang sama dengan S06: rata-ratakan hasilnya, jangan memasukkan rata-rata."
     }
   },
   {
@@ -2250,10 +2350,10 @@
       "title": "Tabel Normal Standar",
       "body": "$Z \\sim  N(0, 1)$ dan $\\Phi (z) = P(Z \\le  z)$ selalu luas di kiri. Kanan: $1 - \\Phi (z)$; di antara: $\\Phi (b) - \\Phi (a)$; cermin: $\\Phi (-z) = 1 - \\Phi (z)$.",
       "quick_check": {
-        "q": "$\\Phi (1{,}25) = .8944$. $P(Z > 1{,}25)$?",
+        "q": "$\\Phi (1,25) = .8944$. $P(Z > 1,25)$?",
         "a": ".1056."
       },
-      "explain": "Analogi: Tabel selalu mengukur dari dinding kiri, seperti meteran yang ujungnya dipaku di satu sisi.\n\nContoh: $P(Z \\le  1{,}25) = .8944$; $P(Z > 1{,}25) = .1056$; $P(-.38 \\le  Z \\le  1{,}25) = .8944 - .3520 = .5424$; $\\Phi (-1{,}25) = .1056$.\n\nKenapa: Kurvanya simetris di 0, jadi luas di kiri −z sama dengan luas di kanan z. Cek kewajaran: luas di kanan z negatif pasti lebih dari setengah. Di luar ±3,49 anggap $\\Phi  = 1$ atau 0."
+      "explain": "Analogi: Tabel selalu mengukur dari dinding kiri, seperti meteran yang ujungnya dipaku di satu sisi.\n\nContoh: $P(Z \\le  1,25) = .8944$; $P(Z > 1,25) = .1056$; $P(-.38 \\le  Z \\le  1,25) = .8944 - .3520 = .5424$; $\\Phi (-1,25) = .1056$.\n\nKenapa: Kurvanya simetris di 0, jadi luas di kiri −z sama dengan luas di kanan z. Cek kewajaran: luas di kanan z negatif pasti lebih dari setengah. Di luar ±3,49 anggap $\\Phi  = 1$ atau 0."
     }
   },
   {
@@ -2277,7 +2377,7 @@
         "q": "$\\mu  = 1{,}25$, $\\sigma  = .46$, $x = 2$. z?",
         "a": "1,63."
       },
-      "explain": "Analogi: Mengubah mata uang apa pun ke satu mata uang standar supaya satu daftar harga (tabel Z) berlaku untuk semua.\n\nContoh: Reaksi rem $\\mu  = 1{,}25 s$, $\\sigma  = .46 s$. $P(1{,}00 \\le  X \\le  1{,}75)$: $z = -.54$ dan 1,09, $\\Phi (1{,}09) - \\Phi (-.54) = .8621 - .2946 = .5675$. $P(X > 2) = 1 - \\Phi (1{,}63) = .0516$: sekitar 5% pengemudi.\n\nKenapa: Mengurangi $\\mu$ dan membagi $\\sigma$ hanya mengganti label sumbu; luas di bawah kurva tetap. Bagi dengan $\\sigma$, bukan varians."
+      "explain": "Analogi: Mengubah mata uang apa pun ke satu mata uang standar supaya satu daftar harga (tabel Z) berlaku untuk semua.\n\nContoh: Reaksi rem $\\mu  = 1{,}25 s$, $\\sigma  = .46 s$. $P(1,00 \\le  X \\le  1,75)$: $z = -.54$ dan 1,09, $\\Phi (1,09) - \\Phi (-.54) = .8621 - .2946 = .5675$. $P(X > 2) = 1 - \\Phi (1,63) = .0516$: sekitar 5% pengemudi.\n\nKenapa: Mengurangi $\\mu$ dan membagi $\\sigma$ hanya mengganti label sumbu; luas di bawah kurva tetap. Bagi dengan $\\sigma$, bukan varians."
     }
   },
   {
@@ -2319,7 +2419,7 @@
       "q": "Inverse Normal for the value that cuts off the TOP 10%. Area?",
       "a": ".90."
     },
-    "explain": "Analogy: The calculator is the table in your pocket: it does the lookup, but the examiner still wants to see which area you asked for.\n\nExample: Brake $X \\sim  N(1.25, .46^{2})$, $P(1 \\le  X \\le  2)$: Normal CD, Lower $= 1$, Upper $= 2$, $\\sigma  = .46$, $\\mu  = 1.25$ gives .6551. The table with z rounded to −.54 and 1.63 gives .6538; both are accepted. Left tail $P(X \\le  2)$: Lower −1E99 (or −100σ), Upper 2. Right tail $P(X \\ge  1)$: Lower 1, Upper 1E99. Top 5% of $N(50, 10^{2})$: Inverse Normal, Area = .95 (not .05), $\\sigma  = 10$, $\\mu  = 50$ gives 66.45.\n\nWhy: Setup before the exam: SHIFT MENU (SETUP) → Input/Output → MathI/DecimalO so answers come out as decimals; Number Format → Fix 4 to match the table's four digits. Enter $\\sigma$, not $\\sigma ^{2}$, and watch the order: the screen asks $\\sigma$ before $\\mu$. Inverse Normal always uses the area to the LEFT, so a right tail of .05 is Area .95. Normal PD is the curve's height $f(x)$, never a probability. Binomial CD (asks x, N and p) and Poisson CD (asks x and λ) give $B(x)$ and $F(x)$ the same way. An fx-82 or fx-350 has no Distribution menu: use the table. Check that your exam allows the calculator before relying on it.",
+    "explain": "Analogy: The calculator is the table in your pocket: it does the lookup, but the examiner still wants to see which area you asked for.\n\nExample: Brake $X \\sim  N(1.25, .46^{2})$, $P(1 \\le  X \\le  2)$: Normal CD, Lower $= 1$, Upper $= 2$, $\\sigma  = .46$, $\\mu  = 1.25$ gives .6551. The table with z rounded to −.54 and 1.63 gives .6538; both are accepted. Left tail $P(X \\le  2)$: Lower −1E99 (or −100σ), Upper 2. Right tail $P(X \\ge  1)$: Lower 1, Upper 1E99. Top 5% of $N(50, 10^{2})$: Inverse Normal, Area $= .95$ (not .05), $\\sigma  = 10$, $\\mu  = 50$ gives 66.45.\n\nWhy: Setup before the exam: SHIFT MENU (SETUP) → Input/Output → MathI/DecimalO so answers come out as decimals; Number Format → Fix 4 to match the table's four digits. Enter $\\sigma$, not $\\sigma ^{2}$, and watch the order: the screen asks $\\sigma$ before $\\mu$. Inverse Normal always uses the area to the LEFT, so a right tail of .05 is Area .95. Normal PD is the curve's height $f(x)$, never a probability. Binomial CD (asks x, N and p) and Poisson CD (asks x and λ) give $B(x)$ and $F(x)$ the same way. An fx-82 or fx-350 has no Distribution menu: use the table. Check that your exam allows the calculator before relying on it.",
     "id": {
       "chapter": "S09. Distribusi Normal",
       "title": "[ADDED] Peluang Normal dengan Kalkulator",
@@ -2328,14 +2428,14 @@
         "q": "Inverse Normal untuk nilai yang memotong 10% TERATAS. Area?",
         "a": ".90."
       },
-      "explain": "Analogi: Kalkulator itu tabel di saku: dia yang mencari nilainya, tapi penguji tetap mau melihat luas mana yang kamu minta.\n\nContoh: Rem $X \\sim  N(1{,}25; .46^{2})$, $P(1 \\le  X \\le  2)$: Normal CD, Lower $= 1$, Upper $= 2$, $\\sigma  = .46$, $\\mu  = 1{,}25$ memberi .6551. Tabel dengan z dibulatkan ke −.54 dan 1,63 memberi .6538; keduanya diterima. Ekor kiri $P(X \\le  2)$: Lower −1E99 (atau −100σ), Upper 2. Ekor kanan $P(X \\ge  1)$: Lower 1, Upper 1E99. 5% teratas dari $N(50, 10^{2})$: Inverse Normal, Area = .95 (bukan .05), $\\sigma  = 10$, $\\mu  = 50$ memberi 66,45.\n\nKenapa: Atur sebelum ujian: SHIFT MENU (SETUP) → Input/Output → MathI/DecimalO supaya jawaban keluar desimal; Number Format → Fix 4 supaya sama dengan empat digit tabel. Masukkan $\\sigma$, bukan $\\sigma ^{2}$, dan perhatikan urutannya: layar meminta $\\sigma$ sebelum $\\mu$. Inverse Normal selalu memakai luas di KIRI, jadi ekor kanan .05 berarti Area .95. Normal PD adalah tinggi kurva $f(x)$, bukan peluang. Binomial CD (meminta x, N dan p) dan Poisson CD (meminta x dan λ) memberi $B(x)$ dan $F(x)$ dengan cara sama. fx-82 atau fx-350 tidak punya menu Distribution: pakai tabel. Pastikan ujianmu mengizinkan kalkulator sebelum mengandalkannya."
+      "explain": "Analogi: Kalkulator itu tabel di saku: dia yang mencari nilainya, tapi penguji tetap mau melihat luas mana yang kamu minta.\n\nContoh: Rem $X \\sim  N(1,25; .46^{2})$, $P(1 \\le  X \\le  2)$: Normal CD, Lower $= 1$, Upper $= 2$, $\\sigma  = .46$, $\\mu  = 1{,}25$ memberi .6551. Tabel dengan z dibulatkan ke −.54 dan 1,63 memberi .6538; keduanya diterima. Ekor kiri $P(X \\le  2)$: Lower −1E99 (atau −100σ), Upper 2. Ekor kanan $P(X \\ge  1)$: Lower 1, Upper 1E99. 5% teratas dari $N(50, 10^{2})$: Inverse Normal, Area $= .95$ (bukan .05), $\\sigma  = 10$, $\\mu  = 50$ memberi 66,45.\n\nKenapa: Atur sebelum ujian: SHIFT MENU (SETUP) → Input/Output → MathI/DecimalO supaya jawaban keluar desimal; Number Format → Fix 4 supaya sama dengan empat digit tabel. Masukkan $\\sigma$, bukan $\\sigma ^{2}$, dan perhatikan urutannya: layar meminta $\\sigma$ sebelum $\\mu$. Inverse Normal selalu memakai luas di KIRI, jadi ekor kanan .05 berarti Area .95. Normal PD adalah tinggi kurva $f(x)$, bukan peluang. Binomial CD (meminta x, N dan p) dan Poisson CD (meminta x dan λ) memberi $B(x)$ dan $F(x)$ dengan cara sama. fx-82 atau fx-350 tidak punya menu Distribution: pakai tabel. Pastikan ujianmu mengizinkan kalkulator sebelum mengandalkannya."
     }
   },
   {
     "chapter": "S09. The Normal Distribution",
     "title": "The 68-95-99.7 Rule",
     "tag": "REMEMBER",
-    "body": "For every normal: about 68% within $1\\sigma$ of $\\mu$, 95% within $2\\sigma$, 99.7% within 3σ (exactly .6826, .9544, .9974).",
+    "body": "For every normal: about 68% within $1\\sigma$ of $\\mu$, 95% within $2\\sigma$, 99.7% within $3\\sigma$ (exactly .6826, .9544, .9974).",
     "quick_check": {
       "q": "Share within $2\\sigma$ of $\\mu$ for a normal?",
       "a": "About 95%."
@@ -2344,7 +2444,7 @@
     "id": {
       "chapter": "S09. Distribusi Normal",
       "title": "Aturan 68-95-99,7",
-      "body": "Untuk setiap normal: sekitar 68% dalam $1\\sigma$ dari $\\mu$, 95% dalam $2\\sigma$, 99,7% dalam 3σ (tepatnya .6826, .9544, .9974).",
+      "body": "Untuk setiap normal: sekitar 68% dalam $1\\sigma$ dari $\\mu$, 95% dalam $2\\sigma$, 99,7% dalam $3\\sigma$ (tepatnya .6826, .9544, .9974).",
       "quick_check": {
         "q": "Proporsi dalam $2\\sigma$ dari $\\mu$ untuk normal?",
         "a": "Sekitar 95%."
@@ -2391,7 +2491,7 @@
         "q": "Satu barang gagal dengan $p = .0004$. P(paling sedikit satu dari 5 gagal)?",
         "a": "$1 - .9996^{5} \\approx  .002$."
       },
-      "explain": "Analogi: Cari peluang satu biji tumbuh, lalu hitung berapa biji dalam satu bungkus yang tumbuh.\n\nContoh: Kekerasan $N(70, 3^{2})$, 10 spesimen, $Y =$ jumlah di bawah 73,84. Satu: $\\Phi (1{,}28) \\approx  .90$; sepuluh: $Y \\sim  \\mathrm{Bin}(10, .9)$, $P(Y \\le  8) = .264$. Parasut $N(200, 30^{2})$, rusak di bawah 100 m: satu $\\Phi (-3{,}33) = .0004$; paling sedikit satu dari lima: $1 - .9996^{5} = .002$.\n\nKenapa: Setiap barang secara bebas lolos atau gagal dengan peluang normal yang sama, dan itu persis p binomial."
+      "explain": "Analogi: Cari peluang satu biji tumbuh, lalu hitung berapa biji dalam satu bungkus yang tumbuh.\n\nContoh: Kekerasan $N(70, 3^{2})$, 10 spesimen, $Y =$ jumlah di bawah 73,84. Satu: $\\Phi (1,28) \\approx  .90$; sepuluh: $Y \\sim  \\mathrm{Bin}(10, .9)$, $P(Y \\le  8) = .264$. Parasut $N(200, 30^{2})$, rusak di bawah 100 m: satu $\\Phi (-3,33) = .0004$; paling sedikit satu dari lima: $1 - .9996^{5} = .002$.\n\nKenapa: Setiap barang secara bebas lolos atau gagal dengan peluang normal yang sama, dan itu persis p binomial."
     }
   },
   {
@@ -2406,16 +2506,16 @@
     "formula": [
       "B(x;n,p)\\approx\\Phi\\left(\\frac{x+0.5-np}{\\sqrt{np(1-p)}}\\right)"
     ],
-    "explain": "Analogy: Each bar of the histogram is 1 wide, so the bar for 10 reaches from 9.5 to 10.5.\n\nExample: Financial aid $n = 50$, $p = .25$: $\\mu  = 12.5$, $\\sigma  = 3.06$. P(X ≤ 10) ≈ Φ((10.5 − 12.5)/3.06) = Φ(−.65) = .2578 (exact .2622). $P(5 \\le  X \\le  15)$: use 4.5 and 15.5, .8320 (exact .8348).\n\nWhy: The half-unit correction makes the smooth curve cover whole bars. 'At most 30' uses 30.5, but 'fewer than 30' uses 29.5.",
+    "explain": "Analogy: Each bar of the histogram is 1 wide, so the bar for 10 reaches from 9.5 to 10.5.\n\nExample: Financial aid $n = 50$, $p = .25$: $\\mu  = 12.5$, $\\sigma  = 3.06$. $P(X \\le  10) \\approx  \\Phi ((10.5 - 12.5)/3.06) = \\Phi (-.65) = .2578$ (exact .2622). $P(5 \\le  X \\le  15)$: use 4.5 and 15.5, .8320 (exact .8348).\n\nWhy: The half-unit correction makes the smooth curve cover whole bars. 'At most 30' uses 30.5, but 'fewer than 30' uses 29.5.",
     "id": {
       "chapter": "S09. Distribusi Normal",
       "title": "Pendekatan Normal untuk Binomial",
-      "body": "$B(x; n, p) \\approx  \\Phi ((x + 0{,}5 - np)/\\sqrt{np(1 - p)})$ jika $np \\ge  10$ dan $n(1 - p) \\ge  10$.",
+      "body": "$B(x; n, p) \\approx  \\Phi ((x + 0,5 - np)/\\sqrt{np(1 - p)})$ jika $np \\ge  10$ dan $n(1 - p) \\ge  10$.",
       "quick_check": {
         "q": "Koreksi kontinuitas untuk 'kurang dari 30'?",
         "a": "29,5."
       },
-      "explain": "Analogi: Setiap batang histogram selebar 1, jadi batang untuk 10 membentang dari 9,5 sampai 10,5.\n\nContoh: Bantuan biaya $n = 50$, $p = .25$: $\\mu  = 12{,}5$, $\\sigma  = 3{,}06$. P(X ≤ 10) ≈ Φ((10,5 − 12,5)/3,06) = Φ(−.65) = .2578 (tepat .2622). $P(5 \\le  X \\le  15)$: pakai 4,5 dan 15,5, .8320 (tepat .8348).\n\nKenapa: Koreksi setengah satuan membuat kurva mulus menutupi batang yang utuh. 'Paling banyak 30' memakai 30,5, tetapi 'kurang dari 30' memakai 29,5."
+      "explain": "Analogi: Setiap batang histogram selebar 1, jadi batang untuk 10 membentang dari 9,5 sampai 10,5.\n\nContoh: Bantuan biaya $n = 50$, $p = .25$: $\\mu  = 12{,}5$, $\\sigma  = 3{,}06$. $P(X \\le  10) \\approx  \\Phi ((10,5 - 12,5)/3,06) = \\Phi (-.65) = .2578$ (tepat .2622). $P(5 \\le  X \\le  15)$: pakai 4,5 dan 15,5, .8320 (tepat .8348).\n\nKenapa: Koreksi setengah satuan membuat kurva mulus menutupi batang yang utuh. 'Paling banyak 30' memakai 30,5, tetapi 'kurang dari 30' memakai 29,5."
     }
   },
   {
@@ -2568,7 +2668,7 @@
       "E(X)=\\alpha\\beta,\\quad V(X)=\\alpha\\beta^2",
       "P(X\\le x)=F(x/\\beta;\\alpha)"
     ],
-    "explain": "Analogy: $\\alpha$ sets the shape like the mould of a cake, $\\beta$ stretches it like the size of the oven tray.\n\nExample: Transistor life mean 24, $\\sigma  = 12$: $\\beta  = \\sigma ^{2}/\\mu  = 144/24 = 6$ and $\\alpha  = \\mu /\\beta  = 4$. With the table: $P(12 \\le  X \\le  24) = F(4; 4) - F(2; 4) = .567 - .143 = .424$.\n\nWhy: The table is for $\\beta  = 1$, so divide x by $\\beta$ first, just as standardising does for the normal. $\\Gamma (n) = (n - 1)!$ and Γ(½) = √π.",
+    "explain": "Analogy: $\\alpha$ sets the shape like the mould of a cake, $\\beta$ stretches it like the size of the oven tray.\n\nExample: Transistor life mean 24, $\\sigma  = 12$: $\\beta  = \\sigma ^{2}/\\mu  = 144/24 = 6$ and $\\alpha  = \\mu /\\beta  = 4$. With the table: $P(12 \\le  X \\le  24) = F(4; 4) - F(2; 4) = .567 - .143 = .424$.\n\nWhy: The table is for $\\beta  = 1$, so divide x by $\\beta$ first, just as standardising does for the normal. $\\Gamma (n) = (n - 1)!$ and $\\Gamma$(½) $= √\\pi$.",
     "images": [
       {
         "src": "img/s10-gamma.svg",
@@ -2583,14 +2683,14 @@
         "q": "Gamma dengan rata-rata 24 dan $\\sigma  = 12$. $\\alpha$ dan $\\beta$?",
         "a": "$\\alpha  = 4$, $\\beta  = 6$."
       },
-      "explain": "Analogi: $\\alpha$ menentukan bentuk seperti cetakan kue, $\\beta$ meregangkannya seperti ukuran loyang.\n\nContoh: Umur transistor rata-rata 24, $\\sigma  = 12$: $\\beta  = \\sigma ^{2}/\\mu  = 144/24 = 6$ dan $\\alpha  = \\mu /\\beta  = 4$. Dengan tabel: $P(12 \\le  X \\le  24) = F(4; 4) - F(2; 4) = .567 - .143 = .424$.\n\nKenapa: Tabel untuk $\\beta  = 1$, jadi bagi x dengan $\\beta$ dulu, sama seperti standardisasi untuk normal. $\\Gamma (n) = (n - 1)!$ dan Γ(½) = √π."
+      "explain": "Analogi: $\\alpha$ menentukan bentuk seperti cetakan kue, $\\beta$ meregangkannya seperti ukuran loyang.\n\nContoh: Umur transistor rata-rata 24, $\\sigma  = 12$: $\\beta  = \\sigma ^{2}/\\mu  = 144/24 = 6$ dan $\\alpha  = \\mu /\\beta  = 4$. Dengan tabel: $P(12 \\le  X \\le  24) = F(4; 4) - F(2; 4) = .567 - .143 = .424$.\n\nKenapa: Tabel untuk $\\beta  = 1$, jadi bagi x dengan $\\beta$ dulu, sama seperti standardisasi untuk normal. $\\Gamma (n) = (n - 1)!$ dan $\\Gamma$(½) $= √\\pi$."
     }
   },
   {
     "chapter": "S10. Exponential, Gamma, and Other Continuous Distributions",
     "title": "Waiting for the n-th Event",
     "tag": "HOW",
-    "body": "The time to the n-th event of a Poisson process with rate $\\lambda$ is gamma with $\\alpha  = n$, β = 1/λ (Erlang), mean $n/\\lambda$.",
+    "body": "The time to the n-th event of a Poisson process with rate $\\lambda$ is gamma with $\\alpha  = n$, $\\beta  = 1/\\lambda$ (Erlang), mean $n/\\lambda$.",
     "quick_check": {
       "q": "$\\lambda  = .5$ per minute. Mean time to the 10th customer?",
       "a": "20 minutes."
@@ -2599,7 +2699,7 @@
     "id": {
       "chapter": "S10. Eksponensial, Gamma, dan Distribusi Kontinu Lainnya",
       "title": "Menunggu Kejadian ke-n",
-      "body": "Waktu sampai kejadian ke-n dari proses Poisson dengan laju $\\lambda$ adalah gamma dengan $\\alpha  = n$, β = 1/λ (Erlang), rata-rata $n/\\lambda$.",
+      "body": "Waktu sampai kejadian ke-n dari proses Poisson dengan laju $\\lambda$ adalah gamma dengan $\\alpha  = n$, $\\beta  = 1/\\lambda$ (Erlang), rata-rata $n/\\lambda$.",
       "quick_check": {
         "q": "$\\lambda  = .5$ per menit. Rata-rata waktu sampai pelanggan ke-10?",
         "a": "20 menit."
@@ -2743,7 +2843,7 @@
       "q": "Independent, $p_{X}(2) = .3$, $p_{Y}(1) = .3$. $p(2, 1)$?",
       "a": ".09."
     },
-    "explain": "Analogy: Two dice thrown separately: the chance of a pair is just the product of the two chances.\n\nExample: Hospitals, $p_{X} = .1$, .2, .3, .2, .2 and $p_{Y} = .1$, .3, .4, .2: $p(2, 1) = .3\\cdot .3 = .09$; $P(X \\le  1, Y \\le  1) = (.3)(.4) = .12$; at least one empty $= .1 + .1 - .01 = .19$. Cameras: $P(X = 4, Y = 2) = .15\\cdot C(4{,}2)(.6)^{2}(.4)^{2} = .0518$.\n\nWhy: Independence means knowing X tells you nothing about Y, so you just multiply. Decide first whether the second variable depends on the first.",
+    "explain": "Analogy: Two dice thrown separately: the chance of a pair is just the product of the two chances.\n\nExample: Hospitals, $p_{X} = .1$, .2, .3, .2, .2 and $p_{Y} = .1$, .3, .4, .2: $p(2, 1) = .3\\cdot .3 = .09$; $P(X \\le  1, Y \\le  1) = (.3)(.4) = .12$; at least one empty $= .1 + .1 - .01 = .19$. Cameras: $P(X = 4, Y = 2) = .15\\cdot C(4,2)(.6)^{2}(.4)^{2} = .0518$.\n\nWhy: Independence means knowing X tells you nothing about Y, so you just multiply. Decide first whether the second variable depends on the first.",
     "id": {
       "chapter": "S11. Distribusi Peluang Bersama",
       "title": "Membangun Tabel dengan Mengalikan",
@@ -2752,7 +2852,7 @@
         "q": "Bebas, $p_{X}(2) = .3$, $p_{Y}(1) = .3$. $p(2, 1)$?",
         "a": ".09."
       },
-      "explain": "Analogi: Dua dadu dilempar terpisah: peluang sepasang hasil hanyalah hasil kali dua peluangnya.\n\nContoh: Rumah sakit, $p_{X} = .1$, .2, .3, .2, .2 dan $p_{Y} = .1$, .3, .4, .2: $p(2, 1) = .3\\cdot .3 = .09$; $P(X \\le  1, Y \\le  1) = (.3)(.4) = .12$; paling sedikit satu kosong $= .1 + .1 - .01 = .19$. Kamera: $P(X = 4, Y = 2) = .15\\cdot C(4{,}2)(.6)^{2}(.4)^{2} = .0518$.\n\nKenapa: Kebebasan berarti mengetahui X tidak memberi tahu apa pun tentang Y, jadi tinggal kalikan. Putuskan dulu apakah variabel kedua bergantung pada yang pertama."
+      "explain": "Analogi: Dua dadu dilempar terpisah: peluang sepasang hasil hanyalah hasil kali dua peluangnya.\n\nContoh: Rumah sakit, $p_{X} = .1$, .2, .3, .2, .2 dan $p_{Y} = .1$, .3, .4, .2: $p(2, 1) = .3\\cdot .3 = .09$; $P(X \\le  1, Y \\le  1) = (.3)(.4) = .12$; paling sedikit satu kosong $= .1 + .1 - .01 = .19$. Kamera: $P(X = 4, Y = 2) = .15\\cdot C(4,2)(.6)^{2}(.4)^{2} = .0518$.\n\nKenapa: Kebebasan berarti mengetahui X tidak memberi tahu apa pun tentang Y, jadi tinggal kalikan. Putuskan dulu apakah variabel kedua bergantung pada yang pertama."
     }
   },
   {
@@ -2891,7 +2991,7 @@
         "q": "$E(X) = 5{,}55$, $E(Y) = 8{,}55$. $E(X + Y)$?",
         "a": "14,10."
       },
-      "explain": "Analogi: Menilai setiap kemungkinan pasangan bagian ujian dan merata-ratakan nilainya dengan peluangnya.\n\nContoh: Dua bagian kuis: $E(X) = 5{,}55$, $E(Y) = 8{,}55$, jadi $E(X + Y) = 14{,}10$. Bagian terbaik: $E[\\max (X, Y)] = 9{,}60$, bukan $\\max (5{,}55; 8{,}55) = 8{,}55$.\n\nKenapa: Hanya fungsi linear yang boleh diterapkan ke rata-rata. max memilih bagian yang lebih baik di setiap sel, yang sering bukan bagian dengan rata-rata lebih baik."
+      "explain": "Analogi: Menilai setiap kemungkinan pasangan bagian ujian dan merata-ratakan nilainya dengan peluangnya.\n\nContoh: Dua bagian kuis: $E(X) = 5{,}55$, $E(Y) = 8{,}55$, jadi $E(X + Y) = 14{,}10$. Bagian terbaik: $E[\\max (X, Y)] = 9{,}60$, bukan $\\max (5,55; 8,55) = 8{,}55$.\n\nKenapa: Hanya fungsi linear yang boleh diterapkan ke rata-rata. max memilih bagian yang lebih baik di setiap sel, yang sering bukan bagian dengan rata-rata lebih baik."
     }
   },
   {
@@ -2906,7 +3006,7 @@
     "formula": [
       "\\mathrm{Cov}(X,Y)=E(XY)-\\mu_X\\mu_Y"
     ],
-    "explain": "Analogy: Ice cream sales and temperature rise together; coat sales and temperature move in opposite directions.\n\nExample: Deductibles: $E(XY) = 682{,}500$, $\\mu_{X} = 485$, $\\mu_{Y} = 1125$, Cov = 682,500 − 545,625 = 136,875 (positive). Quiz parts: 44.25 − (5.55)(8.55) = −3.20 (negative).\n\nWhy: When both are above their means (or both below), the product of deviations is positive. $\\mathrm{Cov}(X, X) = V(X)$. But $\\mathrm{Cov}(aX + b, cY + d) = ac\\cdot \\mathrm{Cov}(X, Y)$: in cents instead of dollars it is 10,000 times larger, so its size says nothing about strength.",
+    "explain": "Analogy: Ice cream sales and temperature rise together; coat sales and temperature move in opposite directions.\n\nExample: Deductibles: $E(XY) = 682{,}500$, $\\mu_{X} = 485$, $\\mu_{Y} = 1125$, $\\mathrm{Cov} = 682{,}500 - 545{,}625 = 136{,}875$ (positive). Quiz parts: $44.25 - (5.55)(8.55) = -3.20$ (negative).\n\nWhy: When both are above their means (or both below), the product of deviations is positive. $\\mathrm{Cov}(X, X) = V(X)$. But $\\mathrm{Cov}(aX + b, cY + d) = ac\\cdot \\mathrm{Cov}(X, Y)$: in cents instead of dollars it is 10,000 times larger, so its size says nothing about strength.",
     "id": {
       "chapter": "S12. Kovarians, Korelasi, dan Kombinasi Linear",
       "title": "Kovarians",
@@ -2915,7 +3015,7 @@
         "q": "$\\mathrm{Cov}(X, X)$?",
         "a": "$V(X)$."
       },
-      "explain": "Analogi: Penjualan es krim dan suhu naik bersama; penjualan jaket dan suhu bergerak berlawanan.\n\nContoh: Potongan: $E(XY) = 682.500$, $\\mu_{X} = 485$, $\\mu_{Y} = 1125$, Cov = 682.500 − 545.625 = 136.875 (positif). Bagian kuis: 44,25 − (5,55)(8,55) = −3,20 (negatif).\n\nKenapa: Jika keduanya di atas rata-ratanya (atau keduanya di bawah), hasil kali simpangannya positif. $\\mathrm{Cov}(X, X) = V(X)$. Tetapi $\\mathrm{Cov}(aX + b, cY + d) = ac\\cdot \\mathrm{Cov}(X, Y)$: dalam sen bukan dolar nilainya 10.000 kali lebih besar, jadi besarnya tidak mengatakan apa pun tentang kekuatan."
+      "explain": "Analogi: Penjualan es krim dan suhu naik bersama; penjualan jaket dan suhu bergerak berlawanan.\n\nContoh: Potongan: $E(XY) = 682.500$, $\\mu_{X} = 485$, $\\mu_{Y} = 1125$, $\\mathrm{Cov} = 682.500 - 545.625 = 136.875$ (positif). Bagian kuis: $44{,}25 - (5,55)(8,55) = -3{,}20$ (negatif).\n\nKenapa: Jika keduanya di atas rata-ratanya (atau keduanya di bawah), hasil kali simpangannya positif. $\\mathrm{Cov}(X, X) = V(X)$. Tetapi $\\mathrm{Cov}(aX + b, cY + d) = ac\\cdot \\mathrm{Cov}(X, Y)$: dalam sen bukan dolar nilainya 10.000 kali lebih besar, jadi besarnya tidak mengatakan apa pun tentang kekuatan."
     }
   },
   {
@@ -2939,7 +3039,7 @@
         "q": "Mana yang lebih kuat, $\\rho  = -0{,}9$ atau $\\rho  = 0{,}5$?",
         "a": "−0,9."
       },
-      "explain": "Analogi: Kovarians dalam mata uang standar: bagi satuannya, dan yang tersisa hanya kekuatan hubungannya.\n\nContoh: Potongan: $\\rho  = 136.875/((343{,}9)(1312{,}2)) = .303$: kovarians besar, tapi hubungan lemah. Kuis: $\\rho  = -3{,}2025/((3{,}528)(4{,}376)) = -.207$: lemah dan negatif.\n\nKenapa: Membagi dengan kedua $\\sigma$ menghapus satuan, jadi mengganti satuan tidak mengubah $\\rho$; faktor negatif membalik tandanya. Tanda memberi arah dan $|\\rho |$ kekuatan, jadi −0,9 lebih kuat dari 0,5."
+      "explain": "Analogi: Kovarians dalam mata uang standar: bagi satuannya, dan yang tersisa hanya kekuatan hubungannya.\n\nContoh: Potongan: $\\rho  = 136.875/((343,9)(1312,2)) = .303$: kovarians besar, tapi hubungan lemah. Kuis: $\\rho  = -3{,}2025/((3,528)(4,376)) = -.207$: lemah dan negatif.\n\nKenapa: Membagi dengan kedua $\\sigma$ menghapus satuan, jadi mengganti satuan tidak mengubah $\\rho$; faktor negatif membalik tandanya. Tanda memberi arah dan $|\\rho |$ kekuatan, jadi −0,9 lebih kuat dari 0,5."
     }
   },
   {
@@ -2997,7 +3097,7 @@
     "chapter": "S12. Covariance, Correlation, and Linear Combinations",
     "title": "When the Variables Are Related",
     "tag": "HOW",
-    "body": "V(aX + bY) = a²σX² + b²σY² + 2ab·Cov(X, Y). Given $\\rho$, first compute $\\mathrm{Cov} = \\rho \\sigma_{X}\\sigma_{Y}$.",
+    "body": "V(aX + bY) $= a^{2}\\sigma_{X}^{2} + b^{2}\\sigma_{Y}^{2} + 2ab\\cdot \\mathrm{Cov}(X, Y)$. Given $\\rho$, first compute $\\mathrm{Cov} = \\rho \\sigma_{X}\\sigma_{Y}$.",
     "quick_check": {
       "q": "$\\sigma  = 2$ and 4, $\\rho  = .5$. Cov?",
       "a": "4."
@@ -3005,16 +3105,16 @@
     "formula": [
       "V(aX+bY)=a^2\\sigma_X^2+b^2\\sigma_Y^2+2ab\\,\\mathrm{Cov}(X,Y)"
     ],
-    "explain": "Analogy: Two friends who always arrive late together make the group's total delay swing more.\n\nExample: Queues, variances 1.59 and 1.0875, $\\mathrm{Cov} = .695$: $V(X + Y) = 2.6775 + 1.39 = 4.07$; $V(X - Y) = 2.6775 - 1.39 = 1.29$. Beam $X_{1} + 2X_{2}$, $\\sigma  = 2$ and 4, $\\rho  = .5$: $\\mathrm{Cov} = 4$, $V = 4 + 64 + 2(1)(2)(4) = 84$, $\\sigma  = 9.17$.\n\nWhy: Expanding (aX + bY − mean)² gives the cross term $2ab(X - \\mu_{X})(Y - \\mu_{Y})$, whose average is 2ab·Cov. Long lines that come together add up; differences partly cancel.",
+    "explain": "Analogy: Two friends who always arrive late together make the group's total delay swing more.\n\nExample: Queues, variances 1.59 and 1.0875, $\\mathrm{Cov} = .695$: $V(X + Y) = 2.6775 + 1.39 = 4.07$; $V(X - Y) = 2.6775 - 1.39 = 1.29$. Beam $X_{1} + 2X_{2}$, $\\sigma  = 2$ and 4, $\\rho  = .5$: $\\mathrm{Cov} = 4$, $V = 4 + 64 + 2(1)(2)(4) = 84$, $\\sigma  = 9.17$.\n\nWhy: Expanding (aX + bY − mean)$^{2}$ gives the cross term $2ab(X - \\mu_{X})(Y - \\mu_{Y})$, whose average is 2ab·Cov. Long lines that come together add up; differences partly cancel.",
     "id": {
       "chapter": "S12. Kovarians, Korelasi, dan Kombinasi Linear",
       "title": "Saat Variabel Saling Berhubungan",
-      "body": "V(aX + bY) = a²σX² + b²σY² + 2ab·Cov(X, Y). Jika diketahui $\\rho$, hitung dulu $\\mathrm{Cov} = \\rho \\sigma_{X}\\sigma_{Y}$.",
+      "body": "V(aX + bY) $= a^{2}\\sigma_{X}^{2} + b^{2}\\sigma_{Y}^{2} + 2ab\\cdot \\mathrm{Cov}(X, Y)$. Jika diketahui $\\rho$, hitung dulu $\\mathrm{Cov} = \\rho \\sigma_{X}\\sigma_{Y}$.",
       "quick_check": {
         "q": "$\\sigma  = 2$ dan 4, $\\rho  = .5$. Cov?",
         "a": "4."
       },
-      "explain": "Analogi: Dua teman yang selalu telat bersamaan membuat total keterlambatan kelompok makin berayun.\n\nContoh: Antrean, varians 1,59 dan 1,0875, $\\mathrm{Cov} = .695$: $V(X + Y) = 2{,}6775 + 1{,}39 = 4{,}07$; $V(X - Y) = 2{,}6775 - 1{,}39 = 1{,}29$. Balok $X_{1} + 2X_{2}$, $\\sigma  = 2$ dan 4, $\\rho  = .5$: $\\mathrm{Cov} = 4$, $V = 4 + 64 + 2(1)(2)(4) = 84$, $\\sigma  = 9{,}17$.\n\nKenapa: Menjabarkan (aX + bY − rata-rata)² memberi suku silang $2ab(X - \\mu_{X})(Y - \\mu_{Y})$, yang rata-ratanya 2ab·Cov. Antrean panjang yang datang bersamaan saling menambah; selisihnya sebagian saling menghapus."
+      "explain": "Analogi: Dua teman yang selalu telat bersamaan membuat total keterlambatan kelompok makin berayun.\n\nContoh: Antrean, varians 1,59 dan 1,0875, $\\mathrm{Cov} = .695$: $V(X + Y) = 2{,}6775 + 1{,}39 = 4{,}07$; $V(X - Y) = 2{,}6775 - 1{,}39 = 1{,}29$. Balok $X_{1} + 2X_{2}$, $\\sigma  = 2$ dan 4, $\\rho  = .5$: $\\mathrm{Cov} = 4$, $V = 4 + 64 + 2(1)(2)(4) = 84$, $\\sigma  = 9{,}17$.\n\nKenapa: Menjabarkan (aX + bY − rata-rata)$^{2}$ memberi suku silang $2ab(X - \\mu_{X})(Y - \\mu_{Y})$, yang rata-ratanya 2ab·Cov. Antrean panjang yang datang bersamaan saling menambah; selisihnya sebagian saling menghapus."
     }
   },
   {
@@ -3035,14 +3135,14 @@
         "q": "Varians $X_{1} + X_{2} - 2X_{3}$ dengan varians 10, 12, 14?",
         "a": "78."
       },
-      "explain": "Analogi: Menjumlahkan kurva lonceng memberi kurva lonceng lagi, hanya lebih lebar.\n\nContoh: Tugas perbaikan, rata-rata 40, 50, 60, varians 10, 12, 14. Total T: rata-rata 150, varians 36, $\\sigma  = 6$, $P(T \\le  160) = \\Phi (1{,}67) = .9525$. $D = X_{1} + X_{2} - 2X_{3}$: rata-rata −30, varians $10 + 12 + 4(14) = 78$, $P(D \\ge  0) = 1 - \\Phi (3{,}40) = .0003$.\n\nKenapa: Untuk membandingkan dua besaran, pindahkan semua ke satu sisi dan pelajari satu variabel D. Untuk −2X faktor variansnya $(-2)^{2} = 4$."
+      "explain": "Analogi: Menjumlahkan kurva lonceng memberi kurva lonceng lagi, hanya lebih lebar.\n\nContoh: Tugas perbaikan, rata-rata 40, 50, 60, varians 10, 12, 14. Total T: rata-rata 150, varians 36, $\\sigma  = 6$, $P(T \\le  160) = \\Phi (1,67) = .9525$. $D = X_{1} + X_{2} - 2X_{3}$: rata-rata −30, varians $10 + 12 + 4(14) = 78$, $P(D \\ge  0) = 1 - \\Phi (3,40) = .0003$.\n\nKenapa: Untuk membandingkan dua besaran, pindahkan semua ke satu sisi dan pelajari satu variabel D. Untuk −2X faktor variansnya $(-2)^{2} = 4$."
     }
   },
   {
     "chapter": "S12. Covariance, Correlation, and Linear Combinations",
     "title": "S12 Cheat Sheet",
     "tag": "REMEMBER",
-    "body": "$E[h] = \\sum \\sum  h p$.\n$\\mathrm{Cov} = E(XY) - \\mu_{X}\\mu_{Y}$; $\\rho  = \\mathrm{Cov}/(\\sigma_{X}\\sigma_{Y})$, −1 to 1.\nIndependent ⇒ ρ = 0 (not the reverse).\nE(aX + bY) = aμX + bμY always.\nV(aX + bY) = a²σX² + b²σY² + 2ab Cov.\nIndependent normals combine to a normal.",
+    "body": "$E[h] = \\sum \\sum  h p$.\n$\\mathrm{Cov} = E(XY) - \\mu_{X}\\mu_{Y}$; $\\rho  = \\mathrm{Cov}/(\\sigma_{X}\\sigma_{Y})$, −1 to 1.\nIndependent $\\Rightarrow  \\rho  = 0$ (not the reverse).\nE(aX + bY) $= a\\mu_{X} + b\\mu_{Y}$ always.\nV(aX + bY) $= a^{2}\\sigma_{X}^{2} + b^{2}\\sigma_{Y}^{2} + 2ab \\mathrm{Cov}$.\nIndependent normals combine to a normal.",
     "quick_check": {
       "q": "Does the mean rule E(aX + bY) need independence?",
       "a": "No."
@@ -3050,7 +3150,7 @@
     "id": {
       "chapter": "S12. Kovarians, Korelasi, dan Kombinasi Linear",
       "title": "Ringkasan S12",
-      "body": "$E[h] = \\sum \\sum  h p$.\n$\\mathrm{Cov} = E(XY) - \\mu_{X}\\mu_{Y}$; $\\rho  = \\mathrm{Cov}/(\\sigma_{X}\\sigma_{Y})$, −1 sampai 1.\nBebas ⇒ ρ = 0 (tidak sebaliknya).\nE(aX + bY) = aμX + bμY selalu.\nV(aX + bY) = a²σX² + b²σY² + 2ab Cov.\nNormal-normal yang bebas tetap normal.",
+      "body": "$E[h] = \\sum \\sum  h p$.\n$\\mathrm{Cov} = E(XY) - \\mu_{X}\\mu_{Y}$; $\\rho  = \\mathrm{Cov}/(\\sigma_{X}\\sigma_{Y})$, −1 sampai 1.\nBebas $\\Rightarrow  \\rho  = 0$ (tidak sebaliknya).\nE(aX + bY) $= a\\mu_{X} + b\\mu_{Y}$ selalu.\nV(aX + bY) $= a^{2}\\sigma_{X}^{2} + b^{2}\\sigma_{Y}^{2} + 2ab \\mathrm{Cov}$.\nNormal-normal yang bebas tetap normal.",
       "quick_check": {
         "q": "Apakah aturan rata-rata E(aX + bY) butuh kebebasan?",
         "a": "Tidak."
@@ -3066,7 +3166,7 @@
       "q": "Which is random: $\\mu$ or $\\bar X$?",
       "a": "$\\bar X$."
     },
-    "explain": "Analogy: Scooping soup with a ladle: every scoop tastes a little different, but the pot does not change.\n\nExample: Six samples of 10 from a population with $\\mu  = 4.43$ gave means 4.40, 4.23, 4.13, 3.62, 5.93, 5.76: none equals $\\mu$.\n\nWhy: Before sampling, $\\bar X$ and S² (capitals) are random variables; after sampling, $\\bar x$ and s² (small) are just numbers. $\\mu$ and $\\sigma$ are fixed and usually unknown.",
+    "explain": "Analogy: Scooping soup with a ladle: every scoop tastes a little different, but the pot does not change.\n\nExample: Six samples of 10 from a population with $\\mu  = 4.43$ gave means 4.40, 4.23, 4.13, 3.62, 5.93, 5.76: none equals $\\mu$.\n\nWhy: Before sampling, $\\bar X$ and $S^{2}$ (capitals) are random variables; after sampling, $\\bar x$ and $s^{2}$ (small) are just numbers. $\\mu$ and $\\sigma$ are fixed and usually unknown.",
     "id": {
       "chapter": "S13. Statistik dan Distribusi Samplingnya",
       "title": "Statistik Itu Acak",
@@ -3075,7 +3175,7 @@
         "q": "Mana yang acak: $\\mu$ atau $\\bar X$?",
         "a": "$\\bar X$."
       },
-      "explain": "Analogi: Menyendok sup dengan sendok sayur: setiap sendokan rasanya sedikit beda, tapi isi pancinya tidak berubah.\n\nContoh: Enam sampel berukuran 10 dari populasi dengan $\\mu  = 4{,}43$ memberi rata-rata 4,40; 4,23; 4,13; 3,62; 5,93; 5,76: tidak ada yang sama dengan $\\mu$.\n\nKenapa: Sebelum sampling, $\\bar X$ dan S² (huruf besar) adalah variabel acak; setelah sampling, $\\bar x$ dan s² (huruf kecil) hanya angka. $\\mu$ dan $\\sigma$ tetap dan biasanya tidak diketahui."
+      "explain": "Analogi: Menyendok sup dengan sendok sayur: setiap sendokan rasanya sedikit beda, tapi isi pancinya tidak berubah.\n\nContoh: Enam sampel berukuran 10 dari populasi dengan $\\mu  = 4{,}43$ memberi rata-rata 4,40; 4,23; 4,13; 3,62; 5,93; 5,76: tidak ada yang sama dengan $\\mu$.\n\nKenapa: Sebelum sampling, $\\bar X$ dan $S^{2}$ (huruf besar) adalah variabel acak; setelah sampling, $\\bar x$ dan $s^{2}$ (huruf kecil) hanya angka. $\\mu$ dan $\\sigma$ tetap dan biasanya tidak diketahui."
     }
   },
   {
@@ -3217,7 +3317,7 @@
         "q": "Didapat $n \\ge  15{,}96$. n berapa?",
         "a": "16."
       },
-      "explain": "Analogi: Membeli cat secukupnya: 15,96 kaleng berarti beli 16.\n\nContoh: Densitas $N(2{,}65; .85^{2})$, ingin $P(\\bar X  \\le  3{,}00) \\ge  .95$: .$35 \\ge  1{,}645(.85/\\sqrt{n})$, $\\sqrt{n} \\ge  3{,}995$, $n \\ge  15{,}96$, jadi $n = 16$. Paket 4 baterai $N(10, 1)$ masing-masing: total $N(40, 2^{2})$, dilampaui hanya 5%: $40 + 1{,}645(2) = 43{,}29$ jam.\n\nKenapa: n yang lebih besar mengecilkan $\\sigma /\\sqrt{n}$, jadi syaratnya terpenuhi mulai n tertentu. Membulatkan ke bawah (15) akan meleset dari target."
+      "explain": "Analogi: Membeli cat secukupnya: 15,96 kaleng berarti beli 16.\n\nContoh: Densitas $N(2,65; .85^{2})$, ingin $P(\\bar X  \\le  3,00) \\ge  .95$: .$35 \\ge  1{,}645(.85/\\sqrt{n})$, $\\sqrt{n} \\ge  3{,}995$, $n \\ge  15{,}96$, jadi $n = 16$. Paket 4 baterai $N(10, 1)$ masing-masing: total $N(40, 2^{2})$, dilampaui hanya 5%: $40 + 1{,}645(2) = 43{,}29$ jam.\n\nKenapa: n yang lebih besar mengecilkan $\\sigma /\\sqrt{n}$, jadi syaratnya terpenuhi mulai n tertentu. Membulatkan ke bawah (15) akan meleset dari target."
     }
   },
   {
@@ -3294,7 +3394,7 @@
     "chapter": "S14. The Central Limit Theorem",
     "title": "Using the Theorem",
     "tag": "HOW",
-    "body": "Treat X̄ (or T₀) as normal, then standardise with its own $\\sigma$: $\\sigma /\\sqrt{n}$ for the mean, $\\sigma \\sqrt{n}$ for the total.",
+    "body": "Treat $\\bar X$ (or T₀) as normal, then standardise with its own $\\sigma$: $\\sigma /\\sqrt{n}$ for the mean, $\\sigma \\sqrt{n}$ for the total.",
     "quick_check": {
       "q": "$\\sigma  = 1.5$, $n = 36$. $\\sigma$ of the mean?",
       "a": ".25."
@@ -3303,12 +3403,12 @@
     "id": {
       "chapter": "S14. Teorema Limit Pusat",
       "title": "Memakai Teorema",
-      "body": "Anggap X̄ (atau T₀) normal, lalu standardisasi dengan $\\sigma -$nya sendiri: $\\sigma /\\sqrt{n}$ untuk rata-rata, $\\sigma \\sqrt{n}$ untuk total.",
+      "body": "Anggap $\\bar X$ (atau T₀) normal, lalu standardisasi dengan $\\sigma -$nya sendiri: $\\sigma /\\sqrt{n}$ untuk rata-rata, $\\sigma \\sqrt{n}$ untuk total.",
       "quick_check": {
         "q": "$\\sigma  = 1{,}5$, $n = 36$. $\\sigma$ dari rata-ratanya?",
         "a": ".25."
       },
-      "explain": "Analogi: Pakai penggaris yang sesuai bendanya: rata-rata punya penggaris pendek, total penggaris panjang.\n\nContoh: Kotoran rata-rata 4,0 g, $\\sigma  = 1{,}5$. 50 batch, rata-rata 3,5–3,8: $\\sigma  = .2121$, $\\Phi (-.94) - \\Phi (-2{,}36) = .1645$. 100 batch, total $\\le  425$: rata-rata 400, $\\sigma  = 15$, $\\Phi (1{,}67) = .9525$. 36 batch, rata-rata $\\ge  4{,}5$: $\\sigma  = .25$, $1 - \\Phi (2) = .0228$.\n\nKenapa: Memakai $\\sigma  = 1{,}5$ di baris terakhir memberi .3707, yang menjawab pertanyaan tentang satu batch, bukan rata-rata. Ini juga berlaku untuk populasi diskrit: SMS per hari $\\mu  = 7$, $\\sigma  = 6$, $n = 100$: $P(\\bar X  > 5) = 1 - \\Phi (-3{,}33) = .9996$."
+      "explain": "Analogi: Pakai penggaris yang sesuai bendanya: rata-rata punya penggaris pendek, total penggaris panjang.\n\nContoh: Kotoran rata-rata 4,0 g, $\\sigma  = 1{,}5$. 50 batch, rata-rata 3,5–3,8: $\\sigma  = .2121$, $\\Phi (-.94) - \\Phi (-2,36) = .1645$. 100 batch, total $\\le  425$: rata-rata 400, $\\sigma  = 15$, $\\Phi (1,67) = .9525$. 36 batch, rata-rata $\\ge  4{,}5$: $\\sigma  = .25$, $1 - \\Phi (2) = .0228$.\n\nKenapa: Memakai $\\sigma  = 1{,}5$ di baris terakhir memberi .3707, yang menjawab pertanyaan tentang satu batch, bukan rata-rata. Ini juga berlaku untuk populasi diskrit: SMS per hari $\\mu  = 7$, $\\sigma  = 6$, $n = 100$: $P(\\bar X  > 5) = 1 - \\Phi (-3,33) = .9996$."
     }
   },
   {
@@ -3332,7 +3432,7 @@
         "q": "$n = 50$, $p = .1$. Pendekatan normal boleh?",
         "a": "Tidak, $np = 5 < 10$."
       },
-      "explain": "Analogi: Menghitung angka sama dengan menjumlahkan banyak koin 0 atau 1 yang kecil, dan jumlah banyak potongan kecil menjadi lonceng.\n\nContoh: 900 bit, peluang salah .1, paling banyak 12% salah: $X \\le  108$, rata-rata 90, $\\sigma  = \\sqrt{81} = 9$, $\\Phi ((108{,}5 - 90)/9) = \\Phi (2{,}06) = .9803$. $n = 50$, $p = .1$: $np = 5$, tidak normal walaupun $n > 30$.\n\nKenapa: Setiap bit adalah satu pengambilan dari populasi 0/1 dengan rata-rata p dan varians $p(1 - p)$, jadi CLT berlaku. p kecil adalah populasi yang sangat miring, jadi butuh n lebih besar. Hitungan Poisson hampir normal jika $\\mu  > 20$, dengan $\\sigma  = \\sqrt{\\mu }$."
+      "explain": "Analogi: Menghitung angka sama dengan menjumlahkan banyak koin 0 atau 1 yang kecil, dan jumlah banyak potongan kecil menjadi lonceng.\n\nContoh: 900 bit, peluang salah .1, paling banyak 12% salah: $X \\le  108$, rata-rata 90, $\\sigma  = \\sqrt{81} = 9$, $\\Phi ((108,5 - 90)/9) = \\Phi (2,06) = .9803$. $n = 50$, $p = .1$: $np = 5$, tidak normal walaupun $n > 30$.\n\nKenapa: Setiap bit adalah satu pengambilan dari populasi 0/1 dengan rata-rata p dan varians $p(1 - p)$, jadi CLT berlaku. p kecil adalah populasi yang sangat miring, jadi butuh n lebih besar. Hitungan Poisson hampir normal jika $\\mu  > 20$, dengan $\\sigma  = \\sqrt{\\mu }$."
     }
   },
   {
@@ -3360,7 +3460,7 @@
     "chapter": "S14. The Central Limit Theorem",
     "title": "Comparing Two Samples",
     "tag": "HOW",
-    "body": "Study the difference of the means: E(X̄ − Ȳ) = μ₁ − μ₂ and V(X̄ − Ȳ) = σ₁²/m + σ₂²/n.",
+    "body": "Study the difference of the means: E(X̄ − Ȳ) $= \\mu _{1} - \\mu _{2}$ and V(X̄ − Ȳ) $= \\sigma _{1}^{2}/m + \\sigma _{2}^{2}/n$.",
     "quick_check": {
       "q": "$\\sigma _{1} = 60$, $m = 40$; $\\sigma _{2} = 45$, $n = 35$. V(X̄ − Ȳ)?",
       "a": "147.9."
@@ -3372,7 +3472,7 @@
     "id": {
       "chapter": "S14. Teorema Limit Pusat",
       "title": "Membandingkan Dua Sampel",
-      "body": "Pelajari selisih rata-ratanya: E(X̄ − Ȳ) = μ₁ − μ₂ dan V(X̄ − Ȳ) = σ₁²/m + σ₂²/n.",
+      "body": "Pelajari selisih rata-ratanya: E(X̄ − Ȳ) $= \\mu _{1} - \\mu _{2}$ dan V(X̄ − Ȳ) $= \\sigma _{1}^{2}/m + \\sigma _{2}^{2}/n$.",
       "quick_check": {
         "q": "$\\sigma _{1} = 60$, $m = 40$; $\\sigma _{2} = 45$, $n = 35$. V(X̄ − Ȳ)?",
         "a": "147,9."
@@ -3417,12 +3517,12 @@
     "id": {
       "chapter": "S14. Teorema Limit Pusat",
       "title": "Menuju Estimasi",
-      "body": "Untuk ketelitian yang dipilih, selesaikan n: $P(|\\bar X  - \\mu | \\le  d) \\ge  .95$ butuh $n \\ge  (1{,}96\\sigma /d)^{2}$. Parameter (tetap), estimator (aturan acak), dan estimasi (angka yang didapat) adalah tiga hal berbeda.",
+      "body": "Untuk ketelitian yang dipilih, selesaikan n: $P(|\\bar X  - \\mu | \\le  d) \\ge  .95$ butuh $n \\ge  (1,96\\sigma /d)^{2}$. Parameter (tetap), estimator (aturan acak), dan estimasi (angka yang didapat) adalah tiga hal berbeda.",
       "quick_check": {
         "q": "Didapat $n \\ge  96{,}04$. Ukuran sampel?",
         "a": "97."
       },
-      "explain": "Analogi: Peluang berjalan dari $\\mu$ yang diketahui ke data yang mungkin; inferensi berjalan mundur, dari data ke $\\mu$ yang masuk akal.\n\nContoh: $pH \\sigma  = .1$, rata-rata dalam .02: $n \\ge  (1{,}96(.1)/.02)^{2} = 9{,}8^{2} = 96{,}04$, jadi $n = 97$. Apakah $\\mu  = 82$ masuk akal? 277 pria rata-rata 86,3, $\\sigma  = 15$: $\\sigma_{\\bar X} = .901$, $z = 4{,}77$, hampir mustahil; dengan $\\mu  = 85$, $P(\\bar X  \\ge  86{,}3) = .0749$, cukup mungkin.\n\nKenapa: $\\bar X$ adalah tebakan yang baik untuk $\\mu$: berpusat di target, meleset khasnya $\\sigma /\\sqrt{n}$ menyusut, dan untuk n besar sekitar 95% sampel jatuh dalam $1{,}96\\sigma /\\sqrt{n}$ dari $\\mu$."
+      "explain": "Analogi: Peluang berjalan dari $\\mu$ yang diketahui ke data yang mungkin; inferensi berjalan mundur, dari data ke $\\mu$ yang masuk akal.\n\nContoh: $pH \\sigma  = .1$, rata-rata dalam .02: $n \\ge  (1,96(.1)/.02)^{2} = 9{,}8^{2} = 96{,}04$, jadi $n = 97$. Apakah $\\mu  = 82$ masuk akal? 277 pria rata-rata 86,3, $\\sigma  = 15$: $\\sigma_{\\bar X} = .901$, $z = 4{,}77$, hampir mustahil; dengan $\\mu  = 85$, $P(\\bar X  \\ge  86,3) = .0749$, cukup mungkin.\n\nKenapa: $\\bar X$ adalah tebakan yang baik untuk $\\mu$: berpusat di target, meleset khasnya $\\sigma /\\sqrt{n}$ menyusut, dan untuk n besar sekitar 95% sampel jatuh dalam $1{,}96\\sigma /\\sqrt{n}$ dari $\\mu$."
     }
   },
   {

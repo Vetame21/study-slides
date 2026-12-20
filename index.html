@@ -703,7 +703,7 @@ const UI = {
         netErr: "Java could not start. It needs internet the first time (about 30 MB).",
         jstatus: { load: "Starting Java (first time ≈ 10 s)…", compile: "Compiling…", run: "Running…" },
         hideHelp: "🙈 Hide pinyin and meaning", showHelp: "👀 Show pinyin and meaning",
-        tapToPeek: "Tap a line to peek.", showSample: "Show a sample answer", sampleAnswer: "Sample answer (not scored):", readStory: "Read the story: ",
+        tapToPeek: "Tap a line to peek.", showSample: "Show a sample answer", hideSample: "Hide the sample answer", sampleAnswer: "Sample answer (not scored):", readStory: "Read the story: ",
         heroTitle: "Pick a subject, keep going.", heroSub: "Lectures, class quizzes and homework for every course, in English and Bahasa Indonesia.",
         stSubjects: "subjects", stSlides: "slides", stQuestions: "quiz questions", stDemos: "interactive demos",
         subjects: "Subjects", home: "Home", pSlides: "Slides", pQuiz: "Quizzes", pHw: "Homework",
@@ -762,7 +762,7 @@ const UI = {
         netErr: "Java gagal nyala. Pertama kali butuh internet (sekitar 30 MB).",
         jstatus: { load: "Nyalain Java (pertama kali ± 10 detik)…", compile: "Compiling…", run: "Running…" },
         hideHelp: "🙈 Sembunyikan pinyin dan arti", showHelp: "👀 Tampilkan pinyin dan arti",
-        tapToPeek: "Ketuk baris untuk mengintip.", showSample: "Tampilkan contoh jawaban", sampleAnswer: "Contoh jawaban (tidak dinilai):", readStory: "Baca ceritanya: ",
+        tapToPeek: "Ketuk baris untuk mengintip.", showSample: "Tampilkan contoh jawaban", hideSample: "Sembunyikan contoh jawaban", sampleAnswer: "Contoh jawaban (tidak dinilai):", readStory: "Baca ceritanya: ",
         heroTitle: "Pilih mata kuliah, lanjut belajar.", heroSub: "Materi kuliah, kuis kelas, dan PR untuk setiap mata kuliah, dalam bahasa Inggris dan Indonesia.",
         stSubjects: "mata kuliah", stSlides: "slide", stQuestions: "soal kuis", stDemos: "demo interaktif",
         subjects: "Mata kuliah", home: "Beranda", pSlides: "Slide", pQuiz: "Kuis", pHw: "PR",
@@ -798,8 +798,9 @@ const keep = {
   set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
 };
 const hashOf = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
-const quizId = q => "q" + hashOf(JSON.stringify([q.q, q.code || "", q.options || q.accept || ""]));
-const slideId = s => "s" + hashOf(JSON.stringify([s.title, s.quick_check.q]));  // a slide's quick check (English text)
+// "key": the text a slide or question had before its formulas got the math font, so its saved progress stays
+const quizId = q => "q" + hashOf(JSON.stringify(q.key || [q.q, q.code || "", q.options || q.accept || ""]));
+const slideId = s => "s" + hashOf(JSON.stringify(s.key || [s.title, s.quick_check.q]));  // a slide's quick check (English text)
 const codeId = ref => "c" + ref;                                                  // a "Latihan coding" problem (bookmark only)
 
 // Save one answer. answer: picked option numbers [1, 3], typed text, or null (gave up).
@@ -1159,11 +1160,15 @@ function quizCard(subject, q, src, on = {}) {
   let answerBox;
   if (q.model) {  // open question: many answers are right, so show a sample answer to compare with (not saved)
     const input = el("input", { type: "text", class: "fill", placeholder: ui().typeHere, lang: "zh-CN" });
+    // the button toggles, so you can hide the sample again and retry from memory; the first show is what counts
+    let seen = false;
     const btn = el("button", { onclick: () => {
-      btn.disabled = true;
-      if (on.shown) on.shown();
-      why.replaceChildren(el("b", {}, ui().sampleAnswer), " ", tr(q.model));
-      why.hidden = false;
+      const show = why.hidden || !seen;
+      if (show && !seen) { seen = true; if (on.shown) on.shown(); }
+      if (show) why.replaceChildren(el("b", {}, ui().sampleAnswer), " ", tr(q.model));
+      why.hidden = !show;
+      btn.hidden = false;
+      btn.textContent = show ? ui().hideSample : ui().showSample;
     } }, ui().showSample);
     if (on.defer) { btn.hidden = true; grade = () => btn.onclick(); }
     answerBox = el("div", { class: "opts" }, el("div", { class: "fill-row open" }, input, btn));

@@ -267,14 +267,17 @@ and draws their figures. Chapters 9 and 10 follow the teacher's PPT (sources are
 available for 4–7 and 11, so they are written from a classmate's study guide and the textbook, and their first
 slide says so in a `[NOTE]`. Chapter 8 (file processing) is not covered yet.
 
-Statistics S01–S05 are hand-written in `slides.json` and `quiz.json`. S06–S14 come from `tools/statistics/` (one file
-per lecture, `statlib.py` draws the charts and reuses the Data Structure slide helpers). Run
-`python3 tools/statistics/build.py`: it keeps S01–S05 as they are and replaces only its own chapters. Their source is a
+All of Statistics is built by `tools/statistics/`. S01–S05 were written by hand and their text lives in
+`tools/statistics/s01-s05.json`; S06–S14 have one file per lecture (`statlib.py` draws the charts and reuses the Data
+Structure slide helpers). Run `python3 tools/statistics/build.py`, and edit those sources, never the JSON in
+`statistics-probability/`, which the build overwrites. Their source is a
 set of condensed summaries of the teacher's lecture slides, so sources read "S06 summary p. N"; quiz questions marked
 [ADDED] are extra practice written for the site.
 Formulas inside the text get the math font: the builder finds them (`auto_math` in `build.py`) and writes them as
 `$…$` LaTeX, which the site typesets with KaTeX because the subject has `math: true` in `SUBJECTS`. Other subjects
 keep plain text, so a price like "$343" in Java stays as it is.
+When math changes the text of an S01–S05 slide or question, the builder stores its old text in `key`, and the site
+computes the id from `key`, so bookmarks and progress saved before the change still match.
 
 For a new subject, add your figure functions to `tools/figures.py` the same way, or make a similar script.
 Draw from the PPT's own data, and caption it "redrawn from p. X" (or `[ADDED]` if it's new).
