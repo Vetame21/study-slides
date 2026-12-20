@@ -450,6 +450,8 @@
   .done-btns { display: flex; flex-direction: column; gap: 10px; max-width: 420px; margin: 18px auto 0; }
   .done-btns button { min-height: 48px; font-weight: 700; }
   .done-btns .primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .mode-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 6px 0 4px; font-size: .9rem; }
+  .again-row { margin-top: 10px; } .again-row:has(> [hidden]) { display: none; }
   .own-right { margin-top: 10px; font-size: .9rem; border-style: dashed; color: var(--right); }
   .why { margin-top: 12px; font-size: .95rem; white-space: pre-line; }  /* multi-line explanations (Mock III/IV) */
   .why b.ok { color: var(--right); } .why b.no { color: var(--wrong); }
@@ -661,7 +663,9 @@ const UI = {
         homeSub: (c, s) => `${c} chapters · ${s} slides`, textbook: "📖 Textbook: ",
         tryIt: "▶ Try it", practised: "📝 Practised in ",
         show: "Show answer", correct: "Correct.", wrong: "Not quite.", score: (c, a, t) => `Score: ${c} / ${t}  (${a} answered)`,
-        retry: "Retry", empty: "Coming soon: nothing in this folder yet.", explain: "Explain",
+        retry: "Retry", retryOne: "↻ Retry this question", noAnswer: "No answer.",
+        modeEach: "Check each", modeAll: "Submit all", submitAll: "✓ Submit",
+        modeEachTip: "Check every question on its own.", modeAllTip: "Answer them all, then Submit at the bottom.", empty: "Coming soon: nothing in this folder yet.", explain: "Explain",
         hwPractice: "Homework practice", hwSets: n => n + " homework sets", hwSolutions: "Homework solutions",
         hwSolutionsSub: "Worked solutions (PDF)", app: "Interactive lessons app", appSub: "13 chapters, animations, quizzes, teacher’s mock, run Java, draw with Pencil", openPdf: "📄 Full worked solutions (PDF)", officialAnswer: "Show the official answer",
         answerIs: "Answer: ", missingFig: "Figure not available: the original homework file was missing when this was made.",
@@ -718,7 +722,9 @@ const UI = {
         homeSub: (c, s) => `${c} bab · ${s} slide`, textbook: "📖 Buku teks: ",
         tryIt: "▶ Coba", practised: "📝 Dilatih di ",
         show: "Tampilkan jawaban", correct: "Benar.", wrong: "Belum tepat.", score: (c, a, t) => `Skor: ${c} / ${t}  (${a} dijawab)`,
-        retry: "Ulangi", empty: "Segera hadir: folder ini belum berisi apa pun.", explain: "Penjelasan",
+        retry: "Ulangi", retryOne: "↻ Ulang nomor ini", noAnswer: "Nggak dijawab.",
+        modeEach: "Cek per nomor", modeAll: "Submit semua", submitAll: "✓ Submit",
+        modeEachTip: "Tiap nomor langsung dicek.", modeAllTip: "Jawab semua dulu, terus Submit di bawah.", empty: "Segera hadir: folder ini belum berisi apa pun.", explain: "Penjelasan",
         hwPractice: "Latihan PR", hwSets: n => n + " set PR", hwSolutions: "Pembahasan PR",
         hwSolutionsSub: "Pembahasan lengkap (PDF)", app: "Aplikasi pelajaran interaktif", appSub: "13 bab, animasi, quiz, mock guru, run Java, coret pakai Pencil", openPdf: "📄 Pembahasan lengkap (PDF)", officialAnswer: "Tampilkan jawaban resmi",
         answerIs: "Jawaban: ", missingFig: "Gambar tidak tersedia: file PR asli hilang saat ini dibuat.",
@@ -1054,43 +1060,67 @@ async function renderQuiz(subject, n) {
   if (!chap) return renderQuizList(subject);
   const count = chap.questions.length;
   const total = chap.questions.filter(q => !q.model).length;  // open questions aren't scored
-  let answered = 0, correct = 0;
+  // Two modes, remembered in this browser: "each" checks one question at a time, "all" grades every
+  // question at once on Submit. Either way each graded answer is saved to the history (recordAnswer).
+  let mode = "each";
+  try { if (localStorage.getItem("quizMode") === "all") mode = "all"; } catch (e) {}
+  // now[qi]: the question's current result (true / false / null = not answered); first[qi]: its first result,
+  // which is what the best score uses, so retrying one question can't raise it.
+  const now = chap.questions.map(() => null), first = chap.questions.map(() => null), tries = chap.questions.map(() => 0);
   const scoreText = el("span", {}, ui().score(0, 0, total));
-  const navBtns = [];
+  const navBtns = [], qcards = [];
+  const scored = () => {
+    const done = now.filter(r => r !== null);
+    scoreText.textContent = ui().score(done.filter(r => r).length, done.length, total);
+    const firsts = first.filter(r => r !== null);
+    if (firsts.length === total) setBest(subject.id, n, Math.round(100 * firsts.filter(r => r).length / total));
+  };
 
   let lastStory = null;
   const cards = chap.questions.flatMap((q, qi) => {
     // a 课文/阅读 question gets its story above it, once for each run of questions about that story
     const story = q.story && q.story !== lastStory ? storyBox(chap.stories[q.story]) : null;
     lastStory = q.story || null;
-    const nb = el("button", { class: "qn", onclick: () => card.scrollIntoView({ behavior: "smooth", block: "start" }) }, String(qi + 1));
+    const nb = el("button", { class: "qn", onclick: () => qcards[qi].scrollIntoView({ behavior: "smooth", block: "start" }) }, String(qi + 1));
     navBtns.push(nb);
-    const scored = () => {
-      scoreText.textContent = ui().score(correct, answered, total);
-      if (answered === total) setBest(subject.id, n, Math.round(100 * correct / total));
-    };
-    const card = quizCard(subject, q, (qi + 1) + " / " + count + " · " + q.source, {
-      mark: ok => { answered++; if (ok) correct++; nb.classList.add(ok ? "ok" : "bad"); scored(); },
-      right: () => { correct++; nb.classList.replace("bad", "ok"); scored(); },
+    qcards[qi] = quizCard(subject, q, (qi + 1) + " / " + count + " · " + q.source, {
+      defer: mode === "all",
+      mark: ok => { tries[qi]++; now[qi] = ok; if (first[qi] === null) first[qi] = ok; nb.classList.add(ok ? "ok" : "bad"); scored(); },
+      right: () => { now[qi] = true; if (tries[qi] === 1) first[qi] = true; nb.classList.replace("bad", "ok"); scored(); },
       shown: () => nb.classList.add("shown"),
+      reset: fresh => { qcards[qi] = fresh; now[qi] = null; nb.classList.remove("ok", "bad", "shown"); scored(); },
     });
-    return story ? [story, card] : [card];
+    return story ? [story, qcards[qi]] : [qcards[qi]];
   });
 
+  const setMode = m => { try { localStorage.setItem("quizMode", m); } catch (e) {} renderQuiz(subject, n); };
+  const modeSeg = el("div", { class: "seg quiz-mode" },
+    ...[["each", ui().modeEach], ["all", ui().modeAll]].map(([m, t]) =>
+      el("button", { "aria-pressed": String(mode === m), onclick: () => m !== mode && setMode(m) }, t)));
+  // "all" mode: one Submit grades every question; the score shows only after it
+  const submit = mode === "all" ? el("button", { class: "accent", onclick: () => {
+    submit.remove(); scoreText.hidden = false;
+    qcards.forEach(c => c.grade && c.grade());
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } }, ui().submitAll) : null;
+  if (submit) scoreText.hidden = true;
   const legend = (cls, t) => el("span", {}, el("i", { class: cls }), t);
   app.replaceChildren(
     topbar("#/" + subject.id + "/quiz", "← " + ui().quizzes),
     el("h1", {}, tr(chap.chapter)),
+    el("div", { class: "mode-row" }, modeSeg, el("span", { class: "muted" }, mode === "all" ? ui().modeAllTip : ui().modeEachTip)),
     ...(chap.note ? [el("div", { class: "box" }, tr(chap.note))] : []),
     el("div", { class: "qnav-wrap" }, el("div", { class: "qnav" }, ...navBtns),
       el("div", { class: "qn-legend" }, legend("ok-sw", ui().lgOk), legend("bad-sw", ui().lgBad),
         ...(chap.questions.some(q => q.model) ? [legend("shown-sw", ui().lgShown)] : []), legend("todo-sw", ui().lgTodo))),
     ...cards,
-    el("div", { class: "score" }, scoreText, el("button", { onclick: () => { renderQuiz(subject, n); window.scrollTo(0, 0); } }, ui().retry)));
+    el("div", { class: "score" }, scoreText, ...(submit ? [submit] : []),
+      el("button", { onclick: () => { renderQuiz(subject, n); window.scrollTo(0, 0); } }, ui().retry)));
 }
 
 // One class-quiz question as a card. Its first Periksa is saved (recordAnswer), so a question behaves the same on
-// the quiz page and on the Mistakes / Bookmarks pages; `on` (mark / right / shown) lets the quiz page keep its score.
+// the quiz page and on the Mistakes / Bookmarks pages; `on` (mark / right / shown / reset) lets the quiz page keep
+// its score, and on.defer holds the grading until the quiz page's Submit.
 function quizCard(subject, q, src, on = {}) {
   const id = quizId(q);
   let undo = () => {};
@@ -1100,12 +1130,23 @@ function quizCard(subject, q, src, on = {}) {
     undo = recordAnswer(subject.id, id, ok, answer);
     const reasons = bad.filter(oi => q.wrong && q.wrong[oi]).map(oi =>
       el("div", { class: "wrong-why" }, el("b", {}, String.fromCharCode(65 + oi) + ". "), codeText(tr(q.wrong[oi]))));
-    why.replaceChildren(el("b", { class: ok ? "ok" : "no" }, ok ? ui().correct : ui().wrong), ...reasons, " ", codeText(tr(q.why)),
+    why.replaceChildren(el("b", { class: ok ? "ok" : "no" }, ok ? ui().correct : answer === null ? ui().noAnswer : ui().wrong), ...reasons, " ", codeText(tr(q.why)),
       ...(q.solution ? [el("pre", {}, q.solution)] : []));  // a Mock IV task: its model program, only after answering
     why.hidden = false;
     card.classList.add(ok ? "is-ok" : "is-bad");
+    again.hidden = false;
     if (on.mark) on.mark(ok);
   };
+  // ↻ Retry this question: a fresh copy of the card replaces this one. The answer already saved stays in the
+  // history and the mistakes, so a wrong try is never lost. The fresh card always checks on its own (no defer).
+  const again = el("button", { class: "small again", onclick: () => {
+    const fresh = quizCard(subject, q, src, { ...on, defer: false });
+    card.replaceWith(fresh);
+    if (on.reset) on.reset(fresh);
+  } }, ui().retryOne);
+  again.hidden = true;
+  // on.defer ("Submit all" mode): picking or typing grades nothing; the quiz page calls card.grade() on Submit.
+  let grade = null;
   // The student's own call that a "wrong" typed answer is just another right way to say it: saved as right instead.
   const markRight = answer => {
     undo();
@@ -1123,6 +1164,7 @@ function quizCard(subject, q, src, on = {}) {
       why.replaceChildren(el("b", {}, ui().sampleAnswer), " ", tr(q.model));
       why.hidden = false;
     } }, ui().showSample);
+    if (on.defer) { btn.hidden = true; grade = () => btn.onclick(); }
     answerBox = el("div", { class: "opts" }, el("div", { class: "fill-row open" }, input, btn));
   } else if (q.accept) {  // fill-in question: typed answer, checked against the accepted answers
     const norm = s => s.replace(/[\s\p{P}]/gu, "").toLowerCase();
@@ -1147,7 +1189,16 @@ function quizCard(subject, q, src, on = {}) {
       }
     } }, ui().check);
     input.oninput = () => { err.hidden = true; };
-    input.onkeydown = e => { if (e.key === "Enter" && (!lines || e.ctrlKey || e.metaKey)) { e.preventDefault(); btn.click(); } };
+    input.onkeydown = e => { if (!on.defer && e.key === "Enter" && (!lines || e.ctrlKey || e.metaKey)) { e.preventDefault(); btn.click(); } };
+    if (on.defer) {
+      btn.hidden = true;
+      grade = () => {
+        if (norm(input.value)) return btn.onclick();
+        input.disabled = true;
+        mark(false, null);
+        why.append(el("div", {}, ui().answerIs + q.accept[0]));
+      };
+    }
     answerBox = el("div", { class: "opts" }, el("div", { class: "fill-row" + (lines ? " open" : "") }, input, btn), err);
   } else if (Array.isArray(q.answer)) {  // several right options: pick all of them, then Check
     const picked = new Set();
@@ -1166,16 +1217,33 @@ function quizCard(subject, q, src, on = {}) {
       bad.forEach(oi => buttons[oi].classList.add("chosen-wrong"));
       mark(!bad.length && picked.size === q.answer.length, [...picked].sort(), bad);
     } }, ui().check);
+    if (on.defer) {
+      btn.hidden = true;
+      grade = () => {
+        if (picked.size) return btn.onclick();
+        buttons.forEach(b => b.disabled = true);
+        q.answer.forEach(a => buttons[a].classList.add("correct"));
+        mark(false, null);
+      };
+    }
     answerBox = el("div", {}, el("div", { class: "opts" }, el("div", { class: "multi" }, ui().pickAll(q.answer.length)), ...buttons),
       el("div", { class: "multi-row" }, btn, err));
   } else {
-    const buttons = q.options.map((o, oi) => el("button", { onclick: () => {
-      buttons.forEach(b => b.disabled = true);
+    const check = oi => {
+      buttons.forEach(b => { b.disabled = true; b.classList.remove("picked"); });
       buttons[q.answer].classList.add("correct");
+      if (oi === null) return mark(false, null);
       const ok = oi === q.answer;
       if (!ok) buttons[oi].classList.add("chosen-wrong");
       mark(ok, [oi], ok ? [] : [oi]);
+    };
+    let pick = null;  // "Submit all" mode: the option picked so far, graded on Submit
+    const buttons = q.options.map((o, oi) => el("button", { onclick: () => {
+      if (!on.defer) return check(oi);
+      pick = oi;
+      buttons.forEach((b, bi) => b.classList.toggle("picked", bi === oi));
     } }, optLabel(o, oi)));
+    if (on.defer) grade = () => check(pick);
     answerBox = el("div", { class: "opts" }, ...buttons);
   }
   const card = el("div", { class: "q" },
@@ -1184,7 +1252,9 @@ function quizCard(subject, q, src, on = {}) {
     q.code ? el("pre", {}, q.code) : null,
     q.code_ref && subject.code ? el("a", { class: "code-it", href: "#/" + subject.id + "/code/" + q.code_ref }, ui().codeIt) : null,  // Mock IV: the same task with an editor and hidden tests
     answerBox,
-    why);
+    why,
+    el("div", { class: "again-row" }, again));
+  card.grade = grade;
   return card;
 }
 
