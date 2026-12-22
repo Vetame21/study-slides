@@ -173,6 +173,21 @@ def blanks(n):
     return ("", "") if n == 1 else (f" ({n} blanks)", f" ({n} titik)")
 
 
+def drill_slide(dr):
+    """A drill as word cards. `alt` = {(item, blank): [other right words]}, both counted from 1."""
+    alt = dr.get("alt", {})
+    items = [{"s": s, "a": [[w] + alt.get((i, k), []) for k, w in enumerate(a, 1)]}
+             for i, (s, a) in enumerate(dr["items"], 1)]
+    words = [o.split()[0] for o in dr.get("pair", [])]
+    words = words or list(dict.fromkeys(w for it in items for slot in it["a"] for w in slot))
+    how = ("Drag a word onto its line (or tap a word, then a line). A wrong word bounces back out.",
+           "Tarik kata ke garisnya (atau ketuk kata, lalu garisnya). Kata yang salah langsung ditolak.")
+    s = slide("HOW", dr["title"], images=dr.get("images"),
+              intro=tuple((dr["intro"][k] + "\n\n" if dr.get("intro") else "") + how[k] for k in (0, 1)))
+    s["bank"] = {"words": words, "items": items, "reuse": True}  # reuse: cards never fade, each is used many times
+    return s
+
+
 def lesson(n):
     import importlib
     import guide
@@ -245,26 +260,32 @@ def lesson(n):
         slides.append(slide("HOW", g["title"], lines, check=g.get("check"), intro=g.get("intro"),
                             explain=g.get("explain"), wr=g.get("wr"), images=g.get("images")))
 
-    # 6. Drills: two-word choices (part 二) and fill-ins (part 三), each a slide with hidden answers
+    # 6. Drills: two-word choices (part 二) and fill-ins (part 三) as word cards; 完成句子 with hidden samples
     for dr in d.DRILLS:
         items = dr["items"]
-        slides.append(slide("HOW", dr["title"],
-                            intro=((dr["intro"][0] + "\n\n" if dr.get("intro") else "") + numbered([s for s, _ in items]),
-                                   (dr["intro"][1] + "\n\n" if dr.get("intro") else "") + numbered([s for s, _ in items])),
-                            images=dr.get("images"),
-                            check=(("Fill them in, then check.", answers(["、".join(a) for _, a in items])),
-                                   ("Isi dulu, lalu cek.", answers(["、".join(a) for _, a in items])))))
+        if not dr.get("open"):
+            slides.append(drill_slide(dr))
+        else:
+            slides.append(slide("HOW", dr["title"],
+                                intro=((dr["intro"][0] + "\n\n" if dr.get("intro") else "") + numbered([s for s, _ in items]),
+                                       (dr["intro"][1] + "\n\n" if dr.get("intro") else "") + numbered([s for s, _ in items])),
+                                images=dr.get("images"),
+                                check=(("Fill them in, then check.", answers(["、".join(a) for _, a in items])),
+                                       ("Isi dulu, lalu cek.", answers(["、".join(a) for _, a in items])))))
         for i, (s, a) in enumerate(items, 1):
             if dr.get("pair"):  # a word box of two: typed fill-in with that box, as the README asks
                 pick = " / ".join(o.split()[0] for o in dr["pair"])
                 quiz.append(F(f"二、选词填空 ({pick}) · {i}", (f"{s}\n(Choose: {pick})", f"{s}\n(Pilih: {pick})"), [a[0]],
                               (f"{a[0]}: {dr['why'][a[0]][0]}", f"{a[0]}: {dr['why'][a[0]][1]}")))
+                quiz[-1]["bank"] = pick.split(" / ")
             elif dr.get("open"):
                 quiz.append(O(f"四、完成句子 · {i}", (s, s), (a[0] + "  [sample from the PPT]", a[0] + "  [contoh dari PPT]")))
             else:
                 h = blanks(len(a))
                 quiz.append(F(f"三、{dr['part']} · {i}", (f"{dr['ask'][0]}{h[0]}\n{s}", f"{dr['ask'][1]}{h[1]}\n{s}"),
                               ["".join(a)] + dr.get("also", {}).get(i, []), (" / ".join(a),) * 2))
+                if "来" in dr["part"]:  # the instruction names the two words; the other fill-ins have no word box
+                    quiz[-1]["bank"] = ["来", "去"]
 
     # 7. Real-life questions (part 五): open, with the PPT's sample when it has one
     for i, (q, a) in enumerate(getattr(d, "ANSWER", []), 1):
@@ -314,9 +335,12 @@ def mock():
             pick = " / ".join(o.split()[0] for o in opts)
             quiz.append(F(f"二、选词填空 ({pick}) · {n}", (f"{s}\n(Choose: {pick})", f"{s}\n(Pilih: {pick})"), [a],
                           (f"{a}: {why[a][0]}", f"{a}: {why[a][1]}")))
+            quiz[-1]["bank"] = pick.split(" / ")
     for i, (part, s, a) in enumerate(fmock.P3, 1):
         h = blanks(len(a))
         quiz.append(F(f"三、{part} · {i}", (f"Fill in{h[0]}\n{s}", f"Isi{h[1]}\n{s}"), ["".join(a)], (" / ".join(a),) * 2))
+        if "来" in part:
+            quiz[-1]["bank"] = ["来", "去"]
     for i, (s, a) in enumerate(fmock.P4, 1):
         quiz.append(O(f"四、完成句子 · {i}", (s, s), (a, a.replace("sample from the PPT", "contoh dari PPT").replace("ADDED sample", "contoh ADDED"))))
     for i, (s, a) in enumerate(fmock.P5, 1):

@@ -237,6 +237,10 @@ the final mock paper's order (一 选词填空 … 七 阅读理解). `fmock.py`
 same questions, and answers written for the site are marked `[ADDED]`. The pictures in
 `comprehensive-chinese-a/img/` are cartoons and photos from that PPT, shrunk to 560 px.
 
+In these lessons the closed fill-in **slides** are word cards to drag or tap (`bank` in `slides.json`), also where
+the PPT has no word box (跟/比, 结果补语): the cards are then the exercise's own answers, plus the other right words
+in `alt`. The **quiz** has cards only where the exercise names its words, so 结果补语 stays typed, as on the exam.
+
 Sentence pinyin for these lessons is generated once (pypinyin + jieba) into `data/pinyin_final.json`;
 fix a wrong reading there. The word boxes still come from the classmate's study guide (`guide.py`,
 `data/lesson7-11.json`, Serbian translated in `data/trN.json`), because they are the textbook's own
