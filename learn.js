@@ -65,7 +65,7 @@ async function renderLearn(subject, ch, n, view = "learn") {
     el("div", { class: "lx-bar" },
       el("button", { class: "lx-icon", "aria-label": lx().menu, onclick: () => drawer.open() }, "☰"),
       el("b", { class: "lx-title" }, deck.title),
-      el("span", { class: "lx-count" }, (i + 1) + " / " + deck.slides.length),
+      el("span", { class: "lx-count" }, gotoBox(i + 1, deck.slides.length, k => go(k - 1))),
       el("button", { class: "lx-icon", "aria-label": lx().close, onclick: () => { location.hash = "#/" + subject.id + "/" + lxView; } }, "✕")),
     el("div", { class: "lx-prog" }, el("i", { style: "width:" + (100 * (i + 1) / deck.slides.length) + "%" })),
     card,
@@ -407,6 +407,7 @@ document.head.append(el("style", {}, `
             background: var(--lx-navy); color: #fff; border-radius: 14px 14px 0 0; }
   .lx-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.05rem; }
   .lx-count { font-weight: 700; opacity: .85; white-space: nowrap; }
+  .lx-count .goto { color: inherit; } .lx-count input { min-height: 36px; color: inherit; background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); }
   .lx-icon { min-height: 40px; width: 42px; padding: 0; background: rgba(255,255,255,.1); border-color: transparent; color: inherit; border-radius: 10px; }
   .lx-prog { height: 4px; background: var(--line); } .lx-prog i { display: block; height: 100%; background: var(--lx-kick); transition: width .3s; }
   .lx-card { background: var(--card); border: 1px solid var(--line); border-radius: 0 0 16px 16px; padding: 22px clamp(16px, 4vw, 34px) 26px; box-shadow: var(--shadow); }

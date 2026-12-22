@@ -96,11 +96,19 @@ def add_banks(lesson, questions):
         q["q"] = {"en": q["q"]["en"] + f"\n(Choose: {pick})", "id": q["q"]["id"] + f"\n(Pilih: {pick})"}
 
 
+def word_list(lesson_slides):
+    """The closing slide of a lesson: every word from its word boxes in one list (汉字, pinyin, meaning)."""
+    words = [{k: w[k] for k in ("hz", "py", "mean")} for s in lesson_slides for w in s.get("word", [])]
+    n = len(words)
+    return {"tag": "REMEMBER", "title": f"📋 Word list: all {n} words", "body": "", "vocab": words,
+            "id": {"title": f"📋 Daftar kata: semua {n} kata", "body": ""}}
+
+
 slides = []
 for lesson in LESSONS + GUIDE_LESSONS:
     if not hasattr(lesson, "SLIDES"):
         continue
-    for s in lesson.SLIDES:
+    for s in lesson.SLIDES + [word_list(lesson.SLIDES)]:
         chapter = lesson.CHAPTER
         slides.append({"chapter": chapter["en"], **s, "id": {"chapter": chapter["id"], **s["id"]}})
 write("slides.json", slides)
