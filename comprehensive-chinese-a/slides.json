@@ -14607,12 +14607,12 @@
     "tag": "WHAT",
     "title": "❄️ 第7课 · Final review",
     "body": "Comparing things: 跟…一样, 比 and 没有. Roland compares her country with Beijing; Mary and Mike compare exam scores.",
-    "explain": "Everything here follows the teacher's final review PPT: 生词 → 课文 → 语法 → 练习 → 改错. Exercise answers are hidden: think first, then tap **Show**. The quiz uses the final mock paper's format.",
+    "explain": "Everything here follows the teacher's final review PPT: 生词 → 课文 → 语法 → 练习 → 改错. Exercise answers are hidden: think first, then tap Show. The quiz uses the final mock paper's format.",
     "id": {
       "chapter": "第7课 我们那儿的冬天跟北京一样冷 (Musim dingin di tempat kami sama dinginnya dengan di Beijing)",
       "title": "❄️ 第7课 · Review final",
       "body": "Membandingkan: 跟…一样, 比 dan 没有. Roland membandingkan negaranya dengan Beijing; Mary dan Mike membandingkan nilai ujian.",
-      "explain": "Semua isi di sini mengikuti PPT review final dari guru: 生词 → 课文 → 语法 → 练习 → 改错. Jawaban latihan disembunyikan: pikir dulu, lalu ketuk **Tampilkan**. Kuisnya memakai format simulasi ujian final."
+      "explain": "Semua isi di sini mengikuti PPT review final dari guru: 生词 → 课文 → 语法 → 练习 → 改错. Jawaban latihan disembunyikan: pikir dulu, lalu ketuk Tampilkan. Kuisnya memakai format simulasi ujian final."
     },
     "zh": [
       {
@@ -15464,19 +15464,80 @@
     "chapter": "第7课 我们那儿的冬天跟北京一样冷 (Winter where we live is as cold as in Beijing)",
     "tag": "WHAT",
     "title": "🧩 选词填空: warm-up",
-    "body": "Word bank: A.博物馆  B.刮  C.一样  D.秋天  E.开放  F.而且  G.产生  H.研究  I.只是\n\n(1) 北京一年有四个季节，春天、夏天、____、冬天。\n(2) 我们国家的气候跟这儿不____。\n(3) ____了一夜大风，天气一下变冷了。\n(4) 你打算____这个城市的历史吗？\n(5) 我____认识她，对她还不太了解。\n(6) 最近，我对中国画和书法____了兴趣。\n(7) 我周末常去____参观。\n(8) 改革____以后，中国的变化很大。\n(9) 这儿的冬天不但很冷，____还常常刮风。",
-    "quick_check": {
-      "q": "Your answers? Say them out loud, then check.",
-      "a": "(1) 秋天  (2) 一样  (3) 刮  (4) 研究  (5) 只是  (6) 产生  (7) 博物馆  (8) 开放  (9) 而且"
-    },
+    "body": "Drag each word onto its line (or tap a word, then a line). A wrong word bounces back out. A word can be used again.",
     "id": {
       "chapter": "第7课 我们那儿的冬天跟北京一样冷 (Musim dingin di tempat kami sama dinginnya dengan di Beijing)",
       "title": "🧩 选词填空: pemanasan",
-      "body": "Bank kata: A.博物馆  B.刮  C.一样  D.秋天  E.开放  F.而且  G.产生  H.研究  I.只是\n\n(1) 北京一年有四个季节，春天、夏天、____、冬天。\n(2) 我们国家的气候跟这儿不____。\n(3) ____了一夜大风，天气一下变冷了。\n(4) 你打算____这个城市的历史吗？\n(5) 我____认识她，对她还不太了解。\n(6) 最近，我对中国画和书法____了兴趣。\n(7) 我周末常去____参观。\n(8) 改革____以后，中国的变化很大。\n(9) 这儿的冬天不但很冷，____还常常刮风。",
-      "quick_check": {
-        "q": "Jawabanmu? Ucapkan dulu, lalu cek.",
-        "a": "(1) 秋天  (2) 一样  (3) 刮  (4) 研究  (5) 只是  (6) 产生  (7) 博物馆  (8) 开放  (9) 而且"
-      }
+      "body": "Tarik tiap kata ke garisnya (atau ketuk kata, lalu garisnya). Kata yang salah langsung ditolak. Kata boleh dipakai lagi."
+    },
+    "bank": {
+      "words": [
+        "A.博物馆",
+        "B.刮",
+        "C.一样",
+        "D.秋天",
+        "E.开放",
+        "F.而且",
+        "G.产生",
+        "H.研究",
+        "I.只是"
+      ],
+      "items": [
+        {
+          "s": "北京一年有四个季节，春天、夏天、____、冬天。",
+          "a": [
+            "D.秋天"
+          ]
+        },
+        {
+          "s": "我们国家的气候跟这儿不____。",
+          "a": [
+            "C.一样"
+          ]
+        },
+        {
+          "s": "____了一夜大风，天气一下变冷了。",
+          "a": [
+            "B.刮"
+          ]
+        },
+        {
+          "s": "你打算____这个城市的历史吗？",
+          "a": [
+            "H.研究"
+          ]
+        },
+        {
+          "s": "我____认识她，对她还不太了解。",
+          "a": [
+            "I.只是"
+          ]
+        },
+        {
+          "s": "最近，我对中国画和书法____了兴趣。",
+          "a": [
+            "G.产生"
+          ]
+        },
+        {
+          "s": "我周末常去____参观。",
+          "a": [
+            "A.博物馆"
+          ]
+        },
+        {
+          "s": "改革____以后，中国的变化很大。",
+          "a": [
+            "E.开放"
+          ]
+        },
+        {
+          "s": "这儿的冬天不但很冷，____还常常刮风。",
+          "a": [
+            "F.而且"
+          ]
+        }
+      ]
     }
   },
   {
@@ -16310,12 +16371,12 @@
     "tag": "WHAT",
     "title": "🍂 第8课 · Final review",
     "body": "Talking about change and what's about to happen: 句末了 (a change), 不……了, and 要/就要/快要/快……了.",
-    "explain": "Everything here follows the teacher's final review PPT: 生词 → 课文 → 语法 → 练习 → 改错. Exercise answers are hidden: think first, then tap **Show**. The quiz uses the final mock paper's format.",
+    "explain": "Everything here follows the teacher's final review PPT: 生词 → 课文 → 语法 → 练习 → 改错. Exercise answers are hidden: think first, then tap Show. The quiz uses the final mock paper's format.",
     "id": {
       "chapter": "第8课 冬天快要到了 (Musim dingin hampir tiba)",
       "title": "🍂 第8课 · Review final",
       "body": "Membicarakan perubahan dan hal yang akan terjadi: 句末了 (perubahan), 不……了, dan 要/就要/快要/快……了.",
-      "explain": "Semua isi di sini mengikuti PPT review final dari guru: 生词 → 课文 → 语法 → 练习 → 改错. Jawaban latihan disembunyikan: pikir dulu, lalu ketuk **Tampilkan**. Kuisnya memakai format simulasi ujian final."
+      "explain": "Semua isi di sini mengikuti PPT review final dari guru: 生词 → 课文 → 语法 → 练习 → 改错. Jawaban latihan disembunyikan: pikir dulu, lalu ketuk Tampilkan. Kuisnya memakai format simulasi ujian final."
     },
     "zh": [
       {
@@ -17488,19 +17549,91 @@
     "chapter": "第8课 冬天快要到了 (Winter is almost here)",
     "tag": "WHAT",
     "title": "🧩 选词填空: warm-up",
-    "body": "Word bank: A.该  B.着呢  C.结婚  D.有名  E.真  F.要  G.爱  H.迟到  I.发财  J.尤其  K.了\n\n(1) 这里的秋天____好，不冷也不热。\n(2) 我____滑冰，也____滑雪。\n(3) 我们家乡是____的风景区，冬天可以滑雪，夏天可以游泳，一年四季都有很多旅游的人，____是夏天，去避暑的人特别多。\n(4) 我们那儿很多人家都靠经营旅馆____了____。\n(5) 秋天____，树上的叶子都红了。\n(6) 下个月我姐姐就要____了。\n(7) 快走吧，____迟到了。\n(8) 对不起，我____了。\n(9) 别着急，天还早____。\n(10) 你的表是不是____换电池了？",
-    "quick_check": {
-      "q": "Your answers? Say them out loud, then check.",
-      "a": "(1) 真  (2) 爱、爱  (3) 有名、尤其  (4) 发、财  (5) 了  (6) 结婚  (7) 要  (8) 迟到  (9) 着呢  (10) 该"
-    },
+    "body": "Drag each word onto its line (or tap a word, then a line). A wrong word bounces back out. A word can be used again.",
     "id": {
       "chapter": "第8课 冬天快要到了 (Musim dingin hampir tiba)",
       "title": "🧩 选词填空: pemanasan",
-      "body": "Bank kata: A.该  B.着呢  C.结婚  D.有名  E.真  F.要  G.爱  H.迟到  I.发财  J.尤其  K.了\n\n(1) 这里的秋天____好，不冷也不热。\n(2) 我____滑冰，也____滑雪。\n(3) 我们家乡是____的风景区，冬天可以滑雪，夏天可以游泳，一年四季都有很多旅游的人，____是夏天，去避暑的人特别多。\n(4) 我们那儿很多人家都靠经营旅馆____了____。\n(5) 秋天____，树上的叶子都红了。\n(6) 下个月我姐姐就要____了。\n(7) 快走吧，____迟到了。\n(8) 对不起，我____了。\n(9) 别着急，天还早____。\n(10) 你的表是不是____换电池了？",
-      "quick_check": {
-        "q": "Jawabanmu? Ucapkan dulu, lalu cek.",
-        "a": "(1) 真  (2) 爱、爱  (3) 有名、尤其  (4) 发、财  (5) 了  (6) 结婚  (7) 要  (8) 迟到  (9) 着呢  (10) 该"
-      }
+      "body": "Tarik tiap kata ke garisnya (atau ketuk kata, lalu garisnya). Kata yang salah langsung ditolak. Kata boleh dipakai lagi."
+    },
+    "bank": {
+      "words": [
+        "A.该",
+        "B.着呢",
+        "C.结婚",
+        "D.有名",
+        "E.真",
+        "F.要",
+        "G.爱",
+        "H.迟到",
+        "I.发财",
+        "J.尤其",
+        "K.了"
+      ],
+      "items": [
+        {
+          "s": "这里的秋天____好，不冷也不热。",
+          "a": [
+            "E.真"
+          ]
+        },
+        {
+          "s": "我____滑冰，也____滑雪。",
+          "a": [
+            "G.爱",
+            "G.爱"
+          ]
+        },
+        {
+          "s": "我们家乡是____的风景区，冬天可以滑雪，夏天可以游泳，一年四季都有很多旅游的人，____是夏天，去避暑的人特别多。",
+          "a": [
+            "D.有名",
+            "J.尤其"
+          ]
+        },
+        {
+          "s": "我们那儿很多人家都靠经营旅馆____了____。",
+          "a": [
+            "I.发财",
+            "I.发财"
+          ]
+        },
+        {
+          "s": "秋天____，树上的叶子都红了。",
+          "a": [
+            "K.了"
+          ]
+        },
+        {
+          "s": "下个月我姐姐就要____了。",
+          "a": [
+            "C.结婚"
+          ]
+        },
+        {
+          "s": "快走吧，____迟到了。",
+          "a": [
+            "F.要"
+          ]
+        },
+        {
+          "s": "对不起，我____了。",
+          "a": [
+            "H.迟到"
+          ]
+        },
+        {
+          "s": "别着急，天还早____。",
+          "a": [
+            "B.着呢"
+          ]
+        },
+        {
+          "s": "你的表是不是____换电池了？",
+          "a": [
+            "A.该"
+          ]
+        }
+      ]
     }
   },
   {
@@ -18172,12 +18305,12 @@
     "tag": "WHAT",
     "title": "🚌 第9课 · Final review",
     "body": "Direction: V + 来 (towards the speaker) or V + 去 (away from the speaker), and where the object goes.",
-    "explain": "Everything here follows the teacher's final review PPT: 生词 → 课文 → 语法 → 练习 → 改错. Exercise answers are hidden: think first, then tap **Show**. The quiz uses the final mock paper's format.",
+    "explain": "Everything here follows the teacher's final review PPT: 生词 → 课文 → 语法 → 练习 → 改错. Exercise answers are hidden: think first, then tap Show. The quiz uses the final mock paper's format.",
     "id": {
       "chapter": "第9课 快上来吧，要开车了 (Cepat naik, bisnya mau berangkat)",
       "title": "🚌 第9课 · Review final",
       "body": "Arah: V + 来 (mendekati pembicara) atau V + 去 (menjauhi pembicara), dan letak objeknya.",
-      "explain": "Semua isi di sini mengikuti PPT review final dari guru: 生词 → 课文 → 语法 → 练习 → 改错. Jawaban latihan disembunyikan: pikir dulu, lalu ketuk **Tampilkan**. Kuisnya memakai format simulasi ujian final."
+      "explain": "Semua isi di sini mengikuti PPT review final dari guru: 生词 → 课文 → 语法 → 练习 → 改错. Jawaban latihan disembunyikan: pikir dulu, lalu ketuk Tampilkan. Kuisnya memakai format simulasi ujian final."
     },
     "zh": [
       {
@@ -19136,19 +19269,87 @@
     "chapter": "第9课 快上来吧，要开车了 (Get on quickly, the bus is about to leave)",
     "tag": "WHAT",
     "title": "🧩 选词填空: warm-up",
-    "body": "Word bank: A.准时  B.取  C.麻烦  D.拿  E.参观  F.去  G.顺便  H.清楚  I.要求  J.大约\n\n(1) ____你给他带一件衣服去，好吗？\n(2) 林老师到台湾开教学研讨会____了。\n(3) 我进城去看展览，____买了这本画册来，你看怎么样？\n(4) 今天____展览的人真多！\n(5) 老师说明天参观，是上午去还是下午去，我没听____。\n(6) 她回宿舍去____手机了，我们等她一会儿吧。\n(7) 我现在到银行____钱去，你跟我一起去吧。\n(8) 老师每天七点五十____到教室。\n(9) 老师____我们多听、多读、多说、多写。\n(10) 今天的作业我____做了两个小时才做完。",
-    "quick_check": {
-      "q": "Your answers? Say them out loud, then check.",
-      "a": "(1) 麻烦  (2) 去  (3) 顺便  (4) 参观  (5) 清楚  (6) 拿  (7) 取  (8) 准时  (9) 要求  (10) 大约"
-    },
+    "body": "Drag each word onto its line (or tap a word, then a line). A wrong word bounces back out. A word can be used again.",
     "id": {
       "chapter": "第9课 快上来吧，要开车了 (Cepat naik, bisnya mau berangkat)",
       "title": "🧩 选词填空: pemanasan",
-      "body": "Bank kata: A.准时  B.取  C.麻烦  D.拿  E.参观  F.去  G.顺便  H.清楚  I.要求  J.大约\n\n(1) ____你给他带一件衣服去，好吗？\n(2) 林老师到台湾开教学研讨会____了。\n(3) 我进城去看展览，____买了这本画册来，你看怎么样？\n(4) 今天____展览的人真多！\n(5) 老师说明天参观，是上午去还是下午去，我没听____。\n(6) 她回宿舍去____手机了，我们等她一会儿吧。\n(7) 我现在到银行____钱去，你跟我一起去吧。\n(8) 老师每天七点五十____到教室。\n(9) 老师____我们多听、多读、多说、多写。\n(10) 今天的作业我____做了两个小时才做完。",
-      "quick_check": {
-        "q": "Jawabanmu? Ucapkan dulu, lalu cek.",
-        "a": "(1) 麻烦  (2) 去  (3) 顺便  (4) 参观  (5) 清楚  (6) 拿  (7) 取  (8) 准时  (9) 要求  (10) 大约"
-      }
+      "body": "Tarik tiap kata ke garisnya (atau ketuk kata, lalu garisnya). Kata yang salah langsung ditolak. Kata boleh dipakai lagi."
+    },
+    "bank": {
+      "words": [
+        "A.准时",
+        "B.取",
+        "C.麻烦",
+        "D.拿",
+        "E.参观",
+        "F.去",
+        "G.顺便",
+        "H.清楚",
+        "I.要求",
+        "J.大约"
+      ],
+      "items": [
+        {
+          "s": "____你给他带一件衣服去，好吗？",
+          "a": [
+            "C.麻烦"
+          ]
+        },
+        {
+          "s": "林老师到台湾开教学研讨会____了。",
+          "a": [
+            "F.去"
+          ]
+        },
+        {
+          "s": "我进城去看展览，____买了这本画册来，你看怎么样？",
+          "a": [
+            "G.顺便"
+          ]
+        },
+        {
+          "s": "今天____展览的人真多！",
+          "a": [
+            "E.参观"
+          ]
+        },
+        {
+          "s": "老师说明天参观，是上午去还是下午去，我没听____。",
+          "a": [
+            "H.清楚"
+          ]
+        },
+        {
+          "s": "她回宿舍去____手机了，我们等她一会儿吧。",
+          "a": [
+            "D.拿"
+          ]
+        },
+        {
+          "s": "我现在到银行____钱去，你跟我一起去吧。",
+          "a": [
+            "B.取"
+          ]
+        },
+        {
+          "s": "老师每天七点五十____到教室。",
+          "a": [
+            "A.准时"
+          ]
+        },
+        {
+          "s": "老师____我们多听、多读、多说、多写。",
+          "a": [
+            "I.要求"
+          ]
+        },
+        {
+          "s": "今天的作业我____做了两个小时才做完。",
+          "a": [
+            "J.大约"
+          ]
+        }
+      ]
     }
   },
   {
@@ -19820,12 +20021,12 @@
     "tag": "WHAT",
     "title": "🎹 第10课 · Final review",
     "body": "Experience: V + 过 (have done before), 了 vs 过, and how many times: 次, 遍, 趟, 声, 下.",
-    "explain": "Everything here follows the teacher's final review PPT: 生词 → 课文 → 语法 → 练习 → 改错. Exercise answers are hidden: think first, then tap **Show**. The quiz uses the final mock paper's format.",
+    "explain": "Everything here follows the teacher's final review PPT: 生词 → 课文 → 语法 → 练习 → 改错. Exercise answers are hidden: think first, then tap Show. The quiz uses the final mock paper's format.",
     "id": {
       "chapter": "第10课 我听过钢琴协奏曲《黄河》 (Aku pernah mendengar konserto piano \"Sungai Kuning\")",
       "title": "🎹 第10课 · Review final",
       "body": "Pengalaman: V + 过 (pernah), 了 vs 过, dan berapa kali: 次, 遍, 趟, 声, 下.",
-      "explain": "Semua isi di sini mengikuti PPT review final dari guru: 生词 → 课文 → 语法 → 练习 → 改错. Jawaban latihan disembunyikan: pikir dulu, lalu ketuk **Tampilkan**. Kuisnya memakai format simulasi ujian final."
+      "explain": "Semua isi di sini mengikuti PPT review final dari guru: 生词 → 课文 → 语法 → 练习 → 改错. Jawaban latihan disembunyikan: pikir dulu, lalu ketuk Tampilkan. Kuisnya memakai format simulasi ujian final."
     },
     "zh": [
       {
@@ -20832,19 +21033,73 @@
     "chapter": "第10课 我听过钢琴协奏曲《黄河》 (I have heard the piano concerto \"The Yellow River\")",
     "tag": "WHAT",
     "title": "🧩 选词填空: warm-up",
-    "body": "Word bank: A.治  B.烤鸭  C.感冒  D.极了  E.院  F.钢琴  G.中餐  H.中药\n\n(1) 她听过这首____协奏曲。\n(2) 我从来没有吃过____。\n(3) 我没有喝过____。\n(4) 他喜欢吃北京____。\n(5) 按摩能____好你的病，你可以试试。\n(6) 他演奏得好____。\n(7) 你住过____吗？\n(8) 来中国以后我得过一次____，没得过别的病。",
-    "quick_check": {
-      "q": "Your answers? Say them out loud, then check.",
-      "a": "(1) 钢琴  (2) 中餐  (3) 中药  (4) 烤鸭  (5) 治  (6) 极了  (7) 院  (8) 感冒"
-    },
+    "body": "Drag each word onto its line (or tap a word, then a line). A wrong word bounces back out. A word can be used again.",
     "id": {
       "chapter": "第10课 我听过钢琴协奏曲《黄河》 (Aku pernah mendengar konserto piano \"Sungai Kuning\")",
       "title": "🧩 选词填空: pemanasan",
-      "body": "Bank kata: A.治  B.烤鸭  C.感冒  D.极了  E.院  F.钢琴  G.中餐  H.中药\n\n(1) 她听过这首____协奏曲。\n(2) 我从来没有吃过____。\n(3) 我没有喝过____。\n(4) 他喜欢吃北京____。\n(5) 按摩能____好你的病，你可以试试。\n(6) 他演奏得好____。\n(7) 你住过____吗？\n(8) 来中国以后我得过一次____，没得过别的病。",
-      "quick_check": {
-        "q": "Jawabanmu? Ucapkan dulu, lalu cek.",
-        "a": "(1) 钢琴  (2) 中餐  (3) 中药  (4) 烤鸭  (5) 治  (6) 极了  (7) 院  (8) 感冒"
-      }
+      "body": "Tarik tiap kata ke garisnya (atau ketuk kata, lalu garisnya). Kata yang salah langsung ditolak. Kata boleh dipakai lagi."
+    },
+    "bank": {
+      "words": [
+        "A.治",
+        "B.烤鸭",
+        "C.感冒",
+        "D.极了",
+        "E.院",
+        "F.钢琴",
+        "G.中餐",
+        "H.中药"
+      ],
+      "items": [
+        {
+          "s": "她听过这首____协奏曲。",
+          "a": [
+            "F.钢琴"
+          ]
+        },
+        {
+          "s": "我从来没有吃过____。",
+          "a": [
+            "G.中餐"
+          ]
+        },
+        {
+          "s": "我没有喝过____。",
+          "a": [
+            "H.中药"
+          ]
+        },
+        {
+          "s": "他喜欢吃北京____。",
+          "a": [
+            "B.烤鸭"
+          ]
+        },
+        {
+          "s": "按摩能____好你的病，你可以试试。",
+          "a": [
+            "A.治"
+          ]
+        },
+        {
+          "s": "他演奏得好____。",
+          "a": [
+            "D.极了"
+          ]
+        },
+        {
+          "s": "你住过____吗？",
+          "a": [
+            "E.院"
+          ]
+        },
+        {
+          "s": "来中国以后我得过一次____，没得过别的病。",
+          "a": [
+            "C.感冒"
+          ]
+        }
+      ]
     }
   },
   {
@@ -21767,12 +22022,12 @@
     "tag": "WHAT",
     "title": "🧳 第11课 · Final review",
     "body": "是……的 (when, where, how, with whom it happened), 一……就……, reduplicated adjectives (高高的, 马马虎虎) and complements of result (做完, 听懂, 写错).",
-    "explain": "Everything here follows the teacher's final review PPT: 生词 → 课文 → 语法 → 练习 → 改错. Exercise answers are hidden: think first, then tap **Show**. The quiz uses the final mock paper's format.",
+    "explain": "Everything here follows the teacher's final review PPT: 生词 → 课文 → 语法 → 练习 → 改错. Exercise answers are hidden: think first, then tap Show. The quiz uses the final mock paper's format.",
     "id": {
       "chapter": "第11课 我是跟旅游团一起来的 (Aku datang bersama rombongan wisata)",
       "title": "🧳 第11课 · Review final",
       "body": "是……的 (kapan, di mana, bagaimana, dengan siapa sesuatu terjadi), 一……就……, kata sifat ulang (高高的, 马马虎虎) dan pelengkap hasil (做完, 听懂, 写错).",
-      "explain": "Semua isi di sini mengikuti PPT review final dari guru: 生词 → 课文 → 语法 → 练习 → 改错. Jawaban latihan disembunyikan: pikir dulu, lalu ketuk **Tampilkan**. Kuisnya memakai format simulasi ujian final."
+      "explain": "Semua isi di sini mengikuti PPT review final dari guru: 生词 → 课文 → 语法 → 练习 → 改错. Jawaban latihan disembunyikan: pikir dulu, lalu ketuk Tampilkan. Kuisnya memakai format simulasi ujian final."
     },
     "zh": [
       {
@@ -22715,19 +22970,88 @@
     "chapter": "第11课 我是跟旅游团一起来的 (I came with a tour group)",
     "tag": "WHAT",
     "title": "🧩 选词填空: warm-up",
-    "body": "Word bank: A.陪  B.组织  C.希望  D.风光  E.收集  F.互相  G.研究  H.老板  I.利用  J.需要\n\n(1) 丹尼丝____的是中国的孔子。\n(2) 她常____暑假去一家公司打工。\n(3) 我这次来是为写论文____资料的。\n(4) 学好一门外语____时间，着急是不行的。\n(5) 他现在已经是一家大公司的____了。\n(6) 我____毕业以后能当翻译。\n(7) 她这次是____代表团来的。\n(8) 我们班的同学都能____帮助，____学习。\n(9) 坐高铁去可以看看铁路两边的____。\n(10) 学校____我们去南方旅行了一趟，去了好多地方。",
-    "quick_check": {
-      "q": "Your answers? Say them out loud, then check.",
-      "a": "(1) 研究  (2) 利用  (3) 收集  (4) 需要  (5) 老板  (6) 希望  (7) 陪  (8) 互相、互相  (9) 风光  (10) 组织"
-    },
+    "body": "Drag each word onto its line (or tap a word, then a line). A wrong word bounces back out. A word can be used again.",
     "id": {
       "chapter": "第11课 我是跟旅游团一起来的 (Aku datang bersama rombongan wisata)",
       "title": "🧩 选词填空: pemanasan",
-      "body": "Bank kata: A.陪  B.组织  C.希望  D.风光  E.收集  F.互相  G.研究  H.老板  I.利用  J.需要\n\n(1) 丹尼丝____的是中国的孔子。\n(2) 她常____暑假去一家公司打工。\n(3) 我这次来是为写论文____资料的。\n(4) 学好一门外语____时间，着急是不行的。\n(5) 他现在已经是一家大公司的____了。\n(6) 我____毕业以后能当翻译。\n(7) 她这次是____代表团来的。\n(8) 我们班的同学都能____帮助，____学习。\n(9) 坐高铁去可以看看铁路两边的____。\n(10) 学校____我们去南方旅行了一趟，去了好多地方。",
-      "quick_check": {
-        "q": "Jawabanmu? Ucapkan dulu, lalu cek.",
-        "a": "(1) 研究  (2) 利用  (3) 收集  (4) 需要  (5) 老板  (6) 希望  (7) 陪  (8) 互相、互相  (9) 风光  (10) 组织"
-      }
+      "body": "Tarik tiap kata ke garisnya (atau ketuk kata, lalu garisnya). Kata yang salah langsung ditolak. Kata boleh dipakai lagi."
+    },
+    "bank": {
+      "words": [
+        "A.陪",
+        "B.组织",
+        "C.希望",
+        "D.风光",
+        "E.收集",
+        "F.互相",
+        "G.研究",
+        "H.老板",
+        "I.利用",
+        "J.需要"
+      ],
+      "items": [
+        {
+          "s": "丹尼丝____的是中国的孔子。",
+          "a": [
+            "G.研究"
+          ]
+        },
+        {
+          "s": "她常____暑假去一家公司打工。",
+          "a": [
+            "I.利用"
+          ]
+        },
+        {
+          "s": "我这次来是为写论文____资料的。",
+          "a": [
+            "E.收集"
+          ]
+        },
+        {
+          "s": "学好一门外语____时间，着急是不行的。",
+          "a": [
+            "J.需要"
+          ]
+        },
+        {
+          "s": "他现在已经是一家大公司的____了。",
+          "a": [
+            "H.老板"
+          ]
+        },
+        {
+          "s": "我____毕业以后能当翻译。",
+          "a": [
+            "C.希望"
+          ]
+        },
+        {
+          "s": "她这次是____代表团来的。",
+          "a": [
+            "A.陪"
+          ]
+        },
+        {
+          "s": "我们班的同学都能____帮助，____学习。",
+          "a": [
+            "F.互相",
+            "F.互相"
+          ]
+        },
+        {
+          "s": "坐高铁去可以看看铁路两边的____。",
+          "a": [
+            "D.风光"
+          ]
+        },
+        {
+          "s": "学校____我们去南方旅行了一趟，去了好多地方。",
+          "a": [
+            "B.组织"
+          ]
+        }
+      ]
     }
   },
   {

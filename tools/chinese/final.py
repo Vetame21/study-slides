@@ -185,9 +185,9 @@ def lesson(n):
     slides.append(slide("WHAT", (f"{d.EMOJI} 第{n}课 · Final review", f"{d.EMOJI} 第{n}课 · Review final"),
                         [zl(hz, en, id)], intro=d.INTRO,
                         explain=("Everything here follows the teacher's final review PPT: 生词 → 课文 → 语法 → 练习 → 改错. "
-                                 "Exercise answers are hidden: think first, then tap **Show**. The quiz uses the final mock paper's format.",
+                                 "Exercise answers are hidden: think first, then tap Show. The quiz uses the final mock paper's format.",
                                  "Semua isi di sini mengikuti PPT review final dari guru: 生词 → 课文 → 语法 → 练习 → 改错. "
-                                 "Jawaban latihan disembunyikan: pikir dulu, lalu ketuk **Tampilkan**. Kuisnya memakai format simulasi ujian final.")))
+                                 "Jawaban latihan disembunyikan: pikir dulu, lalu ketuk Tampilkan. Kuisnya memakai format simulasi ujian final.")))
 
     # 2. Word boxes (the textbook's word list, from the guide)
     _, gslides, _, _, _ = guide.lesson(n)
@@ -199,18 +199,24 @@ def lesson(n):
     b = d.BANK
     letters = "ABCDEFGHIJKLMN"
     bank = "  ".join(f"{letters[i]}.{w}" for i, w in enumerate(b["words"].split()))
-    slides.append(slide("WHAT", ("🧩 选词填空: warm-up", "🧩 选词填空: pemanasan"),
-                        intro=(f"Word bank: {bank}\n\n" + numbered([s for s, _ in b["items"]]),
-                               f"Bank kata: {bank}\n\n" + numbered([s for s, _ in b["items"]])),
-                        check=(("Your answers? Say them out loud, then check.", answers(["、".join(a) for _, a in b["items"]])),
-                               ("Jawabanmu? Ucapkan dulu, lalu cek.", answers(["、".join(a) for _, a in b["items"]])))))
     split = b.get("words_split", {})  # 发 + 了 + 财: two blanks for one bank word
+    words = b["words"].split()
+    # The site draws a drag-and-drop exercise from `bank`: the words as cards, each ____ as a slot.
+    s_bank = slide("WHAT", ("🧩 选词填空: warm-up", "🧩 选词填空: pemanasan"),
+                   intro=("Drag each word onto its line (or tap a word, then a line). A wrong word bounces back out. A word can be used again.",
+                          "Tarik tiap kata ke garisnya (atau ketuk kata, lalu garisnya). Kata yang salah langsung ditolak. Kata boleh dipakai lagi."))
+    s_bank["bank"] = {"words": [f"{letters[i]}.{w}" for i, w in enumerate(words)],
+                      "items": [{"s": s, "a": [f"{letters[words.index(split.get(w, w))]}.{split.get(w, w)}" for w in a]}
+                                for s, a in b["items"]]}
+    slides.append(s_bank)
     letter_of = lambda w: letters[b["words"].split().index(split.get(w, w))]
     for i, (s, a) in enumerate(b["items"], 1):
         letter = letter_of(a[0]) if all(w in split for w in a) else "".join(letter_of(w) for w in a)
         h = blanks(len(a))
-        quiz.append(F(f"一、选词填空 · {i}", (f"{s}{h[0]}\n({bank})", f"{s}{h[1]}\n({bank})"),
-                      ["".join(a), letter], (" / ".join(f"{letter_of(w)}. {w}" for w in a),) * 2))
+        item = F(f"一、选词填空 · {i}", (f"{s}{h[0]}", f"{s}{h[1]}"),
+                 ["".join(a), letter], (" / ".join(f"{letter_of(w)}. {w}" for w in a),) * 2)
+        item["bank"] = [f"{letters[k]}.{w}" for k, w in enumerate(words)]  # word cards under the answer box
+        quiz.append(item)
 
     # 4. 课文: the dialogue in slides of a few lines, then the PPT's questions
     for t in d.TEXTS:
@@ -295,7 +301,9 @@ def mock():
     import fmock, f7, f8, f10
     quiz = []
     for i, (s, w, letter) in enumerate(fmock.P1, 1):
-        quiz.append(F(f"一、选词填空 · {i}", (f"{s}\n({fmock.BANK1})",) * 2, [w, letter], (f"{letter}. {w}",) * 2))
+        item = F(f"一、选词填空 · {i}", (s, s), [w, letter], (f"{letter}. {w}",) * 2)
+        item["bank"] = fmock.BANK1.split()
+        quiz.append(item)
     why = {}
     for dr in f8.DRILLS + f10.DRILLS:
         why.update(dr.get("why", {}))

@@ -395,6 +395,23 @@
   .fill.correct { border-color: var(--right); background: var(--right-bg); }
   .fill.chosen-wrong { border-color: var(--wrong); background: var(--wrong-bg); }
   .fill-err { font-size: .85rem; color: var(--wrong); }
+  /* 选词填空 word cards: drag onto a [data-drop] target, or tap */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chip { font: inherit; font-size: 1.05rem; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2);
+          color: var(--text); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .chip.sel { border-color: var(--accent); background: var(--accent-soft); }
+  .chip.used { opacity: .5; }
+  .chip.ghost { position: fixed; z-index: 99; pointer-events: none; transform: translate(-50%, -120%); border-color: var(--accent); box-shadow: var(--shadow); }
+  .bank-rows { display: grid; gap: 12px; margin-top: 14px; font-size: 1.1rem; line-height: 2; }
+  .slot { display: inline-block; min-width: 3.5em; min-height: 1.6em; padding: 0 8px; margin: 0 3px; vertical-align: bottom; text-align: center;
+          border-bottom: 2px solid var(--muted); border-radius: 6px 6px 0 0; cursor: pointer; line-height: 1.6; }
+  .slot.filled { border-bottom-color: var(--accent); background: var(--surface-2); }
+  .slot.over, .fill.over { outline: 2px dashed var(--accent); outline-offset: 2px; }
+  .slot.correct { border-bottom-color: var(--right); background: var(--right-bg); }
+  .slot.chosen-wrong { border-bottom-color: var(--wrong); background: var(--wrong-bg); }
+  .slot.nope { border-bottom-color: var(--wrong); background: var(--wrong-bg); color: var(--wrong); animation: nope .45s; }
+  @keyframes nope { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+  .bank-foot { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
   /* Quick check as a fill-in */
   .qc-q { font-weight: 650; }
   .qc-row { display: flex; gap: 8px; margin-top: 10px; align-items: flex-start; }
@@ -1206,7 +1223,11 @@ function quizCard(subject, q, src, on = {}) {
         why.append(el("div", {}, ui().answerIs + q.accept[0]));
       };
     }
-    answerBox = el("div", { class: "opts" }, el("div", { class: "fill-row" + (lines ? " open" : "") }, input, btn), err);
+    // a 选词填空 question: its word bank as cards; dragging or tapping one adds the word to the answer box
+    const add = w => { if (input.disabled) return; input.value += bankWord(w.textContent); input.oninput(); };
+    if (q.bank) input.setAttribute("data-drop", "");
+    answerBox = el("div", { class: "opts" }, el("div", { class: "fill-row" + (lines ? " open" : "") }, input, btn), err,
+                   q.bank ? el("div", { class: "chips" }, ...q.bank.map(w => wordChip(w, add, (t, c) => add(c)))) : null);
   } else if (Array.isArray(q.answer)) {  // several right options: pick all of them, then Check
     const picked = new Set();
     const err = el("div", { class: "fill-err" }, ui().pickFirst); err.hidden = true;
@@ -1379,6 +1400,7 @@ function renderSlide(subject, slides, i) {
     s.concept ? el("div", { class: "label q-label" }, ui().question) : null,
     t.lesson ? lessonText(t.lesson) : el("div", { class: "body" }, M(t.body)),
     s.zh ? zhLines(s.zh) : null,
+    s.bank ? bankExercise(s.bank) : null,
     s.formula ? formulaBox(s.formula) : null,
     s.code && !t.lesson ? el("pre", {}, s.code) : null,  // a lesson has its code inside
     s.trace ? traceBox(s.trace) : null,
@@ -1889,6 +1911,83 @@ function prevNext(label, enabled, fn) {
   const b = el("button", { onclick: fn }, label);
   b.disabled = !enabled;
   return b;
+}
+
+// A word card for a 选词填空 word bank ("A.博物馆"). Drag it onto a [data-drop] target or tap it. Pointer events,
+// not HTML drag-and-drop, so it works with a finger as well as a mouse.
+const bankWord = label => label.replace(/^[A-Z]\./, "");
+function wordChip(label, onTap, onDrop) {
+  const chip = el("button", { type: "button", class: "chip" }, label);
+  let start = null, ghost = null, over = null;
+  const targetAt = e => document.elementFromPoint(e.clientX, e.clientY)?.closest("[data-drop]") || null;
+  const stop = () => { ghost?.remove(); ghost = null; over?.classList.remove("over"); over = null; start = null; };
+  chip.onpointerdown = e => { start = [e.clientX, e.clientY]; chip.setPointerCapture(e.pointerId); };
+  chip.onpointermove = e => {
+    if (!start || (!ghost && Math.hypot(e.clientX - start[0], e.clientY - start[1]) < 8)) return;
+    if (!ghost) { ghost = el("div", { class: "chip ghost" }, label); document.body.append(ghost); }
+    ghost.style.left = e.clientX + "px"; ghost.style.top = e.clientY + "px";
+    const t = targetAt(e);
+    if (t !== over) { over?.classList.remove("over"); over = t; over?.classList.add("over"); }
+  };
+  chip.onpointerup = e => {
+    if (!start) return;
+    const dragged = !!ghost, t = dragged ? targetAt(e) : null;
+    stop();
+    if (!dragged) onTap(chip); else if (t) onDrop(t, chip);
+  };
+  chip.onpointercancel = stop;
+  chip.onclick = e => { if (e.detail === 0) onTap(chip); };  // keyboard: Enter / Space
+  return chip;
+}
+
+// The 选词填空 warm-up slide: word cards above, each ____ a slot. Drag a card onto a slot (or tap it, then the slot).
+// Each try is checked at once: the right word locks in green, a wrong one shakes and is pushed back out.
+// A word may be used more than once.
+function bankExercise(bank) {
+  let picked = null, misses = 0;
+  const slots = [];
+  const select = c => { picked = c; chips.forEach(x => x.classList.toggle("sel", x === c)); };
+  const refresh = () => chips.forEach(c => c.classList.toggle("used", slots.some(sl => sl.dataset.w === c.textContent)));
+  const msg = el("span", { class: "bank-msg" });
+  const score = () => {
+    const right = slots.filter(sl => sl.dataset.w).length;
+    msg.textContent = right === slots.length
+      ? (lang === "id" ? `✅ Selesai! ${misses} kali salah` : `✅ Done! ${misses} wrong ${misses === 1 ? "try" : "tries"}`) + (misses ? "" : " 🎉")
+      : `${right} / ${slots.length}` + (misses ? (lang === "id" ? ` · ${misses} salah` : ` · ${misses} wrong`) : "");
+  };
+  const place = (slot, c) => {
+    select(null);
+    if (slot.dataset.w) return;  // already right
+    if (c.textContent === slot.dataset.a) {
+      slot.dataset.w = c.textContent; slot.textContent = bankWord(c.textContent); slot.classList.add("filled", "correct");
+    } else {
+      misses++;
+      slot.textContent = bankWord(c.textContent); slot.classList.remove("nope"); void slot.offsetWidth; slot.classList.add("nope");
+      setTimeout(() => { if (!slot.dataset.w) { slot.textContent = ""; slot.classList.remove("nope"); } }, 600);
+    }
+    refresh(); score();
+  };
+  const chips = bank.words.map(w => wordChip(w, c => select(picked === c ? null : c), place));
+  const rows = bank.items.map((it, i) => {
+    const row = el("div", { class: "bank-row" }, `(${i + 1}) `);
+    it.s.split(/_{2,}/).forEach((part, k, parts) => {
+      row.append(part);
+      if (k === parts.length - 1) return;
+      const slot = el("span", { class: "slot", "data-drop": "", role: "button", tabindex: "0" });
+      slot.dataset.a = it.a[k];
+      slot.onclick = () => { if (picked) place(slot, picked); };
+      slot.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); slot.onclick(); } };
+      slots.push(slot); row.append(slot);
+    });
+    return row;
+  });
+  const again = el("button", { onclick: () => {
+    misses = 0; slots.forEach(sl => { delete sl.dataset.w; sl.textContent = ""; sl.className = "slot"; });
+    select(null); refresh(); score();
+  } }, ui().retry);
+  score();
+  return el("div", { class: "bank" }, el("div", { class: "chips" }, ...chips), el("div", { class: "bank-rows" }, ...rows),
+            el("div", { class: "bank-foot" }, again, msg));
 }
 
 // Quick check. With `accept` it's a fill-in: try as often as you like (a wrong try shows the hint, not the answer),
