@@ -6,16 +6,18 @@ python3 tools/chinese/build.py     (from anywhere)
 
 To change a slide: edit lessonN.py, then re-run this script.
 Quiz questions about a 课文 or 阅读 get that story attached, taken from the lesson's own slides.
-Lessons 7–11 come from a classmate's study guide instead of the PPT (see guide.py); they bring their own stories.
+Lessons 7–11 come from the teacher's final review PPT (see final.py and f7.py … f11.py); they bring their own stories.
+finalmock.py is the final mock paper, quiz only.
 """
 import json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import lesson1, lesson2, lesson3, lesson4, lesson5, lesson6, review, mock
-import lesson7, lesson8, lesson9, lesson10, lesson11, review7_11
+import lesson7, lesson8, lesson9, lesson10, lesson11, finalmock
+import final
 
 LESSONS = [lesson1, lesson2, lesson3, lesson4, lesson5, lesson6]
-GUIDE_LESSONS = [lesson7, lesson8, lesson9, lesson10, lesson11]  # built by guide.py, stories included
+GUIDE_LESSONS = [lesson7, lesson8, lesson9, lesson10, lesson11, finalmock]  # built by final.py, stories included
 EXTRA_QUIZZES = [review, mock]  # quiz only, no slides
 MOCK_STORY = (lesson6, "阅读")  # the mock exam's reading is lesson 6's 逛公园
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "comprehensive-chinese-a")
@@ -95,7 +97,9 @@ def add_banks(lesson, questions):
 
 
 slides = []
-for lesson in LESSONS + GUIDE_LESSONS + [review7_11]:
+for lesson in LESSONS + GUIDE_LESSONS:
+    if not hasattr(lesson, "SLIDES"):
+        continue
     for s in lesson.SLIDES:
         chapter = lesson.CHAPTER
         slides.append({"chapter": chapter["en"], **s, "id": {"chapter": chapter["id"], **s["id"]}})
@@ -116,5 +120,6 @@ for l in LESSONS + EXTRA_QUIZZES + GUIDE_LESSONS:
         used = {}
     chapters.append({"chapter": l.CHAPTER, "note": l.QUIZ_NOTE, **({"stories": used} if used else {}), "questions": qs})
 write("quiz.json", chapters)
+final.save_pinyin()
 print(len(slides), "slides,", sum(len(c["questions"]) for c in chapters), "quiz questions,",
       sum(len(c.get("stories", {})) for c in chapters), "stories")

@@ -1,0 +1,138 @@
+"""Lesson 8 from the teacher's final review PPT (slides 25–49). See final.py."""
+
+TITLE = ("冬天快要到了", "Winter is almost here", "Musim dingin hampir tiba")
+EMOJI = "🍂"
+INTRO = ("Talking about change and what's about to happen: 句末了 (a change), 不……了, and 要/就要/快要/快……了.",
+         "Membicarakan perubahan dan hal yang akan terjadi: 句末了 (perubahan), 不……了, dan 要/就要/快要/快……了.")
+
+BANK = {"words": "该 着呢 结婚 有名 真 要 爱 迟到 发财 尤其 了", "items": [
+    ("这里的秋天____好，不冷也不热。", ["真"]),
+    ("我____滑冰，也____滑雪。", ["爱", "爱"]),
+    ("我们家乡是____的风景区，冬天可以滑雪，夏天可以游泳，一年四季都有很多旅游的人，____是夏天，去避暑的人特别多。", ["有名", "尤其"]),
+    ("我们那儿很多人家都靠经营旅馆____了____。", ["发", "财"]),
+    ("秋天____，树上的叶子都红了。", ["了"]),
+    ("下个月我姐姐就要____了。", ["结婚"]),
+    ("快走吧，____迟到了。", ["要"]),
+    ("对不起，我____了。", ["迟到"]),
+    ("别着急，天还早____。", ["着呢"]),
+    ("你的表是不是____换电池了？", ["该"]),
+]}
+# 发财 is one word in the bank; item 4 splits it around 了 (发了财). Its letter is the same for both halves.
+BANK["words_split"] = {"发": "发财", "财": "发财"}
+
+TEXTS = [
+    {"key": "课文1", "label": "课文（一）", "title": "快走吧，要上课了", "intro": ("(去教室的路上……) On their way to the classroom…", "(去教室的路上……) Dalam perjalanan ke kelas…"), "lines": [
+        ("田芳", "啊，刮风了。今天天气真冷！", "Oh, the wind's picked up. It's really cold today!", "Wah, anginnya mulai bertiup. Hari ini dingin sekali!"),
+        ("张东", "是啊，冬天快要到了。", "Yes, winter is almost here.", "Iya, musim dingin hampir tiba."),
+        ("田芳", "我不喜欢冬天，冬天太冷了！", "I don't like winter, it's too cold!", "Aku tidak suka musim dingin, terlalu dingin!"),
+        ("张东", "我喜欢冬天。我爱滑冰，也爱滑雪。我们家乡有山有水，是有名的风景区。夏天可以游泳，冬天可以滑雪，一年四季都有去旅游的人，尤其是夏天，山里很凉快，去避暑的人特别多。很多人家都靠经营旅馆、饭店发了财。", "I like winter. I love skating and skiing. My hometown has mountains and water; it's a famous scenic area. You can swim in summer and ski in winter, there are tourists all year, especially in summer: it's cool in the mountains and lots of people go to escape the heat. Many families got rich running hotels and restaurants.", "Aku suka musim dingin. Aku suka seluncur es dan main ski. Kampung halamanku ada gunung dan air, kawasan wisata terkenal. Musim panas bisa berenang, musim dingin bisa main ski, sepanjang tahun ada wisatawan, terutama musim panas: di gunung sejuk dan banyak sekali yang datang menghindari panas. Banyak keluarga jadi kaya dari usaha hotel dan restoran."),
+        ("田芳", "我只会滑冰，不会滑雪。我真想到你们家乡去学学滑雪。你看，树叶都红了。红叶真漂亮！等一下儿，我去捡几片红叶。", "I can only skate, I can't ski. I'd really like to go to your hometown to learn skiing. Look, the leaves have all turned red. How pretty! Wait a moment, I'll go pick up a few red leaves.", "Aku cuma bisa seluncur es, tidak bisa ski. Aku ingin sekali ke kampungmu belajar ski. Lihat, daunnya sudah merah semua. Cantik sekali! Tunggu sebentar, aku ambil beberapa daun merah."),
+        ("张东", "别捡了，快走吧，要上课了。", "Stop picking them up, let's hurry, class is about to start.", "Jangan ambil lagi, ayo cepat, kelas mau mulai."),
+        ("田芳", "着什么急？还早着呢。", "What's the rush? It's still early.", "Buru-buru apa? Masih pagi kok."),
+        ("张东", "你看看表，几点了？", "Look at your watch: what time is it?", "Lihat jam tanganmu, jam berapa?"),
+        ("田芳", "刚七点半。", "Just half past seven.", "Baru setengah delapan."),
+        ("张东", "什么？你的表是不是坏了？", "What? Is your watch broken?", "Apa? Jam tanganmu rusak ya?"),
+        ("田芳", "哎呀，我的表停了，可能没电了，该换电池了。什么时间了？", "Oh no, my watch has stopped, maybe the battery's dead; it needs a new one. What time is it?", "Aduh, jamku berhenti, mungkin baterainya habis, harus ganti baterai. Jam berapa sekarang?"),
+        ("张东", "都七点五十了。快走吧，再不快点儿就迟到了。", "It's already 7:50. Hurry, if we don't speed up we'll be late.", "Sudah jam tujuh lima puluh. Ayo cepat, kalau tidak buru-buru kita terlambat."),
+    ], "qs": [
+        ("田芳喜欢冬天吗？为什么？", "她不喜欢，因为太冷了。"),
+        ("张东的家乡怎么样？", "张东的家乡有山有水，夏天可以游泳，冬天可以滑雪。夏天很凉快。"),
+        ("田芳的表怎么了？该怎么办？", "她的表停了，可能是没电了。表该换电池了。"),
+        ("现在是七点半吗？", "不是，现在是七点五十了。"),
+    ], "images": [("l8-leaves", ("树叶黄了 / 红了: a change", "树叶黄了 / 红了: perubahan"))]},
+    {"key": "课文2", "label": "课文（二）", "title": "我姐姐下个月就要结婚了", "intro": ("(山本高兴地在看邮件) Yamamoto is happily reading a mail.", "(山本高兴地在看邮件) Yamamoto sedang senang membaca surat."), "lines": [
+        ("玛丽", "山本，有什么好事啦？这么高兴。", "Yamamoto, what's the good news? You look so happy.", "Yamamoto, ada kabar baik apa? Senang sekali kelihatannya."),
+        ("山本", "我母亲来信了。她在信上高兴地说，我姐姐下个月就要结婚了。", "My mother wrote to me. She says happily in the letter that my sister is getting married next month.", "Ibuku kirim surat. Di suratnya dia bilang dengan senang, kakakku bulan depan akan menikah."),
+        ("玛丽", "上次你说你姐姐刚找到工作，怎么这么快就要结婚了？", "Last time you said your sister had just found a job. How come she's getting married so soon?", "Terakhir kamu bilang kakakmu baru dapat kerja, kok cepat sekali mau menikah?"),
+        ("山本", "她未婚夫不愿意让她工作了。", "Her fiancé doesn't want her to work any more.", "Tunangannya tidak mau dia bekerja lagi."),
+        ("玛丽", "这么说，你姐姐结婚以后就不工作了？", "So your sister won't work after she gets married?", "Jadi kakakmu setelah menikah tidak bekerja lagi?"),
+        ("山本", "对。", "Right.", "Betul."),
+        ("玛丽", "将来你也会这样吗？结了婚就不工作了吗？", "Will you be like that in the future too? Stop working once you're married?", "Nanti kamu juga begitu? Begitu menikah langsung berhenti kerja?"),
+        ("山本", "不。我喜欢工作。要是不让我工作，我就不结婚。", "No. I like working. If they don't let me work, I won't get married.", "Tidak. Aku suka bekerja. Kalau tidak boleh bekerja, aku tidak menikah."),
+    ], "qs": [
+        ("山本为什么这么高兴？", "她的母亲来信了。"),
+        ("信上写的什么？", "山本的姐姐要结婚了。"),
+        ("山本的姐姐为什么不工作了？", "因为她的未婚夫不愿意让她工作了。"),
+        ("山本也会像她姐姐那样吗？为什么？", "不会，山本喜欢工作。"),
+    ]},
+]
+
+GRAMMAR = [
+    {"title": ("🔄 句末了: something has changed", "🔄 句末了: sesuatu sudah berubah"),
+     "intro": ("了 at the end of a sentence says the situation is new: before (以前/原来/之前) it wasn't so, now (以后/现在/之后) it is.",
+               "了 di akhir kalimat berarti keadaannya baru: dulu (以前/原来/之前) tidak begitu, sekarang (以后/现在/之后) begitu."),
+     "ex": [("这件衣服小了。", "This piece of clothing has got too small.", "Baju ini sudah jadi kecil."),
+            ("树叶黄了。", "The leaves have turned yellow.", "Daunnya sudah menguning."),
+            ("他已经参加工作了。", "He has started working now.", "Dia sudah mulai bekerja."),
+            ("她又想和我们一起去了。", "Now she wants to come with us again.", "Sekarang dia mau ikut kita lagi."),
+            ("他长高了。", "He has grown taller.", "Dia sudah tambah tinggi."),
+            ("下雨了。", "It's started raining.", "Hujan sudah turun."),
+            ("天亮了。", "It's got light.", "Hari sudah terang.")],
+     "images": [("l8-leaves", ("之前是绿的，现在黄了", "之前是绿的，现在黄了")), ("l8-rain", ("下雨了", "下雨了")), ("l8-dawn", ("天亮了", "天亮了"))]},
+    {"title": ("🚫 不……了: not any more", "🚫 不……了: tidak lagi"),
+     "intro": ("不 + verb + 了 is a change too: something that was true has stopped.",
+               "不 + verba + 了 juga perubahan: sesuatu yang dulu benar sudah berhenti."),
+     "ex": [("我今天不发烧了。", "I don't have a fever any more today. (yesterday I did)", "Hari ini aku sudah tidak demam. (kemarin masih)"),
+            ("结婚以后，她不工作了。", "After getting married she stopped working.", "Setelah menikah dia berhenti bekerja."),
+            ("我不回国了。", "I'm not going back to my country after all.", "Aku tidak jadi pulang ke negaraku."),
+            ("她不写作业了。", "She has stopped doing her homework.", "Dia sudah berhenti mengerjakan PR."),
+            ("她肚子不疼了。", "Her stomach doesn't hurt any more.", "Perutnya sudah tidak sakit.")],
+     "images": [("l8-fever", ("昨天还发烧，今天不发烧了", "昨天还发烧，今天不发烧了")), ("l8-homework", ("她不写作业了", "她不写作业了")), ("l8-stomach", ("她肚子不疼了", "她肚子不疼了"))]},
+    {"title": ("☕ With 了 or without?", "☕ Pakai 了 atau tidak?"),
+     "intro": ("Without 了 it's always been so. With 了 it changed.", "Tanpa 了 memang selalu begitu. Dengan 了 sudah berubah."),
+     "ex": [("我喜欢喝咖啡。", "I like coffee. (always have)", "Aku suka kopi. (dari dulu)"),
+            ("我喜欢喝咖啡了。", "I like coffee now. (I didn't before)", "Sekarang aku suka kopi. (dulu tidak)"),
+            ("我不爱你。", "I don't love you. (never did)", "Aku tidak cinta kamu. (dari dulu)"),
+            ("我不爱你了。", "I don't love you any more. (I used to)", "Aku sudah tidak cinta kamu. (dulu cinta)")],
+     "check": (("Which one: you used to love tea, now you don't?", "我不喜欢喝茶了。"), ("Yang mana: dulu suka teh, sekarang tidak?", "我不喜欢喝茶了。"))},
+    {"title": ("📸 句末了: fill in from the pictures", "📸 句末了: isi dari gambarnya"),
+     "intro": ("(1) 他以前不抽烟不喝酒，工作以后开始____。\n(2) 我以前一直不明白这个语法，老师讲了以后____。\n(3) 前天香蕉还是绿的，今天就____。\n(4) 手机____，我要去找个充电宝。\n(5) 上大学的时候她还没满18岁，不能开车，现在____。",
+               "(1) 他以前不抽烟不喝酒，工作以后开始____。\n(2) 我以前一直不明白这个语法，老师讲了以后____。\n(3) 前天香蕉还是绿的，今天就____。\n(4) 手机____，我要去找个充电宝。\n(5) 上大学的时候她还没满18岁，不能开车，现在____。"),
+     "images": [("l8-smoke", ("(1)", "(1)")), ("l8-grammar", ("(2)", "(2)")), ("l8-banana", ("(3)", "(3)")), ("l8-battery", ("(4)", "(4)")), ("l8-drive", ("(5)", "(5)"))],
+     "check": (("Your answers?", "(1) 抽烟了  (2) 明白了  (3) 变黄了  (4) 没电了  (5) 可以了"), ("Jawabanmu?", "(1) 抽烟了  (2) 明白了  (3) 变黄了  (4) 没电了  (5) 可以了"))},
+    {"title": ("⏰ 要/就要/快要/快……了: about to happen", "⏰ 要/就要/快要/快……了: akan segera terjadi"),
+     "intro": ("Something is about to happen: 要……了, 就要……了, 快要……了, 快……了.",
+               "Sesuatu akan segera terjadi: 要……了, 就要……了, 快要……了, 快……了."),
+     "ex": [("要上课了。", "Class is about to start.", "Kelas mau mulai."),
+            ("再有一个星期就要放寒假了。", "In one more week the winter holiday starts.", "Seminggu lagi libur musim dingin dimulai."),
+            ("飞机快要起飞了。", "The plane is about to take off.", "Pesawat hampir lepas landas."),
+            ("饭快好了。", "The food is almost ready.", "Makanannya hampir siap.")],
+     "explain": ("Trap: with a time word (下个月, 后天, 八点) use 就要, never 快要 / 快. ✗ 下个月姐姐快要结婚了 → ✓ 下个月姐姐就要结婚了.",
+                 "Jebakan: kalau ada kata waktu (下个月, 后天, 八点) pakai 就要, jangan 快要 / 快. ✗ 下个月姐姐快要结婚了 → ✓ 下个月姐姐就要结婚了."),
+     "wr": ("下个月姐姐快要结婚了。\n后天我快去旅游了。", "下个月姐姐就要结婚了。\n后天我要去旅游了。", ("A time word → 就要 / 要, not 快(要).", "Ada kata waktu → 就要 / 要, bukan 快(要)."))},
+]
+
+DRILLS = [
+    {"title": ("🎯 就 or 快?", "🎯 就 atau 快?"), "pair": ["就 jiù", "快 kuài"],
+     "why": {"就": ("A time word or 马上 in the sentence → 就(要). 就 also means 'already, as early as' (六点就起床了).",
+                   "Ada kata waktu atau 马上 → 就(要). 就 juga berarti 'sudah, sepagi itu' (六点就起床了)."),
+             "快": ("No time word: 快(要)……了 = about to. 快去 = go quickly.", "Tanpa kata waktu: 快(要)……了 = hampir. 快去 = cepat pergi.")},
+     "items": [("你看，____下雨了。我们快走吧。", ["快"]),
+               ("明天她____要回来了。", ["就"]),
+               ("马上____要出发了，你怎么还不着急呢？", ["就"]),
+               ("她____成足球迷了，为看足球课都不上了。", ["快"]),
+               ("今天早上我六点____起床了。", ["就"]),
+               ("冬天到了，你最好____去买一件羽绒服。", ["快"])]},
+    {"title": ("✍️ 完成句子 (PPT samples)", "✍️ 完成句子 (contoh PPT)"), "open": True,
+     "intro": ("Finish each sentence with a change or 'about to'. Many answers are right; the PPT's samples are under Show.",
+               "Selesaikan tiap kalimat dengan perubahan atau 'akan segera'. Banyak jawaban benar; contoh PPT ada di Tampilkan."),
+     "items": [("已经十一月了，冬天____。", ["已经十一月了，冬天快要到了。"]),
+               ("快春天了，____。", ["快春天了，花儿就要开了。"]),
+               ("夏天了，____。", ["夏天了，天气热起来了。"]),
+               ("快到秋天了，____。", ["快到秋天了，树叶就要变黄了。"]),
+               ("要下雨了，____。", ["要下雨了，我们快回家吧。"]),
+               ("今天十二月二十八号了，____。", ["今天十二月二十八号了，新年快要到了。"]),
+               ("都十二点了，该____。", ["都十二点了，该睡觉了。"]),
+               ("她说十号来，今天已经八号了，____。", ["她说十号来，今天已经八号了，她快要来了。"]),
+               ("要是你不想去，就____。", ["要是你不想去，就别去了。"]),
+               ("要是你身体不舒服，就____。", ["要是你身体不舒服，就好好休息。"])]},
+]
+
+FIX = [
+    ("下个月快要姐姐结婚了。", ("下个月姐姐就要结婚了。",), ("Time word → 就要, and 就要 goes after the subject.", "Ada kata waktu → 就要, dan 就要 setelah subjek.")),
+    ("我们八点快要上课了。", ("我们八点就要上课了。",), ("A clock time → 就要, not 快要.", "Ada jam → 就要, bukan 快要.")),
+    ("要天气冷了，我该买冬天的衣服。", ("天气要冷了，我该买冬天的衣服了。",), ("要 goes after the subject: 天气要冷了; 该……了 for 'it's time to'.", "要 setelah subjek: 天气要冷了; 该……了 untuk 'sudah waktunya'.")),
+    ("听说我要回国，妈妈快要高兴了。", ("听说我要回国了，妈妈很高兴。",), ("Mum is happy now, not 'about to be happy'.", "Ibu senang sekarang, bukan 'akan senang'.")),
+    ("姐姐结婚了一个公司职员。", ("姐姐跟一个公司职员结婚了。",), ("结婚 takes no object: 跟 + someone + 结婚.", "结婚 tidak bisa diberi objek: 跟 + orang + 结婚.")),
+    ("她是一个真好的老师，我们都很爱她。", ("她是一个很好的老师，我们都很爱她。",), ("真 can't stand before a noun with 的 like this; use 很.", "真 tidak dipakai di depan kata benda dengan 的 begini; pakai 很.")),
+]

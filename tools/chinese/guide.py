@@ -214,23 +214,6 @@ def lesson(n):
     return chapter, slides, quiz + quiz_texts, note, stories
 
 
-def review():
-    """The guide's ten side-by-side comparisons (了 / 过 / 是……的, 的 / 地 / 得 …) as slides."""
-    slides = []
-    for c in DATA["c"]:
-        name, note = T(c["t"]), T(c["n"])
-        rows = [(T(r[0]), T(r[1]), r[2], r[3], T(r[4])) for r in c["r"]]
-        first = rows[0]
-        slides.append(S("REMEMBER", (f"Compare: {name[0]}", f"Bandingkan: {name[1]}"),
-                        [L(r[2], r[3], *(f"{r[0][k]} ({r[1][k]}): {r[4][k]}" for k in (0, 1))) for r in rows],
-                        intro=note,
-                        check=((f'Which pattern: "{first[4][0]}"?', f"{first[2]} ({first[0][0]})"),
-                               (f'Pola yang mana: "{first[4][1]}"?', f"{first[2]} ({first[0][1]})"))))
-    chapter = {"en": "复习 第7–11课 (Review: patterns side by side)", "id": "复习 第7–11课 (Ringkasan: pola berdampingan)"}
-    check_done(chapter, slides, [])
-    return chapter, slides
-
-
 def check_done(chapter, slides, quiz):
     """Stop the build when a translation is missing or Serbian text would reach the site."""
     if MISSING:

@@ -229,14 +229,18 @@ The teacher's PDFs are images, so everything is typed by hand from the pages. Th
 teacher's. Sentence pinyin and sentence translations are added for the site, and the first slide of each
 lesson says so. Use full-width Chinese punctuation in 汉字 lines.
 
-**Lessons 7–11 are an exception.** There is no PPT for them yet; they come from a classmate's study guide
-written in Serbian (`kineski-7-12.html`). Its data is saved as `tools/chinese/data/lesson7-11.json` and
-`guide.py` builds the slides, quiz and stories from it, so `lesson7.py`–`lesson11.py` are one line each.
-`review7_11.py` turns the guide's side-by-side comparisons into slides. Every Serbian text is translated
-in `data/trN.json` as `{"serbian text": ["english", "indonesian"]}` (`trc.json` for the comparisons). The
-build stops if a Serbian text has no translation or a Serbian letter (č ć š ž đ) would reach the site.
-Lesson 12 and the guide's notes comparing Chinese with Serbian grammar are left out. The first slide of
-each of these lessons and its quiz note say the source is the guide, not the PPT.
+**Lessons 7–11 come from the teacher's final review PPT** (`A班期末复习PPT.pptx`). Its exercises and 课文
+are photos of textbook pages, so they are retyped as data in `tools/chinese/f7.py`–`f11.py`; `final.py`
+turns each into slides (生词 → 选词填空 → 课文 → 语法 → 练习 → 改错, answers behind **Show**) and a quiz in
+the final mock paper's order (一 选词填空 … 七 阅读理解). `fmock.py` is the final mock paper
+(`汉语教程MOCK.doc`) itself, quiz only (`finalmock.py`); it has no key, so its answers are the PPT's for the
+same questions, and answers written for the site are marked `[ADDED]`. The pictures in
+`comprehensive-chinese-a/img/` are cartoons and photos from that PPT, shrunk to 560 px.
+
+Sentence pinyin for these lessons is generated once (pypinyin + jieba) into `data/pinyin_final.json`;
+fix a wrong reading there. The word boxes still come from the classmate's study guide (`guide.py`,
+`data/lesson7-11.json`, Serbian translated in `data/trN.json`), because they are the textbook's own
+word lists.
 
 ---
 

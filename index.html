@@ -245,6 +245,7 @@
   .figs { display: flex; flex-wrap: wrap; gap: 16px 24px; margin-top: 16px; }
   .fig { margin: 0; flex: 1 1 260px; min-width: 0; overflow-x: auto; }
   .fig svg { display: block; width: 100%; height: auto; }
+  .fig img.pic { display: block; max-width: min(100%, 320px); max-height: 240px; margin: 0 auto; border-radius: 12px; background: #fff; }
   .fig figcaption { font-size: .85rem; color: var(--muted); margin-top: 6px; }
   .fig text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
   .fig .t { fill: var(--text); } .fig .m { fill: var(--muted); }
@@ -1472,6 +1473,11 @@ function zhLines(lines) {
 
 function figure(url, caption) {
   const fig = el("figure", { class: "fig" }, el("figcaption", {}, caption));
+  // A photo or picture (the Chinese review slides) is a plain <img>; only SVGs are inlined.
+  if (!url.endsWith(".svg")) {
+    fig.prepend(el("img", { class: "pic", src: url, alt: caption, loading: "lazy" }));
+    return fig;
+  }
   const text = cache[url] ? Promise.resolve(cache[url])
     : fetch(url).then(r => r.ok ? r.text() : "").then(t => (cache[url] = t));
   text.then(t => {
