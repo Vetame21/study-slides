@@ -14,7 +14,7 @@ import json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import lesson1, lesson2, lesson3, lesson4, lesson5, lesson6, review, mock
 import lesson7, lesson8, lesson9, lesson10, lesson11, finalmock
-import final
+import final, meanings
 
 LESSONS = [lesson1, lesson2, lesson3, lesson4, lesson5, lesson6]
 GUIDE_LESSONS = [lesson7, lesson8, lesson9, lesson10, lesson11, finalmock]  # built by final.py, stories included
@@ -127,6 +127,7 @@ for l in LESSONS + EXTRA_QUIZZES + GUIDE_LESSONS:
     else:
         used = {}
     chapters.append({"chapter": l.CHAPTER, "note": l.QUIZ_NOTE, **({"stories": used} if used else {}), "questions": qs})
+meanings.add_meanings(slides, [q for c in chapters[-len(GUIDE_LESSONS):] for q in c["questions"]])
 write("quiz.json", chapters)
 final.save_pinyin()
 print(len(slides), "slides,", sum(len(c["questions"]) for c in chapters), "quiz questions,",

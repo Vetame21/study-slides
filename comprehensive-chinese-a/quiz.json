@@ -10884,7 +10884,63 @@
           "G.产生",
           "H.研究",
           "I.只是"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "A year in Beijing has four seasons: spring, summer, autumn and winter.",
+            "id": "Setahun di Beijing ada empat musim: semi, panas, gugur, dan dingin."
+          },
+          "answer": [
+            "秋天"
+          ],
+          "words": {
+            "秋天": {
+              "py": "qiūtiān",
+              "en": "autumn",
+              "id": "musim gugur"
+            },
+            "博物馆": {
+              "py": "bówùguǎn",
+              "en": "museum",
+              "id": "museum"
+            },
+            "刮": {
+              "py": "guā",
+              "en": "to blow (wind)",
+              "id": "bertiup (angin)"
+            },
+            "一样": {
+              "py": "yíyàng",
+              "en": "same",
+              "id": "sama"
+            },
+            "开放": {
+              "py": "kāifàng",
+              "en": "to open (up)",
+              "id": "membuka (diri)"
+            },
+            "而且": {
+              "py": "érqiě",
+              "en": "and also, moreover",
+              "id": "dan juga, lagi pula"
+            },
+            "产生": {
+              "py": "chǎnshēng",
+              "en": "to arise, to come into being",
+              "id": "timbul, muncul"
+            },
+            "研究": {
+              "py": "yánjiū",
+              "en": "to research",
+              "id": "meneliti"
+            },
+            "只是": {
+              "py": "zhǐshì",
+              "en": "only, just",
+              "id": "hanya, cuma"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 2",
@@ -10910,7 +10966,63 @@
           "G.产生",
           "H.研究",
           "I.只是"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "The climate in our country is not the same as here.",
+            "id": "Iklim di negara kami tidak sama dengan di sini."
+          },
+          "answer": [
+            "一样"
+          ],
+          "words": {
+            "一样": {
+              "py": "yíyàng",
+              "en": "same",
+              "id": "sama"
+            },
+            "博物馆": {
+              "py": "bówùguǎn",
+              "en": "museum",
+              "id": "museum"
+            },
+            "刮": {
+              "py": "guā",
+              "en": "to blow (wind)",
+              "id": "bertiup (angin)"
+            },
+            "秋天": {
+              "py": "qiūtiān",
+              "en": "autumn",
+              "id": "musim gugur"
+            },
+            "开放": {
+              "py": "kāifàng",
+              "en": "to open (up)",
+              "id": "membuka (diri)"
+            },
+            "而且": {
+              "py": "érqiě",
+              "en": "and also, moreover",
+              "id": "dan juga, lagi pula"
+            },
+            "产生": {
+              "py": "chǎnshēng",
+              "en": "to arise, to come into being",
+              "id": "timbul, muncul"
+            },
+            "研究": {
+              "py": "yánjiū",
+              "en": "to research",
+              "id": "meneliti"
+            },
+            "只是": {
+              "py": "zhǐshì",
+              "en": "only, just",
+              "id": "hanya, cuma"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 3",
@@ -10936,7 +11048,63 @@
           "G.产生",
           "H.研究",
           "I.只是"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "A strong wind blew all night and the weather suddenly turned cold.",
+            "id": "Angin kencang bertiup semalaman, cuaca langsung jadi dingin."
+          },
+          "answer": [
+            "刮"
+          ],
+          "words": {
+            "刮": {
+              "py": "guā",
+              "en": "to blow (wind)",
+              "id": "bertiup (angin)"
+            },
+            "博物馆": {
+              "py": "bówùguǎn",
+              "en": "museum",
+              "id": "museum"
+            },
+            "一样": {
+              "py": "yíyàng",
+              "en": "same",
+              "id": "sama"
+            },
+            "秋天": {
+              "py": "qiūtiān",
+              "en": "autumn",
+              "id": "musim gugur"
+            },
+            "开放": {
+              "py": "kāifàng",
+              "en": "to open (up)",
+              "id": "membuka (diri)"
+            },
+            "而且": {
+              "py": "érqiě",
+              "en": "and also, moreover",
+              "id": "dan juga, lagi pula"
+            },
+            "产生": {
+              "py": "chǎnshēng",
+              "en": "to arise, to come into being",
+              "id": "timbul, muncul"
+            },
+            "研究": {
+              "py": "yánjiū",
+              "en": "to research",
+              "id": "meneliti"
+            },
+            "只是": {
+              "py": "zhǐshì",
+              "en": "only, just",
+              "id": "hanya, cuma"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 4",
@@ -10962,7 +11130,63 @@
           "G.产生",
           "H.研究",
           "I.只是"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Do you plan to research this city's history?",
+            "id": "Apakah kamu berencana meneliti sejarah kota ini?"
+          },
+          "answer": [
+            "研究"
+          ],
+          "words": {
+            "研究": {
+              "py": "yánjiū",
+              "en": "to research",
+              "id": "meneliti"
+            },
+            "博物馆": {
+              "py": "bówùguǎn",
+              "en": "museum",
+              "id": "museum"
+            },
+            "刮": {
+              "py": "guā",
+              "en": "to blow (wind)",
+              "id": "bertiup (angin)"
+            },
+            "一样": {
+              "py": "yíyàng",
+              "en": "same",
+              "id": "sama"
+            },
+            "秋天": {
+              "py": "qiūtiān",
+              "en": "autumn",
+              "id": "musim gugur"
+            },
+            "开放": {
+              "py": "kāifàng",
+              "en": "to open (up)",
+              "id": "membuka (diri)"
+            },
+            "而且": {
+              "py": "érqiě",
+              "en": "and also, moreover",
+              "id": "dan juga, lagi pula"
+            },
+            "产生": {
+              "py": "chǎnshēng",
+              "en": "to arise, to come into being",
+              "id": "timbul, muncul"
+            },
+            "只是": {
+              "py": "zhǐshì",
+              "en": "only, just",
+              "id": "hanya, cuma"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 5",
@@ -10988,7 +11212,63 @@
           "G.产生",
           "H.研究",
           "I.只是"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "I only know her by acquaintance; I don't know her very well yet.",
+            "id": "Aku cuma kenal dia, belum terlalu memahaminya."
+          },
+          "answer": [
+            "只是"
+          ],
+          "words": {
+            "只是": {
+              "py": "zhǐshì",
+              "en": "only, just",
+              "id": "hanya, cuma"
+            },
+            "博物馆": {
+              "py": "bówùguǎn",
+              "en": "museum",
+              "id": "museum"
+            },
+            "刮": {
+              "py": "guā",
+              "en": "to blow (wind)",
+              "id": "bertiup (angin)"
+            },
+            "一样": {
+              "py": "yíyàng",
+              "en": "same",
+              "id": "sama"
+            },
+            "秋天": {
+              "py": "qiūtiān",
+              "en": "autumn",
+              "id": "musim gugur"
+            },
+            "开放": {
+              "py": "kāifàng",
+              "en": "to open (up)",
+              "id": "membuka (diri)"
+            },
+            "而且": {
+              "py": "érqiě",
+              "en": "and also, moreover",
+              "id": "dan juga, lagi pula"
+            },
+            "产生": {
+              "py": "chǎnshēng",
+              "en": "to arise, to come into being",
+              "id": "timbul, muncul"
+            },
+            "研究": {
+              "py": "yánjiū",
+              "en": "to research",
+              "id": "meneliti"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 6",
@@ -11014,7 +11294,63 @@
           "G.产生",
           "H.研究",
           "I.只是"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Recently I've become interested in Chinese painting and calligraphy.",
+            "id": "Belakangan ini aku jadi tertarik pada lukisan dan kaligrafi Tiongkok."
+          },
+          "answer": [
+            "产生"
+          ],
+          "words": {
+            "产生": {
+              "py": "chǎnshēng",
+              "en": "to arise, to come into being",
+              "id": "timbul, muncul"
+            },
+            "博物馆": {
+              "py": "bówùguǎn",
+              "en": "museum",
+              "id": "museum"
+            },
+            "刮": {
+              "py": "guā",
+              "en": "to blow (wind)",
+              "id": "bertiup (angin)"
+            },
+            "一样": {
+              "py": "yíyàng",
+              "en": "same",
+              "id": "sama"
+            },
+            "秋天": {
+              "py": "qiūtiān",
+              "en": "autumn",
+              "id": "musim gugur"
+            },
+            "开放": {
+              "py": "kāifàng",
+              "en": "to open (up)",
+              "id": "membuka (diri)"
+            },
+            "而且": {
+              "py": "érqiě",
+              "en": "and also, moreover",
+              "id": "dan juga, lagi pula"
+            },
+            "研究": {
+              "py": "yánjiū",
+              "en": "to research",
+              "id": "meneliti"
+            },
+            "只是": {
+              "py": "zhǐshì",
+              "en": "only, just",
+              "id": "hanya, cuma"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 7",
@@ -11040,7 +11376,63 @@
           "G.产生",
           "H.研究",
           "I.只是"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "On weekends I often go to visit the museum.",
+            "id": "Akhir pekan aku sering pergi melihat-lihat museum."
+          },
+          "answer": [
+            "博物馆"
+          ],
+          "words": {
+            "博物馆": {
+              "py": "bówùguǎn",
+              "en": "museum",
+              "id": "museum"
+            },
+            "刮": {
+              "py": "guā",
+              "en": "to blow (wind)",
+              "id": "bertiup (angin)"
+            },
+            "一样": {
+              "py": "yíyàng",
+              "en": "same",
+              "id": "sama"
+            },
+            "秋天": {
+              "py": "qiūtiān",
+              "en": "autumn",
+              "id": "musim gugur"
+            },
+            "开放": {
+              "py": "kāifàng",
+              "en": "to open (up)",
+              "id": "membuka (diri)"
+            },
+            "而且": {
+              "py": "érqiě",
+              "en": "and also, moreover",
+              "id": "dan juga, lagi pula"
+            },
+            "产生": {
+              "py": "chǎnshēng",
+              "en": "to arise, to come into being",
+              "id": "timbul, muncul"
+            },
+            "研究": {
+              "py": "yánjiū",
+              "en": "to research",
+              "id": "meneliti"
+            },
+            "只是": {
+              "py": "zhǐshì",
+              "en": "only, just",
+              "id": "hanya, cuma"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 8",
@@ -11066,7 +11458,63 @@
           "G.产生",
           "H.研究",
           "I.只是"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Since the reform and opening-up, China has changed a lot.",
+            "id": "Setelah reformasi dan keterbukaan, Tiongkok berubah banyak."
+          },
+          "answer": [
+            "开放"
+          ],
+          "words": {
+            "开放": {
+              "py": "kāifàng",
+              "en": "to open (up)",
+              "id": "membuka (diri)"
+            },
+            "博物馆": {
+              "py": "bówùguǎn",
+              "en": "museum",
+              "id": "museum"
+            },
+            "刮": {
+              "py": "guā",
+              "en": "to blow (wind)",
+              "id": "bertiup (angin)"
+            },
+            "一样": {
+              "py": "yíyàng",
+              "en": "same",
+              "id": "sama"
+            },
+            "秋天": {
+              "py": "qiūtiān",
+              "en": "autumn",
+              "id": "musim gugur"
+            },
+            "而且": {
+              "py": "érqiě",
+              "en": "and also, moreover",
+              "id": "dan juga, lagi pula"
+            },
+            "产生": {
+              "py": "chǎnshēng",
+              "en": "to arise, to come into being",
+              "id": "timbul, muncul"
+            },
+            "研究": {
+              "py": "yánjiū",
+              "en": "to research",
+              "id": "meneliti"
+            },
+            "只是": {
+              "py": "zhǐshì",
+              "en": "only, just",
+              "id": "hanya, cuma"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 9",
@@ -11092,7 +11540,63 @@
           "G.产生",
           "H.研究",
           "I.只是"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Winter here is not only cold, it's also often windy.",
+            "id": "Musim dingin di sini bukan cuma dingin, tapi juga sering berangin."
+          },
+          "answer": [
+            "而且"
+          ],
+          "words": {
+            "而且": {
+              "py": "érqiě",
+              "en": "and also, moreover",
+              "id": "dan juga, lagi pula"
+            },
+            "博物馆": {
+              "py": "bówùguǎn",
+              "en": "museum",
+              "id": "museum"
+            },
+            "刮": {
+              "py": "guā",
+              "en": "to blow (wind)",
+              "id": "bertiup (angin)"
+            },
+            "一样": {
+              "py": "yíyàng",
+              "en": "same",
+              "id": "sama"
+            },
+            "秋天": {
+              "py": "qiūtiān",
+              "en": "autumn",
+              "id": "musim gugur"
+            },
+            "开放": {
+              "py": "kāifàng",
+              "en": "to open (up)",
+              "id": "membuka (diri)"
+            },
+            "产生": {
+              "py": "chǎnshēng",
+              "en": "to arise, to come into being",
+              "id": "timbul, muncul"
+            },
+            "研究": {
+              "py": "yánjiū",
+              "en": "to research",
+              "id": "meneliti"
+            },
+            "只是": {
+              "py": "zhǐshì",
+              "en": "only, just",
+              "id": "hanya, cuma"
+            }
+          }
+        }
       },
       {
         "source": "三、用适当的词语填空 · 1",
@@ -11106,6 +11610,28 @@
         "why": {
           "en": "跟 / 比",
           "id": "跟 / 比"
+        },
+        "mean": {
+          "tr": {
+            "en": "A: Is this building as tall as that one? B: No. That building is taller than this one.",
+            "id": "A: Gedung ini sama tingginya dengan gedung itu? B: Tidak. Gedung itu lebih tinggi daripada gedung ini."
+          },
+          "answer": [
+            "跟",
+            "比"
+          ],
+          "words": {
+            "跟": {
+              "py": "gēn",
+              "en": "with; A 跟 B 一样 = A is the same as B",
+              "id": "dengan; A 跟 B 一样 = A sama dengan B"
+            },
+            "比": {
+              "py": "bǐ",
+              "en": "than (comparing)",
+              "id": "daripada (membandingkan)"
+            }
+          }
         }
       },
       {
@@ -11120,6 +11646,28 @@
         "why": {
           "en": "跟 / 比",
           "id": "跟 / 比"
+        },
+        "mean": {
+          "tr": {
+            "en": "A: Is this book as difficult as that one? B: No. This one is a little easier than that one.",
+            "id": "A: Buku ini sama sulitnya dengan yang itu? B: Tidak. Yang ini sedikit lebih mudah daripada yang itu."
+          },
+          "answer": [
+            "跟",
+            "比"
+          ],
+          "words": {
+            "跟": {
+              "py": "gēn",
+              "en": "with; A 跟 B 一样 = A is the same as B",
+              "id": "dengan; A 跟 B 一样 = A sama dengan B"
+            },
+            "比": {
+              "py": "bǐ",
+              "en": "than (comparing)",
+              "id": "daripada (membandingkan)"
+            }
+          }
         }
       },
       {
@@ -11134,6 +11682,28 @@
         "why": {
           "en": "跟 / 比",
           "id": "跟 / 比"
+        },
+        "mean": {
+          "tr": {
+            "en": "A: Is he the same age as you? B: No. I'm one year older than him.",
+            "id": "A: Umurnya sama denganmu? B: Tidak. Aku setahun lebih tua darinya."
+          },
+          "answer": [
+            "跟",
+            "比"
+          ],
+          "words": {
+            "跟": {
+              "py": "gēn",
+              "en": "with; A 跟 B 一样 = A is the same as B",
+              "id": "dengan; A 跟 B 一样 = A sama dengan B"
+            },
+            "比": {
+              "py": "bǐ",
+              "en": "than (comparing)",
+              "id": "daripada (membandingkan)"
+            }
+          }
         }
       },
       {
@@ -11148,6 +11718,22 @@
         "why": {
           "en": "贵",
           "id": "贵"
+        },
+        "mean": {
+          "tr": {
+            "en": "A: Do these two bottles of liquor cost the same? B: No. This one is much more expensive.",
+            "id": "A: Dua botol minuman keras ini sama mahalnya? B: Tidak. Botol ini jauh lebih mahal."
+          },
+          "answer": [
+            "贵"
+          ],
+          "words": {
+            "贵": {
+              "py": "guì",
+              "en": "expensive",
+              "id": "mahal"
+            }
+          }
         }
       },
       {
@@ -11162,6 +11748,22 @@
         "why": {
           "en": "重",
           "id": "重"
+        },
+        "mean": {
+          "tr": {
+            "en": "A: Are these two suitcases equally heavy? B: No. This one is much heavier.",
+            "id": "A: Dua koper ini sama beratnya? B: Tidak. Yang ini jauh lebih berat."
+          },
+          "answer": [
+            "重"
+          ],
+          "words": {
+            "重": {
+              "py": "zhòng",
+              "en": "heavy",
+              "id": "berat"
+            }
+          }
         }
       },
       {
@@ -11176,6 +11778,22 @@
         "why": {
           "en": "冷",
           "id": "冷"
+        },
+        "mean": {
+          "tr": {
+            "en": "A: Are these two places equally cold? B: No. It's much colder here.",
+            "id": "A: Dua tempat ini sama dinginnya? B: Tidak. Di sini jauh lebih dingin."
+          },
+          "answer": [
+            "冷"
+          ],
+          "words": {
+            "冷": {
+              "py": "lěng",
+              "en": "cold",
+              "id": "dingin"
+            }
+          }
         }
       },
       {
@@ -11278,6 +11896,14 @@
         "why": {
           "en": "他写的汉字跟你一样好。\n写的汉字 = the characters he writes.",
           "id": "他写的汉字跟你一样好。\n写的汉字 = 汉字 yang dia tulis."
+        },
+        "mean": {
+          "tr": {
+            "en": "The characters he writes are as good as yours.",
+            "id": "Hanzi yang dia tulis sama bagusnya dengan punyamu."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -11292,6 +11918,14 @@
         "why": {
           "en": "我们班的学生跟他们班一样多。\n一样 goes with 跟, not 比.",
           "id": "我们班的学生跟他们班一样多。\n一样 berpasangan dengan 跟, bukan 比."
+        },
+        "mean": {
+          "tr": {
+            "en": "Our class has as many students as theirs.",
+            "id": "Murid di kelas kami sama banyaknya dengan kelas mereka."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -11307,6 +11941,14 @@
         "why": {
           "en": "爸爸跟妈妈一样，身体很好。\nA 跟 B 一样, not 也.",
           "id": "爸爸跟妈妈一样，身体很好。\nA 跟 B 一样, bukan 也."
+        },
+        "mean": {
+          "tr": {
+            "en": "Dad, like Mom, is in good health.",
+            "id": "Ayah sama seperti Ibu, badannya sehat."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -11322,6 +11964,14 @@
         "why": {
           "en": "今天跟昨天一样冷。\nThe adjective comes after 一样.",
           "id": "今天跟昨天一样冷。\nKata sifat setelah 一样."
+        },
+        "mean": {
+          "tr": {
+            "en": "Today is as cold as yesterday.",
+            "id": "Hari ini sama dinginnya dengan kemarin."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -11337,6 +11987,14 @@
         "why": {
           "en": "我们国家跟中国气候一样。\nName the thing before 一样: 气候一样.",
           "id": "我们国家跟中国气候一样。\nSebut hal-nya sebelum 一样: 气候一样."
+        },
+        "mean": {
+          "tr": {
+            "en": "Our country's climate is the same as China's.",
+            "id": "Iklim negara kami sama dengan Tiongkok."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -11352,6 +12010,14 @@
         "why": {
           "en": "我的自行车颜色跟他的一样红。\n颜色 goes before 跟; 一样 + adj. at the end.",
           "id": "我的自行车颜色跟他的一样红。\n颜色 sebelum 跟; 一样 + adj. di akhir."
+        },
+        "mean": {
+          "tr": {
+            "en": "My bicycle is the same red colour as his.",
+            "id": "Warna sepedaku sama merahnya dengan punya dia."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -11680,7 +12346,73 @@
           "I.发财",
           "J.尤其",
           "K.了"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Autumn here is really nice, neither cold nor hot.",
+            "id": "Musim gugur di sini sungguh enak, tidak dingin dan tidak panas."
+          },
+          "answer": [
+            "真"
+          ],
+          "words": {
+            "真": {
+              "py": "zhēn",
+              "en": "really; true",
+              "id": "sungguh; benar"
+            },
+            "该": {
+              "py": "gāi",
+              "en": "should; it's time to",
+              "id": "seharusnya; sudah waktunya"
+            },
+            "着呢": {
+              "py": "zhene",
+              "en": "really, very (spoken)",
+              "id": "sangat, sekali (lisan)"
+            },
+            "结婚": {
+              "py": "jié hūn",
+              "en": "to get married",
+              "id": "menikah"
+            },
+            "有名": {
+              "py": "yǒumíng",
+              "en": "famous",
+              "id": "terkenal"
+            },
+            "要": {
+              "py": "yào",
+              "en": "about to, going to (要……了)",
+              "id": "akan, sebentar lagi (要……了)"
+            },
+            "爱": {
+              "py": "ài",
+              "en": "to love",
+              "id": "suka, cinta"
+            },
+            "迟到": {
+              "py": "chídào",
+              "en": "to be late",
+              "id": "terlambat"
+            },
+            "发财": {
+              "py": "fā cái",
+              "en": "to get rich",
+              "id": "menjadi kaya"
+            },
+            "尤其": {
+              "py": "yóuqí",
+              "en": "especially",
+              "id": "terutama"
+            },
+            "了": {
+              "py": "le",
+              "en": "done, or something changed",
+              "id": "sudah selesai, atau ada perubahan"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 2",
@@ -11708,7 +12440,73 @@
           "I.发财",
           "J.尤其",
           "K.了"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "I love ice skating, and I also love skiing.",
+            "id": "Aku suka seluncur es, dan juga suka main ski."
+          },
+          "answer": [
+            "爱"
+          ],
+          "words": {
+            "爱": {
+              "py": "ài",
+              "en": "to love",
+              "id": "suka, cinta"
+            },
+            "该": {
+              "py": "gāi",
+              "en": "should; it's time to",
+              "id": "seharusnya; sudah waktunya"
+            },
+            "着呢": {
+              "py": "zhene",
+              "en": "really, very (spoken)",
+              "id": "sangat, sekali (lisan)"
+            },
+            "结婚": {
+              "py": "jié hūn",
+              "en": "to get married",
+              "id": "menikah"
+            },
+            "有名": {
+              "py": "yǒumíng",
+              "en": "famous",
+              "id": "terkenal"
+            },
+            "真": {
+              "py": "zhēn",
+              "en": "really; true",
+              "id": "sungguh; benar"
+            },
+            "要": {
+              "py": "yào",
+              "en": "about to, going to (要……了)",
+              "id": "akan, sebentar lagi (要……了)"
+            },
+            "迟到": {
+              "py": "chídào",
+              "en": "to be late",
+              "id": "terlambat"
+            },
+            "发财": {
+              "py": "fā cái",
+              "en": "to get rich",
+              "id": "menjadi kaya"
+            },
+            "尤其": {
+              "py": "yóuqí",
+              "en": "especially",
+              "id": "terutama"
+            },
+            "了": {
+              "py": "le",
+              "en": "done, or something changed",
+              "id": "sudah selesai, atau ada perubahan"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 3",
@@ -11736,7 +12534,74 @@
           "I.发财",
           "J.尤其",
           "K.了"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "My hometown is a famous scenic area. You can ski in winter and swim in summer. There are many tourists all year round, especially in summer, when a great many people go there to escape the heat.",
+            "id": "Kampung halamanku adalah kawasan wisata yang terkenal. Musim dingin bisa main ski, musim panas bisa berenang. Sepanjang tahun banyak wisatawan, terutama musim panas, saat banyak sekali orang datang untuk menghindari panas."
+          },
+          "answer": [
+            "有名",
+            "尤其"
+          ],
+          "words": {
+            "有名": {
+              "py": "yǒumíng",
+              "en": "famous",
+              "id": "terkenal"
+            },
+            "尤其": {
+              "py": "yóuqí",
+              "en": "especially",
+              "id": "terutama"
+            },
+            "该": {
+              "py": "gāi",
+              "en": "should; it's time to",
+              "id": "seharusnya; sudah waktunya"
+            },
+            "着呢": {
+              "py": "zhene",
+              "en": "really, very (spoken)",
+              "id": "sangat, sekali (lisan)"
+            },
+            "结婚": {
+              "py": "jié hūn",
+              "en": "to get married",
+              "id": "menikah"
+            },
+            "真": {
+              "py": "zhēn",
+              "en": "really; true",
+              "id": "sungguh; benar"
+            },
+            "要": {
+              "py": "yào",
+              "en": "about to, going to (要……了)",
+              "id": "akan, sebentar lagi (要……了)"
+            },
+            "爱": {
+              "py": "ài",
+              "en": "to love",
+              "id": "suka, cinta"
+            },
+            "迟到": {
+              "py": "chídào",
+              "en": "to be late",
+              "id": "terlambat"
+            },
+            "发财": {
+              "py": "fā cái",
+              "en": "to get rich",
+              "id": "menjadi kaya"
+            },
+            "了": {
+              "py": "le",
+              "en": "done, or something changed",
+              "id": "sudah selesai, atau ada perubahan"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 4",
@@ -11764,7 +12629,73 @@
           "I.发财",
           "J.尤其",
           "K.了"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Many families in our area have got rich by running guesthouses.",
+            "id": "Di tempat kami, banyak keluarga jadi kaya dengan mengelola penginapan."
+          },
+          "answer": [
+            "发财"
+          ],
+          "words": {
+            "发财": {
+              "py": "fā cái",
+              "en": "to get rich",
+              "id": "menjadi kaya"
+            },
+            "该": {
+              "py": "gāi",
+              "en": "should; it's time to",
+              "id": "seharusnya; sudah waktunya"
+            },
+            "着呢": {
+              "py": "zhene",
+              "en": "really, very (spoken)",
+              "id": "sangat, sekali (lisan)"
+            },
+            "结婚": {
+              "py": "jié hūn",
+              "en": "to get married",
+              "id": "menikah"
+            },
+            "有名": {
+              "py": "yǒumíng",
+              "en": "famous",
+              "id": "terkenal"
+            },
+            "真": {
+              "py": "zhēn",
+              "en": "really; true",
+              "id": "sungguh; benar"
+            },
+            "要": {
+              "py": "yào",
+              "en": "about to, going to (要……了)",
+              "id": "akan, sebentar lagi (要……了)"
+            },
+            "爱": {
+              "py": "ài",
+              "en": "to love",
+              "id": "suka, cinta"
+            },
+            "迟到": {
+              "py": "chídào",
+              "en": "to be late",
+              "id": "terlambat"
+            },
+            "尤其": {
+              "py": "yóuqí",
+              "en": "especially",
+              "id": "terutama"
+            },
+            "了": {
+              "py": "le",
+              "en": "done, or something changed",
+              "id": "sudah selesai, atau ada perubahan"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 5",
@@ -11792,7 +12723,73 @@
           "I.发财",
           "J.尤其",
           "K.了"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Autumn has come, and the leaves on the trees have all turned red.",
+            "id": "Musim gugur sudah tiba, daun-daun di pohon semuanya jadi merah."
+          },
+          "answer": [
+            "了"
+          ],
+          "words": {
+            "了": {
+              "py": "le",
+              "en": "done, or something changed",
+              "id": "sudah selesai, atau ada perubahan"
+            },
+            "该": {
+              "py": "gāi",
+              "en": "should; it's time to",
+              "id": "seharusnya; sudah waktunya"
+            },
+            "着呢": {
+              "py": "zhene",
+              "en": "really, very (spoken)",
+              "id": "sangat, sekali (lisan)"
+            },
+            "结婚": {
+              "py": "jié hūn",
+              "en": "to get married",
+              "id": "menikah"
+            },
+            "有名": {
+              "py": "yǒumíng",
+              "en": "famous",
+              "id": "terkenal"
+            },
+            "真": {
+              "py": "zhēn",
+              "en": "really; true",
+              "id": "sungguh; benar"
+            },
+            "要": {
+              "py": "yào",
+              "en": "about to, going to (要……了)",
+              "id": "akan, sebentar lagi (要……了)"
+            },
+            "爱": {
+              "py": "ài",
+              "en": "to love",
+              "id": "suka, cinta"
+            },
+            "迟到": {
+              "py": "chídào",
+              "en": "to be late",
+              "id": "terlambat"
+            },
+            "发财": {
+              "py": "fā cái",
+              "en": "to get rich",
+              "id": "menjadi kaya"
+            },
+            "尤其": {
+              "py": "yóuqí",
+              "en": "especially",
+              "id": "terutama"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 6",
@@ -11820,7 +12817,73 @@
           "I.发财",
           "J.尤其",
           "K.了"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "My older sister is getting married next month.",
+            "id": "Bulan depan kakak perempuanku akan menikah."
+          },
+          "answer": [
+            "结婚"
+          ],
+          "words": {
+            "结婚": {
+              "py": "jié hūn",
+              "en": "to get married",
+              "id": "menikah"
+            },
+            "该": {
+              "py": "gāi",
+              "en": "should; it's time to",
+              "id": "seharusnya; sudah waktunya"
+            },
+            "着呢": {
+              "py": "zhene",
+              "en": "really, very (spoken)",
+              "id": "sangat, sekali (lisan)"
+            },
+            "有名": {
+              "py": "yǒumíng",
+              "en": "famous",
+              "id": "terkenal"
+            },
+            "真": {
+              "py": "zhēn",
+              "en": "really; true",
+              "id": "sungguh; benar"
+            },
+            "要": {
+              "py": "yào",
+              "en": "about to, going to (要……了)",
+              "id": "akan, sebentar lagi (要……了)"
+            },
+            "爱": {
+              "py": "ài",
+              "en": "to love",
+              "id": "suka, cinta"
+            },
+            "迟到": {
+              "py": "chídào",
+              "en": "to be late",
+              "id": "terlambat"
+            },
+            "发财": {
+              "py": "fā cái",
+              "en": "to get rich",
+              "id": "menjadi kaya"
+            },
+            "尤其": {
+              "py": "yóuqí",
+              "en": "especially",
+              "id": "terutama"
+            },
+            "了": {
+              "py": "le",
+              "en": "done, or something changed",
+              "id": "sudah selesai, atau ada perubahan"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 7",
@@ -11848,7 +12911,73 @@
           "I.发财",
           "J.尤其",
           "K.了"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Let's go quickly, we're going to be late.",
+            "id": "Ayo cepat jalan, kita bakal terlambat."
+          },
+          "answer": [
+            "要"
+          ],
+          "words": {
+            "要": {
+              "py": "yào",
+              "en": "about to, going to (要……了)",
+              "id": "akan, sebentar lagi (要……了)"
+            },
+            "该": {
+              "py": "gāi",
+              "en": "should; it's time to",
+              "id": "seharusnya; sudah waktunya"
+            },
+            "着呢": {
+              "py": "zhene",
+              "en": "really, very (spoken)",
+              "id": "sangat, sekali (lisan)"
+            },
+            "结婚": {
+              "py": "jié hūn",
+              "en": "to get married",
+              "id": "menikah"
+            },
+            "有名": {
+              "py": "yǒumíng",
+              "en": "famous",
+              "id": "terkenal"
+            },
+            "真": {
+              "py": "zhēn",
+              "en": "really; true",
+              "id": "sungguh; benar"
+            },
+            "爱": {
+              "py": "ài",
+              "en": "to love",
+              "id": "suka, cinta"
+            },
+            "迟到": {
+              "py": "chídào",
+              "en": "to be late",
+              "id": "terlambat"
+            },
+            "发财": {
+              "py": "fā cái",
+              "en": "to get rich",
+              "id": "menjadi kaya"
+            },
+            "尤其": {
+              "py": "yóuqí",
+              "en": "especially",
+              "id": "terutama"
+            },
+            "了": {
+              "py": "le",
+              "en": "done, or something changed",
+              "id": "sudah selesai, atau ada perubahan"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 8",
@@ -11876,7 +13005,73 @@
           "I.发财",
           "J.尤其",
           "K.了"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Sorry, I'm late.",
+            "id": "Maaf, aku terlambat."
+          },
+          "answer": [
+            "迟到"
+          ],
+          "words": {
+            "迟到": {
+              "py": "chídào",
+              "en": "to be late",
+              "id": "terlambat"
+            },
+            "该": {
+              "py": "gāi",
+              "en": "should; it's time to",
+              "id": "seharusnya; sudah waktunya"
+            },
+            "着呢": {
+              "py": "zhene",
+              "en": "really, very (spoken)",
+              "id": "sangat, sekali (lisan)"
+            },
+            "结婚": {
+              "py": "jié hūn",
+              "en": "to get married",
+              "id": "menikah"
+            },
+            "有名": {
+              "py": "yǒumíng",
+              "en": "famous",
+              "id": "terkenal"
+            },
+            "真": {
+              "py": "zhēn",
+              "en": "really; true",
+              "id": "sungguh; benar"
+            },
+            "要": {
+              "py": "yào",
+              "en": "about to, going to (要……了)",
+              "id": "akan, sebentar lagi (要……了)"
+            },
+            "爱": {
+              "py": "ài",
+              "en": "to love",
+              "id": "suka, cinta"
+            },
+            "发财": {
+              "py": "fā cái",
+              "en": "to get rich",
+              "id": "menjadi kaya"
+            },
+            "尤其": {
+              "py": "yóuqí",
+              "en": "especially",
+              "id": "terutama"
+            },
+            "了": {
+              "py": "le",
+              "en": "done, or something changed",
+              "id": "sudah selesai, atau ada perubahan"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 9",
@@ -11904,7 +13099,73 @@
           "I.发财",
           "J.尤其",
           "K.了"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Don't worry, it's still early.",
+            "id": "Jangan buru-buru, masih pagi kok (waktunya masih lama)."
+          },
+          "answer": [
+            "着呢"
+          ],
+          "words": {
+            "着呢": {
+              "py": "zhene",
+              "en": "really, very (spoken)",
+              "id": "sangat, sekali (lisan)"
+            },
+            "该": {
+              "py": "gāi",
+              "en": "should; it's time to",
+              "id": "seharusnya; sudah waktunya"
+            },
+            "结婚": {
+              "py": "jié hūn",
+              "en": "to get married",
+              "id": "menikah"
+            },
+            "有名": {
+              "py": "yǒumíng",
+              "en": "famous",
+              "id": "terkenal"
+            },
+            "真": {
+              "py": "zhēn",
+              "en": "really; true",
+              "id": "sungguh; benar"
+            },
+            "要": {
+              "py": "yào",
+              "en": "about to, going to (要……了)",
+              "id": "akan, sebentar lagi (要……了)"
+            },
+            "爱": {
+              "py": "ài",
+              "en": "to love",
+              "id": "suka, cinta"
+            },
+            "迟到": {
+              "py": "chídào",
+              "en": "to be late",
+              "id": "terlambat"
+            },
+            "发财": {
+              "py": "fā cái",
+              "en": "to get rich",
+              "id": "menjadi kaya"
+            },
+            "尤其": {
+              "py": "yóuqí",
+              "en": "especially",
+              "id": "terutama"
+            },
+            "了": {
+              "py": "le",
+              "en": "done, or something changed",
+              "id": "sudah selesai, atau ada perubahan"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 10",
@@ -11932,7 +13193,73 @@
           "I.发财",
           "J.尤其",
           "K.了"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Isn't it time to change your watch's battery?",
+            "id": "Bukankah jam tanganmu sudah waktunya ganti baterai?"
+          },
+          "answer": [
+            "该"
+          ],
+          "words": {
+            "该": {
+              "py": "gāi",
+              "en": "should; it's time to",
+              "id": "seharusnya; sudah waktunya"
+            },
+            "着呢": {
+              "py": "zhene",
+              "en": "really, very (spoken)",
+              "id": "sangat, sekali (lisan)"
+            },
+            "结婚": {
+              "py": "jié hūn",
+              "en": "to get married",
+              "id": "menikah"
+            },
+            "有名": {
+              "py": "yǒumíng",
+              "en": "famous",
+              "id": "terkenal"
+            },
+            "真": {
+              "py": "zhēn",
+              "en": "really; true",
+              "id": "sungguh; benar"
+            },
+            "要": {
+              "py": "yào",
+              "en": "about to, going to (要……了)",
+              "id": "akan, sebentar lagi (要……了)"
+            },
+            "爱": {
+              "py": "ài",
+              "en": "to love",
+              "id": "suka, cinta"
+            },
+            "迟到": {
+              "py": "chídào",
+              "en": "to be late",
+              "id": "terlambat"
+            },
+            "发财": {
+              "py": "fā cái",
+              "en": "to get rich",
+              "id": "menjadi kaya"
+            },
+            "尤其": {
+              "py": "yóuqí",
+              "en": "especially",
+              "id": "terutama"
+            },
+            "了": {
+              "py": "le",
+              "en": "done, or something changed",
+              "id": "sudah selesai, atau ada perubahan"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (就 / 快) · 1",
@@ -11950,7 +13277,28 @@
         "bank": [
           "就",
           "快"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Look, it's about to rain. Let's go quickly.",
+            "id": "Lihat, sebentar lagi hujan. Ayo kita cepat pergi."
+          },
+          "answer": [
+            "快"
+          ],
+          "words": {
+            "快": {
+              "py": "kuài",
+              "en": "about to (快……了); quickly",
+              "id": "hampir (快……了); cepat"
+            },
+            "就": {
+              "py": "jiù",
+              "en": "soon, already, then",
+              "id": "segera, sudah, langsung"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (就 / 快) · 2",
@@ -11968,7 +13316,28 @@
         "bank": [
           "就",
           "快"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "She's coming back tomorrow.",
+            "id": "Besok dia sudah akan kembali."
+          },
+          "answer": [
+            "就"
+          ],
+          "words": {
+            "就": {
+              "py": "jiù",
+              "en": "soon, already, then",
+              "id": "segera, sudah, langsung"
+            },
+            "快": {
+              "py": "kuài",
+              "en": "about to (快……了); quickly",
+              "id": "hampir (快……了); cepat"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (就 / 快) · 3",
@@ -11986,7 +13355,28 @@
         "bank": [
           "就",
           "快"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "We're about to set off. Why aren't you hurrying yet?",
+            "id": "Sebentar lagi berangkat, kenapa kamu belum buru-buru juga?"
+          },
+          "answer": [
+            "就"
+          ],
+          "words": {
+            "就": {
+              "py": "jiù",
+              "en": "soon, already, then",
+              "id": "segera, sudah, langsung"
+            },
+            "快": {
+              "py": "kuài",
+              "en": "about to (快……了); quickly",
+              "id": "hampir (快……了); cepat"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (就 / 快) · 4",
@@ -12004,7 +13394,28 @@
         "bank": [
           "就",
           "快"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "She's almost become a football fanatic; she even skips class to watch football.",
+            "id": "Dia hampir jadi maniak sepak bola, sampai bolos kelas demi menonton bola."
+          },
+          "answer": [
+            "快"
+          ],
+          "words": {
+            "快": {
+              "py": "kuài",
+              "en": "about to (快……了); quickly",
+              "id": "hampir (快……了); cepat"
+            },
+            "就": {
+              "py": "jiù",
+              "en": "soon, already, then",
+              "id": "segera, sudah, langsung"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (就 / 快) · 5",
@@ -12022,7 +13433,28 @@
         "bank": [
           "就",
           "快"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "This morning I got up as early as six.",
+            "id": "Tadi pagi jam enam aku sudah bangun."
+          },
+          "answer": [
+            "就"
+          ],
+          "words": {
+            "就": {
+              "py": "jiù",
+              "en": "soon, already, then",
+              "id": "segera, sudah, langsung"
+            },
+            "快": {
+              "py": "kuài",
+              "en": "about to (快……了); quickly",
+              "id": "hampir (快……了); cepat"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (就 / 快) · 6",
@@ -12040,7 +13472,28 @@
         "bank": [
           "就",
           "快"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Winter is here; you'd better go and buy a down jacket soon.",
+            "id": "Musim dingin sudah tiba, sebaiknya kamu cepat pergi beli jaket bulu angsa."
+          },
+          "answer": [
+            "快"
+          ],
+          "words": {
+            "快": {
+              "py": "kuài",
+              "en": "about to (快……了); quickly",
+              "id": "hampir (快……了); cepat"
+            },
+            "就": {
+              "py": "jiù",
+              "en": "soon, already, then",
+              "id": "segera, sudah, langsung"
+            }
+          }
+        }
       },
       {
         "source": "四、完成句子 · 1",
@@ -12164,6 +13617,14 @@
         "why": {
           "en": "下个月姐姐就要结婚了。\nTime word → 就要, and 就要 goes after the subject.",
           "id": "下个月姐姐就要结婚了。\nAda kata waktu → 就要, dan 就要 setelah subjek."
+        },
+        "mean": {
+          "tr": {
+            "en": "My older sister is getting married next month.",
+            "id": "Bulan depan kakak perempuanku akan menikah."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -12178,6 +13639,14 @@
         "why": {
           "en": "我们八点就要上课了。\nA clock time → 就要, not 快要.",
           "id": "我们八点就要上课了。\nAda jam → 就要, bukan 快要."
+        },
+        "mean": {
+          "tr": {
+            "en": "Our class starts at eight.",
+            "id": "Jam delapan kita akan mulai kelas."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -12192,6 +13661,14 @@
         "why": {
           "en": "天气要冷了，我该买冬天的衣服了。\n要 goes after the subject: 天气要冷了; 该……了 for 'it's time to'.",
           "id": "天气要冷了，我该买冬天的衣服了。\n要 setelah subjek: 天气要冷了; 该……了 untuk 'sudah waktunya'."
+        },
+        "mean": {
+          "tr": {
+            "en": "The weather is about to turn cold; I should buy winter clothes.",
+            "id": "Cuaca akan jadi dingin, aku sudah harus beli baju musim dingin."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -12206,6 +13683,14 @@
         "why": {
           "en": "听说我要回国了，妈妈很高兴。\nMum is happy now, not 'about to be happy'.",
           "id": "听说我要回国了，妈妈很高兴。\nIbu senang sekarang, bukan 'akan senang'."
+        },
+        "mean": {
+          "tr": {
+            "en": "Mom is very happy to hear that I'm about to go back to my country.",
+            "id": "Mendengar aku akan pulang ke negaraku, Ibu sangat senang."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -12220,6 +13705,14 @@
         "why": {
           "en": "姐姐跟一个公司职员结婚了。\n结婚 takes no object: 跟 + someone + 结婚.",
           "id": "姐姐跟一个公司职员结婚了。\n结婚 tidak bisa diberi objek: 跟 + orang + 结婚."
+        },
+        "mean": {
+          "tr": {
+            "en": "My older sister married a company employee.",
+            "id": "Kakak perempuanku menikah dengan seorang karyawan perusahaan."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -12234,6 +13727,14 @@
         "why": {
           "en": "她是一个很好的老师，我们都很爱她。\n真 can't stand before a noun with 的 like this; use 很.",
           "id": "她是一个很好的老师，我们都很爱她。\n真 tidak dipakai di depan kata benda dengan 的 begini; pakai 很."
+        },
+        "mean": {
+          "tr": {
+            "en": "She is a very good teacher; we all love her.",
+            "id": "Dia guru yang sangat baik, kami semua menyayanginya."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -12657,7 +14158,68 @@
           "H.清楚",
           "I.要求",
           "J.大约"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Could I trouble you to take him a piece of clothing?",
+            "id": "Boleh merepotkanmu untuk membawakan dia sepotong baju?"
+          },
+          "answer": [
+            "麻烦"
+          ],
+          "words": {
+            "麻烦": {
+              "py": "máfan",
+              "en": "to trouble, to ask a favour; troublesome",
+              "id": "merepotkan, minta tolong; repot"
+            },
+            "准时": {
+              "py": "zhǔnshí",
+              "en": "punctually, on time",
+              "id": "tepat waktu"
+            },
+            "取": {
+              "py": "qǔ",
+              "en": "to fetch, to collect",
+              "id": "mengambil"
+            },
+            "拿": {
+              "py": "ná",
+              "en": "to take, to get",
+              "id": "mengambil, membawa"
+            },
+            "参观": {
+              "py": "cānguān",
+              "en": "to visit (a place)",
+              "id": "mengunjungi (tempat)"
+            },
+            "去": {
+              "py": "qù",
+              "en": "to go (away from the speaker)",
+              "id": "pergi (menjauhi pembicara)"
+            },
+            "顺便": {
+              "py": "shùnbiàn",
+              "en": "on the way, while at it",
+              "id": "sekalian"
+            },
+            "清楚": {
+              "py": "qīngchu",
+              "en": "clear",
+              "id": "jelas"
+            },
+            "要求": {
+              "py": "yāoqiú",
+              "en": "to require; requirement",
+              "id": "menuntut; tuntutan"
+            },
+            "大约": {
+              "py": "dàyuē",
+              "en": "about, roughly",
+              "id": "kira-kira"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 2",
@@ -12684,7 +14246,68 @@
           "H.清楚",
           "I.要求",
           "J.大约"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Teacher Lin has gone to Taiwan for a teaching seminar.",
+            "id": "Guru Lin pergi ke Taiwan untuk menghadiri seminar pengajaran."
+          },
+          "answer": [
+            "去"
+          ],
+          "words": {
+            "去": {
+              "py": "qù",
+              "en": "to go (away from the speaker)",
+              "id": "pergi (menjauhi pembicara)"
+            },
+            "准时": {
+              "py": "zhǔnshí",
+              "en": "punctually, on time",
+              "id": "tepat waktu"
+            },
+            "取": {
+              "py": "qǔ",
+              "en": "to fetch, to collect",
+              "id": "mengambil"
+            },
+            "麻烦": {
+              "py": "máfan",
+              "en": "to trouble, to ask a favour; troublesome",
+              "id": "merepotkan, minta tolong; repot"
+            },
+            "拿": {
+              "py": "ná",
+              "en": "to take, to get",
+              "id": "mengambil, membawa"
+            },
+            "参观": {
+              "py": "cānguān",
+              "en": "to visit (a place)",
+              "id": "mengunjungi (tempat)"
+            },
+            "顺便": {
+              "py": "shùnbiàn",
+              "en": "on the way, while at it",
+              "id": "sekalian"
+            },
+            "清楚": {
+              "py": "qīngchu",
+              "en": "clear",
+              "id": "jelas"
+            },
+            "要求": {
+              "py": "yāoqiú",
+              "en": "to require; requirement",
+              "id": "menuntut; tuntutan"
+            },
+            "大约": {
+              "py": "dàyuē",
+              "en": "about, roughly",
+              "id": "kira-kira"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 3",
@@ -12711,7 +14334,68 @@
           "H.清楚",
           "I.要求",
           "J.大约"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "I went into town to see an exhibition and bought this picture album on the way. What do you think of it?",
+            "id": "Aku ke kota untuk melihat pameran, sekalian beli buku gambar ini. Menurutmu bagaimana?"
+          },
+          "answer": [
+            "顺便"
+          ],
+          "words": {
+            "顺便": {
+              "py": "shùnbiàn",
+              "en": "on the way, while at it",
+              "id": "sekalian"
+            },
+            "准时": {
+              "py": "zhǔnshí",
+              "en": "punctually, on time",
+              "id": "tepat waktu"
+            },
+            "取": {
+              "py": "qǔ",
+              "en": "to fetch, to collect",
+              "id": "mengambil"
+            },
+            "麻烦": {
+              "py": "máfan",
+              "en": "to trouble, to ask a favour; troublesome",
+              "id": "merepotkan, minta tolong; repot"
+            },
+            "拿": {
+              "py": "ná",
+              "en": "to take, to get",
+              "id": "mengambil, membawa"
+            },
+            "参观": {
+              "py": "cānguān",
+              "en": "to visit (a place)",
+              "id": "mengunjungi (tempat)"
+            },
+            "去": {
+              "py": "qù",
+              "en": "to go (away from the speaker)",
+              "id": "pergi (menjauhi pembicara)"
+            },
+            "清楚": {
+              "py": "qīngchu",
+              "en": "clear",
+              "id": "jelas"
+            },
+            "要求": {
+              "py": "yāoqiú",
+              "en": "to require; requirement",
+              "id": "menuntut; tuntutan"
+            },
+            "大约": {
+              "py": "dàyuē",
+              "en": "about, roughly",
+              "id": "kira-kira"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 4",
@@ -12738,7 +14422,68 @@
           "H.清楚",
           "I.要求",
           "J.大约"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "There are so many people visiting the exhibition today!",
+            "id": "Hari ini orang yang mengunjungi pameran banyak sekali!"
+          },
+          "answer": [
+            "参观"
+          ],
+          "words": {
+            "参观": {
+              "py": "cānguān",
+              "en": "to visit (a place)",
+              "id": "mengunjungi (tempat)"
+            },
+            "准时": {
+              "py": "zhǔnshí",
+              "en": "punctually, on time",
+              "id": "tepat waktu"
+            },
+            "取": {
+              "py": "qǔ",
+              "en": "to fetch, to collect",
+              "id": "mengambil"
+            },
+            "麻烦": {
+              "py": "máfan",
+              "en": "to trouble, to ask a favour; troublesome",
+              "id": "merepotkan, minta tolong; repot"
+            },
+            "拿": {
+              "py": "ná",
+              "en": "to take, to get",
+              "id": "mengambil, membawa"
+            },
+            "去": {
+              "py": "qù",
+              "en": "to go (away from the speaker)",
+              "id": "pergi (menjauhi pembicara)"
+            },
+            "顺便": {
+              "py": "shùnbiàn",
+              "en": "on the way, while at it",
+              "id": "sekalian"
+            },
+            "清楚": {
+              "py": "qīngchu",
+              "en": "clear",
+              "id": "jelas"
+            },
+            "要求": {
+              "py": "yāoqiú",
+              "en": "to require; requirement",
+              "id": "menuntut; tuntutan"
+            },
+            "大约": {
+              "py": "dàyuē",
+              "en": "about, roughly",
+              "id": "kira-kira"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 5",
@@ -12765,7 +14510,68 @@
           "H.清楚",
           "I.要求",
           "J.大约"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "The teacher said there's a visit tomorrow, but I didn't hear clearly whether it's in the morning or the afternoon.",
+            "id": "Guru bilang besok ada kunjungan, tapi perginya pagi atau sore, aku tidak dengar dengan jelas."
+          },
+          "answer": [
+            "清楚"
+          ],
+          "words": {
+            "清楚": {
+              "py": "qīngchu",
+              "en": "clear",
+              "id": "jelas"
+            },
+            "准时": {
+              "py": "zhǔnshí",
+              "en": "punctually, on time",
+              "id": "tepat waktu"
+            },
+            "取": {
+              "py": "qǔ",
+              "en": "to fetch, to collect",
+              "id": "mengambil"
+            },
+            "麻烦": {
+              "py": "máfan",
+              "en": "to trouble, to ask a favour; troublesome",
+              "id": "merepotkan, minta tolong; repot"
+            },
+            "拿": {
+              "py": "ná",
+              "en": "to take, to get",
+              "id": "mengambil, membawa"
+            },
+            "参观": {
+              "py": "cānguān",
+              "en": "to visit (a place)",
+              "id": "mengunjungi (tempat)"
+            },
+            "去": {
+              "py": "qù",
+              "en": "to go (away from the speaker)",
+              "id": "pergi (menjauhi pembicara)"
+            },
+            "顺便": {
+              "py": "shùnbiàn",
+              "en": "on the way, while at it",
+              "id": "sekalian"
+            },
+            "要求": {
+              "py": "yāoqiú",
+              "en": "to require; requirement",
+              "id": "menuntut; tuntutan"
+            },
+            "大约": {
+              "py": "dàyuē",
+              "en": "about, roughly",
+              "id": "kira-kira"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 6",
@@ -12792,7 +14598,68 @@
           "H.清楚",
           "I.要求",
           "J.大约"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "She went back to the dorm to get her phone. Let's wait for her a while.",
+            "id": "Dia kembali ke asrama untuk mengambil HP, kita tunggu dia sebentar ya."
+          },
+          "answer": [
+            "拿"
+          ],
+          "words": {
+            "拿": {
+              "py": "ná",
+              "en": "to take, to get",
+              "id": "mengambil, membawa"
+            },
+            "准时": {
+              "py": "zhǔnshí",
+              "en": "punctually, on time",
+              "id": "tepat waktu"
+            },
+            "取": {
+              "py": "qǔ",
+              "en": "to fetch, to collect",
+              "id": "mengambil"
+            },
+            "麻烦": {
+              "py": "máfan",
+              "en": "to trouble, to ask a favour; troublesome",
+              "id": "merepotkan, minta tolong; repot"
+            },
+            "参观": {
+              "py": "cānguān",
+              "en": "to visit (a place)",
+              "id": "mengunjungi (tempat)"
+            },
+            "去": {
+              "py": "qù",
+              "en": "to go (away from the speaker)",
+              "id": "pergi (menjauhi pembicara)"
+            },
+            "顺便": {
+              "py": "shùnbiàn",
+              "en": "on the way, while at it",
+              "id": "sekalian"
+            },
+            "清楚": {
+              "py": "qīngchu",
+              "en": "clear",
+              "id": "jelas"
+            },
+            "要求": {
+              "py": "yāoqiú",
+              "en": "to require; requirement",
+              "id": "menuntut; tuntutan"
+            },
+            "大约": {
+              "py": "dàyuē",
+              "en": "about, roughly",
+              "id": "kira-kira"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 7",
@@ -12819,7 +14686,68 @@
           "H.清楚",
           "I.要求",
           "J.大约"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "I'm going to the bank now to withdraw money. Come with me.",
+            "id": "Sekarang aku mau ke bank ambil uang, ayo ikut aku."
+          },
+          "answer": [
+            "取"
+          ],
+          "words": {
+            "取": {
+              "py": "qǔ",
+              "en": "to fetch, to collect",
+              "id": "mengambil"
+            },
+            "准时": {
+              "py": "zhǔnshí",
+              "en": "punctually, on time",
+              "id": "tepat waktu"
+            },
+            "麻烦": {
+              "py": "máfan",
+              "en": "to trouble, to ask a favour; troublesome",
+              "id": "merepotkan, minta tolong; repot"
+            },
+            "拿": {
+              "py": "ná",
+              "en": "to take, to get",
+              "id": "mengambil, membawa"
+            },
+            "参观": {
+              "py": "cānguān",
+              "en": "to visit (a place)",
+              "id": "mengunjungi (tempat)"
+            },
+            "去": {
+              "py": "qù",
+              "en": "to go (away from the speaker)",
+              "id": "pergi (menjauhi pembicara)"
+            },
+            "顺便": {
+              "py": "shùnbiàn",
+              "en": "on the way, while at it",
+              "id": "sekalian"
+            },
+            "清楚": {
+              "py": "qīngchu",
+              "en": "clear",
+              "id": "jelas"
+            },
+            "要求": {
+              "py": "yāoqiú",
+              "en": "to require; requirement",
+              "id": "menuntut; tuntutan"
+            },
+            "大约": {
+              "py": "dàyuē",
+              "en": "about, roughly",
+              "id": "kira-kira"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 8",
@@ -12846,7 +14774,68 @@
           "H.清楚",
           "I.要求",
           "J.大约"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "The teacher arrives at the classroom punctually at 7:50 every day.",
+            "id": "Setiap hari guru tiba di kelas tepat jam 7.50."
+          },
+          "answer": [
+            "准时"
+          ],
+          "words": {
+            "准时": {
+              "py": "zhǔnshí",
+              "en": "punctually, on time",
+              "id": "tepat waktu"
+            },
+            "取": {
+              "py": "qǔ",
+              "en": "to fetch, to collect",
+              "id": "mengambil"
+            },
+            "麻烦": {
+              "py": "máfan",
+              "en": "to trouble, to ask a favour; troublesome",
+              "id": "merepotkan, minta tolong; repot"
+            },
+            "拿": {
+              "py": "ná",
+              "en": "to take, to get",
+              "id": "mengambil, membawa"
+            },
+            "参观": {
+              "py": "cānguān",
+              "en": "to visit (a place)",
+              "id": "mengunjungi (tempat)"
+            },
+            "去": {
+              "py": "qù",
+              "en": "to go (away from the speaker)",
+              "id": "pergi (menjauhi pembicara)"
+            },
+            "顺便": {
+              "py": "shùnbiàn",
+              "en": "on the way, while at it",
+              "id": "sekalian"
+            },
+            "清楚": {
+              "py": "qīngchu",
+              "en": "clear",
+              "id": "jelas"
+            },
+            "要求": {
+              "py": "yāoqiú",
+              "en": "to require; requirement",
+              "id": "menuntut; tuntutan"
+            },
+            "大约": {
+              "py": "dàyuē",
+              "en": "about, roughly",
+              "id": "kira-kira"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 9",
@@ -12873,7 +14862,68 @@
           "H.清楚",
           "I.要求",
           "J.大约"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "The teacher requires us to listen, read, speak and write a lot.",
+            "id": "Guru meminta kami banyak mendengar, membaca, berbicara, dan menulis."
+          },
+          "answer": [
+            "要求"
+          ],
+          "words": {
+            "要求": {
+              "py": "yāoqiú",
+              "en": "to require; requirement",
+              "id": "menuntut; tuntutan"
+            },
+            "准时": {
+              "py": "zhǔnshí",
+              "en": "punctually, on time",
+              "id": "tepat waktu"
+            },
+            "取": {
+              "py": "qǔ",
+              "en": "to fetch, to collect",
+              "id": "mengambil"
+            },
+            "麻烦": {
+              "py": "máfan",
+              "en": "to trouble, to ask a favour; troublesome",
+              "id": "merepotkan, minta tolong; repot"
+            },
+            "拿": {
+              "py": "ná",
+              "en": "to take, to get",
+              "id": "mengambil, membawa"
+            },
+            "参观": {
+              "py": "cānguān",
+              "en": "to visit (a place)",
+              "id": "mengunjungi (tempat)"
+            },
+            "去": {
+              "py": "qù",
+              "en": "to go (away from the speaker)",
+              "id": "pergi (menjauhi pembicara)"
+            },
+            "顺便": {
+              "py": "shùnbiàn",
+              "en": "on the way, while at it",
+              "id": "sekalian"
+            },
+            "清楚": {
+              "py": "qīngchu",
+              "en": "clear",
+              "id": "jelas"
+            },
+            "大约": {
+              "py": "dàyuē",
+              "en": "about, roughly",
+              "id": "kira-kira"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 10",
@@ -12900,7 +14950,68 @@
           "H.清楚",
           "I.要求",
           "J.大约"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Today's homework took me about two hours to finish.",
+            "id": "PR hari ini kukerjakan kira-kira dua jam baru selesai."
+          },
+          "answer": [
+            "大约"
+          ],
+          "words": {
+            "大约": {
+              "py": "dàyuē",
+              "en": "about, roughly",
+              "id": "kira-kira"
+            },
+            "准时": {
+              "py": "zhǔnshí",
+              "en": "punctually, on time",
+              "id": "tepat waktu"
+            },
+            "取": {
+              "py": "qǔ",
+              "en": "to fetch, to collect",
+              "id": "mengambil"
+            },
+            "麻烦": {
+              "py": "máfan",
+              "en": "to trouble, to ask a favour; troublesome",
+              "id": "merepotkan, minta tolong; repot"
+            },
+            "拿": {
+              "py": "ná",
+              "en": "to take, to get",
+              "id": "mengambil, membawa"
+            },
+            "参观": {
+              "py": "cānguān",
+              "en": "to visit (a place)",
+              "id": "mengunjungi (tempat)"
+            },
+            "去": {
+              "py": "qù",
+              "en": "to go (away from the speaker)",
+              "id": "pergi (menjauhi pembicara)"
+            },
+            "顺便": {
+              "py": "shùnbiàn",
+              "en": "on the way, while at it",
+              "id": "sekalian"
+            },
+            "清楚": {
+              "py": "qīngchu",
+              "en": "clear",
+              "id": "jelas"
+            },
+            "要求": {
+              "py": "yāoqiú",
+              "en": "to require; requirement",
+              "id": "menuntut; tuntutan"
+            }
+          }
+        }
       },
       {
         "source": "三、用“来”或“去”填空 · 1",
@@ -12918,7 +15029,28 @@
         "bank": [
           "来",
           "去"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "He just went past here (away from me).",
+            "id": "Dia baru saja lewat dari tempatku ini (menjauh)."
+          },
+          "answer": [
+            "去"
+          ],
+          "words": {
+            "去": {
+              "py": "qù",
+              "en": "to go (away from the speaker)",
+              "id": "pergi (menjauhi pembicara)"
+            },
+            "来": {
+              "py": "lái",
+              "en": "to come (towards the speaker)",
+              "id": "datang (mendekati pembicara)"
+            }
+          }
+        }
       },
       {
         "source": "三、用“来”或“去”填空 · 2",
@@ -12936,7 +15068,28 @@
         "bank": [
           "来",
           "去"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "I saw her just go into the library.",
+            "id": "Aku lihat dia baru saja masuk ke perpustakaan."
+          },
+          "answer": [
+            "去"
+          ],
+          "words": {
+            "去": {
+              "py": "qù",
+              "en": "to go (away from the speaker)",
+              "id": "pergi (menjauhi pembicara)"
+            },
+            "来": {
+              "py": "lái",
+              "en": "to come (towards the speaker)",
+              "id": "datang (mendekati pembicara)"
+            }
+          }
+        }
       },
       {
         "source": "三、用“来”或“去”填空 · 3",
@@ -12954,7 +15107,28 @@
         "bank": [
           "来",
           "去"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "He's not home this morning; he went out.",
+            "id": "Pagi ini dia tidak di rumah, dia keluar."
+          },
+          "answer": [
+            "去"
+          ],
+          "words": {
+            "去": {
+              "py": "qù",
+              "en": "to go (away from the speaker)",
+              "id": "pergi (menjauhi pembicara)"
+            },
+            "来": {
+              "py": "lái",
+              "en": "to come (towards the speaker)",
+              "id": "datang (mendekati pembicara)"
+            }
+          }
+        }
       },
       {
         "source": "三、用“来”或“去”填空 · 4",
@@ -12972,7 +15146,29 @@
         "bank": [
           "来",
           "去"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "A: When you went in, was he up yet? B: Not yet.",
+            "id": "A: Waktu kamu masuk, dia sudah bangun belum? B: Belum bangun."
+          },
+          "answer": [
+            "去",
+            "来"
+          ],
+          "words": {
+            "去": {
+              "py": "qù",
+              "en": "to go (away from the speaker)",
+              "id": "pergi (menjauhi pembicara)"
+            },
+            "来": {
+              "py": "lái",
+              "en": "to come (towards the speaker)",
+              "id": "datang (mendekati pembicara)"
+            }
+          }
+        }
       },
       {
         "source": "三、用“来”或“去”填空 · 5",
@@ -12990,7 +15186,29 @@
         "bank": [
           "来",
           "去"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "A: Is your dad back? B: Not yet. A: Where did he go? B: He went to the supermarket to buy things.",
+            "id": "A: Ayahmu sudah pulang? B: Belum. A: Dia pergi ke mana? B: Dia ke supermarket beli barang."
+          },
+          "answer": [
+            "来",
+            "去"
+          ],
+          "words": {
+            "来": {
+              "py": "lái",
+              "en": "to come (towards the speaker)",
+              "id": "datang (mendekati pembicara)"
+            },
+            "去": {
+              "py": "qù",
+              "en": "to go (away from the speaker)",
+              "id": "pergi (menjauhi pembicara)"
+            }
+          }
+        }
       },
       {
         "source": "三、用“来”或“去”填空 · 6",
@@ -13008,7 +15226,28 @@
         "bank": [
           "来",
           "去"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "A: Have you bought the train tickets? B: Yes, I have.",
+            "id": "A: Tiket keretanya sudah dibeli? B: Sudah."
+          },
+          "answer": [
+            "来"
+          ],
+          "words": {
+            "来": {
+              "py": "lái",
+              "en": "to come (towards the speaker)",
+              "id": "datang (mendekati pembicara)"
+            },
+            "去": {
+              "py": "qù",
+              "en": "to go (away from the speaker)",
+              "id": "pergi (menjauhi pembicara)"
+            }
+          }
+        }
       },
       {
         "source": "三、用“来”或“去”填空 · 7",
@@ -13026,7 +15265,29 @@
         "bank": [
           "来",
           "去"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "A (inside): It's cold outside, come in quickly. B (outside): I won't go in.",
+            "id": "A (di dalam rumah): Di luar dingin, cepat masuk. B (di luar): Aku tidak masuk deh."
+          },
+          "answer": [
+            "来",
+            "去"
+          ],
+          "words": {
+            "来": {
+              "py": "lái",
+              "en": "to come (towards the speaker)",
+              "id": "datang (mendekati pembicara)"
+            },
+            "去": {
+              "py": "qù",
+              "en": "to go (away from the speaker)",
+              "id": "pergi (menjauhi pembicara)"
+            }
+          }
+        }
       },
       {
         "source": "三、用“来”或“去”填空 · 8",
@@ -13044,7 +15305,28 @@
         "bank": [
           "来",
           "去"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "A (outside): Is Teacher Wang in? B (in the office): No, he went home.",
+            "id": "A (di luar): Guru Wang ada? B (di kantor): Tidak ada, dia sudah pulang."
+          },
+          "answer": [
+            "去"
+          ],
+          "words": {
+            "去": {
+              "py": "qù",
+              "en": "to go (away from the speaker)",
+              "id": "pergi (menjauhi pembicara)"
+            },
+            "来": {
+              "py": "lái",
+              "en": "to come (towards the speaker)",
+              "id": "datang (mendekati pembicara)"
+            }
+          }
+        }
       },
       {
         "source": "三、用“来”或“去”填空 · 9",
@@ -13062,7 +15344,29 @@
         "bank": [
           "来",
           "去"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "A (on the bus): Are you getting on? B (off the bus): Too many people, I won't get on. I'll take that one.",
+            "id": "A (di dalam bus): Kamu naik tidak? B (di bawah): Orangnya terlalu banyak, aku tidak naik. Aku naik bus yang itu."
+          },
+          "answer": [
+            "来",
+            "去"
+          ],
+          "words": {
+            "来": {
+              "py": "lái",
+              "en": "to come (towards the speaker)",
+              "id": "datang (mendekati pembicara)"
+            },
+            "去": {
+              "py": "qù",
+              "en": "to go (away from the speaker)",
+              "id": "pergi (menjauhi pembicara)"
+            }
+          }
+        }
       },
       {
         "source": "三、用“来”或“去”填空 · 10",
@@ -13080,7 +15384,28 @@
         "bank": [
           "来",
           "去"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "A (upstairs): Mary, are you going down? B (upstairs): Wait for me, I'll go down with you.",
+            "id": "A (di atas): Mary, kamu turun tidak? B (di atas): Tunggu aku, aku turun bareng kamu."
+          },
+          "answer": [
+            "去"
+          ],
+          "words": {
+            "去": {
+              "py": "qù",
+              "en": "to go (away from the speaker)",
+              "id": "pergi (menjauhi pembicara)"
+            },
+            "来": {
+              "py": "lái",
+              "en": "to come (towards the speaker)",
+              "id": "datang (mendekati pembicara)"
+            }
+          }
+        }
       },
       {
         "source": "三、用“来”或“去”填空 · 11",
@@ -13098,7 +15423,29 @@
         "bank": [
           "来",
           "去"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "A (in the office): Xiao Lin, can you come over for a moment? B (in the office): OK, I'll come over right away.",
+            "id": "A (di kantor): Xiao Lin, bisa ke sini sebentar? B (di kantor): Baik, aku segera ke sana."
+          },
+          "answer": [
+            "来",
+            "去"
+          ],
+          "words": {
+            "来": {
+              "py": "lái",
+              "en": "to come (towards the speaker)",
+              "id": "datang (mendekati pembicara)"
+            },
+            "去": {
+              "py": "qù",
+              "en": "to go (away from the speaker)",
+              "id": "pergi (menjauhi pembicara)"
+            }
+          }
+        }
       },
       {
         "source": "六、改错句 · 1",
@@ -13113,6 +15460,14 @@
         "why": {
           "en": "玛丽回宿舍拿照相机去了。\nA place goes between 回 and 去.",
           "id": "玛丽回宿舍拿照相机去了。\nTempat di antara 回 dan 去."
+        },
+        "mean": {
+          "tr": {
+            "en": "Mary went back to the dorm to get her camera.",
+            "id": "Mary kembali ke asrama untuk mengambil kamera."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -13127,6 +15482,14 @@
         "why": {
           "en": "林老师已经上车来了。\n车 is a place: 上车来.",
           "id": "林老师已经上车来了。\n车 adalah tempat: 上车来."
+        },
+        "mean": {
+          "tr": {
+            "en": "Teacher Lin has already got on the bus.",
+            "id": "Guru Lin sudah naik ke bus."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -13141,6 +15504,14 @@
         "why": {
           "en": "他下星期就回美国去了。\nA place goes between 回 and 去.",
           "id": "他下星期就回美国去了。\nTempat di antara 回 dan 去."
+        },
+        "mean": {
+          "tr": {
+            "en": "He's going back to the US next week.",
+            "id": "Minggu depan dia sudah pulang ke Amerika."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -13155,6 +15526,14 @@
         "why": {
           "en": "要是你回学校来，就给我打电话。\nA place goes between 回 and 来.",
           "id": "要是你回学校来，就给我打电话。\nTempat di antara 回 dan 来."
+        },
+        "mean": {
+          "tr": {
+            "en": "If you come back to school, give me a call.",
+            "id": "Kalau kamu kembali ke sekolah, telepon aku ya."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -13169,6 +15548,14 @@
         "why": {
           "en": "他进展览馆去了。\nA place goes between 进 and 去.",
           "id": "他进展览馆去了。\nTempat di antara 进 dan 去."
+        },
+        "mean": {
+          "tr": {
+            "en": "He went into the exhibition hall.",
+            "id": "Dia masuk ke gedung pameran."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -13183,6 +15570,14 @@
         "why": {
           "en": "他喜欢进我的房间来跟我聊天儿。\nA place goes between 进 and 来.",
           "id": "他喜欢进我的房间来跟我聊天儿。\nTempat di antara 进 dan 来."
+        },
+        "mean": {
+          "tr": {
+            "en": "He likes to come into my room and chat with me.",
+            "id": "Dia suka masuk ke kamarku untuk mengobrol denganku."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -13702,7 +16097,58 @@
           "F.钢琴",
           "G.中餐",
           "H.中药"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "She has heard this piano concerto.",
+            "id": "Dia pernah mendengar konserto piano ini."
+          },
+          "answer": [
+            "钢琴"
+          ],
+          "words": {
+            "钢琴": {
+              "py": "gāngqín",
+              "en": "piano",
+              "id": "piano"
+            },
+            "治": {
+              "py": "zhì",
+              "en": "to treat, to cure",
+              "id": "mengobati"
+            },
+            "烤鸭": {
+              "py": "kǎoyā",
+              "en": "roast duck",
+              "id": "bebek panggang"
+            },
+            "感冒": {
+              "py": "gǎnmào",
+              "en": "a cold; to catch a cold",
+              "id": "flu, masuk angin"
+            },
+            "极了": {
+              "py": "jíle",
+              "en": "extremely",
+              "id": "sangat, … sekali"
+            },
+            "院": {
+              "py": "yuàn",
+              "en": "in 住院 zhù yuàn: to be in hospital",
+              "id": "dalam 住院 zhù yuàn: dirawat di rumah sakit"
+            },
+            "中餐": {
+              "py": "zhōngcān",
+              "en": "Chinese food",
+              "id": "masakan Tiongkok"
+            },
+            "中药": {
+              "py": "zhōngyào",
+              "en": "Chinese medicine (the medicine itself)",
+              "id": "obat tradisional Tiongkok"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 2",
@@ -13727,7 +16173,58 @@
           "F.钢琴",
           "G.中餐",
           "H.中药"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "I've never eaten Chinese food.",
+            "id": "Aku tidak pernah makan masakan Tiongkok."
+          },
+          "answer": [
+            "中餐"
+          ],
+          "words": {
+            "中餐": {
+              "py": "zhōngcān",
+              "en": "Chinese food",
+              "id": "masakan Tiongkok"
+            },
+            "治": {
+              "py": "zhì",
+              "en": "to treat, to cure",
+              "id": "mengobati"
+            },
+            "烤鸭": {
+              "py": "kǎoyā",
+              "en": "roast duck",
+              "id": "bebek panggang"
+            },
+            "感冒": {
+              "py": "gǎnmào",
+              "en": "a cold; to catch a cold",
+              "id": "flu, masuk angin"
+            },
+            "极了": {
+              "py": "jíle",
+              "en": "extremely",
+              "id": "sangat, … sekali"
+            },
+            "院": {
+              "py": "yuàn",
+              "en": "in 住院 zhù yuàn: to be in hospital",
+              "id": "dalam 住院 zhù yuàn: dirawat di rumah sakit"
+            },
+            "钢琴": {
+              "py": "gāngqín",
+              "en": "piano",
+              "id": "piano"
+            },
+            "中药": {
+              "py": "zhōngyào",
+              "en": "Chinese medicine (the medicine itself)",
+              "id": "obat tradisional Tiongkok"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 3",
@@ -13752,7 +16249,58 @@
           "F.钢琴",
           "G.中餐",
           "H.中药"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "I've never taken Chinese medicine.",
+            "id": "Aku belum pernah minum obat tradisional Tiongkok."
+          },
+          "answer": [
+            "中药"
+          ],
+          "words": {
+            "中药": {
+              "py": "zhōngyào",
+              "en": "Chinese medicine (the medicine itself)",
+              "id": "obat tradisional Tiongkok"
+            },
+            "治": {
+              "py": "zhì",
+              "en": "to treat, to cure",
+              "id": "mengobati"
+            },
+            "烤鸭": {
+              "py": "kǎoyā",
+              "en": "roast duck",
+              "id": "bebek panggang"
+            },
+            "感冒": {
+              "py": "gǎnmào",
+              "en": "a cold; to catch a cold",
+              "id": "flu, masuk angin"
+            },
+            "极了": {
+              "py": "jíle",
+              "en": "extremely",
+              "id": "sangat, … sekali"
+            },
+            "院": {
+              "py": "yuàn",
+              "en": "in 住院 zhù yuàn: to be in hospital",
+              "id": "dalam 住院 zhù yuàn: dirawat di rumah sakit"
+            },
+            "钢琴": {
+              "py": "gāngqín",
+              "en": "piano",
+              "id": "piano"
+            },
+            "中餐": {
+              "py": "zhōngcān",
+              "en": "Chinese food",
+              "id": "masakan Tiongkok"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 4",
@@ -13777,7 +16325,58 @@
           "F.钢琴",
           "G.中餐",
           "H.中药"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "He likes to eat Peking roast duck.",
+            "id": "Dia suka makan bebek panggang Beijing."
+          },
+          "answer": [
+            "烤鸭"
+          ],
+          "words": {
+            "烤鸭": {
+              "py": "kǎoyā",
+              "en": "roast duck",
+              "id": "bebek panggang"
+            },
+            "治": {
+              "py": "zhì",
+              "en": "to treat, to cure",
+              "id": "mengobati"
+            },
+            "感冒": {
+              "py": "gǎnmào",
+              "en": "a cold; to catch a cold",
+              "id": "flu, masuk angin"
+            },
+            "极了": {
+              "py": "jíle",
+              "en": "extremely",
+              "id": "sangat, … sekali"
+            },
+            "院": {
+              "py": "yuàn",
+              "en": "in 住院 zhù yuàn: to be in hospital",
+              "id": "dalam 住院 zhù yuàn: dirawat di rumah sakit"
+            },
+            "钢琴": {
+              "py": "gāngqín",
+              "en": "piano",
+              "id": "piano"
+            },
+            "中餐": {
+              "py": "zhōngcān",
+              "en": "Chinese food",
+              "id": "masakan Tiongkok"
+            },
+            "中药": {
+              "py": "zhōngyào",
+              "en": "Chinese medicine (the medicine itself)",
+              "id": "obat tradisional Tiongkok"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 5",
@@ -13802,7 +16401,58 @@
           "F.钢琴",
           "G.中餐",
           "H.中药"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Massage can cure your illness; you could try it.",
+            "id": "Pijat bisa menyembuhkan penyakitmu, kamu boleh coba."
+          },
+          "answer": [
+            "治"
+          ],
+          "words": {
+            "治": {
+              "py": "zhì",
+              "en": "to treat, to cure",
+              "id": "mengobati"
+            },
+            "烤鸭": {
+              "py": "kǎoyā",
+              "en": "roast duck",
+              "id": "bebek panggang"
+            },
+            "感冒": {
+              "py": "gǎnmào",
+              "en": "a cold; to catch a cold",
+              "id": "flu, masuk angin"
+            },
+            "极了": {
+              "py": "jíle",
+              "en": "extremely",
+              "id": "sangat, … sekali"
+            },
+            "院": {
+              "py": "yuàn",
+              "en": "in 住院 zhù yuàn: to be in hospital",
+              "id": "dalam 住院 zhù yuàn: dirawat di rumah sakit"
+            },
+            "钢琴": {
+              "py": "gāngqín",
+              "en": "piano",
+              "id": "piano"
+            },
+            "中餐": {
+              "py": "zhōngcān",
+              "en": "Chinese food",
+              "id": "masakan Tiongkok"
+            },
+            "中药": {
+              "py": "zhōngyào",
+              "en": "Chinese medicine (the medicine itself)",
+              "id": "obat tradisional Tiongkok"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 6",
@@ -13827,7 +16477,58 @@
           "F.钢琴",
           "G.中餐",
           "H.中药"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "He played extremely well.",
+            "id": "Dia memainkannya luar biasa bagus."
+          },
+          "answer": [
+            "极了"
+          ],
+          "words": {
+            "极了": {
+              "py": "jíle",
+              "en": "extremely",
+              "id": "sangat, … sekali"
+            },
+            "治": {
+              "py": "zhì",
+              "en": "to treat, to cure",
+              "id": "mengobati"
+            },
+            "烤鸭": {
+              "py": "kǎoyā",
+              "en": "roast duck",
+              "id": "bebek panggang"
+            },
+            "感冒": {
+              "py": "gǎnmào",
+              "en": "a cold; to catch a cold",
+              "id": "flu, masuk angin"
+            },
+            "院": {
+              "py": "yuàn",
+              "en": "in 住院 zhù yuàn: to be in hospital",
+              "id": "dalam 住院 zhù yuàn: dirawat di rumah sakit"
+            },
+            "钢琴": {
+              "py": "gāngqín",
+              "en": "piano",
+              "id": "piano"
+            },
+            "中餐": {
+              "py": "zhōngcān",
+              "en": "Chinese food",
+              "id": "masakan Tiongkok"
+            },
+            "中药": {
+              "py": "zhōngyào",
+              "en": "Chinese medicine (the medicine itself)",
+              "id": "obat tradisional Tiongkok"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 7",
@@ -13852,7 +16553,58 @@
           "F.钢琴",
           "G.中餐",
           "H.中药"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Have you ever been hospitalized?",
+            "id": "Kamu pernah dirawat di rumah sakit?"
+          },
+          "answer": [
+            "院"
+          ],
+          "words": {
+            "院": {
+              "py": "yuàn",
+              "en": "in 住院 zhù yuàn: to be in hospital",
+              "id": "dalam 住院 zhù yuàn: dirawat di rumah sakit"
+            },
+            "治": {
+              "py": "zhì",
+              "en": "to treat, to cure",
+              "id": "mengobati"
+            },
+            "烤鸭": {
+              "py": "kǎoyā",
+              "en": "roast duck",
+              "id": "bebek panggang"
+            },
+            "感冒": {
+              "py": "gǎnmào",
+              "en": "a cold; to catch a cold",
+              "id": "flu, masuk angin"
+            },
+            "极了": {
+              "py": "jíle",
+              "en": "extremely",
+              "id": "sangat, … sekali"
+            },
+            "钢琴": {
+              "py": "gāngqín",
+              "en": "piano",
+              "id": "piano"
+            },
+            "中餐": {
+              "py": "zhōngcān",
+              "en": "Chinese food",
+              "id": "masakan Tiongkok"
+            },
+            "中药": {
+              "py": "zhōngyào",
+              "en": "Chinese medicine (the medicine itself)",
+              "id": "obat tradisional Tiongkok"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 8",
@@ -13877,7 +16629,58 @@
           "F.钢琴",
           "G.中餐",
           "H.中药"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Since coming to China I've had one cold, but no other illness.",
+            "id": "Sejak datang ke Tiongkok aku pernah flu sekali, tidak pernah kena penyakit lain."
+          },
+          "answer": [
+            "感冒"
+          ],
+          "words": {
+            "感冒": {
+              "py": "gǎnmào",
+              "en": "a cold; to catch a cold",
+              "id": "flu, masuk angin"
+            },
+            "治": {
+              "py": "zhì",
+              "en": "to treat, to cure",
+              "id": "mengobati"
+            },
+            "烤鸭": {
+              "py": "kǎoyā",
+              "en": "roast duck",
+              "id": "bebek panggang"
+            },
+            "极了": {
+              "py": "jíle",
+              "en": "extremely",
+              "id": "sangat, … sekali"
+            },
+            "院": {
+              "py": "yuàn",
+              "en": "in 住院 zhù yuàn: to be in hospital",
+              "id": "dalam 住院 zhù yuàn: dirawat di rumah sakit"
+            },
+            "钢琴": {
+              "py": "gāngqín",
+              "en": "piano",
+              "id": "piano"
+            },
+            "中餐": {
+              "py": "zhōngcān",
+              "en": "Chinese food",
+              "id": "masakan Tiongkok"
+            },
+            "中药": {
+              "py": "zhōngyào",
+              "en": "Chinese medicine (the medicine itself)",
+              "id": "obat tradisional Tiongkok"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (了 / 过) · 1",
@@ -13895,7 +16698,28 @@
         "bank": [
           "了",
           "过"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Yesterday I saw an exhibition of cultural relics.",
+            "id": "Kemarin aku melihat sebuah pameran benda bersejarah."
+          },
+          "answer": [
+            "了"
+          ],
+          "words": {
+            "了": {
+              "py": "le",
+              "en": "done, or something changed",
+              "id": "sudah selesai, atau ada perubahan"
+            },
+            "过": {
+              "py": "guo",
+              "en": "have done before (experience)",
+              "id": "pernah (pengalaman)"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (了 / 过) · 2",
@@ -13913,7 +16737,28 @@
         "bank": [
           "了",
           "过"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Have you bought the ticket?",
+            "id": "Kamu sudah beli tiket belum?"
+          },
+          "answer": [
+            "了"
+          ],
+          "words": {
+            "了": {
+              "py": "le",
+              "en": "done, or something changed",
+              "id": "sudah selesai, atau ada perubahan"
+            },
+            "过": {
+              "py": "guo",
+              "en": "have done before (experience)",
+              "id": "pernah (pengalaman)"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (了 / 过) · 3",
@@ -13931,7 +16776,28 @@
         "bank": [
           "了",
           "过"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "I've been there. I'll take you.",
+            "id": "Aku pernah ke sana, aku antar kamu ya."
+          },
+          "answer": [
+            "过"
+          ],
+          "words": {
+            "过": {
+              "py": "guo",
+              "en": "have done before (experience)",
+              "id": "pernah (pengalaman)"
+            },
+            "了": {
+              "py": "le",
+              "en": "done, or something changed",
+              "id": "sudah selesai, atau ada perubahan"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (了 / 过) · 4",
@@ -13949,7 +16815,28 @@
         "bank": [
           "了",
           "过"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "I haven't read this book, so I don't know if it's good.",
+            "id": "Aku belum pernah baca buku ini, tidak tahu bagus atau tidak."
+          },
+          "answer": [
+            "过"
+          ],
+          "words": {
+            "过": {
+              "py": "guo",
+              "en": "have done before (experience)",
+              "id": "pernah (pengalaman)"
+            },
+            "了": {
+              "py": "le",
+              "en": "done, or something changed",
+              "id": "sudah selesai, atau ada perubahan"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (了 / 过) · 5",
@@ -13967,7 +16854,28 @@
         "bank": [
           "了",
           "过"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Since coming to China, I haven't been ill.",
+            "id": "Sejak datang ke Tiongkok, aku belum pernah sakit."
+          },
+          "answer": [
+            "过"
+          ],
+          "words": {
+            "过": {
+              "py": "guo",
+              "en": "have done before (experience)",
+              "id": "pernah (pengalaman)"
+            },
+            "了": {
+              "py": "le",
+              "en": "done, or something changed",
+              "id": "sudah selesai, atau ada perubahan"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (了 / 过) · 1",
@@ -13985,7 +16893,28 @@
         "bank": [
           "了",
           "过"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "I know Teacher Li; she has taught us before.",
+            "id": "Aku kenal Guru Li, dia pernah mengajar kami."
+          },
+          "answer": [
+            "过"
+          ],
+          "words": {
+            "过": {
+              "py": "guo",
+              "en": "have done before (experience)",
+              "id": "pernah (pengalaman)"
+            },
+            "了": {
+              "py": "le",
+              "en": "done, or something changed",
+              "id": "sudah selesai, atau ada perubahan"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (了 / 过) · 2",
@@ -14003,7 +16932,28 @@
         "bank": [
           "了",
           "过"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "We haven't learned this grammar yet.",
+            "id": "Tata bahasa ini belum pernah kami pelajari."
+          },
+          "answer": [
+            "过"
+          ],
+          "words": {
+            "过": {
+              "py": "guo",
+              "en": "have done before (experience)",
+              "id": "pernah (pengalaman)"
+            },
+            "了": {
+              "py": "le",
+              "en": "done, or something changed",
+              "id": "sudah selesai, atau ada perubahan"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (了 / 过) · 3",
@@ -14021,7 +16971,28 @@
         "bank": [
           "了",
           "过"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Tomorrow morning I'll go to the hospital to see her as soon as class is over.",
+            "id": "Besok pagi begitu selesai kelas aku langsung ke rumah sakit menjenguknya."
+          },
+          "answer": [
+            "了"
+          ],
+          "words": {
+            "了": {
+              "py": "le",
+              "en": "done, or something changed",
+              "id": "sudah selesai, atau ada perubahan"
+            },
+            "过": {
+              "py": "guo",
+              "en": "have done before (experience)",
+              "id": "pernah (pengalaman)"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (了 / 过) · 4",
@@ -14039,7 +17010,28 @@
         "bank": [
           "了",
           "过"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "I've been to his home, so I know where he lives.",
+            "id": "Aku pernah ke rumahnya, tahu dia tinggal di mana."
+          },
+          "answer": [
+            "过"
+          ],
+          "words": {
+            "过": {
+              "py": "guo",
+              "en": "have done before (experience)",
+              "id": "pernah (pengalaman)"
+            },
+            "了": {
+              "py": "le",
+              "en": "done, or something changed",
+              "id": "sudah selesai, atau ada perubahan"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (了 / 过) · 5",
@@ -14057,7 +17049,28 @@
         "bank": [
           "了",
           "过"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "He brought me a violin from Hong Kong.",
+            "id": "Dia membawakanku sebuah biola dari Hong Kong."
+          },
+          "answer": [
+            "了"
+          ],
+          "words": {
+            "了": {
+              "py": "le",
+              "en": "done, or something changed",
+              "id": "sudah selesai, atau ada perubahan"
+            },
+            "过": {
+              "py": "guo",
+              "en": "have done before (experience)",
+              "id": "pernah (pengalaman)"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (次 / 遍) · 1",
@@ -14075,7 +17088,28 @@
         "bank": [
           "次",
           "遍"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "I've already been to the Great Wall twice.",
+            "id": "Aku sudah dua kali ke Tembok Besar."
+          },
+          "answer": [
+            "次"
+          ],
+          "words": {
+            "次": {
+              "py": "cì",
+              "en": "time(s), counts how often",
+              "id": "kali (menghitung berapa kali)"
+            },
+            "遍": {
+              "py": "biàn",
+              "en": "time(s), from start to finish",
+              "id": "kali (dari awal sampai habis)"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (次 / 遍) · 2",
@@ -14093,7 +17127,28 @@
         "bank": [
           "次",
           "遍"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "I've seen that exhibition once.",
+            "id": "Pameran itu pernah kulihat sekali."
+          },
+          "answer": [
+            "次"
+          ],
+          "words": {
+            "次": {
+              "py": "cì",
+              "en": "time(s), counts how often",
+              "id": "kali (menghitung berapa kali)"
+            },
+            "遍": {
+              "py": "biàn",
+              "en": "time(s), from start to finish",
+              "id": "kali (dari awal sampai habis)"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (次 / 遍) · 3",
@@ -14111,7 +17166,28 @@
         "bank": [
           "次",
           "遍"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "I've read this novel once (from start to finish).",
+            "id": "Novel ini pernah kubaca sekali (dari awal sampai habis)."
+          },
+          "answer": [
+            "遍"
+          ],
+          "words": {
+            "遍": {
+              "py": "biàn",
+              "en": "time(s), from start to finish",
+              "id": "kali (dari awal sampai habis)"
+            },
+            "次": {
+              "py": "cì",
+              "en": "time(s), counts how often",
+              "id": "kali (menghitung berapa kali)"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (次 / 遍) · 4",
@@ -14129,7 +17205,28 @@
         "bank": [
           "次",
           "遍"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "I've already read today's text eight times.",
+            "id": "Teks hari ini sudah kubaca delapan kali."
+          },
+          "answer": [
+            "遍"
+          ],
+          "words": {
+            "遍": {
+              "py": "biàn",
+              "en": "time(s), from start to finish",
+              "id": "kali (dari awal sampai habis)"
+            },
+            "次": {
+              "py": "cì",
+              "en": "time(s), counts how often",
+              "id": "kali (menghitung berapa kali)"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (次 / 遍) · 5",
@@ -14147,7 +17244,28 @@
         "bank": [
           "次",
           "遍"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "My dad came to Beijing once last year.",
+            "id": "Tahun lalu ayahku pernah sekali datang ke Beijing."
+          },
+          "answer": [
+            "次"
+          ],
+          "words": {
+            "次": {
+              "py": "cì",
+              "en": "time(s), counts how often",
+              "id": "kali (menghitung berapa kali)"
+            },
+            "遍": {
+              "py": "biàn",
+              "en": "time(s), from start to finish",
+              "id": "kali (dari awal sampai habis)"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (次 / 遍) · 6",
@@ -14165,7 +17283,28 @@
         "bank": [
           "次",
           "遍"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Teacher, let us listen to the recording once more, OK?",
+            "id": "Guru, biarkan kami dengar rekamannya sekali lagi, boleh?"
+          },
+          "answer": [
+            "遍"
+          ],
+          "words": {
+            "遍": {
+              "py": "biàn",
+              "en": "time(s), from start to finish",
+              "id": "kali (dari awal sampai habis)"
+            },
+            "次": {
+              "py": "cì",
+              "en": "time(s), counts how often",
+              "id": "kali (menghitung berapa kali)"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (次 / 遍) · 7",
@@ -14183,7 +17322,28 @@
         "bank": [
           "次",
           "遍"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Please listen once more, everyone.",
+            "id": "Silakan semuanya dengarkan sekali lagi."
+          },
+          "answer": [
+            "遍"
+          ],
+          "words": {
+            "遍": {
+              "py": "biàn",
+              "en": "time(s), from start to finish",
+              "id": "kali (dari awal sampai habis)"
+            },
+            "次": {
+              "py": "cì",
+              "en": "time(s), counts how often",
+              "id": "kali (menghitung berapa kali)"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (次 / 遍) · 8",
@@ -14201,7 +17361,28 @@
         "bank": [
           "次",
           "遍"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "I've never been to this park, not even once.",
+            "id": "Taman ini sekali pun belum pernah kukunjungi."
+          },
+          "answer": [
+            "次"
+          ],
+          "words": {
+            "次": {
+              "py": "cì",
+              "en": "time(s), counts how often",
+              "id": "kali (menghitung berapa kali)"
+            },
+            "遍": {
+              "py": "biàn",
+              "en": "time(s), from start to finish",
+              "id": "kali (dari awal sampai habis)"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (次 / 遍) · 9",
@@ -14219,7 +17400,28 @@
         "bank": [
           "次",
           "遍"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "I've already been to Hong Kong twice.",
+            "id": "Hong Kong sudah dua kali kukunjungi."
+          },
+          "answer": [
+            "次"
+          ],
+          "words": {
+            "次": {
+              "py": "cì",
+              "en": "time(s), counts how often",
+              "id": "kali (menghitung berapa kali)"
+            },
+            "遍": {
+              "py": "biàn",
+              "en": "time(s), from start to finish",
+              "id": "kali (dari awal sampai habis)"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (次 / 遍) · 10",
@@ -14237,7 +17439,28 @@
         "bank": [
           "次",
           "遍"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "I have to read every lesson's text seven or eight times.",
+            "id": "Teks setiap pelajaran harus kubaca tujuh atau delapan kali."
+          },
+          "answer": [
+            "遍"
+          ],
+          "words": {
+            "遍": {
+              "py": "biàn",
+              "en": "time(s), from start to finish",
+              "id": "kali (dari awal sampai habis)"
+            },
+            "次": {
+              "py": "cì",
+              "en": "time(s), counts how often",
+              "id": "kali (menghitung berapa kali)"
+            }
+          }
+        }
       },
       {
         "source": "五、根据实际情况回答问题 · 1",
@@ -14273,6 +17496,14 @@
         "why": {
           "en": "从九月开始，我在这个大学学汉语。\nStill going on: no 过.",
           "id": "从九月开始，我在这个大学学汉语。\nMasih berlangsung: tanpa 过."
+        },
+        "mean": {
+          "tr": {
+            "en": "I've been studying Chinese at this university since September.",
+            "id": "Mulai September, aku belajar bahasa Mandarin di universitas ini."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -14287,6 +17518,14 @@
         "why": {
           "en": "我每天读一遍课文。\nA habit: no 过; reading a whole text → 遍.",
           "id": "我每天读一遍课文。\nKebiasaan: tanpa 过; membaca satu teks utuh → 遍."
+        },
+        "mean": {
+          "tr": {
+            "en": "I read the text once every day.",
+            "id": "Setiap hari aku membaca teks sekali."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -14301,6 +17540,14 @@
         "why": {
           "en": "来中国以后，我没有看过医生。\n过 goes right after the verb.",
           "id": "来中国以后，我没有看过医生。\n过 tepat setelah verba."
+        },
+        "mean": {
+          "tr": {
+            "en": "Since coming to China, I haven't seen a doctor.",
+            "id": "Sejak datang ke Tiongkok, aku belum pernah ke dokter."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -14315,6 +17562,14 @@
         "why": {
           "en": "我朋友来中国了，上星期我去看过他。\n过 goes after the main verb 看.",
           "id": "我朋友来中国了，上星期我去看过他。\n过 setelah verba utama 看."
+        },
+        "mean": {
+          "tr": {
+            "en": "My friend came to China; I went to see him last week.",
+            "id": "Temanku datang ke Tiongkok, minggu lalu aku sudah pergi menemuinya."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -14329,6 +17584,14 @@
         "why": {
           "en": "我们见过一次面。\n见面 splits: 见过一次面.",
           "id": "我们见过一次面。\n见面 dipisah: 见过一次面."
+        },
+        "mean": {
+          "tr": {
+            "en": "We've met once.",
+            "id": "Kami pernah bertemu sekali."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -14343,6 +17606,14 @@
         "why": {
           "en": "这个中国电影我在电视上看过。\nNo 常常 with 过; 在电视上 goes before the verb.",
           "id": "这个中国电影我在电视上看过。\nTanpa 常常 dengan 过; 在电视上 sebelum verba."
+        },
+        "mean": {
+          "tr": {
+            "en": "I've seen this Chinese movie on TV.",
+            "id": "Film Tiongkok ini pernah kutonton di TV."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -14814,7 +18085,68 @@
           "H.老板",
           "I.利用",
           "J.需要"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "What Denise researches is China's Confucius.",
+            "id": "Yang diteliti Denise adalah Konfusius dari Tiongkok."
+          },
+          "answer": [
+            "研究"
+          ],
+          "words": {
+            "研究": {
+              "py": "yánjiū",
+              "en": "to research",
+              "id": "meneliti"
+            },
+            "陪": {
+              "py": "péi",
+              "en": "to accompany",
+              "id": "menemani"
+            },
+            "组织": {
+              "py": "zǔzhī",
+              "en": "to organise; organisation",
+              "id": "mengorganisir; organisasi"
+            },
+            "希望": {
+              "py": "xīwàng",
+              "en": "to hope; hope",
+              "id": "berharap; harapan"
+            },
+            "风光": {
+              "py": "fēngguāng",
+              "en": "scenery, landscape",
+              "id": "pemandangan"
+            },
+            "收集": {
+              "py": "shōují",
+              "en": "to collect",
+              "id": "mengumpulkan"
+            },
+            "互相": {
+              "py": "hùxiāng",
+              "en": "mutually, each other",
+              "id": "saling"
+            },
+            "老板": {
+              "py": "lǎobǎn",
+              "en": "boss",
+              "id": "bos"
+            },
+            "利用": {
+              "py": "lìyòng",
+              "en": "to make use of",
+              "id": "memanfaatkan"
+            },
+            "需要": {
+              "py": "xūyào",
+              "en": "to need; need",
+              "id": "membutuhkan; kebutuhan"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 2",
@@ -14841,7 +18173,68 @@
           "H.老板",
           "I.利用",
           "J.需要"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "She often uses the summer vacation to work part-time at a company.",
+            "id": "Dia sering memanfaatkan liburan musim panas untuk kerja paruh waktu di sebuah perusahaan."
+          },
+          "answer": [
+            "利用"
+          ],
+          "words": {
+            "利用": {
+              "py": "lìyòng",
+              "en": "to make use of",
+              "id": "memanfaatkan"
+            },
+            "陪": {
+              "py": "péi",
+              "en": "to accompany",
+              "id": "menemani"
+            },
+            "组织": {
+              "py": "zǔzhī",
+              "en": "to organise; organisation",
+              "id": "mengorganisir; organisasi"
+            },
+            "希望": {
+              "py": "xīwàng",
+              "en": "to hope; hope",
+              "id": "berharap; harapan"
+            },
+            "风光": {
+              "py": "fēngguāng",
+              "en": "scenery, landscape",
+              "id": "pemandangan"
+            },
+            "收集": {
+              "py": "shōují",
+              "en": "to collect",
+              "id": "mengumpulkan"
+            },
+            "互相": {
+              "py": "hùxiāng",
+              "en": "mutually, each other",
+              "id": "saling"
+            },
+            "研究": {
+              "py": "yánjiū",
+              "en": "to research",
+              "id": "meneliti"
+            },
+            "老板": {
+              "py": "lǎobǎn",
+              "en": "boss",
+              "id": "bos"
+            },
+            "需要": {
+              "py": "xūyào",
+              "en": "to need; need",
+              "id": "membutuhkan; kebutuhan"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 3",
@@ -14868,7 +18261,68 @@
           "H.老板",
           "I.利用",
           "J.需要"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "I came this time to collect materials for my thesis.",
+            "id": "Kali ini aku datang untuk mengumpulkan bahan penulisan skripsi/tesis."
+          },
+          "answer": [
+            "收集"
+          ],
+          "words": {
+            "收集": {
+              "py": "shōují",
+              "en": "to collect",
+              "id": "mengumpulkan"
+            },
+            "陪": {
+              "py": "péi",
+              "en": "to accompany",
+              "id": "menemani"
+            },
+            "组织": {
+              "py": "zǔzhī",
+              "en": "to organise; organisation",
+              "id": "mengorganisir; organisasi"
+            },
+            "希望": {
+              "py": "xīwàng",
+              "en": "to hope; hope",
+              "id": "berharap; harapan"
+            },
+            "风光": {
+              "py": "fēngguāng",
+              "en": "scenery, landscape",
+              "id": "pemandangan"
+            },
+            "互相": {
+              "py": "hùxiāng",
+              "en": "mutually, each other",
+              "id": "saling"
+            },
+            "研究": {
+              "py": "yánjiū",
+              "en": "to research",
+              "id": "meneliti"
+            },
+            "老板": {
+              "py": "lǎobǎn",
+              "en": "boss",
+              "id": "bos"
+            },
+            "利用": {
+              "py": "lìyòng",
+              "en": "to make use of",
+              "id": "memanfaatkan"
+            },
+            "需要": {
+              "py": "xūyào",
+              "en": "to need; need",
+              "id": "membutuhkan; kebutuhan"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 4",
@@ -14895,7 +18349,68 @@
           "H.老板",
           "I.利用",
           "J.需要"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Learning a foreign language well takes time; rushing won't do.",
+            "id": "Menguasai bahasa asing butuh waktu, tidak bisa buru-buru."
+          },
+          "answer": [
+            "需要"
+          ],
+          "words": {
+            "需要": {
+              "py": "xūyào",
+              "en": "to need; need",
+              "id": "membutuhkan; kebutuhan"
+            },
+            "陪": {
+              "py": "péi",
+              "en": "to accompany",
+              "id": "menemani"
+            },
+            "组织": {
+              "py": "zǔzhī",
+              "en": "to organise; organisation",
+              "id": "mengorganisir; organisasi"
+            },
+            "希望": {
+              "py": "xīwàng",
+              "en": "to hope; hope",
+              "id": "berharap; harapan"
+            },
+            "风光": {
+              "py": "fēngguāng",
+              "en": "scenery, landscape",
+              "id": "pemandangan"
+            },
+            "收集": {
+              "py": "shōují",
+              "en": "to collect",
+              "id": "mengumpulkan"
+            },
+            "互相": {
+              "py": "hùxiāng",
+              "en": "mutually, each other",
+              "id": "saling"
+            },
+            "研究": {
+              "py": "yánjiū",
+              "en": "to research",
+              "id": "meneliti"
+            },
+            "老板": {
+              "py": "lǎobǎn",
+              "en": "boss",
+              "id": "bos"
+            },
+            "利用": {
+              "py": "lìyòng",
+              "en": "to make use of",
+              "id": "memanfaatkan"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 5",
@@ -14922,7 +18437,68 @@
           "H.老板",
           "I.利用",
           "J.需要"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "He is now the boss of a big company.",
+            "id": "Sekarang dia sudah jadi bos sebuah perusahaan besar."
+          },
+          "answer": [
+            "老板"
+          ],
+          "words": {
+            "老板": {
+              "py": "lǎobǎn",
+              "en": "boss",
+              "id": "bos"
+            },
+            "陪": {
+              "py": "péi",
+              "en": "to accompany",
+              "id": "menemani"
+            },
+            "组织": {
+              "py": "zǔzhī",
+              "en": "to organise; organisation",
+              "id": "mengorganisir; organisasi"
+            },
+            "希望": {
+              "py": "xīwàng",
+              "en": "to hope; hope",
+              "id": "berharap; harapan"
+            },
+            "风光": {
+              "py": "fēngguāng",
+              "en": "scenery, landscape",
+              "id": "pemandangan"
+            },
+            "收集": {
+              "py": "shōují",
+              "en": "to collect",
+              "id": "mengumpulkan"
+            },
+            "互相": {
+              "py": "hùxiāng",
+              "en": "mutually, each other",
+              "id": "saling"
+            },
+            "研究": {
+              "py": "yánjiū",
+              "en": "to research",
+              "id": "meneliti"
+            },
+            "利用": {
+              "py": "lìyòng",
+              "en": "to make use of",
+              "id": "memanfaatkan"
+            },
+            "需要": {
+              "py": "xūyào",
+              "en": "to need; need",
+              "id": "membutuhkan; kebutuhan"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 6",
@@ -14949,7 +18525,68 @@
           "H.老板",
           "I.利用",
           "J.需要"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "I hope to be a translator after I graduate.",
+            "id": "Aku berharap setelah lulus bisa jadi penerjemah."
+          },
+          "answer": [
+            "希望"
+          ],
+          "words": {
+            "希望": {
+              "py": "xīwàng",
+              "en": "to hope; hope",
+              "id": "berharap; harapan"
+            },
+            "陪": {
+              "py": "péi",
+              "en": "to accompany",
+              "id": "menemani"
+            },
+            "组织": {
+              "py": "zǔzhī",
+              "en": "to organise; organisation",
+              "id": "mengorganisir; organisasi"
+            },
+            "风光": {
+              "py": "fēngguāng",
+              "en": "scenery, landscape",
+              "id": "pemandangan"
+            },
+            "收集": {
+              "py": "shōují",
+              "en": "to collect",
+              "id": "mengumpulkan"
+            },
+            "互相": {
+              "py": "hùxiāng",
+              "en": "mutually, each other",
+              "id": "saling"
+            },
+            "研究": {
+              "py": "yánjiū",
+              "en": "to research",
+              "id": "meneliti"
+            },
+            "老板": {
+              "py": "lǎobǎn",
+              "en": "boss",
+              "id": "bos"
+            },
+            "利用": {
+              "py": "lìyòng",
+              "en": "to make use of",
+              "id": "memanfaatkan"
+            },
+            "需要": {
+              "py": "xūyào",
+              "en": "to need; need",
+              "id": "membutuhkan; kebutuhan"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 7",
@@ -14976,7 +18613,68 @@
           "H.老板",
           "I.利用",
           "J.需要"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "This time she came accompanying a delegation.",
+            "id": "Kali ini dia datang mendampingi rombongan delegasi."
+          },
+          "answer": [
+            "陪"
+          ],
+          "words": {
+            "陪": {
+              "py": "péi",
+              "en": "to accompany",
+              "id": "menemani"
+            },
+            "组织": {
+              "py": "zǔzhī",
+              "en": "to organise; organisation",
+              "id": "mengorganisir; organisasi"
+            },
+            "希望": {
+              "py": "xīwàng",
+              "en": "to hope; hope",
+              "id": "berharap; harapan"
+            },
+            "风光": {
+              "py": "fēngguāng",
+              "en": "scenery, landscape",
+              "id": "pemandangan"
+            },
+            "收集": {
+              "py": "shōují",
+              "en": "to collect",
+              "id": "mengumpulkan"
+            },
+            "互相": {
+              "py": "hùxiāng",
+              "en": "mutually, each other",
+              "id": "saling"
+            },
+            "研究": {
+              "py": "yánjiū",
+              "en": "to research",
+              "id": "meneliti"
+            },
+            "老板": {
+              "py": "lǎobǎn",
+              "en": "boss",
+              "id": "bos"
+            },
+            "利用": {
+              "py": "lìyòng",
+              "en": "to make use of",
+              "id": "memanfaatkan"
+            },
+            "需要": {
+              "py": "xūyào",
+              "en": "to need; need",
+              "id": "membutuhkan; kebutuhan"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 8",
@@ -15003,7 +18701,68 @@
           "H.老板",
           "I.利用",
           "J.需要"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Our classmates can all help each other and learn from each other.",
+            "id": "Teman-teman sekelas kami bisa saling membantu dan saling belajar."
+          },
+          "answer": [
+            "互相"
+          ],
+          "words": {
+            "互相": {
+              "py": "hùxiāng",
+              "en": "mutually, each other",
+              "id": "saling"
+            },
+            "陪": {
+              "py": "péi",
+              "en": "to accompany",
+              "id": "menemani"
+            },
+            "组织": {
+              "py": "zǔzhī",
+              "en": "to organise; organisation",
+              "id": "mengorganisir; organisasi"
+            },
+            "希望": {
+              "py": "xīwàng",
+              "en": "to hope; hope",
+              "id": "berharap; harapan"
+            },
+            "风光": {
+              "py": "fēngguāng",
+              "en": "scenery, landscape",
+              "id": "pemandangan"
+            },
+            "收集": {
+              "py": "shōují",
+              "en": "to collect",
+              "id": "mengumpulkan"
+            },
+            "研究": {
+              "py": "yánjiū",
+              "en": "to research",
+              "id": "meneliti"
+            },
+            "老板": {
+              "py": "lǎobǎn",
+              "en": "boss",
+              "id": "bos"
+            },
+            "利用": {
+              "py": "lìyòng",
+              "en": "to make use of",
+              "id": "memanfaatkan"
+            },
+            "需要": {
+              "py": "xūyào",
+              "en": "to need; need",
+              "id": "membutuhkan; kebutuhan"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 9",
@@ -15030,7 +18789,68 @@
           "H.老板",
           "I.利用",
           "J.需要"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "If you go by high-speed rail, you can see the scenery on both sides of the railway.",
+            "id": "Kalau naik kereta cepat, bisa melihat pemandangan di kedua sisi rel."
+          },
+          "answer": [
+            "风光"
+          ],
+          "words": {
+            "风光": {
+              "py": "fēngguāng",
+              "en": "scenery, landscape",
+              "id": "pemandangan"
+            },
+            "陪": {
+              "py": "péi",
+              "en": "to accompany",
+              "id": "menemani"
+            },
+            "组织": {
+              "py": "zǔzhī",
+              "en": "to organise; organisation",
+              "id": "mengorganisir; organisasi"
+            },
+            "希望": {
+              "py": "xīwàng",
+              "en": "to hope; hope",
+              "id": "berharap; harapan"
+            },
+            "收集": {
+              "py": "shōují",
+              "en": "to collect",
+              "id": "mengumpulkan"
+            },
+            "互相": {
+              "py": "hùxiāng",
+              "en": "mutually, each other",
+              "id": "saling"
+            },
+            "研究": {
+              "py": "yánjiū",
+              "en": "to research",
+              "id": "meneliti"
+            },
+            "老板": {
+              "py": "lǎobǎn",
+              "en": "boss",
+              "id": "bos"
+            },
+            "利用": {
+              "py": "lìyòng",
+              "en": "to make use of",
+              "id": "memanfaatkan"
+            },
+            "需要": {
+              "py": "xūyào",
+              "en": "to need; need",
+              "id": "membutuhkan; kebutuhan"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 10",
@@ -15057,7 +18877,68 @@
           "H.老板",
           "I.利用",
           "J.需要"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "The school organized a trip to the south for us; we went to many places.",
+            "id": "Sekolah mengorganisasi perjalanan ke selatan untuk kami, kami pergi ke banyak tempat."
+          },
+          "answer": [
+            "组织"
+          ],
+          "words": {
+            "组织": {
+              "py": "zǔzhī",
+              "en": "to organise; organisation",
+              "id": "mengorganisir; organisasi"
+            },
+            "陪": {
+              "py": "péi",
+              "en": "to accompany",
+              "id": "menemani"
+            },
+            "希望": {
+              "py": "xīwàng",
+              "en": "to hope; hope",
+              "id": "berharap; harapan"
+            },
+            "风光": {
+              "py": "fēngguāng",
+              "en": "scenery, landscape",
+              "id": "pemandangan"
+            },
+            "收集": {
+              "py": "shōují",
+              "en": "to collect",
+              "id": "mengumpulkan"
+            },
+            "互相": {
+              "py": "hùxiāng",
+              "en": "mutually, each other",
+              "id": "saling"
+            },
+            "研究": {
+              "py": "yánjiū",
+              "en": "to research",
+              "id": "meneliti"
+            },
+            "老板": {
+              "py": "lǎobǎn",
+              "en": "boss",
+              "id": "bos"
+            },
+            "利用": {
+              "py": "lìyòng",
+              "en": "to make use of",
+              "id": "memanfaatkan"
+            },
+            "需要": {
+              "py": "xūyào",
+              "en": "to need; need",
+              "id": "membutuhkan; kebutuhan"
+            }
+          }
+        }
       },
       {
         "source": "三、用结果补语填空 · 1",
@@ -15071,6 +18952,28 @@
         "why": {
           "en": "对 / 对 / 错",
           "id": "对 / 对 / 错"
+        },
+        "mean": {
+          "tr": {
+            "en": "A: Teacher, did I write this character right? B: No, you wrote it wrong.",
+            "id": "A: Guru, hanzi ini kutulis dengan benar? B: Tidak benar, kamu salah tulis."
+          },
+          "answer": [
+            "对",
+            "错"
+          ],
+          "words": {
+            "对": {
+              "py": "duì",
+              "en": "after a verb: correctly",
+              "id": "setelah kata kerja: dengan benar"
+            },
+            "错": {
+              "py": "cuò",
+              "en": "after a verb: wrongly",
+              "id": "setelah kata kerja: salah"
+            }
+          }
         }
       },
       {
@@ -15088,6 +18991,28 @@
         "why": {
           "en": "好 / 好 / 完",
           "id": "好 / 好 / 完"
+        },
+        "mean": {
+          "tr": {
+            "en": "A: Mom, is dinner ready? B: It's ready. Do you have something to do after dinner?",
+            "id": "A: Bu, makan malamnya sudah jadi? B: Sudah jadi. Habis makan malam kamu ada urusan?"
+          },
+          "answer": [
+            "好",
+            "完"
+          ],
+          "words": {
+            "好": {
+              "py": "hǎo",
+              "en": "after a verb: done and ready",
+              "id": "setelah kata kerja: beres, siap"
+            },
+            "完": {
+              "py": "wán",
+              "en": "after a verb: finished",
+              "id": "setelah kata kerja: selesai, habis"
+            }
+          }
         }
       },
       {
@@ -15103,6 +19028,28 @@
         "why": {
           "en": "完 / 完 / 对 / 对 / 对",
           "id": "完 / 完 / 对 / 对 / 对"
+        },
+        "mean": {
+          "tr": {
+            "en": "B: Have you finished today's homework? A: Yes. B: Did you get it right? A: I don't know whether I got it right.",
+            "id": "B: PR hari ini sudah selesai belum? A: Sudah selesai. B: Benar tidak? A: Tidak tahu benar atau tidak."
+          },
+          "answer": [
+            "完",
+            "对"
+          ],
+          "words": {
+            "完": {
+              "py": "wán",
+              "en": "after a verb: finished",
+              "id": "setelah kata kerja: selesai, habis"
+            },
+            "对": {
+              "py": "duì",
+              "en": "after a verb: correctly",
+              "id": "setelah kata kerja: dengan benar"
+            }
+          }
         }
       },
       {
@@ -15118,6 +19065,22 @@
         "why": {
           "en": "见 / 见",
           "id": "见 / 见"
+        },
+        "mean": {
+          "tr": {
+            "en": "A: Now, can you hear what the teacher says? B: Yes, I can.",
+            "id": "A: Sekarang, kamu bisa dengar yang guru katakan? B: Bisa dengar."
+          },
+          "answer": [
+            "见"
+          ],
+          "words": {
+            "见": {
+              "py": "jiàn",
+              "en": "after 听/看: perceived (heard, seen)",
+              "id": "setelah 听/看: tertangkap (terdengar, terlihat)"
+            }
+          }
         }
       },
       {
@@ -15132,6 +19095,22 @@
         "why": {
           "en": "错",
           "id": "错"
+        },
+        "mean": {
+          "tr": {
+            "en": "A: There's no one called Mary here. B: Is this 62324567? A: No. B: Sorry, I dialed the wrong number.",
+            "id": "A: Di sini tidak ada yang namanya Mary. B: Apakah ini 62324567? A: Bukan. B: Maaf, saya salah sambung."
+          },
+          "answer": [
+            "错"
+          ],
+          "words": {
+            "错": {
+              "py": "cuò",
+              "en": "after a verb: wrongly",
+              "id": "setelah kata kerja: salah"
+            }
+          }
         }
       },
       {
@@ -15146,6 +19125,28 @@
         "why": {
           "en": "完 / 完 / 到",
           "id": "完 / 完 / 到"
+        },
+        "mean": {
+          "tr": {
+            "en": "A: Did you watch last night's match? B: I did, but I didn't finish it. A: Why not? B: Halfway through, my stomach hurt badly, so I went to the hospital.",
+            "id": "A: Pertandingan semalam kamu tonton? B: Kutonton, tapi tidak sampai habis. A: Kenapa tidak sampai habis? B: Baru setengah, perutku sakit sekali, jadi aku ke rumah sakit."
+          },
+          "answer": [
+            "完",
+            "到"
+          ],
+          "words": {
+            "完": {
+              "py": "wán",
+              "en": "after a verb: finished",
+              "id": "setelah kata kerja: selesai, habis"
+            },
+            "到": {
+              "py": "dào",
+              "en": "after a verb: reached, found, or to a place",
+              "id": "setelah kata kerja: sampai, ketemu, atau ke suatu tempat"
+            }
+          }
         }
       },
       {
@@ -15160,6 +19161,22 @@
         "why": {
           "en": "好",
           "id": "好"
+        },
+        "mean": {
+          "tr": {
+            "en": "Please get your pens and notebooks ready; we'll do a sentence dictation now.",
+            "id": "Silakan siapkan pena dan buku, sekarang kita dikte kalimat."
+          },
+          "answer": [
+            "好"
+          ],
+          "words": {
+            "好": {
+              "py": "hǎo",
+              "en": "after a verb: done and ready",
+              "id": "setelah kata kerja: beres, siap"
+            }
+          }
         }
       },
       {
@@ -15174,6 +19191,22 @@
         "why": {
           "en": "给",
           "id": "给"
+        },
+        "mean": {
+          "tr": {
+            "en": "Did you receive the email I sent you?",
+            "id": "Email yang kukirim kepadamu sudah kamu terima belum?"
+          },
+          "answer": [
+            "给"
+          ],
+          "words": {
+            "给": {
+              "py": "gěi",
+              "en": "after a verb: to (someone)",
+              "id": "setelah kata kerja: kepada (seseorang)"
+            }
+          }
         }
       },
       {
@@ -15188,6 +19221,22 @@
         "why": {
           "en": "到",
           "id": "到"
+        },
+        "mean": {
+          "tr": {
+            "en": "Have you found that book?",
+            "id": "Buku itu sudah kamu temukan belum?"
+          },
+          "answer": [
+            "到"
+          ],
+          "words": {
+            "到": {
+              "py": "dào",
+              "en": "after a verb: reached, found, or to a place",
+              "id": "setelah kata kerja: sampai, ketemu, atau ke suatu tempat"
+            }
+          }
         }
       },
       {
@@ -15205,6 +19254,22 @@
         "why": {
           "en": "完 / 完 / 完",
           "id": "完 / 完 / 完"
+        },
+        "mean": {
+          "tr": {
+            "en": "A: Let's go dancing after dinner. B: I can't, today's homework isn't finished yet. After dinner I have to do homework.",
+            "id": "A: Habis makan malam kita pergi menari yuk. B: Tidak bisa, PR hari ini belum selesai. Habis makan malam aku harus mengerjakan PR."
+          },
+          "answer": [
+            "完"
+          ],
+          "words": {
+            "完": {
+              "py": "wán",
+              "en": "after a verb: finished",
+              "id": "setelah kata kerja: selesai, habis"
+            }
+          }
         }
       },
       {
@@ -15219,6 +19284,22 @@
         "why": {
           "en": "到 / 到",
           "id": "到 / 到"
+        },
+        "mean": {
+          "tr": {
+            "en": "A: Where shall we put this vase of flowers? B: Put it on the table.",
+            "id": "A: Vas bunga ini kita taruh di mana? B: Taruh di atas meja saja."
+          },
+          "answer": [
+            "到"
+          ],
+          "words": {
+            "到": {
+              "py": "dào",
+              "en": "after a verb: reached, found, or to a place",
+              "id": "setelah kata kerja: sampai, ketemu, atau ke suatu tempat"
+            }
+          }
         }
       },
       {
@@ -15233,6 +19314,22 @@
         "why": {
           "en": "给 / 给",
           "id": "给 / 给"
+        },
+        "mean": {
+          "tr": {
+            "en": "A: Who gave you this present? B: A classmate gave it to me.",
+            "id": "A: Hadiah ini siapa yang memberimu? B: Seorang teman sekelas yang memberiku."
+          },
+          "answer": [
+            "给"
+          ],
+          "words": {
+            "给": {
+              "py": "gěi",
+              "en": "after a verb: to (someone)",
+              "id": "setelah kata kerja: kepada (seseorang)"
+            }
+          }
         }
       },
       {
@@ -15413,6 +19510,14 @@
         "why": {
           "en": "你是什么时候来的中国？\n是……的 takes no 了.",
           "id": "你是什么时候来的中国？\n是……的 tidak pakai 了."
+        },
+        "mean": {
+          "tr": {
+            "en": "When did you come to China?",
+            "id": "Kapan kamu datang ke Tiongkok?"
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -15428,6 +19533,14 @@
         "why": {
           "en": "我是在操场看见的玛丽。\n是……的 takes no 了.",
           "id": "我是在操场看见的玛丽。\n是……的 tidak pakai 了."
+        },
+        "mean": {
+          "tr": {
+            "en": "It was on the sports field that I saw Mary.",
+            "id": "Di lapangan olahragalah aku melihat Mary."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -15443,6 +19556,14 @@
         "why": {
           "en": "他是今年九月来的中国。\n是 needs its 的.",
           "id": "他是今年九月来的中国。\n是 harus dengan 的."
+        },
+        "mean": {
+          "tr": {
+            "en": "He came to China this September.",
+            "id": "Dia datang ke Tiongkok bulan September tahun ini."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -15458,6 +19579,14 @@
         "why": {
           "en": "我不是坐高铁来的中国。\n不是 goes before the detail (坐高铁), and the verb comes before 的.",
           "id": "我不是坐高铁来的中国。\n不是 di depan detailnya (坐高铁), dan verbanya sebelum 的."
+        },
+        "mean": {
+          "tr": {
+            "en": "I didn't come to China by high-speed rail.",
+            "id": "Aku datang ke Tiongkok bukan naik kereta cepat."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -15473,6 +19602,14 @@
         "why": {
           "en": "她是前天下午到的上海。\n是……的 takes no 了.",
           "id": "她是前天下午到的上海。\n是……的 tidak pakai 了."
+        },
+        "mean": {
+          "tr": {
+            "en": "She arrived in Shanghai the afternoon before yesterday.",
+            "id": "Dia tiba di Shanghai kemarin lusa sore."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -15487,6 +19624,14 @@
         "why": {
           "en": "我汉字写得马马虎虎。\nNo 很 before a doubled adjective.",
           "id": "我汉字写得马马虎虎。\nJangan pakai 很 sebelum kata sifat ulang."
+        },
+        "mean": {
+          "tr": {
+            "en": "I write Chinese characters carelessly.",
+            "id": "Tulisan hanziku asal-asalan (biasa saja)."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -15502,6 +19647,14 @@
         "why": {
           "en": "我们是坐公共汽车到博物馆参观的。\n的 goes at the end, after the whole action.",
           "id": "我们是坐公共汽车到博物馆参观的。\n的 di akhir, setelah seluruh tindakan."
+        },
+        "mean": {
+          "tr": {
+            "en": "We went to visit the museum by bus.",
+            "id": "Kami pergi mengunjungi museum naik bus umum."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -15517,6 +19670,14 @@
         "why": {
           "en": "我是跟朋友一起去大使馆的。\n是 needs its 的.",
           "id": "我是跟朋友一起去大使馆的。\n是 harus dengan 的."
+        },
+        "mean": {
+          "tr": {
+            "en": "I went to the embassy with a friend.",
+            "id": "Aku pergi ke kedutaan bersama teman."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -15758,7 +19919,68 @@
           "H.钢琴",
           "I.组织",
           "J.利用"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "The school organized a trip to the south for us; we went to many places.",
+            "id": "Sekolah mengorganisasi perjalanan ke selatan untuk kami, kami pergi ke banyak tempat."
+          },
+          "answer": [
+            "组织"
+          ],
+          "words": {
+            "组织": {
+              "py": "zǔzhī",
+              "en": "to organise; organisation",
+              "id": "mengorganisir; organisasi"
+            },
+            "产生": {
+              "py": "chǎnshēng",
+              "en": "to arise, to come into being",
+              "id": "timbul, muncul"
+            },
+            "而且": {
+              "py": "érqiě",
+              "en": "and also, moreover",
+              "id": "dan juga, lagi pula"
+            },
+            "有名": {
+              "py": "yǒumíng",
+              "en": "famous",
+              "id": "terkenal"
+            },
+            "发财": {
+              "py": "fā cái",
+              "en": "to get rich",
+              "id": "menjadi kaya"
+            },
+            "麻烦": {
+              "py": "máfan",
+              "en": "to trouble, to ask a favour; troublesome",
+              "id": "merepotkan, minta tolong; repot"
+            },
+            "大约": {
+              "py": "dàyuē",
+              "en": "about, roughly",
+              "id": "kira-kira"
+            },
+            "治": {
+              "py": "zhì",
+              "en": "to treat, to cure",
+              "id": "mengobati"
+            },
+            "钢琴": {
+              "py": "gāngqín",
+              "en": "piano",
+              "id": "piano"
+            },
+            "利用": {
+              "py": "lìyòng",
+              "en": "to make use of",
+              "id": "memanfaatkan"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 2",
@@ -15785,7 +20007,68 @@
           "H.钢琴",
           "I.组织",
           "J.利用"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Massage can cure your illness; you could try it.",
+            "id": "Pijat bisa menyembuhkan penyakitmu, kamu boleh coba."
+          },
+          "answer": [
+            "治"
+          ],
+          "words": {
+            "治": {
+              "py": "zhì",
+              "en": "to treat, to cure",
+              "id": "mengobati"
+            },
+            "产生": {
+              "py": "chǎnshēng",
+              "en": "to arise, to come into being",
+              "id": "timbul, muncul"
+            },
+            "而且": {
+              "py": "érqiě",
+              "en": "and also, moreover",
+              "id": "dan juga, lagi pula"
+            },
+            "有名": {
+              "py": "yǒumíng",
+              "en": "famous",
+              "id": "terkenal"
+            },
+            "发财": {
+              "py": "fā cái",
+              "en": "to get rich",
+              "id": "menjadi kaya"
+            },
+            "麻烦": {
+              "py": "máfan",
+              "en": "to trouble, to ask a favour; troublesome",
+              "id": "merepotkan, minta tolong; repot"
+            },
+            "大约": {
+              "py": "dàyuē",
+              "en": "about, roughly",
+              "id": "kira-kira"
+            },
+            "钢琴": {
+              "py": "gāngqín",
+              "en": "piano",
+              "id": "piano"
+            },
+            "组织": {
+              "py": "zǔzhī",
+              "en": "to organise; organisation",
+              "id": "mengorganisir; organisasi"
+            },
+            "利用": {
+              "py": "lìyòng",
+              "en": "to make use of",
+              "id": "memanfaatkan"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 3",
@@ -15812,7 +20095,68 @@
           "H.钢琴",
           "I.组织",
           "J.利用"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Could I trouble you to take him a piece of clothing?",
+            "id": "Boleh merepotkanmu untuk membawakan dia sepotong baju?"
+          },
+          "answer": [
+            "麻烦"
+          ],
+          "words": {
+            "麻烦": {
+              "py": "máfan",
+              "en": "to trouble, to ask a favour; troublesome",
+              "id": "merepotkan, minta tolong; repot"
+            },
+            "产生": {
+              "py": "chǎnshēng",
+              "en": "to arise, to come into being",
+              "id": "timbul, muncul"
+            },
+            "而且": {
+              "py": "érqiě",
+              "en": "and also, moreover",
+              "id": "dan juga, lagi pula"
+            },
+            "有名": {
+              "py": "yǒumíng",
+              "en": "famous",
+              "id": "terkenal"
+            },
+            "发财": {
+              "py": "fā cái",
+              "en": "to get rich",
+              "id": "menjadi kaya"
+            },
+            "大约": {
+              "py": "dàyuē",
+              "en": "about, roughly",
+              "id": "kira-kira"
+            },
+            "治": {
+              "py": "zhì",
+              "en": "to treat, to cure",
+              "id": "mengobati"
+            },
+            "钢琴": {
+              "py": "gāngqín",
+              "en": "piano",
+              "id": "piano"
+            },
+            "组织": {
+              "py": "zǔzhī",
+              "en": "to organise; organisation",
+              "id": "mengorganisir; organisasi"
+            },
+            "利用": {
+              "py": "lìyòng",
+              "en": "to make use of",
+              "id": "memanfaatkan"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 4",
@@ -15839,7 +20183,68 @@
           "H.钢琴",
           "I.组织",
           "J.利用"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Winter here is not only cold, it's also often windy.",
+            "id": "Musim dingin di sini bukan cuma dingin, tapi juga sering berangin."
+          },
+          "answer": [
+            "而且"
+          ],
+          "words": {
+            "而且": {
+              "py": "érqiě",
+              "en": "and also, moreover",
+              "id": "dan juga, lagi pula"
+            },
+            "产生": {
+              "py": "chǎnshēng",
+              "en": "to arise, to come into being",
+              "id": "timbul, muncul"
+            },
+            "有名": {
+              "py": "yǒumíng",
+              "en": "famous",
+              "id": "terkenal"
+            },
+            "发财": {
+              "py": "fā cái",
+              "en": "to get rich",
+              "id": "menjadi kaya"
+            },
+            "麻烦": {
+              "py": "máfan",
+              "en": "to trouble, to ask a favour; troublesome",
+              "id": "merepotkan, minta tolong; repot"
+            },
+            "大约": {
+              "py": "dàyuē",
+              "en": "about, roughly",
+              "id": "kira-kira"
+            },
+            "治": {
+              "py": "zhì",
+              "en": "to treat, to cure",
+              "id": "mengobati"
+            },
+            "钢琴": {
+              "py": "gāngqín",
+              "en": "piano",
+              "id": "piano"
+            },
+            "组织": {
+              "py": "zǔzhī",
+              "en": "to organise; organisation",
+              "id": "mengorganisir; organisasi"
+            },
+            "利用": {
+              "py": "lìyòng",
+              "en": "to make use of",
+              "id": "memanfaatkan"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 5",
@@ -15866,7 +20271,68 @@
           "H.钢琴",
           "I.组织",
           "J.利用"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Today's homework took me about two hours to finish.",
+            "id": "PR hari ini kukerjakan kira-kira dua jam baru selesai."
+          },
+          "answer": [
+            "大约"
+          ],
+          "words": {
+            "大约": {
+              "py": "dàyuē",
+              "en": "about, roughly",
+              "id": "kira-kira"
+            },
+            "产生": {
+              "py": "chǎnshēng",
+              "en": "to arise, to come into being",
+              "id": "timbul, muncul"
+            },
+            "而且": {
+              "py": "érqiě",
+              "en": "and also, moreover",
+              "id": "dan juga, lagi pula"
+            },
+            "有名": {
+              "py": "yǒumíng",
+              "en": "famous",
+              "id": "terkenal"
+            },
+            "发财": {
+              "py": "fā cái",
+              "en": "to get rich",
+              "id": "menjadi kaya"
+            },
+            "麻烦": {
+              "py": "máfan",
+              "en": "to trouble, to ask a favour; troublesome",
+              "id": "merepotkan, minta tolong; repot"
+            },
+            "治": {
+              "py": "zhì",
+              "en": "to treat, to cure",
+              "id": "mengobati"
+            },
+            "钢琴": {
+              "py": "gāngqín",
+              "en": "piano",
+              "id": "piano"
+            },
+            "组织": {
+              "py": "zǔzhī",
+              "en": "to organise; organisation",
+              "id": "mengorganisir; organisasi"
+            },
+            "利用": {
+              "py": "lìyòng",
+              "en": "to make use of",
+              "id": "memanfaatkan"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 6",
@@ -15893,7 +20359,68 @@
           "H.钢琴",
           "I.组织",
           "J.利用"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Many families in our area get rich by running guesthouses.",
+            "id": "Di tempat kami, banyak keluarga jadi kaya dengan mengelola penginapan."
+          },
+          "answer": [
+            "发财"
+          ],
+          "words": {
+            "发财": {
+              "py": "fā cái",
+              "en": "to get rich",
+              "id": "menjadi kaya"
+            },
+            "产生": {
+              "py": "chǎnshēng",
+              "en": "to arise, to come into being",
+              "id": "timbul, muncul"
+            },
+            "而且": {
+              "py": "érqiě",
+              "en": "and also, moreover",
+              "id": "dan juga, lagi pula"
+            },
+            "有名": {
+              "py": "yǒumíng",
+              "en": "famous",
+              "id": "terkenal"
+            },
+            "麻烦": {
+              "py": "máfan",
+              "en": "to trouble, to ask a favour; troublesome",
+              "id": "merepotkan, minta tolong; repot"
+            },
+            "大约": {
+              "py": "dàyuē",
+              "en": "about, roughly",
+              "id": "kira-kira"
+            },
+            "治": {
+              "py": "zhì",
+              "en": "to treat, to cure",
+              "id": "mengobati"
+            },
+            "钢琴": {
+              "py": "gāngqín",
+              "en": "piano",
+              "id": "piano"
+            },
+            "组织": {
+              "py": "zǔzhī",
+              "en": "to organise; organisation",
+              "id": "mengorganisir; organisasi"
+            },
+            "利用": {
+              "py": "lìyòng",
+              "en": "to make use of",
+              "id": "memanfaatkan"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 7",
@@ -15920,7 +20447,68 @@
           "H.钢琴",
           "I.组织",
           "J.利用"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "She often uses the summer vacation to work part-time at a company.",
+            "id": "Dia sering memanfaatkan liburan musim panas untuk kerja paruh waktu di sebuah perusahaan."
+          },
+          "answer": [
+            "利用"
+          ],
+          "words": {
+            "利用": {
+              "py": "lìyòng",
+              "en": "to make use of",
+              "id": "memanfaatkan"
+            },
+            "产生": {
+              "py": "chǎnshēng",
+              "en": "to arise, to come into being",
+              "id": "timbul, muncul"
+            },
+            "而且": {
+              "py": "érqiě",
+              "en": "and also, moreover",
+              "id": "dan juga, lagi pula"
+            },
+            "有名": {
+              "py": "yǒumíng",
+              "en": "famous",
+              "id": "terkenal"
+            },
+            "发财": {
+              "py": "fā cái",
+              "en": "to get rich",
+              "id": "menjadi kaya"
+            },
+            "麻烦": {
+              "py": "máfan",
+              "en": "to trouble, to ask a favour; troublesome",
+              "id": "merepotkan, minta tolong; repot"
+            },
+            "大约": {
+              "py": "dàyuē",
+              "en": "about, roughly",
+              "id": "kira-kira"
+            },
+            "治": {
+              "py": "zhì",
+              "en": "to treat, to cure",
+              "id": "mengobati"
+            },
+            "钢琴": {
+              "py": "gāngqín",
+              "en": "piano",
+              "id": "piano"
+            },
+            "组织": {
+              "py": "zǔzhī",
+              "en": "to organise; organisation",
+              "id": "mengorganisir; organisasi"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 8",
@@ -15947,7 +20535,68 @@
           "H.钢琴",
           "I.组织",
           "J.利用"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "My hometown is a famous scenic area. You can ski in winter and swim in summer.",
+            "id": "Kampung halamanku adalah kawasan wisata yang terkenal. Musim dingin bisa main ski, musim panas bisa berenang."
+          },
+          "answer": [
+            "有名"
+          ],
+          "words": {
+            "有名": {
+              "py": "yǒumíng",
+              "en": "famous",
+              "id": "terkenal"
+            },
+            "产生": {
+              "py": "chǎnshēng",
+              "en": "to arise, to come into being",
+              "id": "timbul, muncul"
+            },
+            "而且": {
+              "py": "érqiě",
+              "en": "and also, moreover",
+              "id": "dan juga, lagi pula"
+            },
+            "发财": {
+              "py": "fā cái",
+              "en": "to get rich",
+              "id": "menjadi kaya"
+            },
+            "麻烦": {
+              "py": "máfan",
+              "en": "to trouble, to ask a favour; troublesome",
+              "id": "merepotkan, minta tolong; repot"
+            },
+            "大约": {
+              "py": "dàyuē",
+              "en": "about, roughly",
+              "id": "kira-kira"
+            },
+            "治": {
+              "py": "zhì",
+              "en": "to treat, to cure",
+              "id": "mengobati"
+            },
+            "钢琴": {
+              "py": "gāngqín",
+              "en": "piano",
+              "id": "piano"
+            },
+            "组织": {
+              "py": "zǔzhī",
+              "en": "to organise; organisation",
+              "id": "mengorganisir; organisasi"
+            },
+            "利用": {
+              "py": "lìyòng",
+              "en": "to make use of",
+              "id": "memanfaatkan"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 9",
@@ -15974,7 +20623,68 @@
           "H.钢琴",
           "I.组织",
           "J.利用"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Recently I've become interested in Chinese painting and calligraphy.",
+            "id": "Belakangan ini aku jadi tertarik pada lukisan dan kaligrafi Tiongkok."
+          },
+          "answer": [
+            "产生"
+          ],
+          "words": {
+            "产生": {
+              "py": "chǎnshēng",
+              "en": "to arise, to come into being",
+              "id": "timbul, muncul"
+            },
+            "而且": {
+              "py": "érqiě",
+              "en": "and also, moreover",
+              "id": "dan juga, lagi pula"
+            },
+            "有名": {
+              "py": "yǒumíng",
+              "en": "famous",
+              "id": "terkenal"
+            },
+            "发财": {
+              "py": "fā cái",
+              "en": "to get rich",
+              "id": "menjadi kaya"
+            },
+            "麻烦": {
+              "py": "máfan",
+              "en": "to trouble, to ask a favour; troublesome",
+              "id": "merepotkan, minta tolong; repot"
+            },
+            "大约": {
+              "py": "dàyuē",
+              "en": "about, roughly",
+              "id": "kira-kira"
+            },
+            "治": {
+              "py": "zhì",
+              "en": "to treat, to cure",
+              "id": "mengobati"
+            },
+            "钢琴": {
+              "py": "gāngqín",
+              "en": "piano",
+              "id": "piano"
+            },
+            "组织": {
+              "py": "zǔzhī",
+              "en": "to organise; organisation",
+              "id": "mengorganisir; organisasi"
+            },
+            "利用": {
+              "py": "lìyòng",
+              "en": "to make use of",
+              "id": "memanfaatkan"
+            }
+          }
+        }
       },
       {
         "source": "一、选词填空 · 10",
@@ -16001,7 +20711,68 @@
           "H.钢琴",
           "I.组织",
           "J.利用"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "She has heard this piano concerto.",
+            "id": "Dia pernah mendengar konserto piano ini."
+          },
+          "answer": [
+            "钢琴"
+          ],
+          "words": {
+            "钢琴": {
+              "py": "gāngqín",
+              "en": "piano",
+              "id": "piano"
+            },
+            "产生": {
+              "py": "chǎnshēng",
+              "en": "to arise, to come into being",
+              "id": "timbul, muncul"
+            },
+            "而且": {
+              "py": "érqiě",
+              "en": "and also, moreover",
+              "id": "dan juga, lagi pula"
+            },
+            "有名": {
+              "py": "yǒumíng",
+              "en": "famous",
+              "id": "terkenal"
+            },
+            "发财": {
+              "py": "fā cái",
+              "en": "to get rich",
+              "id": "menjadi kaya"
+            },
+            "麻烦": {
+              "py": "máfan",
+              "en": "to trouble, to ask a favour; troublesome",
+              "id": "merepotkan, minta tolong; repot"
+            },
+            "大约": {
+              "py": "dàyuē",
+              "en": "about, roughly",
+              "id": "kira-kira"
+            },
+            "治": {
+              "py": "zhì",
+              "en": "to treat, to cure",
+              "id": "mengobati"
+            },
+            "组织": {
+              "py": "zǔzhī",
+              "en": "to organise; organisation",
+              "id": "mengorganisir; organisasi"
+            },
+            "利用": {
+              "py": "lìyòng",
+              "en": "to make use of",
+              "id": "memanfaatkan"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (就 / 快) · 1",
@@ -16019,7 +20790,28 @@
         "bank": [
           "就",
           "快"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "She's coming back tomorrow.",
+            "id": "Besok dia sudah akan kembali."
+          },
+          "answer": [
+            "就"
+          ],
+          "words": {
+            "就": {
+              "py": "jiù",
+              "en": "soon, already, then",
+              "id": "segera, sudah, langsung"
+            },
+            "快": {
+              "py": "kuài",
+              "en": "about to (快……了); quickly",
+              "id": "hampir (快……了); cepat"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (就 / 快) · 2",
@@ -16037,7 +20829,28 @@
         "bank": [
           "就",
           "快"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "She's almost become a football fanatic; she even skips class to watch football.",
+            "id": "Dia hampir jadi maniak sepak bola, sampai bolos kelas demi menonton bola."
+          },
+          "answer": [
+            "快"
+          ],
+          "words": {
+            "快": {
+              "py": "kuài",
+              "en": "about to (快……了); quickly",
+              "id": "hampir (快……了); cepat"
+            },
+            "就": {
+              "py": "jiù",
+              "en": "soon, already, then",
+              "id": "segera, sudah, langsung"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (就 / 快) · 3",
@@ -16055,7 +20868,28 @@
         "bank": [
           "就",
           "快"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Winter is here; you'd better go and buy a down jacket soon.",
+            "id": "Musim dingin sudah tiba, sebaiknya kamu cepat pergi beli jaket bulu angsa."
+          },
+          "answer": [
+            "快"
+          ],
+          "words": {
+            "快": {
+              "py": "kuài",
+              "en": "about to (快……了); quickly",
+              "id": "hampir (快……了); cepat"
+            },
+            "就": {
+              "py": "jiù",
+              "en": "soon, already, then",
+              "id": "segera, sudah, langsung"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (次 / 遍) · 4",
@@ -16073,7 +20907,28 @@
         "bank": [
           "次",
           "遍"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "I've read this novel once (from start to finish).",
+            "id": "Novel ini pernah kubaca sekali (dari awal sampai habis)."
+          },
+          "answer": [
+            "遍"
+          ],
+          "words": {
+            "遍": {
+              "py": "biàn",
+              "en": "time(s), from start to finish",
+              "id": "kali (dari awal sampai habis)"
+            },
+            "次": {
+              "py": "cì",
+              "en": "time(s), counts how often",
+              "id": "kali (menghitung berapa kali)"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (次 / 遍) · 5",
@@ -16091,7 +20946,28 @@
         "bank": [
           "次",
           "遍"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "I have to read every lesson's text seven or eight times.",
+            "id": "Teks setiap pelajaran harus kubaca tujuh atau delapan kali."
+          },
+          "answer": [
+            "遍"
+          ],
+          "words": {
+            "遍": {
+              "py": "biàn",
+              "en": "time(s), from start to finish",
+              "id": "kali (dari awal sampai habis)"
+            },
+            "次": {
+              "py": "cì",
+              "en": "time(s), counts how often",
+              "id": "kali (menghitung berapa kali)"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (次 / 遍) · 6",
@@ -16109,7 +20985,28 @@
         "bank": [
           "次",
           "遍"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "I've already been to Hong Kong twice.",
+            "id": "Hong Kong sudah dua kali kukunjungi."
+          },
+          "answer": [
+            "次"
+          ],
+          "words": {
+            "次": {
+              "py": "cì",
+              "en": "time(s), counts how often",
+              "id": "kali (menghitung berapa kali)"
+            },
+            "遍": {
+              "py": "biàn",
+              "en": "time(s), from start to finish",
+              "id": "kali (dari awal sampai habis)"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (了 / 过) · 7",
@@ -16127,7 +21024,28 @@
         "bank": [
           "了",
           "过"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "I haven't read this book, so I don't know if it's good.",
+            "id": "Aku belum pernah baca buku ini, tidak tahu bagus atau tidak."
+          },
+          "answer": [
+            "过"
+          ],
+          "words": {
+            "过": {
+              "py": "guo",
+              "en": "have done before (experience)",
+              "id": "pernah (pengalaman)"
+            },
+            "了": {
+              "py": "le",
+              "en": "done, or something changed",
+              "id": "sudah selesai, atau ada perubahan"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (了 / 过) · 8",
@@ -16145,7 +21063,28 @@
         "bank": [
           "了",
           "过"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Yesterday I saw an exhibition of cultural relics.",
+            "id": "Kemarin aku melihat sebuah pameran benda bersejarah."
+          },
+          "answer": [
+            "了"
+          ],
+          "words": {
+            "了": {
+              "py": "le",
+              "en": "done, or something changed",
+              "id": "sudah selesai, atau ada perubahan"
+            },
+            "过": {
+              "py": "guo",
+              "en": "have done before (experience)",
+              "id": "pernah (pengalaman)"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (了 / 过) · 9",
@@ -16163,7 +21102,28 @@
         "bank": [
           "了",
           "过"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "Have you bought the ticket?",
+            "id": "Kamu sudah beli tiket belum?"
+          },
+          "answer": [
+            "了"
+          ],
+          "words": {
+            "了": {
+              "py": "le",
+              "en": "done, or something changed",
+              "id": "sudah selesai, atau ada perubahan"
+            },
+            "过": {
+              "py": "guo",
+              "en": "have done before (experience)",
+              "id": "pernah (pengalaman)"
+            }
+          }
+        }
       },
       {
         "source": "二、选词填空 (了 / 过) · 10",
@@ -16181,7 +21141,28 @@
         "bank": [
           "了",
           "过"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "I've been to his home, so I know where he lives.",
+            "id": "Aku pernah ke rumahnya, tahu dia tinggal di mana."
+          },
+          "answer": [
+            "过"
+          ],
+          "words": {
+            "过": {
+              "py": "guo",
+              "en": "have done before (experience)",
+              "id": "pernah (pengalaman)"
+            },
+            "了": {
+              "py": "le",
+              "en": "done, or something changed",
+              "id": "sudah selesai, atau ada perubahan"
+            }
+          }
+        }
       },
       {
         "source": "三、用适当的词语填空 · 1",
@@ -16195,6 +21176,28 @@
         "why": {
           "en": "跟 / 比",
           "id": "跟 / 比"
+        },
+        "mean": {
+          "tr": {
+            "en": "A: Is this building as tall as that one? B: No. That building is taller than this one.",
+            "id": "A: Gedung ini sama tingginya dengan gedung itu? B: Tidak. Gedung itu lebih tinggi daripada gedung ini."
+          },
+          "answer": [
+            "跟",
+            "比"
+          ],
+          "words": {
+            "跟": {
+              "py": "gēn",
+              "en": "with; A 跟 B 一样 = A is the same as B",
+              "id": "dengan; A 跟 B 一样 = A sama dengan B"
+            },
+            "比": {
+              "py": "bǐ",
+              "en": "than (comparing)",
+              "id": "daripada (membandingkan)"
+            }
+          }
         }
       },
       {
@@ -16209,6 +21212,22 @@
         "why": {
           "en": "贵",
           "id": "贵"
+        },
+        "mean": {
+          "tr": {
+            "en": "A: Do these two bottles of liquor cost the same? B: No, this one is much more expensive.",
+            "id": "A: Dua botol minuman keras ini sama mahalnya? B: Tidak, botol ini jauh lebih mahal."
+          },
+          "answer": [
+            "贵"
+          ],
+          "words": {
+            "贵": {
+              "py": "guì",
+              "en": "expensive",
+              "id": "mahal"
+            }
+          }
         }
       },
       {
@@ -16227,7 +21246,29 @@
         "bank": [
           "来",
           "去"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "A: Is your dad back? B: Not yet. A: Where did he go? B: He went to the supermarket to buy things.",
+            "id": "A: Ayahmu sudah pulang? B: Belum. A: Dia pergi ke mana? B: Dia ke supermarket beli barang."
+          },
+          "answer": [
+            "来",
+            "去"
+          ],
+          "words": {
+            "来": {
+              "py": "lái",
+              "en": "to come (towards the speaker)",
+              "id": "datang (mendekati pembicara)"
+            },
+            "去": {
+              "py": "qù",
+              "en": "to go (away from the speaker)",
+              "id": "pergi (menjauhi pembicara)"
+            }
+          }
+        }
       },
       {
         "source": "三、用“来”或“去”填空 · 4",
@@ -16245,7 +21286,29 @@
         "bank": [
           "来",
           "去"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "A (on the bus): Are you getting on? B (off the bus): Too many people, so I won't get on. I'll take that one.",
+            "id": "A (di dalam bus): Kamu naik tidak? B (di bawah): Orangnya terlalu banyak, jadi aku tidak naik. Aku naik bus yang itu."
+          },
+          "answer": [
+            "来",
+            "去"
+          ],
+          "words": {
+            "来": {
+              "py": "lái",
+              "en": "to come (towards the speaker)",
+              "id": "datang (mendekati pembicara)"
+            },
+            "去": {
+              "py": "qù",
+              "en": "to go (away from the speaker)",
+              "id": "pergi (menjauhi pembicara)"
+            }
+          }
+        }
       },
       {
         "source": "三、用“来”或“去”填空 · 5",
@@ -16263,7 +21326,29 @@
         "bank": [
           "来",
           "去"
-        ]
+        ],
+        "mean": {
+          "tr": {
+            "en": "A (inside): It's cold outside, come in quickly. B (outside): I won't go in.",
+            "id": "A (di dalam rumah): Di luar dingin, cepat masuk. B (di luar): Aku tidak masuk deh."
+          },
+          "answer": [
+            "来",
+            "去"
+          ],
+          "words": {
+            "来": {
+              "py": "lái",
+              "en": "to come (towards the speaker)",
+              "id": "datang (mendekati pembicara)"
+            },
+            "去": {
+              "py": "qù",
+              "en": "to go (away from the speaker)",
+              "id": "pergi (menjauhi pembicara)"
+            }
+          }
+        }
       },
       {
         "source": "三、用适当的结果补语填空 · 6",
@@ -16277,6 +21362,22 @@
         "why": {
           "en": "好",
           "id": "好"
+        },
+        "mean": {
+          "tr": {
+            "en": "Mom, is dinner ready yet?",
+            "id": "Bu, makan malamnya sudah jadi belum?"
+          },
+          "answer": [
+            "好"
+          ],
+          "words": {
+            "好": {
+              "py": "hǎo",
+              "en": "after a verb: done and ready",
+              "id": "setelah kata kerja: beres, siap"
+            }
+          }
         }
       },
       {
@@ -16291,6 +21392,22 @@
         "why": {
           "en": "给 / 给",
           "id": "给 / 给"
+        },
+        "mean": {
+          "tr": {
+            "en": "A: Who gave you this present? B: A classmate gave it to me.",
+            "id": "A: Hadiah ini siapa yang memberimu? B: Seorang teman sekelas yang memberiku."
+          },
+          "answer": [
+            "给"
+          ],
+          "words": {
+            "给": {
+              "py": "gěi",
+              "en": "after a verb: to (someone)",
+              "id": "setelah kata kerja: kepada (seseorang)"
+            }
+          }
         }
       },
       {
@@ -16305,6 +21422,22 @@
         "why": {
           "en": "错",
           "id": "错"
+        },
+        "mean": {
+          "tr": {
+            "en": "A: There's no Mary here. B: Sorry, I dialed the wrong number.",
+            "id": "A: Di sini tidak ada Mary. B: Maaf, saya salah sambung."
+          },
+          "answer": [
+            "错"
+          ],
+          "words": {
+            "错": {
+              "py": "cuò",
+              "en": "after a verb: wrongly",
+              "id": "setelah kata kerja: salah"
+            }
+          }
         }
       },
       {
@@ -16407,6 +21540,14 @@
         "why": {
           "en": "他写的汉字跟你一样好。\n写的汉字 = the characters he writes.",
           "id": "他写的汉字跟你一样好。\n写的汉字 = 汉字 yang dia tulis."
+        },
+        "mean": {
+          "tr": {
+            "en": "The characters he writes are as good as yours.",
+            "id": "Hanzi yang dia tulis sama bagusnya dengan punyamu."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -16421,6 +21562,14 @@
         "why": {
           "en": "下个月姐姐就要结婚了。\nA time word → 就要, after the subject.",
           "id": "下个月姐姐就要结婚了。\nAda kata waktu → 就要, setelah subjek."
+        },
+        "mean": {
+          "tr": {
+            "en": "My older sister is getting married next month.",
+            "id": "Bulan depan kakak perempuanku akan menikah."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -16435,6 +21584,14 @@
         "why": {
           "en": "他进展览馆去了。\nA place goes between 进 and 去.",
           "id": "他进展览馆去了。\nTempat di antara 进 dan 去."
+        },
+        "mean": {
+          "tr": {
+            "en": "He went into the exhibition hall.",
+            "id": "Dia masuk ke gedung pameran."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -16449,6 +21606,14 @@
         "why": {
           "en": "我们见过一次面。\n见面 splits: 见过一次面.",
           "id": "我们见过一次面。\n见面 dipisah: 见过一次面."
+        },
+        "mean": {
+          "tr": {
+            "en": "We've met once.",
+            "id": "Kami pernah bertemu sekali."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {
@@ -16464,6 +21629,14 @@
         "why": {
           "en": "她是前天下午到的上海。\n是……的 takes no 了.",
           "id": "她是前天下午到的上海。\n是……的 tidak pakai 了."
+        },
+        "mean": {
+          "tr": {
+            "en": "She arrived in Shanghai the afternoon before yesterday.",
+            "id": "Dia tiba di Shanghai kemarin lusa sore."
+          },
+          "answer": [],
+          "words": {}
         }
       },
       {

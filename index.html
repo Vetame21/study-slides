@@ -483,6 +483,7 @@
   .own-right { margin-top: 10px; font-size: .9rem; border-style: dashed; color: var(--right); }
   .why { margin-top: 12px; font-size: .95rem; white-space: pre-line; }  /* multi-line explanations (Mock III/IV) */
   .why b.ok { color: var(--right); } .why b.no { color: var(--wrong); }
+  .meaning { margin: 10px 0; padding: 10px 14px; border-radius: 10px; background: var(--code-bg); line-height: 1.6; }
   .score { position: sticky; bottom: max(10px, env(safe-area-inset-bottom)); margin-top: 20px; padding: 10px 12px 10px 18px; border-radius: 14px;
            background: var(--bar-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--line); box-shadow: var(--shadow);
            display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 600; }
@@ -1152,6 +1153,17 @@ async function renderQuiz(subject, n) {
       el("button", { onclick: () => { renderQuiz(subject, n); window.scrollTo(0, 0); } }, ui().retry)));
 }
 
+// Chinese fill-ins, once answered: what the answer word means, what a wrongly picked word means, and the sentence.
+// typed = the wrong answer ("" when it was right): the words themselves or their letters in the word bank.
+function meaningBox(mean, typed, bank = []) {
+  const letters = /^[a-z\s]+$/i.test(typed) ? typed.toUpperCase() : "";
+  const picked = Object.keys(mean.words).filter(w => !mean.answer.includes(w) &&
+    (typed.includes(w) || bank.some(b => bankWord(b) === w && b[1] === "." && letters.includes(b[0]))));
+  const line = (w, mark) => el("div", {}, mark, el("b", { lang: "zh-CN" }, w), " " + mean.words[w].py + " = " + tr(mean.words[w]));
+  return el("div", { class: "meaning" }, ...mean.answer.map(w => line(w, "✓ ")), ...picked.map(w => line(w, "✗ ")),
+    el("div", {}, "📝 " + tr(mean.tr)));
+}
+
 // One class-quiz question as a card. Its first Periksa is saved (recordAnswer), so a question behaves the same on
 // the quiz page and on the Mistakes / Bookmarks pages; `on` (mark / right / shown / reset) lets the quiz page keep
 // its score, and on.defer holds the grading until the quiz page's Submit.
@@ -1165,6 +1177,7 @@ function quizCard(subject, q, src, on = {}) {
     const reasons = bad.filter(oi => q.wrong && q.wrong[oi]).map(oi =>
       el("div", { class: "wrong-why" }, el("b", {}, String.fromCharCode(65 + oi) + ". "), codeText(tr(q.wrong[oi]))));
     why.replaceChildren(el("b", { class: ok ? "ok" : "no" }, ok ? ui().correct : answer === null ? ui().noAnswer : ui().wrong), ...reasons, " ", codeText(tr(q.why)),
+      ...(q.mean ? [meaningBox(q.mean, ok ? "" : answer || "", q.bank)] : []),
       ...(q.solution ? [el("pre", {}, q.solution)] : []));  // a Mock IV task: its model program, only after answering
     why.hidden = false;
     card.classList.add(ok ? "is-ok" : "is-bad");
