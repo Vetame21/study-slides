@@ -1702,7 +1702,10 @@ async function renderHomework(subject, n) {
     el("h1", {}, set.title),
     ...(set.pdf ? [el("p", {}, el("a", { href: subject.id + "/" + set.pdf, target: "_blank", rel: "noopener" }, ui().openPdf))] : []),
     ...(set.intro ? [el("div", { class: "box" }, rich(set.intro))] : []),
-    ...cards,
+    ...cards.flatMap((c, i) => {  // a group's first question carries its heading (the Physics potential questions)
+      const g = set.items[i].group;
+      return g ? [el("h2", {}, g.title), ...(g.hint ? [el("p", { class: "muted" }, rich(g.hint))] : []), c] : [c];
+    }),
     ...(graded ? [el("div", { class: "score" }, scoreText, el("button", { onclick: () => { renderHomework(subject, n); window.scrollTo(0, 0); } }, ui().retry))] : []));
 }
 
