@@ -12,6 +12,7 @@ import os
 import re
 
 import exam_draft
+import twins
 
 SET_ID = "potential"
 
@@ -92,6 +93,12 @@ def build():
                 it["n"] = count[it["kind"]]
                 if it["kind"] == "problem":  # drop the draft's own "Problem 3 [HW02]. "
                     it["q"] = re.sub(r"^Problem \d+ \[HW\d+\]\. ", "", it["q"])
+                if "why" in it:
+                    it["why"] = it["why"].replace("question 23", "question 15")  # the draft's number for it
+                t = twins.TWINS[it["n"] if it["kind"] == "mcq" else f"P{it['n']}"]
+                it["twin"] = {f: t[f] for f in ("q", "steps", "answer", "tip")}
+                if t["fig"]:
+                    it["twin"]["figure"] = it["figure"]
                 if k == 0:  # the first question of a group carries its heading
                     it["group"] = {"title": f"{label} · {hw[0]}", "hint": "**Hint topics:** " + hw[1] if col == 2 else ""}
                 items.append(it)
@@ -100,6 +107,7 @@ def build():
 
 def main():
     items, count = build()
+    checked = twins.check([it["n"] if it["kind"] == "mcq" else f"P{it['n']}" for it in items])
     first = sum(len(hw[2]) for hw in HW)
     path = os.path.join(exam_draft.ROOT, "homework.json")
     with open(path, encoding="utf-8") as f:
@@ -119,7 +127,7 @@ def main():
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(hw, f, ensure_ascii=False, indent=1)
         f.write("\n")
-    print(f"{SET_ID}: {count}, first part {first}")
+    print(f"{SET_ID}: {count}, first part {first}; {len(items)} twins, {checked} numbers recomputed")
 
 
 if __name__ == "__main__":

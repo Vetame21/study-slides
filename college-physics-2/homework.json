@@ -3040,6 +3040,16 @@
     "answer": 0,
     "why": "$F = k\\frac{|q_1q_2|}{r^2} = 9\\times10^9\\cdot\\frac{5\\cdot2}{10^2} = 9.0\\times10^8$ N. Opposite signs attract, so the force points toward the negative charge. Same as HW01 Q4.",
     "solution": "$F = k\\frac{|q_1q_2|}{r^2} = 9\\times10^9\\cdot\\frac{5\\cdot2}{10^2} = 9.0\\times10^8$ N. Opposite signs attract, so the force points toward the negative charge. Same as HW01 Q4.",
+    "twin": {
+     "q": "A −4.0 C charge is 20 m from a +3.0 C charge. What is the electrostatic force on the negative charge?",
+     "steps": [
+      "Rumus Coulomb: $F = k\\frac{|q_1q_2|}{r^2}$. Tanda minus dipakai buat arah aja, jangan dimasukin ke rumus.",
+      "Masukin angka: $F = 9\\times10^9\\cdot\\frac{4.0\\cdot3.0}{20^2} = 2.7\\times10^8$ N.",
+      "Arah: beda tanda = tarik-menarik, jadi gayanya **menuju** muatan positif."
+     ],
+     "answer": "$2.7\\times10^8$ N, toward the positive charge",
+     "tip": "Jaraknya jangan lupa dikuadratin."
+    },
     "group": {
      "title": "⭐ Exact match · HW01 · Ch 21 Coulomb's Law",
      "hint": "**Hint topics:** force on the positive charge · an insulator · magnitude of the electrostatic force · force on the particle"
@@ -3058,7 +3068,17 @@
     ],
     "answer": 2,
     "why": "Both materials have the same atoms, so the same electrons and protons. A conductor has many *nearly free* electrons that can move through it. Same as HW01 Q1.",
-    "solution": "Both materials have the same atoms, so the same electrons and protons. A conductor has many *nearly free* electrons that can move through it. Same as HW01 Q1."
+    "solution": "Both materials have the same atoms, so the same electrons and protons. A conductor has many *nearly free* electrons that can move through it. Same as HW01 Q1.",
+    "twin": {
+     "q": "A glass rod and a copper rod contain a similar number of electrons. Why does only the copper conduct electricity?",
+     "steps": [
+      "Jumlah elektron total gak nentuin apa-apa: di kaca elektronnya banyak juga, tapi terikat kuat di atomnya.",
+      "Di tembaga, sebagian elektron luar lepas dari atomnya dan bebas jalan ke seluruh logam.",
+      "Proton gak pernah ikut jalan, dia diam di inti atom."
+     ],
+     "answer": "Copper has many **nearly free electrons**; glass has almost none",
+     "tip": "Bedain “electrons” (semua) sama “nearly free electrons” (yang bisa jalan)."
+    }
    },
    {
     "n": 3,
@@ -3073,7 +3093,19 @@
     ],
     "answer": 1,
     "why": "$kQ^2 = 14.4$ N·m². Neighbours: $14.4/3^2 = 1.6$ N and $14.4/4^2 = 0.9$ N; diagonal (5 m): 0.576 N along (0.6, 0.8). Components: $0.9 + 0.576(0.8) = 1.36$ N and $1.6 + 0.576(0.6) = 1.95$ N, so $F = \\sqrt{1.36^2 + 1.95^2} = 2.4$ N. Same as HW01 Q17.",
-    "solution": "$kQ^2 = 14.4$ N·m². Neighbours: $14.4/3^2 = 1.6$ N and $14.4/4^2 = 0.9$ N; diagonal (5 m): 0.576 N along (0.6, 0.8). Components: $0.9 + 0.576(0.8) = 1.36$ N and $1.6 + 0.576(0.6) = 1.95$ N, so $F = \\sqrt{1.36^2 + 1.95^2} = 2.4$ N. Same as HW01 Q17."
+    "solution": "$kQ^2 = 14.4$ N·m². Neighbours: $14.4/3^2 = 1.6$ N and $14.4/4^2 = 0.9$ N; diagonal (5 m): 0.576 N along (0.6, 0.8). Components: $0.9 + 0.576(0.8) = 1.36$ N and $1.6 + 0.576(0.6) = 1.95$ N, so $F = \\sqrt{1.36^2 + 1.95^2} = 2.4$ N. Same as HW01 Q17.",
+    "twin": {
+     "q": "Identical point charges $Q = 60$ μC are placed at the four corners of a 6.0 m × 8.0 m rectangle. What is the magnitude of the force on any one of them?",
+     "steps": [
+      "Hitung $kQ^2$ sekali aja: $9\\times10^9(60\\times10^{-6})^2 = 32.4$ N·m².",
+      "Dua tetangga: $32.4/6^2 = 0.90$ N dan $32.4/8^2 = 0.506$ N, saling tegak lurus.",
+      "Diagonalnya $\\sqrt{6^2+8^2} = 10$ m: $32.4/10^2 = 0.324$ N. Pecah: $0.324\\cdot0.8 = 0.259$ N (searah sisi 8 m) dan $0.324\\cdot0.6 = 0.194$ N (searah sisi 6 m).",
+      "Jumlahin per arah: $0.506 + 0.259 = 0.765$ N dan $0.90 + 0.194 = 1.094$ N.",
+      "$F = \\sqrt{0.765^2 + 1.094^2} = 1.3$ N."
+     ],
+     "answer": "1.3 N",
+     "tip": "Tiga muatan lain = tiga gaya. Yang diagonal harus dipecah dulu, gak boleh langsung dijumlah."
+    }
    },
    {
     "n": 4,
@@ -3088,7 +3120,18 @@
     ],
     "answer": 1,
     "why": "From $Q$ (4 m): $k Q^2/16 = 1.41$ N toward the origin ($-y$). From $2Q$ (5 m): $2kQ^2/25 = 1.80$ N toward (−3, 0), i.e. $(-1.08, -1.44)$ N. Sum $(-1.08, -2.85)$ N, magnitude 3.0 N. Same as HW01 Q19.",
-    "solution": "From $Q$ (4 m): $k Q^2/16 = 1.41$ N toward the origin ($-y$). From $2Q$ (5 m): $2kQ^2/25 = 1.80$ N toward (−3, 0), i.e. $(-1.08, -1.44)$ N. Sum $(-1.08, -2.85)$ N, magnitude 3.0 N. Same as HW01 Q19."
+    "solution": "From $Q$ (4 m): $k Q^2/16 = 1.41$ N toward the origin ($-y$). From $2Q$ (5 m): $2kQ^2/25 = 1.80$ N toward (−3, 0), i.e. $(-1.08, -1.44)$ N. Sum $(-1.08, -2.85)$ N, magnitude 3.0 N. Same as HW01 Q19.",
+    "twin": {
+     "q": "A charge $Q$ is at the origin and a charge $3Q$ is on the $x$ axis at $x = +6.0$ m. If $Q = 80$ μC, what is the magnitude of the force on a charge $-Q$ on the $y$ axis at $y = +8.0$ m?",
+     "steps": [
+      "$kQ^2 = 9\\times10^9(80\\times10^{-6})^2 = 57.6$ N·m².",
+      "Dari $Q$ (jarak 8 m): $57.6/64 = 0.90$ N, ditarik ke origin, jadi arah $-y$.",
+      "Dari $3Q$: jarak $\\sqrt{6^2+8^2} = 10$ m, $3\\cdot57.6/100 = 1.73$ N ke arah $(6, 0)$. Pecah: $x$: $1.73\\cdot0.6 = +1.04$; $y$: $-1.73\\cdot0.8 = -1.38$.",
+      "Total: $(+1.04,\\ -0.90-1.38) = (1.04,\\ -2.28)$ N, jadi $F = \\sqrt{1.04^2+2.28^2} = 2.5$ N."
+     ],
+     "answer": "2.5 N",
+     "tip": "Gambar panahnya dulu. Muatan yang ditanya negatif, jadi dia **ditarik** ke dua-duanya."
+    }
    },
    {
     "n": 5,
@@ -3103,7 +3146,17 @@
     ],
     "answer": 2,
     "why": "Each push: $k\\frac{(2\\times10^{-6})^2}{2^2} = 9.0\\times10^{-3}$ N. They are perpendicular, so $F = \\sqrt2\\cdot9.0\\times10^{-3} = 1.3\\times10^{-2}$ N. Same as HW01 Q9.",
-    "solution": "Each push: $k\\frac{(2\\times10^{-6})^2}{2^2} = 9.0\\times10^{-3}$ N. They are perpendicular, so $F = \\sqrt2\\cdot9.0\\times10^{-3} = 1.3\\times10^{-2}$ N. Same as HW01 Q9."
+    "solution": "Each push: $k\\frac{(2\\times10^{-6})^2}{2^2} = 9.0\\times10^{-3}$ N. They are perpendicular, so $F = \\sqrt2\\cdot9.0\\times10^{-3} = 1.3\\times10^{-2}$ N. Same as HW01 Q9.",
+    "twin": {
+     "q": "A particle with charge 4 μC is at the origin. Two identical 4 μC particles are placed 3 m from the origin, one on the $x$ axis and one on the $y$ axis. What is the magnitude of the force on the particle at the origin?",
+     "steps": [
+      "Gaya dari satu muatan: $F_1 = 9\\times10^9\\frac{(4\\times10^{-6})^2}{3^2} = 1.6\\times10^{-2}$ N. Yang satunya sama besar.",
+      "Satu dorong di arah $x$, satu di arah $y$: tegak lurus, jadi pakai Pythagoras.",
+      "$F = \\sqrt2\\,F_1 = 2.3\\times10^{-2}$ N."
+     ],
+     "answer": "$2.3\\times10^{-2}$ N",
+     "tip": "Dua gaya sama besar dan tegak lurus: kali $\\sqrt2$, bukan kali 2."
+    }
    },
    {
     "n": 6,
@@ -3119,7 +3172,17 @@
     "answer": 3,
     "why": "The two equal pushes from the bottom corners are mirror images: their sideways parts cancel and the upward parts add, so the total is perpendicular to the bottom side. Same as HW01 Q10.",
     "solution": "The two equal pushes from the bottom corners are mirror images: their sideways parts cancel and the upward parts add, so the total is perpendicular to the bottom side. Same as HW01 Q10.",
-    "figure": "homework/img/exam-q06.png"
+    "figure": "homework/img/exam-q06.png",
+    "twin": {
+     "q": "Two particles with charge $+Q$ are at the bottom corners of an equilateral triangle. A particle with charge $-q$ is at the top corner. What is the direction of the total force on $-q$?",
+     "steps": [
+      "$-q$ ditarik ke pojok kiri bawah **dan** ke pojok kanan bawah, sama kuat.",
+      "Bagian ke kiri dan ke kanan saling hapus karena simetris.",
+      "Yang sisa cuma bagian ke bawah."
+     ],
+     "answer": "Straight down, perpendicular to the bottom side",
+     "tip": "Cari simetrinya dulu: yang berlawanan hilang, yang searah nambah."
+    }
    },
    {
     "n": 7,
@@ -3134,7 +3197,17 @@
     ],
     "answer": 4,
     "why": "Shell theorem: a uniform shell exerts no net force on a charge anywhere inside it. Same as HW01 Q11.",
-    "solution": "Shell theorem: a uniform shell exerts no net force on a charge anywhere inside it. Same as HW01 Q11."
+    "solution": "Shell theorem: a uniform shell exerts no net force on a charge anywhere inside it. Same as HW01 Q11.",
+    "twin": {
+     "q": "A uniformly charged spherical shell has radius 10 cm. A particle $q$ feels a force $F$ when it is 20 cm from the center. What force does it feel (a) 40 cm and (b) 5 cm from the center?",
+     "steps": [
+      "Di luar: kulit bola dianggap muatan titik di pusatnya. Jarak 2×, gaya jadi $\\frac{1}{2^2}$: $F/4$.",
+      "5 cm itu **di dalam** kulit (radius 10 cm). Shell theorem: di dalam, tarikan dari semua sisi saling hapus.",
+      "Jadi di dalam gayanya 0, di titik mana pun, bukan cuma di pusat."
+     ],
+     "answer": "(a) $F/4$; (b) 0",
+     "tip": "Cek dulu titiknya di dalam atau di luar kulit."
+    }
    },
    {
     "n": 8,
@@ -3150,6 +3223,16 @@
     "answer": 2,
     "why": "$\\tau = pE\\sin\\theta$, so $p = \\frac{2.5\\times10^{-7}}{300\\sin25^\\circ} = 2.0\\times10^{-9}$ C·m. Same as HW02 Q14.",
     "solution": "$\\tau = pE\\sin\\theta$, so $p = \\frac{2.5\\times10^{-7}}{300\\sin25^\\circ} = 2.0\\times10^{-9}$ C·m. Same as HW02 Q14.",
+    "twin": {
+     "q": "A uniform electric field of 500 N/C makes an angle of 30° with the dipole moment of an electric dipole. If the torque is $4.0\\times10^{-7}$ N·m, what is the dipole moment?",
+     "steps": [
+      "Rumus torsi dipol: $\\tau = pE\\sin\\theta$.",
+      "Balik rumusnya: $p = \\frac{\\tau}{E\\sin\\theta}$.",
+      "$p = \\frac{4.0\\times10^{-7}}{500\\cdot0.5} = 1.6\\times10^{-9}$ C·m."
+     ],
+     "answer": "$1.6\\times10^{-9}$ C·m",
+     "tip": "Torsi pakai **sin**, energi pakai **cos**. Kalkulator harus mode derajat."
+    },
     "group": {
      "title": "⭐ Exact match · HW02 · Ch 22 Electric Field",
      "hint": "**Hint topics:** dipole moment · magnitude of the field · correct magnitude of the force · electric field lines. **Calculation:** the total electric field; the electric field at the position"
@@ -3168,7 +3251,16 @@
     ],
     "answer": 2,
     "why": "Half the distance, $1/r^2$ gives four times the field. Same as HW02 Q4.",
-    "solution": "Half the distance, $1/r^2$ gives four times the field. Same as HW02 Q4."
+    "solution": "Half the distance, $1/r^2$ gives four times the field. Same as HW02 Q4.",
+    "twin": {
+     "q": "An isolated point charge produces a field of magnitude $E$ at a point 3 m away. What is the field 1 m away?",
+     "steps": [
+      "Medan muatan titik: $E \\propto \\frac{1}{r^2}$.",
+      "Jaraknya jadi $\\frac13$, jadi medannya $3^2 = 9$ kali."
+     ],
+     "answer": "$9E$",
+     "tip": "Makin dekat makin besar, dan perbandingannya dikuadratin."
+    }
    },
    {
     "n": 10,
@@ -3183,7 +3275,18 @@
     ],
     "answer": 3,
     "why": "Field at the centre of a semicircular arc: $E = \\frac{2k\\lambda}{a}$ with $\\lambda = \\frac{Q}{\\pi a}$, so $F = qE = \\frac{1}{4\\pi\\varepsilon_0}\\frac{2qQ}{\\pi a^2}$. Same as HW02 Q16.",
-    "solution": "Field at the centre of a semicircular arc: $E = \\frac{2k\\lambda}{a}$ with $\\lambda = \\frac{Q}{\\pi a}$, so $F = qE = \\frac{1}{4\\pi\\varepsilon_0}\\frac{2qQ}{\\pi a^2}$. Same as HW02 Q16."
+    "solution": "Field at the centre of a semicircular arc: $E = \\frac{2k\\lambda}{a}$ with $\\lambda = \\frac{Q}{\\pi a}$, so $F = qE = \\frac{1}{4\\pi\\varepsilon_0}\\frac{2qQ}{\\pi a^2}$. Same as HW02 Q16.",
+    "twin": {
+     "q": "A charge $Q = 4.0$ nC is spread uniformly along a semicircle of radius $a = 0.10$ m. What is the force on a charge $q = 2.0$ μC at the center?",
+     "steps": [
+      "Panjang setengah lingkaran $\\pi a$, jadi $\\lambda = \\frac{Q}{\\pi a}$.",
+      "Tiap potongan kecil bikin medan $\\frac{k\\lambda\\,d\\theta}{a}$. Bagian sampingnya saling hapus, sisanya $\\int_0^\\pi \\sin\\theta\\,d\\theta = 2$.",
+      "Jadi $E = \\frac{2k\\lambda}{a} = \\frac{2kQ}{\\pi a^2}$, dan $F = qE$.",
+      "$F = \\frac{2\\cdot9\\times10^9\\cdot2.0\\times10^{-6}\\cdot4.0\\times10^{-9}}{\\pi(0.10)^2} = 4.6\\times10^{-3}$ N."
+     ],
+     "answer": "$4.6\\times10^{-3}$ N",
+     "tip": "Faktor 2 dari integral sinus, $\\pi$ dari panjang busur. Satuannya harus $1/a^2$."
+    }
    },
    {
     "n": 11,
@@ -3199,7 +3302,18 @@
     "answer": 1,
     "why": "Between the plates the lines are straight, parallel and evenly spaced: the field is uniform, so X and Y (and Z) feel the same force. Same as HW02 Q2.",
     "solution": "Between the plates the lines are straight, parallel and evenly spaced: the field is uniform, so X and Y (and Z) feel the same force. Same as HW02 Q2.",
-    "figure": "homework/img/exam-q11.png"
+    "figure": "homework/img/exam-q11.png",
+    "twin": {
+     "q": "The diagram shows the field lines between two charged plates. An electron is placed at X and then at Y. Compare the two forces.",
+     "steps": [
+      "Di antara dua pelat garisnya lurus, sejajar, jaraknya rata: artinya medan **seragam**.",
+      "$F = qE$. $q$ sama dan $E$ sama, jadi besar gayanya sama di X dan Y.",
+      "Panah medannya ke atas. Elektron negatif, jadi gayanya berlawanan: ke bawah."
+     ],
+     "answer": "Same magnitude and same direction (down, opposite to the field)",
+     "tip": "Garis rapat = medan kuat. Jarak garis rata = medan sama di mana-mana.",
+     "figure": "homework/img/exam-q11.png"
+    }
    },
    {
     "n": 1,
@@ -3213,7 +3327,18 @@
       "solution": "Both positive, so the fields cancel between them, closer to the smaller charge. $\\frac{q_1}{d^2} = \\frac{q_2}{(1.20 - d)^2}$ gives $\\frac{1.20 - d}{d} = \\sqrt{16} = 4$, so $d = 0.240$ m.",
       "method": "Same-sign charges: zero point between them. Set the two magnitudes equal and take square roots."
      }
-    ]
+    ],
+    "twin": {
+     "q": "Two particles with charges $q_1 = 2.00$ nC and $q_2 = 18.0$ nC are 0.800 m apart. Where on the line between them is the total electric field zero?",
+     "steps": [
+      "Dua-duanya positif, jadi di antara mereka medannya berlawanan arah. Titik nolnya di situ, lebih dekat ke muatan yang kecil.",
+      "Misal jaraknya $d$ dari $q_1$: $\\frac{q_1}{d^2} = \\frac{q_2}{(0.800-d)^2}$ ($k$ kecoret).",
+      "Akarin dua sisi: $\\frac{0.800-d}{d} = \\sqrt{\\frac{18.0}{2.00}} = 3$.",
+      "$0.800 = 4d$, jadi $d = 0.200$ m."
+     ],
+     "answer": "0.200 m from $q_1$ (0.600 m from $q_2$)",
+     "tip": "Langsung akarin, gak usah buka persamaan kuadrat."
+    }
    },
    {
     "n": 2,
@@ -3228,7 +3353,19 @@
       "method": "Cut the rod into pieces $dq = \\lambda\\,dr$, each a point charge at distance $x - r$, and integrate."
      }
     ],
-    "figure": "homework/img/exam-p04.png"
+    "figure": "homework/img/exam-p04.png",
+    "twin": {
+     "q": "A positively charged rod of length $L = 0.300$ m with linear charge density $\\lambda = 4.00$ μC/m lies along the $x$ axis from the origin (figure). Find the electric field at P, 0.500 m from the origin.",
+     "steps": [
+      "Potong batang jadi potongan kecil: $dq = \\lambda\\,dr$, jaraknya ke P adalah $x - r$.",
+      "$E = \\int_0^L \\frac{k\\lambda\\,dr}{(x-r)^2} = k\\lambda\\left(\\frac{1}{x-L} - \\frac1x\\right)$.",
+      "$x - L = 0.200$ m, jadi $E = 9\\times10^9(4.00\\times10^{-6})\\left(\\frac{1}{0.200} - \\frac{1}{0.500}\\right) = 36000\\cdot3.00 = 1.08\\times10^5$ N/C.",
+      "Batang positif, P di kanannya, jadi arahnya $+x$."
+     ],
+     "answer": "$1.08\\times10^5$ N/C in the $+x$ direction",
+     "tip": "$x - L$ = jarak P ke ujung batang yang dekat, $x$ = jarak ke ujung yang jauh.",
+     "figure": "homework/img/exam-p04.png"
+    }
    },
    {
     "n": 12,
@@ -3244,6 +3381,16 @@
     "answer": 0,
     "why": "$\\Phi = \\vec E\\cdot\\vec A = 3(8) + 4(0) + 0(-6) = 24$ N·m²/C.",
     "solution": "$\\Phi = \\vec E\\cdot\\vec A = 3(8) + 4(0) + 0(-6) = 24$ N·m²/C.",
+    "twin": {
+     "q": "A constant field $\\vec E = (2\\hat i + 5\\hat j)$ N/C goes through a surface with area $\\vec A = (6\\hat j + 3\\hat k)$ m². What is the magnitude of the flux?",
+     "steps": [
+      "Flux medan konstan = dot product: $\\Phi = \\vec E\\cdot\\vec A$.",
+      "Kaliin komponen yang sama: $\\hat i$: $2\\cdot0$; $\\hat j$: $5\\cdot6$; $\\hat k$: $0\\cdot3$.",
+      "$\\Phi = 0 + 30 + 0 = 30$ N·m²/C."
+     ],
+     "answer": "30 N·m²/C",
+     "tip": "Komponen yang gak punya pasangan hasilnya 0. Gak perlu ngitung sudut."
+    },
     "group": {
      "title": "⭐ Exact match · HW03 · Ch 23 Gauss' Law",
      "hint": "**Hint topics:** magnitude of the electric flux · field produced by charges · magnitude of the electric field · on the inner surface"
@@ -3262,7 +3409,17 @@
     ],
     "answer": 2,
     "why": "Inside a conductor the total field is zero. $+Q$ makes a field pointing away from $Q$, so the surface charges must make an equal field pointing toward $Q$.",
-    "solution": "Inside a conductor the total field is zero. $+Q$ makes a field pointing away from $Q$, so the surface charges must make an equal field pointing toward $Q$."
+    "solution": "Inside a conductor the total field is zero. $+Q$ makes a field pointing away from $Q$, so the surface charges must make an equal field pointing toward $Q$.",
+    "twin": {
+     "q": "A particle with charge $-Q$ is placed outside a large neutral conducting sheet. Inside the sheet, what is the direction of the field produced by the charges on its surface?",
+     "steps": [
+      "Di dalam konduktor medan **total** = 0.",
+      "Medan dari $-Q$ arahnya **menuju** $Q$.",
+      "Biar totalnya nol, medan dari muatan permukaan harus kebalikannya: **menjauhi** $Q$."
+     ],
+     "answer": "Away from $Q$",
+     "tip": "Yang ditanya medan dari muatan permukaan aja, bukan medan total (yang nol)."
+    }
    },
    {
     "n": 14,
@@ -3277,7 +3434,17 @@
     ],
     "answer": 1,
     "why": "At 3.0 cm the Gaussian cylinder encloses the wire and the cylinder: $\\lambda = -8.0 - 4.0 = -12$ pC/m. $E = \\frac{2k|\\lambda|}{r} = \\frac{2\\cdot9\\times10^9\\cdot12\\times10^{-12}}{0.030} = 7.2$ N/C.",
-    "solution": "At 3.0 cm the Gaussian cylinder encloses the wire and the cylinder: $\\lambda = -8.0 - 4.0 = -12$ pC/m. $E = \\frac{2k|\\lambda|}{r} = \\frac{2\\cdot9\\times10^9\\cdot12\\times10^{-12}}{0.030} = 7.2$ N/C."
+    "solution": "At 3.0 cm the Gaussian cylinder encloses the wire and the cylinder: $\\lambda = -8.0 - 4.0 = -12$ pC/m. $E = \\frac{2k|\\lambda|}{r} = \\frac{2\\cdot9\\times10^9\\cdot12\\times10^{-12}}{0.030} = 7.2$ N/C.",
+    "twin": {
+     "q": "A long wire with +5.0 pC/m runs along the axis of a hollow metal cylinder (inner radius 1.0 cm, outer radius 2.5 cm) with a net charge of −15.0 pC/m. What is the magnitude of the field 4.0 cm from the axis?",
+     "steps": [
+      "4.0 cm ada di luar silinder, jadi silinder Gauss ngurung **dua-duanya**.",
+      "$\\lambda = 5.0 - 15.0 = -10.0$ pC/m.",
+      "Medan garis panjang: $E = \\frac{2k|\\lambda|}{r} = \\frac{2\\cdot9\\times10^9\\cdot10.0\\times10^{-12}}{0.040} = 4.5$ N/C."
+     ],
+     "answer": "4.5 N/C",
+     "tip": "Garis panjang pakai $1/r$, bukan $1/r^2$. Tandanya ikut waktu ngejumlah $\\lambda$."
+    }
    },
    {
     "n": 15,
@@ -3292,7 +3459,16 @@
     ],
     "answer": 3,
     "why": "Zero field inside the metal means the inner surface cancels $q$: $-q$. The total is still $Q$, so the outer surface holds $Q + q$.",
-    "solution": "Zero field inside the metal means the inner surface cancels $q$: $-q$. The total is still $Q$, so the outer surface holds $Q + q$."
+    "solution": "Zero field inside the metal means the inner surface cancels $q$: $-q$. The total is still $Q$, so the outer surface holds $Q + q$.",
+    "twin": {
+     "q": "A spherical conducting shell has a net charge of +6 nC. A particle with charge −2 nC is at the center of its cavity. What are the charges on the inner and outer surfaces?",
+     "steps": [
+      "Di dalam logam $E = 0$, jadi permukaan dalam harus ngehapus muatan di tengah: $+2$ nC.",
+      "Total di kulit tetap +6 nC: luar = $6 - 2 = +4$ nC."
+     ],
+     "answer": "Inner +2 nC, outer +4 nC",
+     "tip": "Dalam = kebalikan muatan di tengah. Luar = total − dalam."
+    }
    },
    {
     "n": 16,
@@ -3308,6 +3484,16 @@
     "answer": 3,
     "why": "Inside the rod $E = \\frac{\\rho r}{2\\varepsilon_0}$, so $|\\Delta V| = \\frac{\\rho}{4\\varepsilon_0}(r_B^2 - r_A^2) = \\frac{50\\times10^{-9}}{4\\cdot8.85\\times10^{-12}}(0.0016 - 0.0004) = 1.7$ V. Same as HW04 Q19.",
     "solution": "Inside the rod $E = \\frac{\\rho r}{2\\varepsilon_0}$, so $|\\Delta V| = \\frac{\\rho}{4\\varepsilon_0}(r_B^2 - r_A^2) = \\frac{50\\times10^{-9}}{4\\cdot8.85\\times10^{-12}}(0.0016 - 0.0004) = 1.7$ V. Same as HW04 Q19.",
+    "twin": {
+     "q": "Charge of uniform density 80 nC/m³ fills a long nonconducting cylindrical rod (radius 5.0 cm). What is the magnitude of the potential difference between points 1.0 cm and 3.0 cm from the axis?",
+     "steps": [
+      "Dua titiknya di **dalam** batang: $E = \\frac{\\rho r}{2\\varepsilon_0}$ (dari hukum Gauss).",
+      "Integralin: $|\\Delta V| = \\int_{r_A}^{r_B} E\\,dr = \\frac{\\rho}{4\\varepsilon_0}(r_B^2 - r_A^2)$.",
+      "$\\frac{80\\times10^{-9}}{4\\cdot8.85\\times10^{-12}}(0.030^2 - 0.010^2) = 2260\\cdot8.0\\times10^{-4} = 1.8$ V."
+     ],
+     "answer": "1.8 V",
+     "tip": "Kuadratin dulu, baru dikurangin. Radius batangnya cuma buat ngecek titiknya di dalam."
+    },
     "group": {
      "title": "⭐ Exact match · HW04 · Ch 24 Electric Potential",
      "hint": "**Hint topics:** magnitude of the potential difference · potential difference (twice) · change in potential energy. **Calculation:** its speed $v$ at a point"
@@ -3326,7 +3512,16 @@
     ],
     "answer": 0,
     "why": "$\\Delta V = W/q = 500/40 = 12.5$ V. Same as HW04 Q1.",
-    "solution": "$\\Delta V = W/q = 500/40 = 12.5$ V. Same as HW04 Q1."
+    "solution": "$\\Delta V = W/q = 500/40 = 12.5$ V. Same as HW04 Q1.",
+    "twin": {
+     "q": "It takes 600 J of work to carry a 15 C charge from one point to another. What is the potential difference?",
+     "steps": [
+      "Beda potensial = kerja per muatan: $\\Delta V = \\frac{W}{q}$.",
+      "$\\Delta V = \\frac{600}{15} = 40$ V."
+     ],
+     "answer": "40 V",
+     "tip": "Volt = joule per coulomb. Jalurnya gak ngaruh."
+    }
    },
    {
     "n": 18,
@@ -3342,7 +3537,18 @@
     "answer": 4,
     "why": "$V(6) - V(3) = -\\int_3^6 E_x\\,dx$ = minus the area: a triangle from 3 to 4 m ($\\frac12\\cdot1\\cdot100 = 50$) plus a rectangle from 4 to 6 m ($2\\cdot100 = 200$), so $-250$ V. Same as HW04 Q3.",
     "solution": "$V(6) - V(3) = -\\int_3^6 E_x\\,dx$ = minus the area: a triangle from 3 to 4 m ($\\frac12\\cdot1\\cdot100 = 50$) plus a rectangle from 4 to 6 m ($2\\cdot100 = 200$), so $-250$ V. Same as HW04 Q3.",
-    "figure": "homework/img/exam-q37.png"
+    "figure": "homework/img/exam-q37.png",
+    "twin": {
+     "q": "The graph shows $E_x$ as a function of position. If $E_{xs} = 80$ N/C, what is the potential difference $V(3) - V(0)$ between $x = 0$ and $x = 3$ m?",
+     "steps": [
+      "$\\Delta V = -\\int E_x\\,dx$ = minus luas di bawah grafik.",
+      "Dari 0 sampai 3 m grafiknya segitiga di **bawah** sumbu: alas 3 m, tinggi 80. Luas = $-\\frac12\\cdot3\\cdot80 = -120$.",
+      "$\\Delta V = -(-120) = +120$ V."
+     ],
+     "answer": "+120 V",
+     "tip": "Luas di bawah sumbu itu negatif, terus kena minus lagi dari rumus.",
+     "figure": "homework/img/exam-q37.png"
+    }
    },
    {
     "n": 19,
@@ -3357,7 +3563,17 @@
     ],
     "answer": 2,
     "why": "$\\Delta U = kq_1q_2\\left(\\frac{1}{r_f} - \\frac{1}{r_i}\\right) = 9\\times10^9(5.5\\times10^{-8})(-2.3\\times10^{-8})\\left(\\frac{1}{0.043} - \\frac{1}{0.035}\\right) = +6.0\\times10^{-5}$ J. Same as HW04 Q9.",
-    "solution": "$\\Delta U = kq_1q_2\\left(\\frac{1}{r_f} - \\frac{1}{r_i}\\right) = 9\\times10^9(5.5\\times10^{-8})(-2.3\\times10^{-8})\\left(\\frac{1}{0.043} - \\frac{1}{0.035}\\right) = +6.0\\times10^{-5}$ J. Same as HW04 Q9."
+    "solution": "$\\Delta U = kq_1q_2\\left(\\frac{1}{r_f} - \\frac{1}{r_i}\\right) = 9\\times10^9(5.5\\times10^{-8})(-2.3\\times10^{-8})\\left(\\frac{1}{0.043} - \\frac{1}{0.035}\\right) = +6.0\\times10^{-5}$ J. Same as HW04 Q9.",
+    "twin": {
+     "q": "A charge of $4.0\\times10^{-8}$ C is fixed at the origin. A charge of $-3.0\\times10^{-8}$ C moves from $x = 2.0$ cm to $y = 5.0$ cm. What is the change in potential energy?",
+     "steps": [
+      "$U = \\frac{kq_1q_2}{r}$. Yang penting cuma **jarak** ke origin, arah sumbunya gak ngaruh.",
+      "$kq_1q_2 = 9\\times10^9(4.0\\times10^{-8})(-3.0\\times10^{-8}) = -1.08\\times10^{-5}$ J·m.",
+      "$\\Delta U = -1.08\\times10^{-5}\\left(\\frac{1}{0.050} - \\frac{1}{0.020}\\right) = -1.08\\times10^{-5}(20 - 50) = +3.2\\times10^{-4}$ J."
+     ],
+     "answer": "$+3.2\\times10^{-4}$ J",
+     "tip": "Cek tanda: beda tanda = tarik-menarik, dijauhin butuh energi, jadi $\\Delta U$ positif."
+    }
    },
    {
     "n": 3,
@@ -3372,7 +3588,18 @@
       "method": "Energy conservation: the potential energy lost, $q\\Delta V$, becomes kinetic energy."
      }
     ],
-    "figure": "homework/img/exam-p05.png"
+    "figure": "homework/img/exam-p05.png",
+    "twin": {
+     "q": "On a line, a +5.0 nC charge is at 0 and a −5.0 nC charge at 3.0 cm. A dust particle ($m = 2.0\\times10^{-9}$ kg, $q_0 = 1.0$ nC) starts from rest at a (1.0 cm) and moves to b (2.0 cm). What is its speed at b?",
+     "steps": [
+      "Potensial di a dari dua muatan: $V_a = 9\\times10^9(5.0\\times10^{-9})\\left(\\frac{1}{0.010} - \\frac{1}{0.020}\\right) = 45\\cdot50 = 2250$ V.",
+      "Di b jaraknya kebalik: $V_b = -2250$ V.",
+      "Energi potensial yang hilang jadi kinetik: $\\frac12mv^2 = q_0(V_a - V_b) = 1.0\\times10^{-9}\\cdot4500 = 4.5\\times10^{-6}$ J.",
+      "$v = \\sqrt{\\frac{2\\cdot4.5\\times10^{-6}}{2.0\\times10^{-9}}} = 67$ m/s."
+     ],
+     "answer": "67 m/s",
+     "tip": "Potensial itu angka biasa (bukan vektor): tinggal dijumlah sama tandanya."
+    }
    },
    {
     "n": 20,
@@ -3389,6 +3616,18 @@
     "why": "$C_2 \\parallel C_3 = 30$ μF, in series with $C_1$: $C = \\frac{15\\cdot30}{45} = 10$ μF, $Q = 180$ μC. $V_{23} = 180/30 = 6$ V, $U_2 = \\frac12(10\\text{ μF})(6)^2 = 0.18$ mJ. Same as HW05 Q16.",
     "solution": "$C_2 \\parallel C_3 = 30$ μF, in series with $C_1$: $C = \\frac{15\\cdot30}{45} = 10$ μF, $Q = 180$ μC. $V_{23} = 180/30 = 6$ V, $U_2 = \\frac12(10\\text{ μF})(6)^2 = 0.18$ mJ. Same as HW05 Q16.",
     "figure": "homework/img/exam-q47.png",
+    "twin": {
+     "q": "In the circuit shown, determine the energy stored in $C_2$ when $C_1 = 20$ μF, $C_2 = 6$ μF, $C_3 = 14$ μF and $V_0 = 24$ V.",
+     "steps": [
+      "$C_2$ dan $C_3$ paralel: $6 + 14 = 20$ μF.",
+      "Seri sama $C_1$: $C = \\frac{20\\cdot20}{20+20} = 10$ μF. Muatan total $Q = 10\\cdot24 = 240$ μC.",
+      "Tegangan di $C_2$ (dan $C_3$): $V = \\frac{240}{20} = 12$ V.",
+      "$U_2 = \\frac12C_2V^2 = \\frac12(6\\times10^{-6})(12)^2 = 4.3\\times10^{-4}$ J = 0.43 mJ."
+     ],
+     "answer": "0.43 mJ",
+     "tip": "Jangan pakai $V_0$ langsung. Cari dulu tegangan di $C_2$ sendiri.",
+     "figure": "homework/img/exam-q47.png"
+    },
     "group": {
      "title": "⭐ Exact match · HW05 · Ch 25 Capacitance",
      "hint": "**Hint topics:** energy stored · isolated spherical conductor · energy density in the field · charges on the positive plates. **Calculation:** charge and potential difference for each capacitor"
@@ -3407,7 +3646,17 @@
     ],
     "answer": 0,
     "why": "$V = \\frac{kQ}{R}$, so $C = Q/V = 4\\pi\\varepsilon_0R$. Same as HW05 Q4.",
-    "solution": "$V = \\frac{kQ}{R}$, so $C = Q/V = 4\\pi\\varepsilon_0R$. Same as HW05 Q4."
+    "solution": "$V = \\frac{kQ}{R}$, so $C = Q/V = 4\\pi\\varepsilon_0R$. Same as HW05 Q4.",
+    "twin": {
+     "q": "The radius of an isolated spherical conductor is tripled. What happens to its capacitance?",
+     "steps": [
+      "Potensial bola: $V = \\frac{kQ}{R}$.",
+      "$C = \\frac{Q}{V} = \\frac{R}{k} = 4\\pi\\varepsilon_0R$.",
+      "$R$ jadi 3×, $C$ juga jadi 3×."
+     ],
+     "answer": "It becomes 3 times as large",
+     "tip": "Kapasitansi cuma tergantung bentuk dan ukuran, bukan $Q$ atau $V$."
+    }
    },
    {
     "n": 22,
@@ -3422,7 +3671,17 @@
     ],
     "answer": 3,
     "why": "$u = \\frac{\\varepsilon_0E^2}{2} = \\frac{\\sigma^2}{2\\varepsilon_0}$ with $\\sigma = 5.0\\times10^{-6}/0.30$: $u = 16$ J/m³. The gap does not matter. Same as HW05 Q13.",
-    "solution": "$u = \\frac{\\varepsilon_0E^2}{2} = \\frac{\\sigma^2}{2\\varepsilon_0}$ with $\\sigma = 5.0\\times10^{-6}/0.30$: $u = 16$ J/m³. The gap does not matter. Same as HW05 Q13."
+    "solution": "$u = \\frac{\\varepsilon_0E^2}{2} = \\frac{\\sigma^2}{2\\varepsilon_0}$ with $\\sigma = 5.0\\times10^{-6}/0.30$: $u = 16$ J/m³. The gap does not matter. Same as HW05 Q13.",
+    "twin": {
+     "q": "A parallel-plate capacitor has a plate area of 0.20 m² and a separation of 0.50 mm. The charge on each plate is $4.0\\times10^{-6}$ C. What is the energy density in its field?",
+     "steps": [
+      "$\\sigma = \\frac{Q}{A} = \\frac{4.0\\times10^{-6}}{0.20} = 2.0\\times10^{-5}$ C/m².",
+      "$E = \\frac{\\sigma}{\\varepsilon_0}$, jadi $u = \\frac12\\varepsilon_0E^2 = \\frac{\\sigma^2}{2\\varepsilon_0}$.",
+      "$u = \\frac{(2.0\\times10^{-5})^2}{2\\cdot8.85\\times10^{-12}} = 23$ J/m³."
+     ],
+     "answer": "23 J/m³",
+     "tip": "Jarak pelatnya jebakan: gak kepake."
+    }
    },
    {
     "n": 23,
@@ -3438,7 +3697,18 @@
     "answer": 0,
     "why": "$C_1$ lost $3.0\\times10^{-8}$ C, which flowed onto the branch of $C_2$ and $C_3$. They are in series, so both hold the same charge: $3.0\\times10^{-8}$ C each. Same as HW05 Q8.",
     "solution": "$C_1$ lost $3.0\\times10^{-8}$ C, which flowed onto the branch of $C_2$ and $C_3$. They are in series, so both hold the same charge: $3.0\\times10^{-8}$ C each. Same as HW05 Q8.",
-    "figure": "homework/img/exam-q43.png"
+    "figure": "homework/img/exam-q43.png",
+    "twin": {
+     "q": "$C_1$ is charged by a battery until each plate holds $6.0\\times10^{-8}$ C. It is then disconnected and joined to uncharged $C_2$ and $C_3$ as shown. The charge on $C_1$ becomes $2.5\\times10^{-8}$ C. What are the charges on $C_2$ and $C_3$?",
+     "steps": [
+      "Baterai udah dilepas, jadi muatan total tetap.",
+      "Yang pindah dari $C_1$: $6.0 - 2.5 = 3.5$ (dalam $10^{-8}$ C).",
+      "$C_2$ dan $C_3$ **seri**, jadi muatannya sama: masing-masing $3.5\\times10^{-8}$ C, bukan dibagi dua."
+     ],
+     "answer": "$q_2 = q_3 = 3.5\\times10^{-8}$ C",
+     "tip": "Seri = muatan sama. Paralel baru muatannya dibagi.",
+     "figure": "homework/img/exam-q43.png"
+    }
    },
    {
     "n": 4,
@@ -3460,7 +3730,18 @@
       "method": "Series: same charge, voltages add."
      }
     ],
-    "figure": "homework/img/exam-p06.png"
+    "figure": "homework/img/exam-p06.png",
+    "twin": {
+     "q": "$C_1 = 4.0$ μF and $C_2 = 12$ μF are connected in series to $V_{ab} = 24$ V. Find (a) the equivalent capacitance and (b) the charge and potential difference for each capacitor.",
+     "steps": [
+      "(a) Seri: $\\frac1C = \\frac{1}{4.0} + \\frac{1}{12} = \\frac{4}{12}$, jadi $C = 3.0$ μF.",
+      "(b) Muatannya sama di dua-duanya: $Q = CV = 3.0\\cdot24 = 72$ μC.",
+      "$V_1 = \\frac{72}{4.0} = 18$ V, $V_2 = \\frac{72}{12} = 6.0$ V. Cek: $18 + 6 = 24$ V ✓"
+     ],
+     "answer": "(a) 3.0 μF; (b) $Q_1 = Q_2 = 72$ μC, $V_1 = 18$ V, $V_2 = 6.0$ V",
+     "tip": "Seri: $Q$ sama, $V$ dibagi. Yang $C$-nya kecil dapet $V$ besar.",
+     "figure": "homework/img/exam-p06.png"
+    }
    },
    {
     "n": 5,
@@ -3482,7 +3763,18 @@
       "method": "Parallel: same voltage, charges add."
      }
     ],
-    "figure": "homework/img/exam-p07.png"
+    "figure": "homework/img/exam-p07.png",
+    "twin": {
+     "q": "$C_1 = 4.0$ μF and $C_2 = 12$ μF are connected in parallel to $V_{ab} = 24$ V. Find (a) the equivalent capacitance and (b) the charge and potential difference for each capacitor.",
+     "steps": [
+      "(a) Paralel: $C = 4.0 + 12 = 16$ μF.",
+      "(b) Tegangannya sama: 24 V masing-masing.",
+      "$Q_1 = 4.0\\cdot24 = 96$ μC, $Q_2 = 12\\cdot24 = 288$ μC."
+     ],
+     "answer": "(a) 16 μF; (b) $V_1 = V_2 = 24$ V, $Q_1 = 96$ μC, $Q_2 = 288$ μC",
+     "tip": "Paralel: $V$ sama, $Q$ dibagi. Kebalikan dari seri.",
+     "figure": "homework/img/exam-p07.png"
+    }
    },
    {
     "n": 24,
@@ -3499,6 +3791,16 @@
     "why": "Moving clockwise with $\\vec B$ into the page, $\\vec v\\times\\vec B$ points outward, so only a negative charge is pushed toward the centre. $r = mv/|q|B$ shrinks, so $v$ is decreasing.",
     "solution": "Moving clockwise with $\\vec B$ into the page, $\\vec v\\times\\vec B$ points outward, so only a negative charge is pushed toward the centre. $r = mv/|q|B$ shrinks, so $v$ is decreasing.",
     "figure": "homework/img/exam-q48.png",
+    "twin": {
+     "q": "A uniform magnetic field is directed into the page. A charged particle moving in the page follows a **counterclockwise** spiral of decreasing radius. What can you say about its charge and speed?",
+     "steps": [
+      "Tes pakai muatan positif: $\\vec B$ masuk halaman, $\\vec v$ ke kanan. $\\vec v\\times\\vec B$ arahnya ke atas, yaitu ke **kiri** dari arah gerak.",
+      "Belok kiri terus = berlawanan jarum jam. Cocok, jadi muatannya positif.",
+      "$r = \\frac{mv}{|q|B}$: radius mengecil, jadi $v$ mengecil."
+     ],
+     "answer": "Positive and slowing down",
+     "tip": "Arah putaran kasih tau tanda muatan. Radius kasih tau kecepatannya."
+    },
     "group": {
      "title": "⭐ Exact match · HW06 · Ch 28 Magnetic Fields",
      "hint": "**Hint topics:** a clockwise spiral · to rotate the loop · magnitude of the magnetic field · magnetic dipole moment. **Calculation:** magnitude and direction of the magnetic field"
@@ -3517,7 +3819,17 @@
     ],
     "answer": 1,
     "why": "$W_{you} = \\Delta U = 0 - (-\\mu B) = \\mu B = 2.5\\times10^{-4}$ J.",
-    "solution": "$W_{you} = \\Delta U = 0 - (-\\mu B) = \\mu B = 2.5\\times10^{-4}$ J."
+    "solution": "$W_{you} = \\Delta U = 0 - (-\\mu B) = \\mu B = 2.5\\times10^{-4}$ J.",
+    "twin": {
+     "q": "A loop with magnetic dipole moment $8.0\\times10^{-4}$ A·m² is aligned with a 0.25 T field. How much work must you do to turn it so that the moment points **opposite** to the field?",
+     "steps": [
+      "$U = -\\mu B\\cos\\theta$.",
+      "Awal (0°): $U = -\\mu B$. Akhir (180°): $U = +\\mu B$.",
+      "$W = \\Delta U = \\mu B - (-\\mu B) = 2\\mu B = 2(8.0\\times10^{-4})(0.25) = 4.0\\times10^{-4}$ J."
+     ],
+     "answer": "$4.0\\times10^{-4}$ J",
+     "tip": "Selalu akhir − awal. Tegak lurus itu $\\cos90^\\circ = 0$, jadi $U = 0$ di situ."
+    }
    },
    {
     "n": 26,
@@ -3532,7 +3844,17 @@
     ],
     "answer": 3,
     "why": "Selected speed $v = E/B$. Twice the kinetic energy at the same mass means $v\\sqrt2$, so $B' = B/\\sqrt2 = 0.71B$.",
-    "solution": "Selected speed $v = E/B$. Twice the kinetic energy at the same mass means $v\\sqrt2$, so $B' = B/\\sqrt2 = 0.71B$."
+    "solution": "Selected speed $v = E/B$. Twice the kinetic energy at the same mass means $v\\sqrt2$, so $B' = B/\\sqrt2 = 0.71B$.",
+    "twin": {
+     "q": "In a velocity selector $E$ is fixed, and a field $B$ selects particles of a certain mass and energy. What field selects particles of equal mass but **three times** the energy?",
+     "steps": [
+      "Yang lolos: gaya listrik = gaya magnet, $qE = qvB$, jadi $v = \\frac{E}{B}$.",
+      "$K = \\frac12mv^2$: energi 3× berarti $v$ jadi $\\sqrt3$×.",
+      "$B = \\frac{E}{v}$, jadi $B' = \\frac{B}{\\sqrt3} = 0.58B$."
+     ],
+     "answer": "$0.58B$",
+     "tip": "Makin cepat partikelnya, makin **kecil** $B$ yang dibutuhin."
+    }
    },
    {
     "n": 27,
@@ -3547,7 +3869,16 @@
     ],
     "answer": 2,
     "why": "$\\mu = IA = 3.0 \\times 0.058 = 0.17$ A·m². Right-hand rule: a clockwise current gives a moment into the page.",
-    "solution": "$\\mu = IA = 3.0 \\times 0.058 = 0.17$ A·m². Right-hand rule: a clockwise current gives a moment into the page."
+    "solution": "$\\mu = IA = 3.0 \\times 0.058 = 0.17$ A·m². Right-hand rule: a clockwise current gives a moment into the page.",
+    "twin": {
+     "q": "You are facing a loop that carries a counterclockwise current of 2.0 A around an area of $4.0\\times10^{-2}$ m². What is its magnetic dipole moment?",
+     "steps": [
+      "$\\mu = IA = 2.0\\cdot0.040 = 0.080$ A·m².",
+      "Arah: lengkungin jari tangan kanan ngikutin arus. Berlawanan jarum jam, jempol nunjuk ke arah lu: keluar halaman."
+     ],
+     "answer": "0.080 A·m², out of the page",
+     "tip": "Searah jarum jam = masuk halaman, berlawanan = keluar."
+    }
    },
    {
     "n": 6,
@@ -3569,7 +3900,18 @@
       "method": "The magnetic force does no work, so the speed stays $v_0$."
      }
     ],
-    "figure": "homework/img/exam-p08.png"
+    "figure": "homework/img/exam-p08.png",
+    "twin": {
+     "q": "A **proton** ($q = 1.60\\times10^{-19}$ C, $m = 1.67\\times10^{-27}$ kg) at A moves straight up at $2.0\\times10^5$ m/s, then follows a semicircle to B, 8.0 cm to the right of A. Find (a) the magnitude and direction of the magnetic field and (b) the time from A to B.",
+     "steps": [
+      "8.0 cm itu diameter, jadi $r = 0.040$ m.",
+      "(a) $|q|vB = \\frac{mv^2}{r}$, jadi $B = \\frac{mv}{|q|r} = \\frac{1.67\\times10^{-27}\\cdot2.0\\times10^5}{1.60\\times10^{-19}\\cdot0.040} = 5.2\\times10^{-2}$ T.",
+      "Arah: di A geraknya ke atas dan harus didorong ke kanan. Buat muatan positif, $\\vec v\\times\\vec B$ ke kanan kalau $\\vec B$ **keluar** halaman.",
+      "(b) Setengah lingkaran: $t = \\frac{\\pi r}{v} = \\frac{\\pi\\cdot0.040}{2.0\\times10^5} = 6.3\\times10^{-7}$ s."
+     ],
+     "answer": "(a) $5.2\\times10^{-2}$ T, out of the page; (b) $6.3\\times10^{-7}$ s",
+     "tip": "Kalau partikelnya **elektron**, arah $\\vec B$ dibalik."
+    }
    },
    {
     "n": 28,
@@ -3585,6 +3927,16 @@
     "answer": 3,
     "why": "$F/L = \\frac{\\mu_0I_1I_2}{2\\pi d}$: $\\times2\\times2/3 = 4/3$.",
     "solution": "$F/L = \\frac{\\mu_0I_1I_2}{2\\pi d}$: $\\times2\\times2/3 = 4/3$.",
+    "twin": {
+     "q": "Two long parallel wires repel each other with a force $F$ per unit length. One current is doubled, the other is tripled, and the separation is halved. What is the new force per unit length?",
+     "steps": [
+      "$\\frac FL = \\frac{\\mu_0I_1I_2}{2\\pi d}$: sebanding sama $I_1I_2$, terbalik sama $d$.",
+      "Arus: $2\\cdot3 = 6$×. Jarak setengah: 2×.",
+      "Total $6\\cdot2 = 12$×."
+     ],
+     "answer": "$12F$",
+     "tip": "Jaraknya pangkat **satu**, bukan kuadrat kayak Coulomb."
+    },
     "group": {
      "title": "⭐ Exact match · HW07 · Ch 29 Magnetic Fields Due to Currents",
      "hint": "**Hint topics:** force per unit length · magnitude of the line integral · function of the distance · $\\oint\\vec B\\cdot d\\vec s$. **Calculation:** the current's magnetic field"
@@ -3603,7 +3955,16 @@
     ],
     "answer": 2,
     "why": "$F/L = \\frac{\\mu_0I_1I_2}{2\\pi d} = \\frac{2\\times10^{-7}\\cdot2\\cdot4}{0.04} = 4\\times10^{-5}$ N/m. Opposite currents repel.",
-    "solution": "$F/L = \\frac{\\mu_0I_1I_2}{2\\pi d} = \\frac{2\\times10^{-7}\\cdot2\\cdot4}{0.04} = 4\\times10^{-5}$ N/m. Opposite currents repel."
+    "solution": "$F/L = \\frac{\\mu_0I_1I_2}{2\\pi d} = \\frac{2\\times10^{-7}\\cdot2\\cdot4}{0.04} = 4\\times10^{-5}$ N/m. Opposite currents repel.",
+    "twin": {
+     "q": "Two parallel wires, 6 cm apart, carry currents of 3 A and 5 A in the **same** direction. What is the force per unit length?",
+     "steps": [
+      "$\\frac{\\mu_0}{2\\pi} = 2\\times10^{-7}$, jadi $\\frac FL = \\frac{2\\times10^{-7}\\cdot3\\cdot5}{0.06} = 5\\times10^{-5}$ N/m.",
+      "Arus searah = tarik-menarik."
+     ],
+     "answer": "$5\\times10^{-5}$ N/m, attractive",
+     "tip": "Kebalikan dari muatan: arus **searah** tarik, **berlawanan** tolak."
+    }
    },
    {
     "n": 30,
@@ -3618,7 +3979,17 @@
     ],
     "answer": 1,
     "why": "$I_{enc} = 40\\cdot\\frac{5^2 - 3^2}{6^2 - 3^2} = 23.7$ A, so $\\oint\\vec B\\cdot d\\vec s = \\mu_0I_{enc} = 3.0\\times10^{-5}$ T·m = 30 μT·m.",
-    "solution": "$I_{enc} = 40\\cdot\\frac{5^2 - 3^2}{6^2 - 3^2} = 23.7$ A, so $\\oint\\vec B\\cdot d\\vec s = \\mu_0I_{enc} = 3.0\\times10^{-5}$ T·m = 30 μT·m."
+    "solution": "$I_{enc} = 40\\cdot\\frac{5^2 - 3^2}{6^2 - 3^2} = 23.7$ A, so $\\oint\\vec B\\cdot d\\vec s = \\mu_0I_{enc} = 3.0\\times10^{-5}$ T·m = 30 μT·m.",
+    "twin": {
+     "q": "A conducting hollow cylinder (inner radius 2.0 mm, outer radius 4.0 mm) carries 60 A spread uniformly over its cross section. What is $\\oint\\vec B\\cdot d\\vec s$ around a circle of radius 3.0 mm centered on the axis?",
+     "steps": [
+      "Hukum Ampère: $\\oint\\vec B\\cdot d\\vec s = \\mu_0I_{enc}$. Cari arus yang **di dalam** lingkaran.",
+      "Arus rata per luas: $I_{enc} = 60\\cdot\\frac{3^2-2^2}{4^2-2^2} = 60\\cdot\\frac{5}{12} = 25$ A.",
+      "$\\mu_0I_{enc} = 4\\pi\\times10^{-7}\\cdot25 = 3.1\\times10^{-5}$ T·m = 31 μT·m."
+     ],
+     "answer": "31 μT·m",
+     "tip": "Perbandingan luas (radius kuadrat), dan lubang tengahnya dikurangin di atas dan di bawah."
+    }
    },
    {
     "n": 31,
@@ -3634,7 +4005,18 @@
     "answer": 4,
     "why": "$B = \\frac{\\mu_0I}{2\\pi r}$: a $1/r$ curve, graph V.",
     "solution": "$B = \\frac{\\mu_0I}{2\\pi r}$: a $1/r$ curve, graph V.",
-    "figure": "homework/img/exam-q54.png"
+    "figure": "homework/img/exam-q54.png",
+    "twin": {
+     "q": "Which graph gives the magnitude of the magnetic field **inside** a thick straight wire with a uniform current, as a function of the distance $r$ from its center?",
+     "steps": [
+      "Di dalam kawat: $I_{enc} = I\\frac{r^2}{a^2}$.",
+      "$B\\cdot2\\pi r = \\mu_0I_{enc}$, jadi $B = \\frac{\\mu_0Ir}{2\\pi a^2}$.",
+      "$B \\propto r$: garis lurus dari nol, grafik II."
+     ],
+     "answer": "Graph II",
+     "tip": "Tulis rumus $B$ dulu, baru cocokin bentuknya. Cek kawatnya tebal (di dalam) atau di luar.",
+     "figure": "homework/img/exam-q54.png"
+    }
    },
    {
     "n": 32,
@@ -3650,7 +4032,17 @@
     "answer": 2,
     "why": "$r < a$: no enclosed current, $B = 0$. $a < r < b$: $B$ grows as more current is enclosed. $r > b$: $B \\propto 1/r$. Zero, rise, then fall is graph III.",
     "solution": "$r < a$: no enclosed current, $B = 0$. $a < r < b$: $B$ grows as more current is enclosed. $r > b$: $B \\propto 1/r$. Zero, rise, then fall is graph III.",
-    "figure": "homework/img/exam-q60.png"
+    "figure": "homework/img/exam-q60.png",
+    "twin": {
+     "q": "A **solid** cylindrical wire of radius $b$ carries a current spread uniformly over its cross section. Describe the graph of $B$ against the distance $r$ from the center.",
+     "steps": [
+      "Di dalam ($r < b$): arus yang kekurung nambah, $B \\propto r$, garis lurus naik dari nol.",
+      "Di permukaan ($r = b$): $B$ paling besar.",
+      "Di luar ($r > b$): semua arus udah kekurung, $B \\propto \\frac1r$, turun."
+     ],
+     "answer": "A straight rise from 0 up to $r = b$, then a $1/r$ fall",
+     "tip": "Kalau tengahnya **bolong**, tanya dulu: di lubang ada arus yang kekurung gak? Bikin per daerah."
+    }
    },
    {
     "n": 33,
@@ -3665,7 +4057,16 @@
     ],
     "answer": 3,
     "why": "Ampère's law: $\\oint\\vec B\\cdot d\\vec s = \\mu_0I_{enc} = 4\\pi\\times10^{-7}\\cdot3.0 = 3.8\\times10^{-6}$ T·m. The window size does not matter.",
-    "solution": "Ampère's law: $\\oint\\vec B\\cdot d\\vec s = \\mu_0I_{enc} = 4\\pi\\times10^{-7}\\cdot3.0 = 3.8\\times10^{-6}$ T·m. The window size does not matter."
+    "solution": "Ampère's law: $\\oint\\vec B\\cdot d\\vec s = \\mu_0I_{enc} = 4\\pi\\times10^{-7}\\cdot3.0 = 3.8\\times10^{-6}$ T·m. The window size does not matter.",
+    "twin": {
+     "q": "A long straight wire carrying a 5.0 A current passes through a doorway 2.0 m high and 1.0 m wide. What is $\\oint\\vec B\\cdot d\\vec s$ around the door frame?",
+     "steps": [
+      "Hukum Ampère: hasilnya cuma tergantung arus yang nembus bingkai.",
+      "$\\mu_0I = 4\\pi\\times10^{-7}\\cdot5.0 = 6.3\\times10^{-6}$ T·m."
+     ],
+     "answer": "$6.3\\times10^{-6}$ T·m",
+     "tip": "Ukuran pintunya jebakan, gak kepake."
+    }
    },
    {
     "n": 34,
@@ -3681,7 +4082,19 @@
     "answer": 0,
     "why": "The loop runs counterclockwise (follow the arrows), so curl your right hand that way: currents out of the page count +. $i_1$ (out, inside) +, $i_2$ (into the page, inside) −, $i_3$ is outside the loop: 0.",
     "solution": "The loop runs counterclockwise (follow the arrows), so curl your right hand that way: currents out of the page count +. $i_1$ (out, inside) +, $i_2$ (into the page, inside) −, $i_3$ is outside the loop: 0.",
-    "figure": "homework/img/exam-q58.png"
+    "figure": "homework/img/exam-q58.png",
+    "twin": {
+     "q": "Use the figure, but suppose the Amperian loop is traced in the **opposite** direction (clockwise). What is the sign of the contribution of each current to $\\oint\\vec B\\cdot d\\vec s$?",
+     "steps": [
+      "Tangan kanan: jari ngikutin loop, jempol = arah arus yang positif. Loop searah jarum jam, jempol masuk halaman.",
+      "$i_1$ keluar halaman (titik) dan di dalam loop: −.",
+      "$i_2$ masuk halaman (silang) dan di dalam loop: +.",
+      "$i_3$ di luar loop: 0."
+     ],
+     "answer": "$i_1$ −, $i_2$ +, $i_3$ 0",
+     "tip": "Lihat panah loop-nya dulu. Kalau arah loop dibalik, semua tanda ikut kebalik.",
+     "figure": "homework/img/exam-q58.png"
+    }
    },
    {
     "n": 35,
@@ -3696,7 +4109,16 @@
     ],
     "answer": 0,
     "why": "Net current through the frame: $5.0 - 3.0 = 2.0$ A. $\\mu_0\\cdot2.0 = 2.5\\times10^{-6}$ T·m.",
-    "solution": "Net current through the frame: $5.0 - 3.0 = 2.0$ A. $\\mu_0\\cdot2.0 = 2.5\\times10^{-6}$ T·m."
+    "solution": "Net current through the frame: $5.0 - 3.0 = 2.0$ A. $\\mu_0\\cdot2.0 = 2.5\\times10^{-6}$ T·m.",
+    "twin": {
+     "q": "Two long wires pass through a window. One carries 6.0 A into the room, the other 2.0 A out. What is the magnitude of $\\oint\\vec B\\cdot d\\vec s$ around the frame?",
+     "steps": [
+      "Arahnya berlawanan, jadi dikurangin: $I_{enc} = 6.0 - 2.0 = 4.0$ A.",
+      "$\\mu_0\\cdot4.0 = 5.0\\times10^{-6}$ T·m."
+     ],
+     "answer": "$5.0\\times10^{-6}$ T·m",
+     "tip": "Arus **bersih**: beda arah dikurangin, searah dijumlahin."
+    }
    },
    {
     "n": 7,
@@ -3732,7 +4154,19 @@
       "method": "Outside the wire it acts like a thin wire: $B \\propto 1/r$."
      }
     ],
-    "figure": "homework/img/exam-p09.png"
+    "figure": "homework/img/exam-p09.png",
+    "twin": {
+     "q": "A long cylindrical conductor of radius $a = 1.50$ cm carries a uniform current of 90 A. What is the magnitude of the magnetic field at radial distance (a) 0, (b) 0.50 cm, (c) 1.50 cm and (d) 3.00 cm?",
+     "steps": [
+      "(a) Di pusat gak ada arus yang kekurung: $B = 0$.",
+      "(b) Di dalam: $B = \\frac{\\mu_0Ir}{2\\pi a^2} = \\frac{2\\times10^{-7}\\cdot90\\cdot0.0050}{0.0150^2} = 4.0\\times10^{-4}$ T.",
+      "(c) Di permukaan: $B = \\frac{\\mu_0I}{2\\pi a} = \\frac{2\\times10^{-7}\\cdot90}{0.0150} = 1.2\\times10^{-3}$ T, paling besar.",
+      "(d) Di luar: $B = \\frac{\\mu_0I}{2\\pi r} = \\frac{2\\times10^{-7}\\cdot90}{0.0300} = 6.0\\times10^{-4}$ T."
+     ],
+     "answer": "(a) 0; (b) $4.0\\times10^{-4}$ T; (c) $1.2\\times10^{-3}$ T; (d) $6.0\\times10^{-4}$ T",
+     "tip": "Tiap titik tanya dulu: di dalam ($\\propto r$) atau di luar ($\\propto 1/r$)? Ubah cm ke m.",
+     "figure": "homework/img/exam-p09.png"
+    }
    },
    {
     "n": 36,
@@ -3748,6 +4182,15 @@
     "answer": 3,
     "why": "Inductors combine like resistors: $\\frac{1}{L} = \\frac{1}{3.5} + \\frac{1}{4.5}$, $L = 1.97$ mH ≈ 2.0 mH.",
     "solution": "Inductors combine like resistors: $\\frac{1}{L} = \\frac{1}{3.5} + \\frac{1}{4.5}$, $L = 1.97$ mH ≈ 2.0 mH.",
+    "twin": {
+     "q": "A 6.0 mH inductor and a 12 mH inductor are connected in parallel. What is the equivalent inductance?",
+     "steps": [
+      "Induktor digabung kayak **resistor**: paralel pakai kebalikan.",
+      "$\\frac1L = \\frac{1}{6.0} + \\frac{1}{12} = \\frac{3}{12}$, jadi $L = 4.0$ mH."
+     ],
+     "answer": "4.0 mH",
+     "tip": "Hasil paralel harus lebih kecil dari yang paling kecil. Yang kebalik aturannya cuma kapasitor."
+    },
     "group": {
      "title": "⭐ Exact match · HW08 · Ch 30 Induction and Inductance",
      "hint": "**Hint topics:** equivalent inductance · terminal velocity · magnitude of the induced emf · induced current"
@@ -3766,7 +4209,19 @@
     "answer": 1,
     "why": "emf $Blv$, current $Blv/R$, magnetic drag $\\frac{B^2l^2v}{R}$ along the rails. Terminal speed when it equals the gravity component $mg\\sin\\theta$: $v_T = \\frac{mgR\\sin\\theta}{B^2l^2}$.",
     "solution": "emf $Blv$, current $Blv/R$, magnetic drag $\\frac{B^2l^2v}{R}$ along the rails. Terminal speed when it equals the gravity component $mg\\sin\\theta$: $v_T = \\frac{mgR\\sin\\theta}{B^2l^2}$.",
-    "figure": "homework/img/exam-q66.png"
+    "figure": "homework/img/exam-q66.png",
+    "twin": {
+     "q": "In the setup shown, a rod with $m = 0.10$ kg slides on rails 0.50 m apart at 30° to the horizontal, with $R = 2.0$ Ω and $B = 1.0$ T perpendicular to the rails' plane. What is its terminal speed? ($g = 9.8$ m/s²)",
+     "steps": [
+      "Batang gerak, jadi ada emf $Blv$ dan arus $I = \\frac{Blv}{R}$.",
+      "Arus itu bikin gaya rem $F = BIl = \\frac{B^2l^2v}{R}$, makin cepat makin besar.",
+      "Kecepatan akhir: rem = tarikan gravitasi **sepanjang rel**, $mg\\sin30^\\circ = 0.49$ N.",
+      "$\\frac{(1.0)^2(0.50)^2v}{2.0} = 0.125v = 0.49$, jadi $v = 3.9$ m/s."
+     ],
+     "answer": "3.9 m/s",
+     "tip": "Sepanjang bidang miring pakai $\\sin\\theta$. Cek ekstrem: rel datar ($\\theta = 0$) harusnya $v = 0$.",
+     "figure": "homework/img/exam-q66.png"
+    }
    },
    {
     "n": 38,
@@ -3782,7 +4237,19 @@
     "answer": 0,
     "why": "$\\Phi = \\frac{\\mu_0Ia}{2\\pi}\\ln\\frac{x+b}{x}$, so $|\\mathcal E| = \\frac{\\mu_0Ia}{2\\pi}\\,v\\left(\\frac1x - \\frac{1}{x+b}\\right) = (2\\times10^{-7})(50)(0.50)(0.20)\\left(\\frac{1}{0.05} - \\frac{1}{0.11}\\right) = 1.1\\times10^{-5}$ V = 11 μV.",
     "solution": "$\\Phi = \\frac{\\mu_0Ia}{2\\pi}\\ln\\frac{x+b}{x}$, so $|\\mathcal E| = \\frac{\\mu_0Ia}{2\\pi}\\,v\\left(\\frac1x - \\frac{1}{x+b}\\right) = (2\\times10^{-7})(50)(0.50)(0.20)\\left(\\frac{1}{0.05} - \\frac{1}{0.11}\\right) = 1.1\\times10^{-5}$ V = 11 μV.",
-    "figure": "homework/img/exam-q67.png"
+    "figure": "homework/img/exam-q67.png",
+    "twin": {
+     "q": "In the figure, $x$ changes at a constant rate of 10 cm/s. What is the magnitude of the emf in the loop when $x = 5.0$ cm? Let $I = 30$ A, $a = 40$ cm, $b = 5.0$ cm.",
+     "steps": [
+      "Medan kawat $B = \\frac{\\mu_0I}{2\\pi r}$ gak rata, jadi sisi dekat dan sisi jauh beda.",
+      "Emf dari sisi dekat dikurang sisi jauh: $\\mathcal E = \\frac{\\mu_0Iav}{2\\pi}\\left(\\frac1x - \\frac{1}{x+b}\\right)$.",
+      "$2\\times10^{-7}\\cdot30\\cdot0.40\\cdot0.10 = 2.4\\times10^{-7}$ dan $\\frac{1}{0.050} - \\frac{1}{0.100} = 10$.",
+      "$\\mathcal E = 2.4\\times10^{-6}$ V = 2.4 μV."
+     ],
+     "answer": "2.4 μV",
+     "tip": "$a$ itu sisi yang sejajar kawat. Semua cm diubah ke m dulu.",
+     "figure": "homework/img/exam-q67.png"
+    }
    },
    {
     "n": 39,
@@ -3799,7 +4266,17 @@
     "why": "At constant speed the flux changes at a constant rate while the loop enters, so the current is constant (a flat pulse). Fully inside: no change, $i = 0$. Leaving: the flux decreases, so the current reverses. That is graph III.",
     "solution": "At constant speed the flux changes at a constant rate while the loop enters, so the current is constant (a flat pulse). Fully inside: no change, $i = 0$. Leaving: the flux decreases, so the current reverses. That is graph III.",
     "figure": "homework/img/exam-q64.png",
-    "note": "This assumes the loop passes all the way through the field region, as the drawing suggests. If it only enters, there is just the first flat pulse."
+    "note": "This assumes the loop passes all the way through the field region, as the drawing suggests. If it only enters, there is just the first flat pulse.",
+    "twin": {
+     "q": "A square loop (side 0.10 m, resistance 0.20 Ω) moves at a constant 2.0 m/s into, through and out of a wide region with $B = 0.50$ T. What is the current while it is (a) entering, (b) fully inside and (c) leaving?",
+     "steps": [
+      "(a) Masuk: flux nambah dengan laju tetap. $\\mathcal E = Blv = 0.50\\cdot0.10\\cdot2.0 = 0.10$ V, $i = \\frac{0.10}{0.20} = 0.50$ A, **konstan**.",
+      "(b) Semua di dalam: flux gak berubah, $i = 0$.",
+      "(c) Keluar: flux berkurang dengan laju yang sama, 0.50 A tapi arahnya **kebalik** (Lenz)."
+     ],
+     "answer": "(a) 0.50 A; (b) 0; (c) 0.50 A in the opposite direction",
+     "tip": "Arus ikut **perubahan** flux, bukan besar flux-nya."
+    }
    },
    {
     "n": 40,
@@ -3815,6 +4292,15 @@
     "answer": 2,
     "why": "$K = mc^2$ means $\\gamma = 2$, so $v = c\\sqrt{1 - 1/4} = 0.87c$.",
     "solution": "$K = mc^2$ means $\\gamma = 2$, so $v = c\\sqrt{1 - 1/4} = 0.87c$.",
+    "twin": {
+     "q": "If the kinetic energy of a particle is **twice** its rest energy, what is its speed?",
+     "steps": [
+      "$K = (\\gamma - 1)mc^2 = 2mc^2$, jadi $\\gamma = 3$.",
+      "$v = c\\sqrt{1 - \\frac{1}{\\gamma^2}} = c\\sqrt{1 - \\frac19} = 0.94c$."
+     ],
+     "answer": "$0.94c$",
+     "tip": "Cari $\\gamma$ dulu. $K$ itu $\\gamma - 1$, bukan $\\gamma$. Massanya gak dibutuhin."
+    },
     "group": {
      "title": "⭐ Exact match · HW09 · Ch 37 Relativity",
      "hint": "**Hint topics:** its speed · its momentum · its mass · kinetic energy of a moving object. **Calculation:** coordinates of the event"
@@ -3833,7 +4319,16 @@
     ],
     "answer": 3,
     "why": "$\\gamma = 1/\\sqrt{1 - 0.95^2} = 3.20$; $p = \\gamma mv = 3.20(9.11\\times10^{-31})(0.95)(3\\times10^8) = 8.3\\times10^{-22}$ kg·m/s. (A is the classical $mv$, the trap.)",
-    "solution": "$\\gamma = 1/\\sqrt{1 - 0.95^2} = 3.20$; $p = \\gamma mv = 3.20(9.11\\times10^{-31})(0.95)(3\\times10^8) = 8.3\\times10^{-22}$ kg·m/s. (A is the classical $mv$, the trap.)"
+    "solution": "$\\gamma = 1/\\sqrt{1 - 0.95^2} = 3.20$; $p = \\gamma mv = 3.20(9.11\\times10^{-31})(0.95)(3\\times10^8) = 8.3\\times10^{-22}$ kg·m/s. (A is the classical $mv$, the trap.)",
+    "twin": {
+     "q": "An electron ($m = 9.11\\times10^{-31}$ kg) has a speed of $0.80c$. What is the magnitude of its momentum?",
+     "steps": [
+      "$\\gamma = \\frac{1}{\\sqrt{1-0.80^2}} = \\frac{1}{0.60} = 1.67$.",
+      "$p = \\gamma mv = 1.67(9.11\\times10^{-31})(0.80\\cdot3\\times10^8) = 3.6\\times10^{-22}$ kg·m/s."
+     ],
+     "answer": "$3.6\\times10^{-22}$ kg·m/s",
+     "tip": "Biasanya ada pilihan jebakan $mv$ tanpa $\\gamma$."
+    }
    },
    {
     "n": 42,
@@ -3848,7 +4343,17 @@
     ],
     "answer": 3,
     "why": "$E^2 = (pc)^2 + (mc^2)^2$ with $E = 2mc^2$: $(pc)^2 = 3(mc^2)^2$, so $p = \\sqrt3\\,mc$.",
-    "solution": "$E^2 = (pc)^2 + (mc^2)^2$ with $E = 2mc^2$: $(pc)^2 = 3(mc^2)^2$, so $p = \\sqrt3\\,mc$."
+    "solution": "$E^2 = (pc)^2 + (mc^2)^2$ with $E = 2mc^2$: $(pc)^2 = 3(mc^2)^2$, so $p = \\sqrt3\\,mc$.",
+    "twin": {
+     "q": "The mass of a particle is $m$. What must its momentum be for its total energy to be **three times** its rest energy?",
+     "steps": [
+      "$E^2 = (pc)^2 + (mc^2)^2$ dengan $E = 3mc^2$.",
+      "$(pc)^2 = 9(mc^2)^2 - (mc^2)^2 = 8(mc^2)^2$.",
+      "$p = \\sqrt8\\,mc = 2.8\\,mc$."
+     ],
+     "answer": "$\\sqrt8\\,mc \\approx 2.8\\,mc$",
+     "tip": "Kuadratin dulu, kurangin 1, baru akar."
+    }
    },
    {
     "n": 43,
@@ -3863,7 +4368,19 @@
     ],
     "answer": 1,
     "why": "$(K + mc^2)^2 = (pc)^2 + (mc^2)^2$ gives $mc^2 = \\frac{(pc)^2 - K^2}{2K} = \\frac{(5.1\\times10^{-10})^2 - (3.2\\times10^{-10})^2}{6.4\\times10^{-10}} = 2.46\\times10^{-10}$ J, so $m = 2.7\\times10^{-27}$ kg.",
-    "solution": "$(K + mc^2)^2 = (pc)^2 + (mc^2)^2$ gives $mc^2 = \\frac{(pc)^2 - K^2}{2K} = \\frac{(5.1\\times10^{-10})^2 - (3.2\\times10^{-10})^2}{6.4\\times10^{-10}} = 2.46\\times10^{-10}$ J, so $m = 2.7\\times10^{-27}$ kg."
+    "solution": "$(K + mc^2)^2 = (pc)^2 + (mc^2)^2$ gives $mc^2 = \\frac{(pc)^2 - K^2}{2K} = \\frac{(5.1\\times10^{-10})^2 - (3.2\\times10^{-10})^2}{6.4\\times10^{-10}} = 2.46\\times10^{-10}$ J, so $m = 2.7\\times10^{-27}$ kg.",
+    "twin": {
+     "q": "A particle has a kinetic energy of $2.0\\times10^{-10}$ J and a momentum of $1.2\\times10^{-18}$ kg·m/s. What is its mass?",
+     "steps": [
+      "Total energi $E = K + mc^2$, masukin ke $E^2 = (pc)^2 + (mc^2)^2$.",
+      "Buka kuadratnya, $(mc^2)^2$ kecoret: $mc^2 = \\frac{(pc)^2 - K^2}{2K}$.",
+      "$pc = 1.2\\times10^{-18}\\cdot3\\times10^8 = 3.6\\times10^{-10}$ J.",
+      "$mc^2 = \\frac{(3.6^2 - 2.0^2)\\times10^{-20}}{4.0\\times10^{-10}} = 2.24\\times10^{-10}$ J.",
+      "$m = \\frac{2.24\\times10^{-10}}{9\\times10^{16}} = 2.5\\times10^{-27}$ kg."
+     ],
+     "answer": "$2.5\\times10^{-27}$ kg",
+     "tip": "Hafal rumus $mc^2 = \\frac{(pc)^2-K^2}{2K}$, hemat waktu."
+    }
    },
    {
     "n": 44,
@@ -3877,7 +4394,17 @@
     ],
     "answer": 3,
     "why": "Kinetic energy is total energy minus rest energy: $K = \\gamma m_0c^2 - m_0c^2$.",
-    "solution": "Kinetic energy is total energy minus rest energy: $K = \\gamma m_0c^2 - m_0c^2$."
+    "solution": "Kinetic energy is total energy minus rest energy: $K = \\gamma m_0c^2 - m_0c^2$.",
+    "twin": {
+     "q": "An object with rest mass $m_0$ moves so fast that $\\gamma = 1.5$. What are its total energy and its kinetic energy?",
+     "steps": [
+      "Energi total: $E = \\gamma m_0c^2 = 1.5\\,m_0c^2$.",
+      "Energi diam: $m_0c^2$.",
+      "Kinetik = total − diam = $0.5\\,m_0c^2$."
+     ],
+     "answer": "$E = 1.5\\,m_0c^2$, $K = 0.5\\,m_0c^2$",
+     "tip": "$\\frac12mv^2$ cuma berlaku kalau $v$ jauh lebih kecil dari $c$."
+    }
    },
    {
     "n": 8,
@@ -3912,7 +4439,19 @@
       "solution": "$t' = 1.091(2.50 + 0.400) = 3.16$ s.",
       "method": "Flip the sign of $v$."
      }
-    ]
+    ],
+    "twin": {
+     "q": "Observer S reports an event at $x = 6.00\\times10^8$ m, $t = 4.00$ s. Frame S′ moves in the $+x$ direction at $0.600c$, with $x = x' = 0$ at $t = t' = 0$. Find (a) $x'$ and (b) $t'$. If S′ moved in the $-x$ direction instead, find (c) $x'$ and (d) $t'$. Use $c = 3.00\\times10^8$ m/s.",
+     "steps": [
+      "$\\gamma = \\frac{1}{\\sqrt{1-0.600^2}} = 1.25$, $v = 1.80\\times10^8$ m/s, $\\frac xc = 2.00$ s.",
+      "(a) $x' = \\gamma(x - vt) = 1.25(6.00 - 7.20)\\times10^8 = -1.50\\times10^8$ m.",
+      "(b) $t' = \\gamma\\left(t - \\frac{vx}{c^2}\\right) = 1.25(4.00 - 0.600\\cdot2.00) = 3.50$ s.",
+      "(c) Ganti $v$ jadi $-v$: $x' = 1.25(6.00 + 7.20)\\times10^8 = 1.65\\times10^9$ m.",
+      "(d) $t' = 1.25(4.00 + 1.20) = 6.50$ s."
+     ],
+     "answer": "(a) $-1.50\\times10^8$ m; (b) 3.50 s; (c) $1.65\\times10^9$ m; (d) 6.50 s",
+     "tip": "Hitung $\\frac xc$ dulu, biar $\\frac{vx}{c^2}$ tinggal $0.600\\cdot\\frac xc$."
+    }
    },
    {
     "n": 45,
@@ -3928,6 +4467,16 @@
     "answer": 2,
     "why": "Compton shift at 180°: $\\Delta\\lambda = \\frac{h}{mc}(1 - \\cos180^\\circ) = 2(2.43\\times10^{-12}) = 4.9\\times10^{-12}$ m, so $\\lambda' = 5.5\\times10^{-11}$ m.",
     "solution": "Compton shift at 180°: $\\Delta\\lambda = \\frac{h}{mc}(1 - \\cos180^\\circ) = 2(2.43\\times10^{-12}) = 4.9\\times10^{-12}$ m, so $\\lambda' = 5.5\\times10^{-11}$ m.",
+    "twin": {
+     "q": "A photon with wavelength $8.00\\times10^{-11}$ m is scattered at **90°**. What is the wavelength of the scattered wave?",
+     "steps": [
+      "Geseran Compton: $\\Delta\\lambda = \\frac{h}{mc}(1 - \\cos\\phi)$ dengan $\\frac{h}{mc} = 2.43\\times10^{-12}$ m.",
+      "$\\cos90^\\circ = 0$, jadi $\\Delta\\lambda = 2.43\\times10^{-12}$ m.",
+      "$\\lambda' = 80.0\\times10^{-12} + 2.43\\times10^{-12} = 8.24\\times10^{-11}$ m."
+     ],
+     "answer": "$8.24\\times10^{-11}$ m",
+     "tip": "Balik lurus = 180°, $\\cos = -1$, jadi $1 - \\cos\\phi = 2$. Panjang gelombangnya selalu **nambah**."
+    },
     "group": {
      "title": "⭐ Exact match · HW10 · Ch 38 Photons and Matter Waves",
      "hint": "**Hint topics:** wavelength of the scattered wave · wavelengths of their waves · rank the barriers · the matter wave. **Calculation:** find the scattering angle"
@@ -3946,7 +4495,17 @@
     ],
     "answer": 1,
     "why": "$\\lambda = h/p$ with $p = \\sqrt{2mK}$: bigger mass or energy means bigger $p$ and a shorter wavelength. Proton $2K_0$ (3) is shortest, then proton $K_0$ (2), then the electron (1).",
-    "solution": "$\\lambda = h/p$ with $p = \\sqrt{2mK}$: bigger mass or energy means bigger $p$ and a shorter wavelength. Proton $2K_0$ (3) is shortest, then proton $K_0$ (2), then the electron (1)."
+    "solution": "$\\lambda = h/p$ with $p = \\sqrt{2mK}$: bigger mass or energy means bigger $p$ and a shorter wavelength. Proton $2K_0$ (3) is shortest, then proton $K_0$ (2), then the electron (1).",
+    "twin": {
+     "q": "Rank these by the wavelength of their matter waves, least to greatest: 1. a free electron with kinetic energy $2K_0$; 2. a free electron with $K_0$; 3. a free proton with $K_0$.",
+     "steps": [
+      "$\\lambda = \\frac hp$ dan $p = \\sqrt{2mK}$: makin besar $mK$, makin pendek $\\lambda$.",
+      "Proton sekitar 1836× lebih berat, jadi $p$-nya paling besar: 3 paling pendek.",
+      "Dua elektron: $2K_0$ punya $p$ lebih besar, jadi 1 lebih pendek dari 2."
+     ],
+     "answer": "3, 1, 2",
+     "tip": "Lihat massa dulu (bedanya ribuan kali), baru energinya."
+    }
    },
    {
     "n": 47,
@@ -3961,7 +4520,17 @@
     ],
     "answer": 0,
     "why": "$T \\approx e^{-2bL}$ with $b \\propto \\sqrt{U - E}$. Compare $\\sqrt{U/E - 1}\\times$width: $\\sqrt4\\cdot2L = 4L$, $\\sqrt9\\cdot L = 3L$, $\\sqrt{16}\\cdot\\frac L2 = 2L$, $\\sqrt{25}\\cdot\\frac L3 = 1.67L$. The biggest exponent tunnels least: 1, 2, 3, 4.",
-    "solution": "$T \\approx e^{-2bL}$ with $b \\propto \\sqrt{U - E}$. Compare $\\sqrt{U/E - 1}\\times$width: $\\sqrt4\\cdot2L = 4L$, $\\sqrt9\\cdot L = 3L$, $\\sqrt{16}\\cdot\\frac L2 = 2L$, $\\sqrt{25}\\cdot\\frac L3 = 1.67L$. The biggest exponent tunnels least: 1, 2, 3, 4."
+    "solution": "$T \\approx e^{-2bL}$ with $b \\propto \\sqrt{U - E}$. Compare $\\sqrt{U/E - 1}\\times$width: $\\sqrt4\\cdot2L = 4L$, $\\sqrt9\\cdot L = 3L$, $\\sqrt{16}\\cdot\\frac L2 = 2L$, $\\sqrt{25}\\cdot\\frac L3 = 1.67L$. The biggest exponent tunnels least: 1, 2, 3, 4.",
+    "twin": {
+     "q": "Particles with energy $E$ hit three barriers: 1. height $2E$, width $L$; 2. height $5E$, width $L$; 3. height $10E$, width $L/2$. Rank the barriers by tunneling probability, least to greatest.",
+     "steps": [
+      "$T \\approx e^{-2bL}$ dengan $b \\propto \\sqrt{U - E}$. Bandingin $\\sqrt{\\frac UE - 1}\\times$ lebar.",
+      "1: $\\sqrt1\\cdot L = L$. 2: $\\sqrt4\\cdot L = 2L$. 3: $\\sqrt9\\cdot\\frac L2 = 1.5L$.",
+      "Angka paling besar = paling susah nembus: 2, lalu 3, lalu 1."
+     ],
+     "answer": "2, 3, 1",
+     "tip": "Jangan lupa dikurangin $E$ dulu. Lebarnya di luar akar."
+    }
    },
    {
     "n": 48,
@@ -3976,7 +4545,18 @@
     ],
     "answer": 3,
     "why": "$f = E/h = \\frac{10\\cdot1.6\\times10^{-19}}{6.63\\times10^{-34}} = 2.4\\times10^{15}$ Hz. $p = \\sqrt{2mK} = 1.7\\times10^{-24}$ kg·m/s, $\\lambda = h/p = 3.9\\times10^{-10}$ m.",
-    "solution": "$f = E/h = \\frac{10\\cdot1.6\\times10^{-19}}{6.63\\times10^{-34}} = 2.4\\times10^{15}$ Hz. $p = \\sqrt{2mK} = 1.7\\times10^{-24}$ kg·m/s, $\\lambda = h/p = 3.9\\times10^{-10}$ m."
+    "solution": "$f = E/h = \\frac{10\\cdot1.6\\times10^{-19}}{6.63\\times10^{-34}} = 2.4\\times10^{15}$ Hz. $p = \\sqrt{2mK} = 1.7\\times10^{-24}$ kg·m/s, $\\lambda = h/p = 3.9\\times10^{-10}$ m.",
+    "twin": {
+     "q": "What are the frequency and wavelength of the matter wave of a 40 eV free electron?",
+     "steps": [
+      "$K = 40\\cdot1.6\\times10^{-19} = 6.4\\times10^{-18}$ J.",
+      "$f = \\frac Eh = \\frac{6.4\\times10^{-18}}{6.63\\times10^{-34}} = 9.7\\times10^{15}$ Hz.",
+      "$p = \\sqrt{2mK} = \\sqrt{2(9.11\\times10^{-31})(6.4\\times10^{-18})} = 3.4\\times10^{-24}$ kg·m/s.",
+      "$\\lambda = \\frac hp = 1.9\\times10^{-10}$ m."
+     ],
+     "answer": "$9.7\\times10^{15}$ Hz, $1.9\\times10^{-10}$ m",
+     "tip": "Buat elektron jangan pakai $\\lambda = c/f$, itu cuma buat cahaya."
+    }
    },
    {
     "n": 49,
@@ -3991,7 +4571,17 @@
     ],
     "answer": 4,
     "why": "Same speed, much smaller mass: smaller $p$, so longer $\\lambda = h/p$; smaller energy, so smaller $f = E/h$.",
-    "solution": "Same speed, much smaller mass: smaller $p$, so longer $\\lambda = h/p$; smaller energy, so smaller $f = E/h$."
+    "solution": "Same speed, much smaller mass: smaller $p$, so longer $\\lambda = h/p$; smaller energy, so smaller $f = E/h$.",
+    "twin": {
+     "q": "A free electron and a free proton have the same **wavelength**. Compare their momentum, speed and kinetic energy.",
+     "steps": [
+      "$\\lambda = \\frac hp$: panjang gelombang sama berarti momentum sama.",
+      "$v = \\frac pm$: elektron jauh lebih ringan, jadi lebih cepat.",
+      "$K = \\frac{p^2}{2m}$: elektron juga lebih besar, jadi frekuensinya ($f = \\frac Eh$) lebih tinggi."
+     ],
+     "answer": "Same momentum; the electron has the greater speed and kinetic energy",
+     "tip": "Pakai dua rumus: $\\lambda = h/p$ dan $f = E/h$. Lihat apa yang **sama** di soal."
+    }
    },
    {
     "n": 9,
@@ -4005,7 +4595,18 @@
       "solution": "Photon energy before: $E = hc/\\lambda = 1240\\text{ eV·nm}/0.6500\\text{ nm} = 1907.6$ eV. After giving 7.750 eV to the electron: $E' = 1899.8$ eV, so $\\lambda' = 1240/1899.8 = 0.65265$ nm and $\\Delta\\lambda = 2.65\\times10^{-3}$ nm. Compton: $1 - \\cos\\phi = \\frac{\\Delta\\lambda}{h/mc} = \\frac{2.65\\times10^{-3}}{2.42\\times10^{-3}} = 1.096$, so $\\cos\\phi = -0.096$ and $\\phi = 95.5^\\circ$.",
       "method": "Energy conservation gives the new wavelength; the Compton formula gives the angle. Keep 4-5 digits in $\\lambda'$, because $\\Delta\\lambda$ is a small difference. **[NOTE]** The official solution rounds ($E = 1912.5$ eV, $\\lambda' = 0.6526$ nm) and gets $94^\\circ$; on the exam either should be accepted."
      }
-    ]
+    ],
+    "twin": {
+     "q": "An X-ray photon with $\\lambda = 0.5000$ nm scatters from an electron, giving it a kinetic energy of 10.00 eV. Find the scattering angle. ($h/mc = 2.42\\times10^{-3}$ nm, $hc = 1240$ eV·nm)",
+     "steps": [
+      "Energi foton awal: $E = \\frac{1240}{0.5000} = 2480$ eV.",
+      "10.00 eV pindah ke elektron: $E' = 2470$ eV.",
+      "$\\lambda' = \\frac{1240}{2470} = 0.50202$ nm, jadi $\\Delta\\lambda = 2.02\\times10^{-3}$ nm.",
+      "$1 - \\cos\\phi = \\frac{2.02\\times10^{-3}}{2.42\\times10^{-3}} = 0.836$, jadi $\\cos\\phi = 0.164$ dan $\\phi = 81^\\circ$."
+     ],
+     "answer": "$\\phi \\approx 81^\\circ$",
+     "tip": "$\\Delta\\lambda$ kecil banget, jadi simpan 5 angka di $\\lambda'$."
+    }
    },
    {
     "kind": "mcq",
@@ -4020,6 +4621,16 @@
     "answer": 2,
     "why": "$F \\propto q_1q_2/r^2$. The charges give $\\frac14\\cdot\\frac14 = \\frac1{16}$ and halving $r$ gives $\\times4$, so the force is $\\frac{4}{16}F = F/4$. Same as HW01 Q3.",
     "n": 50,
+    "twin": {
+     "q": "Two charged objects repel with a force $F$ at distance $d$. Each charge is **tripled** and the distance is **doubled**. What is the new force?",
+     "steps": [
+      "$F \\propto \\frac{q_1q_2}{r^2}$.",
+      "Muatan: $3\\cdot3 = 9$×. Jarak 2×: dibagi $2^2 = 4$.",
+      "$\\frac94F = 2.25F$."
+     ],
+     "answer": "$\\frac94F$",
+     "tip": "Dua muatannya berubah, jadi faktornya dikali dua kali."
+    },
     "group": {
      "title": "Approx. match · HW01 · Ch 21 Coulomb's Law",
      "hint": ""
@@ -4038,7 +4649,17 @@
     ],
     "answer": 4,
     "why": "$F_x = kQq\\,\\frac{d}{(a^2+d^2)^{3/2}}$. Setting $dF_x/dd = 0$ gives $a^2 + d^2 = 3d^2$, so $d = a/\\sqrt2$. Same as HW01 Q5.",
-    "solution": "$F_x = kQq\\,\\frac{d}{(a^2+d^2)^{3/2}}$. Setting $dF_x/dd = 0$ gives $a^2 + d^2 = 3d^2$, so $d = a/\\sqrt2$. Same as HW01 Q5."
+    "solution": "$F_x = kQq\\,\\frac{d}{(a^2+d^2)^{3/2}}$. Setting $dF_x/dd = 0$ gives $a^2 + d^2 = 3d^2$, so $d = a/\\sqrt2$. Same as HW01 Q5.",
+    "twin": {
+     "q": "A particle with charge $Q$ is on the $y$ axis, $a = 6.0$ cm from the origin. A charge $q$ is on the $x$ axis at distance $d$. For which $d$ is the $x$ component of the force on $q$ greatest?",
+     "steps": [
+      "Jarak kuadratnya $a^2 + d^2$, dan bagian $x$ = kali $\\frac{d}{\\sqrt{a^2+d^2}}$: $F_x = kQq\\frac{d}{(a^2+d^2)^{3/2}}$.",
+      "Turunin dan samain nol: $(a^2+d^2) - 3d^2 = 0$.",
+      "$2d^2 = a^2$, jadi $d = \\frac{a}{\\sqrt2} = \\frac{6.0}{\\sqrt2} = 4.2$ cm."
+     ],
+     "answer": "4.2 cm",
+     "tip": "Terlalu dekat: arahnya hampir ke $y$. Terlalu jauh: gayanya lemah. Maksimumnya di tengah."
+    }
    },
    {
     "kind": "mcq",
@@ -4053,7 +4674,17 @@
     "answer": 3,
     "why": "Opposite charges attract, so each proton pulls the electron toward itself: $p_1$ to the left (←), $p_2$ to the right (→). $p_1$ is closer, so its pull is stronger and the total points left (←). Same as HW01 Q7.",
     "figure": "homework/img/potential-protons.png",
-    "n": 52
+    "n": 52,
+    "twin": {
+     "q": "On a line, from left to right, are a proton $p_1$, an electron $e$ and a proton $p_2$. This time $e$ is closer to $p_2$. What are the directions of the force of $p_1$ on $e$, of $p_2$ on $e$, and the total?",
+     "steps": [
+      "Proton narik elektron: $p_1$ di kiri narik ke ←, $p_2$ di kanan narik ke →.",
+      "Yang lebih dekat lebih kuat: $p_2$ menang.",
+      "Totalnya →."
+     ],
+     "answer": "←, →, →",
+     "tip": "Arah dari tarik/tolak, pemenangnya dari jarak."
+    }
    },
    {
     "n": 53,
@@ -4068,7 +4699,16 @@
     ],
     "answer": 1,
     "why": "The two charges sit on opposite sides of the origin, so their forces cancel only if they have the same sign. Equal sizes: $\\frac{q_1}{a^2} = \\frac{q_2}{(2a)^2}$, so $q_2 = 4q_1$. Same as HW01 Q8.",
-    "solution": "The two charges sit on opposite sides of the origin, so their forces cancel only if they have the same sign. Equal sizes: $\\frac{q_1}{a^2} = \\frac{q_2}{(2a)^2}$, so $q_2 = 4q_1$. Same as HW01 Q8."
+    "solution": "The two charges sit on opposite sides of the origin, so their forces cancel only if they have the same sign. Equal sizes: $\\frac{q_1}{a^2} = \\frac{q_2}{(2a)^2}$, so $q_2 = 4q_1$. Same as HW01 Q8.",
+    "twin": {
+     "q": "Particle 1 (charge $q_1$) is at $x = a$ and particle 2 (charge $q_2$) is at $x = -3a$. What must $q_2$ be for the net force on a charge at the origin to be zero?",
+     "steps": [
+      "Dua muatan di sisi yang berlawanan, jadi biar saling hapus tandanya harus **sama**.",
+      "$\\frac{q_1}{a^2} = \\frac{q_2}{(3a)^2}$, jadi $q_2 = 9q_1$."
+     ],
+     "answer": "$q_2 = 9q_1$",
+     "tip": "Jarak 3× butuh muatan $3^2 = 9$×."
+    }
    },
    {
     "n": 54,
@@ -4083,7 +4723,19 @@
     ],
     "answer": 2,
     "why": "Touching identical spheres shares the charge equally. C with A: both $Q/2$. C with B: $(Q/2 + Q)/2 = 3Q/4$. New force $\\propto \\frac{Q}{2}\\cdot\\frac{3Q}{4} = \\frac38Q^2$, so $3F/8$. Same as HW01 Q13.",
-    "solution": "Touching identical spheres shares the charge equally. C with A: both $Q/2$. C with B: $(Q/2 + Q)/2 = 3Q/4$. New force $\\propto \\frac{Q}{2}\\cdot\\frac{3Q}{4} = \\frac38Q^2$, so $3F/8$. Same as HW01 Q13."
+    "solution": "Touching identical spheres shares the charge equally. C with A: both $Q/2$. C with B: $(Q/2 + Q)/2 = 3Q/4$. New force $\\propto \\frac{Q}{2}\\cdot\\frac{3Q}{4} = \\frac38Q^2$, so $3F/8$. Same as HW01 Q13.",
+    "twin": {
+     "q": "Identical conducting spheres A and B have equal charge and exert a force $F$ on each other. An identical uncharged sphere C touches A, then B, then **A again**, and is removed. What is the new force?",
+     "steps": [
+      "Bola identik yang nempel: muatannya dibagi rata.",
+      "C–A: dua-duanya $\\frac Q2$.",
+      "C–B: $\\frac{Q/2 + Q}{2} = \\frac{3Q}{4}$. B selesai di $\\frac{3Q}{4}$.",
+      "C–A lagi: $\\frac{3Q/4 + Q/2}{2} = \\frac{5Q}{8}$. A selesai di $\\frac{5Q}{8}$.",
+      "$F' = \\frac58\\cdot\\frac34F = \\frac{15}{32}F$."
+     ],
+     "answer": "$\\frac{15}{32}F$",
+     "tip": "Bikin tabel A, B, C, terus update tiap kali nempel."
+    }
    },
    {
     "n": 55,
@@ -4099,6 +4751,15 @@
     "answer": 3,
     "why": "$E \\propto 1/r^2$: a quarter of the field means twice the distance, 4 m. Same as HW02 Q3.",
     "solution": "$E \\propto 1/r^2$: a quarter of the field means twice the distance, 4 m. Same as HW02 Q3.",
+    "twin": {
+     "q": "A point charge produces a field $E$ at 3 m. At what distance is the field $E/9$?",
+     "steps": [
+      "$E \\propto \\frac{1}{r^2}$. Medan $\\frac19$ berarti $r^2$ jadi 9×.",
+      "$r$ jadi 3×: $3\\cdot3 = 9$ m."
+     ],
+     "answer": "9 m",
+     "tip": "Akarin perbandingannya dulu, baru dikali jarak awal."
+    },
     "group": {
      "title": "Approx. match · HW02 · Ch 22 Electric Field",
      "hint": ""
@@ -4117,7 +4778,17 @@
     ],
     "answer": 3,
     "why": "$U = -pE\\cos\\theta$: from $0$ (perpendicular) to $-pE = -6\\times10^{-7}$ J. $W_{field} = -\\Delta U = +6\\times10^{-7}$ J. Same as HW02 Q15.",
-    "solution": "$U = -pE\\cos\\theta$: from $0$ (perpendicular) to $-pE = -6\\times10^{-7}$ J. $W_{field} = -\\Delta U = +6\\times10^{-7}$ J. Same as HW02 Q15."
+    "solution": "$U = -pE\\cos\\theta$: from $0$ (perpendicular) to $-pE = -6\\times10^{-7}$ J. $W_{field} = -\\Delta U = +6\\times10^{-7}$ J. Same as HW02 Q15.",
+    "twin": {
+     "q": "A dipole of moment $3\\times10^{-9}$ C·m in a 400 N/C field starts pointing **opposite** to the field and turns until it is aligned with it. How much work does the field do?",
+     "steps": [
+      "$U = -pE\\cos\\theta$. Awal (180°): $+pE$. Akhir (0°): $-pE$.",
+      "$W_{field} = U_{awal} - U_{akhir} = 2pE$.",
+      "$2(3\\times10^{-9})(400) = 2.4\\times10^{-6}$ J."
+     ],
+     "answer": "$+2.4\\times10^{-6}$ J",
+     "tip": "Dipol muter ke arah medan dengan sendirinya, jadi kerja medannya **positif**."
+    }
    },
    {
     "n": 57,
@@ -4133,7 +4804,17 @@
     "answer": 3,
     "why": "Field lines can never cross: at a crossing the field would point two ways at once. Diagram D has crossing lines. Same as HW02 Q19.",
     "solution": "Field lines can never cross: at a crossing the field would point two ways at once. Diagram D has crossing lines. Same as HW02 Q19.",
-    "figure": "homework/img/exam-q17.png"
+    "figure": "homework/img/exam-q17.png",
+    "twin": {
+     "q": "In a region without charges, the field lines get closer together toward the right. Where is the field stronger, and may a line start or cross another line inside the region?",
+     "steps": [
+      "Garis rapat = medan kuat, jadi lebih kuat di kanan.",
+      "Garis cuma boleh mulai atau berhenti **di muatan**. Gak ada muatan, jadi harus nembus terus.",
+      "Garis gak boleh berpotongan: di titik potong medannya bakal punya dua arah."
+     ],
+     "answer": "Stronger on the right; lines may neither start nor cross there",
+     "tip": "Ngecek gambar: cari yang berpotongan atau putus di tempat kosong."
+    }
    },
    {
     "n": 58,
@@ -4148,7 +4829,17 @@
     ],
     "answer": 0,
     "why": "$\\lambda = 24/4 = 6$ nC/m, so $k\\lambda = 9\\times10^9\\cdot6\\times10^{-9} = 54$. A piece at $x$ is $8 - x$ from the point: $E = \\int_2^6 \\frac{54\\,dx}{(8-x)^2}$. Same as HW02 Q20.",
-    "solution": "$\\lambda = 24/4 = 6$ nC/m, so $k\\lambda = 9\\times10^9\\cdot6\\times10^{-9} = 54$. A piece at $x$ is $8 - x$ from the point: $E = \\int_2^6 \\frac{54\\,dx}{(8-x)^2}$. Same as HW02 Q20."
+    "solution": "$\\lambda = 24/4 = 6$ nC/m, so $k\\lambda = 9\\times10^9\\cdot6\\times10^{-9} = 54$. A piece at $x$ is $8 - x$ from the point: $E = \\int_2^6 \\frac{54\\,dx}{(8-x)^2}$. Same as HW02 Q20.",
+    "twin": {
+     "q": "A 20 nC charge is spread uniformly along the $x$ axis from $x = 1$ m to $x = 5$ m. Which integral gives the field at $x = +9$ m?",
+     "steps": [
+      "$\\lambda = \\frac{20}{5-1} = 5$ nC/m, jadi $k\\lambda = 9\\times10^9\\cdot5\\times10^{-9} = 45$.",
+      "Potongan di $x$ jaraknya $9 - x$ dari titiknya.",
+      "$E = \\int_1^5\\frac{45\\,dx}{(9-x)^2}$ (hasilnya 5.6 N/C)."
+     ],
+     "answer": "$\\int_1^5 \\frac{45\\,dx}{(9-x)^2}$",
+     "tip": "Pakai $\\lambda$ (dibagi panjang), bukan muatan total. Jaraknya ke **titik**, bukan ke origin."
+    }
    },
    {
     "n": 10,
@@ -4163,7 +4854,18 @@
       "method": "Field of each point charge separately (size from $kq/r^2$, direction away from + and toward −), then add the components."
      }
     ],
-    "figure": "homework/img/exam-p01.png"
+    "figure": "homework/img/exam-p01.png",
+    "twin": {
+     "q": "A +4.00 nC charge is at $(-2.0, 0)$ cm and a −10.0 nC charge is at $(3.0, 4.0)$ cm. Find the electric field at the origin. $k = 9.0\\times10^9$ N·m²/C².",
+     "steps": [
+      "Muatan 1: $E_1 = \\frac{9\\times10^9\\cdot4\\times10^{-9}}{0.020^2} = 9.0\\times10^4$ N/C, menjauhi muatan +, jadi $+x$.",
+      "Muatan 2: $r^2 = 0.03^2 + 0.04^2 = 0.0025$ m², $E_2 = \\frac{9\\times10^9\\cdot10\\times10^{-9}}{0.0025} = 3.6\\times10^4$ N/C, **menuju** muatan −.",
+      "Arahnya $(0.6, 0.8)$: $(2.16, 2.88)\\times10^4$ N/C.",
+      "Jumlah: $(11.2, 2.9)\\times10^4$ N/C. Besar $\\sqrt{11.16^2+2.88^2}\\times10^4 = 1.15\\times10^5$ N/C, sudut $\\tan^{-1}\\frac{2.88}{11.16} = 14^\\circ$."
+     ],
+     "answer": "$(1.12\\times10^5\\,\\hat i + 2.9\\times10^4\\,\\hat j)$ N/C, magnitude $1.15\\times10^5$ N/C at 14° above $+x$",
+     "tip": "Besar pakai $|q|$, arah dari tanda. Pecah ke $x$ dan $y$ baru dijumlah."
+    }
    },
    {
     "n": 11,
@@ -4192,7 +4894,18 @@
       "method": "$\\vec F = q\\vec E$."
      }
     ],
-    "figure": "homework/img/exam-p02.png"
+    "figure": "homework/img/exam-p02.png",
+    "twin": {
+     "q": "A −4.00 nC charge (left) and a −9.00 nC charge (right) are 30.0 cm apart. A is between them, 10.0 cm from the −4.00 nC charge. B is 10.0 cm to the left of the −4.00 nC charge. Find the net field at (a) A and (b) B, and (c) the force on an **electron** at A.",
+     "steps": [
+      "Medan selalu menuju muatan negatif. Gambar panahnya dulu.",
+      "(a) Di A: dari −4.00 nC: $\\frac{9\\times10^9\\cdot4\\times10^{-9}}{0.10^2} = 3600$ ke kiri. Dari −9.00 nC (20.0 cm): $\\frac{9\\times10^9\\cdot9\\times10^{-9}}{0.20^2} = 2025$ ke kanan. Bersih 1575 N/C ke kiri.",
+      "(b) Di B dua-duanya ke kanan: $3600 + \\frac{81}{0.40^2} = 3600 + 506 = 4.11\\times10^3$ N/C.",
+      "(c) $F = eE = 1.60\\times10^{-19}\\cdot1575 = 2.5\\times10^{-16}$ N. Elektron negatif, jadi berlawanan sama medan: ke kanan."
+     ],
+     "answer": "(a) 1575 N/C to the left; (b) $4.11\\times10^3$ N/C to the right; (c) $2.5\\times10^{-16}$ N to the right",
+     "tip": "Proton searah medan, elektron berlawanan. Jarak B ke muatan jauh = 10 + 30 cm."
+    }
    },
    {
     "n": 59,
@@ -4208,6 +4921,15 @@
     "answer": 3,
     "why": "The $yz$ plane has its normal along $x$, so only $E_x$ passes through: $\\Phi = 24 \\times 2.0 = 48$ N·m²/C.",
     "solution": "The $yz$ plane has its normal along $x$, so only $E_x$ passes through: $\\Phi = 24 \\times 2.0 = 48$ N·m²/C.",
+    "twin": {
+     "q": "What is the flux of the field $(10\\,\\hat i + 25\\,\\hat j + 8\\,\\hat k)$ N/C through a 3.0 m² portion of the $xz$ plane?",
+     "steps": [
+      "Bidang $xz$: arah tegak lurusnya $y$.",
+      "Jadi cuma $E_y$ yang nembus: $\\Phi = 25\\cdot3.0 = 75$ N·m²/C."
+     ],
+     "answer": "75 N·m²/C",
+     "tip": "Pakai huruf yang **gak ada** di nama bidangnya."
+    },
     "group": {
      "title": "Approx. match · HW03 · Ch 23 Gauss' Law",
      "hint": ""
@@ -4226,7 +4948,16 @@
     ],
     "answer": 3,
     "why": "Total flux $q/\\varepsilon_0$, shared equally by six identical faces: $q/6\\varepsilon_0$.",
-    "solution": "Total flux $q/\\varepsilon_0$, shared equally by six identical faces: $q/6\\varepsilon_0$."
+    "solution": "Total flux $q/\\varepsilon_0$, shared equally by six identical faces: $q/6\\varepsilon_0$.",
+    "twin": {
+     "q": "A charge of 5.31 nC is at the center of a cube. What is the electric flux through one face?",
+     "steps": [
+      "Flux total: $\\frac{q}{\\varepsilon_0} = \\frac{5.31\\times10^{-9}}{8.85\\times10^{-12}} = 600$ N·m²/C.",
+      "Muatan di tengah, jadi 6 sisi dapet sama rata: $\\frac{600}{6} = 100$ N·m²/C."
+     ],
+     "answer": "100 N·m²/C",
+     "tip": "Ukuran kubusnya gak ngaruh. Bagi rata cuma kalau muatannya di **tengah**."
+    }
    },
    {
     "n": 61,
@@ -4241,7 +4972,16 @@
     ],
     "answer": 2,
     "why": "A Gaussian sphere of radius $r$ inside the cavity encloses only $q$; the shell's charge is outside it. $E = q/4\\pi\\varepsilon_0r^2$.",
-    "solution": "A Gaussian sphere of radius $r$ inside the cavity encloses only $q$; the shell's charge is outside it. $E = q/4\\pi\\varepsilon_0r^2$."
+    "solution": "A Gaussian sphere of radius $r$ inside the cavity encloses only $q$; the shell's charge is outside it. $E = q/4\\pi\\varepsilon_0r^2$.",
+    "twin": {
+     "q": "A conducting shell (inner radius 5.0 cm, outer 6.0 cm) has charge 7.0 nC. A 2.0 nC particle is at the center of the cavity. What is the field in the cavity, 3.0 cm from the center?",
+     "steps": [
+      "Bola Gauss radius 3.0 cm cuma ngurung partikel 2.0 nC. Muatan kulit ada di luarnya.",
+      "$E = \\frac{kq}{r^2} = \\frac{9\\times10^9\\cdot2.0\\times10^{-9}}{0.030^2} = 2.0\\times10^4$ N/C."
+     ],
+     "answer": "$2.0\\times10^4$ N/C",
+     "tip": "Yang dihitung cuma muatan **di dalam** bola Gauss."
+    }
    },
    {
     "n": 62,
@@ -4257,7 +4997,18 @@
     "answer": 4,
     "why": "Inside a conductor $E = 0$; all the charge is on the surface. Outside it acts like a point charge: a jump at $R$, then $1/r^2$. That is graph E.",
     "solution": "Inside a conductor $E = 0$; all the charge is on the surface. Outside it acts like a point charge: a jump at $R$, then $1/r^2$. That is graph E.",
-    "figure": "homework/img/exam-q24.png"
+    "figure": "homework/img/exam-q24.png",
+    "twin": {
+     "q": "Which graph shows the electric field of a solid **insulating** sphere of radius $R$ with charge spread uniformly through its volume?",
+     "steps": [
+      "Di dalam: muatan yang kekurung $\\propto r^3$, jadi $E \\propto \\frac{r^3}{r^2} = r$, garis lurus naik.",
+      "Di luar: kayak muatan titik, $\\frac{1}{r^2}$.",
+      "Lurus naik sampai $R$, terus turun: grafik C."
+     ],
+     "answer": "Graph C",
+     "tip": "Isolator: muatan ada di seluruh isi. **Konduktor**: muatan cuma di permukaan, jadi pikirin lagi $E$ di dalamnya.",
+     "figure": "homework/img/exam-q24.png"
+    }
    },
    {
     "n": 63,
@@ -4272,7 +5023,16 @@
     ],
     "answer": 4,
     "why": "$E = \\frac{kq}{R^2} = \\frac{9\\times10^9\\cdot1.0\\times10^{-9}}{(0.01)^2} = 9.0\\times10^4$ N/C.",
-    "solution": "$E = \\frac{kq}{R^2} = \\frac{9\\times10^9\\cdot1.0\\times10^{-9}}{(0.01)^2} = 9.0\\times10^4$ N/C."
+    "solution": "$E = \\frac{kq}{R^2} = \\frac{9\\times10^9\\cdot1.0\\times10^{-9}}{(0.01)^2} = 9.0\\times10^4$ N/C.",
+    "twin": {
+     "q": "A conducting sphere of radius 0.02 m has a charge of $8.0\\times10^{-9}$ C. What is the field just outside its surface?",
+     "steps": [
+      "Di luar, bola = muatan titik di pusat, jaraknya $R$.",
+      "$E = \\frac{kq}{R^2} = \\frac{9\\times10^9\\cdot8.0\\times10^{-9}}{0.02^2} = 1.8\\times10^5$ N/C."
+     ],
+     "answer": "$1.8\\times10^5$ N/C",
+     "tip": "Tepat di luar ≠ di dalam. Di dalam konduktor baru 0."
+    }
    },
    {
     "n": 64,
@@ -4286,8 +5046,17 @@
      "$\\lambda_\\ell - \\lambda_c$ and $\\lambda_c + \\lambda_\\ell$"
     ],
     "answer": 1,
-    "why": "Same idea as question 23: the inner surface cancels the line, $-\\lambda_\\ell$; the rest of the shell's charge, $\\lambda_c + \\lambda_\\ell$, sits on the outer surface.",
-    "solution": "Same idea as question 23: the inner surface cancels the line, $-\\lambda_\\ell$; the rest of the shell's charge, $\\lambda_c + \\lambda_\\ell$, sits on the outer surface."
+    "why": "Same idea as question 15: the inner surface cancels the line, $-\\lambda_\\ell$; the rest of the shell's charge, $\\lambda_c + \\lambda_\\ell$, sits on the outer surface.",
+    "solution": "Same idea as question 23: the inner surface cancels the line, $-\\lambda_\\ell$; the rest of the shell's charge, $\\lambda_c + \\lambda_\\ell$, sits on the outer surface.",
+    "twin": {
+     "q": "A long line of charge with +3 nC/m runs along the axis of a conducting cylindrical shell that carries +5 nC/m. What is the charge per unit length on the inner and outer surfaces?",
+     "steps": [
+      "Di dalam logam $E = 0$, jadi permukaan dalam = $-3$ nC/m.",
+      "Total kulit tetap $+5$: luar = $5 - (-3) = +8$ nC/m."
+     ],
+     "answer": "Inner −3 nC/m, outer +8 nC/m",
+     "tip": "Sama persis kayak kulit bola, cuma sekarang per meter."
+    }
    },
    {
     "kind": "mcq",
@@ -4301,7 +5070,16 @@
     ],
     "answer": 2,
     "why": "Near a large flat sheet $E = \\frac{\\sigma}{2\\varepsilon_0}$. There is no distance in the formula, so the field is still 30 N/C.",
-    "n": 65
+    "n": 65,
+    "twin": {
+     "q": "The field 1 cm from a large uniformly charged flat plate is 80 N/C. What is it 5 cm from the plate?",
+     "steps": [
+      "Pelat luas: $E = \\frac{\\sigma}{2\\varepsilon_0}$, gak ada $r$ di rumusnya.",
+      "Jadi tetap 80 N/C."
+     ],
+     "answer": "80 N/C",
+     "tip": "Titik: $1/r^2$. Garis: $1/r$. Pelat luas: **tetap**."
+    }
    },
    {
     "n": 66,
@@ -4317,7 +5095,17 @@
     "answer": 2,
     "why": "With equal and opposite charge on the inner faces, the field is $\\sigma/\\varepsilon_0$ between the plates (points 2, 3) and zero outside (points 1, 4, 5).",
     "solution": "With equal and opposite charge on the inner faces, the field is $\\sigma/\\varepsilon_0$ between the plates (points 2, 3) and zero outside (points 1, 4, 5).",
-    "figure": "homework/img/exam-q27.png"
+    "figure": "homework/img/exam-q27.png",
+    "twin": {
+     "q": "Two large parallel sheets both carry the **same positive** charge density $+\\sigma$. Points 2 and 3 are between them; points 1, 4 and 5 are outside. Rank the points by field magnitude, least to greatest.",
+     "steps": [
+      "Tiap lembar bikin $\\frac{\\sigma}{2\\varepsilon_0}$ ke dua sisi, menjauhi lembarnya.",
+      "Di antara: arahnya berlawanan, saling hapus, 0.",
+      "Di luar: searah, jadi $\\frac{\\sigma}{\\varepsilon_0}$, sama di semua titik."
+     ],
+     "answer": "2 and 3 tie (zero), then 1, 4 and 5 tie",
+     "tip": "Kalau muatannya **berlawanan** (+ dan −), gambar ulang panahnya: hasilnya kebalik."
+    }
    },
    {
     "n": 67,
@@ -4332,7 +5120,16 @@
     ],
     "answer": 3,
     "why": "A Gaussian sphere outside the shell encloses everything, $Q + q$: $E = (Q+q)/4\\pi\\varepsilon_0r^2$.",
-    "solution": "A Gaussian sphere outside the shell encloses everything, $Q + q$: $E = (Q+q)/4\\pi\\varepsilon_0r^2$."
+    "solution": "A Gaussian sphere outside the shell encloses everything, $Q + q$: $E = (Q+q)/4\\pi\\varepsilon_0r^2$.",
+    "twin": {
+     "q": "A conducting shell with outer radius 6.0 cm has charge 7.0 nC, and a 2.0 nC charge is at the center of its cavity. What is the field 30 cm from the center?",
+     "steps": [
+      "Bola Gauss 30 cm ngurung semuanya: $7.0 + 2.0 = 9.0$ nC.",
+      "$E = \\frac{9\\times10^9\\cdot9.0\\times10^{-9}}{0.30^2} = 900$ N/C."
+     ],
+     "answer": "900 N/C",
+     "tip": "Di luar: jumlahin semua muatan, anggap di pusat."
+    }
    },
    {
     "n": 68,
@@ -4347,7 +5144,16 @@
     ],
     "answer": 3,
     "why": "Inside a uniform sphere $E = \\frac{Qr}{4\\pi\\varepsilon_0R^3}$. At $r = R/2$: $\\frac{Q}{8\\pi\\varepsilon_0R^2}$.",
-    "solution": "Inside a uniform sphere $E = \\frac{Qr}{4\\pi\\varepsilon_0R^3}$. At $r = R/2$: $\\frac{Q}{8\\pi\\varepsilon_0R^2}$."
+    "solution": "Inside a uniform sphere $E = \\frac{Qr}{4\\pi\\varepsilon_0R^3}$. At $r = R/2$: $\\frac{Q}{8\\pi\\varepsilon_0R^2}$.",
+    "twin": {
+     "q": "Charge $Q$ is spread uniformly through an insulating sphere of radius $R$. What is the field at $R/4$ from the center?",
+     "steps": [
+      "Di dalam: $E = \\frac{Qr}{4\\pi\\varepsilon_0R^3}$.",
+      "$r = \\frac R4$: $E = \\frac{Q}{4\\pi\\varepsilon_0R^2}\\cdot\\frac14 = \\frac{Q}{16\\pi\\varepsilon_0R^2}$."
+     ],
+     "answer": "$\\frac{Q}{16\\pi\\varepsilon_0R^2}$",
+     "tip": "Di dalam $E \\propto r$: seperempat radius = seperempat medan permukaan."
+    }
    },
    {
     "n": 69,
@@ -4362,7 +5168,17 @@
     ],
     "answer": 0,
     "why": "Sphere: $\\frac{kQ}{2R^2}$ in $+x$. Point charge, $1.5R$ away: $\\frac{kQ}{2.25R^2} = \\frac{4kQ}{9R^2}$ in $-x$. Net $kQ/R^2\\,(\\frac12 - \\frac49) = \\frac{kQ}{18R^2} = \\frac{Q}{72\\pi\\varepsilon_0R^2}$.",
-    "solution": "Sphere: $\\frac{kQ}{2R^2}$ in $+x$. Point charge, $1.5R$ away: $\\frac{kQ}{2.25R^2} = \\frac{4kQ}{9R^2}$ in $-x$. Net $kQ/R^2\\,(\\frac12 - \\frac49) = \\frac{kQ}{18R^2} = \\frac{Q}{72\\pi\\varepsilon_0R^2}$."
+    "solution": "Sphere: $\\frac{kQ}{2R^2}$ in $+x$. Point charge, $1.5R$ away: $\\frac{kQ}{2.25R^2} = \\frac{4kQ}{9R^2}$ in $-x$. Net $kQ/R^2\\,(\\frac12 - \\frac49) = \\frac{kQ}{18R^2} = \\frac{Q}{72\\pi\\varepsilon_0R^2}$.",
+    "twin": {
+     "q": "Charge $Q$ is spread uniformly through an insulating sphere of radius $R$ at the origin. A particle with charge $Q$ is at $x = 3R$. What is the field at $x = R/2$?",
+     "steps": [
+      "Dari bola (di dalam): $\\frac{kQ(R/2)}{R^3} = 0.50\\frac{kQ}{R^2}$ ke $+x$.",
+      "Dari partikel, jaraknya $3R - 0.5R = 2.5R$: $\\frac{kQ}{6.25R^2} = 0.16\\frac{kQ}{R^2}$ ke $-x$.",
+      "Bersih $0.34\\frac{kQ}{R^2} = \\frac{0.34\\,Q}{4\\pi\\varepsilon_0R^2} = \\frac{17Q}{200\\pi\\varepsilon_0R^2}$."
+     ],
+     "answer": "$\\frac{17Q}{200\\pi\\varepsilon_0R^2}$",
+     "tip": "Kerjain dalam satuan $\\frac{kQ}{R^2}$, baru di akhir ganti $k = \\frac{1}{4\\pi\\varepsilon_0}$."
+    }
    },
    {
     "n": 70,
@@ -4377,7 +5193,16 @@
     ],
     "answer": 3,
     "why": "Only $q$ is inside the 1.0 m sphere ($Q$ at 2.0 m is outside): $\\Phi = q/\\varepsilon_0 = -40\\times10^{-12}/8.85\\times10^{-12} = -4.5$ N·m²/C.",
-    "solution": "Only $q$ is inside the 1.0 m sphere ($Q$ at 2.0 m is outside): $\\Phi = q/\\varepsilon_0 = -40\\times10^{-12}/8.85\\times10^{-12} = -4.5$ N·m²/C."
+    "solution": "Only $q$ is inside the 1.0 m sphere ($Q$ at 2.0 m is outside): $\\Phi = q/\\varepsilon_0 = -40\\times10^{-12}/8.85\\times10^{-12} = -4.5$ N·m²/C.",
+    "twin": {
+     "q": "Charges $q = +25$ pC and $Q = -60$ pC are on the $x$ axis at $x = 0$ and $x = 3.0$ m. What is the net flux through a sphere of radius 2.0 m centered on the origin?",
+     "steps": [
+      "$Q$ di 3.0 m, di luar bola 2.0 m: flux-nya masuk lalu keluar lagi, total 0.",
+      "Cuma $q$ yang dihitung: $\\Phi = \\frac{25\\times10^{-12}}{8.85\\times10^{-12}} = +2.8$ N·m²/C."
+     ],
+     "answer": "+2.8 N·m²/C",
+     "tip": "Cek siapa yang di dalam bola, dan tanda flux ikut tanda muatannya."
+    }
    },
    {
     "n": 71,
@@ -4392,7 +5217,17 @@
     ],
     "answer": 2,
     "why": "Enclosed at 1.0 cm: $5.0 - 8.0(1/2)^3 = 4.0$ nC. $E = \\frac{9\\times10^9\\cdot4.0\\times10^{-9}}{(0.010)^2} = 3.6\\times10^5$ N/C.",
-    "solution": "Enclosed at 1.0 cm: $5.0 - 8.0(1/2)^3 = 4.0$ nC. $E = \\frac{9\\times10^9\\cdot4.0\\times10^{-9}}{(0.010)^2} = 3.6\\times10^5$ N/C."
+    "solution": "Enclosed at 1.0 cm: $5.0 - 8.0(1/2)^3 = 4.0$ nC. $E = \\frac{9\\times10^9\\cdot4.0\\times10^{-9}}{(0.010)^2} = 3.6\\times10^5$ N/C.",
+    "twin": {
+     "q": "A 3.0 nC point charge is at the center of a nonconducting sphere (radius 4.0 cm) that has −16 nC spread uniformly through its volume. What is the field 2.0 cm from the center?",
+     "steps": [
+      "Bagian bola yang kekurung: $\\left(\\frac{2.0}{4.0}\\right)^3 = \\frac18$, jadi $-\\frac{16}{8} = -2.0$ nC.",
+      "Total di dalam: $3.0 - 2.0 = 1.0$ nC.",
+      "$E = \\frac{9\\times10^9\\cdot1.0\\times10^{-9}}{0.020^2} = 2.25\\times10^4$ N/C."
+     ],
+     "answer": "$2.25\\times10^4$ N/C",
+     "tip": "Perbandingan volume pakai pangkat **tiga**."
+    }
    },
    {
     "n": 72,
@@ -4408,6 +5243,16 @@
     "answer": 1,
     "why": "The whole conductor, centre included, is at $kQ/R = 45$ V. At B: $kQ/0.15 = 15$ V. Difference 30 V. Same as HW04 Q20.",
     "solution": "The whole conductor, centre included, is at $kQ/R = 45$ V. At B: $kQ/0.15 = 15$ V. Difference 30 V. Same as HW04 Q20.",
+    "twin": {
+     "q": "A solid conducting sphere (radius 4.0 cm) has a charge of 0.40 nC. What is the potential difference between its center and a point 12 cm from the center?",
+     "steps": [
+      "Di dalam konduktor $E = 0$, jadi potensial pusat = potensial permukaan: $\\frac{kQ}{R} = \\frac{3.6}{0.040} = 90$ V.",
+      "Di 12 cm: $\\frac{3.6}{0.12} = 30$ V.",
+      "Selisihnya 60 V."
+     ],
+     "answer": "60 V",
+     "tip": "Medan di dalam nol, tapi potensialnya **bukan** nol."
+    },
     "group": {
      "title": "Approx. match · HW04 · Ch 24 Electric Potential",
      "hint": ""
@@ -4427,6 +5272,15 @@
     "answer": 1,
     "why": "$U = \\frac12QV = \\frac12\\cdot10\\cdot40 = 200$ J. Same as HW05 Q9.",
     "solution": "$U = \\frac12QV = \\frac12\\cdot10\\cdot40 = 200$ J. Same as HW05 Q9.",
+    "twin": {
+     "q": "A charged capacitor holds 6 C at 50 V. What is its stored energy?",
+     "steps": [
+      "Yang diketahui $Q$ dan $V$: pakai $U = \\frac12QV$.",
+      "$\\frac12\\cdot6\\cdot50 = 150$ J."
+     ],
+     "answer": "150 J",
+     "tip": "Jangan lupa $\\frac12$-nya. $QV$ tanpa $\\frac12$ pasti ada di pilihan."
+    },
     "group": {
      "title": "Approx. match · HW05 · Ch 25 Capacitance",
      "hint": ""
@@ -4445,7 +5299,17 @@
     ],
     "answer": 3,
     "why": "The charge splits equally, $Q/2$ each. $U = 2\\cdot\\frac{(Q/2)^2}{2C} = \\frac12\\cdot\\frac{Q^2}{2C} = 2$ J. Half the energy is lost (as heat and radiation in the wires). Same as HW05 Q10.",
-    "solution": "The charge splits equally, $Q/2$ each. $U = 2\\cdot\\frac{(Q/2)^2}{2C} = \\frac12\\cdot\\frac{Q^2}{2C} = 2$ J. Half the energy is lost (as heat and radiation in the wires). Same as HW05 Q10."
+    "solution": "The charge splits equally, $Q/2$ each. $U = 2\\cdot\\frac{(Q/2)^2}{2C} = \\frac12\\cdot\\frac{Q^2}{2C} = 2$ J. Half the energy is lost (as heat and radiation in the wires). Same as HW05 Q10.",
+    "twin": {
+     "q": "Capacitor A stores 9 J. It is connected in parallel with **two** identical uncharged capacitors. What is the total stored energy now?",
+     "steps": [
+      "Muatan dibagi rata ke 3 kapasitor: $\\frac Q3$ masing-masing.",
+      "$U = 3\\cdot\\frac{(Q/3)^2}{2C} = \\frac13\\cdot\\frac{Q^2}{2C}$.",
+      "$\\frac13\\cdot9 = 3$ J."
+     ],
+     "answer": "3 J",
+     "tip": "Muatannya tetap, energinya nggak: sisanya hilang jadi panas."
+    }
    },
    {
     "n": 75,
@@ -4461,6 +5325,15 @@
     "answer": 0,
     "why": "$U = -\\mu B\\cos\\theta = -(5.0\\times10^{-4})(0.35)\\cos57^\\circ = -9.5\\times10^{-5}$ J.",
     "solution": "$U = -\\mu B\\cos\\theta = -(5.0\\times10^{-4})(0.35)\\cos57^\\circ = -9.5\\times10^{-5}$ J.",
+    "twin": {
+     "q": "A loop with dipole moment $4.0\\times10^{-4}$ A·m² makes an angle of **120°** with a 0.50 T field. What is its potential energy?",
+     "steps": [
+      "$U = -\\mu B\\cos\\theta$.",
+      "$\\cos120^\\circ = -0.5$, jadi $U = -(4.0\\times10^{-4})(0.50)(-0.5) = +1.0\\times10^{-4}$ J."
+     ],
+     "answer": "$+1.0\\times10^{-4}$ J",
+     "tip": "Sudut di bawah 90° hasilnya negatif, di atas 90° positif."
+    },
     "group": {
      "title": "Approx. match · HW06 · Ch 28 Magnetic Fields",
      "hint": ""
@@ -4479,7 +5352,16 @@
     ],
     "answer": 1,
     "why": "$F = ILB\\sin\\theta$, so $B = \\frac{1.0}{50\\cdot0.70\\cdot\\sin60^\\circ} = 0.033$ T = 33 mT.",
-    "solution": "$F = ILB\\sin\\theta$, so $B = \\frac{1.0}{50\\cdot0.70\\cdot\\sin60^\\circ} = 0.033$ T = 33 mT."
+    "solution": "$F = ILB\\sin\\theta$, so $B = \\frac{1.0}{50\\cdot0.70\\cdot\\sin60^\\circ} = 0.033$ T = 33 mT.",
+    "twin": {
+     "q": "A 50 cm wire carrying 20 A makes an angle of 30° with a uniform magnetic field. The force on it is 0.50 N. What is $B$?",
+     "steps": [
+      "$F = ILB\\sin\\theta$, jadi $B = \\frac{F}{IL\\sin\\theta}$.",
+      "$B = \\frac{0.50}{20\\cdot0.50\\cdot0.5} = 0.10$ T = 100 mT."
+     ],
+     "answer": "100 mT",
+     "tip": "cm ke m dulu, dan jawabannya sering diminta dalam mT."
+    }
    },
    {
     "n": 77,
@@ -4496,6 +5378,17 @@
     "why": "A clockwise current makes a field into the page inside the loop, which is what Lenz's law produces when the into-page flux is decreasing. Pull the loop out of the field: $+x$. Moving in $-x$ or increasing $B$ would give a counterclockwise current; moving along $y$ changes nothing.",
     "solution": "A clockwise current makes a field into the page inside the loop, which is what Lenz's law produces when the into-page flux is decreasing. Pull the loop out of the field: $+x$. Moving in $-x$ or increasing $B$ would give a counterclockwise current; moving along $y$ changes nothing.",
     "figure": "homework/img/exam-q62.png",
+    "twin": {
+     "q": "The loop is half in and half out of a field directed into the page, as shown. Which way must you move it to induce a **counterclockwise** current?",
+     "steps": [
+      "Arus berlawanan jarum jam bikin medan **keluar** halaman.",
+      "Lenz: itu ngelawan flux masuk yang lagi **bertambah**.",
+      "Biar flux nambah, dorong loop makin masuk ke medan: arah $-x$."
+     ],
+     "answer": "In the $-x$ direction (into the field)",
+     "tip": "Urutannya: arah arus → medan induksi → flux harus naik atau turun → geraknya.",
+     "figure": "homework/img/exam-q62.png"
+    },
     "group": {
      "title": "Approx. match · HW08 · Ch 30 Induction and Inductance",
      "hint": ""
@@ -4515,7 +5408,18 @@
     "answer": 2,
     "why": "The arrows show $i$ going counterclockwise, which makes a field out of the page inside the circuit. The area grows as the bar moves right, so Lenz's law says the induced field opposes an increasing flux: the applied field is into the page.",
     "solution": "The arrows show $i$ going counterclockwise, which makes a field out of the page inside the circuit. The area grows as the bar moves right, so Lenz's law says the induced field opposes an increasing flux: the applied field is into the page.",
-    "figure": "homework/img/exam-q63.png"
+    "figure": "homework/img/exam-q63.png",
+    "twin": {
+     "q": "The bar moves right on the rails as shown, but suppose the induced current goes the **opposite** way (clockwise). What is the direction of the magnetic field?",
+     "steps": [
+      "Bar ke kanan, luas nambah, jadi flux nambah.",
+      "Arus searah jarum jam bikin medan masuk halaman di dalam loop.",
+      "Induksi harus **melawan** kenaikan flux, jadi medan aslinya kebalikannya: keluar halaman."
+     ],
+     "answer": "Out of the page",
+     "tip": "Luas nambah: medan asli berlawanan sama medan dari arus induksi.",
+     "figure": "homework/img/exam-q63.png"
+    }
    },
    {
     "n": 79,
@@ -4531,6 +5435,16 @@
     "answer": 1,
     "why": "$K = (\\gamma - 1)mc^2 = 2.20 \\times 8.20\\times10^{-14} = 1.8\\times10^{-13}$ J.",
     "solution": "$K = (\\gamma - 1)mc^2 = 2.20 \\times 8.20\\times10^{-14} = 1.8\\times10^{-13}$ J.",
+    "twin": {
+     "q": "An electron ($m = 9.11\\times10^{-31}$ kg) has a speed of $0.80c$. What is its kinetic energy?",
+     "steps": [
+      "$\\gamma = \\frac{1}{\\sqrt{1-0.64}} = 1.67$.",
+      "$mc^2 = 9.11\\times10^{-31}\\cdot9\\times10^{16} = 8.2\\times10^{-14}$ J.",
+      "$K = (\\gamma - 1)mc^2 = 0.667\\cdot8.2\\times10^{-14} = 5.5\\times10^{-14}$ J."
+     ],
+     "answer": "$5.5\\times10^{-14}$ J",
+     "tip": "$\\gamma mc^2$ itu energi **total**. Kinetik dikurangin 1 dulu."
+    },
     "group": {
      "title": "Approx. match · HW09 · Ch 37 Relativity",
      "hint": ""
@@ -4549,7 +5463,17 @@
     ],
     "answer": 3,
     "why": "$pc = 3.9\\times10^{-13}$ J and $mc^2 = 8.2\\times10^{-14}$ J. $E = \\sqrt{(pc)^2 + (mc^2)^2} = 3.99\\times10^{-13}$ J, $K = E - mc^2 = 3.2\\times10^{-13}$ J.",
-    "solution": "$pc = 3.9\\times10^{-13}$ J and $mc^2 = 8.2\\times10^{-14}$ J. $E = \\sqrt{(pc)^2 + (mc^2)^2} = 3.99\\times10^{-13}$ J, $K = E - mc^2 = 3.2\\times10^{-13}$ J."
+    "solution": "$pc = 3.9\\times10^{-13}$ J and $mc^2 = 8.2\\times10^{-14}$ J. $E = \\sqrt{(pc)^2 + (mc^2)^2} = 3.99\\times10^{-13}$ J, $K = E - mc^2 = 3.2\\times10^{-13}$ J.",
+    "twin": {
+     "q": "An electron ($m = 9.11\\times10^{-31}$ kg) has a momentum of $5.0\\times10^{-22}$ kg·m/s. What is its kinetic energy?",
+     "steps": [
+      "$pc = 5.0\\times10^{-22}\\cdot3\\times10^8 = 1.5\\times10^{-13}$ J, dan $mc^2 = 8.2\\times10^{-14}$ J.",
+      "$E = \\sqrt{(pc)^2 + (mc^2)^2} = 1.71\\times10^{-13}$ J.",
+      "$K = E - mc^2 = 8.9\\times10^{-14}$ J."
+     ],
+     "answer": "$8.9\\times10^{-14}$ J",
+     "tip": "Jangan pakai $\\frac{p^2}{2m}$: $pc$-nya udah lebih besar dari $mc^2$."
+    }
    }
   ]
  }

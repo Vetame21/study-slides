@@ -189,6 +189,8 @@
         font: 14px/1.45 ui-monospace, Menlo, Consolas, monospace; margin: 14px 0 0; }
   .hwfig { display: block; max-width: min(100%, 360px); margin: 10px 0; padding: 6px; background: #fff; border-radius: 8px; }
   .warn-box { margin-top: 10px; padding: 8px 12px; border-radius: 8px; background: var(--note-bg); font-size: .9rem; }
+  .duo-steps { margin: 6px 0 0; padding-left: 22px; } .duo-steps li { margin: 8px 0; }
+  .card > .q { margin-top: 14px; }
   .hw-part { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
   .hw-part > button { margin-top: 8px; }
   .why b.ok, .hw-part b.ok { color: var(--right); }
@@ -667,7 +669,7 @@ const SUBJECTS = [
     book: "Probability and Statistics for Engineering and the Sciences, International 9th ed. (2017), Jay L. Devore" },
   { id: "digital-logic",          name: "Digital Logic",             icon: ICON_GATE, color: "#a78bfa", learn: true, drill: true, lecture: true, cram: "homework/rangkuman-kilat.pdf",
     book: "Digital Design: Principles and Practices, 4th ed., John F. Wakerly · lecture slides © Dr. HeWei Yu (hwyu@scut.edu.cn)" },
-  { id: "college-physics-2",      name: "College Physics 2",         icon: ICON_ATOM, color: "#fb923c",
+  { id: "college-physics-2",      name: "College Physics 2",         icon: ICON_ATOM, color: "#fb923c", duo: true,
     book: "Fundamentals of Physics (Halliday, Resnick & Walker) · lecture slides © mxhuang@scut.edu.cn" },
   { id: "comprehensive-chinese-a", name: "Comprehensive Chinese A",  icon: ICON_ZI, color: "#f472b6", defaultLang: "id" },
   { id: "mobile-development",     name: "Mobile Application Development", icon: ICON_PHONE, color: "#4ade80" },
@@ -675,6 +677,7 @@ const SUBJECTS = [
   // `code: true` means the folder has code.json (problems for the "Latihan coding" editor),
   // `projects: true` that it has projects.json (projects with hints and solution PDFs),
   // `learn: true` that it has learn.json (the tutor-style lecture decks, see learn.js)
+  // `duo: true` that its homework.json has a set with worked twins (renderDuo)
   // `drill: true` that it has drill.json (homework questions answered by typing, see drill.js)
   // and `lecture: true` that its Lectures open lecture.json in the tutor-deck viewer instead of the slide viewer
   // `cram` is a printable cram-sheet PDF in the subject folder, listed first under Homework solutions
@@ -976,6 +979,7 @@ async function renderRail(subject, view) {
     const sub = el("div", { class: "sub" });
     if (s.app) sub.append(link(s.app, false, ui().app));
     if (s.learn) sub.append(link("#/" + s.id + "/learn", view === "learn", lx().title));
+    if (s.duo) sub.append(link("#/" + s.id + "/duo", view === "duo", (DUO[lang] || DUO.en).title));
     if (s.drill) sub.append(link("#/" + s.id + "/drill", view === "drill", dx().title));
     if (s.code) sub.append(link("#/" + s.id + "/code", view === "code", ui().coding));
     if (s.projects) sub.append(link("#/" + s.id + "/projects", view === "projects", ui().projects));
@@ -1046,6 +1050,8 @@ async function renderSubject(subject) {
   if (subject.app) rows.push(row(subject.app, ICON_LECTURE, ui().app, ui().appSub));
   const learn = subject.learn && await load(subject.id, "learn");
   if (learn) rows.push(row("#/" + subject.id + "/learn", ICON_LECTURE, lx().title, lx().sub(learn.length)));
+  const duo = subject.duo && await duoSet(subject);
+  if (duo) rows.push(row("#/" + subject.id + "/duo", ICON_LECTURE, (DUO[lang] || DUO.en).title, (DUO[lang] || DUO.en).sub(duo.items.length * 2)));
   const drill = subject.drill && await load(subject.id, "drill");
   if (drill) rows.push(row("#/" + subject.id + "/drill", ICON_HW, dx().title, dx().sub(drill.length)));
   const code = subject.code && await load(subject.id, "code");
@@ -1656,47 +1662,10 @@ async function renderHomework(subject, n) {
   const graded = set.items.filter(it => it.kind === "mcq" && !it.options.every(o => o === "(see figure)")).length;
   let answered = 0, correct = 0;
   const scoreText = el("span", {}, ui().gradeable(0, 0, graded));
-  const reveal = (label, content) => {
-    const box = el("div", { class: "why" }, ...content); box.hidden = true;
-    const b = el("button", { onclick: () => { box.hidden = false; b.remove(); } }, label);
-    return [b, box];
-  };
-  const bigFig = src => el("a", { href: src, target: "_blank", rel: "noopener" }, el("img", { class: "hwfig", src, alt: "figure" }));   // tap opens it full size
-  const fig = it => [
-    it.figure ? bigFig(subject.id + "/" + it.figure) : null,
-    it.missing_figure ? el("div", { class: "warn-box" }, ui().missingFig) : null,
-    it.note ? el("div", { class: "warn-box" }, rich(it.note)) : null].filter(Boolean);
-  const cards = set.items.map(it => {
-    if (it.kind === "problem") {
-      return el("div", { class: "q" },
-        el("div", { class: "src" }, ui().problem + " " + it.n),
-        rich(it.q, "p"), ...fig(it),
-        ...it.parts.map(p => el("div", { class: "hw-part" },
-          el("div", {}, p.label ? el("b", {}, p.label + " ") : null, rich(p.q)),
-          ...reveal(ui().show, [el("b", { class: "ok" }, ui().answerIs), rich(p.answer),
-            ...(p.solution && p.solution !== p.answer ? [rich(p.solution, "p")] : []),  // the worked steps
-            ...(p.figure ? [bigFig(subject.id + "/" + p.figure)] : []),
-            ...(p.method ? [el("div", { class: "muted" }, ui().method, rich(p.method))] : [])]))));
-    }
-    const noOpts = it.options.every(o => o === "(see figure)");
-    const why = el("div", { class: "why" }); why.hidden = true;
-    const buttons = noOpts ? [] : it.options.map((o, oi) => el("button", { onclick: () => {
-      buttons.forEach(b => b.disabled = true);
-      buttons[it.answer].classList.add("correct");
-      const ok = oi === it.answer;
-      if (!ok) buttons[oi].classList.add("chosen-wrong");
-      answered++; if (ok) correct++;
-      why.replaceChildren(el("b", { class: ok ? "ok" : "no" }, ok ? ui().correct : ui().wrong), " ", rich(it.why));
-      why.hidden = false;
-      scoreText.textContent = ui().gradeable(correct, answered, graded);
-    } }, "ABCDE"[oi] + ". ", rich(o)));
-    return el("div", { class: "q" },
-      el("div", { class: "src" }, it.n + " / " + set.items.filter(x => x.kind === "mcq").length),
-      rich(it.q, "p"), ...fig(it),
-      noOpts ? el("div", {}, ...reveal(ui().officialAnswer, [el("b", { class: "ok" }, ui().answerIs + "ABCDE"[it.answer] + ". "), rich(it.why)]))
-             : el("div", { class: "opts" }, ...buttons),
-      why);
-  });
+  const cards = set.items.map(it => hwCard(subject, set, it, ok => {
+    answered++; if (ok) correct++;
+    scoreText.textContent = ui().gradeable(correct, answered, graded);
+  }));
   app.replaceChildren(
     topbar("#/" + subject.id + "/homework", "← " + ui().hwPractice),
     el("h1", {}, set.title),
@@ -1707,6 +1676,91 @@ async function renderHomework(subject, n) {
       return g ? [el("h2", {}, g.title), ...(g.hint ? [el("p", { class: "muted" }, rich(g.hint))] : []), c] : [c];
     }),
     ...(graded ? [el("div", { class: "score" }, scoreText, el("button", { onclick: () => { renderHomework(subject, n); window.scrollTo(0, 0); } }, ui().retry))] : []));
+}
+
+// One homework question: options that grade themselves, or a problem whose answers are revealed.
+function hwCard(subject, set, it, onAnswer) {
+  const reveal = (label, content) => {
+    const box = el("div", { class: "why" }, ...content); box.hidden = true;
+    const b = el("button", { onclick: () => { box.hidden = false; b.remove(); } }, label);
+    return [b, box];
+  };
+  const bigFig = src => el("a", { href: src, target: "_blank", rel: "noopener" }, el("img", { class: "hwfig", src, alt: "figure" }));   // tap opens it full size
+  const fig = it => [
+    it.figure ? bigFig(subject.id + "/" + it.figure) : null,
+    it.missing_figure ? el("div", { class: "warn-box" }, ui().missingFig) : null,
+    it.note ? el("div", { class: "warn-box" }, rich(it.note)) : null].filter(Boolean);
+  if (it.kind === "problem") {
+    return el("div", { class: "q" },
+      el("div", { class: "src" }, ui().problem + " " + it.n),
+      rich(it.q, "p"), ...fig(it),
+      ...it.parts.map(p => el("div", { class: "hw-part" },
+        el("div", {}, p.label ? el("b", {}, p.label + " ") : null, rich(p.q)),
+        ...reveal(ui().show, [el("b", { class: "ok" }, ui().answerIs), rich(p.answer),
+          ...(p.solution && p.solution !== p.answer ? [rich(p.solution, "p")] : []),  // the worked steps
+          ...(p.figure ? [bigFig(subject.id + "/" + p.figure)] : []),
+          ...(p.method ? [el("div", { class: "muted" }, ui().method, rich(p.method))] : [])]))));
+  }
+  const noOpts = it.options.every(o => o === "(see figure)");
+  const why = el("div", { class: "why" }); why.hidden = true;
+  const buttons = noOpts ? [] : it.options.map((o, oi) => el("button", { onclick: () => {
+    buttons.forEach(b => b.disabled = true);
+    buttons[it.answer].classList.add("correct");
+    const ok = oi === it.answer;
+    if (!ok) buttons[oi].classList.add("chosen-wrong");
+    why.replaceChildren(el("b", { class: ok ? "ok" : "no" }, ok ? ui().correct : ui().wrong), " ", rich(it.why));
+    why.hidden = false;
+    if (onAnswer) onAnswer(ok);
+  } }, "ABCDE"[oi] + ". ", rich(o)));
+  return el("div", { class: "q" },
+    el("div", { class: "src" }, it.n + " / " + set.items.filter(x => x.kind === "mcq").length),
+    rich(it.q, "p"), ...fig(it),
+    noOpts ? el("div", {}, ...reveal(ui().officialAnswer, [el("b", { class: "ok" }, ui().answerIs + "ABCDE"[it.answer] + ". "), rich(it.why)]))
+           : el("div", { class: "opts" }, ...buttons),
+    why);
+}
+
+// Physics "potential questions" as slides, two per question: a worked twin with other numbers, then the real question.
+//   #/<subject>/duo       the homeworks      #/<subject>/duo/<n>  slide n (odd = twin, even = the real question)
+const DUO = {
+  en: { title: "Example → your turn", sub: n => n + " slides · a solved twin, then the real question", twin: "EXAMPLE", real: "YOUR TURN",
+        steps: "Step by step (in Indonesian)", key: "Remember: ", again: "← See the example again", added: "[ADDED] Made for this site: same type, other numbers." },
+  id: { title: "Contoh → kerjain sendiri", sub: n => n + " slide · contoh kembar dulu, baru soal aslinya", twin: "CONTOH", real: "GILIRAN LU",
+        steps: "Langkahnya", key: "Ingat: ", again: "← Lihat contohnya lagi", added: "[ADDED] Dibuat buat situs ini: tipenya sama, angkanya beda." },
+};
+const duoSet = async subject => ((await load(subject.id, "homework")) || []).find(s => s.items.some(it => it.twin));
+async function renderDuo(subject, n) {
+  const set = await duoSet(subject), d = DUO[lang] || DUO.en;
+  if (!set) return renderSubject(subject);
+  const items = set.items, total = items.length * 2, base = "#/" + subject.id + "/duo";
+  const starts = items.map((it, i) => it.group ? i : -1).filter(i => i >= 0);  // the first question of each homework
+  if (!n) {
+    return app.replaceChildren(topbar("#/" + subject.id, "← " + subject.name), el("h1", {}, d.title), el("p", { class: "muted" }, d.sub(total)),
+      el("div", { class: "rows" }, ...starts.map((s, k) =>
+        row(base + "/" + (2 * s + 1), ICON_LECTURE, items[s].group.title, ui().questions((starts[k + 1] ?? items.length) - s)))));
+  }
+  n = Math.min(n, total);
+  const it = items[(n - 1) >> 1], t = it.twin, isTwin = n % 2 === 1, group = items[starts.filter(s => s <= (n - 1) >> 1).pop()].group;
+  const go = k => { location.hash = base + "/" + k; };
+  const name = it.kind === "problem" ? ui().problem + " " + it.n : "No. " + it.n;
+  const card = el("div", { class: "card" },
+    el("div", { class: "chapter" }, group.title),
+    el("div", { class: "slide-top" }, el("span", { class: "tag " + (isTwin ? "HOW" : "REMEMBER") }, isTwin ? d.twin : d.real), el("span", { class: "count" }, name)),
+    el("div", { class: "prog slide-prog" }, el("i", { style: `width:${100 * n / total}%` })),
+    ...(isTwin
+      ? [rich(t.q, "p"), t.figure ? el("img", { class: "hwfig", src: subject.id + "/" + t.figure, alt: "figure" }) : null,
+         el("div", { class: "label q-label" }, d.steps), el("ol", { class: "duo-steps" }, ...t.steps.map(s => rich(s, "li"))),
+         el("div", { class: "box" }, el("b", {}, ui().answerIs), rich(t.answer)),
+         el("p", {}, el("b", {}, d.key), rich(t.tip)), el("p", { class: "muted" }, d.added)]
+      : [hwCard(subject, set, it), el("p", {}, el("a", { href: base + "/" + (n - 1) }, d.again))]));
+  app.replaceChildren(topbar(base, "← " + d.title), card,
+    el("div", { class: "nav" }, prevNext(ui().back, n > 1, () => go(n - 1)), gotoBox(n, total, go),
+      n < total ? Object.assign(prevNext(ui().next, true, () => go(n + 1)), { className: "primary" }) : prevNext(ui().next, false)));
+  document.onkeydown = e => {
+    if (e.target.matches && e.target.matches("input, textarea")) return;
+    if (e.key === "ArrowLeft" && n > 1) go(n - 1);
+    if (e.key === "ArrowRight" && n < total) go(n + 1);
+  };
 }
 
 // Key formulas (LaTeX) typeset by KaTeX; if KaTeX didn't load, show the LaTeX source instead.
@@ -2204,6 +2258,7 @@ function chapterDone(subject, slides, i) {
 //   #/<subject>/slides/<n>      slide n
 //   #/<subject>/learn[/<ch>/<n>] tutor-style decks (learn.js)
 //   #/<subject>/lecture[/<ch>/<n>] lecture chapters in the same viewer (learn.js)
+//   #/<subject>/duo[/<n>]       worked twin, then the real question (Physics)
 //   #/<subject>/drill[/<pr>/<n>] homework questions answered by typing (drill.js)
 async function route() {
   document.onkeydown = null;
@@ -2218,6 +2273,7 @@ async function route() {
   if (!subject) return renderHome();
   if (view === "learn" || view === "lecture") { window.scrollTo(0, 0); return num ? renderLearn(subject, parseInt(num), parseInt(num2) || 1, view) : renderLearnList(subject, view); }
   if (view === "drill") { window.scrollTo(0, 0); return num ? renderDrill(subject, parseInt(num), parseInt(num2) || 1) : renderDrillList(subject); }
+  if (view === "duo") { window.scrollTo(0, 0); return renderDuo(subject, parseInt(num) || 0); }
   if (view === "quiz") return num ? renderQuiz(subject, parseInt(num) || 1) : renderQuizList(subject);
   if (view === "lectures") return renderLectureList(subject);
   if (view === "homework") return num ? renderHomework(subject, parseInt(num) || 1) : renderHomeworkList(subject, false);
