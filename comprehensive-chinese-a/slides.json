@@ -27138,10 +27138,18 @@
     "tag": "HOW",
     "title": "💬 根据实际情况回答问题",
     "body": "The PPT's 是……的 questions: answer about yourself, out loud, with 是……的.",
+    "quick_check": {
+      "q": "Answer all 8 about yourself first, then check.",
+      "a": "[ADDED] Samples, not from the PPT: swap in your own facts. When, from where, how, with whom, where → 是……的. Ever or never → 过.\n\n(1) 我是去年九月来的中国。\nWǒ shì qùnián jiǔ yuè lái de Zhōngguó.\nI came to China last September.\n\n(2) 我是从印度尼西亚来的。\nWǒ shì cóng Yìndùníxīyà lái de.\nI'm from Indonesia.\n\n(3) 我以前没来过中国，这是第一次。\nWǒ yǐqián méi láiguo Zhōngguó, zhè shì dì yī cì.\nI hadn't been to China before; this is the first time.\n\n(4) 我是坐飞机来的。\nWǒ shì zuò fēijī lái de.\nI came by plane.\n\n(5) 我不是一个人来的，是跟朋友一起来的。\nWǒ bú shì yí ge rén lái de, shì gēn péngyou yìqǐ lái de.\nI didn't come alone; I came with friends.\n\n(6) 没工作过，来中国以前我是学生。\nMéi gōngzuòguo, lái Zhōngguó yǐqián wǒ shì xuésheng.\nNo, I was a student before coming to China.\n\n(7) 我学过两门外语：英语和汉语。\nWǒ xuéguo liǎng mén wàiyǔ: Yīngyǔ hé Hànyǔ.\nI've learned two foreign languages: English and Chinese.\n\n(8) 英语是在印尼学的，汉语是在中国学的。\nYīngyǔ shì zài Yìnní xué de, Hànyǔ shì zài Zhōngguó xué de.\nI learned English in Indonesia and Chinese in China."
+    },
     "id": {
       "chapter": "第11课 我是跟旅游团一起来的 (Aku datang bersama rombongan wisata)",
       "title": "💬 Jawab sesuai kenyataan",
-      "body": "Pertanyaan 是……的 dari PPT: jawab tentang dirimu sendiri, dengan suara, pakai 是……的."
+      "body": "Pertanyaan 是……的 dari PPT: jawab tentang dirimu sendiri, dengan suara, pakai 是……的.",
+      "quick_check": {
+        "q": "Jawab dulu 8 soalnya tentang dirimu, lalu cek.",
+        "a": "[ADDED] Contoh, bukan dari PPT: ganti dengan faktamu sendiri. Kapan, dari mana, naik apa, sama siapa, di mana → 是……的. Pernah atau belum → 过.\n\n(1) 我是去年九月来的中国。\nWǒ shì qùnián jiǔ yuè lái de Zhōngguó.\nAku datang ke Tiongkok September tahun lalu.\n\n(2) 我是从印度尼西亚来的。\nWǒ shì cóng Yìndùníxīyà lái de.\nAku datang dari Indonesia.\n\n(3) 我以前没来过中国，这是第一次。\nWǒ yǐqián méi láiguo Zhōngguó, zhè shì dì yī cì.\nSebelumnya aku belum pernah ke Tiongkok, ini yang pertama.\n\n(4) 我是坐飞机来的。\nWǒ shì zuò fēijī lái de.\nAku datang naik pesawat.\n\n(5) 我不是一个人来的，是跟朋友一起来的。\nWǒ bú shì yí ge rén lái de, shì gēn péngyou yìqǐ lái de.\nAku tidak datang sendirian, aku datang bersama teman.\n\n(6) 没工作过，来中国以前我是学生。\nMéi gōngzuòguo, lái Zhōngguó yǐqián wǒ shì xuésheng.\nBelum pernah, sebelum ke Tiongkok aku pelajar.\n\n(7) 我学过两门外语：英语和汉语。\nWǒ xuéguo liǎng mén wàiyǔ: Yīngyǔ hé Hànyǔ.\nAku pernah belajar dua bahasa asing: Inggris dan Mandarin.\n\n(8) 英语是在印尼学的，汉语是在中国学的。\nYīngyǔ shì zài Yìnní xué de, Hànyǔ shì zài Zhōngguó xué de.\nBahasa Inggris belajarnya di Indonesia, Mandarin di Tiongkok."
+      }
     },
     "zh": [
       {

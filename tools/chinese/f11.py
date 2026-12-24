@@ -73,6 +73,26 @@ TEXTS = [
     ], "images": [("l11-languages", ("互相帮助练语言", "Saling membantu latihan bahasa"))]},
 ]
 
+# Sample answers for 根据实际情况回答问题; not in the PPT, so the slide marks them [ADDED].
+SAMPLES = [
+    ("我是去年九月来的中国。", "Wǒ shì qùnián jiǔ yuè lái de Zhōngguó.", "I came to China last September.", "Aku datang ke Tiongkok September tahun lalu."),
+    ("我是从印度尼西亚来的。", "Wǒ shì cóng Yìndùníxīyà lái de.", "I'm from Indonesia.", "Aku datang dari Indonesia."),
+    ("我以前没来过中国，这是第一次。", "Wǒ yǐqián méi láiguo Zhōngguó, zhè shì dì yī cì.", "I hadn't been to China before; this is the first time.", "Sebelumnya aku belum pernah ke Tiongkok, ini yang pertama."),
+    ("我是坐飞机来的。", "Wǒ shì zuò fēijī lái de.", "I came by plane.", "Aku datang naik pesawat."),
+    ("我不是一个人来的，是跟朋友一起来的。", "Wǒ bú shì yí ge rén lái de, shì gēn péngyou yìqǐ lái de.", "I didn't come alone; I came with friends.", "Aku tidak datang sendirian, aku datang bersama teman."),
+    ("没工作过，来中国以前我是学生。", "Méi gōngzuòguo, lái Zhōngguó yǐqián wǒ shì xuésheng.", "No, I was a student before coming to China.", "Belum pernah, sebelum ke Tiongkok aku pelajar."),
+    ("我学过两门外语：英语和汉语。", "Wǒ xuéguo liǎng mén wàiyǔ: Yīngyǔ hé Hànyǔ.", "I've learned two foreign languages: English and Chinese.", "Aku pernah belajar dua bahasa asing: Inggris dan Mandarin."),
+    ("英语是在印尼学的，汉语是在中国学的。", "Yīngyǔ shì zài Yìnní xué de, Hànyǔ shì zài Zhōngguó xué de.", "I learned English in Indonesia and Chinese in China.", "Bahasa Inggris belajarnya di Indonesia, Mandarin di Tiongkok."),
+]
+
+
+def _samples(k):
+    """All sample answers as one text; k = 1 English, 2 Indonesian."""
+    note = ("[ADDED] Samples, not from the PPT: swap in your own facts. When, from where, how, with whom, where → 是……的. Ever or never → 过.",
+            "[ADDED] Contoh, bukan dari PPT: ganti dengan faktamu sendiri. Kapan, dari mana, naik apa, sama siapa, di mana → 是……的. Pernah atau belum → 过.")[k - 1]
+    return note + "\n\n" + "\n\n".join(f"({i}) {s[0]}\n{s[1]}\n{s[k + 1]}" for i, s in enumerate(SAMPLES, 1))
+
+
 GRAMMAR = [
     {"title": ("🕵️ 是……的: the details of something that already happened", "🕵️ 是……的: detail hal yang sudah terjadi"),
      "intro": ("We know it happened; 是……的 asks or tells when, where, how, why or with whom. 你什么时候回来？ is the future; 你是什么时候回来的？ is the past.",
@@ -106,7 +126,8 @@ GRAMMAR = [
             ("来中国以前你工作过没有？", "Did you work before coming to China?", "Sebelum ke Tiongkok kamu pernah bekerja?"),
             ("你学过哪几门外语？", "Which foreign languages have you learned?", "Bahasa asing apa saja yang pernah kamu pelajari?"),
             ("你在哪儿学的？", "Where did you learn them?", "Belajarnya di mana?")],
-     "images": [("l11-calendar", ("什么时候", "kapan")), ("l11-flags", ("哪国", "negara mana")), ("l11-transport", ("怎么来的", "naik apa")), ("l11-traveller", ("一个人", "sendirian"))]},
+     "images": [("l11-calendar", ("什么时候", "kapan")), ("l11-flags", ("哪国", "negara mana")), ("l11-transport", ("怎么来的", "naik apa")), ("l11-traveller", ("一个人", "sendirian"))],
+     "check": (("Answer all 8 about yourself first, then check.", _samples(1)), ("Jawab dulu 8 soalnya tentang dirimu, lalu cek.", _samples(2)))},
     {"title": ("⚡ 一……就……: as soon as", "⚡ 一……就……: begitu… langsung…"),
      "intro": ("① The second action follows the first right away. ② The first is the condition, the second the result.",
                "① Tindakan kedua langsung mengikuti yang pertama. ② Yang pertama syaratnya, yang kedua hasilnya."),
