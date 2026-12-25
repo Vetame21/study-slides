@@ -168,7 +168,7 @@ For Count, when the counts tie, the older order is kept.
 ~
 Count keeps counts, move-to-front jumps to the front, transpose moves one step.
 === Sets as Bit Vectors
-@img bitvec.svg | Positions 0–15. A filled box is a 1. The bottom row is 1 only where both rows above are 1. | Posisi 0–15. Kotak terisi berarti 1. Baris bawah bernilai 1 hanya kalau dua baris di atasnya 1.
+@img bitvec.svg | Positions 0–15. A filled box is a 1. The AND row is 1 only where prime and odd are both 1. | Posisi 0–15. Kotak terisi berarti 1. Baris AND bernilai 1 hanya kalau prime dan odd dua-duanya 1.
 id:
 
 ~

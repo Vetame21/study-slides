@@ -277,7 +277,8 @@ python3 tools/figures.py
 
 The step-by-step explanations on every Data Structure slide (all chapters) are in `tools/data-structure/lessons/*.txt`;
 `lessons.py` wraps each slide's own text in them (format at the top of that file) and `lessonfigs.py` draws their
-figures. The slide's title, body, code and old explanation stay word for word, and the added part is marked `[ADDED]`.
+figures. Draw every figure at most 340 wide, so it fits a 360 px phone without scrolling sideways (stack parts if
+needed). The slide's title, body, code and old explanation stay word for word, and the added part is marked `[ADDED]`.
 Edit those files, then run `build.py`. Every slide must have an explanation in both languages or the build stops.
 
 Chapters 1–3 of Data Structure are hand-written in `slides.json` and `quiz.json`. Chapters 4–7, 9–11 and the

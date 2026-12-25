@@ -2051,13 +2051,15 @@
 
   // A row of cells. state(i) → "found" | "empty" | "on" | "" ; marks: { index: "label under it" }
   function cells(arr, { state = () => "", marks = {}, index = true } = {}) {
-    const w = 46, W = Math.max(arr.length * w + 20, 120), svg = svgBox(W, 92, Math.min(W * 0.85, 300));
+    // more than 8 boxes: two rows, so the numbers stay readable on a phone
+    const n = arr.length, per = n > 8 ? Math.ceil(n / 2) : n, w = 40;
+    const W = Math.max(per * w + 12, 120), svg = svgBox(W, n > per ? 176 : 88, Math.min(W * 0.85, 250));
     arr.forEach((v, i) => {
-      const st = state(i), x = 10 + i * w;
-      svg.append(s("rect", { x, y: 24, width: w, height: 36, class: st === "found" ? "box found" : st === "on" ? "cell on" : st === "empty" ? "box empty" : "box" }));
-      svg.append(mid(x + w / 2, 47, v));
-      if (index) svg.append(mid(x + w / 2, 16, i, "m", 12));
-      if (marks[i]) svg.append(mid(x + w / 2, 80, marks[i], "t", 13));
+      const st = state(i), x = 6 + i % per * w, y = Math.floor(i / per) * 88;
+      svg.append(s("rect", { x, y: y + 24, width: w, height: 36, class: st === "found" ? "box found" : st === "on" ? "cell on" : st === "empty" ? "box empty" : "box" }));
+      svg.append(mid(x + w / 2, y + 47, v));
+      if (index) svg.append(mid(x + w / 2, y + 16, i, "m", 12));
+      if (marks[i]) svg.append(mid(x + w / 2, y + 78, marks[i], "t", 13));
     });
     svg.style.maxWidth = W * 1.2 + "px";
     return svg;
@@ -2131,11 +2133,12 @@
     const view = h("div", { class: "fig" }), text = h("div", { class: "demo-readout", "aria-live": "polite" });
     const names = "XYZPQRSTUVW";
     function draw(say) {
-      const W = 420, svg = svgBox(W, 86, 300), w = 44;
+      const W = 324, svg = svgBox(W, 86, 250), w = 36;
       list.forEach((v, i) => {
         const x = 12 + i * w + (i >= fence ? 20 : 0);
         svg.append(s("rect", { x, y: 26, width: w, height: 36, class: i === fence ? "box found" : "box" }), mid(x + w / 2, 49, v));
       });
+      svg.style.maxWidth = W * 1.3 + "px";
       const fx = 12 + fence * w + 10;
       svg.append(s("line", { x1: fx, y1: 12, x2: fx, y2: 76, class: "hl" }));
       fill(view, svg);
@@ -2222,7 +2225,7 @@
 
   // A binary tree stored in an array (index 0 = root; children 2i+1, 2i+2)
   function arrayTree(arr, state = () => "", labels) {
-    const levels = Math.floor(Math.log2(Math.max(arr.length, 1))) + 1, W = Math.max(2 ** (levels - 1) * 56, 180), svg = svgBox(W, levels * 58 + 4, Math.min(W * 0.85, 300));
+    const levels = Math.floor(Math.log2(Math.max(arr.length, 1))) + 1, W = Math.max(2 ** (levels - 1) * 41, 180), svg = svgBox(W, levels * 58 + 4, Math.min(W * 0.85, 250));
     const at = i => { const d = Math.floor(Math.log2(i + 1)), k = i + 1 - 2 ** d; return [(k + 0.5) * W / 2 ** d, 24 + d * 58]; };
     arr.forEach((v, i) => { if (i && v !== null) { const a = at((i - 1) >> 1), b = at(i); svg.append(s("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], class: "edge" })); } });
     arr.forEach((v, i) => {
@@ -2490,7 +2493,7 @@
   };
 
   // ---- Ch 11: one graph (2024 Paper B), five algorithms --------------------------------------
-  const GPOS = { 1: [40, 130], 2: [150, 50], 3: [150, 210], 4: [280, 30], 5: [270, 120], 6: [380, 130], 7: [380, 220], 8: [430, 40] };
+  const GPOS = { 1: [28, 130], 2: [105, 50], 3: [105, 220], 4: [208, 42], 5: [180, 122], 6: [262, 150], 7: [240, 242], 8: [296, 56] };
   const GEDGES = [[1, 2, 3], [1, 3, 5], [2, 4, 7], [2, 5, 4], [3, 6, 6], [3, 7, 9], [4, 8, 2], [5, 6, 1], [6, 7, 2], [6, 8, 3]];
   const near = v => GEDGES.filter(e => e[0] === v || e[1] === v).map(e => [e[0] === v ? e[1] : e[0], e[2]]).sort((a, b) => a[0] - b[0]);
   const ekey = (a, b) => Math.min(a, b) + "-" + Math.max(a, b);
@@ -2574,7 +2577,8 @@
       stepper(root, lang, t("The 2024 Paper B graph. Thick green border = visited or chosen, solid colour = where we are now.", "Graph dari 2024 Paper B. Bingkai hijau tebal = sudah dikunjungi atau dipilih, warna penuh = posisi sekarang.")
         + (kind === "dijkstra" ? t(" The number beside each vertex is its best distance so far.", " Angka di samping tiap titik adalah jarak terbaiknya sejauh ini.") : ""), [],
         () => graphFrames(kind, t), f => {
-          const svg = svgBox(490, 256, 320);
+          const svg = svgBox(330, 270, 250);
+          svg.style.maxWidth = "430px";
           for (const [a, b, c] of GEDGES) {
             const [x1, y1] = GPOS[a], [x2, y2] = GPOS[b], k = ekey(a, b);
             const ln = s("line", { x1, y1, x2, y2, class: f.used.includes(k) ? "ok" : "edge" });
@@ -2591,7 +2595,7 @@
             if (v === f.now) svg.append(s("circle", { cx: x, cy: y, r: 17, class: "cell on" }));
             else if (f.seen.includes(v)) svg.append(s("circle", { cx: x, cy: y, r: 17, class: "box found" }));
             svg.append(mid(x, y + 5, "v" + v));
-            if (f.D) svg.append(mid(x + (v === 1 ? 0 : 30), y + (v === 1 ? -24 : v === 5 ? 26 : -8), f.D[v], "t lbl", 14));
+            if (f.D) svg.append(mid(x + ({ 1: 0, 6: 26, 7: 28, 8: 0 }[v] ?? 0), y + ({ 3: 34, 5: 34, 6: 6, 7: 6 }[v] ?? -23), f.D[v], "t lbl", 14));
           }
           return { fig: svg, text: f.say };
         });

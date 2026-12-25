@@ -78,47 +78,48 @@ def _t(x, y, s, cls="t", size=14):
     return f'<text x="{x:.1f}" y="{y:.1f}" class="{cls}" font-size="{size}" text-anchor="middle">{html.escape(str(s))}</text>'
 
 
-def tree_svg(name, tree, box_w=None, dy=64, gap=14):
+def tree_svg(name, tree, dy=64, gap=7):
     """Draw a tree. tree = (label, [children]); a child may be None (an empty slot keeps its place,
-    so a binary node with only a right child is drawn on the right). Saves img/<name>.svg."""
+    so a binary node with only a right child is drawn on the right). Subtrees sit as close together as their boxes
+    allow, so the drawing fits a phone (keep it at most 340 wide). Saves img/<name>.svg."""
     def width(n):
+        return 34 if n is None else max(34, 8 * len(str(n[0])) + 10)
+
+    def place(n):
+        """→ boxes [(x, depth, node, parent index)] with n at x = 0, and the outline [(left, right)] per depth."""
+        w, kids = width(n), [place(k) for k in (n[1] if n else [])]
+        at, right = [], []
+        for _, outline in kids:
+            x = max((right[d] + gap - l for d, (l, _) in enumerate(outline) if d < len(right)), default=0)
+            at.append(x)
+            for d, (_, r) in enumerate(outline):
+                right[d:d + 1] = [x + r]
+        mid = (at[0] + at[-1]) / 2 if at else 0
+        boxes, outline = [(0, 0, n, None)], [(-w / 2, w / 2)]
+        for x, (sub, sub_outline) in zip(at, kids):
+            base = len(boxes)
+            boxes += [(x - mid + bx, d + 1, k, 0 if p is None else base + p) for bx, d, k, p in sub]
+            for d, (l, r) in enumerate(sub_outline, 1):
+                l, r = x - mid + l, x - mid + r
+                outline[d:d + 1] = [(min(l, outline[d][0]), max(r, outline[d][1])) if d < len(outline) else (l, r)]
+        return boxes, outline
+
+    boxes = place(tree)[0]
+    real = [(x, width(n)) for x, _, n, _ in boxes if n is not None]
+    left, right = min(x - w / 2 for x, w in real), max(x + w / 2 for x, w in real)
+    X, Y = lambda x: x - left + 8, lambda d: 24 + d * dy
+    lines = rects = ""  # lines first so the boxes cover their ends
+    for x, d, n, p in boxes:
         if n is None:
-            return bw
-        kids = n[1]
-        return max(bw, sum(width(k) for k in kids) + gap * (len(kids) - 1)) if kids else bw
-
-    def labels(n):
-        return [] if n is None else [n[0]] + [l for k in n[1] for l in labels(k)]
-
-    bw = box_w or max(34, 9 * max(len(str(l)) for l in labels(tree)) + 14)
-    parts, depth = [], [0]
-
-    def place(n, x0, d):
+            continue
+        if p is not None:
+            lines += f'<line x1="{X(boxes[p][0]):.1f}" y1="{Y(d - 1) + 13}" x2="{X(x):.1f}" y2="{Y(d) - 13}" class="edge"/>'
         w = width(n)
-        cx, cy = x0 + w / 2, 24 + d * dy
-        depth[0] = max(depth[0], d)
-        if n is None:
-            return None
-        x = x0 + (w - (sum(width(k) for k in n[1]) + gap * (len(n[1]) - 1))) / 2 if n[1] else x0
-        for k in n[1]:
-            kw = width(k)
-            if k is not None:
-                kx = place(k, x, d + 1)
-                parts.append(f'<line x1="{cx:.1f}" y1="{cy + 13:.1f}" x2="{kx:.1f}" y2="{cy + dy - 13:.1f}" class="edge"/>')
-            x += kw + gap
-        parts.append(f'<rect x="{cx - bw / 2:.1f}" y="{cy - 13:.1f}" width="{bw}" height="26" rx="6" class="box"/>')
-        parts.append(_t(cx, cy + 5, n[0]))
-        return cx
-
-    W = width(tree) + 16
-    place(tree, 8, 0)
-    H = 24 + depth[0] * dy + 24
-    # edges first so the boxes cover their ends
-    body = "".join(p for p in parts if p.startswith("<line")) + "".join(p for p in parts if not p.startswith("<line"))
-    _save(name, W, H, body)
+        rects += f'<rect x="{X(x) - w / 2:.1f}" y="{Y(d) - 13}" width="{w}" height="26" rx="6" class="box"/>' + _t(X(x), Y(d) + 5, n[0])
+    _save(name, right - left + 16, Y(max(b[1] for b in boxes)) + 24, lines + rects)
 
 
-def table_svg(name, cells, header=None, cell_w=52, mark=()):
+def table_svg(name, cells, header=None, cell_w=32, mark=()):
     """A row of cells with index numbers above (a hash table or an array). mark: indexes drawn as 'found'."""
     header = header if header is not None else list(range(len(cells)))
     W, H = 16 + cell_w * len(cells), 74
