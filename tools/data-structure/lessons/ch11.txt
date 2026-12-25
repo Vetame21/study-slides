@@ -465,7 +465,7 @@ Beda dengan Dijkstra: Dijkstra menjumlahkan jarak **dari awal**. Prim cuma melih
 
 **Cut property** = kalau titik dibagi dua kelompok, garis termurah di antara keduanya selalu aman dipilih.
 
-**D[w]** di kode = angka milik titik w. Di Dijkstra isinya jarak dari awal, di Prim isinya bobot garis termurah dari pohon ke w.
+**D[w]** = angka milik titik w. Di Dijkstra isinya jarak dari awal, di Prim isinya bobot garis termurah dari pohon ke w.
 
 Contoh cut property: kelompok 1 cuma v1, kelompok 2 sisanya. Garis di antaranya v1–v2 (3) dan v1–v3 (5). Yang aman diambil: 3.
 ~
@@ -497,7 +497,7 @@ The difference from Dijkstra: Dijkstra adds up the distance **from the start**. 
 
 **Cut property** = if the vertices are divided into two groups, the cheapest edge between them is always safe to take.
 
-**D[w]** in the code = the number belonging to vertex w. In Dijkstra it is the distance from the start, in Prim the weight of the cheapest edge from the tree to w.
+**D[w]** = the number belonging to vertex w. In Dijkstra it is the distance from the start, in Prim the weight of the cheapest edge from the tree to w.
 
 Cut property example: group 1 is just v1, group 2 is the rest. The edges between them are v1–v2 (3) and v1–v3 (5). The safe one to take: 3.
 ~

@@ -369,7 +369,7 @@ Urutan keputusannya:
 
 Di contoh, sesudah meminjam 18, leaf kanan mulai dari 19. Karena itu penunjuk di parent berubah dari 18 jadi 19.
 
-Contoh gabung dengan parent [18 33]: leaf [18 21 30] kehilangan 21, tinggal [18 30]. Saudaranya [10 12 15] pas 3, jadi miskin. Gabungkan: [10 12 15 18 30]. Penunjuk 18 nggak perlu lagi, jadi parent tinggal [33].
+Contoh gabung dengan parent [18 33]: leaf [18 21 30] kehilangan 21, tinggal [18 30]. Saudaranya [10 12 15] pas 3, dan anggap saudara kanannya juga pas 3, jadi semuanya miskin. Gabungkan: [10 12 15 18 30]. Penunjuk 18 nggak perlu lagi, jadi parent tinggal [33].
 ~
 Saudara kaya: pinjam. Saudara miskin: gabung.
 en:
@@ -388,7 +388,7 @@ The order of decisions:
 
 In the example, after borrowing 18 the right leaf starts at 19. That is why the signpost in the parent changes from 18 to 19.
 
-A merge example with parent [18 33]: leaf [18 21 30] loses 21, leaving [18 30]. Its brother [10 12 15] has exactly 3, so it is poor. Merge them: [10 12 15 18 30]. Signpost 18 isn't needed any more, so the parent becomes [33].
+A merge example with parent [18 33]: leaf [18 21 30] loses 21, leaving [18 30]. Its brother [10 12 15] has exactly 3, and say the right brother has exactly 3 too, so all are poor. Merge them: [10 12 15 18 30]. Signpost 18 isn't needed any more, so the parent becomes [33].
 ~
 Rich brother: borrow. Poor brother: merge.
 === B+-Tree Capacity
@@ -415,6 +415,8 @@ Dua rumusnya, untuk k tingkat (k ≥ 2):
 
 - Maksimum = 40^(k−1) × 100
 - Minimum = 2 × 20^(k−2) × 50
+
+Untuk order 40, jutaan record butuh 4 level (maksimum 40³ × 100 = 6.400.000). Cukup 3 level kalau order-nya lebih besar.
 ~
 Maksimum: semua penuh. Minimum: root 2 anak, sisanya setengah penuh.
 en:
@@ -440,6 +442,8 @@ The two formulas, for k levels (k ≥ 2):
 
 - Maximum = 40^(k−1) × 100
 - Minimum = 2 × 20^(k−2) × 50
+
+With order 40, millions of records need 4 levels (at most 40³ × 100 = 6,400,000). 3 levels are enough only with a larger order.
 ~
 Maximum: everything full. Minimum: root 2 children, the rest half full.
 === Chapter 10 Cheat Sheet
