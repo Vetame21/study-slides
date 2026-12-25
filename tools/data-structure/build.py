@@ -3,14 +3,15 @@
 Run: python tools/data-structure/build.py
 
 Chapters 1–3 in those files are hand-written and are kept exactly as they are; this script only replaces the
-chapters it owns (so running it twice gives the same result). It also writes the SVG figures those chapters use.
+chapters it owns (so running it twice gives the same result). The beginner explanations of ALL chapters (1–3 too) are
+added from lessons/*.txt by lessons.py. It also writes the SVG figures those chapters use.
 """
 import json
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import ch04, ch05, ch06, ch07, ch09, ch10, ch11, exams  # noqa: E402
+import ch04, ch05, ch06, ch07, ch09, ch10, ch11, exams, lessonfigs, lessons  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data-structure")
 CHAPTERS = [ch04, ch05, ch06, ch07, ch09, ch10, ch11]
@@ -31,6 +32,7 @@ def main():
     for m in CHAPTERS:
         if hasattr(m, "figures"):
             m.figures()
+    lessonfigs.figures()
 
     # slides: keep the hand-written chapters, then append ours
     owned = {m.CHAPTER[0] for m in CHAPTERS}
@@ -40,6 +42,7 @@ def main():
             s = {"chapter": m.CHAPTER[0], **s}
             s["id"] = {"chapter": m.CHAPTER[1], **s["id"]}
             slides.append(s)
+    lessons.apply(slides)  # the beginner explanations, for all chapters
 
     # quiz: same idea, chapters matched by their English name
     new = [{"chapter": {"en": m.QUIZ_CHAPTER[0], "id": m.QUIZ_CHAPTER[1]}, "questions": m.QUIZ} for m in CHAPTERS]

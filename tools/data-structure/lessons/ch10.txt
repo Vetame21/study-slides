@@ -1,0 +1,435 @@
+=== Why Indexing?
+@img index-idea.svg | Two indexes for the same three records: one by ID, one by major. | Dua indeks untuk tiga record yang sama: satu menurut ID, satu menurut jurusan.
+id:
+
+~
+Sampai bab 9, datanya muat di memori. Sekarang datanya terlalu besar dan tinggal di **disk** (SSD atau harddisk).
+
+- **Index** = daftar kecil berisi "key ini → alamat itu".
+- **Disk block** = potongan data yang dibaca sekali jalan. Disk nggak pernah membaca satu record saja.
+- **Range query** = pertanyaan rentang, misalnya "semua mahasiswa dengan nilai 80 sampai 90".
+
+Bayangkan perbedaan satu juta kali itu: kalau mengambil data dari memori makan waktu 1 detik, dari disk makan waktu sekitar 11,5 hari. Jadi yang dihemat di bab ini bukan perbandingan, tapi **jumlah baca disk**.
+
+Kenapa boleh ada banyak indeks? Karena record aslinya nggak diduplikasi. Indeks cuma menyimpan alamat, jadi bisa ada indeks ID, indeks nama, dan indeks jurusan sekaligus.
+~
+Index = daftar isi untuk data di disk. Tujuannya: baca disk sesedikit mungkin.
+en:
+
+~
+Up to chapter 9 the data fit in memory. Now it is too big and lives on **disk** (an SSD or hard drive).
+
+- **Index** = a small list of "this key → that address".
+- **Disk block** = the chunk of data read in one go. A disk never reads just one record.
+- **Range query** = a question about a range, such as "all students with marks 80 to 90".
+
+Picture that factor of a million: if fetching from memory took 1 second, fetching from disk would take about 11.5 days. So what we save in this chapter is not comparisons but **disk reads**.
+
+Why can there be several indexes? Because the records themselves aren't copied. An index only stores addresses, so you can have an ID index, a name index and a major index at once.
+~
+An index = a table of contents for data on disk. The aim: as few disk reads as possible.
+=== Linear Index
+id:
+
+~
+Bentuknya tabel dua kolom, urut menurut key:
+
+| Key | Pointer |
+|---|---|
+| 10 | R7 |
+| 20 | R2 |
+| 35 | R9 |
+
+**Pointer** di sini = alamat record di disk. Record R7, R2, R9 sendiri boleh berantakan. Yang harus urut cuma indeksnya.
+
+Menyisipkan 15 berarti: 35 turun satu baris, 20 turun satu baris, baru 15 masuk. Dengan sejuta baris, bisa sejuta kali geser. Itu Θ(n).
+
+**Indeks tingkat dua** = indeks untuk indeks. Misalnya indeks utamanya terbagi di 100 block. Buat daftar kecil berisi key pertama tiap block. Baca daftar kecil itu dulu di memori, lalu baca **satu** block yang tepat saja.
+~
+Mencari cepat karena urut. Menyisip lambat karena harus tetap urut.
+en:
+
+~
+It is a table with two columns, sorted by key:
+
+| Key | Pointer |
+|---|---|
+| 10 | R7 |
+| 20 | R2 |
+| 35 | R9 |
+
+A **pointer** here = the address of the record on disk. The records R7, R2, R9 themselves may lie anywhere. Only the index must be sorted.
+
+Inserting 15 means: 35 moves down a row, 20 moves down a row, then 15 goes in. With a million rows that can be a million moves. That is Θ(n).
+
+A **second-level index** = an index for the index. Say the main index is spread over 100 blocks. Make a small list with the first key of each block. Read that small list in memory first, then read only the **one** right block.
+~
+Searching is fast because it is sorted. Inserting is slow because it must stay sorted.
+=== Why Not a BST?
+@img bst-chain.svg | The same keys 1–5. Left: inserted in sorted order, height 5. Right: balanced, height 3. | Key yang sama, 1–5. Kiri: disisipkan berurutan, tinggi 5. Kanan: seimbang, tinggi 3.
+id:
+
+~
+Ingat bab 5: biaya mencari di BST = tinggi pohonnya. Kalau tiap node ada di disk, tiap tingkat berarti satu kali baca disk yang lambat.
+
+| Bentuk | Tinggi untuk 5 key | Tinggi untuk 1 juta key |
+|---|---|---|
+| Seimbang | 3 | sekitar 20 |
+| Rantai | 5 | 1.000.000 |
+
+**Seimbang** = cabang kiri dan kanan kira-kira sama tinggi.
+
+Masalahnya, data yang datang berurutan (misalnya NIM mahasiswa baru) justru membuat rantai. Bisa saja pohonnya dirapikan tiap kali ada data masuk, tapi satu data baru bisa memaksa hampir semua node pindah.
+
+Yang kita cari: pohon yang cukup membetulkan beberapa node di sekitar tempat masuknya, dan otomatis tetap seimbang.
+~
+BST seimbang itu cepat. Menjaganya tetap seimbang yang mahal.
+en:
+
+~
+Remember chapter 5: the cost of searching a BST = its height. If each node is on disk, each level means one slow disk read.
+
+| Shape | Height for 5 keys | Height for 1 million keys |
+|---|---|---|
+| Balanced | 3 | about 20 |
+| Chain | 5 | 1,000,000 |
+
+**Balanced** = the left and right branches are about equally high.
+
+The trouble is that data arriving in order (such as the IDs of new students) creates exactly that chain. You could tidy the tree after every arrival, but one new item can force nearly every node to move.
+
+What we want: a tree that only repairs a few nodes near the place of insertion and stays balanced automatically.
+~
+A balanced BST is fast. Keeping it balanced is what costs.
+=== 2-3 Tree Properties
+@img tt-node.svg | A node with two keys splits the numbers into three ranges, one child for each. | Node dengan dua key membagi angka jadi tiga rentang, satu anak untuk tiap rentang.
+id:
+
+~
+Namanya dari jumlah anak: node bisa punya **2** atau **3** anak.
+
+| Jenis node | Jumlah key | Jumlah anak |
+|---|---|---|
+| 2-node | 1 | 2 |
+| 3-node | 2 | 3 |
+
+Anak selalu satu lebih banyak dari key. Logis: satu key membelah garis bilangan jadi dua bagian, dua key membelahnya jadi tiga.
+
+Cara mencari, mirip BST tapi ada tiga pintu. Di node [23 30]:
+
+- cari 10: lebih kecil dari 23 → pintu kiri
+- cari 25: di antara 23 dan 30 → pintu tengah
+- cari 40: lebih besar dari 30 → pintu kanan
+
+Di kode: `lkey` = key kiri, `rkey` = key kanan, dan tiga pointer untuk tiga anak. Node adalah leaf kalau nggak punya anak kiri.
+
+Aturan "semua leaf di level yang sama" berarti nggak ada cabang yang lebih panjang dari yang lain. Rantai nggak mungkin terbentuk.
+~
+1 key = 2 anak, 2 key = 3 anak, semua leaf sejajar.
+en:
+
+~
+The name comes from the number of children: a node can have **2** or **3**.
+
+| Kind of node | Keys | Children |
+|---|---|---|
+| 2-node | 1 | 2 |
+| 3-node | 2 | 3 |
+
+There is always one more child than keys. That makes sense: one key cuts the number line into two parts, two keys cut it into three.
+
+Searching is like a BST but with three doors. At node [23 30]:
+
+- search 10: smaller than 23 → left door
+- search 25: between 23 and 30 → middle door
+- search 40: larger than 30 → right door
+
+In the code: `lkey` = left key, `rkey` = right key, and three pointers for three children. A node is a leaf if it has no left child.
+
+The rule "all leaves on the same level" means no branch is longer than another. A chain can't form.
+~
+1 key = 2 children, 2 keys = 3 children, all leaves level.
+=== 2-3 Tree Insertion
+id:
+
+~
+Dua istilah: **split** = membelah node yang kepenuhan. **Promote** = mengirim key tengah naik ke parent.
+
+Lihat pohonnya tumbuh:
+
+| Sisip | Yang terjadi | Pohon |
+|---|---|---|
+| 10 | leaf pertama | [10] |
+| 20 | masih muat | [10 20] |
+| 30 | jadi 3 key, belah, 20 naik | root [20], leaf [10] [30] |
+| 40 | masuk ke leaf kanan | root [20], leaf [10] [30 40] |
+| 50 | [30 40 50] penuh, belah, 40 naik | root [20 40], leaf [10] [30] [50] |
+
+Kenapa yang naik selalu yang **tengah**? Karena dia yang memisahkan dua pecahannya: yang satu semuanya lebih kecil, yang lain semuanya lebih besar.
+
+Kenapa tetap seimbang? Pohon biasa tumbuh ke **bawah**, sehingga ada cabang yang lebih panjang. 2-3 tree tumbuh ke **atas**: tingkat baru muncul di root, jadi semua leaf turun satu tingkat bersama-sama.
+~
+Penuh? Belah, yang tengah naik. Pohonnya tumbuh dari root.
+en:
+
+~
+Two terms: **split** = cutting a node that is too full. **Promote** = sending the middle key up to the parent.
+
+Watch the tree grow:
+
+| Insert | What happens | Tree |
+|---|---|---|
+| 10 | the first leaf | [10] |
+| 20 | still fits | [10 20] |
+| 30 | 3 keys, split, 20 goes up | root [20], leaves [10] [30] |
+| 40 | goes into the right leaf | root [20], leaves [10] [30 40] |
+| 50 | [30 40 50] is too full, split, 40 goes up | root [20 40], leaves [10] [30] [50] |
+
+Why does the **middle** one go up? Because it separates the two pieces: one is entirely smaller, the other entirely larger.
+
+Why does it stay balanced? An ordinary tree grows **downward**, so some branches get longer. A 2-3 tree grows **upward**: a new level appears at the root, so all leaves move down one level together.
+~
+Too full? Split, the middle goes up. The tree grows from the root.
+=== B-Trees
+id:
+
+~
+**Order m** = jumlah anak paling banyak per node. 2-3 tree punya order 3. B-tree di database biasanya ratusan.
+
+Kenapa node gemuk itu bagus? Hitung berapa key yang terjangkau:
+
+| Tingkat | Order 2 (biner) | Order 100 |
+|---|---|---|
+| 1 | 2 | 100 |
+| 2 | 4 | 10.000 |
+| 3 | 8 | 1.000.000 |
+
+Tiap tingkat = satu baca disk. Untuk sejuta key, pohon biner butuh sekitar 20 baca, B-tree order 100 cuma 3. Memeriksa 100 key di dalam satu node sudah di memori, jadi hampir gratis.
+
+Tanda **⌈ ⌉** = bulatkan ke atas. ⌈5/2⌉ = 3. Aturan "minimal ⌈m/2⌉ anak" artinya tiap node harus terisi paling sedikit setengah, supaya nggak ada block yang mubazir.
+~
+Node gemuk = pohon pendek = sedikit baca disk.
+en:
+
+~
+**Order m** = the most children a node may have. A 2-3 tree has order 3. A B-tree in a database usually has hundreds.
+
+Why are fat nodes good? Count how many keys can be reached:
+
+| Level | Order 2 (binary) | Order 100 |
+|---|---|---|
+| 1 | 2 | 100 |
+| 2 | 4 | 10,000 |
+| 3 | 8 | 1,000,000 |
+
+Each level = one disk read. For a million keys a binary tree needs about 20 reads, a B-tree of order 100 only 3. Looking through 100 keys inside one node happens in memory, so it is almost free.
+
+The sign **⌈ ⌉** = round up. ⌈5/2⌉ = 3. The rule "at least ⌈m/2⌉ children" means every node must be at least half full, so no block is wasted.
+~
+Fat nodes = a short tree = few disk reads.
+=== B+-Trees
+@img bplus-idea.svg | Signposts on top, records only in the leaves, and the leaves are linked. The green boxes answer the range query [30, 50]. | Papan penunjuk di atas, record hanya di leaf, dan leaf-nya tersambung. Kotak hijau menjawab range query [30, 50].
+id:
+
+~
+Bedanya dengan B-tree biasa:
+
+| | B-tree | B+-tree |
+|---|---|---|
+| Record ada di | semua node | **leaf saja** |
+| Isi node dalam | key dan record | key sebagai penunjuk arah |
+| Antar leaf | terpisah | tersambung berderet |
+
+Ikuti range query [30, 50] di gambar:
+
+1. Mulai dari root [18 33 52]. 30 ada di antara 18 dan 33 → anak kedua.
+2. Di leaf itu, ambil 30.
+3. Ikuti sambungan ke leaf sebelah kanan. Ambil 33, 45, 48, 50.
+4. Leaf berikutnya mulai dari 52, lebih besar dari 50. Berhenti.
+
+Turunnya cuma sekali, sisanya tinggal jalan lurus ke kanan.
+
+Contoh aturan isi: leaf yang muat 5 record harus berisi minimal ⌈5/2⌉ = 3.
+~
+Data cuma di leaf, dan leaf-nya bergandengan. Pas buat pertanyaan "dari sini sampai sana".
+en:
+
+~
+The difference from a plain B-tree:
+
+| | B-tree | B+-tree |
+|---|---|---|
+| Records are in | all nodes | **the leaves only** |
+| Internal nodes hold | keys and records | keys as signposts |
+| Between leaves | separate | linked in a row |
+
+Follow the range query [30, 50] in the picture:
+
+1. Start at the root [18 33 52]. 30 is between 18 and 33 → second child.
+2. In that leaf, take 30.
+3. Follow the link to the next leaf on the right. Take 33, 45, 48, 50.
+4. The next leaf starts at 52, larger than 50. Stop.
+
+You go down only once, then just walk to the right.
+
+An example of the fill rule: a leaf with room for 5 records must hold at least ⌈5/2⌉ = 3.
+~
+Data only in the leaves, and the leaves hold hands. Perfect for "from here to there" questions.
+=== B+-Tree Insertion
+id:
+
+~
+**Overflow** = kepenuhan: isinya melebihi batas.
+
+Ikuti contohnya, leaf maksimal 5 record:
+
+1. Leaf [18 20 21 24 30] sudah penuh.
+2. 26 dimasukkan di urutannya: [18 20 21 24 26 30], ada 6. Overflow.
+3. Belah jadi dua: [18 20 21] dan [24 26 30].
+4. Leaf kanan yang baru butuh penunjuk arah. **Salin** key pertamanya, 24, ke parent.
+5. Parent berubah dari [18 33] jadi [18 24 33].
+
+Bedakan dua cara membelah:
+
+| Yang dibelah | Key yang naik | Kenapa |
+|---|---|---|
+| Leaf | **disalin**, tetap ada di leaf | record harus tetap di leaf |
+| Node dalam | **dipindah**, hilang dari node lamanya | dia cuma penunjuk arah |
+
+Ini jebakan favorit soal ujian: sesudah leaf dibelah, 24 muncul **dua kali** di gambar.
+~
+Leaf penuh: belah, salin key pertama leaf kanan ke atas.
+en:
+
+~
+**Overflow** = too full: more than the limit.
+
+Follow the example, with at most 5 records per leaf:
+
+1. The leaf [18 20 21 24 30] is already full.
+2. 26 goes into its place: [18 20 21 24 26 30], that is 6. Overflow.
+3. Split in two: [18 20 21] and [24 26 30].
+4. The new right leaf needs a signpost. **Copy** its first key, 24, into the parent.
+5. The parent changes from [18 33] to [18 24 33].
+
+Keep the two kinds of split apart:
+
+| What is split | The key going up is | Why |
+|---|---|---|
+| Leaf | **copied**, it stays in the leaf | the record must stay in a leaf |
+| Internal node | **moved**, it leaves its old node | it is only a signpost |
+
+A favourite exam trap: after a leaf split, 24 appears **twice** in the drawing.
+~
+Leaf full: split, copy the right leaf's first key upward.
+=== B+-Tree Deletion
+id:
+
+~
+**Underflow** = kekurangan: isinya di bawah batas minimal. Untuk leaf dengan maksimal 5, minimalnya 3.
+
+**Brother** = saudara, leaf di sebelahnya dengan parent yang sama. **Rich** (kaya) = punya lebih dari minimal, jadi bisa memberi. **Poor** (miskin) = pas minimal, kalau memberi dia sendiri kekurangan.
+
+Urutan keputusannya:
+
+1. Hapus record-nya. Masih minimal 3? Selesai.
+2. Kurang? Lihat saudaranya. Punya 4 atau 5? **Pinjam satu.** Lalu perbarui key di parent.
+3. Saudaranya juga pas 3? **Gabung**: 2 + 3 = 5 record, muat di satu leaf. Parent kehilangan satu key.
+4. Parent jadi kekurangan? Ulangi langkah yang sama di parent.
+
+Di contoh, sesudah meminjam 18, leaf kanan mulai dari 19. Karena itu penunjuk di parent berubah dari 18 jadi 19.
+~
+Saudara kaya: pinjam. Saudara miskin: gabung.
+en:
+
+~
+**Underflow** = too few: below the minimum. For a leaf with at most 5, the minimum is 3.
+
+**Brother** = a sibling, the leaf next door with the same parent. **Rich** = has more than the minimum, so it can give. **Poor** = has exactly the minimum, so giving would leave it short.
+
+The order of decisions:
+
+1. Remove the record. Still at least 3? Done.
+2. Too few? Look at the sibling. Has it 4 or 5? **Borrow one.** Then update the key in the parent.
+3. Has the sibling exactly 3? **Merge**: 2 + 3 = 5 records fit in one leaf. The parent loses a key.
+4. Is the parent too small now? Repeat the same steps there.
+
+In the example, after borrowing 18 the right leaf starts at 19. That is why the signpost in the parent changes from 18 to 19.
+~
+Rich brother: borrow. Poor brother: merge.
+=== B+-Tree Capacity
+id:
+Gedung apartemen: jumlah penghuninya = jumlah lantai bercabang × orang per kamar. Setiap satu tingkat ditambah, kapasitasnya berlipat, bukan sekadar bertambah.
+~
+Hitung **maksimum** untuk order 40, leaf ≤ 100, 3 tingkat:
+
+1. Root punya 40 anak.
+2. Tiap anak punya 40 anak lagi: 40 × 40 = 1.600 leaf.
+3. Tiap leaf berisi 100 record: 1.600 × 100 = **160.000**.
+
+Hitung **minimum** untuk 3 tingkat:
+
+1. Root boleh cuma punya 2 anak. Itu pengecualian khusus root.
+2. Node dalam lain minimal setengah: 40/2 = 20 anak. Jadi 2 × 20 = 40 leaf.
+3. Tiap leaf minimal setengah: 100/2 = 50 record. 40 × 50 = **2.000**.
+
+Arti **^(k−1)** di rumus: dari k tingkat, yang paling bawah adalah leaf. Jadi tingkat yang bercabang cuma k − 1.
+
+**Branching factor r** = berapa cabang per node. Biaya mencari Θ(log_r n) dibaca "log n dengan basis r": berapa kali n bisa dibagi r.
+~
+Maksimum: semua penuh. Minimum: root 2 anak, sisanya setengah penuh.
+en:
+An apartment building: the residents = the number of branches × the people per room. Each extra level multiplies the capacity instead of just adding to it.
+~
+The **maximum** for order 40, leaves ≤ 100, 3 levels:
+
+1. The root has 40 children.
+2. Each child has 40 children: 40 × 40 = 1,600 leaves.
+3. Each leaf holds 100 records: 1,600 × 100 = **160,000**.
+
+The **minimum** for 3 levels:
+
+1. The root may have only 2 children. That is a special exception for the root.
+2. Other internal nodes are at least half full: 40/2 = 20 children. So 2 × 20 = 40 leaves.
+3. Each leaf is at least half full: 100/2 = 50 records. 40 × 50 = **2,000**.
+
+What **^(k−1)** in the formula means: of the k levels, the lowest is the leaves. So only k − 1 levels branch.
+
+**Branching factor r** = how many branches per node. The search cost Θ(log_r n) is read "log n to the base r": how many times n can be divided by r.
+~
+Maximum: everything full. Minimum: root 2 children, the rest half full.
+=== Chapter 10 Cheat Sheet
+id:
+Bab 10 adalah cerita satu masalah yang diperbaiki terus: indeks makin besar, dan tiap struktur memperbaiki kelemahan yang sebelumnya.
+~
+| Struktur | Memperbaiki apa | Sisa masalahnya |
+|---|---|---|
+| Linear index | nggak perlu baca semua record | sisip Θ(n) |
+| BST | sisip cepat | bisa jadi rantai |
+| 2-3 tree | selalu seimbang | node kecil, pohon masih tinggi |
+| B-tree | node gemuk, sedikit baca disk | range query lompat-lompat |
+| B+-tree | leaf tersambung, range query lancar | ini yang dipakai |
+
+Yang gampang ketukar:
+
+- 2-3 tree dan node dalam B+-tree: key tengah **dipindah** naik.
+- Leaf B+-tree: key pertama leaf kanan **disalin** naik.
+~
+Ingat urutannya: linear → BST → 2-3 → B → B+. Masing-masing memperbaiki yang sebelumnya.
+en:
+Chapter 10 is the story of one problem being fixed again and again: the index grows, and each structure repairs a weakness of the one before.
+~
+| Structure | What it fixes | What is still wrong |
+|---|---|---|
+| Linear index | no need to read every record | insert Θ(n) |
+| BST | fast insert | can become a chain |
+| 2-3 tree | always balanced | small nodes, still a tall tree |
+| B-tree | fat nodes, few disk reads | range queries jump around |
+| B+-tree | linked leaves, smooth range queries | this is the one used |
+
+Easily mixed up:
+
+- 2-3 tree and internal B+-tree nodes: the middle key is **moved** up.
+- B+-tree leaf: the first key of the right leaf is **copied** up.
+~
+Remember the order: linear → BST → 2-3 → B → B+. Each repairs the one before.

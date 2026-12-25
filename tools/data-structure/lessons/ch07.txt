@@ -1,0 +1,450 @@
+=== Sorting: Terms
+id:
+
+~
+Tiap data punya **key** (kunci), yaitu bagian yang dipakai untuk mengurutkan. Di (B, 2), key-nya angka 2, dan B cuma ikut terbawa.
+
+- **Internal sort**: semua data muat di memori. Kalau nggak muat dan harus bolak-balik ke disk, namanya external sort.
+- **Stable** (stabil): dua data dengan key sama nggak saling menyalip.
+- **In place** (di tempat): nggak butuh array kedua, cuma beberapa variabel tambahan.
+- **O(1) memori tambahan** = jumlahnya tetap, berapa pun banyaknya data.
+
+Lihat contohnya. Key 2 dipunyai B dan C, dan B datang lebih dulu:
+
+- Stabil: B tetap di depan C.
+- Nggak stabil: C bisa menyalip B. Hasilnya tetap urut angkanya, tapi urutan aslinya hilang.
+~
+Stabil = yang nilainya sama nggak saling menyalip.
+en:
+
+~
+Each item has a **key**, the part used for sorting. In (B, 2) the key is 2, and B just travels along.
+
+- **Internal sort**: all data fits in memory. If it doesn't and we go back and forth to disk, it is called external sort.
+- **Stable**: two items with the same key don't overtake each other.
+- **In place**: no second array is needed, only a few extra variables.
+- **O(1) extra memory** = a fixed amount, however much data there is.
+
+Look at the example. Key 2 belongs to B and C, and B came first:
+
+- Stable: B stays in front of C.
+- Not stable: C may overtake B. The numbers are still in order, but the original order is lost.
+~
+Stable = equal values don't overtake each other.
+=== Insertion Sort
+@demo ds-sort-insertion
+id:
+
+~
+Bagi array jadi dua daerah: kiri sudah urut, kanan belum. Tiap iterasi mengambil satu dari kanan dan menyelipkannya ke kiri.
+
+Lihat iterasi i = 4 dari dekat, saat 2 harus masuk ke [3, 4, 5, 6]:
+
+1. 2 < 6 → tukar: 3, 4, 5, 2, 6
+2. 2 < 5 → tukar: 3, 4, 2, 5, 6
+3. 2 < 4 → tukar: 3, 2, 4, 5, 6
+4. 2 < 3 → tukar: 2, 3, 4, 5, 6
+
+Di kode: `i` menunjuk kartu yang diambil, `j` mengikuti kartu itu saat bergeser ke kiri. Loop dalam berhenti kalau sudah di ujung kiri (`j > 0` salah), atau kalau tetangga kirinya nggak lebih besar.
+
+**Iterasi** = satu putaran loop luar.
+~
+Ambil satu, geser ke kiri sampai pas. Data yang hampir urut selesai cepat.
+en:
+
+~
+Split the array into two areas: the left is sorted, the right isn't. Each iteration takes one from the right and slips it into the left.
+
+Look closely at iteration i = 4, when 2 must go into [3, 4, 5, 6]:
+
+1. 2 < 6 → swap: 3, 4, 5, 2, 6
+2. 2 < 5 → swap: 3, 4, 2, 5, 6
+3. 2 < 4 → swap: 3, 2, 4, 5, 6
+4. 2 < 3 → swap: 2, 3, 4, 5, 6
+
+In the code: `i` points to the card you pick up, `j` follows it as it slides left. The inner loop stops at the left end (`j > 0` is false), or when the left neighbour isn't bigger.
+
+**Iteration** = one round of the outer loop.
+~
+Take one, slide it left until it fits. Nearly sorted data finishes fast.
+=== Bubble Sort and Selection Sort
+@demo ds-sort-bubble
+id:
+
+~
+Jalankan keduanya untuk [3, 1, 2]:
+
+**Bubble** (di slide ini gelembungnya boleh bergerak dari kiri ke kanan):
+
+1. 3 dan 1 terbalik → tukar: 1, 3, 2
+2. 3 dan 2 terbalik → tukar: 1, 2, 3
+
+**Selection**:
+
+1. Cari terkecil dari semua: 1. Tukar dengan yang di depan: 1, 3, 2
+2. Cari terkecil dari sisanya: 2. Tukar: 1, 2, 3
+
+Bedanya:
+
+| | Bubble | Selection |
+|---|---|---|
+| Kapan menukar | tiap ketemu tetangga terbalik | sekali per putaran |
+| Jumlah tukar | bisa banyak sekali | paling banyak n − 1 |
+| Stabil? | ya | tidak |
+
+Demo di bawah punya tombol untuk mengganti Bubble dan Selection. Bandingkan penghitung tukarnya.
+~
+Bubble: tukar tetangga terus. Selection: cari terkecil, tukar sekali.
+en:
+
+~
+Run both on [3, 1, 2]:
+
+**Bubble** (here the bubble moves from left to right):
+
+1. 3 and 1 are the wrong way round → swap: 1, 3, 2
+2. 3 and 2 are the wrong way round → swap: 1, 2, 3
+
+**Selection**:
+
+1. Find the smallest of all: 1. Swap it with the front one: 1, 3, 2
+2. Find the smallest of the rest: 2. Swap: 1, 2, 3
+
+The difference:
+
+| | Bubble | Selection |
+|---|---|---|
+| When it swaps | at every wrong pair of neighbours | once per pass |
+| Number of swaps | can be very many | at most n − 1 |
+| Stable? | yes | no |
+
+The demo below has buttons for Bubble and Selection. Compare their swap counters.
+~
+Bubble: keep swapping neighbours. Selection: find the smallest, swap once.
+=== Why the Simple Sorts Are Θ(n²)
+id:
+
+~
+**Inversion** (inversi) = sepasang angka yang urutannya terbalik: yang besar di depan yang kecil. Pasangannya nggak harus bersebelahan.
+
+Hitung untuk [4, 3, 1, 2]:
+
+- 4 di depan 3, 1, 2 → 3 inversi
+- 3 di depan 1, 2 → 2 inversi
+- 1 di depan 2 → aman
+
+Total 5 inversi. Karena satu tukar tetangga cuma memperbaiki satu inversi, insertion sort butuh tepat 5 tukar.
+
+Dari mana n(n−1)/4? Untuk n angka ada n(n−1)/2 pasangan. Kalau angkanya acak, tiap pasangan punya peluang 50% terbalik. Jadi rata-rata separuhnya.
+
+Contoh n = 100: 100·99/4 = 2.475 tukar rata-rata.
+~
+Satu tukar tetangga = satu inversi hilang. Mau cepat? Harus melompat jauh.
+en:
+
+~
+An **inversion** = a pair of numbers in the wrong order: the big one before the small one. The pair needn't be neighbours.
+
+Count for [4, 3, 1, 2]:
+
+- 4 is before 3, 1, 2 → 3 inversions
+- 3 is before 1, 2 → 2 inversions
+- 1 is before 2 → fine
+
+5 inversions in total. Since one neighbour swap fixes only one inversion, insertion sort needs exactly 5 swaps.
+
+Where does n(n−1)/4 come from? n numbers have n(n−1)/2 pairs. If they are random, each pair has a 50% chance of being the wrong way round. So on average half of them.
+
+Example n = 100: 100·99/4 = 2,475 swaps on average.
+~
+One neighbour swap = one inversion gone. Want speed? You must jump far.
+=== Shellsort
+@demo ds-sort-shell
+id:
+
+~
+**Increment** (jarak) = seberapa jauh dua angka yang dibandingkan. Insertion sort biasa jaraknya selalu 1. Shellsort mulai dari jarak besar.
+
+Contoh dengan 8 angka, [8, 7, 6, 5, 4, 3, 2, 1]:
+
+1. **Jarak 4**: bandingkan 8 dengan 4, 7 dengan 3, 6 dengan 2, 5 dengan 1. Semua ditukar → [4, 3, 2, 1, 8, 7, 6, 5]. Cuma 4 tukar, tapi semua angka kecil sudah di paruh kiri.
+2. **Jarak 2**: urutkan posisi 0, 2, 4, 6 (isinya 4, 2, 8, 6) dan posisi 1, 3, 5, 7 (isinya 3, 1, 7, 5) → [2, 1, 4, 3, 6, 5, 8, 7].
+3. **Jarak 1**: insertion sort biasa. Tinggal 4 tukar → [1, 2, 3, 4, 5, 6, 7, 8].
+
+Totalnya 4 + 4 + 4 = 12 tukar. Insertion sort langsung butuh 28, karena semua 28 pasangannya terbalik.
+
+**n^1.5** artinya n × akar n, ada di antara n log n dan n².
+~
+Lompat jauh dulu, lompat dekat kemudian, terakhir insertion sort biasa.
+en:
+
+~
+**Increment** = how far apart the two compared numbers are. Plain insertion sort always uses 1. Shellsort starts with a large one.
+
+Example with 8 numbers, [8, 7, 6, 5, 4, 3, 2, 1]:
+
+1. **Increment 4**: compare 8 with 4, 7 with 3, 6 with 2, 5 with 1. All are swapped → [4, 3, 2, 1, 8, 7, 6, 5]. Only 4 swaps, yet all small numbers are already in the left half.
+2. **Increment 2**: sort positions 0, 2, 4, 6 (holding 4, 2, 8, 6) and positions 1, 3, 5, 7 (holding 3, 1, 7, 5) → [2, 1, 4, 3, 6, 5, 8, 7].
+3. **Increment 1**: ordinary insertion sort. Only 4 swaps left → [1, 2, 3, 4, 5, 6, 7, 8].
+
+The total is 4 + 4 + 4 = 12 swaps. Plain insertion sort needs 28, because all 28 pairs are the wrong way round.
+
+**n^1.5** means n × the square root of n, which lies between n log n and n².
+~
+Long jumps first, short jumps next, an ordinary insertion sort last.
+=== Mergesort
+@img merge-tree.svg | Split down to single numbers, then merge back up in order. | Dibelah sampai satu-satu, lalu digabung lagi sambil diurutkan.
+@demo ds-sort-merge
+id:
+
+~
+Dua ide sederhana:
+
+1. Satu angka sendirian **sudah pasti urut**.
+2. Menggabungkan dua barisan yang sudah urut itu gampang.
+
+**Merge** (gabung) untuk [27, 38] dan [3, 43], selalu bandingkan yang paling depan:
+
+| Depan kiri | Depan kanan | Ambil | Hasil |
+|---|---|---|---|
+| 27 | 3 | 3 | 3 |
+| 27 | 43 | 27 | 3, 27 |
+| 38 | 43 | 38 | 3, 27, 38 |
+| habis | 43 | 43 | 3, 27, 38, 43 |
+
+Kenapa n log n? 4 angka dibelah 2 kali (4 → 2 → 1), dan log₂ 4 = 2. Di tiap tingkat, semua n angka disentuh sekali. Jadi n × log n.
+
+Hasil merge ditulis ke array kedua. Itu ongkosnya: memori tambahan sebanyak n.
+
+**Slow/fast pointers** = dua penunjuk jalan bersama. Yang cepat maju 2, yang lambat maju 1. Saat yang cepat sampai ujung, yang lambat ada di tengah.
+~
+Belah sampai satu-satu, lalu gabung sambil diurutkan. Selalu n log n.
+en:
+
+~
+Two simple ideas:
+
+1. One number on its own **is already sorted**.
+2. Joining two sorted rows is easy.
+
+**Merging** [27, 38] and [3, 43], always comparing the front ones:
+
+| Left front | Right front | Take | Result |
+|---|---|---|---|
+| 27 | 3 | 3 | 3 |
+| 27 | 43 | 27 | 3, 27 |
+| 38 | 43 | 38 | 3, 27, 38 |
+| empty | 43 | 43 | 3, 27, 38, 43 |
+
+Why n log n? 4 numbers are split 2 times (4 → 2 → 1), and log₂ 4 = 2. On each level all n numbers are touched once. So n × log n.
+
+The merged result is written into a second array. That is the price: extra memory of size n.
+
+**Slow/fast pointers** = two pointers walk together. The fast one moves 2, the slow one 1. When the fast one reaches the end, the slow one is in the middle.
+~
+Split down to single numbers, then merge in order. Always n log n.
+=== Quicksort
+@demo ds-sort-quick
+id:
+
+~
+**Pivot** = angka patokan. **Partisi** = memisahkan: yang lebih kecil ke kiri, yang lebih besar ke kanan.
+
+Kuncinya: sesudah partisi, pivot **sudah di tempat akhirnya** dan nggak perlu disentuh lagi. Sisi kiri dan kanan tinggal dikerjakan sendiri-sendiri.
+
+Lanjutkan contoh di bawah:
+
+1. Pivot 4: {2, 3} | **4** | {5, 8, 9, 7}
+2. Kiri {2, 3}: pivot 2 → **2** | {3}
+3. Kanan {5, 8, 9, 7}: tengahnya 8 → {5, 7} | **8** | {9}
+4. {5, 7}: pivot 5 → **5** | {7}
+5. Gabung: 2 3 4 5 7 8 9
+
+`A[(i+j)/2]` = elemen di tengah antara posisi i dan j.
+
+Kapan jadi lambat? Kalau pivot selalu yang terkecil atau terbesar. Pembagiannya jadi 0 lawan sisanya, seperti membagi kue tapi satu orang nggak dapat apa-apa. Kerjanya n + (n−1) + (n−2) + …, dan itu Θ(n²).
+~
+Pilih patokan, pisahkan kecil dan besar, ulangi di tiap sisi.
+en:
+
+~
+**Pivot** = the number everything is compared with. **Partition** = separating: smaller to the left, bigger to the right.
+
+The key: after the partition the pivot **is already in its final place** and is never touched again. The left and right sides are handled on their own.
+
+Continue the example below:
+
+1. Pivot 4: {2, 3} | **4** | {5, 8, 9, 7}
+2. Left {2, 3}: pivot 2 → **2** | {3}
+3. Right {5, 8, 9, 7}: the middle one is 8 → {5, 7} | **8** | {9}
+4. {5, 7}: pivot 5 → **5** | {7}
+5. Together: 2 3 4 5 7 8 9
+
+`A[(i+j)/2]` = the element halfway between positions i and j.
+
+When does it get slow? When the pivot is always the smallest or the largest. The split is then 0 against the rest, like sharing a cake where one person gets nothing. The work is n + (n−1) + (n−2) + …, which is Θ(n²).
+~
+Pick a pivot, separate small from big, repeat on each side.
+=== Heapsort
+@demo ds-sort-heap
+id:
+
+~
+Ini memakai max-heap dari bab 5: yang terbesar selalu ada di indeks 0.
+
+Resepnya:
+
+1. Ubah array jadi max-heap.
+2. Tukar yang di depan (terbesar) dengan yang paling belakang. Sekarang yang terbesar sudah di tempat akhirnya.
+3. Daerah heap mengecil satu. Angka yang baru naik ke depan mungkin terlalu kecil, jadi turunkan dengan siftdown.
+4. Ulangi sampai heap habis.
+
+Di contoh, garis `|` memisahkan heap (kiri) dari bagian yang sudah selesai (kanan):
+
+- [1, 5, 3, 4 | 10] → 10 sudah selesai, 1 harus turun.
+- Anak dari 1 adalah 5 dan 3. Tukar dengan yang terbesar, 5. Lalu anaknya 4, tukar lagi → [5, 4, 3, 1 | 10].
+
+Kelebihannya dibanding mergesort: nggak butuh array kedua, karena bagian yang selesai menempati kotak yang ditinggalkan heap.
+~
+Ambil yang terbesar, taruh di belakang, betulkan heap, ulangi.
+en:
+
+~
+This uses the max-heap from chapter 5: the largest is always at index 0.
+
+The recipe:
+
+1. Turn the array into a max-heap.
+2. Swap the front one (the largest) with the last one. The largest is now in its final place.
+3. The heap area shrinks by one. The number that just moved to the front may be too small, so siftdown pushes it down.
+4. Repeat until the heap is empty.
+
+In the example the bar `|` separates the heap (left) from the finished part (right):
+
+- [1, 5, 3, 4 | 10] → 10 is done, 1 must sink.
+- 1's children are 5 and 3. Swap with the larger, 5. Then its child is 4, swap again → [5, 4, 3, 1 | 10].
+
+The advantage over mergesort: no second array, because the finished part takes the boxes the heap has left.
+~
+Take the largest, put it at the back, repair the heap, repeat.
+=== Binsort and Radix Sort
+@img radix.svg | Pass 1 puts the keys into bins by the last digit, pass 2 by the first digit. | Putaran 1 memasukkan key ke wadah menurut digit terakhir, putaran 2 menurut digit pertama.
+id:
+
+~
+**Bin** = wadah atau ember. **Radix** / **basis r** = banyaknya digit yang mungkin. Untuk angka biasa r = 10, jadi ada 10 ember, 0 sampai 9.
+
+Contoh [27, 15, 22, 13]:
+
+1. Lihat **digit terakhir**: 27 → ember 7, 15 → ember 5, 22 → ember 2, 13 → ember 3.
+2. Kumpulkan dari ember 0 ke 9: 22, 13, 15, 27.
+3. Lihat **digit pertama**, sesuai urutan barusan: 22 → ember 2, 13 → ember 1, 15 → ember 1, 27 → ember 2.
+4. Kumpulkan lagi: ember 1 berisi 13, 15. Ember 2 berisi 22, 27. Hasil: 13, 15, 22, 27.
+
+Kenapa dari belakang? Di putaran terakhir, 13 dan 15 masuk ember yang sama. Karena di putaran pertama 13 sudah di depan 15, urutannya tetap benar. Itu sebabnya tiap putaran harus stabil.
+
+Biaya Θ(d(n + r)): ada **d** putaran (jumlah digit). Tiap putaran memasukkan n angka dan memeriksa r ember.
+~
+Nggak membandingkan sama sekali, cuma melempar ke ember per digit, dari digit terakhir.
+en:
+
+~
+**Bin** = a bucket. **Radix** / **base r** = how many different digits there are. For ordinary numbers r = 10, so there are 10 buckets, 0 to 9.
+
+Example [27, 15, 22, 13]:
+
+1. Look at the **last digit**: 27 → bucket 7, 15 → bucket 5, 22 → bucket 2, 13 → bucket 3.
+2. Collect from bucket 0 to 9: 22, 13, 15, 27.
+3. Look at the **first digit**, in that order: 22 → bucket 2, 13 → bucket 1, 15 → bucket 1, 27 → bucket 2.
+4. Collect again: bucket 1 holds 13, 15. Bucket 2 holds 22, 27. Result: 13, 15, 22, 27.
+
+Why start from the back? In the last pass 13 and 15 land in the same bucket. Because 13 was already before 15 after the first pass, the order stays right. That is why each pass must be stable.
+
+The cost Θ(d(n + r)): there are **d** passes (the number of digits). Each pass drops in n numbers and looks through r buckets.
+~
+No comparing at all, just throwing keys into buckets digit by digit, last digit first.
+=== Lower Bound for Comparison Sorting
+@img decision-tree.svg | Decision tree for 3 keys a, b, c. Each question has two answers; the 6 leaves are the 6 possible orders. | Decision tree untuk 3 key a, b, c. Tiap pertanyaan punya dua jawaban; 6 leaf-nya adalah 6 urutan yang mungkin.
+id:
+
+~
+**Comparison sort** = sort yang cuma boleh bertanya "mana yang lebih kecil, ini atau itu?". Insertion, merge, quick, dan heap semuanya begitu. Radix tidak.
+
+Urutan pikirnya:
+
+1. Tiga angka a, b, c bisa tersusun dalam 3! = 3 × 2 × 1 = 6 urutan.
+2. Tugas sort: mencari tahu urutan mana yang sedang dihadapi.
+3. Satu pertanyaan ya/tidak paling bagus membelah kemungkinan jadi dua.
+4. 1 pertanyaan membedakan 2 urutan, 2 pertanyaan membedakan 4, 3 pertanyaan membedakan 8.
+5. Untuk 6 urutan, 2 pertanyaan nggak cukup. Jadi minimal 3.
+
+**Decision tree** = gambar semua pertanyaan itu sebagai pohon. Tiap leaf adalah satu jawaban akhir. Tinggi pohonnya = jumlah pertanyaan di kasus terburuk.
+
+Untuk n angka ada n! urutan, jadi butuh paling sedikit log₂(n!) pertanyaan, dan itu tumbuh seperti n log n.
+~
+Kalau cuma boleh membandingkan, n log n adalah batas yang nggak bisa ditembus.
+en:
+
+~
+**Comparison sort** = a sort that may only ask "which is smaller, this or that?". Insertion, merge, quick and heap all work like that. Radix doesn't.
+
+The line of thought:
+
+1. Three numbers a, b, c can be arranged in 3! = 3 × 2 × 1 = 6 orders.
+2. The sort's job: find out which order it is facing.
+3. One yes/no question can at best cut the possibilities in half.
+4. 1 question tells apart 2 orders, 2 questions 4, 3 questions 8.
+5. For 6 orders, 2 questions are not enough. So at least 3.
+
+**Decision tree** = all those questions drawn as a tree. Each leaf is one final answer. The height of the tree = the number of questions in the worst case.
+
+n numbers have n! orders, so at least log₂(n!) questions are needed, and that grows like n log n.
+~
+If you may only compare, n log n is a limit you can't break.
+=== Chapter 7 Cheat Sheet
+id:
+Satu tabel untuk semua sort. Kalau soal ujian bertanya "sort mana yang cocok", mulai dari sini.
+~
+| Sort | Terbaik | Rata-rata | Terburuk | Stabil? | Memori ekstra |
+|---|---|---|---|---|---|
+| Insertion | n | n² | n² | ya | tidak |
+| Bubble | n² | n² | n² | ya | tidak |
+| Selection | n² | n² | n² | tidak | tidak |
+| Mergesort | n log n | n log n | n log n | ya | n |
+| Quicksort | n log n | n log n | n² | tidak | sedikit (rekursi) |
+| Heapsort | n log n | n log n | n log n | tidak | tidak |
+
+Cara memilih:
+
+- Data **hampir urut** atau sedikit → insertion.
+- Butuh **stabil** dan jaminan cepat → mergesort.
+- Butuh jaminan cepat **tanpa memori ekstra** → heapsort.
+- Umumnya cepat di praktik → quicksort.
+- Angka bulat dengan **sedikit digit** → radix.
+
+Bubble di tabel ini versi dasar yang selalu memeriksa semua. Versi yang berhenti lebih awal saat nggak ada tukar punya kasus terbaik n.
+~
+Hafalkan kekhasannya: insertion suka data hampir urut, merge stabil, heap hemat memori, quick takut pivot jelek.
+en:
+One table for all sorts. If an exam question asks "which sort fits", start here.
+~
+| Sort | Best | Average | Worst | Stable? | Extra memory |
+|---|---|---|---|---|---|
+| Insertion | n | n² | n² | yes | no |
+| Bubble | n² | n² | n² | yes | no |
+| Selection | n² | n² | n² | no | no |
+| Mergesort | n log n | n log n | n log n | yes | n |
+| Quicksort | n log n | n log n | n² | no | a little (recursion) |
+| Heapsort | n log n | n log n | n log n | no | no |
+
+How to choose:
+
+- Data **nearly sorted** or very little → insertion.
+- Need **stable** and guaranteed fast → mergesort.
+- Need guaranteed fast **without extra memory** → heapsort.
+- Usually fast in practice → quicksort.
+- Whole numbers with **few digits** → radix.
+
+Bubble here is the basic version that always checks everything. A version that stops early when nothing was swapped has best case n.
+~
+Remember their character: insertion likes nearly sorted data, merge is stable, heap saves memory, quick fears bad pivots.

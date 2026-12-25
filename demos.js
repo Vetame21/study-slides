@@ -2001,5 +2001,603 @@
 
   // </mobile-demos>
 
+  // ==== Data Structure ====================================================================
+  // Most of these are step-through demos: compute every step first ("frames"), then walk through them.
+
+  // frames: list of anything; draw(frame) returns { fig: node, text: string | node }.
+  function stepper(root, lang, title, controls, makeFrames, draw) {
+    const { t } = makeT(lang);
+    let frames = makeFrames(), i = 0, timer = null;
+    const view = h("div", { class: "fig" }), text = h("div", { class: "demo-readout", "aria-live": "polite" });
+    const stop = () => { clearInterval(timer); timer = null; play.textContent = t("▶ Play", "▶ Putar"); };
+    const go = k => { i = Math.max(0, Math.min(frames.length - 1, k)); show(); };
+    const back = button(t("← Back", "← Mundur"), () => { stop(); go(i - 1); });
+    const next = button(t("Next step →", "Langkah berikutnya →"), () => { stop(); go(i + 1); });
+    const play = button(t("▶ Play", "▶ Putar"), () => {
+      if (timer) return stop();
+      if (i === frames.length - 1) go(0);
+      play.textContent = t("⏸ Pause", "⏸ Jeda");
+      timer = setInterval(() => {
+        if (!root.isConnected || i >= frames.length - 1) return stop();
+        go(i + 1);
+      }, 1100);
+    });
+    const again = button(t("Start over", "Ulang dari awal"), () => { stop(); go(0); });
+    const count = h("span", { class: "muted" });
+    function show() {
+      const { fig, text: words } = draw(frames[i]);
+      fill(view, fig);
+      fill(text, typeof words === "string" ? h("div", {}, words) : words);
+      count.textContent = t("step ", "langkah ") + (i + 1) + " / " + frames.length;
+      back.disabled = i === 0; next.disabled = i === frames.length - 1;
+    }
+    root.append(h("p", {}, title), ...controls, view, text, h("div", { class: "demo-controls" }, back, next, play, again, count));
+    show();
+    return { reset() { stop(); frames = makeFrames(); i = 0; show(); } };
+  }
+
+  const mid = (x, y, str, cls = "t", size = 14) => s("text", { x, y, class: cls, "font-size": size, "text-anchor": "middle" }, String(str));
+  // Whole numbers typed by the reader: "5, 3 9" → [5, 3, 9]
+  const parseNums = (str, max) => (str.match(/\d+/g) || []).map(Number).filter(x => x < 1000).slice(0, max);
+  function numbersBox(label, value, max, onSet, lang) {
+    const { t } = makeT(lang);
+    const input = h("input", { class: "num", value: value.join(", "), "aria-label": label, inputmode: "text" });
+    input.style.width = "14em";
+    input.style.maxWidth = "100%";
+    const use = () => { const v = parseNums(input.value, max); if (v.length > 1) { input.value = v.join(", "); onSet(v); } };
+    input.addEventListener("keydown", e => { if (e.key === "Enter") use(); });
+    return h("div", { class: "demo-controls" }, h("span", {}, label), input, button(t("Use these", "Pakai ini"), use));
+  }
+
+  // A row of cells. state(i) → "found" | "empty" | "on" | "" ; marks: { index: "label under it" }
+  function cells(arr, { state = () => "", marks = {}, index = true } = {}) {
+    const w = 46, W = Math.max(arr.length * w + 20, 120), svg = svgBox(W, 92, Math.min(W * 0.85, 300));
+    arr.forEach((v, i) => {
+      const st = state(i), x = 10 + i * w;
+      svg.append(s("rect", { x, y: 24, width: w, height: 36, class: st === "found" ? "box found" : st === "on" ? "cell on" : st === "empty" ? "box empty" : "box" }));
+      svg.append(mid(x + w / 2, 47, v));
+      if (index) svg.append(mid(x + w / 2, 16, i, "m", 12));
+      if (marks[i]) svg.append(mid(x + w / 2, 80, marks[i], "t", 13));
+    });
+    svg.style.maxWidth = W * 1.2 + "px";
+    return svg;
+  }
+
+  // ---- Ch 3: growth rates ----------------------------------------------------------------
+  DEMOS["ds-growth"] = function (root, lang) {
+    const { t } = makeT(lang);
+    const loc = lang === "id" ? "id-ID" : "en-US";
+    const fs = [["log₂ n", n => Math.log2(n)], ["20n", n => 20 * n], ["5n·log₂ n", n => 5 * n * Math.log2(n)], ["2n²", n => 2 * n * n],
+      ["2ⁿ", n => 2 ** n], ["n!", n => { let p = 1; for (let i = 2; i <= n; i++) p *= i; return p; }]];
+    const show = x => x < 1e9 ? x.toLocaleString(loc, { maximumFractionDigits: 1 })
+      : (x / 10 ** Math.floor(Math.log10(x))).toLocaleString(loc, { maximumFractionDigits: 1 }) + " × 10^" + Math.floor(Math.log10(x));
+    // at a made-up 1 million steps per second
+    const time = x => {
+      const sec = x / 1e6;
+      if (sec < 1) return t("under 1 second", "kurang dari 1 detik");
+      for (const [size, en, id] of [[3.156e7, "years", "tahun"], [86400, "days", "hari"], [3600, "hours", "jam"], [60, "minutes", "menit"], [1, "seconds", "detik"]])
+        if (sec >= size) return show(sec / size) + " " + t(en, id);
+    };
+    const table = h("table", { class: "demo-table" }), note = h("div", { class: "demo-readout" });
+    let n = 5;
+    function draw() {
+      const rows = fs.map(([name, f]) => [name, f(n)]).sort((a, b) => a[1] - b[1]);
+      fill(table, h("tr", {}, h("th", {}, "T(n)"), h("th", {}, t("steps", "langkah")), h("th", {}, t("time", "waktu"))),
+        ...rows.map(([name, v]) => h("tr", {}, h("td", {}, name), h("td", {}, show(v)), h("td", {}, time(v)))));
+      const a = 20 * n, b = 2 * n * n;
+      fill(note, h("div", {}, `n = ${n}: 20n = ${show(a)}, 2n² = ${show(b)}. ` + (a > b ? t("20n is still bigger.", "20n masih lebih besar.")
+        : a === b ? t("A tie!", "Seri!") : t("2n² has overtaken 20n.", "2n² sudah menyalip 20n."))),
+        h("div", { class: "muted" }, t("Smallest at the top. The time assumes 1 million steps per second.", "Yang terkecil di atas. Waktunya memakai misalan 1 juta langkah per detik.")));
+    }
+    const sl = slider("n", 2, 40, 1, n, v => { n = v; draw(); });
+    root.append(h("p", {}, t("Drag n and watch who ends up at the bottom.", "Geser n dan lihat siapa yang akhirnya paling bawah.")),
+      h("div", { class: "demo-controls" }, sl.wrap), h("div", { class: "fig" }, table), note);
+    draw();
+  };
+
+  // ---- Ch 3 / 9: binary search, the slide's own code ---------------------------------------
+  DEMOS["ds-binary"] = function (root, lang) {
+    const { t } = makeT(lang);
+    const arr = [11, 13, 21, 26, 29, 36, 40, 41, 45, 51, 54, 56, 65, 72, 77, 83];
+    let K = 45;
+    const frames = () => {
+      const out = [{ l: -1, r: arr.length, i: -1, say: t(`Search ${K}. Everything is still possible.`, `Cari ${K}. Semua kotak masih mungkin.`) }];
+      let l = -1, r = arr.length, checks = 0;
+      while (l + 1 !== r) {
+        const i = (l + r) >> 1; checks++;
+        const at = `(${l} + ${r}) / 2 → i = ${i}. `;
+        if (K === arr[i]) { out.push({ l, r, i, hit: true, say: at + t(`Box ${i} holds ${K}. Found after ${checks} checks.`, `Kotak ${i} berisi ${K}. Ketemu setelah ${checks} kali cek.`) }); return out; }
+        out.push({ l, r, i, say: at + (K < arr[i] ? t(`${K} < ${arr[i]}: throw away the right part, r = ${i}.`, `${K} < ${arr[i]}: buang bagian kanan, r = ${i}.`)
+          : t(`${K} > ${arr[i]}: throw away the left part, l = ${i}.`, `${K} > ${arr[i]}: buang bagian kiri, l = ${i}.`)) });
+        if (K < arr[i]) r = i; else l = i;
+      }
+      out.push({ l, r, i: -1, say: t(`Nothing is left between l = ${l} and r = ${r}. ${K} is not here: return n = ${arr.length}. That took ${checks} checks.`,
+        `Tidak ada kotak lagi di antara l = ${l} dan r = ${r}. ${K} tidak ada: kembalikan n = ${arr.length}. Butuh ${checks} kali cek.`) });
+      return out;
+    };
+    const input = h("input", { class: "num", type: "number", value: K, "aria-label": "K" });
+    const set = v => { K = v; input.value = v; st.reset(); };
+    input.addEventListener("change", () => { if (input.value !== "") set(Math.trunc(+input.value)); });
+    const st = stepper(root, lang, t("Dashed boxes are already thrown away. Try a number that isn't there, such as 46.", "Kotak putus-putus sudah dibuang. Coba angka yang tidak ada, misalnya 46."),
+      [h("div", { class: "demo-controls" }, h("span", {}, "K ="), input, ...[45, 11, 83, 46].map(v => button(String(v), () => set(v))))],
+      frames, f => ({ text: f.say, fig: cells(arr, { state: i => i === f.i ? (f.hit ? "found" : "on") : i <= f.l || i >= f.r ? "empty" : "",
+        marks: { ...(f.l >= 0 ? { [f.l]: "l" } : {}), ...(f.r < arr.length ? { [f.r]: "r" } : {}), ...(f.i >= 0 ? { [f.i]: "i" } : {}) } }) }));
+  };
+
+  // ---- Ch 4: list with a fence -------------------------------------------------------------
+  DEMOS["ds-fence"] = function (root, lang) {
+    const { t } = makeT(lang);
+    let list = ["A", "B", "C", "D"], fence = 2, letter = 0;
+    const view = h("div", { class: "fig" }), text = h("div", { class: "demo-readout", "aria-live": "polite" });
+    const names = "XYZPQRSTUVW";
+    function draw(say) {
+      const W = 420, svg = svgBox(W, 86, 300), w = 44;
+      list.forEach((v, i) => {
+        const x = 12 + i * w + (i >= fence ? 20 : 0);
+        svg.append(s("rect", { x, y: 26, width: w, height: 36, class: i === fence ? "box found" : "box" }), mid(x + w / 2, 49, v));
+      });
+      const fx = 12 + fence * w + 10;
+      svg.append(s("line", { x1: fx, y1: 12, x2: fx, y2: 76, class: "hl" }));
+      fill(view, svg);
+      const str = "(" + list.slice(0, fence).join(", ") + " | " + list.slice(fence).join(", ") + ")";
+      fill(text, h("div", {}, h("b", {}, str)), h("div", {}, say));
+    }
+    const ops = [
+      ["insert", () => { if (list.length >= 8) return t("Full: this demo stops at 8.", "Penuh: demo ini berhenti di 8."); const c = names[letter++ % names.length]; list.splice(fence, 0, c); return t(`${c} goes in just right of the fence.`, `${c} masuk tepat di kanan pagar.`); }],
+      ["remove", () => { if (fence >= list.length) return t("Nothing right of the fence, so nothing to remove.", "Tidak ada apa-apa di kanan pagar, jadi tidak ada yang dihapus."); const [c] = list.splice(fence, 1); return t(`${c}, just right of the fence, is removed.`, `${c}, yang tepat di kanan pagar, dihapus.`); }],
+      ["prev", () => { if (!fence) return t("The fence is already at the start.", "Pagar sudah di awal."); fence--; return t("Only the fence moved.", "Cuma pagarnya yang pindah."); }],
+      ["next", () => { if (fence >= list.length) return t("The fence is already at the end.", "Pagar sudah di akhir."); fence++; return t("Only the fence moved.", "Cuma pagarnya yang pindah."); }],
+      ["setStart", () => { fence = 0; return t("Fence to the start.", "Pagar ke awal."); }],
+      ["setEnd", () => { fence = list.length; return t("Fence to the end.", "Pagar ke akhir."); }]];
+    root.append(h("p", {}, t("The upright line is the fence. Green is what remove() would take.", "Garis tegak adalah pagar. Yang hijau adalah yang akan diambil remove().")),
+      h("div", { class: "demo-controls" }, ...ops.map(([n, f]) => button(n + "()", () => draw(f())))), view, text);
+    draw(t("Press a button.", "Tekan salah satu tombol."));
+  };
+
+  // ---- Ch 4: stack -------------------------------------------------------------------------
+  DEMOS["ds-stack"] = function (root, lang) {
+    const { t } = makeT(lang);
+    let st = [], n = 1;
+    const MAX = 5, view = h("div", { class: "fig" }), text = h("div", { class: "demo-readout", "aria-live": "polite" });
+    function draw(say) {
+      const svg = svgBox(260, 210, 200);
+      svg.style.maxWidth = "300px";
+      for (let i = 0; i < MAX; i++) {
+        const y = 166 - i * 36, top = i === st.length - 1;
+        svg.append(s("rect", { x: 70, y, width: 110, height: 34, class: i < st.length ? (top ? "box found" : "box") : "box empty" }));
+        if (i < st.length) svg.append(mid(125, y + 22, st[i]));
+        if (top) svg.append(mid(212, y + 22, "← top", "m", 13));
+      }
+      fill(view, svg);
+      fill(text, h("div", {}, say));
+    }
+    root.append(h("p", {}, t("Try to get number 1 out while something is on top of it.", "Coba keluarkan angka 1 selagi ada yang menindihnya.")),
+      h("div", { class: "demo-controls" },
+        button("push", () => { if (st.length === MAX) return draw(t("Full.", "Penuh.")); st.push(n++); draw(t(`push(${st[st.length - 1]}): it goes on top.`, `push(${st[st.length - 1]}): ditaruh di atas.`)); }),
+        button("pop", () => { if (!st.length) return draw(t("Empty: nothing to pop.", "Kosong: tidak ada yang diambil.")); const v = st.pop(); draw(t(`pop() gives ${v}, the last one in.`, `pop() memberi ${v}, yang terakhir masuk.`)); }),
+        button("topValue", () => draw(st.length ? t(`topValue() is ${st[st.length - 1]}. Nothing is removed.`, `topValue() adalah ${st[st.length - 1]}. Tidak ada yang diambil.`) : t("Empty.", "Kosong."))),
+        button(t("Start over", "Ulang dari awal"), () => { st = []; n = 1; draw(t("Empty stack.", "Stack kosong.")); })), view, text);
+    draw(t("Empty stack. Press push a few times.", "Stack kosong. Tekan push beberapa kali."));
+  };
+
+  // ---- Ch 4: circular queue (front = first element, rear = last element) ---------------------
+  DEMOS["ds-queue"] = function (root, lang) {
+    const { t } = makeT(lang);
+    const size = 6;
+    let q, front, rear, n;
+    const view = h("div", { class: "fig" }), text = h("div", { class: "demo-readout", "aria-live": "polite" });
+    const len = () => (rear + size - front + 1) % size;
+    const start = () => { q = Array(size).fill(""); q[2] = "A"; q[3] = "B"; q[4] = "C"; front = 2; rear = 4; n = 3; };
+    function draw(say) {
+      const L = len(), live = i => (i - front + size) % size < L;
+      const svg = svgBox(300, 250, 230);
+      svg.style.maxWidth = "360px";
+      svg.append(s("circle", { cx: 150, cy: 125, r: 78, class: "grid", fill: "none" }));
+      for (let i = 0; i < size; i++) {
+        const a = -Math.PI / 2 + i * 2 * Math.PI / size, x = 150 + 78 * Math.cos(a), y = 125 + 78 * Math.sin(a);
+        svg.append(s("circle", { cx: x, cy: y, r: 22, class: live(i) ? (i === front ? "box found" : "node") : "box empty" }), mid(x, y + 5, live(i) ? q[i] : ""));
+        svg.append(mid(150 + 45 * Math.cos(a), 125 + 45 * Math.sin(a) + 4, i, "m", 12));
+        const tag = [L && i === front ? "front" : "", L && i === rear ? "rear" : ""].filter(Boolean).join("+");
+        if (tag) svg.append(mid(Math.max(28, Math.min(272, 150 + 122 * Math.cos(a))), 125 + 112 * Math.sin(a) + 5, tag, "t", 13));
+      }
+      fill(view, svg);
+      fill(text, h("div", {}, say), h("div", {}, `front = ${front}, rear = ${rear}, ` + t("length", "panjang") + ` = (${rear} + ${size} − ${front} + 1) % ${size} = ${L}`));
+    }
+    start();
+    root.append(h("p", {}, t("Starts like the example: size 6, front 2, rear 4. The small number is the index.", "Mulai seperti contoh: size 6, front 2, rear 4. Angka kecil adalah indeksnya.")),
+      h("div", { class: "demo-controls" },
+        button("enqueue", () => {
+          if (front === (rear + 2) % size) return draw(t(`Full: (rear + 2) % ${size} = ${(rear + 2) % size} = front. One slot stays empty.`, `Penuh: (rear + 2) % ${size} = ${(rear + 2) % size} = front. Satu slot tetap kosong.`));
+          const old = rear; rear = (rear + 1) % size; q[rear] = String.fromCharCode(65 + n++ % 26);
+          draw(t(`rear = (${old} + 1) % ${size} = ${rear}. ${q[rear]} joins at the back.`, `rear = (${old} + 1) % ${size} = ${rear}. ${q[rear]} masuk di belakang.`));
+        }),
+        button("dequeue", () => {
+          if (!len()) return draw(t(`Empty: (rear + 1) % ${size} = ${(rear + 1) % size} = front.`, `Kosong: (rear + 1) % ${size} = ${(rear + 1) % size} = front.`));
+          const v = q[front]; front = (front + 1) % size;
+          draw(t(`${v} leaves from the front. front is now ${front}.`, `${v} keluar dari depan. front sekarang ${front}.`));
+        }),
+        button(t("Start over", "Ulang dari awal"), () => { start(); draw(t("Back to the example.", "Kembali ke contoh.")); })), view, text);
+    draw(t("Press enqueue twice, then dequeue.", "Tekan enqueue dua kali, lalu dequeue."));
+  };
+
+  // A binary tree stored in an array (index 0 = root; children 2i+1, 2i+2)
+  function arrayTree(arr, state = () => "", labels) {
+    const levels = Math.floor(Math.log2(Math.max(arr.length, 1))) + 1, W = Math.max(2 ** (levels - 1) * 56, 180), svg = svgBox(W, levels * 58 + 4, Math.min(W * 0.85, 300));
+    const at = i => { const d = Math.floor(Math.log2(i + 1)), k = i + 1 - 2 ** d; return [(k + 0.5) * W / 2 ** d, 24 + d * 58]; };
+    arr.forEach((v, i) => { if (i && v !== null) { const a = at((i - 1) >> 1), b = at(i); svg.append(s("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], class: "edge" })); } });
+    arr.forEach((v, i) => {
+      if (v === null) return;
+      const [x, y] = at(i), st = state(i);
+      // an opaque disc first, so the edge never shows through a see-through fill
+      svg.append(s("circle", { cx: x, cy: y, r: 18, class: "box" }));
+      if (st) svg.append(s("circle", { cx: x, cy: y, r: 18, class: st === "found" ? "box found" : st === "on" ? "cell on" : "box empty" }));
+      svg.append(mid(x, y + 5, labels ? labels[i] : v));
+    });
+    svg.style.maxWidth = W * 1.3 + "px";
+    return svg;
+  }
+
+  // ---- Ch 5: traversals --------------------------------------------------------------------
+  DEMOS["ds-traversal"] = function (root, lang) {
+    const { t } = makeT(lang);
+    const tree = ["A", "B", "C", "D", "E"];
+    let kind = "pre";
+    const order = () => {
+      const out = [], go = i => {
+        if (i >= tree.length) return;
+        if (kind === "pre") out.push(i);
+        go(2 * i + 1);
+        if (kind === "in") out.push(i);
+        go(2 * i + 2);
+        if (kind === "post") out.push(i);
+      };
+      if (kind === "level") tree.forEach((_, i) => out.push(i)); else go(0);
+      return out;
+    };
+    const names = { pre: "Preorder", in: "Inorder", post: "Postorder", level: "Level order" };
+    const rule = { pre: t("root, left, right", "root, kiri, kanan"), in: t("left, root, right", "kiri, root, kanan"),
+      post: t("left, right, root", "kiri, kanan, root"), level: t("row by row", "baris demi baris") };
+    const btns = Object.keys(names).map(k => [k, button(names[k], () => { kind = k; mark(); st.reset(); })]);
+    const mark = () => btns.forEach(([k, b]) => b.classList.toggle("active", k === kind));
+    const st = stepper(root, lang, t("Guess the next letter before you press Next.", "Tebak huruf berikutnya sebelum menekan tombol lanjut."),
+      [h("div", { class: "demo-controls" }, ...btns.map(b => b[1]))],
+      () => { const o = order(); return Array.from({ length: o.length + 1 }, (_, k) => o.slice(0, k)); },
+      done => ({ fig: arrayTree(tree, i => i === done[done.length - 1] ? "on" : done.includes(i) ? "found" : ""),
+        text: `${names[kind]} (${rule[kind]}): ` + (done.map(i => tree[i]).join(" ") || "…") }));
+    mark();
+  };
+
+  // ---- Ch 5: max-heap ----------------------------------------------------------------------
+  DEMOS["ds-heap"] = function (root, lang) {
+    const { t } = makeT(lang);
+    let base = [50, 30, 40], op = { insert: 60 };
+    const frames = () => {
+      const a = base.slice(), out = [], add = (say, on = []) => out.push({ a: a.slice(), on, say });
+      if (op.insert != null) {
+        a.push(op.insert); let i = a.length - 1;
+        add(t(`${a[i]} goes to the first free place, index ${i}.`, `${a[i]} ditaruh di tempat kosong pertama, indeks ${i}.`), [i]);
+        while (i > 0) {
+          const p = (i - 1) >> 1;
+          if (a[p] >= a[i]) { add(t(`Parent ${a[p]} ≥ ${a[i]}: stop.`, `Parent ${a[p]} ≥ ${a[i]}: berhenti.`), [i]); break; }
+          const say = t(`Parent ${a[p]} < ${a[i]}: swap.`, `Parent ${a[p]} < ${a[i]}: tukar.`);
+          [a[p], a[i]] = [a[i], a[p]]; i = p; add(say, [i]);
+        }
+        if (i === 0) add(t(`${a[0]} reached the root.`, `${a[0]} sampai di root.`), [0]);
+      } else if (op.remove) {
+        add(t(`The maximum is at the root: ${a[0]}.`, `Yang terbesar ada di root: ${a[0]}.`), [0]);
+        const max = a[0], last = a.pop();
+        if (a.length) {
+          a[0] = last; let i = 0;
+          add(t(`Take ${max} out and move the last value, ${last}, to the root.`, `Ambil ${max}, lalu pindahkan nilai terakhir, ${last}, ke root.`), [0]);
+          for (;;) {
+            let c = 2 * i + 1;
+            if (c >= a.length) { add(t("No children left: done.", "Tidak punya anak lagi: selesai."), [i]); break; }
+            if (c + 1 < a.length && a[c + 1] > a[c]) c++;
+            if (a[c] <= a[i]) { add(t(`Largest child ${a[c]} ≤ ${a[i]}: stop.`, `Anak terbesar ${a[c]} ≤ ${a[i]}: berhenti.`), [i]); break; }
+            const say = t(`Largest child ${a[c]} > ${a[i]}: swap.`, `Anak terbesar ${a[c]} > ${a[i]}: tukar.`);
+            [a[c], a[i]] = [a[i], a[c]]; i = c; add(say, [i]);
+          }
+        }
+      } else add(t("The starting heap.", "Heap awal."));
+      result = a;
+      return out;
+    };
+    let result = [];
+    const input = h("input", { class: "num", type: "number", min: 0, max: 999, value: 60, "aria-label": t("value to insert", "nilai yang disisipkan") });
+    const run = next => { base = result; op = next; st.reset(); };
+    const note = h("span", { class: "muted" });
+    const st = stepper(root, lang, t("The tree and the array below it are the same heap.", "Pohon dan array di bawahnya adalah heap yang sama."),
+      [h("div", { class: "demo-controls" }, input,
+        button("insert", () => { note.textContent = ""; if (input.value === "") return; if (result.length >= 12) { note.textContent = t("12 values is enough here.", "Cukup 12 nilai di sini."); return; } run({ insert: Math.trunc(+input.value) }); }),
+        button("removemax", () => { note.textContent = ""; if (result.length > 1) run({ remove: true }); else note.textContent = t("Keep at least one value.", "Sisakan minimal satu nilai."); }),
+        button(t("Example again", "Contoh awal"), () => { result = [50, 30, 40]; input.value = 60; run({ insert: 60 }); }), note)],
+      frames, f => ({ text: f.say, fig: h("div", {}, arrayTree(f.a, i => f.on.includes(i) ? "on" : ""), cells(f.a, { state: i => f.on.includes(i) ? "on" : "" })) }));
+  };
+
+  // ---- Ch 7: sorting -----------------------------------------------------------------------
+  // Each sorter returns frames { a, on: compared or moved, done: final places, sub: [from, to] being worked on, say, cmp, mv }.
+  const SORTS = {
+    insertion(a, F, t) {
+      F.push(t("Box 0 alone is already sorted.", "Kotak 0 sendirian sudah pasti urut."), { sorted: [0, 0] });
+      for (let i = 1; i < a.length; i++) {
+        F.push(t(`i = ${i}: pick up ${a[i]}.`, `i = ${i}: ambil ${a[i]}.`), { on: [i], sorted: [0, i - 1] });
+        for (let j = i; j > 0; j--) {
+          F.cmp++;
+          if (!(a[j] < a[j - 1])) { F.push(t(`${a[j]} is not smaller than ${a[j - 1]}: it stays here.`, `${a[j]} tidak lebih kecil dari ${a[j - 1]}: tetap di sini.`), { on: [j], sorted: [0, i] }); break; }
+          const say = t(`${a[j]} < ${a[j - 1]}: swap.`, `${a[j]} < ${a[j - 1]}: tukar.`);
+          F.swap(j, j - 1); F.push(say, { on: [j - 1], sorted: [0, i] });
+        }
+      }
+    },
+    bubble(a, F, t) {
+      const n = a.length;
+      for (let i = 0; i < n - 1; i++) {
+        for (let j = 0; j < n - 1 - i; j++) {
+          F.cmp++;
+          const [x, y] = [a[j], a[j + 1]];
+          if (y < x) { F.swap(j, j + 1); F.push(t(`${x} > ${y}: swap.`, `${x} > ${y}: tukar.`), { on: [j, j + 1] }); }
+          else F.push(t(`${x} ≤ ${y}: fine.`, `${x} ≤ ${y}: sudah benar.`), { on: [j, j + 1] });
+        }
+        F.done.push(n - 1 - i); F.push(t(`${a[n - 1 - i]} has bubbled to its place.`, `${a[n - 1 - i]} sudah menggelembung ke tempatnya.`));
+      }
+    },
+    selection(a, F, t) {
+      const n = a.length;
+      for (let i = 0; i < n - 1; i++) {
+        let m = i;
+        for (let j = i + 1; j < n; j++) { F.cmp++; if (a[j] < a[m]) m = j; }
+        F.push(t(`The smallest of the rest is ${a[m]}.`, `Yang terkecil dari sisanya adalah ${a[m]}.`), { on: [m], sub: [i, n - 1] });
+        const same = m === i;
+        if (!same) F.swap(i, m);
+        F.done.push(i);
+        F.push(same ? t("It is already in place, no swap needed.", "Sudah di tempatnya, tidak perlu ditukar.") : t(`One swap puts it at index ${i}.`, `Satu kali tukar menaruhnya di indeks ${i}.`), { on: [i] });
+      }
+    },
+    shell(a, F, t) {
+      const n = a.length;
+      for (let g = n >> 1; g >= 1; g >>= 1) {
+        F.push(t(`Increment ${g}: compare boxes ${g} apart.`, `Jarak ${g}: bandingkan kotak yang berjarak ${g}.`));
+        for (let i = g; i < n; i++)
+          for (let j = i; j >= g; j -= g) {
+            F.cmp++;
+            const [x, y] = [a[j - g], a[j]];
+            if (!(y < x)) { F.push(t(`${x} ≤ ${y}: fine.`, `${x} ≤ ${y}: sudah benar.`), { on: [j - g, j] }); break; }
+            F.swap(j, j - g); F.push(t(`${x} > ${y}: swap.`, `${x} > ${y}: tukar.`), { on: [j - g, j] });
+          }
+      }
+    },
+    merge(a, F, t) {
+      const go = (l, r) => {
+        if (l === r) return;
+        const m = (l + r) >> 1;
+        F.push(t(`Split [${a.slice(l, r + 1).join(", ")}] in two.`, `Belah [${a.slice(l, r + 1).join(", ")}] jadi dua.`), { sub: [l, r] });
+        go(l, m); go(m + 1, r);
+        const L = a.slice(l, m + 1), R = a.slice(m + 1, r + 1), l0 = L.join(", "), r0 = R.join(", ");
+        for (let k = l; k <= r; k++) { if (L.length && R.length) F.cmp++; a[k] = !R.length || (L.length && L[0] <= R[0]) ? L.shift() : R.shift(); F.mv++; }
+        F.push(t(`Merge [${l0}] and [${r0}].`, `Gabung [${l0}] dan [${r0}].`), { sub: [l, r], on: Array.from({ length: r - l + 1 }, (_, k) => l + k) });
+      };
+      go(0, a.length - 1);
+    },
+    quick(a, F, t) {
+      const go = (l, r) => {
+        if (l > r) return;
+        if (l === r) { F.done.push(l); return F.push(t(`${a[l]} is alone, so it is in place.`, `${a[l]} sendirian, jadi sudah di tempatnya.`), { sub: [l, r] }); }
+        const p = (l + r) >> 1, v = a[p];
+        F.push(t(`Pivot = the middle one, ${v}.`, `Pivot = yang di tengah, ${v}.`), { sub: [l, r], on: [p] });
+        const rest = a.slice(l, r + 1).filter((_, k) => k + l !== p);
+        F.cmp += rest.length;
+        const small = rest.filter(x => x < v), big = rest.filter(x => x >= v), q = l + small.length;
+        [...small, v, ...big].forEach((x, k) => { a[l + k] = x; });
+        F.done.push(q);
+        F.push(t(`Smaller than ${v} to the left, the others to the right. ${v} is now final.`, `Yang lebih kecil dari ${v} ke kiri, lainnya ke kanan. ${v} sudah final.`), { sub: [l, r], on: [q] });
+        go(l, q - 1); go(q + 1, r);
+      };
+      go(0, a.length - 1);
+    },
+    heap(a, F, t) {
+      let n = a.length;
+      const down = i => {
+        for (;;) {
+          let c = 2 * i + 1;
+          if (c >= n) return;
+          if (c + 1 < n) { F.cmp++; if (a[c + 1] > a[c]) c++; }
+          F.cmp++;
+          if (a[c] <= a[i]) return;
+          const say = t(`${a[i]} sinks below its largest child ${a[c]}.`, `${a[i]} turun ke bawah anak terbesarnya, ${a[c]}.`);
+          F.swap(i, c); i = c; F.push(say, { on: [i] });
+        }
+      };
+      for (let i = (n >> 1) - 1; i >= 0; i--) { F.push(t(`buildHeap: check index ${i} (${a[i]}).`, `buildHeap: cek indeks ${i} (${a[i]}).`), { on: [i] }); down(i); }
+      F.push(t(`It is a max-heap: ${a[0]} is on top.`, `Sudah jadi max-heap: ${a[0]} di puncak.`), { on: [0] });
+      while (n > 1) {
+        const v = a[0]; n--; F.swap(0, n); F.done.push(n);
+        F.push(t(`Swap the largest, ${v}, to the end. It is final.`, `Tukar yang terbesar, ${v}, ke belakang. Sudah final.`), { on: [0] });
+        down(0);
+      }
+    }
+  };
+  function sortFrames(kind, input, t) {
+    const a = input.slice(), out = [];
+    const F = { cmp: 0, mv: 0, done: [], swap(i, j) { [a[i], a[j]] = [a[j], a[i]]; F.mv++; },
+      push(say, o = {}) { out.push({ a: a.slice(), on: o.on || [], sub: o.sub, sorted: o.sorted, done: F.done.slice(), say, cmp: F.cmp, mv: F.mv }); } };
+    F.push(t("The start.", "Keadaan awal."));
+    SORTS[kind](a, F, t);
+    F.done = a.map((_, i) => i);
+    F.push(t("Sorted.", "Sudah urut."));
+    return out;
+  }
+  function sortDemo(kinds, start) {
+    return function (root, lang) {
+      const { t } = makeT(lang);
+      let kind = kinds[0], data = start;
+      const names = { insertion: "Insertion", bubble: "Bubble", selection: "Selection", shell: "Shellsort", merge: "Mergesort", quick: "Quicksort", heap: "Heapsort" };
+      const btns = kinds.map(k => [k, button(names[k], () => { kind = k; mark(); st.reset(); })]);
+      const mark = () => btns.forEach(([k, b]) => b.classList.toggle("active", k === kind));
+      const extra = kinds.includes("quick") ? t(" The split is shown in its simplest form: the order inside each side is kept.", " Pemisahannya ditampilkan dalam bentuk paling sederhana: urutan di dalam tiap sisi dipertahankan.") : "";
+      const st = stepper(root, lang, t("Blue = being worked on. Green = finished. Type your own numbers (up to 8).", "Biru = sedang dikerjakan. Hijau = sudah selesai. Ketik angkamu sendiri (maksimal 8).") + extra,
+        [kinds.length > 1 ? h("div", { class: "demo-controls" }, ...btns.map(b => b[1])) : null,
+          numbersBox(t("Numbers", "Angka"), start, 8, v => { data = v; st.reset(); }, lang)].filter(Boolean),
+        () => sortFrames(kind, data, t),
+        f => ({ fig: cells(f.a, { state: i => f.on.includes(i) ? "on" : f.done.includes(i) ? "found" : f.sub && (i < f.sub[0] || i > f.sub[1]) ? "empty" : "" }),
+          text: h("div", {}, h("div", {}, f.say), f.sorted ? h("div", {}, t("Sorted part: boxes ", "Bagian yang sudah urut: kotak ") + f.sorted.join("–")) : "",
+            h("div", { class: "muted" }, t("Comparisons: ", "Perbandingan: ") + f.cmp + " · " + (kind === "merge" ? t("values written: ", "nilai ditulis: ") + f.mv
+              : kind === "quick" ? t("shown as whole splits, not single swaps", "ditampilkan per pemisahan, bukan per tukar") : t("swaps: ", "tukar: ") + f.mv))) }));
+      mark();
+    };
+  }
+  DEMOS["ds-sort-insertion"] = sortDemo(["insertion"], [5, 3, 4, 6, 2]);
+  DEMOS["ds-sort-bubble"] = sortDemo(["bubble", "selection"], [5, 3, 4, 6, 2]);
+  DEMOS["ds-sort-shell"] = sortDemo(["shell", "insertion"], [8, 7, 6, 5, 4, 3, 2, 1]);
+  DEMOS["ds-sort-merge"] = sortDemo(["merge"], [38, 27, 43, 3]);
+  DEMOS["ds-sort-quick"] = sortDemo(["quick"], [5, 2, 8, 4, 9, 3, 7]);
+  DEMOS["ds-sort-heap"] = sortDemo(["heap"], [4, 10, 3, 5, 1]);
+
+  // ---- Ch 9: hashing with linear, quadratic and double probing -------------------------------
+  DEMOS["ds-hash"] = function (root, lang) {
+    const { t } = makeT(lang);
+    const M = 10;
+    let keys = [12, 20, 18, 28, 39, 21, 8], mode = "linear";
+    // double hashing: steps 1, 3, 7, 9 share no factor with 10, so every slot is reached
+    const jump = { linear: (K, i) => i, quadratic: (K, i) => i * i, double: (K, i) => i * [1, 3, 7, 9][Math.floor(K / M) % 4] };
+    const names = { linear: "Linear", quadratic: t("Quadratic (i²)", "Kuadratik (i²)"), double: "Double hashing" };
+    const frames = () => {
+      const T = Array(M).fill(""), out = [{ T: T.slice(), say: t("The empty table.", "Tabel kosong.") }];
+      let total = 0, stored = 0;
+      for (const K of keys) {
+        const tried = []; let ok = false;
+        for (let i = 0; i < M && !ok; i++) {
+          const pos = (K % M + jump[mode](K, i)) % M;
+          tried.push(pos);
+          if (T[pos] === "") { T[pos] = K; ok = true; }
+          const head = `${K}: h = ${K} % ${M} = ${K % M}. `;
+          out.push({ T: T.slice(), tried: tried.slice(), hit: ok ? pos : -1, say: head + t(`Probe ${i + 1}: slot ${pos} `, `Probe ${i + 1}: slot ${pos} `)
+            + (ok ? t("is free, put it here.", "kosong, taruh di sini.") : t(`is full (${T[pos]}).`, `penuh (${T[pos]}).`)) });
+        }
+        if (ok) { total += tried.length; stored++; }
+        else out.push({ T: T.slice(), tried, hit: -1, say: t(`${K}: no free slot after ${M} probes, so it is not stored.`, `${K}: tidak dapat slot kosong setelah ${M} probe, jadi tidak disimpan.`) });
+      }
+      out.push({ T: T.slice(), say: t(`Done: ${total} probes for ${stored} keys, average ${(total / stored).toFixed(2)}.`, `Selesai: ${total} probe untuk ${stored} key, rata-rata ${(total / stored).toFixed(2).replace(".", ",")}.`) });
+      return out;
+    };
+    const btns = Object.keys(names).map(k => [k, button(names[k], () => { mode = k; mark(); st.reset(); })]);
+    const mark = () => btns.forEach(([k, b]) => b.classList.toggle("active", k === mode));
+    const st = stepper(root, lang, t("The slide's exercise is Linear. Compare the other two with the same keys. For double hashing this demo uses its own h2: step 1, 3, 7 or 9.",
+      "Latihan di slide memakai Linear. Bandingkan dua cara lainnya dengan key yang sama. Untuk double hashing, demo ini memakai h2 sendiri: langkah 1, 3, 7, atau 9."),
+      [h("div", { class: "demo-controls" }, ...btns.map(b => b[1])), numbersBox("Key", keys, 9, v => { keys = [...new Set(v)]; st.reset(); }, lang)],
+      frames, f => ({ text: f.say, fig: cells(f.T, { state: i => i === f.hit ? "found" : f.tried && f.tried.includes(i) ? "on" : f.T[i] === "" ? "empty" : "",
+        marks: f.tried ? Object.fromEntries(f.tried.map((p, k) => [p, f.tried.indexOf(p) === k ? k + 1 : f.tried.indexOf(p) + 1])) : {} }) }));
+    mark();
+  };
+
+  // ---- Ch 11: one graph (2024 Paper B), five algorithms --------------------------------------
+  const GPOS = { 1: [40, 130], 2: [150, 50], 3: [150, 210], 4: [280, 30], 5: [270, 120], 6: [380, 130], 7: [380, 220], 8: [430, 40] };
+  const GEDGES = [[1, 2, 3], [1, 3, 5], [2, 4, 7], [2, 5, 4], [3, 6, 6], [3, 7, 9], [4, 8, 2], [5, 6, 1], [6, 7, 2], [6, 8, 3]];
+  const near = v => GEDGES.filter(e => e[0] === v || e[1] === v).map(e => [e[0] === v ? e[1] : e[0], e[2]]).sort((a, b) => a[0] - b[0]);
+  const ekey = (a, b) => Math.min(a, b) + "-" + Math.max(a, b);
+  const V8 = [1, 2, 3, 4, 5, 6, 7, 8];
+  const GRAPH = {
+    dfs(add, t) {
+      const seen = [], used = [], path = [];
+      (function go(v) {
+        seen.push(v); path.push(v);
+        add({ seen, used, now: v, say: t(`Visit v${v}. Stack: `, `Kunjungi v${v}. Stack: `) + path.join(" → ") });
+        for (const [w] of near(v)) if (!seen.includes(w)) {
+          used.push(ekey(v, w)); go(w);
+          add({ seen, used, now: v, say: t(`Stuck, back up to v${v}. Stack: `, `Mentok, mundur ke v${v}. Stack: `) + path.join(" → ") });
+        }
+        path.pop();
+      })(1);
+      add({ seen, used, say: t("Done. Order: ", "Selesai. Urutan: ") + seen.join(", ") });
+    },
+    bfs(add, t) {
+      const seen = [1], used = [], out = [], q = [1];
+      add({ seen, used, say: t("v1 joins the queue. Queue: 1", "v1 masuk antrean. Antrean: 1") });
+      while (q.length) {
+        const v = q.shift(), fresh = [];
+        out.push(v);
+        for (const [w] of near(v)) if (!seen.includes(w)) { seen.push(w); fresh.push(w); q.push(w); used.push(ekey(v, w)); }
+        add({ seen, used, now: v, say: t(`v${v} leaves. New: ${fresh.join(", ") || "none"}. Queue: ${q.join(", ") || "empty"}`,
+          `v${v} keluar. Baru: ${fresh.join(", ") || "tidak ada"}. Antrean: ${q.join(", ") || "kosong"}`) });
+      }
+      add({ seen, used, say: t("Done. Order: ", "Selesai. Urutan: ") + out.join(", ") });
+    },
+    dijkstra(add, t) {
+      const D = Object.fromEntries(V8.map(v => [v, v === 1 ? 0 : Infinity])), from = {}, seen = [], used = [];
+      add({ seen, used, D, say: t("Start: v1 is 0, the rest unknown (∞).", "Awal: v1 bernilai 0, sisanya belum tahu (∞).") });
+      while (seen.length < 8) {
+        const v = V8.filter(x => !seen.includes(x)).reduce((a, b) => D[b] < D[a] ? b : a);
+        seen.push(v); if (from[v]) used.push(ekey(v, from[v]));
+        const ch = [];
+        for (const [w, c] of near(v)) if (!seen.includes(w) && D[v] + c < D[w]) { ch.push(`v${w} = ${D[v]} + ${c} = ${D[v] + c}`); D[w] = D[v] + c; from[w] = v; }
+        add({ seen, used, now: v, D, say: t(`Smallest is v${v} (${D[v]}): lock it. `, `Yang terkecil v${v} (${D[v]}): kunci. `) + (ch.length ? t("Update ", "Perbarui ") + ch.join(", ") : t("Nothing gets shorter.", "Tidak ada yang jadi lebih pendek.")) });
+      }
+      add({ seen, used, D, say: t("Done. Green edges are the shortest routes from v1.", "Selesai. Garis hijau adalah rute terpendek dari v1.") });
+    },
+    prim(add, t) {
+      const seen = [1], used = []; let total = 0;
+      add({ seen, used, say: t("The tree starts as v1 alone.", "Pohonnya mulai dari v1 saja.") });
+      while (seen.length < 8) {
+        const out = GEDGES.filter(e => seen.includes(e[0]) !== seen.includes(e[1])), best = out.reduce((a, b) => b[2] < a[2] ? b : a);
+        const w = seen.includes(best[0]) ? best[1] : best[0];
+        const list = out.map(e => `v${e[0]}–v${e[1]} (${e[2]})`).join(", ");
+        seen.push(w); used.push(ekey(best[0], best[1])); total += best[2];
+        add({ seen, used, now: w, say: t(`Edges leaving the tree: ${list}. Cheapest: v${best[0]}–v${best[1]} (${best[2]}). Total ${total}.`,
+          `Garis yang keluar dari pohon: ${list}. Termurah: v${best[0]}–v${best[1]} (${best[2]}). Total ${total}.`) });
+      }
+      add({ seen, used, say: t(`Done: 7 edges, total ${total}.`, `Selesai: 7 garis, total ${total}.`) });
+    },
+    kruskal(add, t) {
+      const g = Object.fromEntries(V8.map(v => [v, v])), used = [], seen = [], bad = []; let total = 0;
+      add({ seen, used, bad, say: t("Sort the edges by weight. Every vertex is its own group.", "Urutkan garis menurut bobot. Tiap titik jadi kelompok sendiri.") });
+      for (const [a, b, c] of GEDGES.slice().sort((x, y) => x[2] - y[2])) {
+        if (used.length === 7) break;
+        const same = g[a] === g[b];
+        if (same) bad.push(ekey(a, b));
+        else {
+          const old = g[b]; V8.forEach(v => { if (g[v] === old) g[v] = g[a]; });
+          used.push(ekey(a, b)); total += c; [a, b].forEach(v => { if (!seen.includes(v)) seen.push(v); });
+        }
+        add({ seen, used, bad, say: `v${a}–v${b} (${c}): ` + (same ? t("already in one group, skip it.", "sudah satu kelompok, lewati.") : t(`different groups, take it. Total ${total}.`, `beda kelompok, ambil. Total ${total}.`)) });
+      }
+      add({ seen, used, bad, say: t(`Done: ${used.length} edges, total ${total}.`, `Selesai: ${used.length} garis, total ${total}.`) });
+    }
+  };
+  function graphFrames(kind, t) {
+    const out = [];
+    GRAPH[kind](f => out.push(JSON.parse(JSON.stringify(f, (k, v) => v === Infinity ? "∞" : v))), t);
+    return out;
+  }
+  function graphDemo(kind) {
+    return function (root, lang) {
+      const { t } = makeT(lang);
+      const weighted = kind !== "dfs" && kind !== "bfs";
+      stepper(root, lang, t("The 2024 Paper B graph. Green = visited or chosen, blue = where we are now.", "Graph dari 2024 Paper B. Hijau = sudah dikunjungi atau dipilih, biru = posisi sekarang.")
+        + (kind === "dijkstra" ? t(" The number beside each vertex is its best distance so far.", " Angka di samping tiap titik adalah jarak terbaiknya sejauh ini.") : ""), [],
+        () => graphFrames(kind, t), f => {
+          const svg = svgBox(490, 256, 320);
+          for (const [a, b, c] of GEDGES) {
+            const [x1, y1] = GPOS[a], [x2, y2] = GPOS[b], k = ekey(a, b);
+            const ln = s("line", { x1, y1, x2, y2, class: f.used.includes(k) ? "ok" : "edge" });
+            if (f.bad && f.bad.includes(k)) ln.setAttribute("stroke-dasharray", "4 4");
+            svg.append(ln);
+            if (weighted) {
+              const L = Math.hypot(x2 - x1, y2 - y1);
+              svg.append(mid((x1 + x2) / 2 + 11 * (y2 - y1) / L, (y1 + y2) / 2 - 11 * (x2 - x1) / L + 5, c, "m", 13));
+            }
+          }
+          for (const v of V8) {
+            const [x, y] = GPOS[v];
+            svg.append(s("circle", { cx: x, cy: y, r: 17, class: "box" }));
+            if (v === f.now) svg.append(s("circle", { cx: x, cy: y, r: 17, class: "cell on" }));
+            else if (f.seen.includes(v)) svg.append(s("circle", { cx: x, cy: y, r: 17, class: "box found" }));
+            svg.append(mid(x, y + 5, "v" + v));
+            if (f.D) svg.append(mid(x + (v === 1 ? 0 : 30), y + (v === 1 ? -24 : v === 5 ? 26 : -8), f.D[v], "t lbl", 14));
+          }
+          return { fig: svg, text: f.say };
+        });
+    };
+  }
+  for (const k of Object.keys(GRAPH)) DEMOS["ds-" + k] = graphDemo(k);
+
   window.DEMOS = DEMOS;
 })();

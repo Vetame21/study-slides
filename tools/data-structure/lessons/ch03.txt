@@ -1,0 +1,975 @@
+=== Why Analyze Algorithms?
+id:
+Aplikasi kamu lancar waktu dites dengan 10 user. Minggu depan ada 10.000 user. Bakal tetap lancar atau macet? Kamu mau tahu jawabannya **sebelum** itu terjadi.
+~
+Ada tiga pertanyaan berbeda di slide ini:
+
+1. **Kalau datanya membesar, waktunya jadi berapa?** Data 10 kali lipat bisa berarti waktu 10 kali lipat, atau 100 kali lipat.
+2. **Dari dua program, pilih yang mana?** Ini soal *efisiensi relatif*: yang satu dibandingkan yang lain.
+3. **Program lambat itu salah siapa?** Mungkin kodenya jelek. Mungkin juga masalahnya memang susah, sehingga nggak ada cara yang cepat. Ini soal *kesulitan masalah*.
+
+Pertanyaan ketiga menghemat tenaga. Kalau masalahnya memang susah, mengutak-atik kode seharian nggak akan banyak membantu.
+~
+Analisis = menebak kelakuan program di data besar tanpa harus menunggu dan mencobanya.
+en:
+Your app runs smoothly when tested with 10 users. Next week there are 10,000. Will it still run or will it choke? You want to know **before** it happens.
+~
+This slide holds three different questions:
+
+1. **If the data grows, what happens to the time?** Ten times the data may mean ten times the time, or a hundred times.
+2. **Which of two programs should we pick?** This is *relative efficiency*: one compared with the other.
+3. **Whose fault is a slow program?** Maybe the code is poor. Maybe the problem is simply hard, and no fast way exists. This is *problem difficulty*.
+
+The third question saves effort. If the problem itself is hard, tweaking the code all day won't help much.
+~
+Analysis = predicting how a program behaves on big data without having to wait and try it.
+=== Two Goals of Programming
+id:
+Catatan kuliah bisa ditulis rapi supaya gampang dibaca, atau disingkat habis-habisan supaya muat di satu kertas contekan. Dua-duanya berguna, tapi susah dapat keduanya sekaligus.
+~
+| | Tujuan 1 | Tujuan 2 |
+|---|---|---|
+| Hemat apa | waktu **manusia** | waktu dan memori **komputer** |
+| Ciri | mudah dipahami, ditulis, dan di-debug | jalan cepat, hemat memori |
+| Bidangnya | software engineering | analisis algoritma, topik kita |
+
+**Debug** = mencari dan memperbaiki kesalahan di kode.
+
+Contoh bentrok: insertion sort cuma beberapa baris dan gampang dipahami, tapi lambat untuk data besar. Mergesort lebih panjang, tapi jauh lebih cepat. Untuk 20 data, pilih yang gampang. Untuk 20 juta data, pilih yang cepat.
+~
+Gampang buat manusia, atau hemat buat komputer. Mata kuliah ini fokus ke yang kedua.
+en:
+Lecture notes can be written neatly so they are easy to read, or squeezed so they fit on one cheat sheet. Both are useful, but it is hard to have both at once.
+~
+| | Goal 1 | Goal 2 |
+|---|---|---|
+| What it saves | **human** time | **computer** time and memory |
+| Looks like | easy to understand, code and debug | runs fast, uses little memory |
+| Field | software engineering | algorithm analysis, our topic |
+
+**Debug** = finding and fixing mistakes in code.
+
+An example of the conflict: insertion sort is a few lines and easy to understand, but slow for big data. Mergesort is longer but much faster. For 20 items, take the easy one. For 20 million, take the fast one.
+~
+Easy for people, or cheap for the computer. This course focuses on the second.
+=== Growth Rate Analysis
+id:
+Mau tahu mobil mana yang lebih cepat? Bisa balapan langsung. Tapi hasilnya tergantung sopir dan jalanannya. Cara lain: bandingkan mesinnya di atas kertas.
+~
+- **Perbandingan empiris** = balapan langsung, jalankan dua programnya. Kelemahannya: hasil berubah kalau komputernya beda atau datanya beda.
+- **Analisis laju pertumbuhan** = hitung langkahnya di atas kertas, lalu lihat seberapa cepat jumlah itu naik saat data membesar.
+
+Cara membaca notasinya:
+
+- **n** = ukuran input. Mengurutkan 500 angka berarti n = 500.
+- **T(n)** dibaca "T dari n". T itu Time. T(500) = waktu untuk 500 data.
+- **S(n)** = Space, memori untuk n data.
+
+Contoh: kalau T(n) = 3n, maka T(10) = 30 langkah dan T(20) = 60 langkah. Data dua kali lipat, waktu dua kali lipat.
+~
+T(n) = waktu, S(n) = memori, n = banyaknya data.
+en:
+Which of two cars is faster? You could race them. But the result depends on the drivers and the road. The other way: compare the engines on paper.
+~
+- **Empirical comparison** = race them, run both programs. The weakness: the result changes with another computer or other data.
+- **Growth rate analysis** = count the steps on paper, then see how fast that number rises as the data grows.
+
+How to read the notation:
+
+- **n** = the input size. Sorting 500 numbers means n = 500.
+- **T(n)** is read "T of n". T stands for Time. T(500) = the time for 500 items.
+- **S(n)** = Space, the memory for n items.
+
+Example: if T(n) = 3n, then T(10) = 30 steps and T(20) = 60 steps. Twice the data, twice the time.
+~
+T(n) = time, S(n) = memory, n = how much data.
+=== Example 1: Find the Largest Value
+id:
+Cari orang tertinggi di barisan. Kamu ingat satu orang sebagai "tertinggi sejauh ini", lalu jalan melewati barisan. Setiap ketemu yang lebih tinggi, ganti ingatanmu.
+~
+**Array** = deretan kotak bernomor, dan nomornya mulai dari **0**. Kode ini mengingat *nomor kotak*, bukan nilainya.
+
+Jalankan dengan array [4, 9, 2, 7], jadi n = 4:
+
+| i | dibandingkan | currlarge jadi |
+|---|---|---|
+| mulai | | 0 (nilai 4) |
+| 1 | 4 < 9, ya | 1 (nilai 9) |
+| 2 | 9 < 2, tidak | 1 |
+| 3 | 9 < 7, tidak | 1 |
+
+Hasilnya 1, artinya nilai terbesar ada di kotak nomor 1.
+
+Dari mana T(n) = c1·n + c2?
+
+- Tiap putaran kerjanya tetap, sebut biayanya **c1**. Putarannya sekitar n, jadi c1·n.
+- Persiapan dan `return` cuma sekali, sebut biayanya **c2**.
+- c itu singkatan *constant*: angka yang nggak ikut berubah saat n berubah.
+~
+Satu loop melewati n data = waktu tumbuh lurus seiring n.
+en:
+Find the tallest person in a line. You remember one person as "tallest so far" and walk along the line. Whenever you meet someone taller, you update your memory.
+~
+An **array** = a row of numbered boxes, and the numbers start at **0**. This code remembers the *box number*, not the value.
+
+Run it on the array [4, 9, 2, 7], so n = 4:
+
+| i | comparison | currlarge becomes |
+|---|---|---|
+| start | | 0 (value 4) |
+| 1 | 4 < 9, yes | 1 (value 9) |
+| 2 | 9 < 2, no | 1 |
+| 3 | 9 < 7, no | 1 |
+
+The result is 1: the largest value is in box number 1.
+
+Where does T(n) = c1·n + c2 come from?
+
+- Each pass does a fixed amount of work, call its cost **c1**. There are about n passes, so c1·n.
+- The setup and the `return` happen once, call that cost **c2**.
+- c is short for *constant*: a number that doesn't change when n changes.
+~
+One loop over n items = time grows in a straight line with n.
+=== Example 2: Nested Loops
+@img nested-grid.svg | n = 5: every cell is one sum++. 5 rows × 5 columns = 25. | n = 5: setiap sel adalah satu sum++. 5 baris × 5 kolom = 25.
+id:
+Jarum jam: setiap jarum jam maju satu angka, jarum menit harus muter satu putaran penuh. Loop di dalam loop kerjanya persis begitu.
+~
+**Nested** = bersarang, loop di dalam loop. Coba n = 3:
+
+- i = 1: j jalan 1, 2, 3 → 3 kali `sum++`
+- i = 2: j jalan 1, 2, 3 → 3 kali lagi
+- i = 3: j jalan 1, 2, 3 → 3 kali lagi
+
+Total 3 × 3 = 9 = n². `sum++` artinya tambah `sum` dengan 1.
+
+Efeknya saat data membesar:
+
+| n | n² |
+|---|---|
+| 10 | 100 |
+| 100 | 10.000 |
+| 1.000 | 1.000.000 |
+
+Data naik 10 kali, kerjanya naik 100 kali.
+~
+Loop di dalam loop, dua-duanya n kali = n².
+en:
+A clock: each time the hour hand moves one number, the minute hand goes all the way round. A loop inside a loop works exactly like that.
+~
+**Nested** = a loop inside a loop. Try n = 3:
+
+- i = 1: j goes 1, 2, 3 → `sum++` 3 times
+- i = 2: j goes 1, 2, 3 → 3 more
+- i = 3: j goes 1, 2, 3 → 3 more
+
+Total 3 × 3 = 9 = n². `sum++` means add 1 to `sum`.
+
+What happens as the data grows:
+
+| n | n² |
+|---|---|
+| 10 | 100 |
+| 100 | 10,000 |
+| 1,000 | 1,000,000 |
+
+Ten times the data means a hundred times the work.
+~
+A loop in a loop, both n times = n².
+=== Growth Rates Compared
+@demo ds-growth
+id:
+Kamu ditawari gaji: Rp1 juta per hari, atau Rp1 di hari pertama lalu dilipatduakan tiap hari. Hari ke-10 pilihan kedua cuma Rp512. Hari ke-30 sudah lebih dari Rp536 juta sehari. Yang kelihatan kecil di awal bisa meledak belakangan.
+~
+Isi rumus dengan angka supaya kelihatan:
+
+| n | 20n | 2n² | 2ⁿ | n! |
+|---|---|---|---|---|
+| 5 | 100 | 50 | 32 | 120 |
+| 10 | 200 | 200 | 1.024 | 3.628.800 |
+| 20 | 400 | 800 | 1.048.576 | sekitar 2,4 × 10¹⁸ |
+
+- **20n** itu *linear*: garis lurus.
+- **2n²** itu *kuadratik*: melengkung naik.
+- **2ⁿ** itu *eksponensial*: dilipatduakan tiap n naik 1.
+- **n!** itu *faktorial*: 1 × 2 × 3 × … × n.
+
+Perhatikan n = 10: 20n dan 2n² sama-sama 200. Sesudah titik itu 2n² selalu lebih besar.
+~
+Jangan menilai dari n kecil. Yang penting siapa yang menang saat n besar.
+en:
+You are offered a salary: 1,000,000 a day, or 1 on the first day and double every day after. On day 10 the second choice pays only 512. On day 30 it pays more than 536 million a day. What looks small at first can explode later.
+~
+Put numbers into the formulas to see it:
+
+| n | 20n | 2n² | 2ⁿ | n! |
+|---|---|---|---|---|
+| 5 | 100 | 50 | 32 | 120 |
+| 10 | 200 | 200 | 1,024 | 3,628,800 |
+| 20 | 400 | 800 | 1,048,576 | about 2.4 × 10¹⁸ |
+
+- **20n** is *linear*: a straight line.
+- **2n²** is *quadratic*: it bends upward.
+- **2ⁿ** is *exponential*: it doubles every time n goes up by 1.
+- **n!** is *factorial*: 1 × 2 × 3 × … × n.
+
+Look at n = 10: 20n and 2n² are both 200. After that point 2n² is always bigger.
+~
+Don't judge from small n. What matters is who wins when n is large.
+=== Best, Worst and Average Cases
+@img search-cases.svg | n = 7. Best case: K is in the first box (1 compare). Worst case: K is in the last box (7 compares). | n = 7. Kasus terbaik: K di kotak pertama (1 perbandingan). Terburuk: K di kotak terakhir (7 perbandingan).
+id:
+Nyari kunci di 7 laci. Lagi hoki, ketemu di laci pertama. Lagi apes, baru ketemu di laci ketujuh. Jumlah lacinya sama, tapi usahanya beda.
+~
+- **Sequential search** = cek satu per satu dari depan.
+- **K** = nilai yang dicari (*key*).
+- **Compare** = satu kali membandingkan. Ini satuan kerja kita.
+
+Hitung rata-rata untuk n = 7. K bisa ada di laci 1, 2, …, 7, dan biayanya 1, 2, …, 7:
+
+1. Jumlahkan: 1 + 2 + 3 + 4 + 5 + 6 + 7 = 28.
+2. Bagi 7 kemungkinan: 28 / 7 = 4.
+3. Cocokkan dengan rumus: (7 + 1)/2 = 4. Pas.
+
+Kasus terburuk paling sering dipakai karena dia jaminan: "nggak akan pernah lebih lama dari ini".
+~
+Terbaik = hoki, terburuk = jaminan, rata-rata = yang biasanya terjadi.
+en:
+You look for your keys in 7 drawers. On a lucky day they are in the first drawer. On a bad day they are in the seventh. Same number of drawers, different effort.
+~
+- **Sequential search** = check one by one from the front.
+- **K** = the value you are looking for (the *key*).
+- **Compare** = one comparison. This is our unit of work.
+
+The average for n = 7. K can be in drawer 1, 2, …, 7, and the cost is 1, 2, …, 7:
+
+1. Add up: 1 + 2 + 3 + 4 + 5 + 6 + 7 = 28.
+2. Divide by the 7 possibilities: 28 / 7 = 4.
+3. Compare with the formula: (7 + 1)/2 = 4. It matches.
+
+The worst case is used most often because it is a guarantee: "it will never take longer than this".
+~
+Best = lucky, worst = a guarantee, average = what usually happens.
+=== Asymptotic Analysis
+id:
+Orang nanya jarak Jakarta–Surabaya, kamu jawab "sekitar 800 km", bukan "783 km 412 meter lewat gang belakang". Detail kecil dibuang karena nggak mengubah gambaran besarnya.
+~
+**Asimtotik** artinya "saat n menuju sangat besar". Lihat T(n) = n² + 100·log₂ n:
+
+| n | n² | 100·log₂ n | bagian n² dari total |
+|---|---|---|---|
+| 16 | 256 | 400 | 39% |
+| 1.024 | 1.048.576 | 1.000 | 99,9% |
+
+Makin besar n, makin nggak berarti suku yang kecil. Jadi kita cukup bilang "tumbuh seperti n²".
+
+Tiga alatnya:
+
+- **Big-Oh (O)** = atap. Nggak akan naik lebih cepat dari ini.
+- **Big-Omega (Ω)** = lantai. Nggak akan lebih ringan dari ini.
+- **Theta (Θ)** = atap dan lantai bentuknya sama, jadi laju tumbuhnya ketahuan persis.
+~
+Buang detail kecil, simpan tren jangka panjang.
+en:
+Someone asks how far it is from Jakarta to Surabaya. You say "about 800 km", not "783 km and 412 metres through the back alley". Small details are dropped because they don't change the big picture.
+~
+**Asymptotic** means "as n gets very large". Look at T(n) = n² + 100·log₂ n:
+
+| n | n² | 100·log₂ n | share of n² in the total |
+|---|---|---|---|
+| 16 | 256 | 400 | 39% |
+| 1,024 | 1,048,576 | 1,000 | 99.9% |
+
+The larger n gets, the less the small term matters. So we can simply say "it grows like n²".
+
+The three tools:
+
+- **Big-Oh (O)** = a ceiling. It never rises faster than this.
+- **Big-Omega (Ω)** = a floor. It is never lighter than this.
+- **Theta (Θ)** = ceiling and floor have the same shape, so the growth is known exactly.
+~
+Drop the small details, keep the long-run trend.
+=== Big-Oh: Definition
+id:
+"Paling lama 30 menit sampai." Kamu mungkin sampai dalam 20 menit, tapi nggak akan lewat 30. Big-Oh adalah janji seperti itu: batas paling atas.
+~
+Terjemahkan rumusnya sepotong demi sepotong:
+
+- **T(n)** = waktu programmu yang sebenarnya.
+- **f(n)** = bentuk sederhana untuk pembanding, misalnya n².
+- **c** = pengali yang boleh kamu pilih, misalnya 4.
+- **n₀** (dibaca "n nol") = titik mulai janjinya berlaku.
+- **T(n) ≤ c·f(n)** = programmu nggak pernah melewati atap itu.
+
+Contoh: benarkah T(n) = 3n + 5 termasuk O(n)? Coba c = 4, jadi atapnya 4n.
+
+| n | 3n + 5 | 4n | di bawah atap? |
+|---|---|---|---|
+| 3 | 14 | 12 | belum |
+| 5 | 20 | 20 | ya, pas |
+| 10 | 35 | 40 | ya |
+| 100 | 305 | 400 | ya |
+
+Mulai n = 5 atapnya aman terus. Jadi c = 4 dan n₀ = 5 berhasil, dan 3n + 5 = O(n). Kamu cuma perlu **satu** pasangan yang berhasil.
+~
+Big-Oh = ada atap yang, setelah n cukup besar, nggak pernah ditembus.
+en:
+"I'll be there in 30 minutes at most." You may arrive in 20, but never later than 30. Big-Oh is that kind of promise: an upper limit.
+~
+Translate the formula piece by piece:
+
+- **T(n)** = the real time of your program.
+- **f(n)** = a simple shape to compare with, such as n².
+- **c** = a multiplier you may choose, such as 4.
+- **n₀** (read "n zero") = the point from which the promise holds.
+- **T(n) ≤ c·f(n)** = your program never goes above that ceiling.
+
+Example: is T(n) = 3n + 5 in O(n)? Try c = 4, so the ceiling is 4n.
+
+| n | 3n + 5 | 4n | under the ceiling? |
+|---|---|---|---|
+| 3 | 14 | 12 | not yet |
+| 5 | 20 | 20 | yes, just |
+| 10 | 35 | 40 | yes |
+| 100 | 305 | 400 | yes |
+
+From n = 5 on the ceiling always holds. So c = 4 and n₀ = 5 work, and 3n + 5 = O(n). You only need **one** pair that works.
+~
+Big-Oh = there is a ceiling that is never broken once n is large enough.
+=== Big-Oh Means Upper Bound
+id:
+"Budi anggota tim basket" beda dengan "Budi sama dengan tim basket". Tanda `=` di T(n) = O(n²) maksudnya yang pertama: anggota.
+~
+**Dua hal yang sering ketukar:**
+
+| | Menjawab apa | Pilihannya |
+|---|---|---|
+| Kasus | inputnya lagi hoki atau apes? | terbaik, rata-rata, terburuk |
+| Batas | kita kasih atap, lantai, atau dua-duanya? | O, Ω, Θ |
+
+Keduanya bebas dipasangkan. Contoh untuk sequential search:
+
+- Kasus terbaik: O(1), karena langsung ketemu.
+- Kasus terburuk: O(n), karena harus cek semuanya.
+
+Dua-duanya memakai Big-Oh, padahal kasusnya beda. Makanya kalimat lengkap harus menyebut kasusnya: "O(n) **di kasus terburuk**".
+~
+Big-Oh = batas atas, bukan "kasus terburuk".
+en:
+"Budi is in the basketball team" is not the same as "Budi equals the basketball team". The `=` in T(n) = O(n²) means the first one: membership.
+~
+**Two things people often mix up:**
+
+| | What it answers | Choices |
+|---|---|---|
+| Case | is the input lucky or unlucky? | best, average, worst |
+| Bound | do we give a ceiling, a floor, or both? | O, Ω, Θ |
+
+You can combine them freely. For sequential search:
+
+- Best case: O(1), because it is found at once.
+- Worst case: O(n), because everything must be checked.
+
+Both use Big-Oh although the cases differ. That is why a full sentence names the case: "O(n) **in the worst case**".
+~
+Big-Oh = an upper bound, not "the worst case".
+=== Prefer the Tightest Upper Bound
+id:
+"Umur dosenku di bawah 200 tahun." Benar, tapi nggak berguna. "Di bawah 50 tahun" juga benar, dan jauh lebih informatif.
+~
+Untuk T(n) = 3n², semua ini benar:
+
+- O(n²): atap pas di atas kepala.
+- O(n³): atap lebih tinggi, tetap benar.
+- O(2ⁿ): atap setinggi langit, masih benar juga.
+
+Kenapa O(n³) benar? Karena untuk n ≥ 3, n³ ≥ 3n². Contohnya n = 10: 1.000 ≥ 300. Atapnya memang nggak pernah ditembus.
+
+**Tightest** (paling ketat) = atap terendah yang masih benar. O(n) sudah kerendahan: berapa pun c yang dipilih, 3n² akhirnya menembus c·n.
+~
+Kalau ditanya Big-Oh, jawab atap terendah yang masih benar.
+en:
+"My teacher is younger than 200." True, but useless. "Younger than 50" is also true and tells you much more.
+~
+For T(n) = 3n², all of these are true:
+
+- O(n²): a ceiling just above your head.
+- O(n³): a higher ceiling, still true.
+- O(2ⁿ): a ceiling as high as the sky, still true.
+
+Why is O(n³) true? Because for n ≥ 3, n³ ≥ 3n². For example n = 10: 1,000 ≥ 300. The ceiling is indeed never broken.
+
+**Tightest** = the lowest ceiling that is still true. O(n) is too low: whatever c you pick, 3n² eventually breaks through c·n.
+~
+When asked for Big-Oh, give the lowest ceiling that is still true.
+=== Big-Oh: Worked Examples
+id:
+Membuktikan Big-Oh itu seperti membulatkan ke atas waktu belanja: Rp18.500 anggap saja Rp20.000. Boleh, karena kita cuma mau batas atasnya.
+~
+Resepnya selalu tiga langkah:
+
+1. Ganti setiap suku kecil dengan suku yang lebih besar sampai bentuknya sama semua.
+2. Jumlahkan. Pengalinya jadi **c**.
+3. Catat mulai n berapa penggantian itu sah. Itu **n₀**.
+
+Contoh nomor 2 dengan angka: T(n) = 3n² + 5n.
+
+1. Untuk n > 1, n ≤ n², jadi 5n ≤ 5n².
+2. 3n² + 5n ≤ 3n² + 5n² = 8n². Jadi c = 8.
+3. Sah untuk n > 1, jadi n₀ = 1. Cek n = 10: 350 ≤ 800. Benar.
+
+**O(1)** artinya waktunya tetap, nggak peduli datanya 10 atau 10 juta. Contoh: mengambil elemen pertama array.
+
+Di contoh nomor 1, c0 adalah biaya satu kali cek.
+~
+Besarkan suku kecilnya, jumlahkan, dan c langsung ketemu.
+en:
+Proving Big-Oh is like rounding up while shopping: call 18.50 simply 20. That is allowed, because we only want an upper limit.
+~
+The recipe always has three steps:
+
+1. Replace each small term by a bigger one until they all have the same shape.
+2. Add them. The multiplier is **c**.
+3. Note from which n the replacement is valid. That is **n₀**.
+
+Example 2 with numbers: T(n) = 3n² + 5n.
+
+1. For n > 1, n ≤ n², so 5n ≤ 5n².
+2. 3n² + 5n ≤ 3n² + 5n² = 8n². So c = 8.
+3. Valid for n > 1, so n₀ = 1. Check n = 10: 350 ≤ 800. True.
+
+**O(1)** means the time is fixed, whether there are 10 items or 10 million. Example: taking the first element of an array.
+
+In example 1, c0 is the cost of one check.
+~
+Enlarge the small terms, add them up, and c falls out.
+=== Big-Omega: Definition
+id:
+"Macet begini, minimal 1 jam." Bisa lebih lama, tapi nggak akan lebih cepat. Itu janji batas bawah, kebalikan dari "paling lama 30 menit".
+~
+| | Big-Oh | Big-Omega |
+|---|---|---|
+| Gambarnya | atap | lantai |
+| Tandanya | T(n) ≤ c·f(n) | T(n) ≥ c·g(n) |
+| Kalimatnya | "paling banyak segini" | "paling sedikit segini" |
+
+Contoh dengan T(n) = 3n + 5 dan c = 3, jadi lantainya 3n:
+
+- n = 1: 8 ≥ 3. Aman.
+- n = 100: 305 ≥ 300. Aman.
+
+3n + 5 selalu lebih besar dari 3n, jadi T(n) = Ω(n).
+
+Huruf **Ω** dibaca "omega". Slide memakai nama g(n), bukan f(n), hanya supaya nggak ketukar. Perannya sama: bentuk pembanding.
+~
+Big-Omega = lantai. Kerjanya nggak mungkin lebih sedikit dari ini.
+en:
+"With this traffic, at least an hour." It may take longer, but never less. That is a lower limit, the opposite of "30 minutes at most".
+~
+| | Big-Oh | Big-Omega |
+|---|---|---|
+| Picture | ceiling | floor |
+| Sign | T(n) ≤ c·f(n) | T(n) ≥ c·g(n) |
+| Sentence | "at most this much" | "at least this much" |
+
+Example with T(n) = 3n + 5 and c = 3, so the floor is 3n:
+
+- n = 1: 8 ≥ 3. Fine.
+- n = 100: 305 ≥ 300. Fine.
+
+3n + 5 is always bigger than 3n, so T(n) = Ω(n).
+
+The letter **Ω** is read "omega". The slide uses the name g(n) instead of f(n) only to keep them apart. Its role is the same: the shape we compare with.
+~
+Big-Omega = a floor. The work can't be less than this.
+=== Big-Omega: Worked Example
+id:
+Uangmu Rp50.000 ditambah receh yang belum dihitung. Kamu bisa langsung bilang "minimal Rp50.000" tanpa menghitung recehnya. Bukti batas bawah semudah itu.
+~
+Pakai angka: T(n) = 3n² + 5n, jadi c1 = 3 dan c2 = 5.
+
+1. 5n itu positif. Kalau dibuang, hasilnya pasti mengecil.
+2. Jadi 3n² + 5n ≥ 3n².
+3. Cocokkan dengan definisi T(n) ≥ c·g(n): c = 3 dan g(n) = n².
+
+Cek n = 10: 350 ≥ 300. Benar.
+
+Bandingkan caranya dengan Big-Oh:
+
+- **Big-Oh**: suku kecil *dibesarkan* (5n jadi 5n²).
+- **Big-Omega**: suku kecil *dibuang*.
+~
+Batas atas: besarkan. Batas bawah: buang yang positif.
+en:
+You have a 50 note plus some coins you haven't counted. You can say "at least 50" without counting the coins. A lower bound proof is that easy.
+~
+With numbers: T(n) = 3n² + 5n, so c1 = 3 and c2 = 5.
+
+1. 5n is positive. Dropping it can only make the result smaller.
+2. So 3n² + 5n ≥ 3n².
+3. Match with the definition T(n) ≥ c·g(n): c = 3 and g(n) = n².
+
+Check n = 10: 350 ≥ 300. True.
+
+Compare the method with Big-Oh:
+
+- **Big-Oh**: small terms are *enlarged* (5n becomes 5n²).
+- **Big-Omega**: small terms are *dropped*.
+~
+Upper bound: enlarge. Lower bound: drop what is positive.
+=== Theta Notation
+id:
+"Paling cepat 25 menit, paling lama 35 menit." Sekarang kamu tahu perkiraan yang benar-benar berguna, karena terjepit dari dua sisi.
+~
+**Θ** dibaca "theta". Syaratnya dua, dan **fungsinya harus sama**:
+
+1. T(n) = O(h(n)): ada atap berbentuk h(n).
+2. T(n) = Ω(h(n)): ada lantai berbentuk h(n).
+
+Contoh T(n) = 3n² + 5n dari dua slide sebelumnya:
+
+- Atap: 8n². Jadi O(n²).
+- Lantai: 3n². Jadi Ω(n²).
+- Dua-duanya n², jadi **Θ(n²)**.
+
+Tanda ⟺ di rumus dibaca "jika dan hanya jika": dua sisinya selalu benar bersamaan.
+
+Kalau cuma tahu O(n²) dan Ω(n), jepitannya masih longgar. T(n) bisa tumbuh seperti n, n log n, atau n². Belum bisa disebut Θ.
+~
+Theta = atap dan lantai berbentuk sama, jadi laju tumbuhnya ketahuan persis.
+en:
+"At least 25 minutes, at most 35." Now you have a really useful estimate, because it is squeezed from both sides.
+~
+**Θ** is read "theta". There are two conditions, and **the function must be the same**:
+
+1. T(n) = O(h(n)): there is a ceiling shaped like h(n).
+2. T(n) = Ω(h(n)): there is a floor shaped like h(n).
+
+Example, T(n) = 3n² + 5n from the earlier slides:
+
+- Ceiling: 8n². So O(n²).
+- Floor: 3n². So Ω(n²).
+- Both are n², so **Θ(n²)**.
+
+The sign ⟺ in the formula is read "if and only if": the two sides are always true together.
+
+If you only know O(n²) and Ω(n), the squeeze is still loose. T(n) may grow like n, n log n or n². You can't call it Θ yet.
+~
+Theta = ceiling and floor with the same shape, so the growth is known exactly.
+=== Simplifying Rule: Constant Rule
+id:
+Kapal kargo dan perahu dayung sama-sama melambat kalau muatannya dobel. "Berapa kali lebih mahal" itu urusan lain. Yang dilihat di sini cuma *bentuk* pertumbuhannya.
+~
+Kenapa pengali boleh dibuang? Lihat apa yang terjadi saat data **digandakan**:
+
+| Fungsi | n = 10 | n = 20 | naik berapa kali |
+|---|---|---|---|
+| n³ | 1.000 | 8.000 | 8 |
+| 3n³ | 3.000 | 24.000 | 8 |
+
+Angka 3 nggak mengubah "8 kali"-nya. Secara definisi juga beres: pengali 3 tinggal dimasukkan ke dalam **c** yang memang bebas dipilih.
+
+Aturan ini cuma untuk **pengali**. Pangkat nggak boleh dibuang: n³ dan n² tetap berbeda.
+~
+5n, 100n, 0,01n: semuanya O(n).
+en:
+A cargo ship and a rowing boat both slow down when their load doubles. "How many times more expensive" is another matter. Here we only look at the *shape* of the growth.
+~
+Why may we drop the multiplier? See what happens when the data **doubles**:
+
+| Function | n = 10 | n = 20 | goes up by |
+|---|---|---|---|
+| n³ | 1,000 | 8,000 | 8 times |
+| 3n³ | 3,000 | 24,000 | 8 times |
+
+The 3 doesn't change the "8 times". It also fits the definition: the multiplier 3 just goes into **c**, which we may choose freely.
+
+This rule is only for **multipliers**. You can't drop a power: n³ and n² stay different.
+~
+5n, 100n, 0.01n: all O(n).
+=== Simplifying Rule: Add Rule
+id:
+Kamu naik pesawat 12 jam, lalu jalan kaki 5 menit ke hotel. Kalau ditanya berapa lama perjalanannya, jawabannya "sekitar 12 jam". Yang besar menentukan.
+~
+**max(a, b)** artinya ambil yang lebih besar.
+
+Contoh 3n² + 2n + 4 langkah demi langkah:
+
+1. Ada tiga suku: 3n², 2n, dan 4.
+2. Yang paling cepat tumbuh: 3n². Simpan, buang sisanya.
+3. Buang pengali 3 dengan Aturan Konstanta. Hasil: O(n²).
+
+Cek dengan n = 1.000: 3n² = 3.000.000, 2n = 2.000, dan 4. Dua suku terakhir kurang dari 0,1% totalnya.
+
+Urutan dari lambat tumbuh ke cepat tumbuh, buat menentukan pemenangnya:
+
+1 → log n → n → n log n → n² → n³ → 2ⁿ → n!
+~
+Dijumlah: ambil yang paling cepat tumbuh saja.
+en:
+You fly for 12 hours, then walk 5 minutes to the hotel. If someone asks how long the trip took, you say "about 12 hours". The big part decides.
+~
+**max(a, b)** means take the larger one.
+
+3n² + 2n + 4 step by step:
+
+1. There are three terms: 3n², 2n and 4.
+2. The fastest-growing one is 3n². Keep it, drop the rest.
+3. Drop the multiplier 3 by the Constant Rule. Result: O(n²).
+
+Check with n = 1,000: 3n² = 3,000,000, 2n = 2,000, and 4. The last two are less than 0.1% of the total.
+
+The order from slow to fast growth, to decide the winner:
+
+1 → log n → n → n log n → n² → n³ → 2ⁿ → n!
+~
+In a sum, keep only the fastest-growing term.
+=== Other Rules: Transitive and Multiply
+id:
+Ani lebih pendek dari Budi, dan Budi lebih pendek dari Cici. Kamu langsung tahu Ani lebih pendek dari Cici. Itulah aturan transitif.
+~
+**Transitif** dengan contoh: 5n = O(n), dan n = O(n²). Jadi 5n = O(n²) juga. Benar, meskipun bukan yang paling ketat.
+
+**Perkalian** dengan contoh loop:
+
+- Loop luar jalan n kali: O(n).
+- Tiap putaran melakukan kerja log n: O(log n).
+- Total: n × log n = O(n log n).
+
+Untuk n = 1.024: 1.024 putaran × 10 kerja = 10.240 langkah.
+
+| Bentuk kode | Aturan | Hasil |
+|---|---|---|
+| loop A selesai, lalu loop B | penjumlahan | yang terbesar |
+| loop B di dalam loop A | perkalian | A × B |
+~
+Berurutan = ambil max. Bersarang = kalikan.
+en:
+Ani is shorter than Budi, and Budi is shorter than Cici. You know at once that Ani is shorter than Cici. That is the transitive rule.
+~
+**Transitive** by example: 5n = O(n), and n = O(n²). So 5n = O(n²) as well. True, though not the tightest.
+
+**Multiply** with a loop:
+
+- The outer loop runs n times: O(n).
+- Each pass does log n work: O(log n).
+- Total: n × log n = O(n log n).
+
+For n = 1,024: 1,024 passes × 10 work = 10,240 steps.
+
+| Shape of the code | Rule | Result |
+|---|---|---|
+| loop A finishes, then loop B | add | the larger one |
+| loop B inside loop A | multiply | A × B |
+~
+One after another = take the max. Nested = multiply.
+=== Code Example 1: Double Loop
+@img nested-grid.svg | [ADDED] n = 5: one cell per sum1++. 5 × 5 = 25. | [ADDED] n = 5: satu sel per sum1++. 5 × 5 = 25.
+id:
+Kelas berisi n orang, dan setiap orang menyalami n kursi satu per satu. Berapa total salamannya? n orang × n kursi.
+~
+Cara membaca kode untuk mencari Θ:
+
+1. **Cari baris paling dalam.** Di sini `sum1++`. Baris ini yang paling sering jalan.
+2. **Hitung loop dalam.** `j` dari 1 sampai n: n kali.
+3. **Hitung loop luar.** `i` dari 1 sampai n: n kali.
+4. **Kalikan** karena bersarang: n × n = n².
+5. **Sederhanakan.** c1n² + c2 → buang c2 → buang c1 → Θ(n²).
+
+**c1** = biaya satu `sum1++` beserta urusan loop-nya. **c2** = biaya baris `int sum1 = 0` yang cuma jalan sekali.
+
+Kenapa Θ dan bukan cuma O? Karena loop ini **selalu** jalan tepat n² kali. Nggak ada kasus hoki yang lebih cepat.
+~
+Cari baris terdalam, hitung berapa kali jalan, lalu sederhanakan.
+en:
+A class has n people, and each one touches n chairs one by one. How many touches in total? n people × n chairs.
+~
+How to read code to find Θ:
+
+1. **Find the innermost line.** Here it is `sum1++`. It runs most often.
+2. **Count the inner loop.** `j` from 1 to n: n times.
+3. **Count the outer loop.** `i` from 1 to n: n times.
+4. **Multiply** because they are nested: n × n = n².
+5. **Simplify.** c1n² + c2 → drop c2 → drop c1 → Θ(n²).
+
+**c1** = the cost of one `sum1++` with its loop overhead. **c2** = the cost of `int sum1 = 0`, which runs only once.
+
+Why Θ and not just O? Because this loop **always** runs exactly n² times. There is no lucky, faster case.
+~
+Find the innermost line, count how often it runs, then simplify.
+=== Code Example 2: Three Parts
+id:
+Menumpuk kaleng jadi segitiga: baris pertama 1 kaleng, baris kedua 2, baris ketiga 3. Totalnya kira-kira setengah dari kotak penuh.
+~
+Bedanya dengan contoh 1 cuma satu huruf: batas loop dalam `j <= i`, bukan `j <= n`. Coba n = 4:
+
+- i = 1: 1 kali
+- i = 2: 2 kali
+- i = 3: 3 kali
+- i = 4: 4 kali
+
+Total 1 + 2 + 3 + 4 = 10. Rumusnya: 4·5/2 = 10. Cocok.
+
+Kenapa Θ(n²)? n(n+1)/2 = ½n² + ½n. Buang ½n (suku kecil), lalu buang ½ (pengali). Sisanya n².
+
+Sekarang gabungkan tiga bagiannya, yang berurutan dan bukan bersarang:
+
+- `int sum = 0`: Θ(1)
+- loop ganda: Θ(n²)
+- loop k: Θ(n)
+
+Berurutan = ambil yang terbesar: **Θ(n²)**.
+~
+Setengah dari n² tetap n². Segitiga tumbuh secepat kotak.
+en:
+Stack cans in a triangle: 1 can in the first row, 2 in the second, 3 in the third. The total is roughly half of a full square.
+~
+Only one letter differs from example 1: the inner limit is `j <= i`, not `j <= n`. Try n = 4:
+
+- i = 1: 1 time
+- i = 2: 2 times
+- i = 3: 3 times
+- i = 4: 4 times
+
+Total 1 + 2 + 3 + 4 = 10. The formula: 4·5/2 = 10. It matches.
+
+Why Θ(n²)? n(n+1)/2 = ½n² + ½n. Drop ½n (the small term), then drop ½ (the multiplier). What is left is n².
+
+Now combine the three parts, which come one after another and are not nested:
+
+- `int sum = 0`: Θ(1)
+- double loop: Θ(n²)
+- loop k: Θ(n)
+
+One after another = take the largest: **Θ(n²)**.
+~
+Half of n² is still n². A triangle grows as fast as a square.
+=== Code Example 3: Doubling Loops
+id:
+Melipat kertas: 1 lapis, 2, 4, 8, 16. Cuma 4 lipatan sudah jadi 16 lapis. Karena dikali dua terus, jumlah langkahnya sedikit sekali.
+~
+`k *= 2` artinya k dikali 2. Untuk n = 16, k berisi 1, 2, 4, 8, 16: cuma **5 putaran**, yaitu log₂ 16 + 1.
+
+Bandingkan loop dalamnya:
+
+| k | bagian pertama (j sampai n) | bagian kedua (j sampai k) |
+|---|---|---|
+| 1 | 16 | 1 |
+| 2 | 16 | 2 |
+| 4 | 16 | 4 |
+| 8 | 16 | 8 |
+| 16 | 16 | 16 |
+| **Total** | **80** | **31** |
+
+- Bagian pertama: 5 putaran × 16 = log n × n → **Θ(n log n)**.
+- Bagian kedua: putaran terakhir saja 16, dan semua putaran sebelumnya digabung cuma 15. Totalnya selalu kurang dari 2n → **Θ(n)**.
+
+**Persamaan 2.8** adalah nomor rumus jumlah pangkat dua di slide atau bukunya.
+~
+Jangan asal mengalikan. Lihat dulu batas loop dalamnya n atau k.
+en:
+Folding paper: 1 layer, 2, 4, 8, 16. Only 4 folds already give 16 layers. Because it keeps doubling, very few steps are needed.
+~
+`k *= 2` means k is multiplied by 2. For n = 16, k takes the values 1, 2, 4, 8, 16: only **5 passes**, that is log₂ 16 + 1.
+
+Compare the inner loops:
+
+| k | first part (j up to n) | second part (j up to k) |
+|---|---|---|
+| 1 | 16 | 1 |
+| 2 | 16 | 2 |
+| 4 | 16 | 4 |
+| 8 | 16 | 8 |
+| 16 | 16 | 16 |
+| **Total** | **80** | **31** |
+
+- First part: 5 passes × 16 = log n × n → **Θ(n log n)**.
+- Second part: the last pass alone is 16, and all earlier passes together are only 15. The total is always below 2n → **Θ(n)**.
+
+**Equation 2.8** is the number of the powers-of-two sum formula in the slides or the book.
+~
+Don't multiply blindly. First check whether the inner limit is n or k.
+=== Searching: Unsorted vs Sorted
+id:
+Nyari satu buku di rak yang bukunya asal taruh: harus dilihat satu-satu. Kalau raknya urut abjad, kamu langsung jalan ke huruf yang benar.
+~
+Kenapa yang acak kena Θ(n)? Nilai 45 bisa ada di kotak mana pun. Sebelum kotak terakhir dibuka, kamu belum boleh bilang "nggak ada". Untuk 16 angka bisa sampai 16 kali cek.
+
+Tanda **O(?)** di slide adalah pertanyaan pancingan. Coba pikir dulu: di array yang urut, kamu buka kotak tengah dan isinya 41. Yang dicari 45. Kotak mana yang sekarang nggak perlu dibuka sama sekali?
+
+Jawabannya: semua kotak di kiri. Kalau 41 saja sudah lebih kecil dari 45, yang di kirinya lebih kecil lagi. Separuh pekerjaan hilang dengan **satu** kali cek. Slide berikutnya memakai ide ini.
+~
+Data acak memaksa cek semua. Data urut mengizinkan membuang separuh.
+en:
+Finding a book on a shelf where books are put anywhere: you must look at each one. If the shelf is alphabetical, you walk straight to the right letter.
+~
+Why does the unsorted case cost Θ(n)? 45 can be in any box. Until the last box is opened you may not say "it isn't there". For 16 numbers that can be 16 checks.
+
+The **O(?)** on the slide is a teaser. Think first: in a sorted array you open the middle box and it holds 41. You want 45. Which boxes no longer need opening at all?
+
+The answer: every box to the left. If 41 is already smaller than 45, those on its left are smaller still. Half the work is gone after **one** check. The next slide uses this idea.
+~
+Unsorted data forces you to check everything. Sorted data lets you throw away half.
+=== Binary Search
+@demo ds-binary
+id:
+Tebak angka 1 sampai 100, dan temanmu cuma bilang "kebesaran" atau "kekecilan". Tebakan pertama yang pintar: 50. Separuh kemungkinan langsung gugur.
+~
+Arti nama di kodenya:
+
+- **l** = batas kiri, **r** = batas kanan. Yang dicari selalu berada **di antara** keduanya.
+- **i** = kotak tengah yang sedang dicek.
+- `(l+r)/2` dibulatkan ke bawah, misalnya (3+8)/2 = 5.
+
+Contoh kecil: [10, 20, 30, 40, 50], cari 40. Awalnya l = −1 dan r = 5.
+
+1. i = (−1+5)/2 = 2, isinya 30. 40 lebih besar, buang kiri: l = 2.
+2. i = (2+5)/2 = 3, isinya 40. Ketemu di kotak 3.
+
+Kalau yang dicari 35:
+
+1. i = 2, isinya 30. 35 lebih besar: l = 2.
+2. i = 3, isinya 40. 35 lebih kecil: r = 3.
+3. Sekarang l + 1 == r, nggak ada kotak di antaranya. Kembalikan n = 5, tanda "nggak ada". Kotak nomor 5 memang nggak ada, karena nomor terakhir 4.
+~
+Cek tengah, buang separuh, ulangi. Syaratnya datanya harus urut.
+en:
+Guess a number from 1 to 100 while your friend only says "too high" or "too low". The smart first guess is 50. Half of the possibilities are gone at once.
+~
+What the names in the code mean:
+
+- **l** = left border, **r** = right border. What you look for is always **between** them.
+- **i** = the middle box being checked.
+- `(l+r)/2` is rounded down, for example (3+8)/2 = 5.
+
+A small example: [10, 20, 30, 40, 50], search 40. At the start l = −1 and r = 5.
+
+1. i = (−1+5)/2 = 2, it holds 30. 40 is bigger, drop the left: l = 2.
+2. i = (2+5)/2 = 3, it holds 40. Found in box 3.
+
+If you search 35:
+
+1. i = 2, it holds 30. 35 is bigger: l = 2.
+2. i = 3, it holds 40. 35 is smaller: r = 3.
+3. Now l + 1 == r, no box is left between them. Return n = 5, the sign for "not there". There is no box number 5, because the last number is 4.
+~
+Check the middle, drop half, repeat. The data must be sorted.
+=== Binary Search: Analysis
+id:
+Sobek kertas jadi dua, buang satu, sobek lagi yang tersisa. Kertas selebar 1.024 cm habis jadi 1 cm hanya dalam 10 kali sobek.
+~
+Rumus **T(n) = T(n/2) + c** dibaca: "waktu untuk n data = waktu untuk separuhnya, ditambah satu kali cek". Rumus yang memakai dirinya sendiri disebut **rekurensi**.
+
+Buka pelan-pelan untuk n = 16:
+
+1. T(16) = T(8) + c
+2. T(8) = T(4) + c
+3. T(4) = T(2) + c
+4. T(2) = T(1) + c
+5. T(1) = c
+
+Dijumlahkan ada 5 buah c. Itu c·(4 + 1) = c·(log₂ 16 + 1).
+
+| n | sequential, terburuk | binary, terburuk |
+|---|---|---|
+| 16 | 16 | 5 |
+| 1.024 | 1.024 | 11 |
+| 1.048.576 | 1.048.576 | 21 |
+
+Data naik 1.000 kali lipat, binary search cuma tambah 10 kali cek.
+~
+Dibagi dua terus = log n. Itu alasan binary search cepat sekali.
+en:
+Tear a sheet of paper in two, throw one half away, tear the rest again. A sheet 1,024 cm wide is down to 1 cm after only 10 tears.
+~
+The formula **T(n) = T(n/2) + c** reads: "the time for n items = the time for half of them, plus one check". A formula that uses itself is called a **recurrence**.
+
+Open it slowly for n = 16:
+
+1. T(16) = T(8) + c
+2. T(8) = T(4) + c
+3. T(4) = T(2) + c
+4. T(2) = T(1) + c
+5. T(1) = c
+
+That adds up to 5 c's. It is c·(4 + 1) = c·(log₂ 16 + 1).
+
+| n | sequential, worst | binary, worst |
+|---|---|---|
+| 16 | 16 | 5 |
+| 1,024 | 1,024 | 11 |
+| 1,048,576 | 1,048,576 | 21 |
+
+With 1,000 times more data, binary search needs only 10 more checks.
+~
+Halving again and again = log n. That is why binary search is so fast.
+=== Analyzing Problems, Not Just Algorithms
+id:
+Rekor lari 100 meter putra 9,58 detik. Itu batas atas: "kita tahu manusia bisa secepat ini". Batas bawahnya lain: "manusia mana pun, sampai kapan pun, nggak mungkin di bawah sekian detik". Yang kedua jauh lebih susah dibuktikan.
+~
+Bedakan dulu dua kata ini:
+
+- **Masalah** = tugasnya. Contoh: mengurutkan angka.
+- **Algoritma** = salah satu cara mengerjakannya. Contoh: bubble sort.
+
+| Batas untuk masalah | Artinya | Cara menunjukkannya |
+|---|---|---|
+| Atas | ada algoritma yang sanggup secepat ini | cukup tunjukkan satu algoritma |
+| Bawah | semua algoritma butuh minimal segini | harus berlaku untuk semua, termasuk yang belum ditemukan |
+
+Kalau batas atas dan bawah bertemu, selesai: algoritma itu sudah yang terbaik dari sisi laju pertumbuhan. Slide berikutnya memberi contohnya.
+~
+Batas atas: "sudah bisa secepat ini". Batas bawah: "nggak akan pernah bisa lebih cepat dari ini".
+en:
+The men's 100 metre record is 9.58 seconds. That is an upper bound: "we know a human can be this fast". The lower bound is different: "no human, ever, can go below so many seconds". The second is much harder to prove.
+~
+First separate two words:
+
+- **Problem** = the task. Example: sorting numbers.
+- **Algorithm** = one way of doing it. Example: bubble sort.
+
+| Bound for the problem | Meaning | How to show it |
+|---|---|---|
+| Upper | some algorithm manages this speed | show just one algorithm |
+| Lower | every algorithm needs at least this | must hold for all of them, even undiscovered ones |
+
+When the upper and lower bounds meet, we are done: that algorithm already has the best possible growth rate. The next slide gives an example.
+~
+Upper bound: "we can already do it this fast". Lower bound: "it can never be done faster than this".
+=== Example: The Sorting Problem
+id:
+Perlombaan mengurutkan: bubble sort finis duluan dengan n², lalu mergesort memecahkan rekor dengan n log n. Kemudian ada yang membuktikan garis itu nggak bisa dilewati lagi.
+~
+Ikuti ceritanya:
+
+1. Bubble sort bisa O(n²). Jadi batas atas masalahnya O(n²).
+2. Mergesort bisa O(n log n). Rekor baru, batas atas turun jadi **O(n log n)**.
+3. Ada bukti bahwa mengurutkan butuh minimal n log n: batas bawah **Ω(n log n)**.
+4. Atap dan lantai bertemu, jadi masalah sorting adalah **Θ(n log n)**.
+
+Seberapa besar bedanya? Untuk n = 1.024:
+
+- n² = 1.048.576
+- n log₂ n = 10.240, sekitar 100 kali lebih sedikit
+
+Nama-nama sort ini nggak perlu dihafal cara kerjanya sekarang. Semuanya dibahas di bab 7.
+~
+Sorting: atapnya n log n, lantainya n log n. Rekornya sudah mentok.
+en:
+A sorting race: bubble sort finishes first with n², then mergesort breaks the record with n log n. After that someone proves the line can't be crossed any more.
+~
+Follow the story:
+
+1. Bubble sort manages O(n²). So the problem's upper bound is O(n²).
+2. Mergesort manages O(n log n). A new record, and the upper bound drops to **O(n log n)**.
+3. There is a proof that sorting needs at least n log n: the lower bound **Ω(n log n)**.
+4. Ceiling and floor meet, so the sorting problem is **Θ(n log n)**.
+
+How big is the difference? For n = 1,024:
+
+- n² = 1,048,576
+- n log₂ n = 10,240, about 100 times less
+
+You don't need to know how these sorts work yet. Chapter 7 covers them all.
+~
+Sorting: the ceiling is n log n and so is the floor. The record can't be beaten.

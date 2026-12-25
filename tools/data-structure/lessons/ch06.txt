@@ -1,0 +1,267 @@
+=== General Trees
+@img gtree-exam-b.svg | The example: A has 3 children, B has 5. | Contohnya: A punya 3 anak, B punya 5.
+id:
+
+~
+**General tree** = pohon umum. Bedanya dengan binary tree cuma satu: jumlah anaknya bebas.
+
+Masalah barunya: kalau jumlah anak bebas, berapa pointer yang harus disiapkan di tiap node? Siapkan 5, percuma untuk node tanpa anak, dan kurang untuk node dengan 50 anak.
+
+Solusi GTNode: cukup dua pertanyaan.
+
+- `leftmostChild()` = "siapa anak pertamamu (paling kiri)?"
+- `rightSibling()` = "siapa saudara di sebelah kananmu?"
+
+**Sibling** = saudara, node dengan parent yang sama. Untuk mendatangi semua anak B: tanya anak pertama, dapat D. Tanya D saudaranya, dapat E. Tanya E, dapat G. Lalu H, lalu I, lalu nggak ada lagi.
+
+**Forest** = hutan, kumpulan beberapa pohon.
+~
+Anak bebas jumlahnya. Cukup tahu "anak pertama" dan "saudara kanan" untuk sampai ke semua node.
+en:
+
+~
+A **general tree** differs from a binary tree in one way: the number of children is free.
+
+The new problem: if the number is free, how many pointers should each node have? Prepare 5 and it is a waste for a node with none and too few for a node with 50.
+
+GTNode's solution needs only two questions:
+
+- `leftmostChild()` = "who is your first (leftmost) child?"
+- `rightSibling()` = "who is the brother or sister on your right?"
+
+**Sibling** = a node with the same parent. To visit all of B's children: ask for the first child, get D. Ask D for its sibling, get E. Ask E, get G. Then H, then I, then no one.
+
+**Forest** = a group of several trees.
+~
+Any number of children. "First child" and "right sibling" are enough to reach every node.
+=== Traversing a General Tree
+id:
+
+~
+Aturannya sama dengan binary tree, cuma anaknya bisa lebih dari dua. Ikuti pohon di gambar:
+
+**Preorder** (sebut diri sendiri dulu):
+
+1. Sebut A. Lanjut ke anak pertamanya, B.
+2. Sebut B. Lalu semua anaknya: D, E, G, H, I.
+3. Cabang B selesai. Sebut C, lalu F.
+
+**Postorder** (sebut diri sendiri paling akhir):
+
+1. Mulai dari A, tapi A menunggu. Masuk ke B, B juga menunggu.
+2. Sebut anak-anak B: D, E, G, H, I. Baru sebut B.
+3. Sebut C, sebut F, dan terakhir A.
+
+Ciri untuk mengecek jawabanmu: root selalu **pertama** di preorder dan **terakhir** di postorder.
+~
+Preorder: orang tua dulu. Postorder: anak-anak dulu.
+en:
+
+~
+The rules are the same as for a binary tree, only there may be more than two children. Follow the tree in the picture:
+
+**Preorder** (name yourself first):
+
+1. Say A. Go to its first child, B.
+2. Say B. Then all its children: D, E, G, H, I.
+3. B's branch is done. Say C, then F.
+
+**Postorder** (name yourself last):
+
+1. Start at A, but A waits. Enter B, B waits too.
+2. Say B's children: D, E, G, H, I. Only now say B.
+3. Say C, say F, and finally A.
+
+A way to check your answer: the root is always **first** in preorder and **last** in postorder.
+~
+Preorder: parent first. Postorder: children first.
+=== Parent Pointer Representation
+@img parent-array.svg | Array on top, the tree it describes below. Each box holds the index of its parent. | Array di atas, pohon yang digambarkannya di bawah. Tiap kotak berisi indeks parent-nya.
+id:
+
+~
+Baca array [−1, 0, 0, 1] sebagai jawaban dari "siapa bosmu?":
+
+| Node | Isi kotak | Artinya |
+|---|---|---|
+| 0 | −1 | nggak punya bos, saya root |
+| 1 | 0 | bos saya 0 |
+| 2 | 0 | bos saya 0 |
+| 3 | 1 | bos saya 1 |
+
+Satu pohon utuh tersimpan di satu array kecil, tanpa pointer ke anak.
+
+**Disjoint sets** = kelompok-kelompok yang anggotanya nggak tumpang tindih, misalnya grup diskusi di kelas: satu orang cuma di satu grup. Root-nya berfungsi sebagai nama grup. Dua orang satu grup kalau root-nya sama.
+~
+Tiap node cuma tahu parent-nya. Naik terus sampai −1, itulah root.
+en:
+
+~
+Read the array [−1, 0, 0, 1] as answers to "who is your boss?":
+
+| Node | Content | Meaning |
+|---|---|---|
+| 0 | −1 | no boss, I am the root |
+| 1 | 0 | my boss is 0 |
+| 2 | 0 | my boss is 0 |
+| 3 | 1 | my boss is 1 |
+
+A whole tree fits in one small array, without pointers to children.
+
+**Disjoint sets** = groups whose members don't overlap, like discussion groups in class: each person is in one group only. The root acts as the group's name. Two people are in the same group if their roots are the same.
+~
+Each node only knows its parent. Go up until −1, that is the root.
+=== UNION/FIND
+@img union-find.svg | 1: two separate sets. 2: after UNION, 3 hangs under 0. 3: after FIND(4) with path compression, 4 points straight to 0. | 1: dua kelompok terpisah. 2: setelah UNION, 3 menggantung di bawah 0. 3: setelah FIND(4) dengan path compression, 4 langsung menunjuk 0.
+id:
+
+~
+Cuma ada dua perintah:
+
+- **FIND(x)** = "x ada di kelompok mana?" Jawabannya root dari x.
+- **UNION(x, y)** = "gabungkan kelompok x dan y". Satu root digantung di bawah root lain.
+
+Dua trik supaya FIND tetap cepat:
+
+1. **Weighted union** (gabungan berbobot): kelompok kecil masuk ke bawah yang besar. Kalau dibalik, semua anggota kelompok besar jadi satu tingkat lebih jauh dari root.
+2. **Path compression** (pemendekan jalur): sesudah susah payah naik ke root, simpan jalan pintasnya. Node yang dilewati langsung ditempel ke root.
+
+Di kode, `FIND` naik dengan loop. `FIND_PC` naik dengan rekursi, dan saat kembali turun dia mengisi `array[curr]` dengan root. Baris itulah yang membuat jalan pintasnya.
+~
+FIND naik ke root. UNION menggantung yang kecil di bawah yang besar.
+en:
+
+~
+There are only two commands:
+
+- **FIND(x)** = "which group is x in?" The answer is x's root.
+- **UNION(x, y)** = "join the groups of x and y". One root is hung under the other.
+
+Two tricks keep FIND fast:
+
+1. **Weighted union**: the small group goes under the big one. The other way round, every member of the big group would be one level further from the root.
+2. **Path compression**: after the effort of climbing to the root, save the shortcut. The nodes you passed are attached directly to the root.
+
+In the code, `FIND` climbs with a loop. `FIND_PC` climbs with recursion, and on the way back it fills `array[curr]` with the root. That line creates the shortcut.
+~
+FIND climbs to the root. UNION hangs the small one under the big one.
+=== Left-Child / Right-Sibling
+id:
+
+~
+Ini cara mengubah pohon umum jadi binary tree. Kerjakan di kertas dengan tiga langkah:
+
+1. Untuk tiap node, **pertahankan garis ke anak pertamanya saja**. Hapus garis ke anak lainnya.
+2. **Sambungkan saudara** berderet dari kiri ke kanan.
+3. Baca ulang: garis ke bawah = **kiri**, garis ke samping = **kanan**.
+
+Untuk contoh ini:
+
+| Node | Kiri (anak pertama) | Kanan (saudara berikutnya) |
+|---|---|---|
+| A | B | kosong |
+| B | D | C |
+| C | kosong | F |
+| D | kosong | E |
+| E | kosong | G |
+
+Jebakannya: di hasil akhir, C kelihatan seperti anak B. Di pohon aslinya mereka bersaudara. Pointer kanan **selalu** berarti saudara, bukan anak.
+~
+Kiri = anak pertama. Kanan = saudara berikutnya.
+en:
+
+~
+This turns a general tree into a binary tree. Do it on paper in three steps:
+
+1. For each node, **keep only the line to its first child**. Erase the lines to the other children.
+2. **Connect the siblings** in a row from left to right.
+3. Read it again: a line down = **left**, a line sideways = **right**.
+
+For this example:
+
+| Node | Left (first child) | Right (next sibling) |
+|---|---|---|
+| A | B | empty |
+| B | D | C |
+| C | empty | F |
+| D | empty | E |
+| E | empty | G |
+
+The trap: in the result, C looks like a child of B. In the original tree they are siblings. A right pointer **always** means sibling, not child.
+~
+Left = first child. Right = next sibling.
+=== Sequential Representation
+@img seq-tree.svg | The tree described by RAC)D)E))BF))). | Pohon yang digambarkan RAC)D)E))BF))).
+id:
+
+~
+Huruf = "masuk ke node ini". Kurung tutup `)` = "node ini selesai, naik ke parent-nya".
+
+Baca `R A C ) D ) E ) ) B F ) ) )` sambil mencatat jalurnya:
+
+| Baca | Yang terjadi | Sekarang di |
+|---|---|---|
+| R | mulai dari root | R |
+| A | anak R | A |
+| C | anak A | C |
+| ) | C selesai | A |
+| D ) | D masuk lalu selesai | A |
+| E ) | E masuk lalu selesai | A |
+| ) | A selesai | R |
+| B | anak R | B |
+| F ) | F masuk lalu selesai | B |
+| ) | B selesai | R |
+| ) | R selesai | tamat |
+
+Cek cepat: 7 huruf dan 7 kurung tutup. Harus selalu sama, karena tiap node masuk sekali dan selesai sekali.
+~
+Huruf = masuk. `)` = selesai, naik satu tingkat.
+en:
+
+~
+A letter = "enter this node". A closing bracket `)` = "this node is done, go up to its parent".
+
+Read `R A C ) D ) E ) ) B F ) ) )` and track where you are:
+
+| Read | What happens | Now at |
+|---|---|---|
+| R | start at the root | R |
+| A | child of R | A |
+| C | child of A | C |
+| ) | C is done | A |
+| D ) | D enters and is done | A |
+| E ) | E enters and is done | A |
+| ) | A is done | R |
+| B | child of R | B |
+| F ) | F enters and is done | B |
+| ) | B is done | R |
+| ) | R is done | finished |
+
+Quick check: 7 letters and 7 closing brackets. They must always match, because every node enters once and is done once.
+~
+Letter = enter. `)` = done, one level up.
+=== Chapter 6 Cheat Sheet
+id:
+Bab 6 sebenarnya cuma satu pertanyaan: "kalau anaknya bebas, nyimpannya gimana?" Ada tiga jawaban.
+~
+| Cara menyimpan | Yang disimpan | Bagus untuk | Jelek untuk |
+|---|---|---|---|
+| Parent pointer | indeks parent | "satu kelompok nggak?" | menyebut semua anak |
+| LC/RS | anak pertama + saudara kanan | menjelajah pohon | naik ke parent |
+| Sequential | deretan huruf dan `)` | menyimpan ke disk | mencari satu node |
+
+Satu fakta yang gampang jadi soal: **inorder dari LC/RS = postorder pohon aslinya**, dan preorder-nya sama persis. Coba buktikan sendiri dengan pohon A di slide sebelumnya. Hasil inorder-nya harus D E G H I B C F A.
+~
+Tiga cara menyimpan, masing-masing jago di satu hal.
+en:
+Chapter 6 is really one question: "if the number of children is free, how do we store it?" There are three answers.
+~
+| Way of storing | What is kept | Good for | Bad for |
+|---|---|---|---|
+| Parent pointer | index of the parent | "same group or not?" | listing all children |
+| LC/RS | first child + right sibling | walking through the tree | going up to the parent |
+| Sequential | letters and `)` in a row | saving to disk | finding one node |
+
+One fact that easily becomes a question: **the inorder of LC/RS = the postorder of the original tree**, and the preorders are identical. Prove it yourself with tree A from the earlier slide. The inorder must come out as D E G H I B C F A.
+~
+Three ways of storing, each good at one thing.

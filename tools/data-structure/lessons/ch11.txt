@@ -1,0 +1,527 @@
+=== Graph Terms
+@img graph-terms.svg | Left: undirected path A–B–C. Middle: a directed cycle A→B→C→A. Right: a weighted graph. | Kiri: path tak berarah A–B–C. Tengah: cycle berarah A→B→C→A. Kanan: graph berbobot.
+id:
+
+~
+| Istilah | Artinya | Contoh kota |
+|---|---|---|
+| **Vertex** (titik), jamak vertices | bendanya | kota |
+| **Edge** (garis) | hubungan antar dua titik | jalan |
+| **Directed** (berarah) | cuma satu arah | jalan satu arah |
+| **Weight** (bobot) | biaya di garisnya | jarak |
+| **Path** | rute dari titik ke titik | A ke B ke C |
+| **Cycle** | rute yang kembali ke awal | A ke B ke C ke A |
+
+Simbolnya: **V** = himpunan titik, **E** = himpunan garis. Tanda **|V|** artinya *banyaknya* titik, dan **|E|** banyaknya garis. Di contoh, |V| = 3 dan |E| = 2.
+
+**DAG** = Directed Acyclic Graph: berarah dan nggak ada cycle. Contohnya mata kuliah prasyarat: kalau A syarat B dan B syarat A, kamu nggak akan pernah bisa mulai.
+
+Tree sebenarnya graph juga, yaitu yang terhubung dan nggak punya cycle.
+~
+Graph = titik dan garis. |V| banyaknya titik, |E| banyaknya garis.
+en:
+
+~
+| Term | Meaning | City example |
+|---|---|---|
+| **Vertex**, plural vertices | the thing | a city |
+| **Edge** | a link between two vertices | a road |
+| **Directed** | one way only | a one-way street |
+| **Weight** | the cost written on an edge | the distance |
+| **Path** | a route from vertex to vertex | A to B to C |
+| **Cycle** | a route that returns to its start | A to B to C to A |
+
+The symbols: **V** = the set of vertices, **E** = the set of edges. **|V|** means *how many* vertices, and **|E|** how many edges. In the example |V| = 3 and |E| = 2.
+
+**DAG** = Directed Acyclic Graph: directed, with no cycle. Course prerequisites are an example: if A requires B and B requires A, you could never start.
+
+A tree is really a graph too, one that is connected and has no cycle.
+~
+A graph = points and lines. |V| counts the points, |E| counts the lines.
+=== Degrees and the Handshake Lemma
+id:
+
+~
+**Degree** (derajat) = berapa garis yang menempel di satu titik. **Lemma** = fakta kecil yang sudah dibuktikan dan dipakai untuk membuktikan hal lain. Tanda **∈** = "anggota dari", jadi Σ dengan v ∈ V artinya jumlahkan untuk semua titik.
+
+Hitung untuk graph dengan garis A–B, A–C, A–D, B–C:
+
+| Titik | Garisnya | Degree |
+|---|---|---|
+| A | B, C, D | 3 |
+| B | A, C | 2 |
+| C | A, B | 2 |
+| D | A | 1 |
+
+Jumlah = 8, dan garisnya ada 4. Benar, 8 = 2 × 4.
+
+Soal hutan di contoh: tree dengan k titik punya k − 1 garis, karena tiap titik selain root punya satu garis ke atas. Dua tree berarti dua root, jadi 2024 − 2 = 2022 garis.
+
+**Simple graph** = paling banyak satu garis per pasangan, dan nggak ada garis dari titik ke dirinya sendiri. Karena ada n(n−1)/2 pasangan, itulah jumlah garis maksimalnya. **K4** = graph 4 titik yang semuanya saling terhubung: 4·3/2 = 6 garis.
+~
+Tiap garis dihitung dua kali, sekali dari tiap ujung.
+en:
+
+~
+**Degree** = how many edges touch a vertex. **Lemma** = a small proven fact used to prove other things. The sign **∈** = "is a member of", so Σ with v ∈ V means add up over all vertices.
+
+Count for a graph with edges A–B, A–C, A–D, B–C:
+
+| Vertex | Its edges | Degree |
+|---|---|---|
+| A | B, C, D | 3 |
+| B | A, C | 2 |
+| C | A, B | 2 |
+| D | A | 1 |
+
+The sum is 8 and there are 4 edges. Correct, 8 = 2 × 4.
+
+About the two trees in the example: a tree with k vertices has k − 1 edges, because every vertex except the root has one edge going up. Two trees have two roots, so 2024 − 2 = 2022 edges.
+
+**Simple graph** = at most one edge per pair, and no edge from a vertex to itself. Since there are n(n−1)/2 pairs, that is the maximum number of edges. **K4** = 4 vertices all connected to each other: 4·3/2 = 6 edges.
+~
+Every edge is counted twice, once from each end.
+=== Adjacency Matrix vs Adjacency List
+@img adjacency.svg | The same graph (A–B, A–C, D alone) as a matrix with 16 cells and as four short lists. | Graph yang sama (A–B, A–C, D sendirian) sebagai matrix 16 sel dan sebagai empat list pendek.
+id:
+
+~
+**Adjacent** = bertetangga, terhubung langsung oleh satu garis. Ada dua cara mencatat siapa bertetangga dengan siapa.
+
+**Matrix**: tabel. Baris i, kolom j berisi 1 kalau ada garis dari i ke j, dan 0 kalau nggak ada. Garis A–B dicatat dua kali, di (A, B) dan (B, A), karena bisa dilewati dari dua arah.
+
+**List**: tiap titik cuma mencatat tetangganya sendiri.
+
+Bandingkan untuk 1.000 orang yang masing-masing punya 10 teman:
+
+| | Matrix | List |
+|---|---|---|
+| Yang disimpan | 1.000 × 1.000 = 1.000.000 sel | 1.000 list, total 10.000 isi |
+| "Apakah i teman j?" | lihat satu sel, langsung | baca list i |
+| "Sebutkan semua teman i" | periksa 1.000 sel | baca 10 isi |
+
+**Sparse** (jarang) = garisnya sedikit → list. **Dense** (rapat) = hampir semua terhubung → matrix nggak rugi.
+~
+Matrix = tabel semua pasangan. List = tiap titik mencatat tetangganya saja.
+en:
+
+~
+**Adjacent** = neighbours, connected directly by one edge. There are two ways to write down who is next to whom.
+
+**Matrix**: a table. Row i, column j holds 1 if there is an edge from i to j, and 0 if not. The edge A–B is written twice, at (A, B) and (B, A), because you can go either way.
+
+**List**: each vertex only writes down its own neighbours.
+
+Compare for 1,000 people with 10 friends each:
+
+| | Matrix | List |
+|---|---|---|
+| What is stored | 1,000 × 1,000 = 1,000,000 cells | 1,000 lists, 10,000 entries in total |
+| "Is i a friend of j?" | look at one cell, instantly | read i's list |
+| "Name all friends of i" | check 1,000 cells | read 10 entries |
+
+**Sparse** = few edges → list. **Dense** = almost everything is connected → a matrix wastes little.
+~
+Matrix = a table of all pairs. List = each vertex notes only its neighbours.
+=== Depth-First Search
+@demo ds-dfs
+id:
+
+~
+**DFS** = dalam dulu. Aturannya dua:
+
+1. Masuk ke tetangga pertama yang **belum dikunjungi**, dan langsung lanjut dari sana.
+2. Kalau semua tetangganya sudah dikunjungi, **mundur** (backtrack) ke titik sebelumnya.
+
+Ikuti contoh dari v1, tetangga dicek dari nomor kecil:
+
+| Di titik | Tetangganya | Langkah |
+|---|---|---|
+| 1 | 2, 3 | ke 2 |
+| 2 | 1, 4, 5 | 1 sudah, ke 4 |
+| 4 | 2, 8 | 2 sudah, ke 8 |
+| 8 | 4, 6 | 4 sudah, ke 6 |
+| 6 | 3, 5, 7, 8 | ke 3 |
+| 3 | 1, 6, 7 | 1 dan 6 sudah, ke 7 |
+| 7 | 3, 6 | semua sudah, mundur ke 3, lalu ke 6 |
+| 6 | 5 belum | ke 5, selesai |
+
+**Mark** (tanda) = catatan "sudah dikunjungi". Tanpa itu, 1 → 2 → 1 → 2 berputar selamanya. Di kode, `setMark` memberi tanda, lalu loop mencoba tiap tetangga `w` dan memanggil DFS lagi kalau belum ditandai.
+~
+DFS: masuk sedalam mungkin, mentok, mundur, coba jalan lain.
+en:
+
+~
+**DFS** = deep first. Two rules:
+
+1. Go to the first **unvisited** neighbour and carry on from there at once.
+2. If all neighbours are visited, **back up** to the previous vertex (backtrack).
+
+Follow the example from v1, checking neighbours from small to large:
+
+| At vertex | Its neighbours | Step |
+|---|---|---|
+| 1 | 2, 3 | to 2 |
+| 2 | 1, 4, 5 | 1 is done, to 4 |
+| 4 | 2, 8 | 2 is done, to 8 |
+| 8 | 4, 6 | 4 is done, to 6 |
+| 6 | 3, 5, 7, 8 | to 3 |
+| 3 | 1, 6, 7 | 1 and 6 are done, to 7 |
+| 7 | 3, 6 | all done, back to 3, then to 6 |
+| 6 | 5 is not done | to 5, finished |
+
+A **mark** = the note "already visited". Without it, 1 → 2 → 1 → 2 would go round forever. In the code, `setMark` leaves the mark, then the loop tries each neighbour `w` and calls DFS again if it is unmarked.
+~
+DFS: go as deep as you can, get stuck, back up, try another way.
+=== Breadth-First Search
+@demo ds-bfs
+id:
+
+~
+**BFS** = melebar dulu: selesaikan semua yang berjarak 1, lalu semua yang berjarak 2, dan seterusnya.
+
+Caranya memakai antrean (queue dari bab 4):
+
+| Keluar antrean | Tetangga baru yang masuk | Isi antrean |
+|---|---|---|
+| | 1 | 1 |
+| 1 | 2, 3 | 2, 3 |
+| 2 | 4, 5 | 3, 4, 5 |
+| 3 | 6, 7 | 4, 5, 6, 7 |
+| 4 | 8 | 5, 6, 7, 8 |
+| 5, 6, 7, 8 | nggak ada | kosong |
+
+Urutan keluar: 1, 2, 3, 4, 5, 6, 7, 8.
+
+Titik ditandai saat **masuk** antrean, bukan saat keluar. Kalau tidak, titik 6 bisa masuk beberapa kali.
+
+Mau tahu rute terpendek ke 8? Catat siapa yang memasukkan tiap titik: 8 dimasukkan oleh 4, 4 oleh 2, 2 oleh 1. Dibaca terbalik: 1 → 2 → 4 → 8, 3 garis. Ini terpendek dalam **jumlah garis**. Kalau garisnya punya bobot, pakai Dijkstra.
+~
+BFS: yang dekat dulu, pakai antrean. Dapat rute dengan garis paling sedikit.
+en:
+
+~
+**BFS** = wide first: finish everything at distance 1, then everything at distance 2, and so on.
+
+It uses a waiting line (the queue from chapter 4):
+
+| Leaves the queue | New neighbours that join | Queue holds |
+|---|---|---|
+| | 1 | 1 |
+| 1 | 2, 3 | 2, 3 |
+| 2 | 4, 5 | 3, 4, 5 |
+| 3 | 6, 7 | 4, 5, 6, 7 |
+| 4 | 8 | 5, 6, 7, 8 |
+| 5, 6, 7, 8 | none | empty |
+
+Order of leaving: 1, 2, 3, 4, 5, 6, 7, 8.
+
+A vertex is marked when it **joins** the queue, not when it leaves. Otherwise vertex 6 could join several times.
+
+Want the shortest route to 8? Note who brought each vertex in: 8 by 4, 4 by 2, 2 by 1. Read backwards: 1 → 2 → 4 → 8, 3 edges. This is the shortest in **number of edges**. If the edges have weights, use Dijkstra.
+~
+BFS: near ones first, with a queue. It gives the route with the fewest edges.
+=== Topological Sort
+@img topo.svg | a before b and c, both before d. | a sebelum b dan c, keduanya sebelum d.
+id:
+
+~
+**Topological sort** = menyusun urutan kerja supaya nggak ada yang dikerjakan sebelum syaratnya selesai. Mirip memakai kaus kaki sebelum sepatu.
+
+**In-degree** = jumlah panah yang **masuk** ke satu titik, alias berapa syarat yang belum terpenuhi. In-degree 0 = siap dikerjakan.
+
+| Ambil | a | b | c | d |
+|---|---|---|---|---|
+| awal | 0 | 1 | 1 | 2 |
+| a | selesai | 0 | 0 | 2 |
+| b | | selesai | 0 | 1 |
+| c | | | selesai | 0 |
+| d | | | | selesai |
+
+Urutannya a, b, c, d. Urutan a, c, b, d juga benar, karena b dan c sama-sama siap. Jadi jawabannya bisa lebih dari satu.
+
+Kalau ada cycle, misalnya x butuh y dan y butuh x, dua-duanya nggak pernah sampai 0. Prosesnya berhenti padahal masih ada titik tersisa. Itulah tanda ada cycle.
+~
+Ambil yang syaratnya sudah 0, coret panahnya, ulangi.
+en:
+
+~
+**Topological sort** = arranging jobs so that none is done before its requirements. Like socks before shoes.
+
+**In-degree** = the number of arrows **coming into** a vertex, that is, how many requirements are still open. In-degree 0 = ready.
+
+| Take | a | b | c | d |
+|---|---|---|---|---|
+| start | 0 | 1 | 1 | 2 |
+| a | done | 0 | 0 | 2 |
+| b | | done | 0 | 1 |
+| c | | | done | 0 |
+| d | | | | done |
+
+The order is a, b, c, d. The order a, c, b, d is right too, because b and c are both ready. So there can be more than one answer.
+
+If there is a cycle, say x needs y and y needs x, neither ever reaches 0. The process stops while some vertices are left. That is the sign of a cycle.
+~
+Take one with 0 open requirements, cross out its arrows, repeat.
+=== Dijkstra's Shortest Paths
+@demo ds-dijkstra
+id:
+
+~
+**Dijkstra** dibaca kira-kira "daikstra". Dia mencari jarak terpendek dari satu titik awal ke semua titik lain.
+
+Tiap titik punya angka "jarak terbaik sejauh ini". Awalnya 0 untuk v1 dan ∞ (belum tahu) untuk lainnya. Lalu ulangi:
+
+1. Pilih titik dengan angka **terkecil** yang belum dikunci. **Kunci** dia: angkanya sudah pasti.
+2. Untuk tiap tetangganya, hitung angkanya + bobot garis. Lebih kecil dari catatan lama? Ganti.
+
+Tabel untuk contoh ini (angka tebal = baru dikunci):
+
+| Kunci | v2 | v3 | v4 | v5 | v6 | v7 | v8 |
+|---|---|---|---|---|---|---|---|
+| v1 | 3 | 5 | ∞ | ∞ | ∞ | ∞ | ∞ |
+| v2 | **3** | 5 | 10 | 7 | ∞ | ∞ | ∞ |
+| v3 | | **5** | 10 | 7 | 11 | 14 | ∞ |
+| v5 | | | 10 | **7** | 8 | 14 | ∞ |
+| v6 | | | 10 | | **8** | 10 | 11 |
+| v4, v7, v8 | | | **10** | | | **10** | **11** |
+
+Lihat v6: awalnya 11 lewat v3, lalu ketemu jalan lebih murah lewat v5: 7 + 1 = 8.
+
+**min(11, 8)** = ambil yang lebih kecil. **Bobot negatif** merusaknya, karena titik yang sudah dikunci bisa saja ternyata punya jalan lebih murah.
+~
+Kunci yang terdekat, perbarui tetangganya, ulangi.
+en:
+
+~
+**Dijkstra** is pronounced roughly "dike-stra". It finds the shortest distance from one starting vertex to all others.
+
+Each vertex has a number, "best distance so far". At first 0 for v1 and ∞ (unknown) for the rest. Then repeat:
+
+1. Choose the unlocked vertex with the **smallest** number. **Lock** it: its number is final.
+2. For each neighbour, compute that number + the edge's weight. Smaller than the old note? Replace it.
+
+The table for this example (bold = just locked):
+
+| Lock | v2 | v3 | v4 | v5 | v6 | v7 | v8 |
+|---|---|---|---|---|---|---|---|
+| v1 | 3 | 5 | ∞ | ∞ | ∞ | ∞ | ∞ |
+| v2 | **3** | 5 | 10 | 7 | ∞ | ∞ | ∞ |
+| v3 | | **5** | 10 | 7 | 11 | 14 | ∞ |
+| v5 | | | 10 | **7** | 8 | 14 | ∞ |
+| v6 | | | 10 | | **8** | 10 | 11 |
+| v4, v7, v8 | | | **10** | | | **10** | **11** |
+
+Look at v6: first 11 through v3, then a cheaper way through v5: 7 + 1 = 8.
+
+**min(11, 8)** = take the smaller. **Negative weights** break it, because a locked vertex might turn out to have a cheaper way after all.
+~
+Lock the closest, update its neighbours, repeat.
+=== Floyd's All-Pairs Shortest Paths
+id:
+
+~
+Dijkstra menjawab "dari **satu** kota ke semua". Floyd menjawab "dari **semua** kota ke semua".
+
+**D[i][j]** = jarak terbaik sejauh ini dari i ke j. **k** = kota transit yang sedang diuji. ∞ = belum ada jalan.
+
+Tabel awalnya:
+
+| dari \ ke | 0 | 1 | 2 |
+|---|---|---|---|
+| 0 | 0 | 4 | 11 |
+| 1 | 6 | 0 | 2 |
+| 2 | 3 | ∞ | 0 |
+
+Uji tiap kota transit:
+
+1. **k = 0**: 2 → 0 → 1 = 3 + 4 = 7, lebih baik dari ∞. Tulis 7.
+2. **k = 1**: 0 → 1 → 2 = 4 + 2 = 6, lebih baik dari 11. Tulis 6.
+3. **k = 2**: 1 → 2 → 0 = 2 + 3 = 5, lebih baik dari 6. Tulis 5.
+
+Tabel akhirnya:
+
+| dari \ ke | 0 | 1 | 2 |
+|---|---|---|---|
+| 0 | 0 | 4 | 6 |
+| 1 | 5 | 0 | 2 |
+| 2 | 3 | 7 | 0 |
+
+Di kode, loop **k harus paling luar**: satu kota transit diuji untuk semua pasangan dulu, baru ganti kota transit.
+
+**Negative cycle** = putaran yang total biayanya minus. Berputar terus makin murah, jadi nggak ada jawaban terpendek.
+~
+Untuk tiap kota transit k, tanya: lewat k lebih murah nggak?
+en:
+
+~
+Dijkstra answers "from **one** city to all". Floyd answers "from **every** city to every other".
+
+**D[i][j]** = the best distance so far from i to j. **k** = the stopover city being tested. ∞ = no way yet.
+
+The starting table:
+
+| from \ to | 0 | 1 | 2 |
+|---|---|---|---|
+| 0 | 0 | 4 | 11 |
+| 1 | 6 | 0 | 2 |
+| 2 | 3 | ∞ | 0 |
+
+Test each stopover:
+
+1. **k = 0**: 2 → 0 → 1 = 3 + 4 = 7, better than ∞. Write 7.
+2. **k = 1**: 0 → 1 → 2 = 4 + 2 = 6, better than 11. Write 6.
+3. **k = 2**: 1 → 2 → 0 = 2 + 3 = 5, better than 6. Write 5.
+
+The final table:
+
+| from \ to | 0 | 1 | 2 |
+|---|---|---|---|
+| 0 | 0 | 4 | 6 |
+| 1 | 5 | 0 | 2 |
+| 2 | 3 | 7 | 0 |
+
+In the code the **k loop must be the outermost**: one stopover is tested for all pairs before moving to the next.
+
+A **negative cycle** = a loop whose total cost is below zero. Going round again keeps getting cheaper, so no shortest answer exists.
+~
+For each stopover k, ask: is it cheaper through k?
+=== Minimum Spanning Tree: Prim
+@demo ds-prim
+id:
+
+~
+Pecah namanya:
+
+- **Spanning** = menjangkau semua titik.
+- **Tree** = tanpa cycle, jadi tepat |V| − 1 garis.
+- **Minimum** = total bobotnya paling kecil.
+
+Contohnya menarik kabel internet ke 8 desa dengan kabel sesedikit mungkin.
+
+Prim dari v1, selalu ambil garis termurah yang **keluar** dari pohon:
+
+| Langkah | Garis yang diambil | Bobot | Total |
+|---|---|---|---|
+| 1 | v1–v2 | 3 | 3 |
+| 2 | v2–v5 | 4 | 7 |
+| 3 | v5–v6 | 1 | 8 |
+| 4 | v6–v7 | 2 | 10 |
+| 5 | v6–v8 | 3 | 13 |
+| 6 | v8–v4 | 2 | 15 |
+| 7 | v1–v3 | 5 | 20 |
+
+Beda dengan Dijkstra: Dijkstra menjumlahkan jarak **dari awal**. Prim cuma melihat **satu garis** yang menyambungkan titik baru.
+
+**Cut property** = kalau titik dibagi dua kelompok, garis termurah di antara keduanya selalu aman dipilih.
+~
+Prim: satu pohon yang tumbuh, selalu lewat garis termurah di tepinya.
+en:
+
+~
+Take the name apart:
+
+- **Spanning** = it reaches every vertex.
+- **Tree** = no cycle, so exactly |V| − 1 edges.
+- **Minimum** = the smallest total weight.
+
+Think of laying internet cable to 8 villages with as little cable as possible.
+
+Prim from v1, always taking the cheapest edge that **leaves** the tree:
+
+| Step | Edge taken | Weight | Total |
+|---|---|---|---|
+| 1 | v1–v2 | 3 | 3 |
+| 2 | v2–v5 | 4 | 7 |
+| 3 | v5–v6 | 1 | 8 |
+| 4 | v6–v7 | 2 | 10 |
+| 5 | v6–v8 | 3 | 13 |
+| 6 | v8–v4 | 2 | 15 |
+| 7 | v1–v3 | 5 | 20 |
+
+The difference from Dijkstra: Dijkstra adds up the distance **from the start**. Prim looks only at the **one edge** that connects the new vertex.
+
+**Cut property** = if the vertices are divided into two groups, the cheapest edge between them is always safe to take.
+~
+Prim: one growing tree, always along the cheapest edge at its border.
+=== Minimum Spanning Tree: Kruskal
+@demo ds-kruskal
+id:
+
+~
+Kruskal nggak menumbuhkan satu pohon. Dia mengambil garis termurah dari **mana saja**, jadi awalnya banyak potongan kecil yang lama-lama menyatu.
+
+Langkahnya untuk contoh 4 titik:
+
+| Garis (urut bobot) | Kelompok sebelum | Ambil? | Kelompok sesudah |
+|---|---|---|---|
+| B–C, 2 | A, B, C, D | ya | A, BC, D |
+| A–B, 3 | A, BC, D | ya | ABC, D |
+| A–C, 4 | ABC, D | tidak, sudah satu kelompok | ABC, D |
+| B–D, 5 | ABC, D | ya | ABCD |
+
+Sudah 3 garis untuk 4 titik, selesai. Garis C–D nggak perlu dilihat. Totalnya 2 + 3 + 5 = 10.
+
+Kenapa A–C ditolak? A dan C sudah bisa saling dicapai lewat B. Kalau ditambah, terbentuk putaran A–B–C–A, padahal tree nggak boleh punya cycle.
+
+"Sudah satu kelompok?" dijawab oleh **UNION/FIND** dari bab 6: FIND(A) = FIND(C) berarti ya.
+~
+Kruskal: urutkan semua garis, ambil yang termurah, lewati yang membuat putaran.
+en:
+
+~
+Kruskal doesn't grow one tree. It takes the cheapest edge from **anywhere**, so at first there are many small pieces that slowly join up.
+
+The steps for the 4-vertex example:
+
+| Edge (by weight) | Groups before | Take it? | Groups after |
+|---|---|---|---|
+| B–C, 2 | A, B, C, D | yes | A, BC, D |
+| A–B, 3 | A, BC, D | yes | ABC, D |
+| A–C, 4 | ABC, D | no, already one group | ABC, D |
+| B–D, 5 | ABC, D | yes | ABCD |
+
+3 edges for 4 vertices, done. Edge C–D needn't be looked at. The total is 2 + 3 + 5 = 10.
+
+Why is A–C refused? A and C can already reach each other through B. Adding it would make the loop A–B–C–A, and a tree may not have a cycle.
+
+"Already in one group?" is answered by **UNION/FIND** from chapter 6: FIND(A) = FIND(C) means yes.
+~
+Kruskal: sort all edges, take the cheapest, skip the ones that make a loop.
+=== Chapter 11 Cheat Sheet
+id:
+Bab 11 punya banyak algoritma. Kuncinya baca pertanyaannya dulu, karena kata kuncinya sudah menunjuk algoritmanya.
+~
+| Kalau soalnya bilang... | Pakai |
+|---|---|
+| kunjungi semua titik, menelusuri sampai dalam | DFS |
+| rute dengan garis paling sedikit | BFS |
+| urutan mengerjakan dengan syarat, atau cek cycle | topological sort |
+| jarak terpendek dari satu titik | Dijkstra |
+| jarak terpendek antar semua pasangan | Floyd |
+| hubungkan semua dengan biaya total termurah | Prim atau Kruskal |
+
+Dua pasangan yang sering ketukar:
+
+- **Dijkstra lawan Prim**: Dijkstra meminimalkan jarak dari awal ke tiap titik. Prim meminimalkan total semua garis.
+- **Prim lawan Kruskal**: hasil totalnya sama. Prim cocok untuk graph rapat, Kruskal untuk yang jarang.
+~
+Baca dulu apa yang diminta: rute, urutan, atau jaringan termurah.
+en:
+Chapter 11 has many algorithms. The key is to read the question first, because its keywords already point to the algorithm.
+~
+| If the question says... | Use |
+|---|---|
+| visit every vertex, going deep | DFS |
+| the route with the fewest edges | BFS |
+| an order with requirements, or check for a cycle | topological sort |
+| shortest distance from one vertex | Dijkstra |
+| shortest distance between all pairs | Floyd |
+| connect everything at the lowest total cost | Prim or Kruskal |
+
+Two pairs that are easily mixed up:
+
+- **Dijkstra versus Prim**: Dijkstra minimises the distance from the start to each vertex. Prim minimises the total of all edges.
+- **Prim versus Kruskal**: the totals are the same. Prim suits dense graphs, Kruskal sparse ones.
+~
+First read what is asked: a route, an order, or the cheapest network.
