@@ -126,7 +126,17 @@ Dua trik supaya FIND tetap cepat:
 1. **Weighted union** (gabungan berbobot): kelompok kecil masuk ke bawah yang besar. Kalau dibalik, semua anggota kelompok besar jadi satu tingkat lebih jauh dari root.
 2. **Path compression** (pemendekan jalur): sesudah susah payah naik ke root, simpan jalan pintasnya. Node yang dilewati langsung ditempel ke root.
 
-Di kode, `FIND` naik dengan loop. `FIND_PC` naik dengan rekursi, dan saat kembali turun dia mengisi `array[curr]` dengan root. Baris itulah yang membuat jalan pintasnya.
+Di kode, `FIND` naik dengan loop. `FIND_PC` naik dengan rekursi, dan saat kembali turun dia mengisi `array[curr]` dengan root. Baris itulah yang membuat jalan pintasnya. `ROOT` di kode adalah tanda "saya root", yaitu −1 di slide sebelumnya.
+
+Jejak `FIND_PC(4)` saat parent[4] = 3 dan parent[3] = 0:
+
+1. 4 bukan root, jadi panggil `FIND_PC(3)`.
+2. 3 bukan root, jadi panggil `FIND_PC(0)`.
+3. 0 adalah root, jawab 0.
+4. Kembali ke 3: tulis parent[3] = 0, jawab 0.
+5. Kembali ke 4: tulis parent[4] = 0, jawab 0. Sekarang 4 langsung menempel ke root.
+
+Kenapa depth paling banyak log n? Sebuah node turun satu level cuma kalau kelompoknya bergabung ke kelompok yang sama besar atau lebih besar. Ukurannya jadi minimal dua kali lipat: 1, 2, 4, 8, … Sampai n, itu cuma bisa terjadi log₂ n kali.
 ~
 FIND naik ke root. UNION menggantung yang kecil di bawah yang besar.
 en:
@@ -142,7 +152,17 @@ Two tricks keep FIND fast:
 1. **Weighted union**: the small group goes under the big one. The other way round, every member of the big group would be one level further from the root.
 2. **Path compression**: after the effort of climbing to the root, save the shortcut. The nodes you passed are attached directly to the root.
 
-In the code, `FIND` climbs with a loop. `FIND_PC` climbs with recursion, and on the way back it fills `array[curr]` with the root. That line creates the shortcut.
+In the code, `FIND` climbs with a loop. `FIND_PC` climbs with recursion, and on the way back it fills `array[curr]` with the root. That line creates the shortcut. `ROOT` in the code is the sign "I am a root", the −1 of the previous slide.
+
+Trace of `FIND_PC(4)` when parent[4] = 3 and parent[3] = 0:
+
+1. 4 is not a root, so call `FIND_PC(3)`.
+2. 3 is not a root, so call `FIND_PC(0)`.
+3. 0 is a root, answer 0.
+4. Back at 3: write parent[3] = 0, answer 0.
+5. Back at 4: write parent[4] = 0, answer 0. Now 4 hangs directly under the root.
+
+Why is the depth at most log n? A node only sinks one level when its group joins a group that is as big or bigger. The size at least doubles: 1, 2, 4, 8, … Up to n that can happen only log₂ n times.
 ~
 FIND climbs to the root. UNION hangs the small one under the big one.
 === Left-Child / Right-Sibling
@@ -214,6 +234,8 @@ Baca `R A C ) D ) E ) ) B F ) ) )` sambil mencatat jalurnya:
 | ) | R selesai | tamat |
 
 Cek cepat: 7 huruf dan 7 kurung tutup. Harus selalu sama, karena tiap node masuk sekali dan selesai sekali.
+
+Tentang soal Paper B di bawah: `AB)D)…` punya satu `)` berlebih, yang tepat sesudah B. Pohon A dari awal bab ini (B, C, F anak A, dan D, E, G, H, I anak B) seharusnya ditulis `ABD)E)G)H)I))C)F))`: 9 huruf, 9 kurung tutup.
 ~
 Huruf = masuk. `)` = selesai, naik satu tingkat.
 en:
@@ -238,6 +260,8 @@ Read `R A C ) D ) E ) ) B F ) ) )` and track where you are:
 | ) | R is done | finished |
 
 Quick check: 7 letters and 7 closing brackets. They must always match, because every node enters once and is done once.
+
+About the Paper B question below: `AB)D)…` has one `)` too many, the one right after B. Tree A from the start of this chapter (B, C, F are A's children, and D, E, G, H, I are B's) should be written `ABD)E)G)H)I))C)F))`: 9 letters, 9 closing brackets.
 ~
 Letter = enter. `)` = done, one level up.
 === Chapter 6 Cheat Sheet

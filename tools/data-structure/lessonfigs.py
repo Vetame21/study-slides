@@ -56,14 +56,14 @@ class Fig:
 
 
 def figures():
-    f = Fig(560, 210)
+    f = Fig(372, 200)
     un = ["Eka", "Budi", "Gita", "Ani", "Dewi", "Fajar", "Citra"]
-    f.row(14, 34, un, w=76, mark=(6,))
+    f.row(11, 34, un, w=50, mark=(6,))
     for i in range(7):
-        f.text(14 + 76 * i + 38, 88, i + 1, "m", 13)
-    f.row(14, 134, sorted(un), w=76, mark=(2,))
+        f.text(11 + 50 * i + 25, 88, i + 1, "m", 13)
+    f.row(11, 134, sorted(un), w=50, mark=(2,))
     for i, k in ((3, 1), (1, 2), (2, 3)):
-        f.text(14 + 76 * i + 38, 188, k, "m", 13)
+        f.text(11 + 50 * i + 25, 188, k, "m", 13)
     f.save("contacts")
 
     f = Fig(420, 176)

@@ -18,6 +18,8 @@ Pohon di ilmu komputer digambar terbalik: akarnya di atas.
 **Binary** artinya dua: tiap node paling banyak punya dua anak, kiri dan kanan. Kiri dan kanan dibedakan, jadi "cuma punya anak kiri" beda dengan "cuma punya anak kanan".
 
 Hati-hati, beberapa buku menghitung height dari 0. Kuliah ini menghitung jumlah level.
+
+"n node muat dalam sekitar log₂ n level" di bawah berlaku kalau pohonnya terisi rapat. Pohon yang kurus seperti tali bisa jauh lebih tinggi.
 ~
 Root di atas, leaf di ujung, tinggi = jumlah level.
 en:
@@ -38,6 +40,8 @@ Computer science draws trees upside down: the root is at the top.
 **Binary** means two: each node has at most two children, a left one and a right one. Left and right are different, so "only a left child" is not the same as "only a right child".
 
 Careful, some books count height from 0. This course counts the number of levels.
+
+"n nodes fit in about log₂ n levels" below is true when the tree is well filled. A thin tree like a rope can be much taller.
 ~
 Root on top, leaves at the ends, height = number of levels.
 === Full and Complete Binary Trees
@@ -171,6 +175,23 @@ Coba untuk pohon A(B(D, E), C). Tulisan itu artinya: A punya anak B dan C, lalu 
 Hasil: D B E A C.
 
 Di kodenya, `preorder` memanggil dirinya sendiri untuk anak kiri, lalu anak kanan. Baris `if (rt == NULL) return;` adalah rem: kalau nggak ada node, berhenti. Pindahkan `visit(rt)` ke tengah, jadilah inorder. Pindahkan ke akhir, jadilah postorder.
+
+Baca `rt->left()` sebagai "anak kiri dari node rt".
+
+Pola yang sama bisa menghitung. Fungsi ini menghitung leaf: tiap node bertanya ke anak kiri dan kanannya, lalu menjumlahkan jawabannya.
+
+```
+int countLeaves(BinNode<Elem>* rt) {
+  if (rt == NULL) return 0;               // tidak ada node
+  if (rt->left() == NULL && rt->right() == NULL)
+    return 1;                             // ini leaf
+  return countLeaves(rt->left()) + countLeaves(rt->right());
+}
+```
+
+Untuk pohon ini: B mendapat 1 (D) + 1 (E) = 2, lalu A mendapat 2 + 1 (C) = 3 leaf.
+
+**Level order** memakai antrean: keluarkan A, masukkan anaknya B dan C. Keluarkan B, masukkan D dan E. Dan seterusnya.
 ~
 PRE: root di depan. IN: root di tengah. POST: root di belakang.
 en:
@@ -190,6 +211,23 @@ Try the tree A(B(D, E), C). That notation means: A has children B and C, and B h
 Result: D B E A C.
 
 In the code, `preorder` calls itself for the left child, then the right child. The line `if (rt == NULL) return;` is the brake: no node, stop. Move `visit(rt)` to the middle and you get inorder. Move it to the end and you get postorder.
+
+Read `rt->left()` as "the left child of node rt".
+
+The same pattern can count. This function counts leaves: each node asks its left and right child, then adds their answers.
+
+```
+int countLeaves(BinNode<Elem>* rt) {
+  if (rt == NULL) return 0;               // no node
+  if (rt->left() == NULL && rt->right() == NULL)
+    return 1;                             // this is a leaf
+  return countLeaves(rt->left()) + countLeaves(rt->right());
+}
+```
+
+For this tree: B gets 1 (D) + 1 (E) = 2, then A gets 2 + 1 (C) = 3 leaves.
+
+**Level order** uses a queue: take out A, put in its children B and C. Take out B, put in D and E. And so on.
 ~
 PRE: root first. IN: root in the middle. POST: root last.
 === Rebuilding a Tree from Two Traversals
@@ -279,11 +317,13 @@ Menghapus itu susah kalau nodenya punya dua anak, karena dua cabang mendadak keh
 |---|---|---|
 | Leaf | langsung buang | hapus 90 |
 | Satu anak | anaknya naik menggantikan | hapus 10: anaknya 15 naik |
-| Dua anak | salin nilai terkecil dari subtree kanan, lalu hapus node lamanya | hapus 30: 40 naik |
+| Dua anak | salin nilai terkecil dari subtree kanan, lalu hapus node asal salinan itu | hapus 30: isinya jadi 40, lalu leaf 40 yang lama dihapus |
 
 Cara mencari nilai terkecil di subtree kanan: **ke kanan sekali, lalu ke kiri terus sampai mentok.**
 
 Coba hapus 50 (root): ke kanan ke 70, lalu ke kiri ke 60, mentok. Jadi 60 menggantikan 50. Cek: semua di kiri (10 sampai 40) lebih kecil dari 60, dan sisanya di kanan (70, 80, 90) lebih besar. Aman.
+
+Kalau soalnya menghapus beberapa kali, gambar ulang pohonnya sesudah tiap hapus. Kasusnya bisa berubah: kalau 40 sudah dihapus duluan, 30 tinggal punya satu anak, yaitu 20.
 ~
 Dua anak: kanan sekali, kiri sampai mentok, itu penggantinya.
 en:
@@ -295,11 +335,13 @@ Deleting is hard when a node has two children, because two branches suddenly los
 |---|---|---|
 | Leaf | just remove it | delete 90 |
 | One child | the child moves up | delete 10: its child 15 moves up |
-| Two children | copy the smallest value of the right subtree, then delete that old node | delete 30: 40 moves up |
+| Two children | copy the smallest value of the right subtree, then delete the node it was copied from | delete 30: it now holds 40, then the old leaf 40 is deleted |
 
 How to find the smallest value of the right subtree: **go right once, then left until you can't.**
 
 Try deleting 50 (the root): right to 70, then left to 60, the end. So 60 replaces 50. Check: everything on the left (10 to 40) is smaller than 60, and the rest on the right (70, 80, 90) is larger. Fine.
+
+If a question deletes several keys, redraw the tree after each one. The case can change: if 40 was deleted first, 30 has only one child left, 20.
 ~
 Two children: right once, left to the end, that is the replacement.
 === Heaps
@@ -312,7 +354,7 @@ Dua syarat max-heap:
 1. **Bentuknya** complete: terisi rapi tanpa bolong, jadi bisa disimpan di array.
 2. **Isinya**: parent ≥ anak-anaknya.
 
-Beda dengan BST: di heap, kiri dan kanan nggak punya urutan. Yang dijamin cuma atasan lebih besar dari bawahan.
+Beda dengan BST: di heap, kiri dan kanan nggak punya urutan. Yang dijamin cuma atasan lebih besar atau sama dengan bawahannya.
 
 - **Sift up** (menyaring naik): nilai baru ditaruh di ujung, lalu ditukar dengan parent selama dia lebih besar.
 - **Sift down** (menyaring turun): nilai di atas ditukar dengan anak **terbesar** selama dia lebih kecil.
@@ -365,7 +407,7 @@ Hitung usaha maksimal untuk n = 15:
 | di atasnya lagi | 2 | 2 | 4 |
 | root | 1 | 3 | 3 |
 
-Total 11 langkah, kurang dari n = 15. Yang banyak nodenya, kerjanya nol. Yang kerjanya jauh, nodenya cuma satu.
+Total 11 langkah, kurang dari n = 15. Yang banyak nodenya, kerjanya nol. Yang kerjanya jauh, nodenya cuma satu. Kolom Total itulah deret n/4·1 + n/8·2 + n/16·3 di bawah: 4 + 4 + 3.
 ~
 Mulai dari parent terakhir, mundur ke root. Totalnya cuma Θ(n).
 en:
@@ -386,7 +428,7 @@ The most work possible for n = 15:
 | above that | 2 | 2 | 4 |
 | root | 1 | 3 | 3 |
 
-11 steps in total, less than n = 15. Where there are many nodes there is no work. Where there is much work there is one node.
+11 steps in total, less than n = 15. Where there are many nodes there is no work. Where there is much work there is one node. The Total column is the series n/4·1 + n/8·2 + n/16·3 below: 4 + 4 + 3.
 ~
 Start at the last parent and go back to the root. The total is only Θ(n).
 === Huffman Coding
@@ -407,7 +449,11 @@ Baca kodenya dari root: ke kiri tulis 0, ke kanan tulis 1. Huruf d langsung di k
 
 Bandingkan: dengan kode sama panjang, 4 huruf butuh 2 bit, jadi 37 × 2 = 74 bit. Huffman cuma 71.
 
-**WPL** (weighted path length) = jumlah dari bobot × panjang kode. Itu total bit yang dibutuhkan. **Prefix** = awalan. Kode d adalah `0`, dan nggak ada kode lain yang diawali 0, jadi pesannya nggak ambigu.
+**WPL** (weighted path length) = jumlah dari bobot × panjang kode. Itu total bit yang dibutuhkan.
+
+Jalan pintas WPL: jumlahkan semua node gabungan, 12 + 22 + 37 = 71. Kenapa sama? Tiap kali sebuah huruf ikut digabung, kodenya bertambah 1 bit, jadi bobotnya terhitung sekali lagi.
+
+**Greedy** (serakah) = selalu mengambil pilihan terbaik saat itu. **Prefix** = awalan. Kode d adalah `0`, dan nggak ada kode lain yang diawali 0, jadi pesannya nggak ambigu.
 ~
 Gabungkan dua yang teringan terus-menerus. Yang jarang jadi paling dalam.
 en:
@@ -427,7 +473,11 @@ Read a code from the root: write 0 for left, 1 for right. d is directly left of 
 
 Compare: with equal-length codes 4 letters need 2 bits, so 37 × 2 = 74 bits. Huffman needs only 71.
 
-**WPL** (weighted path length) = the sum of weight × code length. That is the total number of bits. **Prefix** = a beginning. The code of d is `0`, and no other code begins with 0, so the message is not ambiguous.
+**WPL** (weighted path length) = the sum of weight × code length. That is the total number of bits.
+
+A shortcut for WPL: add up all the joined nodes, 12 + 22 + 37 = 71. Why the same? Each time a letter takes part in a join, its code gets 1 bit longer, so its weight is counted once more.
+
+**Greedy** = always taking the best choice at that moment. **Prefix** = a beginning. The code of d is `0`, and no other code begins with 0, so the message is not ambiguous.
 ~
 Keep joining the two lightest. The rare ones end up deepest.
 === Chapter 5 Cheat Sheet

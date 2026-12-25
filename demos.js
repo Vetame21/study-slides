@@ -2434,7 +2434,7 @@
       const btns = kinds.map(k => [k, button(names[k], () => { kind = k; mark(); st.reset(); })]);
       const mark = () => btns.forEach(([k, b]) => b.classList.toggle("active", k === kind));
       const extra = kinds.includes("quick") ? t(" The split is shown in its simplest form: the order inside each side is kept.", " Pemisahannya ditampilkan dalam bentuk paling sederhana: urutan di dalam tiap sisi dipertahankan.") : "";
-      const st = stepper(root, lang, t("Blue = being worked on. Green = finished. Type your own numbers (up to 8).", "Biru = sedang dikerjakan. Hijau = sudah selesai. Ketik angkamu sendiri (maksimal 8).") + extra,
+      const st = stepper(root, lang, t("Solid colour = being worked on. Thick green border = finished. Type your own numbers (up to 8).", "Warna penuh = sedang dikerjakan. Bingkai hijau tebal = sudah selesai. Ketik angkamu sendiri (maksimal 8).") + extra,
         [kinds.length > 1 ? h("div", { class: "demo-controls" }, ...btns.map(b => b[1])) : null,
           numbersBox(t("Numbers", "Angka"), start, 8, v => { data = v; st.reset(); }, lang)].filter(Boolean),
         () => sortFrames(kind, data, t),
@@ -2571,7 +2571,7 @@
     return function (root, lang) {
       const { t } = makeT(lang);
       const weighted = kind !== "dfs" && kind !== "bfs";
-      stepper(root, lang, t("The 2024 Paper B graph. Green = visited or chosen, blue = where we are now.", "Graph dari 2024 Paper B. Hijau = sudah dikunjungi atau dipilih, biru = posisi sekarang.")
+      stepper(root, lang, t("The 2024 Paper B graph. Thick green border = visited or chosen, solid colour = where we are now.", "Graph dari 2024 Paper B. Bingkai hijau tebal = sudah dikunjungi atau dipilih, warna penuh = posisi sekarang.")
         + (kind === "dijkstra" ? t(" The number beside each vertex is its best distance so far.", " Angka di samping tiap titik adalah jarak terbaiknya sejauh ini.") : ""), [],
         () => graphFrames(kind, t), f => {
           const svg = svgBox(490, 256, 320);

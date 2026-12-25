@@ -126,6 +126,15 @@ Lanjut, sekarang cari D:
 Cara menghitung biaya: posisi record **sebelum** dipindah. F pertama ada di posisi 6, jadi 6 cek.
 
 Untuk soal ujian dengan deretan akses panjang, tulis ulang list-nya setiap langkah. Jangan dikerjakan di kepala.
+
+Awal soalnya, move-to-front dari A B C D E F G H:
+
+1. cari F → F A B C D E G H
+2. cari D → D F A B C E G H
+3. cari F → F D A B C E G H
+4. cari G → G F D A B C E H
+
+Untuk Count, kalau jumlahnya seri, urutan yang lama dipertahankan.
 ~
 Count menghitung, move-to-front melompat ke depan, transpose maju satu langkah.
 en:
@@ -147,6 +156,15 @@ Continue, now search D:
 How to count the cost: the record's position **before** it moves. The first F is at position 6, so 6 checks.
 
 For an exam question with a long row of accesses, write the list again at every step. Don't do it in your head.
+
+The start of such an exercise, move-to-front from A B C D E F G H:
+
+1. search F → F A B C D E G H
+2. search D → D F A B C E G H
+3. search F → F D A B C E G H
+4. search G → G F D A B C E H
+
+For Count, when the counts tie, the older order is kept.
 ~
 Count keeps counts, move-to-front jumps to the front, transpose moves one step.
 === Sets as Bit Vectors
@@ -261,6 +279,15 @@ String sum punya masalah lain: "ABC" dan "CAB" jumlahnya sama, jadi pasti tabrak
 Kenapa dikuadratkan? Bit tengah hasil kuadrat dipengaruhi oleh hampir semua digit aslinya. Jadi 3 dan 19, yang ujungnya sama, bisa dapat slot berbeda.
 
 Arti h("aaaabbbb") di contoh: 3.284.386.755 dibagi 101, sisanya 75. Slotnya 75.
+
+**Bit** = angka 0 atau 1 yang dipakai komputer. Lihat mid-square untuk 3 dan 19 dengan 16 slot:
+
+- 3² = 9 = 000`0001`001 → tengahnya 0001 = slot 1
+- 19² = 361 = 010`1101`001 → tengahnya 1101 = slot 13
+
+Padahal 3 % 16 dan 19 % 16 sama-sama 3.
+
+Cara sfold menggabung 4 huruf: tiap huruf jadi satu "digit" berbasis 256. Huruf kecil a = 97, b = 98. "aaaa" menjadi 1.633.771.873 dan "bbbb" menjadi 1.650.614.882. Jumlahnya 3.284.386.755.
 ~
 Hash yang baik memakai seluruh key, bukan cuma ujungnya.
 en:
@@ -282,6 +309,15 @@ String sum has another problem: "ABC" and "CAB" have the same sum, so they alway
 Why square? The middle bits of a square are influenced by almost all the original digits. So 3 and 19, which end the same, can get different slots.
 
 What h("aaaabbbb") in the example means: 3,284,386,755 divided by 101 leaves 75. The slot is 75.
+
+A **bit** = a 0 or 1 as the computer uses it. See mid-square for 3 and 19 with 16 slots:
+
+- 3² = 9 = 000`0001`001 → the middle is 0001 = slot 1
+- 19² = 361 = 010`1101`001 → the middle is 1101 = slot 13
+
+While 3 % 16 and 19 % 16 are both 3.
+
+How sfold joins 4 letters: each letter becomes one "digit" in base 256. Small a = 97, b = 98. "aaaa" becomes 1,633,771,873 and "bbbb" becomes 1,650,614,882. The sum is 3,284,386,755.
 ~
 A good hash uses the whole key, not just its end.
 === Collisions: Open vs Closed Hashing
@@ -337,6 +373,8 @@ Contoh h(39) = 9, M = 10:
 | 2 | 1 | kalau 0 juga penuh |
 
 **Primary clustering** = penggumpalan. Bayangkan slot 3, 4, 5, 6 penuh. Key yang home-nya 3, 4, 5, atau 6 semuanya berakhir di slot 7. Ditambah key yang home-nya memang 7, lima dari sepuluh home berujung di slot 7. Slot kosong yang sendirian cuma didatangi satu home. Jadi makin panjang gumpalannya, makin cepat dia membesar.
+
+Awas hitungannya: i = 0 adalah home, dan itu probe **ke-1**. Jadi i = 1 adalah probe ke-2.
 ~
 Slot penuh? Coba sebelahnya. Akibatnya, slot yang terisi jadi menggumpal.
 en:
@@ -357,6 +395,8 @@ Example h(39) = 9, M = 10:
 | 2 | 1 | if 0 is full too |
 
 **Primary clustering** = clumping. Imagine slots 3, 4, 5, 6 are full. Keys whose home is 3, 4, 5 or 6 all end up in slot 7. Add the keys whose own home is 7, and five of the ten homes lead to slot 7. A lonely empty slot is reached from only one home. So the longer the clump, the faster it grows.
+
+Watch the counting: i = 0 is home, and that is probe number **1**. So i = 1 is probe number 2.
 ~
 Slot full? Try the next one. As a result, filled slots clump together.
 === Better Probe Functions
@@ -380,6 +420,8 @@ Dua jenis penggumpalan:
 **Double hashing** memakai hash kedua, h2(K), sebagai panjang lompatannya. Dua key dengan home sama biasanya punya h2 berbeda, jadi jalurnya berpisah.
 
 **Pseudo-random** = kelihatan acak, tapi urutannya sudah ditetapkan. Harus begitu, karena waktu mencari kita harus bisa mengulang jalur yang sama.
+
+**c** di i·c = angka lompatan tetap. Dengan c = 2 dan home 3, urutannya 3, 5, 7, 9. Key dengan home 5 lewat 5, 7, 9 juga, jadi keduanya tetap saling menyambung. Pilih c yang nggak punya faktor sama dengan M. Dengan M = 10 dan c = 2, slot genap nggak pernah dicoba dari home 3.
 ~
 Linear: satu-satu. Kuadratik: makin jauh. Double hashing: tiap key punya langkahnya sendiri.
 en:
@@ -402,6 +444,8 @@ Two kinds of clustering:
 **Double hashing** uses a second hash, h2(K), as the length of the jump. Two keys with the same home usually have different h2, so their paths split.
 
 **Pseudo-random** = looks random, but the order is fixed in advance. It has to be, because searching must be able to repeat the same path.
+
+**c** in i·c = a fixed jump. With c = 2 and home 3 the order is 3, 5, 7, 9. A key with home 5 also goes through 5, 7, 9, so the two still run into each other. Choose a c that shares no factor with M. With M = 10 and c = 2, the even slots are never tried from home 3.
 ~
 Linear: one by one. Quadratic: further each time. Double hashing: each key has its own step.
 === Insert and Search Exercise
@@ -466,6 +510,11 @@ Jadi ada tiga keadaan slot:
 | Kosong | berhenti, nggak ada | pakai |
 
 **Load factor α** (alfa) = N/M = jumlah data dibagi jumlah slot. 7 data di 10 slot berarti α = 0,7. **Rehash** = pindahkan semua data ke tabel baru, sekalian membuang tombstone-nya.
+
+Dua hal lagi:
+
+- Sebelum menaruh key di tombstone, cari dulu sampai slot kosong. Siapa tahu key itu sudah ada lebih jauh.
+- Kalau nggak ada slot kosong sama sekali, berhenti setelah M probe. Makin dekat α ke 1, makin panjang pencariannya. Karena itu α dijaga sekitar 0,5.
 ~
 Tombstone: pencarian jalan terus, penyisipan boleh menempati.
 en:
@@ -487,6 +536,11 @@ So a slot has three states:
 | Empty | stop, not there | use it |
 
 **Load factor α** (alpha) = N/M = the number of items divided by the number of slots. 7 items in 10 slots gives α = 0.7. **Rehash** = move everything to a new table, which also gets rid of the tombstones.
+
+Two more things:
+
+- Before putting a key in a tombstone, search on to an empty slot first. The key may already be further along.
+- With no empty slot at all, stop after M probes. The closer α gets to 1, the longer the searches. That is why α is kept around 0.5.
 ~
 Tombstone: searches walk past it, inserts may take its place.
 === Chapter 9 Cheat Sheet

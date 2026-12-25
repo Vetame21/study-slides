@@ -233,7 +233,7 @@ Hitung rata-rata untuk n = 7. K bisa ada di laci 1, 2, …, 7, dan biayanya 1, 2
 
 Kasus terburuk paling sering dipakai karena dia jaminan: "nggak akan pernah lebih lama dari ini".
 ~
-Terbaik = hoki, terburuk = jaminan, rata-rata = yang biasanya terjadi.
+Terbaik = hoki, terburuk = jaminan, rata-rata = semua kemungkinan dibagi rata.
 en:
 You look for your keys in 7 drawers. On a lucky day they are in the first drawer. On a bad day they are in the seventh. Same number of drawers, different effort.
 ~
@@ -249,7 +249,7 @@ The average for n = 7. K can be in drawer 1, 2, …, 7, and the cost is 1, 2, �
 
 The worst case is used most often because it is a guarantee: "it will never take longer than this".
 ~
-Best = lucky, worst = a guarantee, average = what usually happens.
+Best = lucky, worst = a guarantee, average = all cases evened out.
 === Asymptotic Analysis
 id:
 Orang nanya jarak Jakarta–Surabaya, kamu jawab "sekitar 800 km", bukan "783 km 412 meter lewat gang belakang". Detail kecil dibuang karena nggak mengubah gambaran besarnya.
@@ -461,6 +461,8 @@ Contoh dengan T(n) = 3n + 5 dan c = 3, jadi lantainya 3n:
 3n + 5 selalu lebih besar dari 3n, jadi T(n) = Ω(n).
 
 Huruf **Ω** dibaca "omega". Slide memakai nama g(n), bukan f(n), hanya supaya nggak ketukar. Perannya sama: bentuk pembanding.
+
+Jangan ketukar soal "cepat". Kalau yang dibahas **jumlah langkah**, Big-Oh berarti langkahnya nggak lebih banyak dari ini. Kalau yang dibahas **programnya**, itu sama dengan "programnya nggak lebih lambat dari ini". Dua kalimat, satu arti. Tandanya ≥, jadi pas sama dengan lantainya juga boleh.
 ~
 Big-Omega = lantai. Kerjanya nggak mungkin lebih sedikit dari ini.
 en:
@@ -480,6 +482,8 @@ Example with T(n) = 3n + 5 and c = 3, so the floor is 3n:
 3n + 5 is always bigger than 3n, so T(n) = Ω(n).
 
 The letter **Ω** is read "omega". The slide uses the name g(n) instead of f(n) only to keep them apart. Its role is the same: the shape we compare with.
+
+Don't mix up the word "fast". Talking about the **number of steps**, Big-Oh means no more steps than this. Talking about the **program**, that is the same as "the program is no slower than this". Two sentences, one meaning. The sign is ≥, so exactly on the floor is fine too.
 ~
 Big-Omega = a floor. The work can't be less than this.
 === Big-Omega: Worked Example
@@ -701,7 +705,7 @@ Find the innermost line, count how often it runs, then simplify.
 id:
 Menumpuk kaleng jadi segitiga: baris pertama 1 kaleng, baris kedua 2, baris ketiga 3. Totalnya kira-kira setengah dari kotak penuh.
 ~
-Bedanya dengan contoh 1 cuma satu huruf: batas loop dalam `j <= i`, bukan `j <= n`. Coba n = 4:
+Beda loop gandanya dengan contoh 1 cuma satu huruf: batas loop dalam `j <= i`, bukan `j <= n`. Coba n = 4:
 
 - i = 1: 1 kali
 - i = 2: 2 kali
@@ -724,7 +728,7 @@ Setengah dari n² tetap n². Segitiga tumbuh secepat kotak.
 en:
 Stack cans in a triangle: 1 can in the first row, 2 in the second, 3 in the third. The total is roughly half of a full square.
 ~
-Only one letter differs from example 1: the inner limit is `j <= i`, not `j <= n`. Try n = 4:
+In the double loop only one letter differs from example 1: the inner limit is `j <= i`, not `j <= n`. Try n = 4:
 
 - i = 1: 1 time
 - i = 2: 2 times
@@ -761,7 +765,7 @@ Bandingkan loop dalamnya:
 | 16 | 16 | 16 |
 | **Total** | **80** | **31** |
 
-- Bagian pertama: 5 putaran × 16 = log n × n → **Θ(n log n)**.
+- Bagian pertama: 5 putaran × 16 = (log₂ n + 1) × n. Tambahan 1 itu kecil, jadi dibuang → **Θ(n log n)**. Tulisan "log n" di kuliah ini berarti log₂ n.
 - Bagian kedua: putaran terakhir saja 16, dan semua putaran sebelumnya digabung cuma 15. Totalnya selalu kurang dari 2n → **Θ(n)**.
 
 **Persamaan 2.8** adalah nomor rumus jumlah pangkat dua di slide atau bukunya.
@@ -783,7 +787,7 @@ Compare the inner loops:
 | 16 | 16 | 16 |
 | **Total** | **80** | **31** |
 
-- First part: 5 passes × 16 = log n × n → **Θ(n log n)**.
+- First part: 5 passes × 16 = (log₂ n + 1) × n. The extra 1 is small, so it is dropped → **Θ(n log n)**. In this course "log n" means log₂ n.
 - Second part: the last pass alone is 16, and all earlier passes together are only 15. The total is always below 2n → **Θ(n)**.
 
 **Equation 2.8** is the number of the powers-of-two sum formula in the slides or the book.
@@ -877,6 +881,8 @@ Dijumlahkan ada 5 buah c. Itu c·(4 + 1) = c·(log₂ 16 + 1).
 | 1.048.576 | 1.048.576 | 21 |
 
 Data naik 1.000 kali lipat, binary search cuma tambah 10 kali cek.
+
+Kenapa 10 kali sobek, tapi 11 kali cek? Sepuluh kali membuang separuh menyisakan 1 elemen. Elemen terakhir itu masih harus dicek sekali. Itulah +1-nya.
 ~
 Dibagi dua terus = log n. Itu alasan binary search cepat sekali.
 en:
@@ -901,6 +907,8 @@ That adds up to 5 c's. It is c·(4 + 1) = c·(log₂ 16 + 1).
 | 1,048,576 | 1,048,576 | 21 |
 
 With 1,000 times more data, binary search needs only 10 more checks.
+
+Why 10 tears but 11 checks? Halving ten times leaves 1 element. That last element still has to be checked once. That is the +1.
 ~
 Halving again and again = log n. That is why binary search is so fast.
 === Analyzing Problems, Not Just Algorithms
@@ -938,7 +946,7 @@ When the upper and lower bounds meet, we are done: that algorithm already has th
 Upper bound: "we can already do it this fast". Lower bound: "it can never be done faster than this".
 === Example: The Sorting Problem
 id:
-Perlombaan mengurutkan: bubble sort finis duluan dengan n², lalu mergesort memecahkan rekor dengan n log n. Kemudian ada yang membuktikan garis itu nggak bisa dilewati lagi.
+Perlombaan mengurutkan: bubble sort memasang rekor pertama dengan n², lalu mergesort memecahkan rekor dengan n log n. Kemudian ada yang membuktikan garis itu nggak bisa dilewati lagi.
 ~
 Ikuti ceritanya:
 
@@ -953,10 +961,12 @@ Seberapa besar bedanya? Untuk n = 1.024:
 - n log₂ n = 10.240, sekitar 100 kali lebih sedikit
 
 Nama-nama sort ini nggak perlu dihafal cara kerjanya sekarang. Semuanya dibahas di bab 7.
+
+Batas n log n ini berlaku untuk sorting yang bekerja dengan **membandingkan** elemen. Bab 7 punya satu cara tanpa perbandingan, yaitu radix sort.
 ~
 Sorting: atapnya n log n, lantainya n log n. Rekornya sudah mentok.
 en:
-A sorting race: bubble sort finishes first with n², then mergesort breaks the record with n log n. After that someone proves the line can't be crossed any more.
+A sorting race: bubble sort sets the first record with n², then mergesort breaks the record with n log n. After that someone proves the line can't be crossed any more.
 ~
 Follow the story:
 
@@ -971,5 +981,7 @@ How big is the difference? For n = 1,024:
 - n log₂ n = 10,240, about 100 times less
 
 You don't need to know how these sorts work yet. Chapter 7 covers them all.
+
+This n log n limit holds for sorting that works by **comparing** elements. Chapter 7 has one method without comparisons, radix sort.
 ~
 Sorting: the ceiling is n log n and so is the floor. The record can't be beaten.

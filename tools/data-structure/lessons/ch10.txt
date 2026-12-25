@@ -124,6 +124,8 @@ Cara mencari, mirip BST tapi ada tiga pintu. Di node [23 30]:
 Di kode: `lkey` = key kiri, `rkey` = key kanan, dan tiga pointer untuk tiga anak. Node adalah leaf kalau nggak punya anak kiri.
 
 Aturan "semua leaf di level yang sama" berarti nggak ada cabang yang lebih panjang dari yang lain. Rantai nggak mungkin terbentuk.
+
+Kalau key-nya sama dengan yang ada di node, ketemu. "Tinggi paling banyak log₂ n" di bawah adalah ukuran kasarnya. Kalau dihitung dalam jumlah level seperti di kuliah ini, persisnya log₂(n + 1): 3 key muat dalam 2 level.
 ~
 1 key = 2 anak, 2 key = 3 anak, semua leaf sejajar.
 en:
@@ -147,6 +149,8 @@ Searching is like a BST but with three doors. At node [23 30]:
 In the code: `lkey` = left key, `rkey` = right key, and three pointers for three children. A node is a leaf if it has no left child.
 
 The rule "all leaves on the same level" means no branch is longer than another. A chain can't form.
+
+If the key equals one in the node, it is found. "Height at most log₂ n" below is the rough size. Counted in levels as in this course, it is exactly log₂(n + 1): 3 keys fit in 2 levels.
 ~
 1 key = 2 children, 2 keys = 3 children, all leaves level.
 === 2-3 Tree Insertion
@@ -168,6 +172,15 @@ Lihat pohonnya tumbuh:
 Kenapa yang naik selalu yang **tengah**? Karena dia yang memisahkan dua pecahannya: yang satu semuanya lebih kecil, yang lain semuanya lebih besar.
 
 Kenapa tetap seimbang? Pohon biasa tumbuh ke **bawah**, sehingga ada cabang yang lebih panjang. 2-3 tree tumbuh ke **atas**: tingkat baru muncul di root, jadi semua leaf turun satu tingkat bersama-sama.
+
+Bagaimana kalau parent-nya juga penuh? Teruskan contoh di atas:
+
+1. Sisip 60: leaf kanan jadi [50 60].
+2. Sisip 70: [50 60 70] penuh, 60 naik. Root jadi [20 40 60], ikut penuh.
+3. Belah root: 40 naik jadi root baru. 20 dan 60 jadi dua node di bawahnya.
+4. Empat leaf dibagi dua-dua: [10] [30] ikut 20, [50] [70] ikut 60.
+
+Hasilnya root [40], lalu [20] dan [60], lalu [10] [30] [50] [70]. Semua leaf tetap sejajar.
 ~
 Penuh? Belah, yang tengah naik. Pohonnya tumbuh dari root.
 en:
@@ -188,6 +201,15 @@ Watch the tree grow:
 Why does the **middle** one go up? Because it separates the two pieces: one is entirely smaller, the other entirely larger.
 
 Why does it stay balanced? An ordinary tree grows **downward**, so some branches get longer. A 2-3 tree grows **upward**: a new level appears at the root, so all leaves move down one level together.
+
+What if the parent is full too? Continue the example above:
+
+1. Insert 60: the right leaf becomes [50 60].
+2. Insert 70: [50 60 70] is full, 60 goes up. The root becomes [20 40 60], full as well.
+3. Split the root: 40 goes up as the new root. 20 and 60 become two nodes below it.
+4. The four leaves are shared two and two: [10] [30] go with 20, [50] [70] go with 60.
+
+The result is root [40], then [20] and [60], then [10] [30] [50] [70]. All leaves are still level.
 ~
 Too full? Split, the middle goes up. The tree grows from the root.
 === B-Trees
@@ -196,7 +218,7 @@ id:
 ~
 **Order m** = jumlah anak paling banyak per node. 2-3 tree punya order 3. B-tree di database biasanya ratusan.
 
-Kenapa node gemuk itu bagus? Hitung berapa key yang terjangkau:
+Kenapa node gemuk itu bagus? Hitung berapa **cabang** yang terjangkau (jumlah key-nya kurang lebih sama):
 
 | Tingkat | Order 2 (biner) | Order 100 |
 |---|---|---|
@@ -214,7 +236,7 @@ en:
 ~
 **Order m** = the most children a node may have. A 2-3 tree has order 3. A B-tree in a database usually has hundreds.
 
-Why are fat nodes good? Count how many keys can be reached:
+Why are fat nodes good? Count how many **branches** can be reached (the number of keys is about the same):
 
 | Level | Order 2 (binary) | Order 100 |
 |---|---|---|
@@ -250,6 +272,8 @@ Ikuti range query [30, 50] di gambar:
 Turunnya cuma sekali, sisanya tinggal jalan lurus ke kanan.
 
 Contoh aturan isi: leaf yang muat 5 record harus berisi minimal ⌈5/2⌉ = 3.
+
+Kalau key-nya **sama** dengan penunjuk, belok ke **kanan**. Mencari 33 di root [18 33 52] berarti masuk leaf yang mulai dari 33. Penunjuk memang salinan key pertama dari leaf di kanannya.
 ~
 Data cuma di leaf, dan leaf-nya bergandengan. Pas buat pertanyaan "dari sini sampai sana".
 en:
@@ -273,6 +297,8 @@ Follow the range query [30, 50] in the picture:
 You go down only once, then just walk to the right.
 
 An example of the fill rule: a leaf with room for 5 records must hold at least ⌈5/2⌉ = 3.
+
+If the key **equals** a signpost, turn **right**. Searching 33 at root [18 33 52] means going to the leaf that starts with 33. A signpost is a copy of the first key of the leaf to its right.
 ~
 Data only in the leaves, and the leaves hold hands. Perfect for "from here to there" questions.
 === B+-Tree Insertion
@@ -297,6 +323,8 @@ Bedakan dua cara membelah:
 | Node dalam | **dipindah**, hilang dari node lamanya | dia cuma penunjuk arah |
 
 Ini jebakan favorit soal ujian: sesudah leaf dibelah, 24 muncul **dua kali** di gambar.
+
+Pohon di contoh ini pohon lain dari slide sebelumnya: parent-nya [18 33].
 ~
 Leaf penuh: belah, salin key pertama leaf kanan ke atas.
 en:
@@ -320,6 +348,8 @@ Keep the two kinds of split apart:
 | Internal node | **moved**, it leaves its old node | it is only a signpost |
 
 A favourite exam trap: after a leaf split, 24 appears **twice** in the drawing.
+
+The tree in this example is not the one from the previous slide: its parent is [18 33].
 ~
 Leaf full: split, copy the right leaf's first key upward.
 === B+-Tree Deletion
@@ -338,6 +368,8 @@ Urutan keputusannya:
 4. Parent jadi kekurangan? Ulangi langkah yang sama di parent.
 
 Di contoh, sesudah meminjam 18, leaf kanan mulai dari 19. Karena itu penunjuk di parent berubah dari 18 jadi 19.
+
+Contoh gabung dengan parent [18 33]: leaf [18 21 30] kehilangan 21, tinggal [18 30]. Saudaranya [10 12 15] pas 3, jadi miskin. Gabungkan: [10 12 15 18 30]. Penunjuk 18 nggak perlu lagi, jadi parent tinggal [33].
 ~
 Saudara kaya: pinjam. Saudara miskin: gabung.
 en:
@@ -355,11 +387,13 @@ The order of decisions:
 4. Is the parent too small now? Repeat the same steps there.
 
 In the example, after borrowing 18 the right leaf starts at 19. That is why the signpost in the parent changes from 18 to 19.
+
+A merge example with parent [18 33]: leaf [18 21 30] loses 21, leaving [18 30]. Its brother [10 12 15] has exactly 3, so it is poor. Merge them: [10 12 15 18 30]. Signpost 18 isn't needed any more, so the parent becomes [33].
 ~
 Rich brother: borrow. Poor brother: merge.
 === B+-Tree Capacity
 id:
-Gedung apartemen: jumlah penghuninya = jumlah lantai bercabang × orang per kamar. Setiap satu tingkat ditambah, kapasitasnya berlipat, bukan sekadar bertambah.
+Gedung apartemen: tiap lorong pecah jadi beberapa lorong, dan di ujung tiap lorong ada kamar. Jumlah penghuninya = jumlah kamar × orang per kamar. Setiap satu tingkat ditambah, kapasitasnya berlipat, bukan sekadar bertambah.
 ~
 Hitung **maksimum** untuk order 40, leaf ≤ 100, 3 tingkat:
 
@@ -376,10 +410,15 @@ Hitung **minimum** untuk 3 tingkat:
 Arti **^(k−1)** di rumus: dari k tingkat, yang paling bawah adalah leaf. Jadi tingkat yang bercabang cuma k − 1.
 
 **Branching factor r** = berapa cabang per node. Biaya mencari Θ(log_r n) dibaca "log n dengan basis r": berapa kali n bisa dibagi r.
+
+Dua rumusnya, untuk k tingkat (k ≥ 2):
+
+- Maksimum = 40^(k−1) × 100
+- Minimum = 2 × 20^(k−2) × 50
 ~
 Maksimum: semua penuh. Minimum: root 2 anak, sisanya setengah penuh.
 en:
-An apartment building: the residents = the number of branches × the people per room. Each extra level multiplies the capacity instead of just adding to it.
+An apartment building: every corridor splits into several corridors, and at the end of each one is a room. The residents = the number of rooms × the people per room. Each extra level multiplies the capacity instead of just adding to it.
 ~
 The **maximum** for order 40, leaves ≤ 100, 3 levels:
 
@@ -396,6 +435,11 @@ The **minimum** for 3 levels:
 What **^(k−1)** in the formula means: of the k levels, the lowest is the leaves. So only k − 1 levels branch.
 
 **Branching factor r** = how many branches per node. The search cost Θ(log_r n) is read "log n to the base r": how many times n can be divided by r.
+
+The two formulas, for k levels (k ≥ 2):
+
+- Maximum = 40^(k−1) × 100
+- Minimum = 2 × 20^(k−2) × 50
 ~
 Maximum: everything full. Minimum: root 2 children, the rest half full.
 === Chapter 10 Cheat Sheet
@@ -414,6 +458,8 @@ Yang gampang ketukar:
 
 - 2-3 tree dan node dalam B+-tree: key tengah **dipindah** naik.
 - Leaf B+-tree: key pertama leaf kanan **disalin** naik.
+
+"Semuanya Θ(log n)" di atas maksudnya tiga pohon seimbang itu: 2-3, B, dan B+. Linear index tetap Θ(n) untuk menyisip.
 ~
 Ingat urutannya: linear → BST → 2-3 → B → B+. Masing-masing memperbaiki yang sebelumnya.
 en:
@@ -431,5 +477,7 @@ Easily mixed up:
 
 - 2-3 tree and internal B+-tree nodes: the middle key is **moved** up.
 - B+-tree leaf: the first key of the right leaf is **copied** up.
+
+"All Θ(log n)" above means the three balanced trees: 2-3, B and B+. A linear index is still Θ(n) to insert.
 ~
 Remember the order: linear → BST → 2-3 → B → B+. Each repairs the one before.

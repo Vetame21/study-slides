@@ -74,10 +74,11 @@ id:
 ~
 Jalankan keduanya untuk [3, 1, 2]:
 
-**Bubble** (di slide ini gelembungnya boleh bergerak dari kiri ke kanan):
+**Bubble**, dari kiri ke kanan. Satu **pass** = sekali jalan melewati barisan:
 
-1. 3 dan 1 terbalik → tukar: 1, 3, 2
-2. 3 dan 2 terbalik → tukar: 1, 2, 3
+1. Pass 1: 3 dan 1 terbalik → tukar: 1, 3, 2
+2. Pass 1: 3 dan 2 terbalik → tukar: 1, 2, 3
+3. Pass 2: 1 dan 2 sudah benar. Total 3 perbandingan.
 
 **Selection**:
 
@@ -92,6 +93,8 @@ Bedanya:
 | Jumlah tukar | bisa banyak sekali | paling banyak n − 1 |
 | Stabil? | ya | tidak |
 
+"n − 1 swap" di bawah menghitung satu tukar per putaran. Kalau yang terkecil kebetulan sudah di depan, tukar itu bisa dilewati, jadi n − 1 adalah batas atasnya.
+
 Demo di bawah punya tombol untuk mengganti Bubble dan Selection. Bandingkan penghitung tukarnya.
 ~
 Bubble: tukar tetangga terus. Selection: cari terkecil, tukar sekali.
@@ -100,10 +103,11 @@ en:
 ~
 Run both on [3, 1, 2]:
 
-**Bubble** (here the bubble moves from left to right):
+**Bubble**, from left to right. One **pass** = one walk along the row:
 
-1. 3 and 1 are the wrong way round → swap: 1, 3, 2
-2. 3 and 2 are the wrong way round → swap: 1, 2, 3
+1. Pass 1: 3 and 1 are the wrong way round → swap: 1, 3, 2
+2. Pass 1: 3 and 2 are the wrong way round → swap: 1, 2, 3
+3. Pass 2: 1 and 2 are fine. 3 comparisons in total.
 
 **Selection**:
 
@@ -117,6 +121,8 @@ The difference:
 | When it swaps | at every wrong pair of neighbours | once per pass |
 | Number of swaps | can be very many | at most n − 1 |
 | Stable? | yes | no |
+
+"n − 1 swaps" below counts one swap per pass. If the smallest happens to be in front already, that swap can be skipped, so n − 1 is the upper limit.
 
 The demo below has buttons for Bubble and Selection. Compare their swap counters.
 ~
@@ -138,6 +144,8 @@ Total 5 inversi. Karena satu tukar tetangga cuma memperbaiki satu inversi, inser
 Dari mana n(n−1)/4? Untuk n angka ada n(n−1)/2 pasangan. Kalau angkanya acak, tiap pasangan punya peluang 50% terbalik. Jadi rata-rata separuhnya.
 
 Contoh n = 100: 100·99/4 = 2.475 tukar rata-rata.
+
+Alasan inversi ini berlaku untuk insertion dan bubble, yang menukar tetangga. Selection sort menukarnya sedikit, tapi tetap Θ(n²) karena **perbandingannya** selalu n(n−1)/2.
 ~
 Satu tukar tetangga = satu inversi hilang. Mau cepat? Harus melompat jauh.
 en:
@@ -156,6 +164,8 @@ Count for [4, 3, 1, 2]:
 Where does n(n−1)/4 come from? n numbers have n(n−1)/2 pairs. If they are random, each pair has a 50% chance of being the wrong way round. So on average half of them.
 
 Example n = 100: 100·99/4 = 2,475 swaps on average.
+
+This inversion argument is about insertion and bubble, which swap neighbours. Selection sort swaps little, but it is still Θ(n²) because its **comparisons** are always n(n−1)/2.
 ~
 One neighbour swap = one inversion gone. Want speed? You must jump far.
 === Shellsort
@@ -217,6 +227,33 @@ Kenapa n log n? 4 angka dibelah 2 kali (4 → 2 → 1), dan log₂ 4 = 2. Di tia
 Hasil merge ditulis ke array kedua. Itu ongkosnya: memori tambahan sebanyak n.
 
 **Slow/fast pointers** = dua penunjuk jalan bersama. Yang cepat maju 2, yang lambat maju 1. Saat yang cepat sampai ujung, yang lambat ada di tengah.
+
+Versi linked list, dengan tiap `Node` berisi `val` dan `next`:
+
+```
+Node* mergesort(Node* a) {
+  if (a == NULL || a->next == NULL) return a;  // 0 atau 1 node: sudah urut
+  Node *slow = a, *fast = a->next;
+  while (fast != NULL && fast->next != NULL) {
+    slow = slow->next;                         // maju 1
+    fast = fast->next->next;                   // maju 2
+  }
+  Node* b = slow->next;
+  slow->next = NULL;                           // putuskan jadi dua list
+  a = mergesort(a);
+  b = mergesort(b);
+  Node head, *tail = &head;                    // node bantu di depan
+  while (a != NULL && b != NULL) {
+    if (a->val <= b->val) { tail->next = a; a = a->next; }
+    else                  { tail->next = b; b = b->next; }
+    tail = tail->next;
+  }
+  tail->next = (a != NULL) ? a : b;            // sambungkan sisanya
+  return head.next;
+}
+```
+
+Tanda `<=` mengambil dari kiri kalau nilainya sama. Itu yang membuatnya stabil.
 ~
 Belah sampai satu-satu, lalu gabung sambil diurutkan. Selalu n log n.
 en:
@@ -241,6 +278,33 @@ Why n log n? 4 numbers are split 2 times (4 → 2 → 1), and log₂ 4 = 2. On e
 The merged result is written into a second array. That is the price: extra memory of size n.
 
 **Slow/fast pointers** = two pointers walk together. The fast one moves 2, the slow one 1. When the fast one reaches the end, the slow one is in the middle.
+
+The linked list version, where each `Node` holds `val` and `next`:
+
+```
+Node* mergesort(Node* a) {
+  if (a == NULL || a->next == NULL) return a;  // 0 or 1 node: already sorted
+  Node *slow = a, *fast = a->next;
+  while (fast != NULL && fast->next != NULL) {
+    slow = slow->next;                         // 1 step
+    fast = fast->next->next;                   // 2 steps
+  }
+  Node* b = slow->next;
+  slow->next = NULL;                           // cut into two lists
+  a = mergesort(a);
+  b = mergesort(b);
+  Node head, *tail = &head;                    // helper node in front
+  while (a != NULL && b != NULL) {
+    if (a->val <= b->val) { tail->next = a; a = a->next; }
+    else                  { tail->next = b; b = b->next; }
+    tail = tail->next;
+  }
+  tail->next = (a != NULL) ? a : b;            // attach the rest
+  return head.next;
+}
+```
+
+The `<=` takes from the left when values are equal. That is what makes it stable.
 ~
 Split down to single numbers, then merge in order. Always n log n.
 === Quicksort
@@ -260,7 +324,9 @@ Lanjutkan contoh di bawah:
 4. {5, 7}: pivot 5 → **5** | {7}
 5. Gabung: 2 3 4 5 7 8 9
 
-`A[(i+j)/2]` = elemen di tengah antara posisi i dan j.
+`A[(i+j)/2]` = elemen di tengah antara posisi i dan j. Angka yang sama dengan pivot boleh masuk sisi kanan.
+
+Bagaimana memisahkannya tanpa array kedua? Satu penunjuk jalan dari kiri mencari angka yang harusnya di kanan. Satu lagi jalan dari kanan mencari angka yang harusnya di kiri. Tukar keduanya, lanjut sampai bertemu. Urutan di dalam tiap sisi bisa berbeda dari contoh ini, dan itu nggak masalah.
 
 Kapan jadi lambat? Kalau pivot selalu yang terkecil atau terbesar. Pembagiannya jadi 0 lawan sisanya, seperti membagi kue tapi satu orang nggak dapat apa-apa. Kerjanya n + (n−1) + (n−2) + …, dan itu Θ(n²).
 ~
@@ -280,7 +346,9 @@ Continue the example below:
 4. {5, 7}: pivot 5 → **5** | {7}
 5. Together: 2 3 4 5 7 8 9
 
-`A[(i+j)/2]` = the element halfway between positions i and j.
+`A[(i+j)/2]` = the element halfway between positions i and j. Numbers equal to the pivot may go to the right side.
+
+How do you separate them without a second array? One pointer walks from the left looking for a number that belongs on the right. Another walks from the right looking for one that belongs on the left. Swap the two, go on until they meet. The order inside each side may differ from this example, and that doesn't matter.
 
 When does it get slow? When the pivot is always the smallest or the largest. The split is then 0 against the rest, like sharing a cake where one person gets nothing. The work is n + (n−1) + (n−2) + …, which is Θ(n²).
 ~
@@ -378,9 +446,9 @@ Urutan pikirnya:
 4. 1 pertanyaan membedakan 2 urutan, 2 pertanyaan membedakan 4, 3 pertanyaan membedakan 8.
 5. Untuk 6 urutan, 2 pertanyaan nggak cukup. Jadi minimal 3.
 
-**Decision tree** = gambar semua pertanyaan itu sebagai pohon. Tiap leaf adalah satu jawaban akhir. Tinggi pohonnya = jumlah pertanyaan di kasus terburuk.
+**Decision tree** = gambar semua pertanyaan itu sebagai pohon. Tiap leaf adalah satu jawaban akhir. Jumlah garis dari root ke leaf terdalam = jumlah pertanyaan di kasus terburuk. (Di sini height dihitung dari garisnya, jadi satu lebih kecil daripada jumlah level di bab 5.)
 
-Untuk n angka ada n! urutan, jadi butuh paling sedikit log₂(n!) pertanyaan, dan itu tumbuh seperti n log n.
+Untuk n angka ada n! urutan, jadi butuh paling sedikit log₂(n!) pertanyaan, dan itu tumbuh seperti n log n. Gambaran kasarnya: n! adalah perkalian n angka, dan separuhnya lebih besar dari n/2. Jadi log-nya paling sedikit (n/2)·log₂(n/2).
 ~
 Kalau cuma boleh membandingkan, n log n adalah batas yang nggak bisa ditembus.
 en:
@@ -396,9 +464,9 @@ The line of thought:
 4. 1 question tells apart 2 orders, 2 questions 4, 3 questions 8.
 5. For 6 orders, 2 questions are not enough. So at least 3.
 
-**Decision tree** = all those questions drawn as a tree. Each leaf is one final answer. The height of the tree = the number of questions in the worst case.
+**Decision tree** = all those questions drawn as a tree. Each leaf is one final answer. The number of edges from the root to the deepest leaf = the number of questions in the worst case. (Here height counts edges, so it is one less than the number of levels in chapter 5.)
 
-n numbers have n! orders, so at least log₂(n!) questions are needed, and that grows like n log n.
+n numbers have n! orders, so at least log₂(n!) questions are needed, and that grows like n log n. Roughly why: n! multiplies n numbers, and half of them are bigger than n/2. So its log is at least (n/2)·log₂(n/2).
 ~
 If you may only compare, n log n is a limit you can't break.
 === Chapter 7 Cheat Sheet

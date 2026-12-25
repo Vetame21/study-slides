@@ -63,7 +63,7 @@ Bayangin beli kendaraan. Pertama kamu kenalan dulu: ada motor, mobil, truk. Lalu
 
 Nggak ada struktur yang menang di segala hal. Itu sebabnya tujuan nomor 2 ada.
 ~
-Kenal, timbang, ukur. Setiap bab berikutnya mengulang tiga langkah ini.
+Kenal, timbang, ukur. Hampir semua bab berikutnya mengulang tiga langkah ini.
 en:
 Think of buying a vehicle. First you find out what exists: motorbike, car, truck. Then you weigh the pros and cons. Finally you measure: how many litres per 100 km? This course works the same way.
 ~
@@ -73,7 +73,7 @@ Think of buying a vehicle. First you find out what exists: motorbike, car, truck
 
 No structure wins at everything. That is why goal 2 exists.
 ~
-Meet, weigh, measure. Every later chapter repeats these three steps.
+Meet, weigh, measure. Almost every later chapter repeats these three steps.
 === What Is a Data Structure?
 id:
 Baju yang sama bisa ditumpuk di kursi, digantung di lemari, atau dilipat per jenis di laci. Bajunya nggak berubah. Yang berubah adalah seberapa cepat kamu menemukan kaus hitam jam 7 pagi.
@@ -210,6 +210,13 @@ Baca kodenya dari atas:
 | `prev`, `next` | mundur atau maju satu langkah |
 
 Coba cari kata "array" di kode itu. Nggak ada, kan? Itulah tandanya ini ADT: cuma janji, belum cara kerja.
+
+Kata-kata yang dipakai di sini:
+
+- **class** (kelas) = cetakan. **Object** (objek) = barang jadi dari cetakan itu.
+- **Subclass** = kelas turunan yang mengisi janji kelas induknya.
+- `const Elem&` = "pinjam datanya, jangan disalin dan jangan diubah". `Elem&` tanpa const = "tolong isi hasilnya ke variabel ini".
+- `List<int>* p = &L;` = p mencatat alamat L. `&L` artinya alamat L.
 ~
 `= 0` artinya "janji dulu, kodenya nyusul di subclass".
 en:
@@ -232,6 +239,13 @@ Read the code from the top:
 | `prev`, `next` | go back or forward one step |
 
 Try to find the word "array" in that code. It isn't there. That is the sign of an ADT: only a promise, not how it works.
+
+Words used here:
+
+- **class** = a mould. **Object** = the finished thing made with that mould.
+- **Subclass** = a class that keeps the promises of its parent class.
+- `const Elem&` = "borrow the data, don't copy it and don't change it". `Elem&` without const = "please put the result in this variable".
+- `List<int>* p = &L;` = p notes down the address of L. `&L` means the address of L.
 ~
 `= 0` means "promise now, a subclass writes the code later".
 === Implementing a Data Structure
@@ -378,6 +392,8 @@ Beneran bisa "detik lawan berhari-hari"? Hitung kasar untuk 1 juta data di kompu
 | n × n | 1 triliun | 100.000 detik, lebih dari 1 hari |
 
 Komputernya sama, datanya sama. Yang beda cuma algoritmanya. Kecepatan komputer di sini angka misalan supaya gampang dihitung.
+
+Dari mana 20 juta? log₂ dari 1 juta kira-kira 20, karena 1 juta bisa dibagi dua sekitar 20 kali sampai jadi 1. Lalu 1 juta × 20 = 20 juta. Soal **log** dijelaskan lagi di bab 2.
 ~
 Efisien = muat di batas waktu dan memori yang ada.
 en:
@@ -395,6 +411,8 @@ Can it really be "seconds versus days"? A rough count for 1 million items on a c
 | n × n | 1 trillion | 100,000 seconds, more than a day |
 
 Same computer, same data. Only the algorithm differs. The computer speed is a made-up round number to keep the sums easy.
+
+Where does 20 million come from? log₂ of 1 million is about 20, because you can halve 1 million about 20 times until you reach 1. Then 1 million × 20 = 20 million. **log** is explained again in chapter 2.
 ~
 Efficient = it fits within the time and memory you have.
 === Selecting a Data Structure: 3 Steps
@@ -424,7 +442,7 @@ Example: a contacts app.
 Problem first, operations second, structure last.
 === Questions to Ask When Selecting
 id:
-Penjual HP yang baik nanya dulu: "Buat game, foto, atau kerja?" Tiga pertanyaan di atas fungsinya sama, cuma untuk data.
+Penjual HP yang baik nanya dulu: "Buat game, foto, atau kerja?" Tiga pertanyaan di bawah fungsinya sama, cuma untuk data.
 ~
 | Pertanyaan | Kenapa penting | Contoh |
 |---|---|---|
@@ -436,7 +454,7 @@ Penjual HP yang baik nanya dulu: "Buat game, foto, atau kerja?" Tiga pertanyaan 
 ~
 Kapan masuk? Bisa dihapus? Urut atau lompat? Jawab tiga ini sebelum memilih.
 en:
-A good phone seller asks first: "For games, photos or work?" The three questions above do the same job for data.
+A good phone seller asks first: "For games, photos or work?" The three questions below do the same job for data.
 ~
 | Question | Why it matters | Example |
 |---|---|---|

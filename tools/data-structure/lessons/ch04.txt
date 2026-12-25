@@ -77,6 +77,8 @@ Arti nama di kode:
 - `leftcnt` = jumlah elemen di kiri pagar.
 - `rightcnt` = jumlah elemen di kanan pagar.
 - `maxSize` = kapasitas array. Kalau sudah penuh, `insert` menjawab `false`.
+
+Sisipan cuma bisa kalau masih ada kotak kosong di ujung. Di bab 1, AList yang sama mencatat `listSize` dan `fence`. Di sini `leftcnt` dan `rightcnt`. Isinya setara: fence = leftcnt, listSize = leftcnt + rightcnt.
 ~
 Baca: langsung lompat. Sisip di tengah: semua yang di kanan harus geser.
 en:
@@ -91,6 +93,8 @@ The names in the code:
 - `leftcnt` = number of elements left of the fence.
 - `rightcnt` = number of elements right of the fence.
 - `maxSize` = the array's capacity. If it is full, `insert` answers `false`.
+
+Inserting only works while there is a free box at the end. In chapter 1 the same AList kept `listSize` and `fence`. Here it keeps `leftcnt` and `rightcnt`. They say the same: fence = leftcnt, listSize = leftcnt + rightcnt.
 ~
 Reading: jump straight there. Inserting in the middle: everything on the right must shift.
 === Linked List with a Header Node
@@ -111,6 +115,8 @@ Jadi node baru terselip di antara fence dan node sesudahnya. Nggak ada elemen ya
 Kenapa butuh header? Tanpa header, list kosong nggak punya node sama sekali, jadi `fence->next` nggak ada. Kamu harus menulis kode khusus untuk kondisi itu. Dengan header, selalu ada satu node untuk ditempeli.
 
 `tail` = penunjuk node terakhir. Kalau kita menyisip di ujung, tail ikut pindah.
+
+Pagarnya kan bukan elemen, kok bisa "menunjuk node"? Linked list nggak punya nomor kotak. Jadi posisi pagar dicatat dengan menunjuk node **tepat di kirinya**. Pagar di paling awal berarti menunjuk header.
 ~
 Sisip di linked list cuma ganti pointer. Header membuat "list kosong" nggak perlu perlakuan khusus.
 en:
@@ -129,6 +135,8 @@ So the new node is tucked between the fence and the node after it. No element is
 Why a header? Without one, an empty list has no node at all, so there is no `fence->next`. You would need special code for that situation. With a header there is always one node to attach to.
 
 `tail` = a pointer to the last node. If we insert at the end, tail moves too.
+
+The fence isn't an element, so how can it "point to a node"? A linked list has no box numbers. So the fence's place is noted by pointing at the node **just left of it**. A fence at the very start points at the header.
 ~
 Inserting into a linked list only changes pointers. The header removes the special "empty list" case.
 === Array List vs Linked List
@@ -144,7 +152,7 @@ Hitung memorinya pelan-pelan dengan angka di contoh (E = 4 byte, P = 4 byte, D =
 | 50 | 400 byte | 400 byte | seri |
 | 90 | 400 byte | 720 byte | array |
 
-**Byte** = satuan memori. **Break-even** = titik seri, tempat keduanya sama mahal. Rumus DE/(P + E) cuma mencari titik seri itu.
+**Byte** = satuan memori. **Break-even** = titik seri, tempat keduanya sama mahal. DE/(P + E) adalah titik seri itu. Kalau n lebih besar darinya, array lebih hemat. Kalau lebih kecil, linked list.
 
 Soal kecepatan:
 
@@ -164,7 +172,7 @@ Work out the memory slowly with the numbers of the example (E = 4 bytes, P = 4 b
 | 50 | 400 bytes | 400 bytes | tie |
 | 90 | 400 bytes | 720 bytes | array |
 
-**Byte** = a unit of memory. **Break-even** = the tie, where both cost the same. The formula DE/(P + E) just finds that tie.
+**Byte** = a unit of memory. **Break-even** = the tie, where both cost the same. DE/(P + E) is that tie. When n is larger, the array uses less. When n is smaller, the linked list does.
 
 About speed:
 
@@ -226,6 +234,8 @@ Terjemahkan kode empat baris itu. Ingat, `A->next` sekarang masih B:
 4. `A->next = newNode` → "A, di depanmu sekarang N".
 
 Kenapa nomor 4 terakhir? Kita nggak pegang nama B langsung. Satu-satunya jalan ke B adalah lewat A. Begitu A menunjuk ke N, jalan itu berubah.
+
+Kapan B benar-benar hilang? Kalau `A->next = N` ditulis paling pertama, sebelum N mencatat B. Kalau baris 2 sudah jalan, B masih bisa dicapai lewat N, tapi `A->next->prev` sekarang berarti N->prev, jadi B->prev tetap salah. Kode ini juga menganggap B ada. Kalau A node terakhir, `A->next` adalah NULL dan perlu dicek dulu.
 ~
 Urusan B dulu, `A->next` paling akhir.
 en:
@@ -241,6 +251,8 @@ Translate those four lines. Remember that `A->next` is still B:
 4. `A->next = newNode` → "A, in front of you is now N".
 
 Why is number 4 last? We don't hold B's name directly. The only way to B is through A. Once A points to N, that way has changed.
+
+When is B really lost? When `A->next = N` is written first of all, before N has noted B. If line 2 has already run, B can still be reached through N, but `A->next->prev` now means N->prev, so B->prev stays wrong. The code also assumes B exists. If A is the last node, `A->next` is NULL and must be checked first.
 ~
 Deal with B first, `A->next` last.
 === Stack (LIFO)
@@ -427,6 +439,8 @@ Cara cepat mengingatnya:
 **Kenapa binary search nggak jalan di linked list terurut?** Binary search butuh lompat ke tengah. Di linked list, sampai ke tengah berarti jalan node demi node. **Random access** = kemampuan lompat itu.
 
 **Membalik m node pertama** itu Θ(m) karena tiap node cukup dikunjungi sekali untuk membalik panahnya.
+
+Pengecualian yang gampang lupa: menambah di **ujung** array list cuma Θ(1), karena nggak ada yang digeser. Dan `clear` pada linked list Θ(m), karena tiap dari m node harus dibuang satu per satu.
 ~
 Pilih struktur dari operasi yang paling sering kamu pakai.
 en:
@@ -445,5 +459,7 @@ A quick way to remember it:
 **Why doesn't binary search work on a sorted linked list?** Binary search must jump to the middle. In a linked list, getting to the middle means walking node by node. **Random access** = that ability to jump.
 
 **Reversing the first m nodes** is Θ(m) because each node is visited once to turn its arrow around.
+
+Exceptions that are easy to forget: adding at the **end** of an array list is only Θ(1), because nothing shifts. And `clear` on a linked list is Θ(m), because each of the m nodes has to be thrown away one by one.
 ~
 Choose the structure by the operation you use most.
