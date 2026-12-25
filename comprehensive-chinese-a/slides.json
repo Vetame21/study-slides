@@ -27616,18 +27616,19 @@
     "chapter": "第11课 我是跟旅游团一起来的 (I came with a tour group)",
     "tag": "HOW",
     "title": "🎯 用结果补语填空 (set 2)",
-    "body": "Drag a word onto its line (or tap a word, then a line). A wrong word bounces back out.",
+    "body": "[NOTE] Classmates say this exercise (textbook exercise 4) will be on the final. That is a rumour, not from the teacher. (5): the PPT's answer is 到; 在 is right too.\n\nDrag a word onto its line (or tap a word, then a line). A wrong word bounces back out.",
     "id": {
       "chapter": "第11课 我是跟旅游团一起来的 (Aku datang bersama rombongan wisata)",
       "title": "🎯 Isi pelengkap hasil (set 2)",
-      "body": "Tarik kata ke garisnya (atau ketuk kata, lalu garisnya). Kata yang salah langsung ditolak."
+      "body": "[NOTE] Katanya latihan ini (latihan 4 di buku) bakal keluar di final. Itu kabar, bukan dari guru. (5): jawaban PPT 到; 在 juga benar.\n\nTarik kata ke garisnya (atau ketuk kata, lalu garisnya). Kata yang salah langsung ditolak."
     },
     "bank": {
       "words": [
         "好",
         "给",
         "到",
-        "完"
+        "完",
+        "在"
       ],
       "items": [
         {
@@ -27675,10 +27676,12 @@
           "s": "A：这瓶花儿我们放____什么地方呢？ B：放____桌子上吧。",
           "a": [
             [
-              "到"
+              "到",
+              "在"
             ],
             [
-              "到"
+              "到",
+              "在"
             ]
           ]
         },

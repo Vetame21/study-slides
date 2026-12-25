@@ -197,8 +197,12 @@ DRILLS = [
                ("A：吃____晚饭我们一起去跳舞吧。 B：不行，今天的作业还没做____呢。吃____晚饭我要做作业。", ["完", "完", "完"]),
                ("A：这瓶花儿我们放____什么地方呢？ B：放____桌子上吧。", ["到", "到"]),
                ("A：这件礼物是谁送____你的？ B：一个同学送____我的。", ["给", "给"])],
-     "also": {4: ["好好好", "完好完", "好完好"]},
-     "alt": {(4, 1): ["好"], (4, 2): ["好"], (4, 3): ["好"]}},
+     "intro": ("[NOTE] Classmates say this exercise (textbook exercise 4) will be on the final. That is a rumour, not from the teacher. "
+               "(5): the PPT's answer is 到; 在 is right too.",
+               "[NOTE] Katanya latihan ini (latihan 4 di buku) bakal keluar di final. Itu kabar, bukan dari guru. "
+               "(5): jawaban PPT 到; 在 juga benar."),
+     "also": {4: ["好好好", "完好完", "好完好"], 5: ["在在", "到在", "在到"]},
+     "alt": {(4, 1): ["好"], (4, 2): ["好"], (4, 3): ["好"], (5, 1): ["在"], (5, 2): ["在"]}},
 ]
 
 ANSWER = [
