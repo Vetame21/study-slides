@@ -53,11 +53,14 @@ def Q(source, q, options, answer, why, code=None):
     return out
 
 
-def F(source, q, accept, why, code=None):
-    """Typed answer; spaces and punctuation are ignored when checking."""
+def F(source, q, accept, why, code=None, key=None):
+    """Typed answer; spaces and punctuation are ignored when checking. key: the old [q, code, accept] of a reworded
+    question, so its saved progress stays."""
     out = {"source": source, "q": _pair(q), "accept": accept, "why": _pair(why)}
     if code:
         out["code"] = code
+    if key:
+        out["key"] = key
     return out
 
 

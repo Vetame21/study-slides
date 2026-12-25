@@ -2213,8 +2213,8 @@
       {
         "source": "Paper B",
         "q": {
-          "en": "Insert 10, 20, 30, …, 120 in order into an empty 2-3 tree. What are the keys of the root? (e.g. 40 80)",
-          "id": "Sisipkan 10, 20, 30, …, 120 berurutan ke 2-3 tree kosong. Apa key di root? (misalnya 40 80)"
+          "en": "Insert 10, 20, 30, …, 120 in order into an empty 2-3 tree. What are the keys of the root? (If there is more than one, write them from small to large with a space between them.)",
+          "id": "Sisipkan 10, 20, 30, …, 120 berurutan ke 2-3 tree kosong. Apa key di root? (Kalau lebih dari satu, tulis dari yang kecil ke besar, dipisah spasi.)"
         },
         "accept": [
           "40 80",
@@ -2224,7 +2224,19 @@
         "why": {
           "en": "Final tree: root [40 80], children [20] [60] [100], leaves [10][30] [50][70] [90][110 120].",
           "id": "Pohon akhir: root [40 80], anak [20] [60] [100], leaf [10][30] [50][70] [90][110 120]."
-        }
+        },
+        "key": [
+          {
+            "en": "Insert 10, 20, 30, …, 120 in order into an empty 2-3 tree. What are the keys of the root? (e.g. 40 80)",
+            "id": "Sisipkan 10, 20, 30, …, 120 berurutan ke 2-3 tree kosong. Apa key di root? (misalnya 40 80)"
+          },
+          "",
+          [
+            "40 80",
+            "40,80",
+            "40, 80"
+          ]
+        ]
       },
       {
         "source": "Paper B",
