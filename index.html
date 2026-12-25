@@ -1724,7 +1724,7 @@ function hwCard(subject, set, it, onAnswer) {
 //   #/<subject>/duo       the homeworks      #/<subject>/duo/<n>  slide n (odd = twin, even = the real question)
 const DUO = {
   en: { title: "Example → your turn", sub: n => n + " slides · a solved twin, then the real question", twin: "EXAMPLE", real: "YOUR TURN",
-        steps: "Step by step (in Indonesian)", key: "Remember: ", again: "← See the example again", added: "[ADDED] Made for this site: same type, other numbers." },
+        steps: "Step by step", key: "Remember: ", again: "← See the example again", added: "[ADDED] Made for this site: same type, other numbers." },
   id: { title: "Contoh → kerjain sendiri", sub: n => n + " slide · contoh kembar dulu, baru soal aslinya", twin: "CONTOH", real: "GILIRAN LU",
         steps: "Langkahnya", key: "Ingat: ", again: "← Lihat contohnya lagi", added: "[ADDED] Dibuat buat situs ini: tipenya sama, angkanya beda." },
 };
@@ -1749,9 +1749,9 @@ async function renderDuo(subject, n) {
     el("div", { class: "prog slide-prog" }, el("i", { style: `width:${100 * n / total}%` })),
     ...(isTwin
       ? [rich(t.q, "p"), t.figure ? el("img", { class: "hwfig", src: subject.id + "/" + t.figure, alt: "figure" }) : null,
-         el("div", { class: "label q-label" }, d.steps), el("ol", { class: "duo-steps" }, ...t.steps.map(s => rich(s, "li"))),
+         el("div", { class: "label q-label" }, d.steps), el("ol", { class: "duo-steps" }, ...tr(t.steps).map(s => rich(s, "li"))),
          el("div", { class: "box" }, el("b", {}, ui().answerIs), rich(t.answer)),
-         el("p", {}, el("b", {}, d.key), rich(t.tip)), el("p", { class: "muted" }, d.added)]
+         el("p", {}, el("b", {}, d.key), rich(tr(t.tip))), el("p", { class: "muted" }, d.added)]
       : [hwCard(subject, set, it), el("p", {}, el("a", { href: base + "/" + (n - 1) }, d.again))]));
   app.replaceChildren(topbar(base, "← " + d.title), card,
     el("div", { class: "nav" }, prevNext(ui().back, n > 1, () => go(n - 1)), gotoBox(n, total, go),

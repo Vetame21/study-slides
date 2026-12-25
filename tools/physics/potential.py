@@ -13,6 +13,7 @@ import re
 
 import exam_draft
 import twins
+import twins_en
 
 SET_ID = "potential"
 
@@ -96,7 +97,8 @@ def build():
                 if "why" in it:
                     it["why"] = it["why"].replace("question 23", "question 15")  # the draft's number for it
                 t = twins.TWINS[it["n"] if it["kind"] == "mcq" else f"P{it['n']}"]
-                it["twin"] = {f: t[f] for f in ("q", "steps", "answer", "tip")}
+                steps, tip = twins_en.merge(it["n"] if it["kind"] == "mcq" else f"P{it['n']}", t["steps"], t["tip"])
+                it["twin"] = {"q": t["q"], "steps": steps, "answer": t["answer"], "tip": tip}
                 if t["fig"]:
                     it["twin"]["figure"] = it["figure"]
                 if k == 0:  # the first question of a group carries its heading
