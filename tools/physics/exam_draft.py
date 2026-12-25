@@ -26,6 +26,12 @@ def mcq(n, q, options, answer, why, fig=None, note=None):
     ITEMS.append(it)
 
 
+def lines(*steps):
+    """A calculation written the way the teacher wants it on the exam: the law, the formula, the numbers put in,
+    then "therefore" with the unit (an answer alone gets 1 point). The site shows one step per line."""
+    return "\n".join(steps)
+
+
 def problem(n, q, parts, fig=None):
     it = {"n": n, "kind": "problem", "q": q,
           "parts": [{"label": l, "q": pq, "answer": a, "solution": s, "method": m} for l, pq, a, s, m in parts]}
@@ -501,11 +507,12 @@ problem(80, "Problem 1 [HW02]. Given the two charged particles (5.00 nC and −2
             "figure, find the electric field at the origin. $k = 9.0\\times10^9$ N·m²/C².", [
     ("", "", "$\\vec E \\approx (1.30\\times10^5\\,\\hat i + 4.0\\times10^4\\,\\hat j)$ N/C, magnitude "
              "$1.37\\times10^5$ N/C at 17° above $+x$",
-     "5.00 nC at $(-3.0, 0)$ cm: $E_1 = \\frac{9\\times10^9\\cdot5\\times10^{-9}}{0.030^2} = 5.0\\times10^4$ N/C, "
-     "pointing away from it: $+x$. −20.00 nC at $(4.0, 2.0)$ cm, $r = \\sqrt{0.04^2 + 0.02^2} = 0.0447$ m: "
-     "$E_2 = \\frac{9\\times10^9\\cdot20\\times10^{-9}}{0.002} = 9.0\\times10^4$ N/C, pointing toward it, along "
-     "$(0.894, 0.447)$: $(8.05, 4.02)\\times10^4$ N/C. Sum: $(1.30\\times10^5, 4.0\\times10^4)$ N/C, "
-     "$|E| = 1.37\\times10^5$ N/C at $\\tan^{-1}(0.31) = 17^\\circ$ above $+x$.",
+     lines(
+         r"**Applying** Coulomb's law: $E = \frac{k|q|}{r^2}$, then the superposition principle: $\vec E = \vec E_1 + \vec E_2$.",
+         r"**Substituting** $q_1 = 5.00\times10^{-9}$ C at $(-3.0, 0)$ cm, $r_1 = 0.030$ m: $E_1 = \frac{9\times10^9\cdot5\times10^{-9}}{0.030^2} = 5.0\times10^4$ N/C, away from the + charge, so along $+x$.",
+         r"**Substituting** $|q_2| = 20.00\times10^{-9}$ C at $(4.0, 2.0)$ cm, $r_2^2 = 0.04^2 + 0.02^2 = 0.002$ m²: $E_2 = \frac{9\times10^9\cdot20\times10^{-9}}{0.002} = 9.0\times10^4$ N/C, toward the − charge, along $(0.894, 0.447)$.",
+         r"By components: $E_x = (5.0 + 9.0\cdot0.894)\times10^4 = 1.30\times10^5$ N/C and $E_y = 9.0\cdot0.447\times10^4 = 4.0\times10^4$ N/C.",
+         r"∴ $\vec E = (1.30\times10^5\,\hat i + 4.0\times10^4\,\hat j)$ N/C: magnitude $\sqrt{E_x^2 + E_y^2} = 1.37\times10^5$ N/C, angle $\tan^{-1}\frac{E_y}{E_x} = 17^\circ$ above $+x$."),
      "Field of each point charge separately (size from $kq/r^2$, direction away from + and toward −), then add the "
      "components.")], fig="p01")
 problem(81, "Problem 2 [HW02]. Two point charges (−6.25 nC and −12.5 nC) are separated by 25.0 cm (figure). Find the net "
@@ -513,82 +520,123 @@ problem(81, "Problem 2 [HW02]. Two point charges (−6.25 nC and −12.5 nC) are
             "direction of the electric force this combination of charges would produce on a proton at A? "
             "$k = 9.0\\times10^9$ N·m²/C².", [
     ("(a)", "", "8750 N/C, to the right (toward the −12.5 nC charge)",
-     "A is 15.0 cm from −6.25 nC and 10.0 cm from −12.5 nC. Both fields point toward their (negative) charge: "
-     "$\\frac{9\\times10^9\\cdot6.25\\times10^{-9}}{0.15^2} = 2500$ N/C left, "
-     "$\\frac{9\\times10^9\\cdot12.5\\times10^{-9}}{0.10^2} = 11250$ N/C right. Net 8750 N/C to the right.",
+     lines(
+         r"**Applying** Coulomb's law: $E = \frac{k|q|}{r^2}$, and the superposition principle. Each field points toward its (negative) charge.",
+         r"**Substituting** $r_1 = 0.15$ m (to −6.25 nC), $r_2 = 0.10$ m (to −12.5 nC): $E_1 = \frac{9\times10^9\cdot6.25\times10^{-9}}{0.15^2} = 2500$ N/C to the left, $E_2 = \frac{9\times10^9\cdot12.5\times10^{-9}}{0.10^2} = 11250$ N/C to the right.",
+         r"∴ $E_A = 11250 - 2500 = 8750$ N/C, to the right."),
      "Draw both arrows first (toward a negative charge), then subtract opposite ones."),
     ("(b)", "", "6540 N/C, to the right",
-     "B is 10.0 cm left of −6.25 nC and 35.0 cm from −12.5 nC; both fields point right: "
-     "$5625 + \\frac{9\\times10^9\\cdot12.5\\times10^{-9}}{0.35^2} = 5625 + 918 = 6.54\\times10^3$ N/C.",
+     lines(
+         r"**Applying** the same formula at B; both fields point right, so $E_B = E_1 + E_2$.",
+         r"**Substituting** $r_1 = 0.10$ m, $r_2 = 0.35$ m: $E_1 = \frac{9\times10^9\cdot6.25\times10^{-9}}{0.10^2} = 5625$ N/C, $E_2 = \frac{9\times10^9\cdot12.5\times10^{-9}}{0.35^2} = 918$ N/C.",
+         r"∴ $E_B = 5625 + 918 = 6.54\times10^3$ N/C, to the right."),
      "Same as (a): both charges are on the same side, so the fields add."),
     ("(c)", "", "$1.4\\times10^{-15}$ N, to the right",
-     "$F = eE_A = 1.60\\times10^{-19}\\cdot8750 = 1.4\\times10^{-15}$ N, in the direction of $\\vec E$ (proton is +).",
+     lines(
+         r"**Applying** $\vec F = q\vec E$, with magnitude $F = eE_A$.",
+         r"**Substituting** $e = 1.60\times10^{-19}$ C, $E_A = 8750$ N/C: $F = 1.60\times10^{-19}\cdot8750$.",
+         r"∴ $F = 1.4\times10^{-15}$ N, to the right (a proton is positive, so along $\vec E$)."),
      "$\\vec F = q\\vec E$.")], fig="p02")
 problem(82, "Problem 3 [HW02]. Two particles having charges $q_1 = 0.500$ nC and $q_2 = 8.00$ nC are separated by a "
             "distance of $x = 1.20$ m. At what point along the line connecting the two charges is the total electric "
             "field due to the two charges equal to zero?", [
     ("", "", "0.240 m from $q_1$ (0.960 m from $q_2$)",
-     "Both positive, so the fields cancel between them, closer to the smaller charge. "
-     "$\\frac{q_1}{d^2} = \\frac{q_2}{(1.20 - d)^2}$ gives $\\frac{1.20 - d}{d} = \\sqrt{16} = 4$, so $d = 0.240$ m.",
+     lines(
+         r"Both charges are positive, so between them their fields point in opposite directions. The zero point is there, closer to the smaller $q_1$.",
+         r"**Applying** the superposition principle, at the point a distance $d$ from $q_1$: $E = \frac{kq_1}{d^2} - \frac{kq_2}{(x-d)^2} = 0$.",
+         r"Take the root of both sides: $\frac{x-d}{d} = \sqrt{\frac{q_2}{q_1}}$, so $d = \frac{x}{1+\sqrt{q_2/q_1}}$.",
+         r"**Substituting** $x = 1.20$ m, $q_1 = 0.500$ nC, $q_2 = 8.00$ nC: $d = \frac{1.20}{1+\sqrt{8.00/0.500}} = \frac{1.20}{5}$.",
+         r"∴ $d = 0.240$ m from $q_1$ (0.960 m from $q_2$)."),
      "Same-sign charges: zero point between them. Set the two magnitudes equal and take square roots.")])
 problem(83, "Problem 4 [HW02]. A positively charged rod of length $L = 0.250$ m with linear charge density "
             "$\\lambda = 2.33$ μC/m lies along the $x$ axis (figure). Find the electric field at the position P a "
             "distance 0.375 m away from the origin.", [
     ("", "", "$1.12\\times10^5$ N/C in the $+x$ direction",
-     "$E = \\int_0^L \\frac{k\\lambda\\,dr}{(x - r)^2} = k\\lambda\\left(\\frac{1}{x - L} - \\frac1x\\right) = "
-     "9\\times10^9(2.33\\times10^{-6})\\left(\\frac{1}{0.125} - \\frac{1}{0.375}\\right) = 1.12\\times10^5$ N/C.",
+     lines(
+         r"Cut the rod into small pieces: $dq = \lambda\,dr$, each at a distance $x - r$ from P.",
+         r"**Applying** Coulomb's law to each piece and integrating: $E = \int_0^L \frac{k\lambda\,dr}{(x - r)^2} = k\lambda\left(\frac{1}{x - L} - \frac1x\right)$.",
+         r"**Substituting** $\lambda = 2.33\times10^{-6}$ C/m, $L = 0.250$ m, $x = 0.375$ m: $E = 9\times10^9(2.33\times10^{-6})\left(\frac{1}{0.125} - \frac{1}{0.375}\right)$.",
+         r"∴ $E = 1.12\times10^5$ N/C, in the $+x$ direction (the rod is positive and P is to its right)."),
      "Cut the rod into pieces $dq = \\lambda\\,dr$, each a point charge at distance $x - r$, and integrate.")],
     fig="p04")
 problem(84, "Problem 5 [HW04]. In the figure a dust particle with mass $m = 5.0\\times10^{-9}$ kg and charge "
             "$q_0 = 2.0$ nC starts from rest and moves in a straight line from point a to point b. What is its speed "
             "$v$ at point b?", [
     ("", "", "46 m/s",
-     "+3.0 nC at 0, −3.0 nC at 3.0 cm; a is at 1.0 cm, b at 2.0 cm. "
-     "$V_a = k(3\\times10^{-9})\\left(\\frac{1}{0.01} - \\frac{1}{0.02}\\right) = 1350$ V, $V_b = -1350$ V. "
-     "$\\frac12mv^2 = q_0(V_a - V_b) = 2.0\\times10^{-9}\\cdot2700 = 5.4\\times10^{-6}$ J, so "
-     "$v = \\sqrt{2\\cdot5.4\\times10^{-6}/5.0\\times10^{-9}} = 46$ m/s.",
+     lines(
+         r"**Applying** superposition of potentials: $V = \frac{kq}{r_1} - \frac{kq}{r_2}$ ($r_1$ = distance to the +3.0 nC charge, $r_2$ = distance to the −3.0 nC charge).",
+         r"**Substituting** $q = 3.0\times10^{-9}$ C, at a $r_1 = 0.010$ m and $r_2 = 0.020$ m: $V_a = 9\times10^9(3.0\times10^{-9})\left(\frac{1}{0.010} - \frac{1}{0.020}\right) = 1350$ V. At b the distances are swapped: $V_b = -1350$ V.",
+         r"**Applying** conservation of energy: $\frac12mv^2 = q_0(V_a - V_b)$, so $v = \sqrt{\frac{2q_0(V_a - V_b)}{m}}$.",
+         r"**Substituting** $q_0 = 2.0\times10^{-9}$ C, $V_a - V_b = 2700$ V, $m = 5.0\times10^{-9}$ kg: $v = \sqrt{\frac{2(2.0\times10^{-9})(2700)}{5.0\times10^{-9}}}$.",
+         r"∴ $v = 46$ m/s."),
      "Energy conservation: the potential energy lost, $q\\Delta V$, becomes kinetic energy.")], fig="p05")
 problem(85, "Problem 6 [HW05]. In the figure, let $C_1 = 6.0$ μF, $C_2 = 3.0$ μF and $V_{ab} = 18$ V. Find (a) the "
             "equivalent capacitance and (b) the charge and potential difference for each capacitor when the "
             "capacitors are connected in series.", [
-    ("(a)", "", "2.0 μF", "$\\frac1C = \\frac16 + \\frac13 = \\frac12$, so $C = 2.0$ μF.", "Series: add reciprocals."),
+    ("(a)", "", "2.0 μF", lines(
+         r"**Applying** the series rule: $\frac1C = \frac{1}{C_1} + \frac{1}{C_2}$, so $C = \frac{C_1C_2}{C_1+C_2}$.",
+         r"**Substituting** $C_1 = 6.0$ μF, $C_2 = 3.0$ μF: $C = \frac{6.0\cdot3.0}{6.0+3.0}$.",
+         r"∴ $C = 2.0$ μF."), "Series: add reciprocals."),
     ("(b)", "", "$Q_1 = Q_2 = 36$ μC; $V_1 = 6.0$ V, $V_2 = 12$ V",
-     "$Q = CV = 2.0\\cdot18 = 36$ μC on each (series capacitors share the same charge). "
-     "$V_1 = 36/6.0 = 6.0$ V, $V_2 = 36/3.0 = 12$ V (they add to 18 V).",
+     lines(
+         r"**Applying** $Q = CV$. In series the charge is the same: $Q_1 = Q_2 = CV_{ab}$, then $V_1 = \frac{Q}{C_1}$ and $V_2 = \frac{Q}{C_2}$.",
+         r"**Substituting** $C = 2.0$ μF, $V_{ab} = 18$ V: $Q = 2.0\cdot18 = 36$ μC, $V_1 = \frac{36}{6.0}$, $V_2 = \frac{36}{3.0}$.",
+         r"∴ $Q_1 = Q_2 = 36$ μC, $V_1 = 6.0$ V, $V_2 = 12$ V. Check: $6 + 12 = 18$ V ✓"),
      "Series: same charge, voltages add.")], fig="p06")
 problem(86, "Problem 7 [HW05]. In the figure, let $C_1 = 6.0$ μF, $C_2 = 3.0$ μF and $V_{ab} = 18$ V. Find (a) the "
             "equivalent capacitance and (b) the charge and potential difference for each capacitor when the "
             "capacitors are connected in parallel.", [
-    ("(a)", "", "9.0 μF", "$C = 6.0 + 3.0 = 9.0$ μF.", "Parallel: capacitances add."),
+    ("(a)", "", "9.0 μF", lines(
+         r"**Applying** the parallel rule: $C = C_1 + C_2$.",
+         r"**Substituting** $C_1 = 6.0$ μF, $C_2 = 3.0$ μF: $C = 6.0 + 3.0$.",
+         r"∴ $C = 9.0$ μF."), "Parallel: capacitances add."),
     ("(b)", "", "$V_1 = V_2 = 18$ V; $Q_1 = 108$ μC, $Q_2 = 54$ μC",
-     "Parallel capacitors share the voltage: 18 V each. $Q_1 = 6.0\\cdot18 = 108$ μC, $Q_2 = 3.0\\cdot18 = 54$ μC.",
+     lines(
+         r"**Applying** $Q = CV$. In parallel the voltage is the same: $V_1 = V_2 = V_{ab}$, then $Q_1 = C_1V_{ab}$ and $Q_2 = C_2V_{ab}$.",
+         r"**Substituting** $V_{ab} = 18$ V: $Q_1 = 6.0\cdot18$, $Q_2 = 3.0\cdot18$.",
+         r"∴ $V_1 = V_2 = 18$ V, $Q_1 = 108$ μC, $Q_2 = 54$ μC."),
      "Parallel: same voltage, charges add.")], fig="p07")
 problem(87, "Problem 8 [HW06]. An electron ($q = -1.60\\times10^{-19}$ C, $m = 9.11\\times10^{-31}$ kg) at point A in "
             "the figure has a speed $v_0 = 1.41\\times10^6$ m/s. Find (a) the magnitude and direction of the magnetic "
             "field that will cause the electron to follow the semicircular path from A to B and (b) the time required "
             "for the electron to move from A to B.", [
     ("(a)", "", "$1.60\\times10^{-4}$ T, into the page",
-     "The diameter is 10.0 cm, so $r = 0.050$ m. $B = \\frac{mv}{|q|r} = "
-     "\\frac{9.11\\times10^{-31}\\cdot1.41\\times10^6}{1.60\\times10^{-19}\\cdot0.050} = 1.60\\times10^{-4}$ T. "
-     "At A the electron moves up and must be pushed right (toward the centre). For a negative charge "
-     "$\\vec F = -e\\,\\vec v\\times\\vec B$, so $\\vec v\\times\\vec B$ must point left: $\\hat j\\times(-\\hat k) = "
-     "-\\hat i$, so $\\vec B$ is into the page.",
+     lines(
+         r"The diameter is 10.0 cm, so $r = 0.050$ m.",
+         r"**Applying** Newton's second law, magnetic force = centripetal force: $|q|vB = \frac{mv^2}{r}$, so $B = \frac{mv}{|q|r}$.",
+         r"**Substituting** $m = 9.11\times10^{-31}$ kg, $v = 1.41\times10^6$ m/s, $|q| = 1.60\times10^{-19}$ C, $r = 0.050$ m: $B = \frac{9.11\times10^{-31}\cdot1.41\times10^6}{1.60\times10^{-19}\cdot0.050}$.",
+         r"Direction: at A the electron moves up and must be pushed right (toward the centre). For a negative charge $\vec F = -e\,\vec v\times\vec B$, so $\vec v\times\vec B$ must point left: $\hat j\times(-\hat k) = -\hat i$, so $\vec B$ is into the page.",
+         r"∴ $B = 1.60\times10^{-4}$ T, into the page."),
      "Circular motion: $|q|vB = mv^2/r$. For the direction use the right-hand rule, then flip it for an electron."),
     ("(b)", "", "$1.11\\times10^{-7}$ s",
-     "Half a circle at constant speed: $t = \\frac{\\pi r}{v} = \\frac{\\pi\\cdot0.050}{1.41\\times10^6} = "
-     "1.11\\times10^{-7}$ s.", "The magnetic force does no work, so the speed stays $v_0$.")], fig="p08")
+     lines(
+         r"**Applying** constant speed along half a circle: $t = \frac{\pi r}{v}$.",
+         r"**Substituting** $r = 0.050$ m, $v = 1.41\times10^6$ m/s: $t = \frac{\pi\cdot0.050}{1.41\times10^6}$.",
+         r"∴ $t = 1.11\times10^{-7}$ s."), "The magnetic force does no work, so the speed stays $v_0$.")], fig="p08")
 problem(88, "Problem 9 [HW07]. The figure shows a cross section across a diameter of a long cylindrical conductor of "
             "radius $a = 2.00$ cm carrying uniform current 170 A. What is the magnitude of the current's magnetic "
             "field at radial distance (a) 0, (b) 1.00 cm, (c) 2.00 cm (wire's surface), and (d) 4.00 cm?", [
-    ("(a)", "", "0", "No current is enclosed by a circle of radius 0.", "Ampère's law with $I_{enc}$."),
+    ("(a)", "", "0", lines(
+         r"**Applying** Ampère's law: $\oint\vec B\cdot d\vec s = \mu_0I_{enc}$, so $B\cdot2\pi r = \mu_0I_{enc}$.",
+         r"At $r = 0$ no current is enclosed, $I_{enc} = 0$.",
+         r"∴ $B = 0$."), "Ampère's law with $I_{enc}$."),
     ("(b)", "", "$8.50\\times10^{-4}$ T",
-     "Inside: $B = \\frac{\\mu_0Ir}{2\\pi a^2} = \\frac{(2\\times10^{-7})(170)(0.0100)}{(0.0200)^2} = 8.50\\times10^{-4}$ T.",
+     lines(
+         r"**Applying** Ampère's law inside the wire, where $I_{enc} = I\frac{r^2}{a^2}$: $B = \frac{\mu_0Ir}{2\pi a^2}$.",
+         r"**Substituting** $\frac{\mu_0}{2\pi} = 2\times10^{-7}$ T·m/A, $I = 170$ A, $r = 0.0100$ m, $a = 0.0200$ m: $B = \frac{(2\times10^{-7})(170)(0.0100)}{(0.0200)^2}$.",
+         r"∴ $B = 8.50\times10^{-4}$ T."),
      "Inside a uniform wire $I_{enc} = I\\,r^2/a^2$, so $B \\propto r$."),
     ("(c)", "", "$1.70\\times10^{-3}$ T",
-     "$B = \\frac{\\mu_0I}{2\\pi a} = \\frac{(2\\times10^{-7})(170)}{0.0200} = 1.70\\times10^{-3}$ T, the maximum.",
+     lines(
+         r"**Applying** Ampère's law at the surface, where $I_{enc} = I$ and $r = a$: $B = \frac{\mu_0I}{2\pi a}$.",
+         r"**Substituting** $I = 170$ A, $a = 0.0200$ m: $B = \frac{(2\times10^{-7})(170)}{0.0200}$.",
+         r"∴ $B = 1.70\times10^{-3}$ T (the maximum)."),
      "At the surface both formulas agree."),
     ("(d)", "", "$8.50\\times10^{-4}$ T",
-     "Outside: $B = \\frac{\\mu_0I}{2\\pi r} = \\frac{(2\\times10^{-7})(170)}{0.0400} = 8.50\\times10^{-4}$ T.",
+     lines(
+         r"**Applying** Ampère's law outside, where $I_{enc} = I$: $B = \frac{\mu_0I}{2\pi r}$.",
+         r"**Substituting** $I = 170$ A, $r = 0.0400$ m: $B = \frac{(2\times10^{-7})(170)}{0.0400}$.",
+         r"∴ $B = 8.50\times10^{-4}$ T."),
      "Outside the wire it acts like a thin wire: $B \\propto 1/r$.")], fig="p09")
 problem(89, "Problem 10 [HW09]. Observer S reports that an event occurred on the $x$ axis of his reference frame at "
             "$x = 3.00\\times10^8$ m at time $t = 2.50$ s. Observer S′ and her frame are moving in the positive "
@@ -597,26 +645,39 @@ problem(89, "Problem 10 [HW09]. Observer S reports that an event occurred on the
             "negative direction of the $x$ axis, what would be the (c) spatial and (d) temporal coordinate of the "
             "event according to S′?", [
     ("(a)", "", "$x' = 2.7\\times10^5$ m (official answer)",
-     "$\\gamma = 1/\\sqrt{1 - 0.400^2} = 1.091$ and $v = 0.400c = 1.199\\times10^8$ m/s. "
-     "$x' = \\gamma(x - vt) = 1.091(3.00\\times10^8 - 1.199\\times10^8\\cdot2.50) = 1.091\\cdot2.5\\times10^5 "
-     "= 2.7\\times10^5$ m. **[NOTE]** $x - vt$ is a tiny difference of two big numbers: with $c = 3.00\\times10^8$ "
-     "you get $x' = 0$. Compared with $3\\times10^8$ m both mean the event is at the origin of S′.",
+     lines(
+         r"**Applying** the Lorentz transformation: $x' = \gamma(x - vt)$ with $\gamma = \frac{1}{\sqrt{1-v^2/c^2}}$.",
+         r"**Substituting** $v = 0.400c = 1.199\times10^8$ m/s: $\gamma = \frac{1}{\sqrt{1-0.400^2}} = 1.091$.",
+         r"**Substituting** $x = 3.00\times10^8$ m, $t = 2.50$ s: $x' = 1.091(3.00\times10^8 - 1.199\times10^8\cdot2.50) = 1.091\cdot2.5\times10^5$.",
+         r"∴ $x' = 2.7\times10^5$ m.",
+         r"**[NOTE]** $x - vt$ is a tiny difference of two big numbers: with $c = 3.00\times10^8$ you get $x' = 0$. Compared with $3\times10^8$ m both mean the event is at the origin of S′."),
      "Lorentz transformation $x' = \\gamma(x - vt)$."),
     ("(b)", "", "$t' = 2.29$ s",
-     "$t' = \\gamma\\left(t - \\frac{vx}{c^2}\\right) = 1.091(2.50 - 0.400\\cdot1.00) = 2.29$ s.",
+     lines(
+         r"**Applying** the Lorentz transformation: $t' = \gamma\left(t - \frac{vx}{c^2}\right)$.",
+         r"**Substituting** $t = 2.50$ s, $\frac vc = 0.400$, $\frac xc = 1.00$ s: $t' = 1.091(2.50 - 0.400\cdot1.00)$.",
+         r"∴ $t' = 2.29$ s."),
      "$t' = \\gamma(t - vx/c^2)$; here $x/c = 1.00$ s."),
     ("(c)", "", "$x' = 6.55\\times10^8$ m",
-     "Now $v = -0.400c$: $x' = \\gamma(x + |v|t) = 1.091(3.00 + 3.00)\\times10^8 = 6.55\\times10^8$ m.",
+     lines(
+         r"**Applying** the Lorentz transformation with $v$ replaced by $-v$: $x' = \gamma(x + vt)$.",
+         r"**Substituting** the same values: $x' = 1.091(3.00 + 3.00)\times10^8$.",
+         r"∴ $x' = 6.55\times10^8$ m."),
      "Flip the sign of $v$."),
-    ("(d)", "", "$t' = 3.16$ s", "$t' = 1.091(2.50 + 0.400) = 3.16$ s.", "Flip the sign of $v$.")])
+    ("(d)", "", "$t' = 3.16$ s", lines(
+         r"**Applying** the Lorentz transformation with $v$ replaced by $-v$: $t' = \gamma\left(t + \frac{vx}{c^2}\right)$.",
+         r"**Substituting** the same values: $t' = 1.091(2.50 + 0.400)$.",
+         r"∴ $t' = 3.16$ s."), "Flip the sign of $v$.")])
 problem(90, "Problem 11 [HW10]. An X-ray photon with $\\lambda = 0.6500$ nm scatters from an electron, giving the "
             "electron a kinetic energy of 7.750 eV. Find the scattering angle. Tip: $h/mc = 2.42\\times10^{-12}$ m "
             "$= 2.42\\times10^{-3}$ nm.", [
     ("", "", "$\\phi \\approx 94^\\circ$ (official answer; 95.5° with more digits)",
-     "Photon energy before: $E = hc/\\lambda = 1240\\text{ eV·nm}/0.6500\\text{ nm} = 1907.6$ eV. After giving "
-     "7.750 eV to the electron: $E' = 1899.8$ eV, so $\\lambda' = 1240/1899.8 = 0.65265$ nm and "
-     "$\\Delta\\lambda = 2.65\\times10^{-3}$ nm. Compton: $1 - \\cos\\phi = \\frac{\\Delta\\lambda}{h/mc} = "
-     "\\frac{2.65\\times10^{-3}}{2.42\\times10^{-3}} = 1.096$, so $\\cos\\phi = -0.096$ and $\\phi = 95.5^\\circ$.",
+     lines(
+         r"**Applying** conservation of energy: $\frac{hc}{\lambda'} = \frac{hc}{\lambda} - K$, so $\lambda' = \frac{hc}{hc/\lambda - K}$.",
+         r"**Substituting** $hc = 1240$ eV·nm, $\lambda = 0.6500$ nm, $K = 7.750$ eV: $\lambda' = \frac{1240}{1907.7 - 7.750} = 0.65265$ nm.",
+         r"**Applying** the Compton shift formula: $\lambda' - \lambda = \frac{h}{mc}(1 - \cos\phi)$, so $\cos\phi = 1 - \frac{\lambda' - \lambda}{h/mc}$.",
+         r"**Substituting** $\lambda' - \lambda = 2.65\times10^{-3}$ nm, $\frac{h}{mc} = 2.42\times10^{-3}$ nm: $\cos\phi = 1 - \frac{2.65\times10^{-3}}{2.42\times10^{-3}} = -0.096$.",
+         r"∴ $\phi = 95.5^\circ$ (the official answer, with more rounding, is $94^\circ$)."),
      "Energy conservation gives the new wavelength; the Compton formula gives the angle. Keep 4-5 digits in "
      "$\\lambda'$, because $\\Delta\\lambda$ is a small difference. **[NOTE]** The official solution rounds "
      "($E = 1912.5$ eV, $\\lambda' = 0.6526$ nm) and gets $94^\\circ$; on the exam either should be accepted.")])
