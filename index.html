@@ -714,7 +714,7 @@ const UI = {
         trLbl: "▶ Watch it run", trVars: "Variables", trOut: "Output", trPlay: "▶ Play", trPause: "⏸ Pause",
         trStep: (a, b) => `step ${a} / ${b}`, finish: "Done ✅",
         chapterDone: c => "Finished: " + c, chapterDoneSub: n => n + " slides done. Where to next?",
-        nextChapter: c => "Next: " + c + " →", redoChapter: "⟲ Redo this chapter", toList: "☰ Chapter list",
+        nextChapter: c => "Next: " + c + " →", chapterQuiz: "📝 Quiz for this chapter", redoChapter: "⟲ Redo this chapter", toList: "☰ Chapter list",
         check: "Check", typeHere: "Type your answer", typeFirst: "Type an answer first.",
         pickAll: n => `Pick all that apply (${n} correct).`, pickFirst: "Pick at least one option first.",
         alsoRight: "✓ My answer is also right", countedRight: "Counted as right (your call).",
@@ -773,7 +773,7 @@ const UI = {
         trLbl: "▶ Liat kodenya jalan", trVars: "Variabel", trOut: "Output", trPlay: "▶ Putar", trPause: "⏸ Jeda",
         trStep: (a, b) => `langkah ${a} / ${b}`, finish: "Selesai ✅",
         chapterDone: c => "Beres: " + c, chapterDoneSub: n => n + " slide udah lu lewatin. Mau ke mana sekarang?",
-        nextChapter: c => "Lanjut: " + c + " →", redoChapter: "⟲ Ulang bab ini", toList: "☰ Daftar bab",
+        nextChapter: c => "Lanjut: " + c + " →", chapterQuiz: "📝 Kuis bab ini", redoChapter: "⟲ Ulang bab ini", toList: "☰ Daftar bab",
         check: "Periksa", typeHere: "Ketik jawabanmu", typeFirst: "Ketik jawaban dulu.",
         pickAll: n => `Pilih semua yang benar (${n} jawaban).`, pickFirst: "Pilih minimal satu opsi dulu.",
         alsoRight: "✓ Jawabanku juga benar", countedRight: "Dihitung benar (menurut penilaianmu).",
@@ -1458,6 +1458,7 @@ function renderSlide(subject, slides, i) {
   app.replaceChildren(
     topbar("#/" + subject.id + "/lectures", "← " + subject.name + " · " + ui().lectures),
     card,
+    lastInChapter ? el("div", { class: "done-btns" }, ...afterChapter(subject, slides, i)) : "",
     el("div", { class: "nav" },
       prevNext(ui().back, pos > 1, () => go(i - 1)),
       gotoBox(pos, total, n => go(first + n - 1)),
@@ -2231,11 +2232,21 @@ function traceBox(t) {
   return box;
 }
 
+// Where to go after a chapter's last slide i: the next lecture and this chapter's quiz, each only if there is one.
+// The quiz has the chapter's name, apart from a "Chapter " in front (Data Structure) or a "(40)" behind (Java mocks).
+function afterChapter(subject, slides, i) {
+  const nx = slides[i + 1], nt = nx && (lang === "id" && nx.id ? nx.id : nx);
+  const key = c => (c.en || c).replace(/^Chapter /, "").replace(/ \(\d+\)$/, "");
+  const qi = (cache[subject.id + "/quiz"] || []).findIndex(q => key(q.chapter) === key(slides[i].chapter));
+  const go = path => () => { location.hash = "#/" + subject.id + path; };
+  return [nx ? el("button", { class: "primary", onclick: go("/slides/" + (i + 2)) }, ui().nextChapter(nt.chapter)) : null,
+    qi >= 0 ? el("button", { onclick: go("/quiz/" + (qi + 1)) }, ui().chapterQuiz) : null].filter(Boolean);
+}
+
 // Shown instead of jumping into the next chapter: you finished this one, now choose where to go.
 function chapterDone(subject, slides, i) {
   const s = slides[i], t = lang === "id" && s.id ? s.id : s;
   const first = slides.findIndex(x => x.chapter === s.chapter);
-  const nx = slides[i + 1], nt = nx && (lang === "id" && nx.id ? nx.id : nx);
   const go = k => { location.hash = "#/" + subject.id + "/slides/" + (k + 1); };
   document.onkeydown = null;
   app.replaceChildren(
@@ -2245,7 +2256,7 @@ function chapterDone(subject, slides, i) {
       el("h2", {}, ui().chapterDone(t.chapter)),
       el("p", { class: "muted" }, ui().chapterDoneSub(i - first + 1)),
       el("div", { class: "done-btns" },
-        nx ? el("button", { class: "primary", onclick: () => go(i + 1) }, ui().nextChapter(nt.chapter)) : null,
+        ...afterChapter(subject, slides, i),
         el("button", { onclick: () => go(first) }, ui().redoChapter),
         el("button", { onclick: () => { location.hash = "#/" + subject.id + "/lectures"; } }, ui().toList))));
   window.scrollTo(0, 0);
@@ -2286,7 +2297,7 @@ async function route() {
   if (view === "projects") return num ? renderProject(subject, decodeURIComponent(num)) : renderProjectList(subject);
   if (view === "slides") {
     if (subject.code) await load(id, "code");
-    const slides = await load(id, "slides");
+    const [slides] = await Promise.all([load(id, "slides"), load(id, "quiz")]);  // the last slide links to the quiz
     if (!slides) return renderSubject(subject);
     const i = Math.min(Math.max((parseInt(num) || 1) - 1, 0), slides.length - 1);
     renderSlide(subject, slides, i);
