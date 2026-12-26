@@ -59,6 +59,15 @@
     return { t, num };
   }
 
+  // Phones (the site's 600 px breakpoint) get a narrow drawing: about 300 units wide, so nothing has to be scrolled
+  // sideways and the labels stay readable. Wider screens keep the original drawing. Decided when the demo opens.
+  const onPhone = () => window.matchMedia("(max-width: 600px)").matches;
+  function phoneBox(w, hgt) {
+    const svg = svgBox(w, hgt, 240);
+    svg.style.maxWidth = "440px";
+    return svg;
+  }
+
   const DEMOS = {};
 
   // ---- S01: mean vs median --------------------------------------------------------------
@@ -66,8 +75,8 @@
     const { t, num } = makeT(lang);
     const base = [1, 2, 2, 2];
     let last = 3;
-    const W = 600, H = 150, X = v => 30 + (v / 30) * 540, AXIS = 100;
-    const svg = svgBox(W, H);
+    const ph = onPhone(), W = ph ? 300 : 600, H = 150, X = v => ph ? 16 + (v / 30) * 268 : 30 + (v / 30) * 540, AXIS = 100;
+    const svg = ph ? phoneBox(W, H) : svgBox(W, H);
     const readout = h("div", { class: "demo-readout" });
     const sl = slider(t("Last server time (s)", "Waktu server terakhir (dtk)"), 3, 30, 1, last, v => { last = v; draw(); });
 
@@ -85,13 +94,13 @@
       const seen = {};
       data.forEach((v, i) => {
         const k = (seen[v] = (seen[v] || 0) + 1) - 1;
-        svg.append(s("circle", { cx: X(v), cy: AXIS - 10 - k * 18, r: 8, class: i === 4 ? "dot hot" : "dot" }));
+        svg.append(s("circle", { cx: X(v), cy: AXIS - (ph ? 7 : 10) - k * (ph ? 11 : 18), r: ph ? 4.4 : 8, class: i === 4 ? "dot hot" : "dot" }));
       });
       // median: dashed line; mean: fulcrum triangle under the axis
       svg.append(s("line", { x1: X(median), y1: 16, x2: X(median), y2: AXIS, class: "c1 curve", "stroke-dasharray": "5 4" }));
       svg.append(s("text", { x: X(median) + 6, y: 20, class: "lbl c1", "font-size": 13 }, t("median", "median") + " = " + num(median, 0)));
       svg.append(s("path", { d: `M${X(mean)},${AXIS + 2} l-9,16 h18 z`, class: "fulcrum" }));
-      svg.append(s("text", { x: X(mean), y: AXIS + 44, class: "lbl c4", "font-size": 13, "text-anchor": "middle" },
+      svg.append(s("text", { x: ph ? Math.max(56, X(mean)) : X(mean), y: AXIS + 44, class: "lbl c4", "font-size": 13, "text-anchor": "middle" },
         t("mean", "rata-rata") + " = " + num(mean)));
       readout.innerHTML = "";
       readout.append(
@@ -113,8 +122,8 @@
   DEMOS["spread"] = function (root, lang) {
     const { t, num } = makeT(lang);
     let data = [2, 4, 6];
-    const W = 600, X = v => 40 + (v / 10) * 520;
-    const svg = svgBox(W, 200);
+    const ph = onPhone(), W = ph ? 300 : 600, X = v => ph ? 46 + (v / 10) * 206 : 40 + (v / 10) * 520;
+    const svg = ph ? phoneBox(W, 200) : svgBox(W, 200);
     const sliders = h("div", { class: "demo-controls" });
     const table = h("div", { class: "demo-readout" });
 
@@ -173,8 +182,8 @@
   DEMOS["long-run"] = function (root, lang) {
     const { t, num } = makeT(lang);
     let p = 0.5, n = 0, k = 0, hist = [], last = [];
-    const W = 600, H = 220, L = 46, R = 16, T = 12, B = 34;
-    const svg = svgBox(W, H);
+    const ph = onPhone(), W = ph ? 300 : 600, H = 220, L = ph ? 36 : 46, R = ph ? 8 : 16, T = 12, B = 34;
+    const svg = ph ? phoneBox(W, H) : svgBox(W, H);
     const readout = h("div", { class: "demo-readout" });
     const sl = slider("P(A)", 0.1, 0.9, 0.1, p, v => { p = v; reset(); });
 
@@ -226,8 +235,8 @@
     const { t, num } = makeT(lang);
     let a = 0.6, b = 0.8, ab = 0.5, query = "union";
     const id = "v" + Math.random().toString(36).slice(2, 8);
-    const W = 600, H = 300;
-    const svg = svgBox(W, H, 280);
+    const ph = onPhone(), W = ph ? 300 : 600, H = ph ? 196 : 300;
+    const svg = ph ? phoneBox(W, H) : svgBox(W, H, 280);
     const readout = h("div", { class: "demo-readout" });
     const sa = slider("P(A)", 0, 1, 0.01, a, v => { a = v; draw(); });
     const sb = slider("P(B)", 0, 1, 0.01, b, v => { b = v; draw(); });
@@ -245,8 +254,11 @@
       return btn;
     });
 
-    const cA = { cx: 245, cy: 150, r: 105 }, cB = { cx: 355, cy: 150, r: 105 };
-    const S = { x: 20, y: 18, width: 560, height: 264 };
+    const cA = ph ? { cx: 112, cy: 98, r: 68 } : { cx: 245, cy: 150, r: 105 }, cB = ph ? { cx: 188, cy: 98, r: 68 } : { cx: 355, cy: 150, r: 105 };
+    const S = ph ? { x: 3, y: 3, width: 294, height: 190 } : { x: 20, y: 18, width: 560, height: 264 };
+    // label positions: 𝒮, A, B, then the numbers in A only, both, B only, neither
+    const L = ph ? { s: [14, 24], a: [44, 44], b: [242, 44], ao: [83, 103], ab: [150, 103], bo: [217, 103], n: [286, 184], name: 18, val: 15 }
+      : { s: [36, 42], a: [170, 64], b: [420, 64], ao: [190, 156], ab: [300, 156], bo: [410, 156], n: [548, 268], name: 24, val: 22 };
     function draw() {
       const r2 = x => Math.round(x * 100) / 100;
       const err = ab > Math.min(a, b) + 1e-9 ? t("Impossible: P(A ∩ B) can't be bigger than P(A) or P(B).", "Mustahil: P(A ∩ B) tidak boleh lebih besar dari P(A) atau P(B).")
@@ -266,14 +278,14 @@
         s("circle", { ...cB, mask: `url(#${id}nA)`, class: "region" + (!err && on.includes("bonly") ? " on" : "") }),
         s("circle", { ...cA, "clip-path": `url(#${id}cB)`, class: "region" + (!err && on.includes("both") ? " on" : "") }),
         s("circle", { ...cA, class: "outline" }), s("circle", { ...cB, class: "outline" }),
-        s("text", { x: 36, y: 42, class: "m", "font-size": 14 }, "𝒮"),
-        s("text", { x: 170, y: 64, class: "t", "font-size": 24, "font-weight": 700 }, "A"),
-        s("text", { x: 420, y: 64, class: "t", "font-size": 24, "font-weight": 700 }, "B"),
+        s("text", { x: L.s[0], y: L.s[1], class: "m", "font-size": 14 }, "𝒮"),
+        s("text", { x: L.a[0], y: L.a[1], class: "t", "font-size": L.name, "font-weight": 700 }, "A"),
+        s("text", { x: L.b[0], y: L.b[1], class: "t", "font-size": L.name, "font-weight": 700 }, "B"),
         ...(err ? [] : [
-          s("text", { x: 190, y: 156, class: "t", "font-size": 22, "text-anchor": "middle" }, num(region.aonly)),
-          s("text", { x: 300, y: 156, class: "t", "font-size": 22, "text-anchor": "middle" }, num(region.both)),
-          s("text", { x: 410, y: 156, class: "t", "font-size": 22, "text-anchor": "middle" }, num(region.bonly)),
-          s("text", { x: 548, y: 268, class: "t", "font-size": 22, "text-anchor": "end" }, num(region.neither))]));
+          s("text", { x: L.ao[0], y: L.ao[1], class: "t", "font-size": L.val, "text-anchor": "middle" }, num(region.aonly)),
+          s("text", { x: L.ab[0], y: L.ab[1], class: "t", "font-size": L.val, "text-anchor": "middle" }, num(region.both)),
+          s("text", { x: L.bo[0], y: L.bo[1], class: "t", "font-size": L.val, "text-anchor": "middle" }, num(region.bonly)),
+          s("text", { x: L.n[0], y: L.n[1], class: "t", "font-size": L.val, "text-anchor": "end" }, num(region.neither))]));
       qButtons.forEach(btn => btn.classList.toggle("active", btn.dataset.key === query));
       const f = {
         union: `P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = ${num(a)} + ${num(b)} − ${num(ab)} = ${num(a + b - ab)}`,
@@ -338,7 +350,7 @@
     const { t, num } = makeT(lang);
     let prior = 0.1, sens = 0.8, fpr = 0.2;
     const COLS = 40, ROWS = 25, C = 14;
-    const svg = svgBox(COLS * C + 4, ROWS * C + 4, 260);
+    const svg = svgBox(COLS * C + 4, ROWS * C + 4, 240);
     const readout = h("div", { class: "demo-readout" });
     const sP = slider(t("P(D) prior", "P(D) prior"), 0.01, 0.5, 0.01, prior, v => { prior = v; draw(); });
     const sS = slider("P(+ | D)", 0.5, 1, 0.01, sens, v => { sens = v; draw(); });
@@ -389,8 +401,8 @@
     const xs = [1, 2, 4, 8, 16];
     let mass = [5, 10, 35, 40, 10];          // in hundredths, so sums stay exact
     let a = 2, b = 8;
-    const W = 600, L = 46, R = 16, XMAX = 18, X = v => L + (v / XMAX) * (W - L - R);
-    const svg = svgBox(W, 350);
+    const ph = onPhone(), W = ph ? 300 : 600, L = ph ? 32 : 46, R = ph ? 6 : 16, XMAX = 18, X = v => L + (v / XMAX) * (W - L - R);
+    const svg = ph ? phoneBox(W, 340) : svgBox(W, 350);
     const readout = h("div", { class: "demo-readout" });
     const sliders = xs.map((x, i) => {
       const sl = slider(`p(${x})`, 0, 1, 0.01, mass[i] / 100, v => { mass[i] = Math.round(v * 100); draw(); });
@@ -419,8 +431,9 @@
       const YP = v => P.top + P.h - v * P.h, YQ = v => Q.top + Q.h - Math.min(v, 1.2) * Q.h;
       xs.forEach((x, i) => {
         const inRange = x >= a && x <= b;
-        svg.append(s("rect", { x: X(x) - 9, y: YP(mass[i] / 100), width: 18, height: P.h * mass[i] / 100, class: "bar " + (inRange ? "c4" : "c1"), rx: 2 }));
-        svg.append(s("text", { x: X(x), y: YP(mass[i] / 100) - 4, class: "t", "font-size": 11, "text-anchor": "middle" }, num(mass[i] / 100)));
+        svg.append(s("rect", { x: X(x) - (ph ? 5 : 9), y: YP(mass[i] / 100), width: ph ? 10 : 18, height: P.h * mass[i] / 100, class: inRange ? "c4" : "c1", rx: 2 }));
+        svg.append(s("text", { x: X(x) + (ph && i === 0 ? 5 : ph && i === 1 ? -5 : 0), y: YP(mass[i] / 100) - 4, class: "t", "font-size": 11,
+          "text-anchor": ph && i === 0 ? "end" : ph && i === 1 ? "start" : "middle" }, num(mass[i] / 100)));
       });
       // CDF steps: flat between values, filled dot at each jump
       const edges = [0, ...xs, XMAX];
@@ -445,7 +458,7 @@
     // The a/b inputs live outside the readout so redrawing never steals focus while typing.
     root.append(h("div", { class: "demo-controls" }, ...sliders),
       h("div", { class: "fig" }, svg),
-      h("div", { class: "demo-controls" }, h("span", {}, "P("), inA, h("span", {}, " ≤ Y ≤ "), inB, h("span", {}, ")")),
+      h("div", { class: "demo-controls", ...(ph ? { style: "flex-wrap: nowrap; gap: 7px" } : {}) }, h("span", {}, "P("), inA, h("span", {}, " ≤ Y ≤ "), inB, h("span", {}, ")")),
       readout);
     draw();
   };
@@ -539,7 +552,7 @@
       if (pts.length > 6) out.push(...arrow(m.X(pts[k - 2][0]), m.Y(pts[k - 2][1]), m.X(pts[k][0]), m.Y(pts[k][1]), "fdir", 6));
     }
     charges.forEach((c, i) => {
-      out.push(s("circle", { cx: m.X(c.x), cy: m.Y(c.y), r: 11 + Math.min(6, Math.abs(c.q)), class: "charge " + (c.q > 0 ? "pos" : "neg") + (i === selected ? " sel" : "") }));
+      out.push(s("circle", { cx: m.X(c.x), cy: m.Y(c.y), r: (11 + Math.min(6, Math.abs(c.q))) * (m.scale < 45 ? 0.72 : 1), class: "charge " + (c.q > 0 ? "pos" : "neg") + (i === selected ? " sel" : "") }));
       out.push(s("text", { x: m.X(c.x), y: m.Y(c.y) + 4, class: "chg-t", "font-size": 11, "text-anchor": "middle" }, (c.q > 0 ? "+" : "−") + Math.abs(c.q)));
     });
     return out;
@@ -566,6 +579,17 @@
     svg.addEventListener("pointercancel", end);
   }
 
+  // Which handle is under the pointer: the nearest one within its own reach, so a handle next to another stays draggable.
+  // targets: [[key, {x, y}, reach in metres], …]
+  function nearestHandle(x, y, targets) {
+    let best = null, bd = Infinity;
+    for (const [key, p, reach] of targets) {
+      const d = Math.hypot(x - p.x, y - p.y);
+      if (d < reach && d < bd) { best = key; bd = d; }
+    }
+    return best;
+  }
+
   // Redraw at most once per animation frame while dragging.
   function frameThrottle(fn) {
     let queued = false;
@@ -576,8 +600,8 @@
   DEMOS["coulomb"] = function (root, lang) {
     const { t, num } = makeT(lang);
     let q1 = 3, q2 = -2, r = 2;   // μC, μC, m
-    const W = 600, H = 300;
-    const svg = svgBox(W, H);
+    const ph = onPhone(), W = ph ? 300 : 600, H = 300;
+    const svg = ph ? phoneBox(W, H) : svgBox(W, H);
     const readout = h("div", { class: "demo-readout" });
     const s1 = slider("q₁ (μC)", -5, 5, 1, q1, v => { q1 = v; draw(); });
     const s2 = slider("q₂ (μC)", -5, 5, 1, q2, v => { q2 = v; draw(); });
@@ -587,35 +611,35 @@
     function draw() {
       svg.replaceChildren();
       // top: the two charges and their force arrows
-      const X = d => 70 + (d / 5) * 440, cy = 70;
+      const X = d => ph ? 50 + (d / 5) * 195 : 70 + (d / 5) * 440, cy = 70;
       const x1 = X(0), x2 = X(r);
       svg.append(s("line", { x1: x1, y1: cy, x2: x2, y2: cy, class: "grid" }));
       svg.append(s("text", { x: (x1 + x2) / 2, y: cy - 22, class: "m", "font-size": 12, "text-anchor": "middle" }, `r = ${num(r, 1)} m`));
       const f = F(q1, q2, r), repel = q1 * q2 > 0;
-      const len = q1 && q2 ? Math.max(14, Math.min(110, 30 * Math.log10(1 + f * 1e3) + 14)) : 0;
+      const len = (q1 && q2 ? Math.max(14, Math.min(110, 30 * Math.log10(1 + f * 1e3) + 14)) : 0) * (ph ? 0.45 : 1);
       if (len) {
         const d1 = repel ? -1 : 1;   // direction of the force on q1 along +x
         svg.append(...arrow(x1, cy, x1 + d1 * len, cy, "c4", 10), ...arrow(x2, cy, x2 - d1 * len, cy, "c4", 10));
       }
       for (const [x, q, name] of [[x1, q1, "q₁"], [x2, q2, "q₂"]]) {
-        svg.append(s("circle", { cx: x, cy, r: 13, class: "charge " + (q > 0 ? "pos" : q < 0 ? "neg" : "zero") }));
+        svg.append(s("circle", { cx: x, cy, r: ph ? 9 : 13, class: "charge " + (q > 0 ? "pos" : q < 0 ? "neg" : "zero") }));
         svg.append(s("text", { x, y: cy + 4, class: "chg-t", "font-size": 12, "text-anchor": "middle" }, q > 0 ? "+" : q < 0 ? "−" : "0"));
-        svg.append(s("text", { x, y: cy + 34, class: "t", "font-size": 12, "text-anchor": "middle" }, `${name} = ${q} μC`));
+        svg.append(s("text", { x, y: cy + (ph && name === "q₂" && x2 - x1 < 72 ? 50 : 34), class: "t", "font-size": 12, "text-anchor": "middle" }, `${name} = ${q} μC`));
       }
       // bottom: F(r) curve for these charges, showing the inverse square
-      const P = { x: 70, y: 140, w: 440, h: 130 }, Fmax = F(q1, q2, 0.5) || 1;
+      const P = { x: ph ? 24 : 70, y: 140, w: ph ? 266 : 440, h: 130 }, GX = d => P.x + (d / 5) * P.w, Fmax = F(q1, q2, 0.5) || 1;
       svg.append(s("line", { x1: P.x, y1: P.y + P.h, x2: P.x + P.w, y2: P.y + P.h, class: "ax" }));
       svg.append(s("line", { x1: P.x, y1: P.y, x2: P.x, y2: P.y + P.h, class: "ax" }));
       svg.append(s("text", { x: P.x - 6, y: P.y + 10, class: "m", "font-size": 11, "text-anchor": "end" }, "F"));
-      svg.append(s("text", { x: P.x + P.w, y: P.y + P.h + 16, class: "m", "font-size": 11, "text-anchor": "end" }, "r (m)"));
-      for (const d of [1, 2, 3, 4, 5]) svg.append(s("text", { x: X(d), y: P.y + P.h + 16, class: "m", "font-size": 11, "text-anchor": "middle" }, String(d)));
+      svg.append(s("text", { x: P.x + P.w, y: P.y + P.h + (ph ? 28 : 16), class: "m", "font-size": 11, "text-anchor": "end" }, "r (m)"));
+      for (const d of [1, 2, 3, 4, 5]) svg.append(s("text", { x: GX(d), y: P.y + P.h + 16, class: "m", "font-size": 11, "text-anchor": "middle" }, String(d)));
       if (q1 && q2) {
         const pts = [];
-        for (let d = 0.5; d <= 5.001; d += 0.05) pts.push(`${X(d).toFixed(1)},${(P.y + P.h - (F(q1, q2, d) / Fmax) * P.h).toFixed(1)}`);
+        for (let d = 0.5; d <= 5.001; d += 0.05) pts.push(`${GX(d).toFixed(1)},${(P.y + P.h - (F(q1, q2, d) / Fmax) * P.h).toFixed(1)}`);
         svg.append(s("polyline", { points: pts.join(" "), class: "curve c1" }));
         const py = P.y + P.h - (f / Fmax) * P.h;
-        svg.append(s("line", { x1: X(r), y1: py, x2: X(r), y2: P.y + P.h, class: "curve c4", "stroke-dasharray": "4 4" }));
-        svg.append(s("circle", { cx: X(r), cy: py, r: 5, class: "stepdot" }));
+        svg.append(s("line", { x1: GX(r), y1: py, x2: GX(r), y2: P.y + P.h, class: "curve c4", "stroke-dasharray": "4 4" }));
+        svg.append(s("circle", { cx: GX(r), cy: py, r: 5, class: "stepdot" }));
       }
       fill(readout,
         h("div", { class: "mono" }, `F = k|q₁||q₂|/r² = 8.99×10⁹ · ${Math.abs(q1)}×10⁻⁶ · ${Math.abs(q2)}×10⁻⁶ / ${num(r, 1)}² = ${sci(f, lang)} N`),
@@ -632,8 +656,8 @@
   // ---- Ch 21–22: field explorer ----------------------------------------------------------------
   DEMOS["field-explorer"] = function (root, lang) {
     const { t, num } = makeT(lang);
-    const W = 600, H = 420, m = worldMap(W, H, -5, 5, -3.5, 3.5);
-    const svg = svgBox(W, H, 300);
+    const ph = onPhone(), W = ph ? 300 : 600, H = ph ? 210 : 420, m = worldMap(W, H, -5, 5, -3.5, 3.5);
+    const svg = ph ? phoneBox(W, H) : svgBox(W, H, 300);
     const readout = h("div", { class: "demo-readout" });
     let charges = [], probe = { x: 2, y: 1.5 }, q0 = 1, note = null;
     const sq = slider(t("test charge q₀ (nC)", "muatan uji q₀ (nC)"), -5, 5, 1, q0, v => { q0 = v || 1; redraw(); });
@@ -654,10 +678,10 @@
       const parts = charges.map(c => fieldAt([c], probe.x, probe.y));
       const [ex, ey] = fieldAt(charges, probe.x, probe.y);
       const En = Math.hypot(ex, ey), maxE = Math.max(En, ...parts.map(([a, b]) => Math.hypot(a, b))) || 1;
-      const px = m.X(probe.x), py = m.Y(probe.y), L = 95;
+      const px = m.X(probe.x), py = m.Y(probe.y), L = ph ? 55 : 95;
       parts.forEach(([a, b]) => svg.append(...arrow(px, py, px + L * a / maxE, py - L * b / maxE, "part", 7)));
       if (En > 0) svg.append(...arrow(px, py, px + L * ex / maxE, py - L * ey / maxE, "net", 11));
-      svg.append(s("circle", { cx: px, cy: py, r: 7, class: "probe" }));
+      svg.append(s("circle", { cx: px, cy: py, r: ph ? 6 : 7, class: "probe" }));
       const ang = Math.atan2(ey, ex) * 180 / Math.PI;
       fill(readout,
         h("div", { class: "mono" }, `E = (${sci(ex, lang)}, ${sci(ey, lang)}) N/C   |E| = ${sci(En, lang)} N/C at ${num(ang, 1)}°`),
@@ -667,11 +691,7 @@
           "Geser muatan atau probe (●). Panah tipis: medan tiap muatan; panah tebal: jumlah vektornya. Garis medan keluar dari + dan berakhir di −.")));
     }
     enableDrag(svg, m,
-      (x, y) => {
-        if (Math.hypot(x - probe.x, y - probe.y) < 0.35) return "probe";
-        const i = charges.findIndex(c => Math.hypot(x - c.x, y - c.y) < 0.4);
-        return i >= 0 ? i : null;
-      },
+      (x, y) => nearestHandle(x, y, [["probe", probe, ph ? 0.6 : 0.35], ...charges.map((c, i) => [i, c, ph ? 0.6 : 0.4])]),
       (key, x, y) => {
         if (key === "probe") { probe = { x, y }; draw(); }
         else { charges[key] = { ...charges[key], x, y }; note = null; redraw(); }
@@ -695,8 +715,8 @@
   DEMOS["dipole-axis"] = function (root, lang) {
     const { t, num } = makeT(lang);
     let z = 3;   // in units of d; k = q = d = 1
-    const W = 600, H = 260, L = 56, R = 16, T = 14, B = 34;
-    const svg = svgBox(W, H);
+    const ph = onPhone(), W = ph ? 300 : 600, H = 260, L = ph ? 34 : 56, R = ph ? 10 : 16, T = 14, B = 34;
+    const svg = ph ? phoneBox(W, H) : svgBox(W, H);
     const readout = h("div", { class: "demo-readout" });
     const sz = slider("z / d", 0.6, 10, 0.1, z, v => { z = v; draw(); });
     const exact = z => 1 / (z - 0.5) ** 2 - 1 / (z + 0.5) ** 2, approx = z => 2 / z ** 3;
@@ -733,13 +753,13 @@
     const { t, num } = makeT(lang);
     const m_ = 1.3e-10, L = 0.016;
     let Q = -1.5, E = 1.4, vx = 18;   // ×10⁻¹³ C, ×10⁶ N/C (downward), m/s
-    const W = 600, H = 240;
-    const svg = svgBox(W, H);
+    const ph = onPhone(), W = ph ? 300 : 600, H = ph ? 150 : 240;
+    const svg = ph ? phoneBox(W, H) : svgBox(W, H);
     const readout = h("div", { class: "demo-readout" });
     const sQ = slider("Q (×10⁻¹³ C)", -3, 3, 0.1, Q, v => { Q = v; draw(); });
     const sE = slider(t("E down (×10⁶ N/C)", "E ke bawah (×10⁶ N/C)"), 0, 3, 0.1, E, v => { E = v; draw(); });
     const sv = slider("vₓ (m/s)", 6, 40, 1, vx, v => { vx = v; draw(); });
-    const X0 = 70, PX = 330, MM = 45;   // plate length 16 mm = 330 px (~21 px/mm); vertical 45 px/mm (~2× stretch)
+    const X0 = ph ? 22 : 70, PX = ph ? 180 : 330, MM = ph ? 24.5 : 45, GAP = ph ? 76 : 140, k = PX / 330;   // plate length 16 mm = 330 px (~21 px/mm); vertical 45 px/mm (~2× stretch)
     let anim = null;
     function physics() {
       const ay = (Q * 1e-13) * (-E * 1e6) / m_;   // E points down (−y)
@@ -753,23 +773,23 @@
       svg.replaceChildren(
         s("rect", { x: X0, y: cy - 1.75 * MM - 8, width: PX, height: 8, class: "plate" }),
         s("rect", { x: X0, y: cy + 1.75 * MM, width: PX, height: 8, class: "plate" }),
-        s("line", { x1: X0 + PX + 140, y1: 10, x2: X0 + PX + 140, y2: H - 10, class: "ax" }),
-        s("text", { x: X0 + PX + 146, y: 22, class: "m", "font-size": 12 }, t("paper", "kertas")),
+        s("line", { x1: X0 + PX + GAP, y1: 10, x2: X0 + PX + GAP, y2: H - 10, class: "ax" }),
+        s("text", { x: X0 + PX + GAP + (ph ? -5 : 6), y: 22, class: "m", "font-size": 12, "text-anchor": ph ? "end" : "start" }, t("paper", "kertas")),
         s("text", { x: X0 + PX / 2, y: cy - 1.75 * MM - 14, class: "m", "font-size": 12, "text-anchor": "middle" }, "L = 1.6 cm"));
-      for (let i = 0; i < 5 && E > 0; i++) svg.append(...arrow(X0 + 40 + i * 65, cy - 60, X0 + 40 + i * 65, cy - 20, "efield", 7));
-      if (E > 0) svg.append(s("text", { x: X0 + 30, y: cy - 66, class: "m", "font-size": 12 }, "E ↓"));
+      for (let i = 0; i < 5 && E > 0; i++) svg.append(...arrow(X0 + (40 + i * 65) * k, cy - (ph ? 34 : 60), X0 + (40 + i * 65) * k, cy - (ph ? 9 : 20), "efield", 7));
+      if (E > 0) svg.append(s("text", { x: X0 + (ph ? 27 : 30), y: cy - (ph ? 22 : 66), class: "m", "font-size": 12 }, "E ↓"));
       // path inside the plates, then straight on (dashed) to the paper; positions in px
       const pts = [];
       for (let i = 0; i <= 40 * progress; i++) {
         const ti = (i / 40) * tt;
         pts.push(`${X0 + (i / 40) * PX},${Y(0.5 * ay * ti * ti)}`);
       }
-      svg.append(s("line", { x1: 20, y1: cy, x2: X0, y2: cy, class: "curve c1" }));
+      svg.append(s("line", { x1: ph ? 2 : 20, y1: cy, x2: X0, y2: cy, class: "curve c1" }));
       svg.append(s("polyline", { points: pts.join(" "), class: "curve c1" }));
       if (progress >= 1) {
-        const extra = 140 / PX * L;   // same horizontal scale beyond the plates
+        const extra = GAP / PX * L;   // same horizontal scale beyond the plates
         const yPaper = y + vy * (extra / vx);
-        svg.append(s("line", { x1: X0 + PX, y1: Y(y), x2: X0 + PX + 140, y2: Y(yPaper), class: "curve c1", "stroke-dasharray": "5 4" }));
+        svg.append(s("line", { x1: X0 + PX, y1: Y(y), x2: X0 + PX + GAP, y2: Y(yPaper), class: "curve c1", "stroke-dasharray": "5 4" }));
         svg.append(s("circle", { cx: X0 + PX, cy: Y(y), r: 5, class: "stepdot" }));
       }
       const last = pts[pts.length - 1].split(",");
@@ -796,8 +816,8 @@
   DEMOS["dipole-field"] = function (root, lang) {
     const { t, num } = makeT(lang);
     let theta = 60, omega = 0, running = false, anim = null;   // degrees, deg/frame
-    const W = 600, H = 250;
-    const svg = svgBox(W, H);
+    const ph = onPhone(), W = ph ? 300 : 600, H = ph ? 440 : 250;
+    const svg = ph ? phoneBox(W, H) : svgBox(W, H);
     const readout = h("div", { class: "demo-readout" });
     const sTh = slider("θ (°)", 0, 180, 1, theta, v => { stop(); theta = v; draw(); });
     function stop() { running = false; cancelAnimationFrame(anim); }
@@ -814,7 +834,7 @@
       // force arrows on each end: +qE right, −qE left
       svg.append(...arrow(cx + px, cy + py, cx + px + 40, cy + py, "c4", 7), ...arrow(cx - px, cy - py, cx - px - 40, cy - py, "c4", 7));
       // U(θ) = −pE cosθ graph
-      const G = { x: 330, y: 30, w: 250, h: 180 };
+      const G = ph ? { x: 34, y: 256, w: 252, h: 165 } : { x: 330, y: 30, w: 250, h: 180 };
       const GX = d => G.x + (d / 180) * G.w, GY = u => G.y + G.h / 2 - u * (G.h / 2.3);
       svg.append(s("line", { x1: G.x, y1: GY(0), x2: G.x + G.w, y2: GY(0), class: "ax" }));
       svg.append(s("line", { x1: G.x, y1: G.y, x2: G.x, y2: G.y + G.h, class: "ax" }));
@@ -824,7 +844,7 @@
       const ptsU = [], ptsT = [];
       for (let d = 0; d <= 180; d += 3) { ptsU.push(`${GX(d)},${GY(-Math.cos(d * Math.PI / 180))}`); ptsT.push(`${GX(d)},${GY(Math.sin(d * Math.PI / 180))}`); }
       svg.append(s("polyline", { points: ptsU.join(" "), class: "curve c1" }), s("polyline", { points: ptsT.join(" "), class: "curve c4", "stroke-dasharray": "5 4" }));
-      svg.append(s("text", { x: GX(178), y: GY(-Math.cos(Math.PI)) + 16, class: "lbl c1", "font-size": 12, "text-anchor": "end" }, "U = −pE cosθ"));
+      svg.append(s("text", { x: GX(178), y: ph ? GY(-0.35) : GY(-Math.cos(Math.PI)) + 16, class: "lbl c1", "font-size": 12, "text-anchor": "end" }, "U = −pE cosθ"));
       svg.append(s("text", { x: GX(90), y: GY(1) - 6, class: "lbl c4", "font-size": 12, "text-anchor": "middle" }, "|τ| = pE sinθ"));
       const dth = ((theta % 360) + 360) % 360, shown = dth > 180 ? 360 - dth : dth;
       svg.append(s("circle", { cx: GX(shown), cy: GY(-Math.cos(th)), r: 6, class: "stepdot" }));
@@ -860,12 +880,12 @@
   DEMOS["flux-loop"] = function (root, lang) {
     const { t, num } = makeT(lang);
     let theta = 30;
-    const W = 600, H = 260;
-    const svg = svgBox(W, H);
+    const ph = onPhone(), W = ph ? 300 : 600, H = 260;
+    const svg = ph ? phoneBox(W, H) : svgBox(W, H);
     const readout = h("div", { class: "demo-readout" });
     const sTh = slider(t("θ between E and the normal (°)", "θ antara E dan normal (°)"), 0, 180, 1, theta, v => { theta = v; draw(); });
     function draw() {
-      const th = theta * Math.PI / 180, cx = 300, cy = 130, half = 90;
+      const th = theta * Math.PI / 180, cx = W / 2, cy = 130, half = 90;
       // edge-on view of the loop: a segment perpendicular to its normal n
       const nx = Math.cos(th), ny = -Math.sin(th);
       const ax = cx - ny * half, ay = cy + nx * half, bx = cx + ny * half, by = cy - nx * half;
@@ -873,7 +893,7 @@
       const yTop = Math.min(ay, by), yBot = Math.max(ay, by);
       for (let y = 20; y <= H - 20; y += 20) {
         const crosses = y >= yTop && y <= yBot && Math.abs(Math.cos(th)) > 1e-3;
-        svg.append(...arrow(20, y, W - 20, y, crosses ? "fhit" : "efield", 7));
+        svg.append(...arrow(ph ? 6 : 20, y, W - (ph ? 6 : 20), y, crosses ? "fhit" : "efield", 7));
       }
       svg.append(s("line", { x1: ax, y1: ay, x2: bx, y2: by, class: "loop" }));
       svg.append(...arrow(cx, cy, cx + nx * 70, cy + ny * 70, "net", 10));
@@ -895,8 +915,8 @@
   // ---- Ch 23: Gauss' law playground ------------------------------------------------------------
   DEMOS["gauss"] = function (root, lang) {
     const { t, num } = makeT(lang);
-    const W = 600, H = 420, m = worldMap(W, H, -5, 5, -3.5, 3.5);
-    const svg = svgBox(W, H, 300);
+    const ph = onPhone(), W = ph ? 300 : 600, H = ph ? 210 : 420, m = worldMap(W, H, -5, 5, -3.5, 3.5);
+    const svg = ph ? phoneBox(W, H) : svgBox(W, H, 300);
     const readout = h("div", { class: "demo-readout" });
     let charges = [{ x: -1.2, y: 0.3, q: 3 }, { x: 1.6, y: -0.6, q: -2 }, { x: 3.4, y: 1.8, q: 2 }];
     let G = { x: -1, y: 0, r: 1.6 }, lines = [];
@@ -946,11 +966,7 @@
           "Geser pusat (●) atau muatan mana pun, dan ubah jari-jarinya. Busur merah: medan keluar; biru: masuk. Fluks hanya berubah saat muatan melewati permukaan; muatan di luar memasukkan sebanyak yang dikeluarkannya.")));
     }
     enableDrag(svg, m,
-      (x, y) => {
-        const i = charges.findIndex(c => Math.hypot(x - c.x, y - c.y) < 0.4);
-        if (i >= 0) return i;
-        return Math.hypot(x - G.x, y - G.y) < 0.5 ? "centre" : null;
-      },
+      (x, y) => nearestHandle(x, y, [["centre", G, ph ? 0.7 : 0.5], ...charges.map((c, i) => [i, c, ph ? 0.6 : 0.4])]),
       (key, x, y) => {
         if (key === "centre") { G = { ...G, x, y }; draw(); }
         else { charges[key] = { ...charges[key], x, y }; redraw(); }
@@ -963,8 +979,8 @@
   DEMOS["spheres"] = function (root, lang) {
     const { t, num } = makeT(lang);
     let mode = "shell", r = 4;   // cm; kq = 1
-    const W = 600, H = 280;
-    const svg = svgBox(W, H);
+    const ph = onPhone(), W = ph ? 300 : 600, H = ph ? 416 : 280;
+    const svg = ph ? phoneBox(W, H) : svgBox(W, H);
     const readout = h("div", { class: "demo-readout" });
     const sr = slider("r (cm)", 0.2, 20, 0.1, r, v => { r = v; draw(); });
     const MODES = {
@@ -990,7 +1006,7 @@
       modeBtns.forEach(b => b.classList.toggle("active", b.dataset.key === mode));
       svg.replaceChildren();
       // left: cross-section with the Gaussian circle at r
-      const cx = 125, cy = 140, S = 6.2;   // px per cm
+      const cx = ph ? 150 : 125, cy = ph ? 102 : 140, S = ph ? 5.2 : 6.2;   // px per cm
       if (mode === "shell") svg.append(s("circle", { cx, cy, r: 5 * S, class: "shellline" }));
       else svg.append(s("circle", { cx, cy, r: 5 * S, class: "solid" }));
       if (mode === "combo") {
@@ -1002,7 +1018,7 @@
       }
       svg.append(s("circle", { cx, cy, r: Math.min(r, 19) * S, class: "gsurf out", "stroke-dasharray": "5 4", fill: "none" }));
       // right: E(r) graph
-      const P = { x: 280, y: 20, w: 300, h: 220 }, RMAX = 20, EMAX = 0.045;
+      const P = ph ? { x: 14, y: 218, w: 274, h: 165 } : { x: 280, y: 20, w: 300, h: 220 }, RMAX = 20, EMAX = 0.045;
       const GX = v => P.x + (v / RMAX) * P.w, GY = e => P.y + P.h - Math.min(e, EMAX) / EMAX * P.h;
       svg.append(s("line", { x1: P.x, y1: P.y + P.h, x2: P.x + P.w, y2: P.y + P.h, class: "ax" }), s("line", { x1: P.x, y1: P.y, x2: P.x, y2: P.y + P.h, class: "ax" }));
       for (const v of [0, 5, 10, 15, 20]) svg.append(s("text", { x: GX(v), y: P.y + P.h + 15, class: "m", "font-size": 11, "text-anchor": "middle" }, String(v)));
@@ -1065,8 +1081,8 @@
 
   DEMOS["equipotential"] = function (root, lang) {
     const { t, num } = makeT(lang);
-    const W = 600, H = 420, m = worldMap(W, H, -5, 5, -3.5, 3.5);
-    const svg = svgBox(W, H, 300);
+    const ph = onPhone(), W = ph ? 300 : 600, H = ph ? 210 : 420, m = worldMap(W, H, -5, 5, -3.5, 3.5);
+    const svg = ph ? phoneBox(W, H) : svgBox(W, H, 300);
     const readout = h("div", { class: "demo-readout" });
     const LEVELS = [-160, -80, -40, -20, -10, -5, 0, 5, 10, 20, 40, 80, 160];
     let charges = [], probe = { x: 0, y: 1.5 }, lines = [], iso = [], note = null;
@@ -1089,7 +1105,7 @@
       svg.append(...drawCharges(m, charges, lines));
       const [ex, ey] = fieldAt(charges, probe.x, probe.y), En = Math.hypot(ex, ey);
       const px = m.X(probe.x), py = m.Y(probe.y);
-      if (En > 1e-6) { const L = 60; svg.append(...arrow(px, py, px + L * ex / En, py - L * ey / En, "net", 10)); }
+      if (En > 1e-6) { const L = ph ? 40 : 60; svg.append(...arrow(px, py, px + L * ex / En, py - L * ey / En, "net", 10)); }
       svg.append(s("circle", { cx: px, cy: py, r: 7, class: "probe" }));
       const V = potentialAt(charges, probe.x, probe.y);
       fill(readout,
@@ -1099,11 +1115,7 @@
           "Garis berwarna adalah ekuipotensial (merah: V > 0, biru: V < 0, putus-putus: V = 0) pada ±5, 10, 20, 40, 80, 160 V. Garis abu-abu adalah garis medan. Geser muatan atau probe: ekuipotensial selalu memotong garis medan 90°.")));
     }
     enableDrag(svg, m,
-      (x, y) => {
-        if (Math.hypot(x - probe.x, y - probe.y) < 0.35) return "probe";
-        const i = charges.findIndex(c => Math.hypot(x - c.x, y - c.y) < 0.35);
-        return i >= 0 ? i : null;
-      },
+      (x, y) => nearestHandle(x, y, [["probe", probe, ph ? 0.6 : 0.35], ...charges.map((c, i) => [i, c, ph ? 0.6 : 0.35])]),
       (key, x, y) => {
         if (key === "probe") { probe = { x, y }; draw(); }
         else { charges[key] = { ...charges[key], x, y }; note = null; recompute(); }
@@ -1121,11 +1133,11 @@
     const { t, num } = makeT(lang);
     const e = 1.6e-19, me = 9.11e-31, mp = 1.67e-27, GAP = 0.01;   // 1 cm gap
     let dV = 100, anim = null, progress = 0;
-    const W = 600, H = 200;
-    const svg = svgBox(W, H);
+    const ph = onPhone(), W = ph ? 300 : 600, H = 200;
+    const svg = ph ? phoneBox(W, H) : svgBox(W, H);
     const readout = h("div", { class: "demo-readout" });
     const sv = slider("ΔV (V)", 10, 1000, 10, dV, v => { dV = v; progress = 0; draw(); });
-    const X0 = 70, X1 = 530;
+    const X0 = ph ? 28 : 70, X1 = ph ? 268 : 530;
     function draw() {
       const ve = Math.sqrt(2 * e * dV / me), vp = Math.sqrt(2 * e * dV / mp);
       // uniform acceleration from rest: x = gap * (t/T)², with T = 2·gap/v
@@ -1162,8 +1174,8 @@
   DEMOS["potential-sphere"] = function (root, lang) {
     const { t, num } = makeT(lang);
     let mode = "conductor", r = 3;   // cm, R = 5 cm, kq = 1
-    const R = 5, W = 600, H = 320;
-    const svg = svgBox(W, H);
+    const ph = onPhone(), R = 5, W = ph ? 300 : 600, H = 320;
+    const svg = ph ? phoneBox(W, H) : svgBox(W, H);
     const readout = h("div", { class: "demo-readout" });
     const sr = slider("r (cm)", 0, 20, 0.1, r, v => { r = v; draw(); });
     const MODES = {
@@ -1174,7 +1186,7 @@
     };
     const btns = Object.entries(MODES).map(([k, md]) => { const b = button(md.label, () => { mode = k; draw(); }); b.dataset.key = k; return b; });
     function graph(y0, hgt, fn, ymax, label, cls) {
-      const L = 70, Wd = 500, X = v => L + (v / 20) * Wd, Y = v => y0 + hgt - (v / ymax) * hgt;
+      const L = ph ? 24 : 70, Wd = ph ? 266 : 500, X = v => L + (v / 20) * Wd, Y = v => y0 + hgt - (v / ymax) * hgt;
       svg.append(s("line", { x1: L, y1: y0 + hgt, x2: L + Wd, y2: y0 + hgt, class: "ax" }), s("line", { x1: L, y1: y0, x2: L, y2: y0 + hgt, class: "ax" }));
       svg.append(s("line", { x1: X(R), y1: y0, x2: X(R), y2: y0 + hgt, class: "grid" }));
       svg.append(s("text", { x: X(R), y: y0 + hgt + 14, class: "m", "font-size": 11, "text-anchor": "middle" }, "R"));
@@ -1191,7 +1203,7 @@
       svg.replaceChildren();
       graph(14, 120, md.E, 0.045, "E", "c1");
       graph(170, 120, md.V, 0.32, "V", "c2");
-      svg.append(s("text", { x: 570, y: 315, class: "m", "font-size": 11, "text-anchor": "end" }, "r (cm)"));
+      svg.append(s("text", { x: ph ? 290 : 570, y: 315, class: "m", "font-size": 11, "text-anchor": "end" }, "r (cm)"));
       const rr = Math.max(r, 0.001);
       fill(readout,
         h("div", { class: "mono" }, `r = ${num(r, 1)} cm   E = ${num(md.E(rr), 4)} kq/cm²   V = ${num(md.V(rr), 4)} kq/cm`),
@@ -1209,8 +1221,8 @@
   DEMOS["e-from-v"] = function (root, lang) {
     const { t, num } = makeT(lang);
     let mode = "disk", x = 0.5;
-    const W = 600, H = 300;
-    const svg = svgBox(W, H);
+    const ph = onPhone(), W = ph ? 300 : 600, H = 300;
+    const svg = ph ? phoneBox(W, H) : svgBox(W, H);
     const readout = h("div", { class: "demo-readout" });
     const MODES = {
       disk: { label: t("Charged disk V(z)", "Piringan bermuatan V(z)"), x0: 0, x1: 3, V: z => Math.sqrt(z * z + 1) - z,
@@ -1228,7 +1240,7 @@
     function draw() {
       const md = MODES[mode];
       btns.forEach(b => b.classList.toggle("active", b.dataset.key === mode));
-      const L = 60, R = 20, T = 20, Hp = 190;
+      const L = ph ? 26 : 60, R = ph ? 10 : 20, T = 20, Hp = 190;
       const xs = []; for (let i = 0; i <= 300; i++) xs.push(md.x0 + (i / 300) * (md.x1 - md.x0));
       const vs = xs.map(md.V), vmin = Math.min(0, ...vs), vmax = Math.max(...vs);
       const X = v => L + ((v - md.x0) / (md.x1 - md.x0)) * (W - L - R), Y = v => T + Hp - ((v - vmin) / (vmax - vmin || 1)) * Hp;
@@ -1243,7 +1255,7 @@
       svg.append(s("line", { x1: X(x - span), y1: Y(md.V(x) - slope * span), x2: X(x + span), y2: Y(md.V(x) + slope * span), class: "curve c4", "stroke-dasharray": "6 4" }));
       svg.append(s("circle", { cx: X(x), cy: Y(md.V(x)), r: 6, class: "stepdot" }));
       // E arrow under the axis: length ∝ Ex
-      const ay = T + Hp + 50, len = Math.max(-200, Math.min(200, Ex * 90));
+      const ay = T + Hp + 50, len = Math.max(-200, Math.min(200, Ex * 90)) * (ph ? 0.5 : 1);
       svg.append(s("text", { x: L - 8, y: ay + 4, class: "lbl c4", "font-size": 12, "text-anchor": "end" }, "Eₓ"));
       if (Math.abs(len) > 2) svg.append(...arrow(X(x), ay, X(x) + len, ay, "net", 10));
       else svg.append(s("circle", { cx: X(x), cy: ay, r: 4, class: "stepdot" }));
@@ -1260,10 +1272,12 @@
   DEMOS["assemble"] = function (root, lang) {
     const { t, num } = makeT(lang);
     const q = 150e-9, d = 0.12;
+    const ph = onPhone();
     const CH = [{ name: "q₁", mult: 1, x: 300, y: 50 }, { name: "q₂", mult: -4, x: 200, y: 223 }, { name: "q₃", mult: 2, x: 400, y: 223 }];
+    if (ph) [[110, 40], [30, 178.6], [190, 178.6]].forEach(([x, y], i) => { CH[i].x = x; CH[i].y = y; });
     let placed = 0;
-    const W = 600, H = 270;
-    const svg = svgBox(W, H);
+    const W = ph ? 300 : 600, H = ph ? 225 : 270, WX = ph ? 268 : 560;   // WX: where the waiting charges stand
+    const svg = ph ? phoneBox(W, H) : svgBox(W, H);
     const readout = h("div", { class: "demo-readout" });
     function workFor(i) {   // work to bring charge i in, given charges 0..i-1 already placed
       let sum = 0;
@@ -1274,13 +1288,13 @@
       svg.replaceChildren();
       for (let i = 0; i < placed; i++) for (let j = i + 1; j < placed; j++)
         svg.append(s("line", { x1: CH[i].x, y1: CH[i].y, x2: CH[j].x, y2: CH[j].y, class: "edge" }));
-      if (placed >= 2) svg.append(s("text", { x: 300, y: 262, class: "m", "font-size": 12, "text-anchor": "middle" }, "d = 12 cm"));
+      if (placed >= 2) svg.append(s("text", { x: CH[0].x, y: ph ? 216 : 262, class: "m", "font-size": 12, "text-anchor": "middle" }, "d = 12 cm"));
       CH.forEach((c, i) => {
         const here = i < placed;
-        svg.append(s("circle", { cx: here ? c.x : 560, cy: here ? c.y : 40 + i * 70, r: 16, class: "charge " + (c.mult > 0 ? "pos" : "neg") + (here ? "" : " waiting") }));
-        svg.append(s("text", { x: here ? c.x : 560, y: (here ? c.y : 40 + i * 70) + 4, class: "chg-t", "font-size": 11, "text-anchor": "middle" }, (c.mult > 0 ? "+" : "") + c.mult + "q"));
+        svg.append(s("circle", { cx: here ? c.x : WX, cy: here ? c.y : 40 + i * 70, r: 16, class: "charge " + (c.mult > 0 ? "pos" : "neg") + (here ? "" : " waiting") }));
+        svg.append(s("text", { x: here ? c.x : WX, y: (here ? c.y : 40 + i * 70) + 4, class: "chg-t", "font-size": 11, "text-anchor": "middle" }, (c.mult > 0 ? "+" : "") + c.mult + "q"));
       });
-      svg.append(s("text", { x: 560, y: 20, class: "m", "font-size": 11, "text-anchor": "middle" }, t("at ∞", "di ∞")));
+      svg.append(s("text", { x: WX, y: ph ? 14 : 20, class: "m", "font-size": 11, "text-anchor": "middle" }, t("at ∞", "di ∞")));
       const rows = [];
       let total = 0;
       for (let i = 0; i < placed; i++) {
@@ -1508,7 +1522,7 @@
     const GRAY = [0, 1, 3, 2];
     const NAMES = { 2: ["X", "Y"], 3: ["X", "Y", "Z"], 4: ["W", "X", "Y", "Z"] };
     let n = 4, cell = {};      // minterm → 0 | 1 | "d"
-    const svg = svgBox(360, 300, 300);
+    const ph = onPhone(), svg = ph ? phoneBox(292, 300) : svgBox(360, 300, 300);
     const readout = h("div", { class: "demo-readout" });
     const sizeBtns = [2, 3, 4].map(k => button(t(`${k} variables`, `${k} variabel`), () => { n = k; cell = {}; draw(); }));
     function layout() {
@@ -1521,7 +1535,7 @@
       const names = NAMES[n], L = layout(), on = [], dc = [];
       for (const [m, v] of Object.entries(cell)) { if (v === 1) on.push(+m); if (v === "d") dc.push(+m); }
       const sol = minimalCover(n, on, dc);
-      const X0 = 90, Y0 = 70, S = 56;
+      const X0 = ph ? 62 : 90, Y0 = 70, S = 56;
       svg.replaceChildren();
       const bits = (v, k) => v.toString(2).padStart(k, "0");
       svg.append(s("text", { x: X0 - 12, y: Y0 - 12, class: "m", "font-size": 13, "text-anchor": "end" },
@@ -1533,7 +1547,7 @@
         const g = s("g", { style: "cursor: pointer" },
           s("rect", { x, y, width: S, height: S, class: "cell" + (v === 1 ? " on" : "") }),
           s("text", { x: x + S / 2, y: y + S / 2 + 6, class: "t", "font-size": 18, "text-anchor": "middle", "font-weight": 700 }, v === 0 ? "" : v === 1 ? "1" : "d"),
-          s("text", { x: x + 4, y: y + 12, class: "m", "font-size": 10 }, String(m)));
+          s("text", { x: x + 4, y: y + 12, class: "m", "font-size": ph ? 11 : 10 }, String(m)));
         sol.forEach((p, k) => { if (covers(p, m)) g.append(s("circle", { cx: x + 10 + k * 9, cy: y + S - 9, r: 3.5, style: `fill: var(--c${(k % 6) + 1})` })); });
         g.addEventListener("click", () => { cell[m] = v === 0 ? 1 : v === 1 ? "d" : 0; draw(); });
         svg.append(g);
@@ -1712,16 +1726,17 @@
         [0, "up", t("Pictures and sound reach the user. One tap crossed several layers.", "Gambar dan suara sampai ke user. Satu tap melewati beberapa layer.")]] },
     };
     let key = "photo", step = -1, playing = false;
-    const svg = svgBox(520, 300, 420);
+    const phone = onPhone(), LW = phone ? 236 : 400, MX = phone ? 276 : 465;   // layer width, marker position
+    const svg = phone ? phoneBox(300, 300) : svgBox(520, 300, 420);
     const rects = NAMES.map((n, i) => {
-      const r = s("rect", { x: 10, y: 10 + i * 50, width: 400, height: 42, rx: 8, class: "mob-lay" });
-      const tx = s("text", { x: 210, y: 36 + i * 50, "text-anchor": "middle", class: "mob-laytxt" }, n);
+      const r = s("rect", { x: 10, y: 10 + i * 50, width: LW, height: 42, rx: 8, class: "mob-lay" });
+      const tx = s("text", { x: 10 + LW / 2, y: 36 + i * 50, "text-anchor": "middle", class: "mob-laytxt" }, n);
       svg.append(r, tx);
       return r;
     });
-    svg.append(s("rect", { x: 10, y: 262, width: 400, height: 28, rx: 8, class: "mob-hw" }),
-      s("text", { x: 210, y: 281, "text-anchor": "middle", class: "mob-laytxt" }, t("Hardware (camera, GPS, screen)", "Hardware (kamera, GPS, layar)")));
-    const marker = s("g", { class: "mob-marker" }, s("circle", { cx: 465, cy: 31, r: 13 }), s("text", { x: 465, y: 36, "text-anchor": "middle", class: "mob-arrow" }, ""));
+    svg.append(s("rect", { x: 10, y: 262, width: LW, height: 28, rx: 8, class: "mob-hw" }),
+      s("text", { x: 10 + LW / 2, y: 281, "text-anchor": "middle", class: "mob-laytxt", style: phone ? "font-size: 13px" : "" }, t("Hardware (camera, GPS, screen)", "Hardware (kamera, GPS, layar)")));
+    const marker = s("g", { class: "mob-marker" }, s("circle", { cx: MX, cy: 31, r: 13 }), s("text", { x: MX, y: 36, "text-anchor": "middle", class: "mob-arrow" }, ""));
     svg.append(marker);
     const arrow = marker.querySelector("text");
     const caption = h("div", { class: "demo-readout" });

@@ -39,16 +39,17 @@
         [0, "up", t("Pictures and sound reach the user. One tap crossed several layers.", "Gambar dan suara sampai ke user. Satu tap melewati beberapa layer.")]] },
     };
     let key = "photo", step = -1, playing = false;
-    const svg = svgBox(520, 300, 420);
+    const phone = onPhone(), LW = phone ? 236 : 400, MX = phone ? 276 : 465;   // layer width, marker position
+    const svg = phone ? phoneBox(300, 300) : svgBox(520, 300, 420);
     const rects = NAMES.map((n, i) => {
-      const r = s("rect", { x: 10, y: 10 + i * 50, width: 400, height: 42, rx: 8, class: "mob-lay" });
-      const tx = s("text", { x: 210, y: 36 + i * 50, "text-anchor": "middle", class: "mob-laytxt" }, n);
+      const r = s("rect", { x: 10, y: 10 + i * 50, width: LW, height: 42, rx: 8, class: "mob-lay" });
+      const tx = s("text", { x: 10 + LW / 2, y: 36 + i * 50, "text-anchor": "middle", class: "mob-laytxt" }, n);
       svg.append(r, tx);
       return r;
     });
-    svg.append(s("rect", { x: 10, y: 262, width: 400, height: 28, rx: 8, class: "mob-hw" }),
-      s("text", { x: 210, y: 281, "text-anchor": "middle", class: "mob-laytxt" }, t("Hardware (camera, GPS, screen)", "Hardware (kamera, GPS, layar)")));
-    const marker = s("g", { class: "mob-marker" }, s("circle", { cx: 465, cy: 31, r: 13 }), s("text", { x: 465, y: 36, "text-anchor": "middle", class: "mob-arrow" }, ""));
+    svg.append(s("rect", { x: 10, y: 262, width: LW, height: 28, rx: 8, class: "mob-hw" }),
+      s("text", { x: 10 + LW / 2, y: 281, "text-anchor": "middle", class: "mob-laytxt", style: phone ? "font-size: 13px" : "" }, t("Hardware (camera, GPS, screen)", "Hardware (kamera, GPS, layar)")));
+    const marker = s("g", { class: "mob-marker" }, s("circle", { cx: MX, cy: 31, r: 13 }), s("text", { x: MX, y: 36, "text-anchor": "middle", class: "mob-arrow" }, ""));
     svg.append(marker);
     const arrow = marker.querySelector("text");
     const caption = h("div", { class: "demo-readout" });

@@ -25,7 +25,7 @@ def _save(name, W, H, body):
         f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}">{"".join(body)}</svg>\n')
 
 
-def bars_svg(name, xs, ps, label="", mark=(), W=380, H=200):
+def bars_svg(name, xs, ps, label="", mark=(), W=320, H=200):
     """A pmf as bars: xs values, ps probabilities. Bars whose x is in `mark` are coloured c4, the rest c1;
     each bar has its probability on top (3 decimals)."""
     L, R, T, Bm = 30, 10, 22, 40
@@ -44,7 +44,7 @@ def bars_svg(name, xs, ps, label="", mark=(), W=380, H=200):
     _save(name, W, H, body)
 
 
-def curves_svg(name, x0, x1, curves, shade=None, ticks=(), label="", W=380, H=200, ymax=None):
+def curves_svg(name, x0, x1, curves, shade=None, ticks=(), label="", W=320, H=200, ymax=None):
     """Density curves on [x0, x1]. curves: [(f, css_class, legend_or_None)]. shade: (a, b, f) fills the area
     under f between a and b. ticks: [(x, text)] under the axis."""
     L, R, T, Bm = 14, 14, 16, 40
@@ -67,9 +67,13 @@ def curves_svg(name, x0, x1, curves, shade=None, ticks=(), label="", W=380, H=20
         if leg:
             body.append(_t(W - R, ly, leg, cls + " lbl", 12, "end"))
             ly += 16
-    for x, s in ticks:
+    for i, (x, s) in enumerate(ticks):
+        # two labels that would touch (e.g. "median" and "mean 2") lean away from each other
+        near = lambda j: 0 <= j < len(ticks) and abs(X(ticks[j][0]) - X(x)) < 3.3 * (len(ticks[j][1]) + len(s)) + 4  # noqa: E731
+        lean = "start" if near(i - 1) else "end" if near(i + 1) else "middle"
+        dx = {"start": -3, "end": 3, "middle": 0}[lean]
         body.append(f'<line x1="{X(x):.1f}" y1="{Y(0):.1f}" x2="{X(x):.1f}" y2="{Y(0) + 5:.1f}" class="ax"/>')
-        body.append(_t(X(x), Y(0) + 18, s, "t", 12))
+        body.append(_t(X(x) + dx, Y(0) + 18, s, "t", 12, lean))
     if label:
         body.append(_t((W + L) / 2, H - 6, label, "m", 12))
     _save(name, W, H, body)

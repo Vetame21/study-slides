@@ -197,6 +197,7 @@
   .why b.ok, .hw-part b.ok { color: var(--right); }
   .q .rich p, .q p.rich { margin: 6px 0 0; }
   .rich .katex { font-size: 1.05em; }  /* inline formulas in running text: close to the text size */
+  .lesson { overflow-wrap: break-word; }  /* a long unbroken expression must not push the page wider than a phone */
   .formula { margin-top: 14px; padding: 6px 16px; border-radius: 10px; background: var(--code-bg);
              border-left: 3px solid var(--accent); overflow-x: auto; }
   .formula .katex-display { margin: 10px 0; }
@@ -251,6 +252,7 @@
   .reason { margin-top: 6px; font-size: .95rem; }
   .qc { margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 14px; }
   .qc .answer { margin-top: 8px; }
+  .qc, .card h2 { overflow-wrap: break-word; }
 
   /* Figures: inline SVGs from tools/figures.py, coloured by these classes */
   .figs { display: flex; flex-wrap: wrap; gap: 16px 24px; margin-top: 16px; }
@@ -298,6 +300,7 @@
   .demo-readout { margin-top: 8px; display: grid; gap: 6px; font-size: .95rem; }
   .demo-readout .muted { color: var(--muted); font-size: .9rem; }
   .demo .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88rem; overflow-x: auto; white-space: nowrap; }
+  @media (max-width: 600px) { .demo .mono { white-space: pre-wrap; overflow-wrap: anywhere; } }  /* long calculations wrap instead of scrolling */
   .demo .warn { color: var(--wrong); font-weight: 600; }
   .demo-table { border-collapse: collapse; font-variant-numeric: tabular-nums; justify-self: start; }
   .demo-table th, .demo-table td { padding: 2px 14px 2px 0; text-align: right; border-bottom: 1px solid var(--line); }
@@ -576,12 +579,13 @@
 
   /* Mobile Development demos (phone mock-ups, layers, lifecycle) */
   .mob-split { display: grid; grid-template-columns: minmax(190px, 230px) 1fr; gap: 16px; align-items: start; }
-  @media (max-width: 600px) { .mob-split { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .mob-split { grid-template-columns: minmax(0, 1fr); } }
   .mob-phone { position: relative; border: 3px solid var(--text); border-radius: 22px; padding: 26px 12px 14px; background: var(--card);
-    display: grid; gap: 8px; max-width: 230px; transition: opacity .4s, filter .4s; }
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; max-width: 230px; transition: opacity .4s, filter .4s; }
   .mob-phone.mob-off { opacity: .25; filter: grayscale(1); }
   .mob-notch { position: absolute; top: 8px; left: 50%; width: 46px; height: 6px; margin-left: -23px; border-radius: 3px; background: var(--line); }
   .mob-title { font-weight: 700; font-size: 1rem; transition: font-size .3s; } .mob-title.big { font-size: 1.5rem; }
+  .mob-realinput { width: 100%; min-width: 0; box-sizing: border-box; }
   .mob-input, .mob-realinput { border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; background: var(--bg); color: var(--text);
     font: inherit; display: grid; gap: 2px; } .mob-input span { color: var(--muted); }
   .mob-btn, .mob-btn-real { background: var(--accent); color: var(--bg); border: 0; border-radius: 6px; padding: 7px 8px; text-align: center; font: inherit; font-weight: 700; cursor: default; }

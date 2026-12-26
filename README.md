@@ -408,6 +408,10 @@ A slide with `"demo": "<name>"` gets a live widget under it ("▶ Try it"). Demo
 | `ds-hash` | DS Ch 9 Insert and Search Exercise | the PPT p. 56 exercise with linear, quadratic and double probing |
 | `ds-dfs`, `ds-bfs`, `ds-dijkstra`, `ds-prim`, `ds-kruskal` | DS Ch 11 | the 2024 Paper B graph, one step at a time |
 
+**Phones:** a wide SVG has to be scrolled sideways on a phone. If a demo's drawing is wider than about 340 units, give it a
+second layout: `const ph = onPhone()`, a `W` of about 300, and `phoneBox(W, H)` instead of `svgBox(W, H)` (stack side-by-side
+parts, keep text at 11 or more). Don't give an SVG shape the class `bar`: that is the site's top bar and it overrides the height.
+
 To add one, write a function in `demos.js`:
 
 ```js
