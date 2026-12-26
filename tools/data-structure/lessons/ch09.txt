@@ -1,117 +1,59 @@
 === The Search Problem
 id:
-
-~
 - **Record** = satu baris data lengkap, misalnya semua data satu mahasiswa.
 - **Key** = bagian yang dipakai untuk mencari, misalnya NIM. **K** = key yang sedang dicari.
 - **Berhasil** = record-nya ada. **Gagal** = record-nya memang nggak ada. Gagal di sini bukan berarti programnya error.
-
-Bandingkan usahanya di daftar acak berisi 1.000 nama:
-
-| Yang dicari | Berapa kali cek |
-|---|---|
-| ada di nomor 3 | 3 |
-| ada di nomor 1.000 | 1.000 |
-| nggak ada | 1.000, karena baru yakin setelah semua dilihat |
-
-Bab ini isinya empat cara mempercepat: membuang separuh (binary search), menaruh yang populer di depan (self-organizing), mencentang kotak (bit vector), dan langsung menghitung tempatnya (hashing).
 ~
 Mencari = menemukan record dari key-nya. Memastikan "nggak ada" sering paling mahal.
 en:
-
-~
 - **Record** = one complete row of data, such as everything about one student.
 - **Key** = the part you search by, such as the student ID. **K** = the key you are looking for now.
 - **Successful** = the record exists. **Unsuccessful** = the record really isn't there. It doesn't mean the program crashed.
-
-Compare the effort in an unsorted list of 1,000 names:
-
-| Looking for | Number of checks |
-|---|---|
-| one at number 3 | 3 |
-| one at number 1,000 | 1,000 |
-| one that isn't there | 1,000, because you are only sure after seeing them all |
-
-This chapter has four ways to speed up: throw away half (binary search), put popular ones in front (self-organizing), tick boxes (bit vectors), and calculate the place directly (hashing).
 ~
 Searching = finding a record from its key. Making sure "it isn't there" is often the most expensive.
+
 === Binary Search and Dictionary Search
 @demo ds-binary
+@skip example
 id:
-
-~
-Ini kode yang sama dengan bab 3. Ikuti contohnya, cari 60 di 7 angka:
+Ini kode yang sama dengan bab 3. Ikuti contohnya, cari 60 di [10, 20, 30, 40, 50, 60, 70]:
 
 | Cek ke- | l | r | tengah i | isi | keputusan |
 |---|---|---|---|---|---|
 | 1 | −1 | 7 | 3 | 40 | 60 lebih besar, l = 3 |
 | 2 | 3 | 7 | 5 | 60 | ketemu |
 
-Seberapa hebat log n? 1.000 data sekitar 10 cek, 1 juta sekitar 20, 1 miliar sekitar 30. Data 1.000 kali lipat cuma menambah 10 cek.
-
-**Dictionary search** memakai akal sehat: mencari kata "zebra" di kamus, kamu nggak membuka tengahnya, tapi langsung dekat akhir. Komputer melakukan hal yang sama dengan memperkirakan posisi dari nilai key-nya. Ini manjur kalau key-nya tersebar cukup rata.
+**Dictionary search** memakai akal sehat: mencari kata "zebra" di kamus, kamu nggak membuka tengahnya, tapi langsung dekat akhir. Komputer melakukan hal yang sama dengan memperkirakan posisi dari nilai key-nya.
 ~
 Binary search selalu membuka tengah. Dictionary search menebak posisinya dari nilai key.
 en:
-
-~
-This is the same code as in chapter 3. Follow the example, searching 60 among 7 numbers:
+This is the same code as in chapter 3. Follow the example, searching 60 in [10, 20, 30, 40, 50, 60, 70]:
 
 | Check | l | r | middle i | holds | decision |
 |---|---|---|---|---|---|
 | 1 | −1 | 7 | 3 | 40 | 60 is bigger, l = 3 |
 | 2 | 3 | 7 | 5 | 60 | found |
 
-How good is log n? 1,000 items take about 10 checks, 1 million about 20, 1 billion about 30. A thousand times more data adds only 10 checks.
-
-**Dictionary search** uses common sense: to find "zebra" you don't open the dictionary in the middle, you go near the end. The computer does the same by estimating the position from the key's value. This works well when the keys are spread fairly evenly.
+**Dictionary search** uses common sense: to find "zebra" you don't open the dictionary in the middle, you go near the end. The computer does the same by estimating the position from the key's value.
 ~
 Binary search always opens the middle. Dictionary search guesses the position from the key's value.
+
 === Self-Organizing Lists
 id:
-
-~
-**Self-organizing** = mengatur dirinya sendiri. List ini nggak diurutkan menurut abjad, tapi menurut **seberapa sering dipakai**.
-
 Baca rumusnya: posisi × peluang, lalu dijumlahkan. **p** = peluang (probability) record itu yang dicari. 0,5 berarti separuh pencarian mencari dia.
 
-Hitung untuk urutan A, B, C:
-
-1. A di posisi 1, dicari 50%: 1 × 0,5 = 0,5
-2. B di posisi 2, dicari 30%: 2 × 0,3 = 0,6
-3. C di posisi 3, dicari 20%: 3 × 0,2 = 0,6
-4. Jumlahnya 1,7 cek rata-rata.
-
-Kalau yang populer ditaruh di belakang, rata-ratanya naik jadi 2,3. Isinya sama, cuma urutannya yang salah.
-
-**Heuristik** = aturan praktis yang biasanya manjur, tapi nggak dijamin selalu terbaik. Slide berikutnya membahas tiga heuristik.
+**Heuristik** = aturan praktis yang biasanya manjur, tapi nggak dijamin selalu terbaik.
 ~
 Yang sering dicari, taruh di depan.
 en:
-
-~
-**Self-organizing** = it arranges itself. This list isn't in alphabetical order but ordered by **how often things are used**.
-
 Read the formula: position × probability, then add up. **p** = the probability that this record is the one being searched. 0.5 means half of all searches look for it.
 
-Work it out for the order A, B, C:
-
-1. A at position 1, searched 50% of the time: 1 × 0.5 = 0.5
-2. B at position 2, searched 30%: 2 × 0.3 = 0.6
-3. C at position 3, searched 20%: 3 × 0.2 = 0.6
-4. The sum is 1.7 checks on average.
-
-With the popular ones at the back the average rises to 2.3. Same content, just the wrong order.
-
-**Heuristic** = a practical rule that usually works but isn't guaranteed to be the best. The next slide has three heuristics.
+**Heuristic** = a practical rule that usually works but isn't guaranteed to be the best.
 ~
 Put what is searched often at the front.
+
 === Count, Move-to-Front, Transpose
 id:
-
-~
-Tiga aturan untuk "apa yang dilakukan sesudah sebuah record ditemukan":
-
 | Aturan | Yang dilakukan | Cari F di ABCDEFGH |
 |---|---|---|
 | Count | tambah penghitungnya, urutkan menurut hitungan | F: 1, lainnya 0 → FABCDEGH |
@@ -122,10 +64,6 @@ Lanjut, sekarang cari D:
 
 - **Move-to-front**, dari FABCDEGH: D ada di posisi 5 → pindah ke depan → DFABCEGH.
 - **Transpose**, dari ABCDFEGH: D ada di posisi 4, tukar dengan C → ABDCFEGH.
-
-Cara menghitung biaya: posisi record **sebelum** dipindah. F pertama ada di posisi 6, jadi 6 cek.
-
-Untuk soal ujian dengan deretan akses panjang, tulis ulang list-nya setiap langkah. Jangan dikerjakan di kepala.
 
 Awal soalnya, move-to-front dari A B C D E F G H:
 
@@ -138,10 +76,6 @@ Untuk Count, kalau jumlahnya seri, urutan yang lama dipertahankan.
 ~
 Count menghitung, move-to-front melompat ke depan, transpose maju satu langkah.
 en:
-
-~
-Three rules for "what to do after a record is found":
-
 | Rule | What it does | Search F in ABCDEFGH |
 |---|---|---|
 | Count | add one to its counter, order by counts | F: 1, others 0 → FABCDEGH |
@@ -153,10 +87,6 @@ Continue, now search D:
 - **Move-to-front**, from FABCDEGH: D is at position 5 → goes to the front → DFABCEGH.
 - **Transpose**, from ABCDFEGH: D is at position 4, swap with C → ABDCFEGH.
 
-How to count the cost: the record's position **before** it moves. The first F is at position 6, so 6 checks.
-
-For an exam question with a long row of accesses, write the list again at every step. Don't do it in your head.
-
 The start of such an exercise, move-to-front from A B C D E F G H:
 
 1. search F → F A B C D E G H
@@ -167,11 +97,10 @@ The start of such an exercise, move-to-front from A B C D E F G H:
 For Count, when the counts tie, the older order is kept.
 ~
 Count keeps counts, move-to-front jumps to the front, transpose moves one step.
+
 === Sets as Bit Vectors
 @img bitvec.svg | Positions 0–15. A filled box is a 1. The AND row is 1 only where prime and odd are both 1. | Posisi 0–15. Kotak terisi berarti 1. Baris AND bernilai 1 hanya kalau prime dan odd dua-duanya 1.
 id:
-
-~
 **Bit** = satu angka 0 atau 1. **Bit vector** = deretan bit.
 
 Baca himpunan prima `0011010100010100` dari kiri, mulai posisi 0:
@@ -181,8 +110,6 @@ Baca himpunan prima `0011010100010100` dari kiri, mulai posisi 0:
 - posisi 2 isinya 1 → 2 prima
 - posisi 3 isinya 1 → 3 prima
 - dan seterusnya: 5, 7, 11, 13
-
-Tiga operasinya:
 
 | Operasi himpunan | Operasi bit | Hasilnya 1 kalau |
 |---|---|---|
@@ -194,8 +121,6 @@ Syaratnya, rentang key-nya kecil. Untuk NIM 10 digit kamu butuh 10 miliar bit, j
 ~
 Satu bit per kemungkinan anggota. AND = irisan, OR = gabungan.
 en:
-
-~
 **Bit** = a single 0 or 1. **Bit vector** = a row of bits.
 
 Read the set of primes `0011010100010100` from the left, starting at position 0:
@@ -206,8 +131,6 @@ Read the set of primes `0011010100010100` from the left, starting at position 0:
 - position 3 holds 1 → 3 is prime
 - and so on: 5, 7, 11, 13
 
-The three operations:
-
 | Set operation | Bit operation | Result is 1 if |
 |---|---|---|
 | intersection (in both) | AND | both are 1 |
@@ -217,11 +140,10 @@ The three operations:
 The key range must be small. For 10-digit student IDs you would need 10 billion bits, so it doesn't fit there.
 ~
 One bit per possible member. AND = intersection, OR = union.
+
 === Hashing and Hash Functions
 @img hash-idea.svg | The key goes into h, a slot number comes out, and you go straight there. | Key masuk ke h, keluar nomor slot, lalu kamu langsung ke sana.
 id:
-
-~
 - **Hash table** = array biasa berisi M kotak. Tiap kotaknya disebut **slot**.
 - **Hash function h** = rumus yang mengubah key jadi nomor slot.
 - **Addr = h(K)** = alamat (slot) untuk key K.
@@ -231,17 +153,9 @@ Hitung contohnya pelan-pelan. % 128 artinya sisa bagi 128:
 1. 128 × 15 = 1.920
 2. 2.024 − 1.920 = 104
 3. Jadi NIM 2024 disimpan di slot 104.
-
-Besok mau mencari 2024? Hitung lagi, dapat 104, langsung buka slot 104. Nggak ada pencarian satu per satu.
-
-Kenapa nggak langsung pakai h(K) = K? Kamu butuh 16.384 kotak untuk 100 mahasiswa. Lebih dari 99% kotaknya kosong.
-
-Harganya: dua key bisa dapat slot yang sama. Itu dibahas dua slide lagi.
 ~
 Jangan dicari, dihitung. h(K) langsung memberi tahu slotnya.
 en:
-
-~
 - **Hash table** = an ordinary array of M boxes. Each box is a **slot**.
 - **Hash function h** = a formula that turns a key into a slot number.
 - **Addr = h(K)** = the address (slot) for key K.
@@ -251,20 +165,11 @@ Work the example out slowly. % 128 means the remainder after dividing by 128:
 1. 128 × 15 = 1,920
 2. 2,024 − 1,920 = 104
 3. So ID 2024 is stored in slot 104.
-
-Want to find 2024 tomorrow? Calculate again, get 104, open slot 104. No searching one by one.
-
-Why not simply use h(K) = K? You would need 16,384 boxes for 100 students. More than 99% of them would be empty.
-
-The price: two keys can get the same slot. That comes two slides later.
 ~
 Don't search, calculate. h(K) tells you the slot.
+
 === Hash Functions for Integers and Strings
 id:
-
-~
-Empat resepnya:
-
 | Cara | Resep | Kelemahan |
 |---|---|---|
 | **Modulo** | K % M | kalau M = 16, cuma 4 bit terakhir yang dipakai |
@@ -278,23 +183,13 @@ String sum punya masalah lain: "ABC" dan "CAB" jumlahnya sama, jadi pasti tabrak
 
 Kenapa dikuadratkan? Bit tengah hasil kuadrat dipengaruhi oleh hampir semua digit aslinya. Jadi 3 dan 19, yang ujungnya sama, bisa dapat slot berbeda.
 
-Arti h("aaaabbbb") di contoh: 3.284.386.755 dibagi 101, sisanya 75. Slotnya 75.
-
 **Bit** = angka 0 atau 1 yang dipakai komputer. Lihat mid-square untuk 3 dan 19 dengan 16 slot:
 
 - 3² = 9 = 000`0001`001 → tengahnya 0001 = slot 1
 - 19² = 361 = 010`1101`001 → tengahnya 1101 = slot 13
-
-Padahal 3 % 16 dan 19 % 16 sama-sama 3.
-
-Cara sfold menggabung 4 huruf: tiap huruf jadi satu "digit" berbasis 256. Huruf kecil a = 97, b = 98. "aaaa" menjadi 1.633.771.873 dan "bbbb" menjadi 1.650.614.882. Jumlahnya 3.284.386.755.
 ~
 Hash yang baik memakai seluruh key, bukan cuma ujungnya.
 en:
-
-~
-The four recipes:
-
 | Method | Recipe | Weakness |
 |---|---|---|
 | **Modulo** | K % M | with M = 16 only the last 4 bits are used |
@@ -308,25 +203,16 @@ String sum has another problem: "ABC" and "CAB" have the same sum, so they alway
 
 Why square? The middle bits of a square are influenced by almost all the original digits. So 3 and 19, which end the same, can get different slots.
 
-What h("aaaabbbb") in the example means: 3,284,386,755 divided by 101 leaves 75. The slot is 75.
-
 A **bit** = a 0 or 1 as the computer uses it. See mid-square for 3 and 19 with 16 slots:
 
 - 3² = 9 = 000`0001`001 → the middle is 0001 = slot 1
 - 19² = 361 = 010`1101`001 → the middle is 1101 = slot 13
-
-While 3 % 16 and 19 % 16 are both 3.
-
-How sfold joins 4 letters: each letter becomes one "digit" in base 256. Small a = 97, b = 98. "aaaa" becomes 1,633,771,873 and "bbbb" becomes 1,650,614,882. The sum is 3,284,386,755.
 ~
 A good hash uses the whole key, not just its end.
+
 === Collisions: Open vs Closed Hashing
 @img open-closed.svg | Keys 12 and 22 both want slot 2. Left: open hashing, a chain at slot 2. Right: closed hashing, 22 moves on to slot 3. | Key 12 dan 22 sama-sama mau slot 2. Kiri: open hashing, rantai di slot 2. Kanan: closed hashing, 22 pindah ke slot 3.
 id:
-
-~
-**Collision** = tabrakan: dua key berbeda, slotnya sama. 12 % 10 = 2, dan 22 % 10 = 2 juga.
-
 | | Open hashing | Closed hashing |
 |---|---|---|
 | Yang kalah ditaruh di mana | di list yang menempel ke slot itu | di slot lain **di dalam** tabel |
@@ -339,10 +225,6 @@ Namanya gampang bikin bingung. **Open** = pintunya terbuka, data boleh disimpan 
 ~
 Open = berjajar di slot yang sama. Closed = cari slot lain di dalam tabel.
 en:
-
-~
-**Collision** = two different keys, the same slot. 12 % 10 = 2, and 22 % 10 = 2 as well.
-
 | | Open hashing | Closed hashing |
 |---|---|---|
 | Where the loser goes | into a list attached to that slot | into another slot **inside** the table |
@@ -354,10 +236,10 @@ The names are confusing. **Open** = the door is open, data may live outside the 
 **Bucket** = one large slot that holds several records. **Overflow** = the spare place used when a bucket is full.
 ~
 Open = line up at the same slot. Closed = find another slot in the table.
-=== Probing and Linear Probing
-id:
 
-~
+=== Probing and Linear Probing
+@skip example
+id:
 **Probe** = satu kali memeriksa slot. **Home slot** = slot pertama, hasil h(K). Baca rumusnya:
 
 - **Pos(i)** = slot yang diperiksa pada percobaan lanjutan ke-i.
@@ -378,8 +260,6 @@ Awas hitungannya: i = 0 adalah home, dan itu probe **ke-1**. Jadi i = 1 adalah p
 ~
 Slot penuh? Coba sebelahnya. Akibatnya, slot yang terisi jadi menggumpal.
 en:
-
-~
 **Probe** = one check of a slot. **Home slot** = the first slot, the result of h(K). Read the formula:
 
 - **Pos(i)** = the slot checked at the i-th further try.
@@ -399,10 +279,10 @@ Example h(39) = 9, M = 10:
 Watch the counting: i = 0 is home, and that is probe number **1**. So i = 1 is probe number 2.
 ~
 Slot full? Try the next one. As a result, filled slots clump together.
-=== Better Probe Functions
-id:
 
-~
+=== Better Probe Functions
+@skip example
+id:
 Bandingkan jalur lompatan dari home 30 (M = 101):
 
 | Cara | Lompatan p | Slot yang dicoba |
@@ -417,16 +297,10 @@ Dua jenis penggumpalan:
 - **Primary**: key dari home yang *berbeda* ikut menumpuk di gumpalan yang sama. Penyakitnya linear probing.
 - **Secondary**: key dari home yang *sama* selalu mengikuti jalur yang sama. Kuadratik masih kena, karena lompatannya cuma tergantung i.
 
-**Double hashing** memakai hash kedua, h2(K), sebagai panjang lompatannya. Dua key dengan home sama biasanya punya h2 berbeda, jadi jalurnya berpisah.
-
-**Pseudo-random** = kelihatan acak, tapi urutannya sudah ditetapkan. Harus begitu, karena waktu mencari kita harus bisa mengulang jalur yang sama.
-
 **c** di i·c = angka lompatan tetap. Dengan c = 2 dan home 3, urutannya 3, 5, 7, 9. Key dengan home 5 lewat 5, 7, 9 juga, jadi keduanya tetap saling menyambung. Pilih c yang nggak punya faktor sama dengan M. Dengan M = 10 dan c = 2, slot genap nggak pernah dicoba dari home 3.
 ~
 Linear: satu-satu. Kuadratik: makin jauh. Double hashing: tiap key punya langkahnya sendiri.
 en:
-
-~
 Compare the jump paths from home 30 (M = 101):
 
 | Method | Jump p | Slots tried |
@@ -441,18 +315,14 @@ Two kinds of clustering:
 - **Primary**: keys from *different* homes pile into the same clump. The illness of linear probing.
 - **Secondary**: keys from the *same* home always follow the same path. Quadratic still has it, because its jump depends only on i.
 
-**Double hashing** uses a second hash, h2(K), as the length of the jump. Two keys with the same home usually have different h2, so their paths split.
-
-**Pseudo-random** = looks random, but the order is fixed in advance. It has to be, because searching must be able to repeat the same path.
-
 **c** in i·c = a fixed jump. With c = 2 and home 3 the order is 3, 5, 7, 9. A key with home 5 also goes through 5, 7, 9, so the two still run into each other. Choose a c that shares no factor with M. With M = 10 and c = 2, the even slots are never tried from home 3.
 ~
 Linear: one by one. Quadratic: further each time. Double hashing: each key has its own step.
+
 === Insert and Search Exercise
 @demo ds-hash
+@skip example
 id:
-Main kursi musik dengan 10 kursi bernomor. Tiap orang punya nomor kursi favorit. Kalau sudah diduduki, dia geser ke kursi sebelahnya sampai dapat yang kosong.
-~
 Kerjakan sendiri dulu di kertas, lalu cocokkan:
 
 | Key | Home (% 10) | Slot yang diperiksa | Masuk ke | Probe |
@@ -465,14 +335,10 @@ Kerjakan sendiri dulu di kertas, lalu cocokkan:
 | 21 | 1 | 1, 2, 3 | 3 | 3 |
 | 8 | 8 | 8, 9, 0, 1, 2, 3, 4 | 4 | 7 |
 
-Rata-rata = jumlah probe dibagi jumlah key: 18 / 7 ≈ 2,57.
-
 Kesalahan yang sering: lupa bahwa home slot dihitung sebagai probe ke-1, dan lupa balik ke slot 0 sesudah slot 9.
 ~
 Hitung home, geser kalau penuh, dan hitung semua slot yang diperiksa.
 en:
-Musical chairs with 10 numbered seats. Everyone has a favourite seat number. If it is taken, they move to the next seat until one is free.
-~
 Do it on paper first, then compare:
 
 | Key | Home (% 10) | Slots checked | Goes into | Probes |
@@ -485,22 +351,12 @@ Do it on paper first, then compare:
 | 21 | 1 | 1, 2, 3 | 3 | 3 |
 | 8 | 8 | 8, 9, 0, 1, 2, 3, 4 | 4 | 7 |
 
-The average = total probes divided by the number of keys: 18 / 7 ≈ 2.57.
-
 Common mistakes: forgetting that the home slot counts as probe 1, and forgetting to go back to slot 0 after slot 9.
 ~
 Compute the home, move on if it is full, and count every slot you check.
+
 === Deletion and Tombstones
 id:
-
-~
-**Tombstone** = batu nisan: tanda "di sini pernah ada isinya".
-
-Kenapa slot nggak dikosongkan saja? Ingat aturan mencari: **berhenti kalau ketemu slot kosong**. Tanpa tanda itu:
-
-1. Cari 8, home-nya 8. Slot 8 berisi 18, lanjut. Slot 9 berisi 28, lanjut.
-2. Slot 0 kosong, karena 20 baru dihapus. Berhenti: "8 nggak ada". **Salah**, 8 ada di slot 4.
-
 Jadi ada tiga keadaan slot:
 
 | Slot | Saat mencari | Saat menyisipkan |
@@ -511,23 +367,12 @@ Jadi ada tiga keadaan slot:
 
 **Load factor α** (alfa) = N/M = jumlah data dibagi jumlah slot. 7 data di 10 slot berarti α = 0,7. **Rehash** = pindahkan semua data ke tabel baru, sekalian membuang tombstone-nya.
 
-Dua hal lagi:
-
 - Sebelum menaruh key di tombstone, cari dulu sampai slot kosong. Siapa tahu key itu sudah ada lebih jauh.
 - Kalau nggak ada slot kosong sama sekali, berhenti setelah M probe. Makin dekat α ke 1, makin panjang pencariannya. Karena itu α dijaga sekitar 0,5.
 ~
 Tombstone: pencarian jalan terus, penyisipan boleh menempati.
 en:
-
-~
-A **tombstone** is a mark that says "something used to be here".
-
-Why not just empty the slot? Remember the search rule: **stop at an empty slot**. Without the mark:
-
-1. Search 8, its home is 8. Slot 8 holds 18, go on. Slot 9 holds 28, go on.
-2. Slot 0 is empty, because 20 was just deleted. Stop: "8 isn't there". **Wrong**, 8 is in slot 4.
-
-So a slot has three states:
+A slot has three states:
 
 | Slot | While searching | While inserting |
 |---|---|---|
@@ -537,16 +382,13 @@ So a slot has three states:
 
 **Load factor α** (alpha) = N/M = the number of items divided by the number of slots. 7 items in 10 slots gives α = 0.7. **Rehash** = move everything to a new table, which also gets rid of the tombstones.
 
-Two more things:
-
 - Before putting a key in a tombstone, search on to an empty slot first. The key may already be further along.
 - With no empty slot at all, stop after M probes. The closer α gets to 1, the longer the searches. That is why α is kept around 0.5.
 ~
 Tombstone: searches walk past it, inserts may take its place.
+
 === Chapter 9 Cheat Sheet
 id:
-Empat cara mencari, dari yang membuang separuh sampai yang langsung tahu tempatnya.
-~
 | Cara | Syarat | Biaya mencari |
 |---|---|---|
 | Sequential | nggak ada | Θ(n) |
@@ -564,8 +406,6 @@ Sebelum mengumpulkan jawaban hashing, cek tiga hal: sudah % M? Home dihitung pro
 ~
 Hashing paling cepat, asal tabelnya nggak terlalu penuh.
 en:
-Four ways of searching, from throwing away half to knowing the place at once.
-~
 | Method | Condition | Search cost |
 |---|---|---|
 | Sequential | none | Θ(n) |

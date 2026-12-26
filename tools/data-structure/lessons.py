@@ -1,29 +1,29 @@
 """Beginner explanations for every Data Structure slide, read from lessons/*.txt and added by build.py.
 
 A slide keeps its title, body, code, formula, quick check and old explanation word for word. This only wraps them in a
-"lesson" (the format the Java chapters use): an everyday picture, the slide's own text, then small steps for someone
-who has never seen the topic, the old explanation, and one line to remember.
+"lesson" (the format the Java chapters use): the slide's own text and, right under it in the same section, small steps for
+someone who has never seen the topic (marked [ADDED]); then the old explanation and one line to remember. Keep the steps
+short: don't repeat the body, the old explanation or the figure. The old "Analogy" is not shown.
 
     === Slide title (English)
     @img file.svg | English caption | Indonesian caption      (optional)
     @demo name                                               (optional)
+    @skip example                                            (optional: hide the old "Example", the steps already do it)
     id:
-    everyday picture      (empty = use the slide's own "Analogy")
-    ~
     small steps
     ~
     one line to remember
     en:
-    ...the same three parts in English
+    ...the same two parts in English
 """
 import glob
 import os
 
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lessons")
 TEXT = {
-    "en": dict(picture="Picture this", idea="The idea", steps="Step by step [ADDED]", more="Example and why", gist="Remember",
+    "en": dict(idea="The idea, step by step", detail="In detail:", more="Example and why", why="Why", gist="Remember",
                analogy="Analogy: ", labels=("Example: ", "Why: ")),
-    "id": dict(picture="Bayangin", idea="Intinya", steps="Pelan-pelan [ADDED]", more="Contoh dan alasannya", gist="Ingat",
+    "id": dict(idea="Intinya, pelan-pelan", detail="Rinciannya:", more="Contoh dan alasannya", why="Alasannya", gist="Ingat",
                analogy="Analogi: ", labels=("Contoh: ", "Kenapa: ")),
 }
 
@@ -41,12 +41,14 @@ def load():
             for line in head.strip().split("\n"):
                 if line.startswith("@demo "):
                     item["demo"] = line[6:].strip()
+                elif line.strip() == "@skip example":
+                    item["skip"] = True
                 elif line.startswith("@img "):
                     src, cen, cid = (p.strip() for p in line[5:].split(" | "))
                     item["images"].append({"src": "img/" + src, "caption": {"en": cen, "id": cid}})
             for lang, part in (("id", idn), ("en", en)):
                 parts = [p.strip() for p in ("\n" + part + "\n").split("\n~\n")]
-                assert len(parts) == 3 and parts[1] and parts[2], f"{title} ({lang}): need picture ~ steps ~ remember"
+                assert len(parts) == 2 and all(parts), f"{title} ({lang}): need steps ~ remember"
                 item[lang] = parts
             assert title not in out, f"written twice: {title}"
             out[title] = item
@@ -56,20 +58,26 @@ def load():
 def compose(lang, item, s, t):
     """s = the slide (code), t = its text in this language (s itself or s['id'])."""
     x = TEXT[lang]
-    picture, steps, gist = item[lang]
-    old = (t.get("explain") or "").split("\n\n") if t.get("explain") else []
-    if not picture:
-        assert old and old[0].startswith(x["analogy"]), f"{s['title']}: no picture"
-        picture = old.pop(0)[len(x["analogy"]):]
-    elif old and old[0].startswith(x["analogy"]):
-        raise AssertionError(f"{s['title']}: has its own analogy")
-    out = [f"**{x['picture']}:** {picture}", f"## {x['idea']}", t["body"]]
+    steps, gist = item[lang]
+    old = t["explain"].split("\n\n") if t.get("explain") else []
+    example, why = x["labels"]
+    old = [p for p in old if not p.startswith(x["analogy"])]
+    if item.get("skip"):
+        assert any(p.startswith(example) for p in old), f"{s['title']}: no example to skip"
+        old = [p for p in old if not p.startswith(example)]
+    out = [f"## {x['idea']}", t["body"]]
     if s.get("code"):
         out.append("```\n" + s["code"] + "\n```")
-    out += [f"## {x['steps']}", steps]
+    # everything after this mark is ours, not the slide's
+    listy = steps[0] in "|#" or steps.startswith(("- ", "1. ", "```"))
+    out.append(f"**[ADDED] {x['detail']}**\n\n{steps}" if listy else f"**[ADDED]** {steps}")
     if old:
-        out.append(f"## {x['more']}")
+        only_why = all(p.startswith(why) for p in old)
+        out.append(f"## {x['why'] if only_why else x['more']}")
         for p in old:
+            if only_why:
+                p = p[len(why):]
+                p = p[0].upper() + p[1:]
             for label in x["labels"]:
                 if p.startswith(label):
                     p = f"**{label.strip()}** {p[len(label):]}"

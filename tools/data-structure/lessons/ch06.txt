@@ -1,45 +1,22 @@
 === General Trees
 @img gtree-exam-b.svg | The example: A has 3 children, B has 5. | Contohnya: A punya 3 anak, B punya 5.
 id:
-
-~
-**General tree** = pohon umum. Bedanya dengan binary tree cuma satu: jumlah anaknya bebas.
-
-Masalah barunya: kalau jumlah anak bebas, berapa pointer yang harus disiapkan di tiap node? Siapkan 5, percuma untuk node tanpa anak, dan kurang untuk node dengan 50 anak.
-
-Solusi GTNode: cukup dua pertanyaan.
-
 - `leftmostChild()` = "siapa anak pertamamu (paling kiri)?"
 - `rightSibling()` = "siapa saudara di sebelah kananmu?"
 
 **Sibling** = saudara, node dengan parent yang sama. Untuk mendatangi semua anak B: tanya anak pertama, dapat D. Tanya D saudaranya, dapat E. Tanya E, dapat G. Lalu H, lalu I, lalu nggak ada lagi.
-
-**Forest** = hutan, kumpulan beberapa pohon.
 ~
 Anak bebas jumlahnya. Cukup tahu "anak pertama" dan "saudara kanan" untuk sampai ke semua node.
 en:
-
-~
-A **general tree** differs from a binary tree in one way: the number of children is free.
-
-The new problem: if the number is free, how many pointers should each node have? Prepare 5 and it is a waste for a node with none and too few for a node with 50.
-
-GTNode's solution needs only two questions:
-
 - `leftmostChild()` = "who is your first (leftmost) child?"
 - `rightSibling()` = "who is the brother or sister on your right?"
 
 **Sibling** = a node with the same parent. To visit all of B's children: ask for the first child, get D. Ask D for its sibling, get E. Ask E, get G. Then H, then I, then no one.
-
-**Forest** = a group of several trees.
 ~
 Any number of children. "First child" and "right sibling" are enough to reach every node.
+
 === Traversing a General Tree
 id:
-
-~
-Aturannya sama dengan binary tree, cuma anaknya bisa lebih dari dua. Ikuti pohon di gambar:
-
 **Preorder** (sebut diri sendiri dulu):
 
 1. Sebut A. Lanjut ke anak pertamanya, B.
@@ -56,10 +33,6 @@ Ciri untuk mengecek jawabanmu: root selalu **pertama** di preorder dan **terakhi
 ~
 Preorder: orang tua dulu. Postorder: anak-anak dulu.
 en:
-
-~
-The rules are the same as for a binary tree, only there may be more than two children. Follow the tree in the picture:
-
 **Preorder** (name yourself first):
 
 1. Say A. Go to its first child, B.
@@ -75,11 +48,10 @@ The rules are the same as for a binary tree, only there may be more than two chi
 A way to check your answer: the root is always **first** in preorder and **last** in postorder.
 ~
 Preorder: parent first. Postorder: children first.
+
 === Parent Pointer Representation
 @img parent-array.svg | Array on top, the tree it describes below. Each box holds the index of its parent. | Array di atas, pohon yang digambarkannya di bawah. Tiap kotak berisi indeks parent-nya.
 id:
-
-~
 Baca array [−1, 0, 0, 1] sebagai jawaban dari "siapa bosmu?":
 
 | Node | Isi kotak | Artinya |
@@ -89,14 +61,10 @@ Baca array [−1, 0, 0, 1] sebagai jawaban dari "siapa bosmu?":
 | 2 | 0 | bos saya 0 |
 | 3 | 1 | bos saya 1 |
 
-Satu pohon utuh tersimpan di satu array kecil, tanpa pointer ke anak.
-
 **Disjoint sets** = kelompok-kelompok yang anggotanya nggak tumpang tindih, misalnya grup diskusi di kelas: satu orang cuma di satu grup. Root-nya berfungsi sebagai nama grup. Dua orang satu grup kalau root-nya sama.
 ~
 Tiap node cuma tahu parent-nya. Naik terus sampai −1, itulah root.
 en:
-
-~
 Read the array [−1, 0, 0, 1] as answers to "who is your boss?":
 
 | Node | Content | Meaning |
@@ -106,18 +74,13 @@ Read the array [−1, 0, 0, 1] as answers to "who is your boss?":
 | 2 | 0 | my boss is 0 |
 | 3 | 1 | my boss is 1 |
 
-A whole tree fits in one small array, without pointers to children.
-
 **Disjoint sets** = groups whose members don't overlap, like discussion groups in class: each person is in one group only. The root acts as the group's name. Two people are in the same group if their roots are the same.
 ~
 Each node only knows its parent. Go up until −1, that is the root.
+
 === UNION/FIND
 @img union-find.svg | 1: two separate sets. 2: after UNION, 3 hangs under 0. 3: after FIND(4) with path compression, 4 points straight to 0. | 1: dua kelompok terpisah. 2: setelah UNION, 3 menggantung di bawah 0. 3: setelah FIND(4) dengan path compression, 4 langsung menunjuk 0.
 id:
-
-~
-Cuma ada dua perintah:
-
 - **FIND(x)** = "x ada di kelompok mana?" Jawabannya root dari x.
 - **UNION(x, y)** = "gabungkan kelompok x dan y". Satu root digantung di bawah root lain.
 
@@ -127,23 +90,9 @@ Dua trik supaya FIND tetap cepat:
 2. **Path compression** (pemendekan jalur): sesudah susah payah naik ke root, simpan jalan pintasnya. Node yang dilewati langsung ditempel ke root.
 
 Di kode, `FIND` naik dengan loop. `FIND_PC` naik dengan rekursi, dan saat kembali turun dia mengisi `array[curr]` dengan root. Baris itulah yang membuat jalan pintasnya. `ROOT` di kode adalah tanda "saya root", yaitu −1 di slide sebelumnya.
-
-Jejak `FIND_PC(4)` saat parent[4] = 3 dan parent[3] = 0:
-
-1. 4 bukan root, jadi panggil `FIND_PC(3)`.
-2. 3 bukan root, jadi panggil `FIND_PC(0)`.
-3. 0 adalah root, jawab 0.
-4. Kembali ke 3: tulis parent[3] = 0, jawab 0.
-5. Kembali ke 4: tulis parent[4] = 0, jawab 0. Sekarang 4 langsung menempel ke root.
-
-Kenapa depth paling banyak log n? Sebuah node turun satu level cuma kalau kelompoknya bergabung ke kelompok yang sama besar atau lebih besar. Ukurannya jadi minimal dua kali lipat: 1, 2, 4, 8, … Sampai n, itu cuma bisa terjadi log₂ n kali.
 ~
 FIND naik ke root. UNION menggantung yang kecil di bawah yang besar.
 en:
-
-~
-There are only two commands:
-
 - **FIND(x)** = "which group is x in?" The answer is x's root.
 - **UNION(x, y)** = "join the groups of x and y". One root is hung under the other.
 
@@ -153,68 +102,35 @@ Two tricks keep FIND fast:
 2. **Path compression**: after the effort of climbing to the root, save the shortcut. The nodes you passed are attached directly to the root.
 
 In the code, `FIND` climbs with a loop. `FIND_PC` climbs with recursion, and on the way back it fills `array[curr]` with the root. That line creates the shortcut. `ROOT` in the code is the sign "I am a root", the −1 of the previous slide.
-
-Trace of `FIND_PC(4)` when parent[4] = 3 and parent[3] = 0:
-
-1. 4 is not a root, so call `FIND_PC(3)`.
-2. 3 is not a root, so call `FIND_PC(0)`.
-3. 0 is a root, answer 0.
-4. Back at 3: write parent[3] = 0, answer 0.
-5. Back at 4: write parent[4] = 0, answer 0. Now 4 hangs directly under the root.
-
-Why is the depth at most log n? A node only sinks one level when its group joins a group that is as big or bigger. The size at least doubles: 1, 2, 4, 8, … Up to n that can happen only log₂ n times.
 ~
 FIND climbs to the root. UNION hangs the small one under the big one.
+
 === Left-Child / Right-Sibling
 id:
-
-~
 Ini cara mengubah pohon umum jadi binary tree. Kerjakan di kertas dengan tiga langkah:
 
 1. Untuk tiap node, **pertahankan garis ke anak pertamanya saja**. Hapus garis ke anak lainnya.
 2. **Sambungkan saudara** berderet dari kiri ke kanan.
 3. Baca ulang: garis ke bawah = **kiri**, garis ke samping = **kanan**.
 
-Untuk contoh ini:
-
-| Node | Kiri (anak pertama) | Kanan (saudara berikutnya) |
-|---|---|---|
-| A | B | kosong |
-| B | D | C |
-| C | kosong | F |
-| D | kosong | E |
-| E | kosong | G |
-
 Jebakannya: di hasil akhir, C kelihatan seperti anak B. Di pohon aslinya mereka bersaudara. Pointer kanan **selalu** berarti saudara, bukan anak.
 ~
 Kiri = anak pertama. Kanan = saudara berikutnya.
 en:
-
-~
 This turns a general tree into a binary tree. Do it on paper in three steps:
 
 1. For each node, **keep only the line to its first child**. Erase the lines to the other children.
 2. **Connect the siblings** in a row from left to right.
 3. Read it again: a line down = **left**, a line sideways = **right**.
 
-For this example:
-
-| Node | Left (first child) | Right (next sibling) |
-|---|---|---|
-| A | B | empty |
-| B | D | C |
-| C | empty | F |
-| D | empty | E |
-| E | empty | G |
-
 The trap: in the result, C looks like a child of B. In the original tree they are siblings. A right pointer **always** means sibling, not child.
 ~
 Left = first child. Right = next sibling.
+
 === Sequential Representation
 @img seq-tree.svg | The tree described by RAC)D)E))BF))). | Pohon yang digambarkan RAC)D)E))BF))).
+@skip example
 id:
-
-~
 Huruf = "masuk ke node ini". Kurung tutup `)` = "node ini selesai, naik ke parent-nya".
 
 Baca `R A C ) D ) E ) ) B F ) ) )` sambil mencatat jalurnya:
@@ -233,14 +149,10 @@ Baca `R A C ) D ) E ) ) B F ) ) )` sambil mencatat jalurnya:
 | ) | B selesai | R |
 | ) | R selesai | tamat |
 
-Cek cepat: 7 huruf dan 7 kurung tutup. Harus selalu sama, karena tiap node masuk sekali dan selesai sekali.
-
 Tentang soal Paper B di bawah: `AB)D)…` punya satu `)` berlebih, yang tepat sesudah B. Pohon A dari awal bab ini (B, C, F anak A, dan D, E, G, H, I anak B) seharusnya ditulis `ABD)E)G)H)I))C)F))`: 9 huruf, 9 kurung tutup.
 ~
 Huruf = masuk. `)` = selesai, naik satu tingkat.
 en:
-
-~
 A letter = "enter this node". A closing bracket `)` = "this node is done, go up to its parent".
 
 Read `R A C ) D ) E ) ) B F ) ) )` and track where you are:
@@ -259,15 +171,12 @@ Read `R A C ) D ) E ) ) B F ) ) )` and track where you are:
 | ) | B is done | R |
 | ) | R is done | finished |
 
-Quick check: 7 letters and 7 closing brackets. They must always match, because every node enters once and is done once.
-
 About the Paper B question below: `AB)D)…` has one `)` too many, the one right after B. Tree A from the start of this chapter (B, C, F are A's children, and D, E, G, H, I are B's) should be written `ABD)E)G)H)I))C)F))`: 9 letters, 9 closing brackets.
 ~
 Letter = enter. `)` = done, one level up.
+
 === Chapter 6 Cheat Sheet
 id:
-Bab 6 sebenarnya cuma satu pertanyaan: "kalau anaknya bebas, nyimpannya gimana?" Ada tiga jawaban.
-~
 | Cara menyimpan | Yang disimpan | Bagus untuk | Jelek untuk |
 |---|---|---|---|
 | Parent pointer | indeks parent | "satu kelompok nggak?" | menyebut semua anak |
@@ -278,8 +187,6 @@ Satu fakta yang gampang jadi soal: **inorder dari LC/RS = postorder pohon asliny
 ~
 Tiga cara menyimpan, masing-masing jago di satu hal.
 en:
-Chapter 6 is really one question: "if the number of children is free, how do we store it?" There are three answers.
-~
 | Way of storing | What is kept | Good for | Bad for |
 |---|---|---|---|
 | Parent pointer | index of the parent | "same group or not?" | listing all children |

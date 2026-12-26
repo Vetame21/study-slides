@@ -279,6 +279,8 @@ The step-by-step explanations on every Data Structure slide (all chapters) are i
 `lessons.py` wraps each slide's own text in them (format at the top of that file) and `lessonfigs.py` draws their
 figures. Draw every figure at most 340 wide, so it fits a 360 px phone without scrolling sideways (stack parts if
 needed). The slide's title, body, code and old explanation stay word for word, and the added part is marked `[ADDED]`.
+Keep the added steps short: they sit in the same section as the slide's own text, so don't repeat the body, the old
+example or the figure. `@skip example` hides an old example that the steps already work through.
 Edit those files, then run `build.py`. Every slide must have an explanation in both languages or the build stops.
 
 Chapters 1–3 of Data Structure are hand-written in `slides.json` and `quiz.json`. Chapters 4–7, 9–11 and the

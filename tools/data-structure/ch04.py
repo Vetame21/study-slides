@@ -10,13 +10,13 @@ SLIDES = [
       ("There is no teacher PPT for this chapter on the site yet. It is written from a classmate's study guide, "
        "which follows the course slides and the textbook (Shaffer, Data Structures and Algorithm Analysis in C++). "
        "Chapters 9 and 10 follow the teacher's PPT directly. If your PPT says something different, the PPT wins.\n\n"
-       "How to read a slide: first an everyday picture, then the core idea. After that come small steps with the new words "
-       "explained, an example with the reason why it works, and one line to remember.",
+       "How to read a slide: first the core idea with small steps and the new words "
+       "explained, then an example with the reason why it works, and one line to remember.",
        "Belum ada PPT dosen untuk bab ini di situs. Isinya ditulis dari panduan belajar teman sekelas, yang mengikuti "
        "slide kuliah dan buku teks (Shaffer, Data Structures and Algorithm Analysis in C++). Bab 9 dan 10 langsung "
        "mengikuti PPT dosen. Kalau PPT kamu bilang lain, ikuti PPT.\n\n"
-       "Cara membaca slide: mulai dari gambaran sehari-hari, lalu inti idenya. Sesudah itu ada langkah pelan-pelan dengan "
-       "arti istilah barunya, contoh beserta alasannya, dan satu kalimat untuk diingat."),
+       "Cara membaca slide: mulai dari inti idenya, langsung dengan langkah pelan-pelan dan "
+       "arti istilah barunya. Sesudah itu contoh beserta alasannya, dan satu kalimat untuk diingat."),
       (("Which book does the course follow?", "Shaffer, Data Structures and Algorithm Analysis in C++."),
        ("Mata kuliah ini mengikuti buku apa?", "Shaffer, Data Structures and Algorithm Analysis in C++."))),
     D("WHAT", ("Lists and the Fence", "List dan Fence (Pagar)"),

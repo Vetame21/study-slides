@@ -1,7 +1,5 @@
 === [NOTE] Where chapters 4–7 and 11 come from
 id:
-Bab ini kenalan sama tiga wadah paling dasar: **list** (barisan), **stack** (tumpukan), dan **queue** (antrean). Hampir semua struktur berikutnya dibangun dari sini.
-~
 Sebelum mulai, dua kata yang bakal muncul terus:
 
 - **Node** = satu kotak yang menyimpan data, plus petunjuk ke kotak lain.
@@ -11,8 +9,6 @@ Tanda **2024 Paper A / Paper B** berarti contoh itu diambil dari soal ujian 2024
 ~
 Node = kotak data. Pointer = alamat kotak berikutnya.
 en:
-This chapter introduces three basic containers: the **list** (a row), the **stack** (a pile) and the **queue** (a waiting line). Almost every later structure is built from these.
-~
 Two words you will meet all the time:
 
 - **Node** = one box that holds data plus a note about another box.
@@ -21,17 +17,14 @@ Two words you will meet all the time:
 The label **2024 Paper A / Paper B** means the example comes from the 2024 exam, so it is worth redoing yourself.
 ~
 Node = a box of data. Pointer = the address of the next box.
+
 === Lists and the Fence
 @demo ds-fence
 id:
-
-~
 **Fence** artinya pagar. Dia bukan elemen, cuma penanda yang berdiri *di antara* dua elemen. Di tulisan (A, B | C, D), garis tegak itu pagarnya:
 
 - bagian kiri: A, B
 - bagian kanan: C, D
-
-Semua kerja terjadi tepat di kanan pagar:
 
 | Operasi | Sebelum | Sesudah |
 |---|---|---|
@@ -44,14 +37,10 @@ Semua kerja terjadi tepat di kanan pagar:
 ~
 Insert dan remove selalu terjadi tepat di kanan pagar.
 en:
-
-~
 The fence is not an element. It is only a marker standing *between* two elements. In (A, B | C, D) the upright line is the fence:
 
 - left part: A, B
 - right part: C, D
-
-All work happens just to the right of the fence:
 
 | Operation | Before | After |
 |---|---|---|
@@ -63,16 +52,13 @@ All work happens just to the right of the fence:
 `next()` and `prev()` only move the fence. The data doesn't change.
 ~
 Insert and remove always happen just to the right of the fence.
+
 === Array-Based List (AList)
 @img alist-shift.svg | Insert 15 at position 1: 40, 30 and 20 move right first (steps 1, 2, 3), then 15 goes in. | Sisip 15 di posisi 1: 40, 30, dan 20 geser ke kanan dulu (langkah 1, 2, 3), baru 15 masuk.
 id:
-
-~
 **Kenapa baca posisi ke-i cepat?** Kotak array berdempetan dan ukurannya sama. Komputer tinggal menghitung alamatnya: alamat awal + i × ukuran kotak. Satu hitungan, langsung sampai.
 
 **Kenapa geser dari belakang?** Lihat loop di kode, `i` mulai dari ujung kanan. Kalau 20 digeser duluan, dia menimpa 30 dan 30 hilang. Jadi yang paling belakang jalan dulu.
-
-Arti nama di kode:
 
 - `leftcnt` = jumlah elemen di kiri pagar.
 - `rightcnt` = jumlah elemen di kanan pagar.
@@ -82,13 +68,9 @@ Sisipan cuma bisa kalau masih ada kotak kosong di ujung. Di bab 1, AList yang sa
 ~
 Baca: langsung lompat. Sisip di tengah: semua yang di kanan harus geser.
 en:
-
-~
 **Why is reading position i fast?** Array boxes sit side by side and are the same size. The computer just calculates the address: start address + i × box size. One sum and it is there.
 
 **Why shift from the back?** In the code's loop, `i` starts at the right end. If 20 moved first it would overwrite 30, and 30 would be lost. So the last one moves first.
-
-The names in the code:
 
 - `leftcnt` = number of elements left of the fence.
 - `rightcnt` = number of elements right of the fence.
@@ -97,13 +79,10 @@ The names in the code:
 Inserting only works while there is a free box at the end. In chapter 1 the same AList kept `listSize` and `fence`. Here it keeps `leftcnt` and `rightcnt`. They say the same: fence = leftcnt, listSize = leftcnt + rightcnt.
 ~
 Reading: jump straight there. Inserting in the middle: everything on the right must shift.
+
 === Linked List with a Header Node
 @img linked-header.svg | Top: an empty list still has its header H. Bottom: after insert(7). The slash means NULL. | Atas: list kosong tetap punya header H. Bawah: setelah insert(7). Garis miring berarti NULL.
 id:
-
-~
-Node-node linked list tersebar di memori. Yang menyatukannya cuma pointer `next`: tiap node tahu alamat node sesudahnya.
-
 Baca baris kuncinya, `fence->next = new Link<Elem>(item, fence->next);`:
 
 1. `->` artinya "ikuti pointer, lalu ambil isinya". `fence->next` = alamat node sesudah fence.
@@ -112,18 +91,12 @@ Baca baris kuncinya, `fence->next = new Link<Elem>(item, fence->next);`:
 
 Jadi node baru terselip di antara fence dan node sesudahnya. Nggak ada elemen yang digeser.
 
-Kenapa butuh header? Tanpa header, list kosong nggak punya node sama sekali, jadi `fence->next` nggak ada. Kamu harus menulis kode khusus untuk kondisi itu. Dengan header, selalu ada satu node untuk ditempeli.
-
 `tail` = penunjuk node terakhir. Kalau kita menyisip di ujung, tail ikut pindah.
 
 Pagarnya kan bukan elemen, kok bisa "menunjuk node"? Linked list nggak punya nomor kotak. Jadi posisi pagar dicatat dengan menunjuk node **tepat di kirinya**. Pagar di paling awal berarti menunjuk header.
 ~
 Sisip di linked list cuma ganti pointer. Header membuat "list kosong" nggak perlu perlakuan khusus.
 en:
-
-~
-The nodes of a linked list are scattered in memory. Only the `next` pointers hold them together: each node knows the address of the one after it.
-
 Read the key line, `fence->next = new Link<Elem>(item, fence->next);`:
 
 1. `->` means "follow the pointer and take what is there". `fence->next` = the address of the node after the fence.
@@ -132,18 +105,15 @@ Read the key line, `fence->next = new Link<Elem>(item, fence->next);`:
 
 So the new node is tucked between the fence and the node after it. No element is shifted.
 
-Why a header? Without one, an empty list has no node at all, so there is no `fence->next`. You would need special code for that situation. With a header there is always one node to attach to.
-
 `tail` = a pointer to the last node. If we insert at the end, tail moves too.
 
 The fence isn't an element, so how can it "point to a node"? A linked list has no box numbers. So the fence's place is noted by pointing at the node **just left of it**. A fence at the very start points at the header.
 ~
 Inserting into a linked list only changes pointers. The header removes the special "empty list" case.
+
 === Array List vs Linked List
 @img array-vs-linked.svg | Top: array of 8 slots, 3 of them used, 5 slots wasted. Bottom: linked list with 3 nodes, each paying for one extra pointer. | Atas: array 8 slot, terisi 3, terbuang 5 slot. Bawah: linked list 3 node, masing-masing membayar satu pointer ekstra.
 id:
-
-~
 Hitung memorinya pelan-pelan dengan angka di contoh (E = 4 byte, P = 4 byte, D = 100 slot):
 
 | Isi n | Array: selalu 100 × 4 | Linked: n × (4 + 4) | Lebih hemat |
@@ -153,17 +123,9 @@ Hitung memorinya pelan-pelan dengan angka di contoh (E = 4 byte, P = 4 byte, D =
 | 90 | 400 byte | 720 byte | array |
 
 **Byte** = satuan memori. **Break-even** = titik seri, tempat keduanya sama mahal. DE/(P + E) adalah titik seri itu. Kalau n lebih besar darinya, array lebih hemat. Kalau lebih kecil, linked list.
-
-Soal kecepatan:
-
-- Sering baca elemen ke-i? Pilih array.
-- Sering sisip dan hapus di posisi sekarang? Pilih linked list.
-- Nggak tahu bakal ada berapa data? Linked list bisa tumbuh terus.
 ~
 Array = cepat dilompati. Linked list = cepat disisipi.
 en:
-
-~
 Work out the memory slowly with the numbers of the example (E = 4 bytes, P = 4 bytes, D = 100 slots):
 
 | Elements n | Array: always 100 × 4 | Linked: n × (4 + 4) | Uses less |
@@ -173,59 +135,27 @@ Work out the memory slowly with the numbers of the example (E = 4 bytes, P = 4 b
 | 90 | 400 bytes | 720 bytes | array |
 
 **Byte** = a unit of memory. **Break-even** = the tie, where both cost the same. DE/(P + E) is that tie. When n is larger, the array uses less. When n is smaller, the linked list does.
-
-About speed:
-
-- Often reading element i? Take the array.
-- Often inserting and deleting at the current position? Take the linked list.
-- Don't know how much data will come? A linked list can keep growing.
 ~
 Array = fast to jump into. Linked list = fast to insert into.
+
 === Freelists
 @img freelist.svg | Removed node B goes to the freelist. The next insert takes it from there instead of calling new. | Node B yang dihapus masuk ke freelist. Insert berikutnya mengambilnya dari situ, tanpa memanggil new.
 id:
-
-~
-Ikuti isi freelist langkah demi langkah:
-
-| Kejadian | Isi freelist | Panggil `new`? |
-|---|---|---|
-| hapus 3 node | 3 node | |
-| insert ke-1 | 2 node | tidak |
-| insert ke-2 | 1 node | tidak |
-| insert ke-3 | 0 node | tidak |
-| insert ke-4 | 0 node | ya, terpaksa |
-
 Freelist itu sendiri sebenarnya linked list biasa. Node bekas ditaruh di depannya, dan diambil dari depannya juga.
 
 **Overload operator new/delete** = menulis ulang arti `new` dan `delete` khusus untuk kelas ini, supaya diam-diam memakai freelist. Kode yang memakai list nggak perlu berubah.
 ~
 Jangan buang node bekas. Simpan, pakai lagi.
 en:
-
-~
-Follow the freelist step by step:
-
-| Event | Freelist holds | Calls `new`? |
-|---|---|---|
-| remove 3 nodes | 3 nodes | |
-| 1st insert | 2 nodes | no |
-| 2nd insert | 1 node | no |
-| 3rd insert | 0 nodes | no |
-| 4th insert | 0 nodes | yes, it has to |
-
 The freelist is really just an ordinary linked list. Used nodes are put at its front and taken from its front.
 
 **Overloading operator new/delete** = rewriting what `new` and `delete` mean for this class only, so they quietly use the freelist. Code that uses the list doesn't change.
 ~
 Don't throw used nodes away. Keep them and use them again.
+
 === Doubly Linked List
 @img doubly.svg | Inserting N between A and B. The numbers are the order of the four assignments; number 4 cuts the old A → B link, so it comes last. | Menyisipkan N di antara A dan B. Angkanya adalah urutan empat perintah; nomor 4 memutus link lama A → B, jadi harus terakhir.
 id:
-
-~
-Linked list biasa cuma bisa maju. **Doubly** (dobel) artinya tiap node punya dua pointer: `next` ke depan dan `prev` ke belakang, jadi bisa mundur juga.
-
 Terjemahkan kode empat baris itu. Ingat, `A->next` sekarang masih B:
 
 1. `A->next->prev = newNode` → "B, orang di belakangmu sekarang N".
@@ -233,16 +163,10 @@ Terjemahkan kode empat baris itu. Ingat, `A->next` sekarang masih B:
 3. `newNode->prev = A` → "N, di belakangmu ada A".
 4. `A->next = newNode` → "A, di depanmu sekarang N".
 
-Kenapa nomor 4 terakhir? Kita nggak pegang nama B langsung. Satu-satunya jalan ke B adalah lewat A. Begitu A menunjuk ke N, jalan itu berubah.
-
 Kapan B benar-benar hilang? Kalau `A->next = N` ditulis paling pertama, sebelum N mencatat B. Kalau baris 2 sudah jalan, B masih bisa dicapai lewat N, tapi `A->next->prev` sekarang berarti N->prev, jadi B->prev tetap salah. Kode ini juga menganggap B ada. Kalau A node terakhir, `A->next` adalah NULL dan perlu dicek dulu.
 ~
 Urusan B dulu, `A->next` paling akhir.
 en:
-
-~
-An ordinary linked list can only go forward. **Doubly** means every node has two pointers: `next` forward and `prev` backward, so you can go back too.
-
 Translate those four lines. Remember that `A->next` is still B:
 
 1. `A->next->prev = newNode` → "B, the one behind you is now N".
@@ -250,57 +174,29 @@ Translate those four lines. Remember that `A->next` is still B:
 3. `newNode->prev = A` → "N, behind you is A".
 4. `A->next = newNode` → "A, in front of you is now N".
 
-Why is number 4 last? We don't hold B's name directly. The only way to B is through A. Once A points to N, that way has changed.
-
 When is B really lost? When `A->next = N` is written first of all, before N has noted B. If line 2 has already run, B can still be reached through N, but `A->next->prev` now means N->prev, so B->prev stays wrong. The code also assumes B exists. If A is the last node, `A->next` is NULL and must be checked first.
 ~
 Deal with B first, `A->next` last.
+
 === Stack (LIFO)
 @demo ds-stack
 id:
-
-~
 - **push(x)** = taruh x di atas.
 - **pop()** = ambil yang paling atas.
 - **topValue()** = intip yang paling atas tanpa mengambilnya.
 - **LIFO** = Last In, First Out: masuk terakhir, keluar pertama.
-
-Isi stack dari contoh, atas ada di kanan:
-
-| Perintah | Isi stack | Yang keluar |
-|---|---|---|
-| push 1 | 1 | |
-| push 2 | 1, 2 | |
-| pop | 1 | 2 |
-| push 3 | 1, 3 | |
-
-Tombol Undo juga stack: yang dibatalkan duluan adalah hal terakhir yang kamu lakukan.
 ~
 Stack: yang terakhir masuk, keluar duluan.
 en:
-
-~
 - **push(x)** = put x on top.
 - **pop()** = take the top one off.
 - **topValue()** = look at the top one without taking it.
 - **LIFO** = Last In, First Out.
-
-The stack in the example, with the top on the right:
-
-| Command | Stack | Comes out |
-|---|---|---|
-| push 1 | 1 | |
-| push 2 | 1, 2 | |
-| pop | 1 | 2 |
-| push 3 | 1, 3 | |
-
-The Undo button is a stack too: it first cancels the last thing you did.
 ~
 Stack: last in, first out.
+
 === Stack Applications
 id:
-
-~
 **Postfix** = operator ditulis *sesudah* angkanya. `3 4 + 2 *` sama dengan (3 + 4) × 2. Nggak butuh tanda kurung.
 
 Aturannya: ketemu angka, push. Ketemu operator, pop dua angka, hitung, push hasilnya.
@@ -314,13 +210,9 @@ Aturannya: ketemu angka, push. Ketemu operator, pop dua angka, hitung, push hasi
 | * | 14 |
 
 **Cek kurung** `( [ ) ]`: push `(`, push `[`, lalu datang `)`. Yang paling atas adalah `[`, nggak cocok, jadi salah.
-
-**Rekursi**: fungsi yang memanggil dirinya sendiri. Panggilan yang belum selesai menunggu di tumpukan, dan yang terakhir dipanggil selesai duluan. Itu persis LIFO. **Activation record** = catatan satu panggilan: parameternya, variabelnya, dan harus kembali ke mana.
 ~
 Yang dibuka terakhir harus ditutup duluan? Pakai stack.
 en:
-
-~
 **Postfix** = the operator is written *after* its numbers. `3 4 + 2 *` is the same as (3 + 4) × 2. No brackets needed.
 
 The rule: on a number, push it. On an operator, pop two numbers, calculate, push the result.
@@ -334,59 +226,36 @@ The rule: on a number, push it. On an operator, pop two numbers, calculate, push
 | * | 14 |
 
 **Checking brackets** `( [ ) ]`: push `(`, push `[`, then `)` arrives. On top is `[`, which doesn't match, so it is wrong.
-
-**Recursion**: a function that calls itself. Unfinished calls wait in a pile, and the last one called finishes first. That is exactly LIFO. An **activation record** = the notes of one call: its parameters, its variables, and where to return to.
 ~
 Must the last one opened be closed first? Use a stack.
+
 === Queue (FIFO) and the Circular Queue
 @demo ds-queue
 id:
-
-~
 - **enqueue(x)** = x masuk di belakang (**rear**).
 - **dequeue()** = yang di depan (**front**) keluar.
 - **FIFO** = First In, First Out: masuk pertama, keluar pertama.
 
 **Tanda %** (modulo) = sisa bagi. 5 % 6 = 5. 6 % 6 = 0. 7 % 6 = 1. Jadi `(rear + 1) % 6` maju satu, dan sesudah 5 kembali ke 0.
 
-Contoh di bawah, digambar untuk size 6 (kotak 0 sampai 5):
-
-| Kejadian | front | rear | isi kotak |
-|---|---|---|---|
-| awal | 2 | 4 | 2, 3, 4 |
-| enqueue | 2 | 5 | 2, 3, 4, 5 |
-| enqueue | 2 | 0 | 2, 3, 4, 5, 0 |
-| dequeue | 3 | 0 | 3, 4, 5, 0 |
-
 Yang keluar nggak digeser atau dihapus. Cuma `front` yang maju.
 ~
 Queue: masuk di belakang, keluar di depan. `% size` membuat ujungnya nyambung ke awal.
 en:
-
-~
 - **enqueue(x)** = x joins at the back (**rear**).
 - **dequeue()** = the one at the **front** leaves.
 - **FIFO** = First In, First Out.
 
 **The % sign** (modulo) = the remainder of a division. 5 % 6 = 5. 6 % 6 = 0. 7 % 6 = 1. So `(rear + 1) % 6` moves one forward, and after 5 it returns to 0.
 
-The example below, drawn for size 6 (boxes 0 to 5):
-
-| Event | front | rear | boxes in use |
-|---|---|---|---|
-| start | 2 | 4 | 2, 3, 4 |
-| enqueue | 2 | 5 | 2, 3, 4, 5 |
-| enqueue | 2 | 0 | 2, 3, 4, 5, 0 |
-| dequeue | 3 | 0 | 3, 4, 5, 0 |
-
 What leaves isn't shifted or erased. Only `front` moves forward.
 ~
 Queue: join at the back, leave at the front. `% size` connects the end to the start.
+
 === Full and Empty Circular Queue
 @img queue-full.svg | Size 4, front 0. Left: empty, rear = 3. Right: full with 3 elements, rear = 2; slot 3 stays unused. | Size 4, front 0. Kiri: kosong, rear = 3. Kanan: penuh dengan 3 elemen, rear = 2; slot 3 sengaja nggak dipakai.
+@skip example
 id:
-
-~
 Kenapa saat kosong rear ada *di belakang* front? Karena rear menunjuk elemen terakhir. Elemen pertama nanti masuk di kotak `rear + 1`, dan itu harus sama dengan front.
 
 Uji dua syaratnya untuk size 4, front 0:
@@ -398,14 +267,10 @@ Uji dua syaratnya untuk size 4, front 0:
 | 2 | 1 | 2 | 3 | ada isi |
 | 3 | 2 | 3 | **0** | penuh |
 
-Kalau elemen keempat dipaksa masuk, rear jadi 3, dan barisnya sama persis dengan baris "kosong". Komputer nggak bisa membedakan. Makanya satu kotak dikorbankan.
-
 Tes rumus panjang untuk baris terakhir: (2 + 4 − 0 + 1) % 4 = 7 % 4 = 3. Benar.
 ~
 Kosong: rear + 1 = front. Penuh: rear + 2 = front. (Semuanya % size.)
 en:
-
-~
 Why is rear *behind* front when the queue is empty? Because rear marks the last element. The first element will go into box `rear + 1`, and that must be the same as front.
 
 Test both conditions for size 4, front 0:
@@ -417,48 +282,35 @@ Test both conditions for size 4, front 0:
 | 2 | 1 | 2 | 3 | some |
 | 3 | 2 | 3 | **0** | full |
 
-If a fourth element were forced in, rear would become 3, and that row looks exactly like "empty". The computer couldn't tell them apart. So one box is given up.
-
 Test the length formula on the last row: (2 + 4 − 0 + 1) % 4 = 7 % 4 = 3. Correct.
 ~
 Empty: rear + 1 = front. Full: rear + 2 = front. (All % size.)
+
 === Chapter 4 Cheat Sheet
 id:
-Halaman ini buat dibaca lima menit sebelum ujian. Kalau ada baris yang nggak kebayang, balik ke slide-nya.
-~
-Cara cepat mengingatnya:
-
-| Kalau butuh... | Pakai | Gambarnya |
-|---|---|---|
-| lompat ke posisi ke-i | array list | loker bernomor |
-| sisip dan hapus di posisi sekarang | linked list | gerbong kereta |
-| bisa mundur juga | doubly linked list | orang bergandengan |
-| yang terakhir masuk keluar dulu | stack | tumpukan piring |
-| yang pertama masuk keluar dulu | queue | antrean kantin |
+| Kalau butuh... | Pakai |
+|---|---|
+| lompat ke posisi ke-i | array list |
+| sisip dan hapus di posisi sekarang | linked list |
+| bisa mundur juga | doubly linked list |
+| yang terakhir masuk keluar dulu | stack |
+| yang pertama masuk keluar dulu | queue |
 
 **Kenapa binary search nggak jalan di linked list terurut?** Binary search butuh lompat ke tengah. Di linked list, sampai ke tengah berarti jalan node demi node. **Random access** = kemampuan lompat itu.
-
-**Membalik m node pertama** itu Θ(m) karena tiap node cukup dikunjungi sekali untuk membalik panahnya.
 
 Pengecualian yang gampang lupa: menambah di **ujung** array list cuma Θ(1), karena nggak ada yang digeser. Dan `clear` pada linked list Θ(m), karena tiap dari m node harus dibuang satu per satu.
 ~
 Pilih struktur dari operasi yang paling sering kamu pakai.
 en:
-Read this page five minutes before the exam. If you can't picture a line, go back to its slide.
-~
-A quick way to remember it:
-
-| If you need to... | Use | Picture |
-|---|---|---|
-| jump to position i | array list | numbered lockers |
-| insert and delete at the current position | linked list | train cars |
-| go backwards too | doubly linked list | people holding hands |
-| take out the last one in first | stack | a pile of plates |
-| take out the first one in first | queue | the canteen line |
+| If you need to... | Use |
+|---|---|
+| jump to position i | array list |
+| insert and delete at the current position | linked list |
+| go backwards too | doubly linked list |
+| take out the last one in first | stack |
+| take out the first one in first | queue |
 
 **Why doesn't binary search work on a sorted linked list?** Binary search must jump to the middle. In a linked list, getting to the middle means walking node by node. **Random access** = that ability to jump.
-
-**Reversing the first m nodes** is Θ(m) because each node is visited once to turn its arrow around.
 
 Exceptions that are easy to forget: adding at the **end** of an array list is only Θ(1), because nothing shifts. And `clear` on a linked list is Θ(m), because each of the m nodes has to be thrown away one by one.
 ~

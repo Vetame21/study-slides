@@ -1,108 +1,62 @@
 === Why Organize Information?
 @img contacts.svg | Finding Citra. Unsorted: check one by one, 7 checks. Sorted: start in the middle, 3 checks. | Mencari Citra. Tidak urut: cek satu-satu, 7 kali. Urut: mulai dari tengah, 3 kali.
 id:
-Kontak di HP kamu ada 1.000 dan urutannya acak. Mau nyari Budi, kamu harus scroll satu-satu, paling sial 1.000 kali cek. Kalau kontaknya urut abjad, kamu bisa lompat ke tengah dan membuang separuhnya setiap kali, jadi cukup sekitar 10 kali cek. Datanya sama persis. Yang beda cuma cara nyusunnya.
-~
-Sekarang lihat pertanyaan Dallas di atas. Pertanyaan itu punya dua syarat sekaligus:
-
-1. Penduduk kotanya lebih dari 250.000.
-2. Jaraknya dari Dallas paling jauh 500 mil (sekitar 800 km).
-
 Kalau data kotanya cuma ditumpuk, komputer harus memeriksa **semua** kota di daftar. Kalau kotanya disusun berdasarkan lokasi, komputer bisa langsung melewati kota yang jelas kejauhan.
 
 **Menyimpan** artinya menaruh data. **Mengambil** (retrieve) artinya menemukannya lagi saat dibutuhkan. Hampir semua aplikasi kerjanya dua hal itu: chat, m-banking, marketplace.
 ~
 Punya data belum tentu punya jawaban. Susunan datanya yang bikin jawaban datang cepat.
 en:
-You have 1,000 phone contacts in random order. To find Budi you scroll one by one, at worst 1,000 checks. If they are in alphabetical order you can jump to the middle and throw away half each time, so about 10 checks are enough. Same data. Only the arrangement changed.
-~
-Now look at the Dallas question above. It has two conditions at once:
-
-1. The city has more than 250,000 people.
-2. It is at most 500 miles (about 800 km) from Dallas.
-
 If the cities are just piled up, the computer must check **every** city in the list. If they are arranged by location, it can skip the ones that are clearly too far away.
 
 **Storing** means putting data somewhere. **Retrieving** means finding it again when you need it. Almost every app does these two things: chat, banking, online shops.
 ~
 Having the data is not the same as having the answer. The arrangement is what makes the answer come quickly.
+
 === Data Structures + Algorithms = Toolkit
 id:
-Masak butuh dua hal: dapur yang tertata dan resep. Dapur menentukan di mana bahan ditaruh. Resep menentukan langkah yang kamu lakukan dengan bahan itu.
-~
-| | Dapur | Program |
-|---|---|---|
-| Struktur data | rak dan kulkas tempat bahan ditaruh | cara data disimpan |
-| Algoritma | resep, langkah demi langkah | langkah untuk mengolah data |
-
 **Memanipulasi** di sini cuma berarti mengerjakan sesuatu pada data: menambah, menghapus, mencari, atau mengurutkan.
 
-**Efisien** artinya hemat waktu dan hemat memori. Dapur rapi dengan resep berputar-putar tetap lama. Resep bagus di dapur berantakan juga lama. Karena itu dua-duanya dipelajari bareng.
+**Efisien** artinya hemat waktu dan hemat memori.
 ~
 Struktur data = tempatnya. Algoritma = langkahnya. Program butuh keduanya.
 en:
-Cooking needs two things: an organized kitchen and a recipe. The kitchen decides where the ingredients are kept. The recipe decides what you do with them.
-~
-| | Kitchen | Program |
-|---|---|---|
-| Data structure | the shelves and fridge | the way the data is stored |
-| Algorithm | the recipe, step by step | the steps that work on the data |
-
 **Manipulate** just means doing something to the data: adding, deleting, searching or sorting.
 
-**Efficient** means saving time and memory. A tidy kitchen with a roundabout recipe is still slow. A good recipe in a messy kitchen is slow too. That is why the two are taught together.
+**Efficient** means saving time and memory.
 ~
 Data structure = the place. Algorithm = the steps. A program needs both.
+
 === Three Goals of This Course
 id:
-Bayangin beli kendaraan. Pertama kamu kenalan dulu: ada motor, mobil, truk. Lalu kamu timbang plus minusnya. Terakhir kamu ukur: berapa liter per 100 km? Mata kuliah ini jalannya sama.
-~
 1. **Kenalan** dengan struktur yang umum: list, stack, queue, tree, graph, dan lain-lain.
 2. **Menimbang** untung ruginya. **Tradeoff** artinya dapat satu hal dengan mengorbankan hal lain. Motor lincah tapi muatannya sedikit. Array cepat dibaca tapi lambat kalau disisipi di tengah.
 3. **Mengukur** dengan angka, bukan perasaan. Alat ukurnya, Big-Oh, muncul di bab 3.
-
-Nggak ada struktur yang menang di segala hal. Itu sebabnya tujuan nomor 2 ada.
 ~
 Kenal, timbang, ukur. Hampir semua bab berikutnya mengulang tiga langkah ini.
 en:
-Think of buying a vehicle. First you find out what exists: motorbike, car, truck. Then you weigh the pros and cons. Finally you measure: how many litres per 100 km? This course works the same way.
-~
 1. **Meet** the common structures: lists, stacks, queues, trees, graphs and more.
 2. **Weigh** them. A **tradeoff** means getting one thing by giving up another. A motorbike is nimble but carries little. An array is fast to read but slow to insert into in the middle.
 3. **Measure** with numbers, not feelings. The measuring tool, Big-Oh, arrives in chapter 3.
-
-No structure wins at everything. That is why goal 2 exists.
 ~
 Meet, weigh, measure. Almost every later chapter repeats these three steps.
+
 === What Is a Data Structure?
 id:
-Baju yang sama bisa ditumpuk di kursi, digantung di lemari, atau dilipat per jenis di laci. Bajunya nggak berubah. Yang berubah adalah seberapa cepat kamu menemukan kaus hitam jam 7 pagi.
-~
-Arti contoh-contoh di atas:
-
 - **Integer** = bilangan bulat, misalnya 7 atau −3.
 - **Floating-point** = bilangan dengan koma, misalnya 3,14.
 - **List integer terurut** = deretan bilangan bulat dari kecil ke besar, misalnya 2, 5, 9, 14.
-
-Kenapa satu angka saja sudah dihitung struktur data? Karena komputer tetap butuh aturan untuk menyimpannya. Integer dan floating-point disimpan dengan pola yang berbeda. Struktur yang lebih besar, seperti list, dibangun dari potongan kecil itu.
 ~
 Struktur data = cara menaruh data supaya gampang dipakai lagi.
 en:
-The same clothes can be piled on a chair, hung in a wardrobe, or folded by type in drawers. The clothes don't change. What changes is how fast you find the black T-shirt at 7 in the morning.
-~
-What the examples above mean:
-
 - **Integer** = a whole number, such as 7 or −3.
 - **Floating-point number** = a number with a decimal point, such as 3.14.
 - **Sorted list of integers** = whole numbers from small to big, such as 2, 5, 9, 14.
-
-Why does a single number already count as a data structure? Because the computer still needs a rule for storing it. Integers and floating-point numbers are stored in different patterns. Bigger structures, such as lists, are built from these small pieces.
 ~
 A data structure = a way of putting data down so it is easy to use again.
+
 === Three Example Structures: List, Tree, Graph
 id:
-Tiga bentuk ini sudah kamu pakai tiap hari: antrean kasir (list), folder di laptop (tree), dan pertemanan di Instagram (graph).
-~
 | Bentuk | Pertanyaan kuncinya | Contoh dari slide |
 |---|---|---|
 | List | siapa sesudah siapa? | katalog buku, satu baris per buku |
@@ -111,12 +65,10 @@ Tiga bentuk ini sudah kamu pakai tiap hari: antrean kasir (list), folder di lapt
 
 **Record** = satu baris data lengkap. Di katalog, satu record berisi ID, judul, penulis, dan penerbit satu buku.
 
-**Gobang** adalah permainan lima batu sejajar. Kenapa game cocok jadi tree? Papan awal cuma satu. Dari situ ada beberapa langkah yang mungkin, dan tiap langkah membuka langkah berikutnya, jadi gambarnya bercabang terus seperti pohon.
+**Gobang** adalah permainan lima batu sejajar.
 ~
 Berjajar = list. Bercabang = tree. Saling terhubung bebas = graph.
 en:
-You already use these three shapes every day: a checkout line (list), the folders on your laptop (tree), and friendships on Instagram (graph).
-~
 | Shape | Its key question | Example from the slide |
 |---|---|---|
 | List | who comes after whom? | book catalogue, one row per book |
@@ -125,76 +77,51 @@ You already use these three shapes every day: a checkout line (list), the folder
 
 A **record** = one complete row of data. In the catalogue, one record holds the ID, title, author and publisher of one book.
 
-**Gobang** is the five-in-a-row game. Why does a game fit a tree? There is only one starting board. From it several moves are possible, and each move opens further moves, so the drawing keeps branching like a tree.
+**Gobang** is the five-in-a-row game.
 ~
 In a row = list. Branching = tree. Freely connected = graph.
+
 === Data Structures in Real Applications
 id:
-Waktu kamu buka peta dan nyari rute tercepat, di balik layar ada graph: persimpangan adalah titiknya, jalan adalah garisnya.
-~
-Kenapa pasangannya begitu?
-
 - **Simulasi virus → List.** Orang-orang yang disimulasikan bisa disimpan berderet, lalu diperiksa satu per satu setiap langkah.
 - **Manajemen proyek → Graph.** Atap baru bisa dipasang sesudah dinding jadi. Hubungan "ini harus sesudah itu" adalah panah antar pekerjaan.
 - **Prediksi lalu lintas → Graph dan List.** Jaringan jalannya graph, dan catatan kendaraannya berderet.
 - **Mesin pencari → Tree dan List.** Tree membantu menemukan kata dengan cepat, dan hasilnya ditampilkan sebagai daftar.
-
-Slide aslinya hanya memberi pasangannya. Alasan di sini tambahan supaya masuk akal. Aplikasi sungguhan biasanya mencampur beberapa struktur.
 ~
 Lihat dulu bentuk hubungan datanya, baru pilih strukturnya.
 en:
-When you open a map and ask for the fastest route, a graph is working behind the screen: junctions are the points and roads are the lines.
-~
-Why do these pairs make sense?
-
 - **Virus simulation → List.** The simulated people can be stored in a row and checked one by one at every step.
 - **Project management → Graph.** The roof can only go on after the walls are up. "This must come after that" is an arrow between two jobs.
 - **Traffic prediction → Graph and List.** The road network is a graph, and the vehicle records form a row.
 - **Search engine → Tree and List.** A tree helps to find a word quickly, and the results are shown as a list.
-
-The original slide only gives the pairs. The reasons here are added so they make sense. Real applications usually mix several structures.
 ~
 Look at how the data is connected first, then pick the structure.
+
 === Abstract Data Type (ADT)
 @img adt.svg | One ADT, two implementations. The user of the list only sees the top box. | Satu ADT, dua implementasi. Pemakai list hanya melihat kotak atas.
 id:
-Kamu bisa nyetir mobil apa saja karena semuanya punya setir, gas, dan rem. Kamu nggak perlu tahu mesinnya bensin atau listrik. Setir, gas, dan rem itu ADT-nya. Mesinnya implementasi.
-~
-Pecah namanya satu per satu:
-
 - **Abstract** = detail dalamnya sengaja disembunyikan.
 - **Data type** = jenis data.
 - **Himpunan nilai** = isi yang boleh ada. Untuk list: deretan elemen.
 - **Himpunan operasi** = hal yang boleh dilakukan. Untuk list: sisip, hapus, maju, mundur.
 - **Implementasi** = kode yang benar-benar mengerjakannya.
 
-**Tidak bergantung pada bahasa** artinya definisi list yang sama bisa dibuat di C++, Java, atau Python. Kodenya beda, janjinya sama.
-
 Untungnya: kalau suatu hari isinya diganti dari array ke linked list, program yang memakainya nggak perlu ikut diubah.
 ~
 ADT menjawab "bisa ngapain aja?". Implementasi menjawab "gimana caranya?".
 en:
-You can drive any car because they all have a steering wheel, a gas pedal and a brake. You don't need to know whether the engine is petrol or electric. The wheel and pedals are the ADT. The engine is the implementation.
-~
-Take the name apart:
-
 - **Abstract** = the inner details are hidden on purpose.
 - **Data type** = a kind of data.
 - **Set of values** = what may be inside. For a list: a row of elements.
 - **Set of operations** = what you may do. For a list: insert, remove, move forward, move back.
 - **Implementation** = the code that really does the work.
 
-**Language-independent** means the same definition of a list can be built in C++, Java or Python. The code differs, the promise is the same.
-
 The benefit: if the inside is later changed from an array to a linked list, the programs that use it don't need to change.
 ~
 An ADT answers "what can it do?". The implementation answers "how does it do it?".
+
 === ADT Example: List in C++
 id:
-Kode ini seperti daftar menu yang ditempel di dinding: ada nama makanannya, tapi belum ada satu pun yang dimasak.
-~
-Baca kodenya dari atas:
-
 - `template <class Elem>`: `Elem` adalah tempat kosong untuk jenis data. `List<int>` berarti list berisi bilangan bulat.
 - `class List`: nama jenis yang kita definisikan.
 - `virtual ... = 0`: "operasi ini harus ada, tapi isinya ditulis kelas lain".
@@ -209,10 +136,6 @@ Baca kodenya dari atas:
 | `setStart`, `setEnd` | pindah ke awal atau akhir |
 | `prev`, `next` | mundur atau maju satu langkah |
 
-Coba cari kata "array" di kode itu. Nggak ada, kan? Itulah tandanya ini ADT: cuma janji, belum cara kerja.
-
-Kata-kata yang dipakai di sini:
-
 - **class** (kelas) = cetakan. **Object** (objek) = barang jadi dari cetakan itu.
 - **Subclass** = kelas turunan yang mengisi janji kelas induknya.
 - `const Elem&` = "pinjam datanya, jangan disalin dan jangan diubah". `Elem&` tanpa const = "tolong isi hasilnya ke variabel ini".
@@ -220,10 +143,6 @@ Kata-kata yang dipakai di sini:
 ~
 `= 0` artinya "janji dulu, kodenya nyusul di subclass".
 en:
-This code is like a menu on the wall: the dishes have names, but nothing has been cooked yet.
-~
-Read the code from the top:
-
 - `template <class Elem>`: `Elem` is a blank for the kind of data. `List<int>` means a list of whole numbers.
 - `class List`: the name of the type being defined.
 - `virtual ... = 0`: "this operation must exist, but another class writes its body".
@@ -238,28 +157,21 @@ Read the code from the top:
 | `setStart`, `setEnd` | go to the start or the end |
 | `prev`, `next` | go back or forward one step |
 
-Try to find the word "array" in that code. It isn't there. That is the sign of an ADT: only a promise, not how it works.
-
-Words used here:
-
 - **class** = a mould. **Object** = the finished thing made with that mould.
 - **Subclass** = a class that keeps the promises of its parent class.
 - `const Elem&` = "borrow the data, don't copy it and don't change it". `Elem&` without const = "please put the result in this variable".
 - `List<int>* p = &L;` = p notes down the address of L. `&L` means the address of L.
 ~
 `= 0` means "promise now, a subclass writes the code later".
+
 === Implementing a Data Structure
 id:
-Menunya sudah ada, sekarang bangun dapurnya. Kamu cuma perlu memutuskan dua hal: bahan ditaruh di mana, dan tiap pesanan dimasak bagaimana.
-~
 Arti keempat field di bagian `private`:
 
-- `maxSize`: jumlah kursi yang tersedia.
-- `listSize`: jumlah kursi yang terisi.
+- `maxSize`: jumlah kotak yang tersedia.
+- `listSize`: jumlah kotak yang terisi.
 - `fence`: penanda posisi sekarang, seperti kursor di teks.
-- `listArray`: deretan kursinya. Tanda `*` berarti pointer, yaitu alamat memori tempat deretan itu mulai.
-
-Kata lain yang muncul:
+- `listArray`: deretan kotaknya. Tanda `*` berarti pointer, yaitu alamat memori tempat deretan itu mulai.
 
 - **private** = cuma boleh dipakai di dalam kelas ini. **public** = boleh dipanggil dari luar.
 - **Subroutine** = potongan kode bernama, alias fungsi.
@@ -269,16 +181,12 @@ Yang dilakukan `clear()`: buang array lama, set jumlah dan posisi ke 0, lalu min
 ~
 Pertama putuskan penyimpanannya, baru tulis operasinya.
 en:
-The menu exists, now build the kitchen. You only decide two things: where the ingredients go, and how each order is cooked.
-~
 What the four fields under `private` mean:
 
-- `maxSize`: how many seats there are.
-- `listSize`: how many seats are taken.
+- `maxSize`: how many boxes there are.
+- `listSize`: how many boxes are filled.
 - `fence`: a marker for the current position, like the cursor in a text.
-- `listArray`: the row of seats. The `*` makes it a pointer, the memory address where that row starts.
-
-Other words here:
+- `listArray`: the row of boxes. The `*` makes it a pointer, the memory address where that row starts.
 
 - **private** = only usable inside this class. **public** = callable from outside.
 - **Subroutine** = a named piece of code, that is, a function.
@@ -287,43 +195,27 @@ Other words here:
 What `clear()` does: throw away the old array, set the count and position to 0, then ask for a fresh empty array.
 ~
 Decide on the storage first, then write the operations.
+
 === What Is an Algorithm?
 id:
-Resep mi instan adalah algoritma. Input: mi mentah, bumbu, air. Langkahnya: rebus, tunggu 3 menit, campur. Output: mi siap makan.
-~
-- **Input** = yang masuk. Di contoh: tujuh angka acak.
-- **Output** = yang keluar. Di contoh: tujuh angka yang sama, tapi urut.
-- **Sorting** = mengurutkan, biasanya dari kecil ke besar.
-
 Salah satu cara mengurutkannya: cari angka terkecil, taruh di depan, lalu ulangi untuk sisanya.
 
 1. Terkecil dari semua: 11.
 2. Terkecil dari sisanya: 23.
 3. Lalu 33, 43, 54, 67, dan terakhir 100.
-
-Masalahnya satu (mengurutkan), tapi algoritmanya bisa banyak. Bab 7 membahas beberapa di antaranya.
 ~
 Algoritma = langkah yang mengubah input menjadi output.
 en:
-An instant noodle recipe is an algorithm. Input: dry noodles, seasoning, water. Steps: boil, wait 3 minutes, mix. Output: noodles ready to eat.
-~
-- **Input** = what goes in. Here: seven numbers in random order.
-- **Output** = what comes out. Here: the same seven numbers, in order.
-- **Sorting** = putting things in order, usually small to big.
-
 One way to sort them: find the smallest number, put it in front, then repeat with the rest.
 
 1. Smallest of all: 11.
 2. Smallest of the rest: 23.
 3. Then 33, 43, 54, 67 and finally 100.
-
-There is one problem (sorting) but there can be many algorithms for it. Chapter 7 covers several.
 ~
 An algorithm = the steps that turn the input into the output.
+
 === Five Properties of an Algorithm
 id:
-Resep yang bilang "masak sampai enak" bikin bingung: enak itu kapan? Algoritma nggak boleh begitu. Komputer nggak bisa menebak maksudmu.
-~
 | Sifat | Artinya | Contoh yang melanggar |
 |---|---|---|
 | Benar | hasilnya memang jawaban masalahnya | program "mengurutkan" yang menghasilkan 3, 1, 2 |
@@ -336,8 +228,6 @@ Resep yang bilang "masak sampai enak" bikin bingung: enak itu kapan? Algoritma n
 ~
 Benar, konkret, jelas, terbatas, dan pasti berhenti.
 en:
-A recipe that says "cook until nice" is confusing: when is it nice? An algorithm can't be like that. A computer can't guess what you mean.
-~
 | Property | Meaning | Something that breaks it |
 |---|---|---|
 | Correct | the result really solves the problem | a "sorting" program that gives 3, 1, 2 |
@@ -349,10 +239,9 @@ A recipe that says "cook until nice" is confusing: when is it nice? An algorithm
 A **loop** repeats the same steps. In the wrong code below, `i` starts at 0 and never changes. The condition `i < 10` is always true, so the loop runs forever. In the right version `i++` adds one to `i` each time round, so it stops when `i` reaches 10.
 ~
 Correct, concrete, clear, finite, and sure to stop.
+
 === Data Structure vs Algorithm
 id:
-Main LEGO: kotak yang disekat per warna adalah struktur datanya, buku petunjuk rakitnya algoritmanya. Kalau kotaknya diacak, petunjuk yang sama jadi jauh lebih lama dikerjakan.
-~
 **Saling berkaitan erat** artinya pilihan yang satu menentukan pilihan yang lain. Contohnya mencari angka:
 
 | Datanya disusun | Algoritma yang bisa dipakai | Cek untuk 1.000 angka |
@@ -364,8 +253,6 @@ Binary search **cuma** jalan kalau datanya urut. Jadi algoritma cepatnya baru te
 ~
 Struktur data = menyimpan. Algoritma = mengolah. Dijumlah jadi program.
 en:
-With LEGO, the box sorted by colour is the data structure and the instruction booklet is the algorithm. Mix up the box and the same instructions take far longer.
-~
 **Strongly correlated** means one choice decides the other. Take searching for a number:
 
 | How the data is arranged | Algorithm you can use | Checks for 1,000 numbers |
@@ -376,10 +263,9 @@ With LEGO, the box sorted by colour is the data structure and the instruction bo
 Binary search **only** works on sorted data. So the fast algorithm becomes available only after the data is arranged the right way.
 ~
 Data structure = store. Algorithm = process. Together they make a program.
+
 === What Makes an Algorithm Efficient?
 id:
-Kamu punya 2 jam dan satu koper kecil sebelum berangkat ke bandara. Packing yang bagus muat di koper **dan** selesai sebelum 2 jam. Komputer juga punya dua batas itu.
-~
 - **Time (waktu)** = berapa lama programnya jalan.
 - **Space (ruang)** = berapa banyak memori yang dipakai.
 - **Resource constraint** = batas maksimal yang boleh dipakai.
@@ -391,14 +277,10 @@ Beneran bisa "detik lawan berhari-hari"? Hitung kasar untuk 1 juta data di kompu
 | n × log n | sekitar 20 juta | 2 detik |
 | n × n | 1 triliun | 100.000 detik, lebih dari 1 hari |
 
-Komputernya sama, datanya sama. Yang beda cuma algoritmanya. Kecepatan komputer di sini angka misalan supaya gampang dihitung.
-
-Dari mana 20 juta? log₂ dari 1 juta kira-kira 20, karena 1 juta bisa dibagi dua sekitar 20 kali sampai jadi 1. Lalu 1 juta × 20 = 20 juta. Soal **log** dijelaskan lagi di bab 2.
+Dari mana 20 juta? log₂ dari 1 juta kira-kira 20, karena 1 juta bisa dibagi dua sekitar 20 kali sampai jadi 1.
 ~
 Efisien = muat di batas waktu dan memori yang ada.
 en:
-You have 2 hours and one small suitcase before leaving for the airport. Good packing fits the suitcase **and** is done within 2 hours. A computer has those same two limits.
-~
 - **Time** = how long the program runs.
 - **Space** = how much memory it uses.
 - **Resource constraint** = the most you are allowed to use.
@@ -410,40 +292,34 @@ Can it really be "seconds versus days"? A rough count for 1 million items on a c
 | n × log n | about 20 million | 2 seconds |
 | n × n | 1 trillion | 100,000 seconds, more than a day |
 
-Same computer, same data. Only the algorithm differs. The computer speed is a made-up round number to keep the sums easy.
-
-Where does 20 million come from? log₂ of 1 million is about 20, because you can halve 1 million about 20 times until you reach 1. Then 1 million × 20 = 20 million. **log** is explained again in chapter 2.
+Where does 20 million come from? log₂ of 1 million is about 20, because you can halve 1 million about 20 times until you reach 1.
 ~
 Efficient = it fits within the time and memory you have.
+
 === Selecting a Data Structure: 3 Steps
 id:
-Orang yang beli sepatu dulu baru mikir mau dipakai apa sering nyesel. Tanya dulu: buat lari, hujan, atau kondangan? Struktur data juga dipilih paling akhir.
-~
 Contoh: aplikasi daftar kontak.
 
 1. **Cari batasannya.** Hasil pencarian harus muncul seketika, dan memori HP terbatas.
 2. **Daftar operasinya, lalu beri angka.** Mencari: puluhan kali sehari, harus cepat. Menambah: jarang, boleh agak lambat.
 3. **Baru pilih.** Yang sering adalah mencari, jadi array terurut cocok. Menyisipkan memang lambat, tapi jarang terjadi.
 
-**Kuantifikasi** artinya memberi angka. "Harus cepat" masih kabur. "Di bawah 0,1 detik untuk 1.000 kontak" sudah jelas.
+**Kuantifikasi** artinya memberi angka.
 ~
 Masalah dulu, operasi kedua, struktur terakhir.
 en:
-People who buy shoes first and think about the use later often regret it. Ask first: for running, for rain, or for a wedding? A data structure is also chosen last.
-~
 Example: a contacts app.
 
 1. **Find the constraints.** Results must appear at once, and a phone has limited memory.
 2. **List the operations and put numbers on them.** Searching: dozens of times a day, must be fast. Adding: rare, may be a little slow.
 3. **Now choose.** Searching is the frequent one, so a sorted array fits. Inserting is slow, but it rarely happens.
 
-**Quantify** means putting a number on it. "Must be fast" is vague. "Under 0.1 second for 1,000 contacts" is clear.
+**Quantify** means putting a number on it.
 ~
 Problem first, operations second, structure last.
+
 === Questions to Ask When Selecting
 id:
-Penjual HP yang baik nanya dulu: "Buat game, foto, atau kerja?" Tiga pertanyaan di bawah fungsinya sama, cuma untuk data.
-~
 | Pertanyaan | Kenapa penting | Contoh |
 |---|---|---|
 | Semua data masuk di awal? | kalau ya, cukup diurutkan sekali | kamus cetak: isinya tetap |
@@ -454,8 +330,6 @@ Penjual HP yang baik nanya dulu: "Buat game, foto, atau kerja?" Tiga pertanyaan 
 ~
 Kapan masuk? Bisa dihapus? Urut atau lompat? Jawab tiga ini sebelum memilih.
 en:
-A good phone seller asks first: "For games, photos or work?" The three questions below do the same job for data.
-~
 | Question | Why it matters | Example |
 |---|---|---|
 | Does all data arrive at the start? | if so, sorting once is enough | a printed dictionary never changes |
@@ -465,12 +339,11 @@ A good phone seller asks first: "For games, photos or work?" The three questions
 **Random access** doesn't mean careless. It means you can go straight to any position, such as element 57, without passing the 56 before it.
 ~
 When does it arrive? Can it be deleted? In order or jumping? Answer these before choosing.
+
 === Chapter 2 Topics
 @img recursion.svg | [ADDED] Recursion: 4! waits for 3!, which waits for 2!, down to 1! = 1. Then the answers come back up. | [ADDED] Rekursi: 4! menunggu 3!, yang menunggu 2!, sampai 1! = 1. Lalu jawabannya naik lagi.
 id:
-Lima topik ini alat kecil di kotak perkakas. Kamu nggak perlu jago matematika. Cukup tahu tiap alat gunanya buat apa, karena bab 3 langsung memakainya.
-~
-PPT cuma menulis judulnya. Penjelasan di bawah ini dasar umum yang ditambahkan, jadi untuk ujian tetap cocokkan dengan buku.
+Penjelasan di bawah ini dasar umum yang ditambahkan, jadi untuk ujian tetap cocokkan dengan buku.
 
 ### 1. Himpunan (set)
 
@@ -501,9 +374,7 @@ Tanda Σ berarti "jumlahkan semuanya". Σ i untuk i = 1 sampai 4 adalah 1 + 2 + 
 ~
 Himpunan mengumpulkan, rekursi mengecilkan, induksi membuktikan, log membagi dua, sumasi menjumlahkan.
 en:
-These five topics are small tools in a toolbox. You don't need to be good at maths. Just know what each tool is for, because chapter 3 uses them right away.
-~
-The PPT only writes the headings. What follows is general background added here, so check it against the textbook for the exam.
+What follows is general background added here, so check it against the textbook for the exam.
 
 ### 1. Sets
 

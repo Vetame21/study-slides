@@ -1,10 +1,6 @@
 === Binary Tree Terms
 @img tree-terms.svg | The example tree: 3 levels, so the height is 3. Leaves are green. | Pohon contoh: 3 level, jadi tingginya 3. Leaf berwarna hijau.
 id:
-
-~
-Pohon di ilmu komputer digambar terbalik: akarnya di atas.
-
 | Istilah | Artinya | Di contoh |
 |---|---|---|
 | **Root** | node paling atas, nggak punya parent | A |
@@ -17,16 +13,10 @@ Pohon di ilmu komputer digambar terbalik: akarnya di atas.
 
 **Binary** artinya dua: tiap node paling banyak punya dua anak, kiri dan kanan. Kiri dan kanan dibedakan, jadi "cuma punya anak kiri" beda dengan "cuma punya anak kanan".
 
-Hati-hati, beberapa buku menghitung height dari 0. Kuliah ini menghitung jumlah level.
-
 "n node muat dalam sekitar log₂ n level" di bawah berlaku kalau pohonnya terisi rapat. Pohon yang kurus seperti tali bisa jauh lebih tinggi.
 ~
 Root di atas, leaf di ujung, tinggi = jumlah level.
 en:
-
-~
-Computer science draws trees upside down: the root is at the top.
-
 | Term | Meaning | In the example |
 |---|---|---|
 | **Root** | the top node, it has no parent | A |
@@ -39,18 +29,13 @@ Computer science draws trees upside down: the root is at the top.
 
 **Binary** means two: each node has at most two children, a left one and a right one. Left and right are different, so "only a left child" is not the same as "only a right child".
 
-Careful, some books count height from 0. This course counts the number of levels.
-
 "n nodes fit in about log₂ n levels" below is true when the tree is well filled. A thin tree like a rope can be much taller.
 ~
 Root on top, leaves at the ends, height = number of levels.
+
 === Full and Complete Binary Trees
 @img full-complete.svg | Left: full, not complete (level 2 starts on the right). Middle: complete, not full (C has one child). Right: both. | Kiri: full tapi nggak complete (level 2 mulai dari kanan). Tengah: complete tapi nggak full (C punya satu anak). Kanan: dua-duanya.
 id:
-
-~
-Dua kata ini sering ketukar. Cara mengeceknya beda:
-
 - **Full**: tanya *tiap node* "anakmu berapa?". Jawabannya harus 0 atau 2. Ada satu node beranak 1 saja, gagal.
 - **Complete**: lihat *bentuknya* dari atas ke bawah, kiri ke kanan. Semua level penuh kecuali boleh yang terakhir, dan level terakhir harus rapat ke kiri.
 
@@ -62,15 +47,9 @@ Dari mana rumus jumlah node-nya? Level penuh berisi 1, 2, 4, 8, … node.
 | 2 | 2 | 3 |
 | 3 | 4 | 7 |
 | 4 | 8 | 15 |
-
-Tanda ^ artinya pangkat: 2^3 = 8.
 ~
 Full = anaknya 0 atau 2. Complete = terisi rapi dari kiri, tanpa bolong.
 en:
-
-~
-These two words are easily mixed up. You check them differently:
-
 - **Full**: ask *each node* "how many children?". The answer must be 0 or 2. One node with 1 child and it fails.
 - **Complete**: look at the *shape* from top to bottom, left to right. All levels are full except perhaps the last, and the last is packed to the left.
 
@@ -82,15 +61,12 @@ Where does the node formula come from? Full levels hold 1, 2, 4, 8, … nodes.
 | 2 | 2 | 3 |
 | 3 | 4 | 7 |
 | 4 | 8 | 15 |
-
-The sign ^ means power: 2^3 = 8.
 ~
 Full = 0 or 2 children. Complete = filled neatly from the left with no gaps.
+
 === n0 = n2 + 1
 @img n0n2.svg | Green: 3 leaves (n0 = 3). The other two nodes have two children (n2 = 2). 3 = 2 + 1. | Hijau: 3 leaf (n0 = 3). Dua node lainnya punya dua anak (n2 = 2). 3 = 2 + 1.
 id:
-
-~
 Arti simbolnya: **n0** = banyaknya node dengan 0 anak (leaf), **n1** = dengan 1 anak, **n2** = dengan 2 anak.
 
 Buktinya cuma menghitung garis (edge) dengan dua cara. Pakai pohon di gambar: n0 = 3, n1 = 0, n2 = 2, total 5 node.
@@ -103,8 +79,6 @@ Untuk full tree, n1 = 0. Dengan L leaf, node internalnya L − 1, jadi totalnya 
 ~
 Leaf selalu satu lebih banyak dari node beranak dua.
 en:
-
-~
 The symbols: **n0** = the number of nodes with 0 children (leaves), **n1** = with 1 child, **n2** = with 2 children.
 
 The proof just counts the lines (edges) in two ways. Use the tree in the picture: n0 = 3, n1 = 0, n2 = 2, 5 nodes in total.
@@ -116,13 +90,11 @@ The proof just counts the lines (edges) in two ways. Use the tree in the picture
 In a full tree n1 = 0. With L leaves there are L − 1 internal nodes, so the total is L + (L − 1) = 2L − 1. With L = 32: 32 + 31 = 63.
 ~
 There is always one more leaf than there are nodes with two children.
+
 === Storing a Complete Tree in an Array
 @img tree-array.svg | The same tree twice. The small number next to each node is its index in the array. | Pohon yang sama dua kali. Angka kecil di tiap node adalah indeksnya di array.
+@skip example
 id:
-
-~
-Beri nomor pohonnya seperti membaca buku: baris demi baris, kiri ke kanan, mulai dari 0.
-
 Coba rumusnya untuk tiap node:
 
 | Node | Indeks i | Anak 2i+1 dan 2i+2 | Parent (i−1)/2 |
@@ -133,15 +105,9 @@ Coba rumusnya untuk tiap node:
 | F | 5 | 11 dan 12, di luar array: leaf | 2 (C) |
 
 Pembagiannya dibulatkan ke bawah: (4 − 1)/2 = 1,5 jadi 1. Itu sebabnya D (3) dan E (4) sama-sama dapat parent 1.
-
-Kenapa harus complete? Kalau ada node bolong, kotaknya di array ikut kosong dan memorinya terbuang.
 ~
 Anak: 2i+1 dan 2i+2. Parent: (i−1)/2, dibulatkan ke bawah.
 en:
-
-~
-Number the tree as you read a book: line by line, left to right, starting at 0.
-
 Try the formulas on each node:
 
 | Node | Index i | Children 2i+1 and 2i+2 | Parent (i−1)/2 |
@@ -152,15 +118,12 @@ Try the formulas on each node:
 | F | 5 | 11 and 12, outside the array: a leaf | 2 (C) |
 
 The division is rounded down: (4 − 1)/2 = 1.5 becomes 1. That is why D (3) and E (4) both get parent 1.
-
-Why must it be complete? A missing node would leave an empty box in the array and waste memory.
 ~
 Children: 2i+1 and 2i+2. Parent: (i−1)/2, rounded down.
+
 === Traversals
 @demo ds-traversal
 id:
-
-~
 **Traversal** = mengunjungi semua node, masing-masing satu kali. Bedanya cuma *kapan root disebut*.
 
 Coba untuk pohon A(B(D, E), C). Tulisan itu artinya: A punya anak B dan C, lalu B punya anak D dan E.
@@ -195,8 +158,6 @@ Untuk pohon ini: B mendapat 1 (D) + 1 (E) = 2, lalu A mendapat 2 + 1 (C) = 3 lea
 ~
 PRE: root di depan. IN: root di tengah. POST: root di belakang.
 en:
-
-~
 **Traversal** = visiting every node exactly once. The only difference is *when the root is named*.
 
 Try the tree A(B(D, E), C). That notation means: A has children B and C, and B has children D and E.
@@ -230,13 +191,10 @@ For this tree: B gets 1 (D) + 1 (E) = 2, then A gets 2 + 1 (C) = 3 leaves.
 **Level order** uses a queue: take out A, put in its children B and C. Take out B, put in D and E. And so on.
 ~
 PRE: root first. IN: root in the middle. POST: root last.
+
 === Rebuilding a Tree from Two Traversals
 @img rebuild.svg | The tree rebuilt from postorder DECBFA and inorder DBCEAF. | Pohon hasil rekonstruksi dari postorder DECBFA dan inorder DBCEAF.
 id:
-
-~
-Pembagian tugasnya: **postorder memberi tahu siapa root-nya** (huruf terakhir), **inorder memberi tahu siapa di kiri dan siapa di kanan**.
-
 Post: D E C B F A. In: D B C E A F.
 
 1. Huruf terakhir post: **A**. Itu root.
@@ -249,10 +207,6 @@ Kalau yang diberikan preorder, caranya sama, tapi root-nya huruf **pertama**.
 ~
 Pre/post menunjuk root, inorder membelah kiri dan kanan. Ulangi.
 en:
-
-~
-The jobs are shared: **postorder tells you who the root is** (its last letter), **inorder tells you who is on the left and who is on the right**.
-
 Post: D E C B F A. In: D B C E A F.
 
 1. Last letter of post: **A**. That is the root.
@@ -264,55 +218,27 @@ Post: D E C B F A. In: D B C E A F.
 If you are given preorder instead, do the same, but the root is the **first** letter.
 ~
 Pre/post point to the root, inorder splits left and right. Repeat.
+
 === Binary Search Tree (BST)
 id:
-
-~
-BST = binary tree dengan satu aturan: di **setiap** node, semua yang di kirinya lebih kecil, dan semua yang di kanannya lebih besar atau sama.
-
 Cara menyisipkan: mulai dari root, bandingkan, belok, ulangi sampai ketemu tempat kosong. Coba sisipkan 40 ke pohon 50, 30, 70, 20:
 
 1. 40 < 50 → ke kiri, ketemu 30.
 2. 40 ≥ 30 → ke kanan, kosong.
 3. Taruh 40 di sana.
-
-Kenapa urutan masuk itu penting?
-
-| Urutan masuk | Bentuk | Tinggi |
-|---|---|---|
-| 3, 1, 4, 2, 5 | melebar | 3 |
-| 1, 2, 3, 4, 5 | lurus ke kanan seperti tali | 5 |
-
-Datanya sama, tapi yang lurus harus dicek satu-satu seperti list biasa. **Seimbang** (balanced) = cabangnya kira-kira sama tinggi.
 ~
 Kecil ke kiri, besar atau sama ke kanan. Cepatnya tergantung tinggi pohon.
 en:
-
-~
-BST = a binary tree with one rule: at **every** node, everything on its left is smaller and everything on its right is greater or equal.
-
 How to insert: start at the root, compare, turn, repeat until you reach an empty place. Insert 40 into the tree 50, 30, 70, 20:
 
 1. 40 < 50 → go left, we meet 30.
 2. 40 ≥ 30 → go right, it is empty.
 3. Put 40 there.
-
-Why does the order of arrival matter?
-
-| Arrival order | Shape | Height |
-|---|---|---|
-| 3, 1, 4, 2, 5 | wide | 3 |
-| 1, 2, 3, 4, 5 | straight to the right like a rope | 5 |
-
-Same data, but the straight one must be checked one by one like a plain list. **Balanced** = the branches are about equally high.
 ~
 Small goes left, greater or equal goes right. Speed depends on the height.
+
 === Removing from a BST
 id:
-
-~
-Menghapus itu susah kalau nodenya punya dua anak, karena dua cabang mendadak kehilangan induk. Triknya: jangan buang nodenya, ganti isinya.
-
 | Kasus | Yang dilakukan | Contoh di pohon ini |
 |---|---|---|
 | Leaf | langsung buang | hapus 90 |
@@ -327,10 +253,6 @@ Kalau soalnya menghapus beberapa kali, gambar ulang pohonnya sesudah tiap hapus.
 ~
 Dua anak: kanan sekali, kiri sampai mentok, itu penggantinya.
 en:
-
-~
-Deleting is hard when a node has two children, because two branches suddenly lose their parent. The trick: don't throw the node away, replace its content.
-
 | Case | What to do | Example in this tree |
 |---|---|---|
 | Leaf | just remove it | delete 90 |
@@ -344,16 +266,10 @@ Try deleting 50 (the root): right to 70, then left to 60, the end. So 60 replace
 If a question deletes several keys, redraw the tree after each one. The case can change: if 40 was deleted first, 30 has only one child left, 20.
 ~
 Two children: right once, left to the end, that is the replacement.
+
 === Heaps
 @demo ds-heap
 id:
-
-~
-Dua syarat max-heap:
-
-1. **Bentuknya** complete: terisi rapi tanpa bolong, jadi bisa disimpan di array.
-2. **Isinya**: parent ≥ anak-anaknya.
-
 Beda dengan BST: di heap, kiri dan kanan nggak punya urutan. Yang dijamin cuma atasan lebih besar atau sama dengan bawahannya.
 
 - **Sift up** (menyaring naik): nilai baru ditaruh di ujung, lalu ditukar dengan parent selama dia lebih besar.
@@ -368,13 +284,6 @@ Coba `removemax` dari [60, 50, 40, 30]:
 ~
 Heap: yang terbesar selalu di puncak, tapi sisanya nggak urut penuh.
 en:
-
-~
-A max-heap has two conditions:
-
-1. **Shape**: complete, filled neatly without gaps, so it fits in an array.
-2. **Content**: parent ≥ its children.
-
 Unlike a BST, left and right have no order in a heap. It only promises that whoever is above is at least as big.
 
 - **Sift up**: a new value is put at the end, then swapped with its parent as long as it is bigger.
@@ -388,10 +297,9 @@ Try `removemax` on [60, 50, 40, 30]:
 **Priority queue** = a queue that serves the most important first, like an emergency room. There is also a **min-heap**: the reverse, with the smallest on top.
 ~
 Heap: the largest is always on top, but the rest is not fully sorted.
+
 === buildHeap is Θ(n)
 id:
-
-~
 **siftdown(i)** = lihat node i. Kalau ada anak yang lebih besar, tukar dengan anak terbesar, lalu ulangi dari posisi barunya.
 
 Kenapa mulai dari n/2 − 1? Itu node terakhir yang punya anak. Sesudahnya leaf semua, dan leaf nggak bisa turun lagi. Untuk n = 15: 15/2 = 7 (dibulatkan ke bawah), minus 1 = 6.
@@ -407,12 +315,10 @@ Hitung usaha maksimal untuk n = 15:
 | di atasnya lagi | 2 | 2 | 4 |
 | root | 1 | 3 | 3 |
 
-Total 11 langkah, kurang dari n = 15. Yang banyak nodenya, kerjanya nol. Yang kerjanya jauh, nodenya cuma satu. Kolom Total itulah deret n/4·1 + n/8·2 + n/16·3 di bawah: 4 + 4 + 3.
+Total 11 langkah, kurang dari n = 15. Yang banyak nodenya, kerjanya nol.
 ~
 Mulai dari parent terakhir, mundur ke root. Totalnya cuma Θ(n).
 en:
-
-~
 **siftdown(i)** = look at node i. If a child is bigger, swap with the largest child, then repeat from the new position.
 
 Why start at n/2 − 1? That is the last node that has a child. After it there are only leaves, and leaves can't sink. For n = 15: 15/2 = 7 (rounded down), minus 1 = 6.
@@ -428,15 +334,12 @@ The most work possible for n = 15:
 | above that | 2 | 2 | 4 |
 | root | 1 | 3 | 3 |
 
-11 steps in total, less than n = 15. Where there are many nodes there is no work. Where there is much work there is one node. The Total column is the series n/4·1 + n/8·2 + n/16·3 below: 4 + 4 + 3.
+11 steps in total, less than n = 15. Where there are many nodes there is no work.
 ~
 Start at the last parent and go back to the root. The total is only Θ(n).
+
 === Huffman Coding
 id:
-
-~
-Komputer menyimpan huruf sebagai deretan 0 dan 1 (**bit**). Kalau semua huruf dapat kode sama panjang, huruf yang sering muncul ikut boros. Huffman memberi kode pendek untuk yang sering.
-
 "a5 b7 c10 d15" artinya: a muncul 5 kali, b 7 kali, c 10 kali, d 15 kali. Angka itu disebut **bobot**.
 
 | Langkah | Dua yang teringan | Digabung jadi | Sisa |
@@ -447,20 +350,12 @@ Komputer menyimpan huruf sebagai deretan 0 dan 1 (**bit**). Kalau semua huruf da
 
 Baca kodenya dari root: ke kiri tulis 0, ke kanan tulis 1. Huruf d langsung di kiri root: `0`. Huruf a: kanan, kanan, kiri: `110`.
 
-Bandingkan: dengan kode sama panjang, 4 huruf butuh 2 bit, jadi 37 × 2 = 74 bit. Huffman cuma 71.
-
 **WPL** (weighted path length) = jumlah dari bobot × panjang kode. Itu total bit yang dibutuhkan.
 
 Jalan pintas WPL: jumlahkan semua node gabungan, 12 + 22 + 37 = 71. Kenapa sama? Tiap kali sebuah huruf ikut digabung, kodenya bertambah 1 bit, jadi bobotnya terhitung sekali lagi.
-
-**Greedy** (serakah) = selalu mengambil pilihan terbaik saat itu. **Prefix** = awalan. Kode d adalah `0`, dan nggak ada kode lain yang diawali 0, jadi pesannya nggak ambigu.
 ~
 Gabungkan dua yang teringan terus-menerus. Yang jarang jadi paling dalam.
 en:
-
-~
-A computer stores letters as rows of 0s and 1s (**bits**). If every letter gets a code of the same length, frequent letters are wasteful. Huffman gives the frequent ones short codes.
-
 "a5 b7 c10 d15" means: a appears 5 times, b 7 times, c 10 times, d 15 times. That number is the **weight**.
 
 | Step | The two lightest | Joined into | Left |
@@ -471,26 +366,14 @@ A computer stores letters as rows of 0s and 1s (**bits**). If every letter gets 
 
 Read a code from the root: write 0 for left, 1 for right. d is directly left of the root: `0`. a is right, right, left: `110`.
 
-Compare: with equal-length codes 4 letters need 2 bits, so 37 × 2 = 74 bits. Huffman needs only 71.
-
 **WPL** (weighted path length) = the sum of weight × code length. That is the total number of bits.
 
 A shortcut for WPL: add up all the joined nodes, 12 + 22 + 37 = 71. Why the same? Each time a letter takes part in a join, its code gets 1 bit longer, so its weight is counted once more.
-
-**Greedy** = always taking the best choice at that moment. **Prefix** = a beginning. The code of d is `0`, and no other code begins with 0, so the message is not ambiguous.
 ~
 Keep joining the two lightest. The rare ones end up deepest.
+
 === Chapter 5 Cheat Sheet
 id:
-Semua rumus bab 5 ada di sini. Triknya: jangan dihafal kering, gambar pohon 7 node di pinggir kertas lalu cocokkan.
-~
-Coba cek sendiri di pohon penuh dengan 7 node (tinggi 3):
-
-- Leaf ada 4, node beranak dua ada 3. Benar, 4 = 3 + 1.
-- 2L − 1 = 2·4 − 1 = 7. Benar.
-- 2^(3−1) = 4 ≤ 7 ≤ 2^3 − 1 = 7. Benar, ini yang paling penuh.
-- Anak dari indeks 2: 5 dan 6. Parent dari 6: (6−1)/2 = 2. Benar.
-
 Tiga pohon yang sering ketukar:
 
 | Pohon | Aturannya | Dipakai untuk |
@@ -501,15 +384,6 @@ Tiga pohon yang sering ketukar:
 ~
 Lupa rumus? Gambar pohon kecil dan hitung.
 en:
-All the formulas of chapter 5 are here. The trick: don't memorise them dry, draw a 7-node tree in the margin and check them.
-~
-Check them yourself on a full tree of 7 nodes (height 3):
-
-- 4 leaves, 3 nodes with two children. Correct, 4 = 3 + 1.
-- 2L − 1 = 2·4 − 1 = 7. Correct.
-- 2^(3−1) = 4 ≤ 7 ≤ 2^3 − 1 = 7. Correct, this is the fullest one.
-- Children of index 2: 5 and 6. Parent of 6: (6−1)/2 = 2. Correct.
-
 Three trees that are easily mixed up:
 
 | Tree | Its rule | Used for |
