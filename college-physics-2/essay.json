@@ -1,0 +1,351 @@
+[
+ {
+  "n": 1,
+  "title": "Where is E = 0?",
+  "figure": null,
+  "formula": [
+   "E<sub>1</sub> = E<sub>2</sub> &nbsp; → &nbsp; kq<sub>1</sub>/d<sup>2</sup> = kq<sub>2</sub>/(x − d)<sup>2</sup>",
+   "<b>d = x / (1 + √(q<sub>2</sub>/q<sub>1</sub>))</b>"
+  ],
+  "real": {
+   "q": "q<sub>1</sub> = 0.500 nC and q<sub>2</sub> = 8.00 nC are 1.20 m apart. Where is the total E = 0?",
+   "given": "x = 1.20 m, q<sub>1</sub> = 0.500 nC, q<sub>2</sub> = 8.00 nC",
+   "sub": [
+    "d = 1.20 / (1 + √(8.00/0.500)) = 1.20/5"
+   ],
+   "answer": "d = 0.240 m from q<sub>1</sub> (0.960 m from q<sub>2</sub>)"
+  },
+  "mock": {
+   "q": "q<sub>1</sub> = 2.00 nC and q<sub>2</sub> = 18.0 nC are 0.800 m apart. Where is the total E = 0?",
+   "given": "x = 0.800 m, q<sub>1</sub> = 2.00 nC, q<sub>2</sub> = 18.0 nC",
+   "sub": [
+    "d = 0.800 / (1 + √(18.0/2.00)) = 0.800/4"
+   ],
+   "answer": "d = 0.200 m from q<sub>1</sub> (0.600 m from q<sub>2</sub>)"
+  },
+  "trap": {
+   "en": "The point is between the two charges, closer to the SMALLER one. This formula is only for two charges of the same sign.",
+   "id": "Titiknya di antara dua muatan, lebih dekat ke muatan yang KECIL. Rumus ini cuma buat dua muatan yang tandanya sama."
+  }
+ },
+ {
+  "n": 2,
+  "title": "E of a charged rod",
+  "figure": "homework/img/exam-p04.png",
+  "formula": [
+   "E = ∫<sub>0</sub><sup>L</sup> kλ dr/(x − r)<sup>2</sup>",
+   "<b>E = kλ [1/(x − L) − 1/x]</b>"
+  ],
+  "real": {
+   "q": "Rod L = 0.250 m, λ = 2.33 μC/m on the x axis. Find E at P, 0.375 m from the origin.",
+   "given": "λ = 2.33×10<sup>−6</sup> C/m, L = 0.250 m, x = 0.375 m",
+   "sub": [
+    "E = (9×10<sup>9</sup>)(2.33×10<sup>−6</sup>)(1/0.125 − 1/0.375)"
+   ],
+   "answer": "E = 1.12×10<sup>5</sup> N/C, +x direction"
+  },
+  "mock": {
+   "q": "Rod L = 0.300 m, λ = 4.00 μC/m on the x axis. Find E at P, 0.500 m from the origin.",
+   "given": "λ = 4.00×10<sup>−6</sup> C/m, L = 0.300 m, x = 0.500 m",
+   "sub": [
+    "E = (9×10<sup>9</sup>)(4.00×10<sup>−6</sup>)(1/0.200 − 1/0.500)"
+   ],
+   "answer": "E = 1.08×10<sup>5</sup> N/C, +x direction"
+  },
+  "trap": {
+   "en": "Work out x − L first. Don't forget the direction: +x.",
+   "id": "Hitung x − L dulu. Jangan lupa tulis arahnya: +x."
+  }
+ },
+ {
+  "n": 3,
+  "title": "Speed from potential",
+  "figure": "homework/img/exam-p05.png",
+  "formula": [
+   "V = kq/r<sub>1</sub> − kq/r<sub>2</sub>",
+   "½mv<sup>2</sup> = q<sub>0</sub>(V<sub>a</sub> − V<sub>b</sub>) &nbsp; → &nbsp; <b>v = √[2q<sub>0</sub>(V<sub>a</sub> − V<sub>b</sub>)/m]</b>"
+  ],
+  "real": {
+   "q": "Dust particle m = 5.0×10<sup>−9</sup> kg, q<sub>0</sub> = 2.0 nC, from rest at a to b between +3.0 nC and −3.0 nC. Find v at b.",
+   "given": "q = 3.0×10<sup>−9</sup> C, q<sub>0</sub> = 2.0×10<sup>−9</sup> C, m = 5.0×10<sup>−9</sup> kg; at a: r<sub>1</sub> = 0.010 m, r<sub>2</sub> = 0.020 m (at b: swapped)",
+   "sub": [
+    "V<sub>a</sub> = (9×10<sup>9</sup>)(3.0×10<sup>−9</sup>)(1/0.010 − 1/0.020) = 1350 V, V<sub>b</sub> = −1350 V",
+    "v = √[2(2.0×10<sup>−9</sup>)(2700)/(5.0×10<sup>−9</sup>)]"
+   ],
+   "answer": "v = 46 m/s"
+  },
+  "mock": {
+   "q": "+5.0 nC at 0, −5.0 nC at 3.0 cm. Dust particle m = 2.0×10<sup>−9</sup> kg, q<sub>0</sub> = 1.0 nC, from rest at a (1.0 cm) to b (2.0 cm). Find v at b.",
+   "given": "q = 5.0×10<sup>−9</sup> C, q<sub>0</sub> = 1.0×10<sup>−9</sup> C, m = 2.0×10<sup>−9</sup> kg; at a: r<sub>1</sub> = 0.010 m, r<sub>2</sub> = 0.020 m (at b: swapped)",
+   "sub": [
+    "V<sub>a</sub> = (9×10<sup>9</sup>)(5.0×10<sup>−9</sup>)(1/0.010 − 1/0.020) = 2250 V, V<sub>b</sub> = −2250 V",
+    "v = √[2(1.0×10<sup>−9</sup>)(4500)/(2.0×10<sup>−9</sup>)]"
+   ],
+   "answer": "v = 67 m/s"
+  },
+  "trap": {
+   "en": "V<sub>a</sub> − V<sub>b</sub> subtracts a negative number, so it doubles; it is not 0.",
+   "id": "V<sub>a</sub> − V<sub>b</sub> itu dikurangi angka minus, jadi hasilnya dobel, bukan 0."
+  }
+ },
+ {
+  "n": 4,
+  "title": "Capacitors in SERIES",
+  "figure": "homework/img/exam-p06.png",
+  "formula": [
+   "<b>C = C<sub>1</sub>C<sub>2</sub>/(C<sub>1</sub> + C<sub>2</sub>)</b>",
+   "<b>Q<sub>1</sub> = Q<sub>2</sub> = CV</b>, &nbsp; V<sub>1</sub> = Q/C<sub>1</sub>, &nbsp; V<sub>2</sub> = Q/C<sub>2</sub>"
+  ],
+  "real": {
+   "q": "C<sub>1</sub> = 6.0 μF, C<sub>2</sub> = 3.0 μF, V = 18 V in series. Find <i>(a)</i> C, <i>(b)</i> Q and V of each.",
+   "given": "C<sub>1</sub> = 6.0 μF, C<sub>2</sub> = 3.0 μF, V = 18 V",
+   "sub": [
+    "<i>(a)</i> C = (6.0×3.0)/(6.0 + 3.0)",
+    "<i>(b)</i> Q = 2.0×18, &nbsp; V<sub>1</sub> = 36/6.0, &nbsp; V<sub>2</sub> = 36/3.0"
+   ],
+   "answer": "<i>(a)</i> C = 2.0 μF &nbsp; <i>(b)</i> Q<sub>1</sub> = Q<sub>2</sub> = 36 μC, V<sub>1</sub> = 6.0 V, V<sub>2</sub> = 12 V"
+  },
+  "mock": {
+   "q": "C<sub>1</sub> = 4.0 μF, C<sub>2</sub> = 12 μF, V = 24 V in series. Find <i>(a)</i> C, <i>(b)</i> Q and V of each.",
+   "given": "C<sub>1</sub> = 4.0 μF, C<sub>2</sub> = 12 μF, V = 24 V",
+   "sub": [
+    "<i>(a)</i> C = (4.0×12)/(4.0 + 12)",
+    "<i>(b)</i> Q = 3.0×24, &nbsp; V<sub>1</sub> = 72/4.0, &nbsp; V<sub>2</sub> = 72/12"
+   ],
+   "answer": "<i>(a)</i> C = 3.0 μF &nbsp; <i>(b)</i> Q<sub>1</sub> = Q<sub>2</sub> = 72 μC, V<sub>1</sub> = 18 V, V<sub>2</sub> = 6.0 V"
+  },
+  "trap": {
+   "en": "Series = same Q. Check: V<sub>1</sub> + V<sub>2</sub> must equal the total V.",
+   "id": "Seri = Q sama. Cek: V<sub>1</sub> + V<sub>2</sub> harus sama dengan V total."
+  }
+ },
+ {
+  "n": 5,
+  "title": "Capacitors in PARALLEL",
+  "figure": "homework/img/exam-p07.png",
+  "formula": [
+   "<b>C = C<sub>1</sub> + C<sub>2</sub></b>",
+   "<b>V<sub>1</sub> = V<sub>2</sub> = V</b>, &nbsp; Q<sub>1</sub> = C<sub>1</sub>V, &nbsp; Q<sub>2</sub> = C<sub>2</sub>V"
+  ],
+  "real": {
+   "q": "C<sub>1</sub> = 6.0 μF, C<sub>2</sub> = 3.0 μF, V = 18 V in parallel. Find <i>(a)</i> C, <i>(b)</i> Q and V of each.",
+   "given": "C<sub>1</sub> = 6.0 μF, C<sub>2</sub> = 3.0 μF, V = 18 V",
+   "sub": [
+    "<i>(a)</i> C = 6.0 + 3.0",
+    "<i>(b)</i> Q<sub>1</sub> = 6.0×18, &nbsp; Q<sub>2</sub> = 3.0×18"
+   ],
+   "answer": "<i>(a)</i> C = 9.0 μF &nbsp; <i>(b)</i> V<sub>1</sub> = V<sub>2</sub> = 18 V, Q<sub>1</sub> = 108 μC, Q<sub>2</sub> = 54 μC"
+  },
+  "mock": {
+   "q": "C<sub>1</sub> = 4.0 μF, C<sub>2</sub> = 12 μF, V = 24 V in parallel. Find <i>(a)</i> C, <i>(b)</i> Q and V of each.",
+   "given": "C<sub>1</sub> = 4.0 μF, C<sub>2</sub> = 12 μF, V = 24 V",
+   "sub": [
+    "<i>(a)</i> C = 4.0 + 12",
+    "<i>(b)</i> Q<sub>1</sub> = 4.0×24, &nbsp; Q<sub>2</sub> = 12×24"
+   ],
+   "answer": "<i>(a)</i> C = 16 μF &nbsp; <i>(b)</i> V<sub>1</sub> = V<sub>2</sub> = 24 V, Q<sub>1</sub> = 96 μC, Q<sub>2</sub> = 288 μC"
+  },
+  "trap": {
+   "en": "Parallel = same V. The opposite of series.",
+   "id": "Paralel = V sama. Kebalikan dari seri."
+  }
+ },
+ {
+  "n": 6,
+  "title": "Charge in a semicircle",
+  "figure": "homework/img/exam-p08.png",
+  "formula": [
+   "qvB = mv<sup>2</sup>/r &nbsp; → &nbsp; <b>B = mv/(qr)</b>",
+   "<b>t = πr/v</b>"
+  ],
+  "real": {
+   "q": "Electron at A, v = 1.41×10<sup>6</sup> m/s, semicircle to B, 10.0 cm away. Find <i>(a)</i> B and its direction, <i>(b)</i> the time.",
+   "given": "m = 9.11×10<sup>−31</sup> kg, q = 1.60×10<sup>−19</sup> C, v = 1.41×10<sup>6</sup> m/s, r = 0.050 m",
+   "sub": [
+    "<i>(a)</i> B = (9.11×10<sup>−31</sup>)(1.41×10<sup>6</sup>)/[(1.60×10<sup>−19</sup>)(0.050)]",
+    "<i>(b)</i> t = π(0.050)/(1.41×10<sup>6</sup>)"
+   ],
+   "answer": "<i>(a)</i> B = 1.60×10<sup>−4</sup> T, into the page &nbsp; <i>(b)</i> t = 1.11×10<sup>−7</sup> s"
+  },
+  "mock": {
+   "q": "Proton at A moves up at 2.0×10<sup>5</sup> m/s, semicircle to B, 8.0 cm to the right. Find <i>(a)</i> B and its direction, <i>(b)</i> the time.",
+   "given": "m = 1.67×10<sup>−27</sup> kg, q = 1.60×10<sup>−19</sup> C, v = 2.0×10<sup>5</sup> m/s, r = 0.040 m",
+   "sub": [
+    "<i>(a)</i> B = (1.67×10<sup>−27</sup>)(2.0×10<sup>5</sup>)/[(1.60×10<sup>−19</sup>)(0.040)]",
+    "<i>(b)</i> t = π(0.040)/(2.0×10<sup>5</sup>)"
+   ],
+   "answer": "<i>(a)</i> B = 5.2×10<sup>−2</sup> T, out of the page &nbsp; <i>(b)</i> t = 6.3×10<sup>−7</sup> s"
+  },
+  "trap": {
+   "en": "The distance A to B is the DIAMETER, so r is half of it. Moving up, then curving right: electron = into the page, proton = out of the page.",
+   "id": "Jarak A ke B itu DIAMETER, jadi r = setengahnya. Naik lalu belok kanan: elektron = into the page, proton = out of the page."
+  }
+ },
+ {
+  "n": 7,
+  "title": "B of a thick wire",
+  "figure": "homework/img/exam-p09.png",
+  "formula": [
+   "∮B·ds = μ<sub>0</sub>I<sub>enc</sub>",
+   "Inside: <b>B = μ<sub>0</sub>Ir/(2πa<sup>2</sup>)</b> &nbsp;  Surface and outside: <b>B = μ<sub>0</sub>I/(2πr)</b>"
+  ],
+  "real": {
+   "q": "Cylinder a = 2.00 cm, I = 170 A. Find B at r = <i>(a)</i> 0, <i>(b)</i> 1.00 cm, <i>(c)</i> 2.00 cm, <i>(d)</i> 4.00 cm.",
+   "given": "μ<sub>0</sub>/2π = 2×10<sup>−7</sup> T·m/A, I = 170 A, a = 0.0200 m",
+   "sub": [
+    "<i>(a)</i> I<sub>enc</sub> = 0",
+    "<i>(b)</i> B = (2×10<sup>−7</sup>)(170)(0.0100)/(0.0200)<sup>2</sup>",
+    "<i>(c)</i> B = (2×10<sup>−7</sup>)(170)/0.0200",
+    "<i>(d)</i> B = (2×10<sup>−7</sup>)(170)/0.0400"
+   ],
+   "answer": "<i>(a)</i> 0 &nbsp; <i>(b)</i> 8.50×10<sup>−4</sup> T &nbsp; <i>(c)</i> 1.70×10<sup>−3</sup> T &nbsp; <i>(d)</i> 8.50×10<sup>−4</sup> T"
+  },
+  "mock": {
+   "q": "Cylinder a = 1.50 cm, I = 90 A. Find B at r = <i>(a)</i> 0, <i>(b)</i> 0.50 cm, <i>(c)</i> 1.50 cm, <i>(d)</i> 3.00 cm.",
+   "given": "μ<sub>0</sub>/2π = 2×10<sup>−7</sup> T·m/A, I = 90 A, a = 0.0150 m",
+   "sub": [
+    "<i>(a)</i> I<sub>enc</sub> = 0",
+    "<i>(b)</i> B = (2×10<sup>−7</sup>)(90)(0.0050)/(0.0150)<sup>2</sup>",
+    "<i>(c)</i> B = (2×10<sup>−7</sup>)(90)/0.0150",
+    "<i>(d)</i> B = (2×10<sup>−7</sup>)(90)/0.0300"
+   ],
+   "answer": "<i>(a)</i> 0 &nbsp; <i>(b)</i> 4.0×10<sup>−4</sup> T &nbsp; <i>(c)</i> 1.2×10<sup>−3</sup> T &nbsp; <i>(d)</i> 6.0×10<sup>−4</sup> T"
+  },
+  "trap": {
+   "en": "Inside: r on TOP. Outside: r on the BOTTOM. The largest value is at the surface.",
+   "id": "Di dalam: r di ATAS. Di luar: r di BAWAH. Paling besar di permukaan."
+  }
+ },
+ {
+  "n": 8,
+  "title": "Lorentz transformation",
+  "figure": null,
+  "formula": [
+   "γ = 1/√(1 − v<sup>2</sup>/c<sup>2</sup>)",
+   "<b>x′ = γ(x − vt)</b>, &nbsp; <b>t′ = γ(t − vx/c<sup>2</sup>)</b> &nbsp;  (S′ moves in −x: change − to +)"
+  ],
+  "real": {
+   "q": "x = 3.00×10<sup>8</sup> m, t = 2.50 s, v = 0.400c. Find x′ and t′ if S′ moves in (a, b) +x, (c, d) −x.",
+   "given": "v = 0.400c = 1.199×10<sup>8</sup> m/s, x/c = 1.00 s, γ = 1/√(1 − 0.400<sup>2</sup>) = 1.091",
+   "sub": [
+    "<i>(a)</i> x′ = 1.091(3.00×10<sup>8</sup> − 1.199×10<sup>8</sup>×2.50)",
+    "<i>(b)</i> t′ = 1.091(2.50 − 0.400×1.00)",
+    "<i>(c)</i> x′ = 1.091(3.00 + 3.00)×10<sup>8</sup>",
+    "<i>(d)</i> t′ = 1.091(2.50 + 0.400×1.00)"
+   ],
+   "answer": "<i>(a)</i> 2.7×10<sup>5</sup> m &nbsp; <i>(b)</i> 2.29 s &nbsp; <i>(c)</i> 6.55×10<sup>8</sup> m &nbsp; <i>(d)</i> 3.16 s"
+  },
+  "mock": {
+   "q": "x = 6.00×10<sup>8</sup> m, t = 4.00 s, v = 0.600c. Find x′ and t′ if S′ moves in (a, b) +x, (c, d) −x.",
+   "given": "v = 0.600c = 1.80×10<sup>8</sup> m/s, x/c = 2.00 s, γ = 1/√(1 − 0.600<sup>2</sup>) = 1.25",
+   "sub": [
+    "<i>(a)</i> x′ = 1.25(6.00 − 7.20)×10<sup>8</sup>",
+    "<i>(b)</i> t′ = 1.25(4.00 − 0.600×2.00)",
+    "<i>(c)</i> x′ = 1.25(6.00 + 7.20)×10<sup>8</sup>",
+    "<i>(d)</i> t′ = 1.25(4.00 + 0.600×2.00)"
+   ],
+   "answer": "<i>(a)</i> −1.50×10<sup>8</sup> m &nbsp; <i>(b)</i> 3.50 s &nbsp; <i>(c)</i> 1.65×10<sup>9</sup> m &nbsp; <i>(d)</i> 6.50 s"
+  },
+  "trap": {
+   "en": "In the real question <i>(a)</i>, use v = 1.199×10<sup>8</sup>. Rounded to 1.20×10<sup>8</sup> you get 0, not 2.7×10<sup>5</sup> m (the official answer).",
+   "id": "Di soal asli <i>(a)</i>, pakai v = 1.199×10<sup>8</sup>. Kalau dibulatkan jadi 1.20×10<sup>8</sup>, hasilnya 0, bukan 2.7×10<sup>5</sup> m (jawaban resmi)."
+  }
+ },
+ {
+  "n": 9,
+  "title": "Compton scattering angle",
+  "figure": null,
+  "formula": [
+   "<b>λ′ = hc/(hc/λ − K)</b>",
+   "<b>cos φ = 1 − (λ′ − λ)/(h/mc)</b>"
+  ],
+  "real": {
+   "q": "X-ray λ = 0.6500 nm gives an electron K = 7.750 eV. Find the scattering angle.",
+   "given": "hc = 1240 eV·nm, h/mc = 2.42×10<sup>−3</sup> nm, λ = 0.6500 nm, K = 7.750 eV",
+   "sub": [
+    "λ′ = 1240/(1240/0.6500 − 7.750) = 0.65265 nm",
+    "cos φ = 1 − (2.65×10<sup>−3</sup>)/(2.42×10<sup>−3</sup>) = −0.096"
+   ],
+   "answer": "φ ≈ 95.5° (official answer: 94°)"
+  },
+  "mock": {
+   "q": "X-ray λ = 0.5000 nm gives an electron K = 10.00 eV. Find the scattering angle.",
+   "given": "hc = 1240 eV·nm, h/mc = 2.42×10<sup>−3</sup> nm, λ = 0.5000 nm, K = 10.00 eV",
+   "sub": [
+    "λ′ = 1240/(1240/0.5000 − 10.00) = 0.50202 nm",
+    "cos φ = 1 − (2.02×10<sup>−3</sup>)/(2.42×10<sup>−3</sup>) = 0.164"
+   ],
+   "answer": "φ ≈ 81°"
+  },
+  "trap": {
+   "en": "Keep 5 decimals for λ′, because the difference is tiny. 94° and 95.5° differ only by rounding.",
+   "id": "Simpan 5 angka di belakang koma buat λ′, karena selisihnya kecil banget. Beda 94° dan 95.5° cuma dari pembulatan."
+  }
+ },
+ {
+  "n": 10,
+  "title": "E of two charges (components)",
+  "figure": "homework/img/exam-p01.png",
+  "formula": [
+   "E<sub>1</sub> = k|q<sub>1</sub>|/r<sub>1</sub><sup>2</sup>, &nbsp; E<sub>2</sub> = k|q<sub>2</sub>|/r<sub>2</sub><sup>2</sup>, &nbsp; r<sub>2</sub><sup>2</sup> = x<sup>2</sup> + y<sup>2</sup>",
+   "<b>E<sub>x</sub> = E<sub>1</sub> + E<sub>2</sub>(x/r<sub>2</sub>)</b>, &nbsp; <b>E<sub>y</sub> = E<sub>2</sub>(y/r<sub>2</sub>)</b>, &nbsp; E = √(E<sub>x</sub><sup>2</sup> + E<sub>y</sub><sup>2</sup>), &nbsp; tan θ = E<sub>y</sub>/E<sub>x</sub>"
+  ],
+  "real": {
+   "q": "+5.00 nC at (−3.0, 0) cm, −20.00 nC at (4.0, 2.0) cm. Find E at the origin.",
+   "given": "r<sub>1</sub> = 0.030 m, r<sub>2</sub><sup>2</sup> = 0.04<sup>2</sup> + 0.02<sup>2</sup> = 0.002 m<sup>2</sup>, x/r<sub>2</sub> = 0.894, y/r<sub>2</sub> = 0.447",
+   "sub": [
+    "E<sub>1</sub> = (9×10<sup>9</sup>)(5.00×10<sup>−9</sup>)/0.030<sup>2</sup> = 5.0×10<sup>4</sup> N/C",
+    "E<sub>2</sub> = (9×10<sup>9</sup>)(20.00×10<sup>−9</sup>)/0.002 = 9.0×10<sup>4</sup> N/C",
+    "E<sub>x</sub> = (5.0 + 9.0×0.894)×10<sup>4</sup> = 1.30×10<sup>5</sup>, &nbsp; E<sub>y</sub> = 9.0×0.447×10<sup>4</sup> = 4.0×10<sup>4</sup>"
+   ],
+   "answer": "E = 1.37×10<sup>5</sup> N/C, 17° above +x"
+  },
+  "mock": {
+   "q": "+4.00 nC at (−2.0, 0) cm, −10.0 nC at (3.0, 4.0) cm. Find E at the origin.",
+   "given": "r<sub>1</sub> = 0.020 m, r<sub>2</sub><sup>2</sup> = 0.03<sup>2</sup> + 0.04<sup>2</sup> = 0.0025 m<sup>2</sup>, x/r<sub>2</sub> = 0.6, y/r<sub>2</sub> = 0.8",
+   "sub": [
+    "E<sub>1</sub> = (9×10<sup>9</sup>)(4.00×10<sup>−9</sup>)/0.020<sup>2</sup> = 9.0×10<sup>4</sup> N/C",
+    "E<sub>2</sub> = (9×10<sup>9</sup>)(10.0×10<sup>−9</sup>)/0.0025 = 3.6×10<sup>4</sup> N/C",
+    "E<sub>x</sub> = (9.0 + 3.6×0.6)×10<sup>4</sup> = 1.12×10<sup>5</sup>, &nbsp; E<sub>y</sub> = 3.6×0.8×10<sup>4</sup> = 2.9×10<sup>4</sup>"
+   ],
+   "answer": "E = 1.15×10<sup>5</sup> N/C, 14° above +x"
+  },
+  "trap": {
+   "en": "E points away from a + charge and toward a − charge. Here both point right, so the E<sub>x</sub> parts add up.",
+   "id": "E menjauhi muatan +, menuju muatan −. Di sini dua-duanya ke kanan, jadi E<sub>x</sub> dijumlah."
+  }
+ },
+ {
+  "n": 11,
+  "title": "E and force on a line",
+  "figure": "homework/img/exam-p02.png",
+  "formula": [
+   "E = k|q|/r<sup>2</sup> &nbsp; (toward a − charge)",
+   "A, between: <b>E = big − small</b> &nbsp;  B, outside: <b>E = E<sub>1</sub> + E<sub>2</sub></b> &nbsp;  <b>F = eE</b>"
+  ],
+  "real": {
+   "q": "−6.25 nC (left) and −12.5 nC (right), 25.0 cm apart. Find E at <i>(a)</i> A, <i>(b)</i> B, <i>(c)</i> the force on a proton at A.",
+   "given": "at A: r<sub>1</sub> = 0.15 m, r<sub>2</sub> = 0.10 m; at B: r<sub>1</sub> = 0.10 m, r<sub>2</sub> = 0.35 m; e = 1.60×10<sup>−19</sup> C",
+   "sub": [
+    "<i>(a)</i> E<sub>1</sub> = (9×10<sup>9</sup>)(6.25×10<sup>−9</sup>)/0.15<sup>2</sup> = 2500, &nbsp; E<sub>2</sub> = (9×10<sup>9</sup>)(12.5×10<sup>−9</sup>)/0.10<sup>2</sup> = 11250",
+    "<i>(b)</i> E<sub>1</sub> = (9×10<sup>9</sup>)(6.25×10<sup>−9</sup>)/0.10<sup>2</sup> = 5625, &nbsp; E<sub>2</sub> = (9×10<sup>9</sup>)(12.5×10<sup>−9</sup>)/0.35<sup>2</sup> = 918",
+    "<i>(c)</i> F = (1.60×10<sup>−19</sup>)(8750)"
+   ],
+   "answer": "<i>(a)</i> 8750 N/C, right &nbsp; <i>(b)</i> 6540 N/C, right &nbsp; <i>(c)</i> 1.4×10<sup>−15</sup> N, right"
+  },
+  "mock": {
+   "q": "−4.00 nC (left) and −9.00 nC (right), 30.0 cm apart. A is between, 10.0 cm from −4.00 nC. B is 10.0 cm left of −4.00 nC. Find E at <i>(a)</i> A, <i>(b)</i> B, <i>(c)</i> the force on an electron at A.",
+   "given": "at A: r<sub>1</sub> = 0.10 m, r<sub>2</sub> = 0.20 m; at B: r<sub>1</sub> = 0.10 m, r<sub>2</sub> = 0.40 m; e = 1.60×10<sup>−19</sup> C",
+   "sub": [
+    "<i>(a)</i> E<sub>1</sub> = (9×10<sup>9</sup>)(4.00×10<sup>−9</sup>)/0.10<sup>2</sup> = 3600, &nbsp; E<sub>2</sub> = (9×10<sup>9</sup>)(9.00×10<sup>−9</sup>)/0.20<sup>2</sup> = 2025",
+    "<i>(b)</i> E<sub>1</sub> = 3600, &nbsp; E<sub>2</sub> = (9×10<sup>9</sup>)(9.00×10<sup>−9</sup>)/0.40<sup>2</sup> = 506",
+    "<i>(c)</i> F = (1.60×10<sup>−19</sup>)(1575)"
+   ],
+   "answer": "<i>(a)</i> 1575 N/C, left &nbsp; <i>(b)</i> 4110 N/C, right &nbsp; <i>(c)</i> 2.5×10<sup>−16</sup> N, right"
+  },
+  "trap": {
+   "en": "Proton: force along E. Electron: force OPPOSITE to E.",
+   "id": "Proton searah E, elektron KEBALIKAN arah E."
+  }
+ }
+]

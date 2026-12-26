@@ -192,6 +192,13 @@
   .hw-part p.rich { white-space: pre-line; }  /* a worked solution: one step per line */
   .duo-steps { margin: 6px 0 0; padding-left: 22px; } .duo-steps li { margin: 8px 0; }
   .card > .q { margin-top: 14px; }
+  .essay h2 { margin: 4px 0 0; font-size: 1.1rem; } .essay .formula { padding: 10px 16px; line-height: 1.8; } .essay p { margin: 8px 0; }
+  .essay dl { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 4px 10px; margin: 8px 0 0; }
+  .essay dt { color: var(--muted); font-size: .85rem; padding-top: 2px; } .essay dd { margin: 0; overflow-wrap: anywhere; } .essay dd:last-child { font-weight: 700; }
+  .essay sub, .essay sup { font-size: .72em; line-height: 0; } .essay i { font-style: normal; color: var(--muted); }
+  .essay.hiding .formula, .essay.hiding dl { cursor: pointer; } .essay.hiding .formula:not(.seen) > *, .essay.hiding dl:not(.seen) dd { filter: blur(7px); user-select: none; }
+  .essay-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 12px 0; }
+  @media (max-width: 480px) { .essay dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .essay dt { margin-top: 6px; } }
   .hw-part { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
   .hw-part > button { margin-top: 8px; }
   .why b.ok, .hw-part b.ok { color: var(--right); }
@@ -674,7 +681,7 @@ const SUBJECTS = [
     book: "Probability and Statistics for Engineering and the Sciences, International 9th ed. (2017), Jay L. Devore" },
   { id: "digital-logic",          name: "Digital Logic",             icon: ICON_GATE, color: "#a78bfa", learn: true, drill: true, lecture: true, cram: "homework/rangkuman-kilat.pdf",
     book: "Digital Design: Principles and Practices, 4th ed., John F. Wakerly · lecture slides © Dr. HeWei Yu (hwyu@scut.edu.cn)" },
-  { id: "college-physics-2",      name: "College Physics 2",         icon: ICON_ATOM, color: "#fb923c", duo: true,
+  { id: "college-physics-2",      name: "College Physics 2",         icon: ICON_ATOM, color: "#fb923c", duo: true, essay: true,
     book: "Fundamentals of Physics (Halliday, Resnick & Walker) · lecture slides © mxhuang@scut.edu.cn" },
   { id: "comprehensive-chinese-a", name: "Comprehensive Chinese A",  icon: ICON_ZI, color: "#f472b6", defaultLang: "id" },
   { id: "mobile-development",     name: "Mobile Application Development", icon: ICON_PHONE, color: "#4ade80" },
@@ -683,6 +690,7 @@ const SUBJECTS = [
   // `projects: true` that it has projects.json (projects with hints and solution PDFs),
   // `learn: true` that it has learn.json (the tutor-style lecture decks, see learn.js)
   // `duo: true` that its homework.json has a set with worked twins (renderDuo)
+  // `essay: true` that it has essay.json (the calculation problems in a short form to memorise, renderEssay)
   // `drill: true` that it has drill.json (homework questions answered by typing, see drill.js)
   // and `lecture: true` that its Lectures open lecture.json in the tutor-deck viewer instead of the slide viewer
   // `cram` is a printable cram-sheet PDF in the subject folder, listed first under Homework solutions
@@ -985,6 +993,7 @@ async function renderRail(subject, view) {
     if (s.app) sub.append(link(s.app, false, ui().app));
     if (s.learn) sub.append(link("#/" + s.id + "/learn", view === "learn", lx().title));
     if (s.duo) sub.append(link("#/" + s.id + "/duo", view === "duo", (DUO[lang] || DUO.en).title));
+    if (s.essay) sub.append(link("#/" + s.id + "/essay", view === "essay", (ESSAY[lang] || ESSAY.en).title));
     if (s.drill) sub.append(link("#/" + s.id + "/drill", view === "drill", dx().title));
     if (s.code) sub.append(link("#/" + s.id + "/code", view === "code", ui().coding));
     if (s.projects) sub.append(link("#/" + s.id + "/projects", view === "projects", ui().projects));
@@ -1057,6 +1066,8 @@ async function renderSubject(subject) {
   if (learn) rows.push(row("#/" + subject.id + "/learn", ICON_LECTURE, lx().title, lx().sub(learn.length)));
   const duo = subject.duo && await duoSet(subject);
   if (duo) rows.push(row("#/" + subject.id + "/duo", ICON_LECTURE, (DUO[lang] || DUO.en).title, (DUO[lang] || DUO.en).sub(duo.items.length * 2)));
+  const essay = subject.essay && await load(subject.id, "essay");
+  if (essay) rows.push(row("#/" + subject.id + "/essay", ICON_PDF, (ESSAY[lang] || ESSAY.en).title, (ESSAY[lang] || ESSAY.en).sub(essay.length)));
   const drill = subject.drill && await load(subject.id, "drill");
   if (drill) rows.push(row("#/" + subject.id + "/drill", ICON_HW, dx().title, dx().sub(drill.length)));
   const code = subject.code && await load(subject.id, "code");
@@ -1769,6 +1780,45 @@ async function renderDuo(subject, n) {
   };
 }
 
+// The calculation problems in a short form to memorise: Given → Formula → Substitute → Answer, the real question and its twin.
+// "Memorise" blurs the formulas and solutions; tapping one shows it. essay.json is our own HTML (tools/physics/essay.py).
+const ESSAY = {
+  en: { title: "Essay: short version", sub: n => n + " problems to memorise · real + mock", how: "Learn the formula, then write: Given → Formula → Substitute → Answer. MOCK = [ADDED], same type with other numbers.",
+        hide: "🙈 Memorise: hide the answers", show: "👀 Show everything", tap: "Tap a blurred part to check yourself.", real: "REAL", mock: "MOCK" },
+  id: { title: "Essay versi singkat", sub: n => n + " problem buat dihafal · asli + mock", how: "Hafalin rumusnya, lalu tulis: Given → Formula → Substitute → Answer. MOCK = [ADDED], tipenya sama, angkanya beda.",
+        hide: "🙈 Mode hafalan: tutup jawaban", show: "👀 Tampilkan semua", tap: "Tap bagian yang blur buat ngecek.", real: "ASLI", mock: "MOCK" },
+};
+async function renderEssay(subject) {
+  const items = await load(subject.id, "essay"), d = ESSAY[lang] || ESSAY.en;
+  if (!items) return renderSubject(subject);
+  const list = el("div", { class: "essay" }), covers = [];
+  const cover = node => {  // covered in memorise mode until it is tapped (or Enter/Space)
+    const flip = () => list.classList.contains("hiding") && node.classList.toggle("seen");
+    node.onclick = flip;
+    node.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } };
+    covers.push(node);
+    return node;
+  };
+  const line = (name, ...html) => [el("dt", {}, name), el("dd", {}, ...html.map(h => el("div", { html: h })))];
+  const solution = (key, s) => el("div", { class: "hw-part" },
+    el("span", { class: "tag " + (key === "real" ? "REMEMBER" : "HOW") }, d[key]), el("p", { html: s.q }),
+    cover(el("dl", {}, ...line("Given", s.given), ...line("Substitute", ...s.sub), ...line("Answer", s.answer))));
+  list.append(...items.map(it => el("div", { class: "q" },
+    el("div", { class: "src" }, ui().problem + " " + it.n), el("h2", { html: it.title }),
+    it.figure ? el("img", { class: "hwfig", src: subject.id + "/" + it.figure, alt: "figure" }) : null,
+    cover(el("div", { class: "formula" }, ...it.formula.map(h => el("div", { html: h })))),
+    solution("real", it.real), solution("mock", it.mock),
+    el("div", { class: "warn-box" }, "⚠️ ", el("span", { html: tr(it.trap) })))));
+  const tap = el("span", { class: "muted" }, d.tap); tap.hidden = true;
+  const toggle = el("button", { onclick: () => {
+    const on = list.classList.toggle("hiding");
+    covers.forEach(c => { c.classList.remove("seen"); if (on) c.tabIndex = 0; else c.removeAttribute("tabindex"); });
+    toggle.textContent = on ? d.show : d.hide; tap.hidden = !on;
+  } }, d.hide);
+  app.replaceChildren(topbar("#/" + subject.id, "← " + subject.name), el("h1", {}, d.title), el("p", { class: "muted" }, d.how),
+    el("div", { class: "essay-bar" }, toggle, el("a", { href: subject.id + "/homework/essay-short.pdf", target: "_blank", rel: "noopener" }, "📄 PDF"), tap), list);
+}
+
 // Key formulas (LaTeX) typeset by KaTeX; if KaTeX didn't load, show the LaTeX source instead.
 function formulaBox(lines) {
   return el("div", { class: "formula" }, ...lines.map(tex => {
@@ -2290,6 +2340,7 @@ async function route() {
   if (view === "learn" || view === "lecture") { window.scrollTo(0, 0); return num ? renderLearn(subject, parseInt(num), parseInt(num2) || 1, view) : renderLearnList(subject, view); }
   if (view === "drill") { window.scrollTo(0, 0); return num ? renderDrill(subject, parseInt(num), parseInt(num2) || 1) : renderDrillList(subject); }
   if (view === "duo") { window.scrollTo(0, 0); return renderDuo(subject, parseInt(num) || 0); }
+  if (view === "essay") { window.scrollTo(0, 0); return renderEssay(subject); }
   if (view === "quiz") return num ? renderQuiz(subject, parseInt(num) || 1) : renderQuizList(subject);
   if (view === "lectures") return renderLectureList(subject);
   if (view === "homework") return num ? renderHomework(subject, parseInt(num) || 1) : renderHomeworkList(subject, false);

@@ -37,7 +37,7 @@ mobile-development/
 tools/figures.py            draws the Data Structure figures
 tools/data-structure/      source of Data Structure ch 4–7, 9–11 and the 2024 exam reviews
 tools/statistics/          source of all Statistics slides and quizzes
-tools/physics/             source of the Physics II exam-draft and potential-questions practice sets (homework.json); twins.py = the worked twins, twins_en.py = their English steps
+tools/physics/             source of the Physics II exam-draft and potential-questions practice sets (homework.json); twins.py = the worked twins, twins_en.py = their English steps; essay.py = the 11 calculation problems in a short form to memorise (essay.json + homework/essay-short.pdf, page `#/college-physics-2/essay`)
 tools/chinese/              source of the Comprehensive Chinese A lessons
 tools/mobile-development/   source of the Mobile Application Development slides, quizzes and demos
 ```
